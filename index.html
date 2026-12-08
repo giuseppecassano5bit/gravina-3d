@@ -9816,7 +9816,7 @@ const EARTH_FACCIATE = [
 /**
  * PROSPETTI DAL VERO (lavoro-mappa, 08/12/2026, regola tassativa del committente): un fronte per riga, misurato sugli
  * screenshot di Street View con tools/sv_misura.py (Chrome vero; indirizzo e data in `fonte`).
- * a, b = spigoli sinistro e destro visti dalla strada [e, n]; alto = sommità del muro sopra la strada; muro = intonaco;
+ * a, b = spigoli sinistro e destro visti dalla strada [e, n]; alto = sommità del muro sopra la strada (senza: gronda CTR); muro = intonaco;
  * da = quota del piede se è un corpo sopra i tetti (torretta); base = zoccolo/piano terra [altezza, colore]; corpo = [profondità, colore del tetto] se il fronte supera la sagoma;
  * cornici = [quota del piede, altezza, sporgenza, colore]; lesene = [x, quota piede, quota cima, larghezza];
  * apri = aperture { t, x: [assi in m da a], y: piede sopra la strada (0 = soglia a filo strada), w, h, c: cornice di pietra,
@@ -9944,6 +9944,83 @@ const PROSPETTI = [
       { t: 'f', x: [2.2, 5.2, 8.1], y: 15.7, w: 1.0, h: 1.8, c: '#ead5c0', p: '#2f5744' },
     ],
     balconi: [[1.2, 9.1, 5.9, 0.55], [7.1, 9.1, 11.0, 0.55]] },
+  // Incrocio fra Via Abbrazzo D'Ales e Via D'Ales (SV «11 Via Abbrazzo D'Ales», ott 2025): palazzo di conci col portone verde del
+  // B&B; casa di pietra col portale ad arco (n. 26); casa col portone grigio ad arco e i balconi; casetta bianca
+  { fonte: "SV 11 Via Abbrazzo D'Ales, ott 2025", a: [136.3, 50.3], b: [138, 57.6], muro: '#d6ccb3', cornici: [[3.9, 0.14, 0.1]],
+    apri: [{ t: 'porta', x: [4.6], y: 0, w: 1.4, h: 3.1, c: '#e0d8c2', p: '#2c4636' },
+      { t: 'f', x: [4.5], y: 4.9, w: 1.3, h: 2.5, c: '#e0d8c2', p: '#4d5a66', tim: 'cappello' }] },
+  { fonte: "SV 11 Via Abbrazzo D'Ales, ott 2025", a: [143.3, 54.3], b: [140.7, 48.3], muro: '#cdc6b2', cornici: [[5.2, 0.2, 0.14]],
+    apri: [{ t: 'arco', x: [2.4], y: 0, w: 1.7, h: 3.5, c: '#e7e3d6', p: '#9a7f45' }] },
+  { fonte: "SV 11 Via Abbrazzo D'Ales, ott 2025", a: [140.6, 60.7], b: [144.2, 58.9], muro: '#e6e0d1', cornici: [[4.7, 0.18, 0.12]],
+    apri: [{ t: 'arco', x: [1.9], y: 0, w: 2.8, h: 3.6, c: '#ece8da', p: '#39475c' },
+      { t: 'pf', x: [2.2], y: 5.0, w: 1.6, h: 2.5, c: '#ece8da', p: '#ded9cc' },
+      { t: 'pf', x: [1.8], y: 9.0, w: 1.2, h: 2.2, c: '#ece8da', p: '#8a3d2c' }],
+    balconi: [[0.2, 3.9, 5.0, 0.7], [0.8, 2.9, 9.0, 0.5]] },
+  { fonte: "SV 11 Via Abbrazzo D'Ales, ott 2025", a: [136, 65.3], b: [140.6, 60.7], muro: '#e8e3d3',
+    apri: [{ t: 'f', x: [2.0], y: 4.4, w: 0.8, h: 1.1, p: '#3a342c' }, { t: 'pf', x: [3.9], y: 6.7, w: 1.0, h: 2.1, c: '#eee9dc', p: '#4f6a55' }],
+    balconi: [[3.1, 4.8, 6.7, 0.45]] },
+  // Via Lelio Orsini all'inizio (SV «7 Via Lelio Orsini», ott 2025): portale ad arco di legno e grande serranda; casa gialla col garage
+  { fonte: 'SV 7 Via Lelio Orsini, ott 2025', a: [127.7, 73.6], b: [133.8, 67.5], muro: '#ddd5c3', cornici: [[4.5, 0.2, 0.14]],
+    lesene: [[1.9, 0, 4.4, 0.55, '#cfc6b0'], [5.4, 0, 4.4, 0.55, '#cfc6b0']],
+    apri: [{ t: 'arco', x: [0.95], y: 0, w: 1.3, h: 3.4, c: '#e8e2d2', p: '#8a6234' },
+      { t: 'garage', x: [3.65], y: 0, w: 2.7, h: 3.7, p: '#6e5a48' },
+      { t: 'f', x: [1.2, 4.2], y: 5.4, w: 0.9, h: 1.5, c: '#e8e2d2' }] },
+  { fonte: 'SV 7 Via Lelio Orsini, ott 2025', a: [130.9, 64.6], b: [126, 68.5], muro: '#e3c78e', base: [1.2, '#b3a68c'],
+    cornici: [[3.9, 0.25, 0.12, '#e9e2cf']],
+    apri: [{ t: 'porta', x: [4.3], y: 0, w: 2.2, h: 3.1, p: '#6c6e68' }, { t: 'f', x: [3.6], y: 5.0, w: 1.0, h: 1.4, c: '#e9e2cf', p: '#3a342c' }] },
+  // Via Lelio Orsini, lato ovest (SV «7» e «14 Via Lelio Orsini», ott 2025): intonaco bianco, finestra con la grata, il portale
+  // scolpito ad arco, i portoni verdi di lamiera, balconi in ferro
+  { fonte: 'SV 14 Via Lelio Orsini, ott 2025', a: [121.9, 78], b: [121.9, 91], muro: '#e8e4d7',
+    apri: [{ t: 'f', x: [11.7], y: 1.9, w: 0.95, h: 1.4, c: '#ded8c8', p: '#38332c' },
+      { t: 'f', x: [3.4, 7.8], y: 3.3, w: 0.8, h: 1.5, p: '#d8d4c8' }, { t: 'porta', x: [4.6], y: 0, w: 1.0, h: 2.5, p: '#5c4a38' },
+      { t: 'pf', x: [9.6], y: 5.2, w: 1.1, h: 2.3, c: '#eeeade', p: '#6b4630' }, { t: 'f', x: [3.4, 7.8], y: 6.2, w: 0.9, h: 1.6, p: '#d8d4c8' }],
+    balconi: [[8.5, 10.8, 5.2, 0.7]] },
+  { fonte: 'SV 14 e 17 Via Lelio Orsini, ott 2025', a: [121.9, 91], b: [120.3, 113], muro: '#ddd3bc', cornici: [[4.45, 0.18, 0.12]],
+    lesene: [[19.6, 0, 4.4, 0.4]],
+    apri: [{ t: 'arco', x: [0.95], y: 0, w: 1.5, h: 3.5, c: '#e9e4d6', p: '#34463a' },
+      { t: 'porta', x: [4.1], y: 0, w: 2.3, h: 3.2, c: '#e6dfcc', p: '#7b8a78' },
+      { t: 'arco', x: [8.4, 12.2], y: 0, w: 1.4, h: 3.2, c: '#e6dfcc', p: '#3d352c' },
+      { t: 'porta', x: [16.2], y: 0, w: 1.2, h: 2.8, c: '#e6dfcc', p: '#6d6a60' },
+      { t: 'arco', x: [21.0], y: 0, w: 1.9, h: 3.9, c: '#e9e4d6', p: '#4a3a2a' },
+      { t: 'pf', x: [4.1, 12.2, 19.4], y: 5.1, w: 1.1, h: 2.5, c: '#e9e4d6', p: '#3f6a78', tim: 'cappello' },
+      { t: 'f', x: [8.4, 16.2], y: 5.5, w: 0.9, h: 1.6, c: '#e9e4d6', p: '#4f6a55' }],
+    balconi: [[2.8, 5.5, 5.1, 0.7], [11.0, 13.4, 5.1, 0.65], [18.2, 20.8, 5.1, 0.65]] },
+  // Via Lelio Orsini, lato est (SV «14 Via Lelio Orsini», ott 2025): grande portale ad arco con la raggiera, serranda al n. 14,
+  // portale ad arco, balconi
+  { fonte: 'SV 14 Via Lelio Orsini, ott 2025', a: [127.2, 114.1], b: [126.4, 95], muro: '#e4dbc4',
+    apri: [{ t: 'arco', x: [12.3], y: 0, w: 1.5, h: 3.4, c: '#ece6d4', p: '#4a3524' }, { t: 'porta', x: [4.5, 16.5], y: 0, w: 1.1, h: 2.7, p: '#5c4a38' },
+      { t: 'pf', x: [9.5, 15.5], y: 6.0, w: 1.1, h: 2.4, c: '#ece6d4', p: '#6b4630' }, { t: 'f', x: [3.5, 13], y: 3.9, w: 0.9, h: 1.2, p: '#6b4630' }],
+    balconi: [[8.4, 10.8, 6.0, 0.6], [14.4, 16.8, 6.0, 0.6]] },
+  { fonte: 'SV 14 Via Lelio Orsini, ott 2025', a: [126.4, 95], b: [126, 86.5], muro: '#d8b598', cornici: [[4.7, 0.2, 0.12]],
+    apri: [{ t: 'garage', x: [1.6], y: 0, w: 2.8, h: 3.5, p: '#8b8a85' },
+      { t: 'arco', x: [6.2], y: 0, w: 2.6, h: 4.3, c: '#e6dccb', p: '#46474a' },
+      { t: 'pf', x: [1.7, 6.8], y: 7.0, w: 1.2, h: 2.4, c: '#ead9c6', p: '#6b4630' }],
+    balconi: [[0.3, 3.2, 7.0, 0.75], [5.4, 8.3, 7.0, 0.75]] },
+  { fonte: 'SV 7 e 14 Via Lelio Orsini, ott 2025', a: [126, 86.5], b: [126.5, 78.6], muro: '#e2cfa4',
+    apri: [{ t: 'porta', x: [7.1], y: 0, w: 1.2, h: 2.9, c: '#ecdfc0', p: '#4a4640' }, { t: 'garage', x: [3.6], y: 0, w: 1.6, h: 2.7, p: '#8b8a85' },
+      { t: 'f', x: [2.2, 5.8], y: 4.6, w: 0.9, h: 1.7, c: '#ecdfc0', p: '#40614c' }, { t: 'f', x: [2.2, 5.8], y: 7.8, w: 0.9, h: 1.6, c: '#ecdfc0', p: '#40614c' }] },
+  // Angolo nord-ovest fra Via Orsini e Via Museo (SV «17 Via Lelio Orsini» e «20 Via Museo», ott 2025)
+  { fonte: 'SV 20 Via Museo, ott 2025', a: [118.8, 116.1], b: [118.6, 119.9], muro: '#e1d4b4', cornici: [[4.6, 0.18, 0.12]],
+    apri: [{ t: 'porta', x: [1.7], y: 0, w: 1.7, h: 2.9, c: '#e9dfc4', p: '#8f9088' },
+      { t: 'pf', x: [1.7], y: 5.0, w: 1.2, h: 2.7, c: '#e9dfc4', p: '#40706a' }, { t: 'pf', x: [1.7], y: 10.0, w: 1.1, h: 2.2, c: '#e9dfc4', p: '#40706a' }],
+    balconi: [[0.4, 3.2, 5.0, 0.65], [0.6, 3.0, 10.0, 0.5]] },
+  // Via Museo, lato sud (SV «20 Via Museo», ott 2025): portale scolpito, il n. 19 ad arco col balcone fiorito, porte di legno,
+  // inferriata ad arco; più a ovest il garage marrone sotto le persiane
+  { fonte: 'SV 20 e 11 Via Museo, ott 2025', a: [157.1, 120.9], b: [134.5, 115.2], muro: '#e0cfa6', cornici: [[4.5, 0.2, 0.14]],
+    apri: [{ t: 'arco', x: [1.0], y: 1.6, w: 2.0, h: 2.6, c: '#e9ddbc', p: '#3a3c38' },
+      { t: 'arco', x: [7.8], y: 0, w: 1.3, h: 3.2, c: '#ecdfc0', p: '#6b4428' },
+      { t: 'porta', x: [13.4], y: 0, w: 1.8, h: 3.0, c: '#ecdfc0', p: '#6b4428' },
+      { t: 'arco', x: [17.6], y: 0, w: 1.7, h: 3.7, c: '#ecdfc0', p: '#6b4428' },
+      { t: 'arco', x: [20.6], y: 0, w: 2.0, h: 4.1, c: '#d9c493', p: '#4c3322' },
+      { t: 'pf', x: [13.0, 16.8], y: 5.0, w: 1.2, h: 2.4, c: '#ecdfc0', p: '#6b4630' }, { t: 'f', x: [4.2, 8.0, 21.0], y: 5.4, w: 1.0, h: 1.8, c: '#ecdfc0', p: '#6b4630' }],
+    balconi: [[11.4, 18.6, 5.0, 0.8]] },
+  { fonte: 'SV 20 Via Museo, ott 2025', a: [134.5, 115.2], b: [127.2, 114.1], muro: '#dfd1ac',
+    apri: [{ t: 'garage', x: [5.2], y: 0, w: 2.6, h: 3.1, p: '#6b3f30' }, { t: 'f', x: [2.2, 5.2], y: 5.4, w: 1.2, h: 2.2, c: '#e8ddbf', p: '#6b3a2c' }] },
+  // Via Museo, lato nord: il locale col portone murato (insegna «caffè», non riportata) e le persiane col balconcino
+  { fonte: 'SV 11 Via Museo, ott 2025', a: [145.3, 121.5], b: [157.4, 125.4], muro: '#e3d6b8', cornici: [[3.9, 0.2, 0.14]],
+    apri: [{ t: 'porta', x: [9.9], y: 0, w: 2.7, h: 3.3, c: '#cfc2a2', p: '#d9cbaa' }, { t: 'porta', x: [4.5], y: 0, w: 1.2, h: 2.7, c: '#ece1c4', p: '#5c4030' },
+      { t: 'pf', x: [10.4], y: 4.6, w: 1.3, h: 2.6, c: '#ece1c4', p: '#6b4630' }, { t: 'f', x: [4.5], y: 4.9, w: 1.0, h: 1.8, c: '#ece1c4', p: '#6b4630' }],
+    balconi: [[9.3, 11.6, 4.6, 0.3]] },
 ];
 
 /**
@@ -10337,13 +10414,17 @@ const Details = {
       const [a, b] = [F.a, F.b], L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
       const n = [t[1], -t[0]], M = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const street = (x) => Terrain.heightAt(a[0] + t[0] * x + n[0] * 1.4, a[1] + t[1] * x + n[1] * 1.4);
-      const g0 = street(L / 2), low = F.da ? g0 + F.da : Math.min(street(0.3), g0, street(L - 0.3)) - 0.8, top = g0 + F.alto;
+      const g0 = street(L / 2), low = F.da ? g0 + F.da : Math.min(street(0.3), g0, street(L - 0.3)) - 0.8;
+      // senza `alto`: il muro arriva alla gronda della casa dietro (CTR), letta tre volte lungo il fronte
+      const gronda = (k) => Buildings.roofs.find((r) => Plane.contains(r.pts, a[0] + t[0] * L * k - n[0] * 0.7, a[1] + t[1] * L * k - n[1] * 0.7))?.wall;
+      const hh = F.alto ?? [0.2, 0.5, 0.8].map(gronda).filter((v) => v !== undefined).sort((p, q) => p - q)[0] - g0;
+      const alto = Number.isFinite(hh) ? Math.max(hh, 4) : 9, top = g0 + alto;
       const far = wallFrame(Tiles.builderAt(...M, 'edifici'), M, n), f = wallFrame(this.near(M), M, n), X = (x) => x - L / 2;
       const hb = F.base ? g0 + F.base[0] : low;
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
       if (F.corpo) {   // il fronte è più alto della sagoma sotto: il corpo dietro, col suo tetto
-        const [d, roof] = F.corpo, y0 = F.da ? low : top - Math.min(F.alto - 2, 4);
+        const [d, roof] = F.corpo, y0 = F.da ? low : top - Math.min(alto - 2, 4);
         far.box(L, top - 0.2 - y0, d, C(F.muro), 0, y0, -d / 2);
         far.box(L, 0.25, d, C(roof), 0, top - 0.25, -d / 2);
       }
@@ -10352,6 +10433,7 @@ const Details = {
       for (const o of F.apri ?? []) {
         for (const x of o.x) {
           const u = X(x), w = o.w, h = o.h, y = o.y === 0 ? street(x) : g0 + o.y;
+          if (o.y && o.y + h > alto - 0.15) continue;
           const frame = o.c ? C(o.c) : null, fill = o.p ? C(o.p) : null;
           const arch = (r, hh, color, z, d = 0.06) => {   // sagoma ad arco alta hh, larga 2r
             const sh = new THREE.Shape();
@@ -10398,6 +10480,7 @@ const Details = {
       }
       for (const [x0, x1, y, d = 0.6] of F.balconi ?? []) {
         const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y;
+        if (y > alto - 1.2) continue;
         if (d > 0.2) {
           f.box(w, 0.14, d, C(stone), u, yy - 0.14, 0.08 + d / 2);
           for (let k = x0 + 0.2; k < x1 - 0.1; k += Math.max(1, w - 0.4)) f.box(0.16, 0.35, d * 0.6, C(stone), X(k), yy - 0.45, 0.08 + d * 0.3);   // mensole
