@@ -2527,11 +2527,14 @@ const Guida = {
     if (!this.ok) return pendioFondovico(n, s, 2.5 * smoothstep(0, 250, s) - rioneDrop(n, s).drop, e);   // senza la guida: come prima di N1
     const Tr = this.rimTrend(n), d0 = rioneDrop(n, 0).drop;
     let R = Math.min(-d0, Tr), W = Math.max(150, 11 * d0, 12.5 * (Tr - R));
-    // Blocco 4.3: lungo Via giudice Montea (dal Ponte Acquedotto verso il Bastione e la città, lato est e > 0)
-    // il profilo è in salita continua dal ponte (y ≈ -4,6 m a n = 287) verso il Bastione (y ≈ -2 m a n = 196) e Via Calderoni (y ≈ -0,5 m a n = 150).
-    if (n > 130 && (e === null || e > -10)) {
-      const wMontea = smoothstep(130, 160, n);
-      const rMontea = lerp(-0.5, -4.6, clamp((n - 150) / (287 - 150), 0, 1));
+    // lavoro-mappa (08/12/2026, segnalazione committente + 6 quote Google Earth 3D: 351 m al Belvedere -> 347 -> 342 -> 341 m al Ponte):
+    // dal Belvedere Sulla Gravina (n = 150) fino alla testata est del Ponte Acquedotto (n = 287) è una discesa continua e netta,
+    // senza il vecchio buco a n = 150 (wMontea partiva tardi a 130..160 creando una salita artificiale verso nord).
+    if (n > 124 && (e === null || e > -10)) {
+      const wMontea = smoothstep(124, 146, n);
+      const t = clamp((n - 150) / (287 - 150), 0, 1);
+      // discesa più decisa nel primo tratto (150 -> 225, da +1.8 a -3.6 m), poi dolce fino alla testata est del ponte (-4.6 m)
+      const rMontea = lerp(1.8, -4.6, Math.pow(t, 0.72));
       R = lerp(R, rMontea, wMontea);
       W = lerp(W, 95, wMontea);
     }
@@ -4702,6 +4705,8 @@ const Buildings = {
       const holes = rings.slice(1).map((r) => DATA.pairs(r)).filter((r) => r.length >= 3);
       const area = Math.abs(Plane.signedArea(outer));
       const [ce, cn] = Plane.centroid(outer);
+      // lavoro-mappa (08/12/2026, segnalazione committente + Google Earth 3D): la casetta OSM b44 davanti al Belvedere Sulla Gravina non esiste
+      if (kind === 0 && Math.hypot(ce - 2.1, cn - 163.2) < 4) return;
       const seed = hash2(index, 1092);
       const tb = Tiles.builderAt(ce, cn, 'edifici');
       let gMin = Infinity, gMax = -Infinity;
@@ -13306,6 +13311,48 @@ const Details = {
         const fe = ce + u[0] * s + v[0] * (W / 2 + 0.04), fn = cn + u[1] * s + v[1] * (W / 2 + 0.04);
         if (h > 5) nb.box(fe, fn, top - 2.1, 0.95, 1.35, 0.12, u, winCol);
         nb.box(fe, fn, g + 1.0, 0.95, 1.3, 0.12, u, winCol);
+      }
+    }
+
+    // 6. scarpata verde, cipressi e terrazzamenti sotto la passeggiata dal Belvedere Sulla Gravina al Ponte Acquedotto
+    // (lavoro-mappa, 08/12/2026, Google Earth 3D: tappeto verde fitto sotto il Belvedere, cipressi e muretti verso il Ponte)
+    const cypressCol = [C('#2b3f24'), C('#334a2a'), C('#273920')], dryWall = [C('#c4b89c'), C('#b6a98d')];
+    const rndB = rng(2871);
+    const ciglioE = (n) => lerp(-2, 24, clamp((n - 145) / (285 - 145), 0, 1));
+    let bi = 0;
+    for (let n = 138; n <= 280; n += 4.6) {
+      const eRim = ciglioE(n);
+      for (let d = 5.5; d <= 44; d += 5.0) {
+        const pe = eRim - d + (rndB() - 0.5) * 3.0, pn = n + (rndB() - 0.5) * 3.0;
+        const dense = pn < 210 ? 0.62 : 0.34;
+        if (rndB() > dense || !this.free(pe, pn, 2.2)) continue;
+        const g = Terrain.heightAt(pe, pn);
+        // resta sempre sul pendio sotto la passeggiata e ben sotto la linea d'occhio Cattedrale-Ponte
+        if (g > -6.5 || g < -35) continue;
+        const near = Tiles.builderAt(pe, pn, 'alberi'), rot = rndB() * TAU;
+        if (pn >= 202 && rndB() < 0.45) {
+          // cipressi snelli verde scuro sul pendio verso il Ponte Acquedotto (ben visibili su Earth)
+          const ch = 4.2 + rndB() * 2.6;
+          Tiles.put(near, S.trunk, bark, pe, g - 0.2, pn, 0.65, 1.2, 0.65, rot);
+          Tiles.put(near, S.cypress ?? S.round, cypressCol[bi % 3], pe, g + ch * 0.48, pn, 1.05, ch, 1.05, rot);
+          if (bi++ % 2 === 0) Tiles.put(Tiles.builderAt(pe, pn, 'alberiLontani'), S.cypress ?? S.round, cypressCol[bi % 3], pe, g + ch * 0.48, pn, 1.05, ch, 1.05, rot);
+        } else {
+          // macchia mediterranea e alberi fitti sotto il Belvedere Sulla Gravina
+          const s = 0.72 + rndB() * 0.5;
+          Tiles.put(near, S.trunk, bark, pe, g - 0.2, pn, 0.95, 1.8 * s, 0.95, rot);
+          Tiles.put(near, S.round, green[bi % 4], pe, g + 2.1 * s, pn, 2.9 * s, 1.7 * s, 2.7 * s, rot);
+          if (bi++ % 2 === 0) Tiles.put(Tiles.builderAt(pe, pn, 'alberiLontani'), S.round, green[bi % 4], pe, g + 2.1 * s, pn, 2.9 * s, 1.7 * s, 2.7 * s, rot);
+        }
+      }
+    }
+    // 3 filari di muretti a secco a terrazzamenti sul pendio centrale verso il Ponte (Earth: n = 222..262)
+    for (const [dOff, n0, n1] of [[18, 224, 260], [26, 226, 258], [34, 230, 256]]) {
+      for (let n = n0; n < n1; n += 3.2) {
+        const pe = ciglioE(n) - dOff, pn = n + 1.6;
+        if (!this.free(pe, pn, 1.5)) continue;
+        const g = Terrain.heightAt(pe, pn);
+        if (g > -9 || g < -34) continue;
+        this.near([pe, pn]).box(pe, pn, g - 0.6, 3.1, 1.25, 0.55, [0.18, 0.98], dryWall[Math.round(n) % 2]);
       }
     }
   },

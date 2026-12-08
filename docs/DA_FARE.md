@@ -21,8 +21,13 @@ b56, b59`) e tetto terracotta sul grande palazzo curvo coi cortili (`b52`, `[60.
 Poi (stesso giorno, Zona 3 · Rione Fondovito e falesia verso la gravina, Earth 3D su 5 quote e 2 viste): verificata la coerenza
 delle quote della falesia e di Piazzetta Fondovico; tetti in coppi sugli isolati con cortili del Fondovito (`b102, b142, b163,
 b177`, incluso il grande palazzo sopra gli orti); infittita la macchia mediterranea e gli alberi sulla scarpata ovest sotto le
-case del Fondovito e sul ciglio sopra San Michele delle Grotte (`Details.fondovico`, +0 draw call). Il lavoro continua a
-staffetta: `riferimenti/PROMPT_STAFFETTA_EARTH.md`.
+case del Fondovito e sul ciglio sopra San Michele delle Grotte (`Details.fondovico`, +0 draw call).
+Poi (stesso giorno, Belvedere Sulla Gravina → Ponte Acquedotto, segnalazione committente + 6 quote Google Earth 3D: 351 → 341 m):
+corretto `Guida.plateau` (eliminato il buco a n = 150 che creava una salita artificiale verso nord; ora è una discesa continua
+monotona da +1,89 m al Belvedere a −4,87 m alla testata est del Ponte Acquedotto); rimossa in `Buildings` la casetta inesistente
+`b44` (`[2.1, 163.2]`) davanti al Belvedere; aggiunti macchia mediterranea fitta, cipressi scuri e 3 filari di muretti a secco a
+terrazzamenti sulla scarpata verso il Ponte (`Details.dirupoCattedrale`). Il lavoro continua a staffetta:
+`riferimenti/PROMPT_STAFFETTA_EARTH.md`.
 
 Stato al 10 novembre 2026: blocco 4.13 unito su `main` (PR #41, 10/11/2026); **blocco 4.14 (rilievo delle vie, secondo lotto) sul branch `fase-4-14-vie`**, pull request in attesa del committente. Viste finora 20 vie; il resto del rilievo 4.12 è ancora `non verificato`: vedi le sezioni «Blocco 4.14» e «Blocco 4.13».
 Il **tetto dei triangoli**: su PC la vista «alta» fa 455 432 triangoli; sul telefono centro, scacchi, alta e salsa fanno da 274 000 a 282 000. Draw call massime 57 su PC e 37 sul telefono (limiti del blocco: 60 e 40), 60 fps su Mac M4 (58 in accelerata). Dettagli nelle sezioni «Blocco 4.11» e «Blocco 4.12». **Il rilievo delle vie del 4.12 è da rifare**: vedi la correzione in quella sezione.
