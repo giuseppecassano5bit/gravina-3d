@@ -191,6 +191,14 @@ I prompt delle chat e le foto di riferimento stanno in `riferimenti/`, nella car
   (`CONFIG.balloon`, sezione 8b) e non segue le vie; resta almeno 30 m sopra tetti, monumenti e
   terreno e dentro la zolla della città. Alla fine del giro si riparte con l'ultima auto dalla via
   percorribile più vicina al decollo.
+- **Ogni casa coi suoi dettagli veri (regola tassativa del committente, 08/12/2026)**: quando si rifà una zona non basta
+  regolare altezze e tetti. Per ogni edificio si guardano **Google Earth 3D** (forme, tetti, quote) **e Street View nel Chrome
+  vero** (facciate) e si modellano i suoi **dettagli caratteristici**: colore vero dell'intonaco, numero di piani e di file di
+  finestre con le loro misure (per esempio più piccole salendo), balconi e ringhiere, portali e portoni, porte laterali delle
+  chiese, logge e terrazze ad archi, cornicioni, marcapiani, lesene. Il **piano terra** si disegna com'è: portoni, garage,
+  vetrine e archi, **mai finestre dove non ci sono**. Niente generato a caso e niente muri ciechi per comodità: un muro resta
+  cieco solo se né Earth né Street View lo mostrano, e allora si scrive «non verificato» con la via e la data. Le fonti
+  (panorama di Street View con indirizzo e data, vista di Earth) si annotano nel commento della tabella e nel README.
 - Niente sulla carreggiata, nemmeno sui tratti a piedi: `npm run simula` deve dare
   `casesullastrada = 0` e `dettaglisullastrada` vuoto.
 - Il giro continua all'infinito senza vicoli ciechi: `TrackNetwork.validate()` e

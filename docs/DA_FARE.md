@@ -61,6 +61,11 @@ Prove: `simula` verde (0 problemi, 0 case e 0 dettagli sulla strada), `interazio
 «centro» 360 786 (368 940), draw call al massimo 57: il tetto dei 400 000 era già superato prima di questa zona.
 Da fare: il tetto del Museo su Earth ha più falde e un cortiletto (qui un solo tetto a coppi); fronti di Via Orsini e di Via D'Ales
 nord da contare su Earth; poi San Michele delle Grotte e Piazza Pellicciari.
+**Regola tassativa nuova (committente, 08/12/2026, in `CLAUDE.md`)**: ogni casa coi suoi dettagli veri, da Earth **e Street View**
+(colore, piani e finestre con le misure vere, balconi, portali, logge ad archi, piano terra con portoni e garage, mai finestre
+dove non ci sono). Da correggere per prime: palazzo rosso visto da Via Abbrazzo D'Ales (tre file di finestre decrescenti, niente
+finestre al piano terra), porta laterale del Purgatorio su Via Abbrazzo D'Ales, loggia ad archi vicino alla cupola del
+Purgatorio, facciate delle 276 case di Via Museo, Via Orsini e Via D'Ales (oggi cieche).
 Il lavoro continua a staffetta: `riferimenti/PROMPT_STAFFETTA_EARTH.md`.
 
 Stato al 10 novembre 2026: blocco 4.13 unito su `main` (PR #41, 10/11/2026); **blocco 4.14 (rilievo delle vie, secondo lotto) sul branch `fase-4-14-vie`**, pull request in attesa del committente. Viste finora 20 vie; il resto del rilievo 4.12 è ancora `non verificato`: vedi le sezioni «Blocco 4.14» e «Blocco 4.13».
