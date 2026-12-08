@@ -7,6 +7,10 @@ lanterna, fondato fino in fondo al salto; muraglioni del giardino; alberi nella 
 delle vie col terreno vicino al ciglio è corto (2,5 m: prima il vicolo v1329/v1330 riempiva il dirupo) e il fondo dei ruderi su un dislivello
 non si disegna più (il rudere OSM 81 copre tutta la conca). Da fare: impalcature sulla facciata nord della Cola Cola (viste su Earth, non
 modellate); controllare con altre foto le case della fila a n ≈ 40 nella conca.
+Poi (stesso giorno, Earth 3D da nord): conca più profonda (Via Piaggio a n ≈ 49: Earth −22, diorama −22,7); i ruderi OSM piccoli
+nella conca sono gusci di due piani senza tetto con le finestre vuote (`Buildings.gusci`); alberi fitti solo ai piedi della parete.
+Da fare: il pendio a ovest del giardino (Earth −23, diorama −17). Il lavoro continua a staffetta con Antigravity:
+`riferimenti/PROMPT_STAFFETTA_EARTH.md`.
 
 Stato al 10 novembre 2026: blocco 4.13 unito su `main` (PR #41, 10/11/2026); **blocco 4.14 (rilievo delle vie, secondo lotto) sul branch `fase-4-14-vie`**, pull request in attesa del committente. Viste finora 20 vie; il resto del rilievo 4.12 è ancora `non verificato`: vedi le sezioni «Blocco 4.14» e «Blocco 4.13».
 Il **tetto dei triangoli**: su PC la vista «alta» fa 455 432 triangoli; sul telefono centro, scacchi, alta e salsa fanno da 274 000 a 282 000. Draw call massime 57 su PC e 37 sul telefono (limiti del blocco: 60 e 40), 60 fps su Mac M4 (58 in accelerata). Dettagli nelle sezioni «Blocco 4.11» e «Blocco 4.12». **Il rilievo delle vie del 4.12 è da rifare**: vedi la correzione in quella sezione.

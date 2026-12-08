@@ -2601,7 +2601,7 @@ const DirupoCattedrale = {
   /** Il ciglio del salto, da ovest a est: la terrazza panoramica, la cappella, il fianco nord, le case a est. */
   CIGLIO: [[-80, 34.6], [-46, 36.6], [-31, 32.5], [-20, 31], [-10, 27.4], [-3, 21.8], [7, 20.7], [25, 20], [44, 19.6], [58, 23], [72, 30], [90, 41]],
   /** Profondità della conca (m sotto il ciglio) lungo l'est. */
-  DEPTH: [[-96, 0], [-80, 24], [-44, 21], [30, 20], [50, 15], [70, 7], [92, 0]],
+  DEPTH: [[-96, 0], [-80, 25], [-44, 23], [30, 22], [50, 16], [70, 7], [92, 0]],
   /** Il giardino murato del palazzo della Cola Cola, sul terrapieno (contorno dalla vista dall'alto). */
   GIARDINO: [[-75, 11.5], [-40, 15.4], [-36, 22], [-35.5, 36], [-76, 34]],
   GIARDINO_Y: -10,
@@ -2621,7 +2621,7 @@ const DirupoCattedrale = {
     const H = this.depthAt(e) * (1 - smoothstep(62, 86, n));
     if (H <= 0) return null;
     const d = q.d;
-    return { y: this.TOP - H * (0.64 * smoothstep(0, 4.5, d) + 0.36 * smoothstep(4.5, 30, d)), d, H };
+    return { y: this.TOP - H * (0.64 * smoothstep(0, 4.5, d) + 0.36 * smoothstep(4.5, 20, d)), d, H };
   },
   /** Vicino al ciglio (entro 12 m): qui il raccordo delle vie col terreno è corto, se no riempie il dirupo. */
   vicino(e, n) {
@@ -4590,6 +4590,7 @@ const Buildings = {
    */
   ruin(tb, outer, holes, hmax, index) {
     const rnd = rng(7000 + index), c = new THREE.Color();
+    const guscio = hmax >= 7;   // i gusci della conca sotto la Cattedrale: muri quasi interi, crollati solo qua e là
     const stone = ['#cdbf9e', '#c4b48f', '#d6c8a6', '#b9a885', '#d2c2a0', '#c9b896'].map((h) => new THREE.Color(h));
     const earth = new THREE.Color('#b8a07a'), rubble = new THREE.Color('#a38d68');
     const th = 0.5;
@@ -4604,12 +4605,18 @@ const Buildings = {
         const k = Math.max(1, Math.round(len / 1.4));
         for (let q = 0; q < k; q++) {
           const t = (q + 0.5) / k, v = valueNoise((along + t * len) * 0.28 + index * 7.1, index * 3.3) * 0.5 + 0.5;
-          if (v < 0.14) continue;                                                       // breccia: il muro è crollato
-          const h = v < 0.34 ? 0.18 + rnd() * 0.3 : Math.min(hmax, 0.55 + ((v - 0.34) / 0.66) * (hmax - 0.55) * (0.75 + rnd() * 0.35));
+          if (v < (guscio ? 0.06 : 0.14)) continue;                                    // breccia: il muro è crollato
+          const h = guscio ? (v < 0.16 ? 1.2 + rnd() * 1.5 : hmax * (0.72 + 0.28 * v) - rnd() * 0.6)
+            : v < 0.34 ? 0.18 + rnd() * 0.3 : Math.min(hmax, 0.55 + ((v - 0.34) / 0.66) * (hmax - 0.55) * (0.75 + rnd() * 0.35));
           const e = lerp(P[0], Q[0], t) + m[0] * th * 0.5, n = lerp(P[1], Q[1], t) + m[1] * th * 0.5;
           const y0 = Terrain.heightAt(e, n) - 0.4;
           const a = (rnd() - 0.5) * 0.08, uu = [u[0] * Math.cos(a) - u[1] * Math.sin(a), u[1] * Math.cos(a) + u[0] * Math.sin(a)];
-          tb.box(e, n, y0, len / k + 0.06, Math.max(h, 0.15) + 0.4, th * (0.9 + rnd() * 0.2), uu, c.copy(stone[Math.floor(rnd() * 6)]).multiplyScalar(0.94 + hash2(index, i + q) * 0.1).clone());
+          const col = c.copy(stone[Math.floor(rnd() * 6)]).multiplyScalar(0.94 + hash2(index, i + q) * 0.1).clone(), T = th * (0.9 + rnd() * 0.2);
+          if (guscio && q % 3 === 1 && h > 6) {
+            // la finestra vuota del primo piano (su Earth i gusci hanno le aperture senza infissi)
+            tb.box(e, n, y0, len / k + 0.06, 4.4, T, uu, col);
+            tb.box(e, n, y0 + 5.6, len / k + 0.06, h + 0.4 - 5.6, T, uu, col);
+          } else tb.box(e, n, y0, len / k + 0.06, Math.max(h, 0.15) + 0.4, T, uu, col);
         }
         along += len;
       }
@@ -4696,7 +4703,11 @@ const Buildings = {
 
       // Blocco N2b: i building=ruins OSM sul lato della città sono ruderi (h = altezza dei muri più alti rimasti in piedi)
       if (kind === 7) {
-        this.roofs.push({ pts: outer, top: gMax + Math.min(h, 2.5) + 0.5, rudere: true });
+        // lavoro-mappa (08/12/2026, Google Earth 3D da nord): nella conca sotto la Cattedrale i ruderi sono gusci di due piani
+        // senza tetto, coi muri in piedi fino a 7–8 m sopra il vicolo; il rudere 81, grande quanto la conca, resta basso
+        const guscio = area < 400 && DirupoCattedrale.floor(ce, cn)?.H > 8;
+        if (guscio) { h = Math.max(h, 7); (this.gusci ??= []).push(outer); }
+        this.roofs.push({ pts: outer, top: gMax + Math.min(h, guscio ? 7 : 2.5) + 0.5, rudere: true });
         this.ruin(tb, outer, holes, h, index);
         return;
       }
@@ -13193,7 +13204,9 @@ const Details = {
     const pts = [];
     for (let e = -30; e <= 52; e += 3.6) for (let n = 22; n <= 74; n += 3.6) {
       const pe = e + (rnd() - 0.5) * 2.4, pn = n + (rnd() - 0.5) * 2.4, f = D.floor(pe, pn);
-      if (f && f.d > 4.5 && f.H > 9 && rnd() < 0.62) pts.push([pe, pn]);
+      // su Earth il bosco fitto sta ai piedi della parete; più giù, tra i gusci delle case e il vicolo, solo qualche albero
+      const guscio = (Buildings.gusci ?? []).some((P) => [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => Plane.contains(P, pe + a, pn + b)));
+      if (f && f.d > 4.5 && f.H > 9 && !guscio && rnd() < (f.d < 13 ? 0.62 : 0.18)) pts.push([pe, pn]);
     }
     for (let k = 0; k < 14; k++) {
       const [a, b, c, d] = Plane.bbox(G), pe = lerp(a, b, rnd()), pn = lerp(c, d, rnd());
