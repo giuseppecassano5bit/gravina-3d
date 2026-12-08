@@ -2635,13 +2635,43 @@ const DirupoCattedrale = {
     for (const [de, dn] of [[0, 0], [pad, 0], [-pad, 0], [0, pad], [0, -pad]]) if (Plane.contains(this.GIARDINO, e + de, n + dn)) return true;
     return false;
   },
+  /**
+   * Pendio a ovest e a nord del giardino della Cola Cola (lavoro-mappa, 08/12/2026, 8 quote su Google Earth 3D):
+   * il vallone aperto scende subito fuori dal muraglione nord (-23 m a n=45, -27..-33 m a n=55..75) e precipita
+   * verso il Torrente Gravina a ovest (-38 m a e=-83, -44 m a e=-89), eliminando la gobba artificiale a e=-85.
+   */
+  valloneOvest(e, n) {
+    if (e < -108 || e > -24 || n < 24 || n > 126) return null;
+    // a nord del giardino (n > 34) oppure subito a ovest del muraglione ovest (e < -76, n > 24)
+    const wN = 1 - smoothstep(102, 124, n);
+    const wE = 1 - smoothstep(-44, -24, e);
+    const wS = e < -76 ? smoothstep(24, 38, n) : smoothstep(34, 43, n);
+    const wW = smoothstep(-108, -94, e);
+    const w = wS * wN * wE * wW;
+    if (w <= 0.001) return null;
+    const base = -21.5 - smoothstep(42, 66, n) * 9.5 + smoothstep(74, 110, n) * 5.5;
+    const westSlope = Math.max(0, -56 - e) * 0.45;
+    const target = Math.max(CONFIG.terrain.floorY + 1, base - westSlope);
+    return { y: target, w };
+  },
   /** Corregge un campione del terreno disegnato a mano (lato città). */
   adjust(e, n, r) {
-    if (r.side <= 0 || e < -96 || e > 100 || n < 8 || n > 90) return r;
+    if (r.side <= 0 || e < -108 || e > 100 || n < 8 || n > 126) return r;
     if (this.inGiardino(e, n)) return { y: this.GIARDINO_Y, zone: ZONE.SLOPE, rough: 0.12, side: 1 };
+    let y = r.y, zone = r.zone, rough = r.rough;
     const f = this.floor(e, n);
-    if (!f || f.y >= r.y) return r;
-    return { y: f.y, zone: f.d < 5 && f.H > 8 ? ZONE.WALL : ZONE.SLOPE, rough: f.d < 5 ? 1.1 : 0.55, side: 1 };
+    if (f && f.y < y) {
+      y = f.y;
+      zone = f.d < 5 && f.H > 8 ? ZONE.WALL : ZONE.SLOPE;
+      rough = f.d < 5 ? 1.1 : 0.55;
+    }
+    const v = this.valloneOvest(e, n);
+    if (v) {
+      const yv = lerp(y, Math.min(y, v.y), v.w);
+      if (yv < y) { y = yv; zone = ZONE.SLOPE; rough = 0.6; }
+    }
+    if (y === r.y) return r;
+    return { y, zone, rough, side: 1 };
   },
 };
 
@@ -13191,7 +13221,7 @@ const Details = {
       seg(A, B, 2.5, (e, n, L, u, out0, j) => {
         const out = ccw ? out0 : [-out0[0], -out0[1]];
         const go = Terrain.heightAt(e + out[0] * 1.8, n + out[1] * 1.8);
-        const lo = Math.min(go, D.GIARDINO_Y) - 0.6, hi = Math.max(D.GIARDINO_Y + 1.1, go + 0.9);
+        const lo = Math.min(go, D.GIARDINO_Y) - 2.5, hi = Math.max(D.GIARDINO_Y + 1.1, go + 0.9);
         const ce = e + out[0] * 0.5, cn = n + out[1] * 0.5;
         big(ce, cn).box(ce, cn, lo, L + 0.1, hi - lo, 1.2, u, j % 2 ? tufo[0] : tufo[2]);
         this.near([ce, cn]).box(ce, cn, hi, L + 0.15, 0.12, 1.4, u, tetto);
@@ -13207,6 +13237,11 @@ const Details = {
       // su Earth il bosco fitto sta ai piedi della parete; più giù, tra i gusci delle case e il vicolo, solo qualche albero
       const guscio = (Buildings.gusci ?? []).some((P) => [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => Plane.contains(P, pe + a, pn + b)));
       if (f && f.d > 4.5 && f.H > 9 && !guscio && rnd() < (f.d < 13 ? 0.62 : 0.18)) pts.push([pe, pn]);
+    }
+    // fascia cespugliosa/alberata del vallone a nord-ovest del giardino (Earth 3D, 08/12/2026)
+    for (let e = -76; e <= -46; e += 4.8) for (let n = 45; n <= 72; n += 4.8) {
+      const pe = e + (rnd() - 0.5) * 3.0, pn = n + (rnd() - 0.5) * 3.0;
+      if (rnd() < 0.55) pts.push([pe, pn]);
     }
     for (let k = 0; k < 14; k++) {
       const [a, b, c, d] = Plane.bbox(G), pe = lerp(a, b, rnd()), pn = lerp(c, d, rnd());
