@@ -464,6 +464,8 @@ commerciali e protette: il committente ha scelto musica ambient originale, gener
 
 ## Fatto finora
 
+09/12/2026: Via D'Ales nord-est rilevata (23 fronti, SV ago 2012 e giu 2022); restano 3 fronti e l'arco sulla via (`riferimenti/PROMPT_STAFFETTA_EARTH.md`, punto 10).
+
 | Fase | Contenuto | Stato |
 |---|---|---|
 | 1–2 | Documento di progetto, rete stradale, mezzo, incroci, camera, interfaccia | ✅ |
