@@ -1734,6 +1734,44 @@ const GEO = {
   sportland: {"recinto":[1416.7,-840.9,1477.5,-781.2,1485.8,-788.7,1496.0,-783.2,1505.8,-771.3,1540.2,-794.1,1508.9,-833.9,1476.2,-873.2,1470.9,-877.4,1467.4,-879.0,1463.5,-879.4,1460.7,-878.7],"campi":[[2,1526.4,-785.8,1506.7,-808.4,1517.5,-817.9,1537.3,-795.3],[1,1423.3,-842.0,1436.2,-827.1,1462.0,-849.5,1449.1,-864.4],[1,1440.1,-827.2,1451.9,-813.6,1475.6,-834.0,1463.7,-847.7],[1,1452.7,-812.4,1464.6,-798.7,1488.2,-819.2,1476.4,-832.8]]},
 };
 /* @@DATI-GEO-FINE@@ */
+/* @@CTR-INIZIO@@ generato da tools/ctr_puglia.py: non modificare a mano.
+ * Regione Puglia, SIT Puglia, CTR 1:5000 (2006), fogli 454132 e 454143: [e, n, altezza del cornicione sopra
+ * il piede più alto, quota della gronda − 355], per le sagome di GEO.buildings del centro storico. */
+const CTR_ALTEZZE = [
+[81.0,337.6,4.3,1.5],[47.1,296.1,2.5,-10.1],[52.0,284.3,8.1,6.5],[86.4,284.1,8.8,14.4],[91.6,292.4,10.1,18.4],[107.3,268.3,8.4,15.3],[125.3,253.2,13.5,20.1],[52.4,261.1,13.6,11.7],
+[-81.3,278.7,4.6,-10.4],[-102.7,308.1,4.8,1.9],[-146.8,163.2,4.8,-7.2],[50.6,226.0,9.5,8.9],[93.5,230.1,5.6,8.6],[109.2,227.6,6.5,13.6],[47.9,201.1,9.6,7.3],[45.3,179.2,7.2,8.1],
+[44.3,191.0,8.0,8.3],[59.6,187.4,15.9,15.6],[119.7,170.9,8.3,13.1],[87.7,133.6,12.9,12.5],[59.3,149.6,9.7,7.4],[-4.2,145.5,7.1,2.7],[0.7,115.1,6.4,-8.4],[11.8,97.4,7.3,-6.3],
+[36.8,96.1,18.7,9.1],[60.7,113.5,10.0,7.8],[25.5,105.4,4.5,-5.7],[23.5,120.9,8.1,5.9],[113.5,84.8,10.0,8.8],[33.6,87.5,8.1,-0.5],[40.5,77.1,8.1,-6.5],[45.6,82.1,9.2,-1.8],
+[60.2,61.9,7.2,-3.1],[98.9,56.7,3.4,-6.2],[84.6,69.2,14.5,5.1],[97.7,73.5,11.9,8.0],[128.5,58.8,5.0,2.0],[95.4,45.7,3.5,-7.6],[126.8,42.2,5.7,2.2],[116.4,29.9,14.3,11.1],
+[91.3,35.7,11.7,-0.7],[5.7,86.3,7.6,-6.1],[-79.1,-44.0,8.5,-1.4],[-12.8,-44.3,11.0,8.4],[5.5,-35.3,7.5,4.9],[-28.2,-32.4,11.4,7.7],[-7.5,-32.9,10.9,8.5],[0.8,-30.9,10.9,8.5],
+[-5.3,-24.0,15.5,13.0],[-27.4,-21.5,15.4,12.5],[-34.6,-26.6,12.0,9.5],[-52.7,-30.7,13.1,10.5],[-65.0,-11.2,11.1,6.9],[-54.6,-7.2,9.6,7.0],[-34.6,3.6,11.3,8.5],[49.1,12.7,15.7,13.1],
+[59.4,5.0,14.9,12.1],[104.2,12.3,17.1,14.2],[87.9,15.0,15.3,12.5],[131.6,8.7,15.5,12.1],[85.2,-0.6,19.4,16.5],[76.5,1.8,16.7,13.9],[93.4,-35.1,12.4,10.0],[106.0,-24.8,19.1,15.8],
+[36.0,-34.9,8.4,6.0],[69.6,-38.0,9.8,7.1],[24.2,-36.9,8.2,5.7],[62.5,-47.2,10.0,-2.6],[110.6,-43.0,12.9,8.8],[118.3,-67.2,18.3,13.4],[108.3,-74.8,14.5,9.7],[122.5,-82.9,12.8,7.9],
+[104.3,-84.1,14.8,9.6],[88.5,-91.1,11.7,6.3],[52.2,-74.3,3.0,-7.0],[50.5,-67.5,7.3,-7.2],[-10.0,-66.3,4.8,-4.3],[-31.0,-74.5,4.2,3.4],[-64.7,-61.3,3.5,-1.8],[-56.1,-62.4,6.1,0.8],
+[-16.4,-77.3,6.4,-8.8],[-4.8,-89.0,3.9,-12.8],[-27.7,-102.3,4.9,-16.9],[-46.8,-104.9,3.3,-20.0],[-36.0,-95.9,2.5,-16.5],[-56.2,-119.4,2.8,-26.5],[-7.3,-113.2,3.3,-23.1],[17.9,-95.5,9.9,-12.2],
+[18.3,-96.0,4.8,-14.4],[43.2,-109.9,5.4,-7.1],[102.6,-99.5,16.7,11.7],[102.0,-93.0,13.3,8.1],[128.7,-98.8,16.7,11.5],[108.5,-101.8,4.5,-0.5],[117.6,-102.6,12.8,7.8],[86.9,-112.4,10.6,5.3],
+[67.7,-130.2,12.2,6.1],[19.4,-126.5,9.4,-14.4],[28.1,-143.5,2.9,-10.1],[34.0,-137.5,4.6,-9.1],[58.1,-142.6,4.1,-4.0],[56.7,-147.7,11.1,5.2],[-8.1,-149.4,7.9,-11.4],[215.6,-161.4,20.1,17.1],
+[255.9,-162.3,12.1,9.4],[159.3,-137.2,4.7,1.0],[257.0,-145.1,15.9,14.5],[165.7,-116.5,13.9,11.0],[142.0,-101.4,18.9,14.9],[134.9,-97.9,14.4,9.5],[166.6,-100.6,12.9,8.9],[180.7,-102.1,12.7,10.4],
+[186.0,-108.5,6.1,4.1],[173.4,-84.5,12.6,10.0],[192.9,-78.8,14.2,12.3],[205.7,-77.6,9.7,8.4],[152.3,-61.5,11.8,9.3],[134.8,-66.6,17.1,12.0],[175.3,-64.2,13.0,10.5],[181.3,-49.1,11.4,9.0],
+[207.3,-54.7,14.4,13.1],[198.2,-57.2,2.5,0.2],[201.5,-67.0,12.7,11.4],[178.6,-75.4,12.2,9.8],[196.8,-72.5,10.6,9.2],[222.2,-70.3,14.8,13.3],[238.6,-62.4,7.8,7.5],[216.1,-61.8,4.8,3.6],
+[216.2,-54.6,10.6,10.1],[269.6,-68.4,9.4,9.2],[256.7,-81.6,5.1,4.2],[263.7,-80.8,20.6,19.9],[243.1,-85.3,7.9,7.0],[221.5,-90.0,15.7,14.3],[328.4,-78.3,3.9,4.7],[295.6,-65.3,21.1,21.1],
+[302.0,-53.2,17.9,17.7],[318.7,-54.5,16.2,17.0],[306.9,-57.2,19.7,20.3],[309.5,-62.7,17.3,17.9],[328.1,-51.5,17.0,18.0],[318.5,-145.0,7.7,7.5],[295.4,59.0,8.0,11.1],[289.4,53.7,12.7,15.2],
+[295.3,31.1,15.7,17.1],[289.4,21.0,16.7,16.7],[302.8,18.2,15.3,15.3],[328.1,-33.5,12.8,12.5],[321.6,-45.5,17.4,18.3],[307.0,-39.5,9.5,8.9],[316.8,-24.4,14.3,13.7],[306.1,-23.4,15.4,15.1],
+[276.5,-36.3,16.1,15.3],[254.5,-31.9,9.3,8.5],[250.6,-40.3,3.1,2.2],[231.2,-40.9,8.2,7.6],[212.0,-32.7,11.8,9.3],[201.9,-27.6,13.3,10.6],[179.7,-23.1,8.3,5.7],[186.2,-28.2,11.7,9.7],
+[206.5,-34.4,13.2,10.4],[202.4,-39.1,17.1,14.3],[199.1,-42.4,14.3,11.8],[190.9,-47.2,19.5,16.9],[184.2,-45.6,14.6,12.2],[185.4,-36.8,14.4,12.4],[171.3,-41.8,11.6,9.4],[155.3,-32.8,12.7,9.5],
+[160.4,-18.9,13.1,9.5],[170.4,-21.1,10.9,7.7],[183.5,-9.4,14.2,12.7],[199.2,1.5,14.7,12.7],[185.2,4.2,10.9,13.4],[162.9,-4.7,19.1,15.5],[170.6,-7.1,18.6,15.1],[148.5,22.0,8.5,9.0],
+[168.2,39.0,8.5,11.1],[182.1,32.2,11.2,11.9],[195.7,27.0,12.9,10.9],[205.7,30.8,13.8,14.0],[205.0,20.0,9.7,9.3],[197.6,15.9,14.6,12.6],[197.3,10.0,14.2,12.2],[207.6,11.4,9.4,9.1],
+[224.0,9.4,14.4,12.5],[214.3,8.8,13.4,11.6],[218.9,13.2,14.3,12.4],[213.1,15.3,10.8,10.5],[224.5,16.9,9.7,10.0],[230.1,14.8,10.0,8.1],[239.5,17.7,9.8,9.6],[283.5,14.2,14.1,13.8],
+[259.1,23.1,12.1,12.0],[275.7,19.6,15.0,14.7],[282.6,24.0,15.1,16.5],[268.9,31.5,11.1,12.2],[235.2,30.4,13.2,13.6],[218.4,19.7,10.7,11.0],[217.3,29.8,12.9,13.3],[210.6,29.2,12.9,13.1],
+[212.0,44.5,9.8,10.0],[231.6,45.8,11.9,13.0],[238.1,38.9,12.5,12.9],[258.6,33.5,11.0,13.5],[279.0,32.8,14.5,15.9],[285.2,38.0,15.1,16.6],[260.3,45.0,9.4,11.9],[277.8,49.5,11.8,14.0],
+[240.4,52.8,11.8,13.0],[247.2,50.2,12.3,13.5],[227.5,48.2,10.1,11.2],[212.7,49.9,14.3,14.4],[219.1,56.6,11.1,12.4],[204.7,56.2,11.1,10.8],[203.5,47.5,13.0,13.2],[205.1,41.4,12.8,13.0],
+[209.2,37.8,15.3,15.4],[168.7,67.3,8.9,5.7],[192.4,79.2,10.6,11.9],[165.3,97.1,8.6,11.6],[288.6,89.5,7.6,14.9],[248.1,80.1,11.7,18.8],[217.1,75.2,13.3,14.6],[280.8,70.5,16.2,19.3],
+[304.5,71.9,12.3,16.6],[292.1,66.6,13.2,16.3],[305.3,118.4,12.1,17.0],[313.7,141.9,10.6,17.1],[256.3,165.2,14.5,18.7],[270.3,138.5,7.2,15.4],[149.3,134.4,12.1,13.5],[165.8,173.8,6.2,10.5],
+[144.0,172.3,7.7,12.7],[282.0,187.6,9.8,16.2],[273.9,201.7,11.4,16.1],[293.9,220.2,11.5,18.0],[201.6,208.4,8.3,17.5],[136.7,214.7,15.6,20.2],[147.8,270.5,10.9,18.0],[201.0,252.5,11.4,20.0],
+[230.6,270.9,11.7,21.2],[216.8,228.4,15.2,23.7],[327.1,225.8,6.9,15.8],[278.5,334.0,11.7,21.6],[241.6,332.2,4.7,14.1],[211.3,312.7,10.3,19.7],[279.5,286.4,14.2,23.8],[245.7,293.0,14.3,23.7],
+[149.6,291.8,8.0,15.4],[243.6,338.1,4.3,13.6],[240.8,-3.9,14.6,14.1],[263.8,-9.7,26.1,25.6]
+];
+/* @@CTR-FINE@@ */
 
 /**
  * Lettore dei dati compatti di GEO: interi con segno, 5 bit per carattere più un bit di
@@ -4719,7 +4757,13 @@ const Buildings = {
       const height = this.height(kind, h, area, ce, cn, seed, name);
       // blocco N3: le chiese con la facciata rifatta dalle foto hanno i muri alti come nella foto, sopra la strada
       const facade = kind === 1 ? FACCIATE.of(outer, name) : null;
-      const top = facade ? FACCIATE.street(facade) + facade.alto : gMax + height;
+      // lavoro-mappa (08/12/2026, Google Earth 3D zenitale e da sud): quota del cornicione (quota Earth − 355) e tetto
+      // degli edifici misurati su Earth; corpo unico, senza le unità coi tetti a caso
+      const earthEd = EARTH_EDIFICI.find((x) => Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r) ?? null;
+      // e nelle zone già rifatte l'altezza del cornicione dalla CTR della Regione Puglia (gronda − piede, tools/ctr_puglia.py)
+      const ctr = kind !== 1 && CTR_ZONE.some(([e0, n0, e1, n1]) => ce > e0 && ce < e1 && cn > n0 && cn < n1)
+        ? CTR_ALTEZZE.find((r) => Math.abs(r[0] - ce) < 0.15 && Math.abs(r[1] - cn) < 0.15) : null;
+      const top = facade ? FACCIATE.street(facade) + facade.alto : earthEd?.top ? Math.max(earthEd.top, gMax + 3) : ctr ? gMax + ctr[2] : gMax + height;
       if (facade) facade.top = top;
       tops.set(name ?? `#${index}`, { top, at: [ce, cn] });
 
@@ -4731,6 +4775,11 @@ const Buildings = {
       }
       if (name === 'Chiesa Rupestre Madonna della Stella') {
         this.stellaChurch(tb, outer, base, roofTiles[1]);
+        return;
+      }
+
+      if (name === 'Santa Maria del Suffragio') {   // lavoro-mappa: il Purgatorio con navata, transetto e cupola (Earth 3D)
+        tops.set(name, { top: this.purgatorioVolume(tb, outer, base, gMax, stone, index), at: [ce, cn] });
         return;
       }
 
@@ -4775,20 +4824,21 @@ const Buildings = {
         [25.5, 105.4, 6, 'falda'],      // b53: casetta nord di Via Piaggio, tetto a falde
       ].find(([xe, xn, rr]) => Math.hypot(ce - xe, cn - xn) < rr)?.[3] ?? null;
       const steep = kind === 0 && !holes.length && rect.fill > 0.7;
-      const strips = earthRoof === 'falda' ? null
+      const strips = earthRoof === 'falda' || earthEd ? null
         : steep && gMax - gMin > 1.2 && this.inRioni(ce, cn) ? this.stepStrips(outer, ce, cn, height)
         : steep && gMax - gMin > 2.5 ? this.stepStrips(outer, ce, cn, height, this.downhill(outer, outer.map(([e, n]) => Terrain.heightAt(e, n))), gMax - gMin) : null;
-      const tiled = earthRoof === 'falda' ? !strips && !holes.length
+      const tiled = earthEd ? earthEd.tetto === 'coppi' && !holes.length
+        : earthRoof === 'falda' ? !strips && !holes.length
         : !strips && ((kind === 1 && !holes.length && facade?.tetto !== 'piano') || (rural && !holes.length) || (SCUOLE[name]?.tetto === 'coppi') || (kind === 0 && !holes.length && rect.fill > 0.86 && area < 280 && seed < (old ? 0.3 : 0.15)));
-      const roof = earthRoof && earthRoof.startsWith('#') ? new THREE.Color(earthRoof) : hut ? new THREE.Color('#a39b8c') : tiled ? roofTiles[Math.floor(seed * 13) % 4] : roofFlat[Math.floor(seed * 11) % 4];
-      const rise = tiled ? facade?.falda ?? Math.min(rural ? 2.4 : 4.5, rect.hw * (kind === 1 ? 0.7 : rural ? 0.45 : 0.55)) : 0;
+      const roof = earthEd?.colore ? new THREE.Color(earthEd.colore) : earthRoof && earthRoof.startsWith('#') ? new THREE.Color(earthRoof) : hut ? new THREE.Color('#a39b8c') : tiled ? roofTiles[Math.floor(seed * 13) % 4] : roofFlat[Math.floor(seed * 11) % 4];
+      const rise = tiled ? earthEd?.falda ?? facade?.falda ?? Math.min(rural ? 2.4 : 4.5, rect.hw * (kind === 1 ? 0.7 : rural ? 0.45 : 0.55)) : 0;
       /** Quota del tetto nel punto (e, n): con i gradoni dipende dalla striscia. */
       const topAt = (e, n) => (strips ? strips.at(e, n) : top);
 
       // Suddivisione degli isolati in unità indipendenti con intonaci e tetti differenziati
       const S = ([e, n]) => (e - rect.c[0]) * rect.u[0] + (n - rect.c[1]) * rect.u[1];
       const s0 = Math.min(...outer.map(S)), s1 = Math.max(...outer.map(S)), span = s1 - s0;
-      const canSplit = span > 12 && !holes.length && kind !== 1 && !strips && !SCUOLE[name]?.cortile && !SCUOLE[name]?.unico;   // blocco 4.10/4.11: Scacchi e Benedetto XIII sono corpi unici
+      const canSplit = span > 12 && !holes.length && kind !== 1 && !strips && !earthEd && !SCUOLE[name]?.cortile && !SCUOLE[name]?.unico;   // blocco 4.10/4.11: Scacchi e Benedetto XIII sono corpi unici
       const K = canSplit ? Math.max(2, Math.round(span / 8.5)) : 1;
       let pieces = strips ? strips.list : null;
       if (!pieces) {
@@ -4852,12 +4902,14 @@ const Buildings = {
       // carreggiata (altrimenti è una finestra); sotto un piano terra molto rialzato, una porta a filo strada.
       if (kind === 3 || height < 3.5) return;
       const ccw = Plane.signedArea(outer) > 0, H = CONFIG.buildings.floorHeight;
+      const earthFronti = EARTH_FACCIATE.filter((f) => f.edifici.some(([x, y]) => Math.hypot(ce - x, cn - y) < 0.3));
       for (let i = 0; i < outer.length; i++) {
         const [e0, n0] = outer[i], [e1, n1] = outer[(i + 1) % outer.length];
         const len = Math.hypot(e1 - e0, n1 - n0);
         if (len < 3) continue;
         let ox = (n1 - n0) / len, on = -(e1 - e0) / len;          // normale verso l'esterno
         if (!ccw) { ox = -ox; on = -on; }
+        if (earthFronti.some((f) => ox * f.verso[0] + on * f.verso[1] > 0.8)) continue;   // lavoro-mappa: fronte contato su Earth
         const cols = Math.floor((len - 1) / (kind === 1 ? 5 : 3.1)), yaw = Math.atan2(ox, -on);
         // Balconi (blocco N1): circa una finestra alta su otto diventa una porta-finestra col balcone; ogni
         // tanto un balcone lungo su due finestre, coi vasi. Solo dove sotto il balcone resta l'altezza del mezzo.
@@ -4917,6 +4969,7 @@ const Buildings = {
       }
     });
 
+    this.earthFacciate(windows);
     this.windowList = windows.slice(0, CONFIG.buildings.maxWindows);
     return { tops, windowCount: this.windowList.length };
   },
@@ -4951,6 +5004,123 @@ const Buildings = {
         tb.quad(p0, p1, q1, q0, wallColor);
       }
     }
+  },
+
+  /**
+   * Aperture dei fronti contati su Google Earth (EARTH_FACCIATE): per ogni apertura cerca, fra i lati delle sagome del fronte
+   * rivolti nel verso giusto, quello che contiene la sua coordinata, e posa finestra, porta-finestra col balcone, porta o
+   * portone ad arco alla quota indicata sopra la strada davanti.
+   */
+  earthFacciate(windows) {
+    for (const F of EARTH_FACCIATE) {
+      const lati = [];
+      for (const [kind, , , rings] of GEO.buildings) {
+        if (kind === 7) continue;
+        const outer = DATA.pairs(rings[0]), [ce, cn] = Plane.centroid(outer);
+        if (!F.edifici.some(([x, y]) => Math.hypot(ce - x, cn - y) < 0.3)) continue;
+        const ccw = Plane.signedArea(outer) > 0;
+        for (let i = 0; i < outer.length; i++) {
+          const P = outer[i], Q = outer[(i + 1) % outer.length], len = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+          if (len < 1) continue;
+          let ox = (Q[1] - P[1]) / len, on = -(Q[0] - P[0]) / len;
+          if (!ccw) { ox = -ox; on = -on; }
+          if (ox * F.verso[0] + on * F.verso[1] > 0.8) lati.push({ P, Q, ox, on });
+        }
+      }
+      const ax = Math.abs(F.verso[1]) > Math.abs(F.verso[0]) ? 0 : 1;   // fronte verso nord o sud: coordinata e
+      const at = (s) => {
+        for (const L of lati) {
+          const a = L.P[ax], b = L.Q[ax];
+          if (s < Math.min(a, b) - 0.05 || s > Math.max(a, b) + 0.05) continue;
+          const t = (s - a) / (b - a || 1), e = lerp(L.P[0], L.Q[0], t) + L.ox * 0.05, n = lerp(L.P[1], L.Q[1], t) + L.on * 0.05;
+          return { e, n, ox: L.ox, on: L.on, yaw: Math.atan2(L.ox, -L.on), street: Terrain.heightAt(e + L.ox * 1.6, n + L.on * 1.6) };
+        }
+        return null;
+      };
+      const put = (s, y, tipo) => {
+        const p = at(s);
+        if (!p) return;
+        if (tipo === 'porta' || tipo === 'arco') { windows.push({ e: p.e, n: p.n, y: p.street + 1.15, yaw: p.yaw, door: true, c: tipo === 'arco' ? 0 : 0.1 }); return; }
+        const w = { e: p.e, n: p.n, y: p.street + y, yaw: p.yaw, door: false, c: F.c, tall: tipo === 'alta' };
+        windows.push(w);
+        return { p, w };
+      };
+      (F.file ?? []).forEach((y, f) => {
+        for (const s of F.colonne ?? []) {
+          const bal = (F.balconi ?? []).some(([bs, bf]) => Math.abs(bs - s) < 0.1 && bf === f);
+          const r = put(s, y, bal || (F.alte ?? []).includes(f) ? 'alta' : 'finestra');
+          if (r && bal) this.balconyList.push({ e: r.p.e, n: r.p.n, ox: r.p.ox, on: r.p.on, y: r.w.y - 1.2, w: 1.5, pots: 1, wins: [r.w] });
+        }
+      });
+      for (const [s, y, tipo] of F.aperture ?? []) put(s, y, tipo);
+      for (const s of F.porte ?? []) put(s, 0, 'porta');
+      for (const s of F.portoni ?? []) put(s, 0, 'arco');
+    }
+  },
+
+  /**
+   * CHIESA DEL PURGATORIO (Santa Maria del Suffragio, 1649) · lavoro-mappa, 08/12/2026, Google Earth 3D zenitale
+   * (@40.817444,16.414909) e da sud. La sagoma OSM coincide con quella di Earth: facciata a sud sulla piazza (352 m),
+   * navata larga 11 m coperta a capanna bassa (cornicione a 366 m, colmo a 367 m), fianchi più bassi, e in fondo a nord
+   * il tiburio con la cupola a otto spicchi grigia (imposta a 369 m, larga circa 11 m, centro [127.7, 15.7]) e la lanterna
+   * (cima a 379 m). Quote del diorama = quota Earth − 355. Restituisce la quota del cornicione della navata.
+   */
+  purgatorioVolume(tb, outer, base, G, stone, index = 117) {
+    // altezze sopra la piazza dalla CTR (piede 351,5 m; gronde: fianchi 360,6, facciata 364,7 e timpano 368,5, transetto 367,1,
+    // campaniletto 372,4, cima della cupola 377,5), misurate dal sagrato del diorama
+    const g0 = Terrain.heightAt(127, -7.5);
+    const yA = g0 + 9.1, yN = g0 + 13.2, ridge = g0 + 16.2, yB = g0 + 15.6, yD1 = g0 + 18.3;
+    const roofC = new THREE.Color('#9a907e'), dome = new THREE.Color('#6c7076'), light = new THREE.Color('#e4dccb');
+    const hole = new THREE.Color(PALETTE.cave), iron = new THREE.Color('#2b2723');
+    const front = Plane.clipHalfPlane(outer, ([, n]) => 10.3 - n), back = Plane.clipHalfPlane(outer, ([, n]) => n - 10.3);
+    const nave = Plane.clipHalfPlane(Plane.clipHalfPlane(front, ([e]) => e - 122.3), ([e]) => 133.4 - e);
+    this.prism(tb, front, [], base, yA, stone, roofC, 0.5, index, SURF.PLAIN);                 // fianchi e cappelle
+    this.prism(tb, nave, [], base, yN, stone, stone, 0.5, index, SURF.PLAIN);                  // navata
+    this.gableOnFootprint(tb, nave, { c: [127.85, 1.7], v: [1, 0], hw: 5.55 }, yN, ridge - yN, roofC, stone);
+    this.prism(tb, back, [], base, yB, stone, roofC, 0.5, index, SURF.PLAIN);                  // transetto sotto la cupola
+    // campaniletto quadrato all'angolo nord-ovest del transetto (Earth zenitale; gronda CTR a 372,4 m)
+    this.prism(tb, [[117.9, 10.4], [121.3, 10.4], [121.3, 13.8], [117.9, 13.8]], [], base, g0 + 20.9, stone, roofC, 0.5, index, SURF.PLAIN);
+    const capT = new THREE.ConeGeometry(2.45, 1.3, 4, 1); capT.rotateY(Math.PI / 4); capT.translate(119.6, g0 + 21.55, -12.1); tb.addGeometry(capT, roofC);
+    for (const [dx, dn] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {   // celle delle campane
+      const w = new THREE.BoxGeometry(dx ? 0.1 : 1.0, 1.6, dn ? 0.1 : 1.0); w.translate(119.6 + dx * 1.73, g0 + 18.6, -(12.1 + dn * 1.73)); tb.addGeometry(w, hole);
+    }
+    this.roofs.push({ pts: front, top: ridge + 0.5, wall: yN });
+    // oculo in alto al centro della facciata, sopra il finestrone (Earth da sud)
+    const oc = new THREE.CircleGeometry(0.75, 10); oc.translate(126.8, g0 + 12.3, 6.62 + 0.08); tb.addGeometry(oc, hole);
+    const ocR = new THREE.RingGeometry(0.75, 1.0, 10); ocR.translate(126.8, g0 + 12.3, 6.62 + 0.07); tb.addGeometry(ocR, light);
+    // tiburio ottagonale, cupola a spicchi coi costoloni chiari, lanterna e croce
+    const ce = 127.6, cn = 15.9, A = 4.9;
+    const oct = (ap) => Array.from({ length: 8 }, (_, k) => {
+      const a = Math.PI / 8 + (k * Math.PI) / 4, r = ap / Math.cos(Math.PI / 8);
+      return [ce + Math.cos(a) * r, cn + Math.sin(a) * r];
+    });
+    this.prism(tb, oct(A), [], yB - 0.4, yD1, light, light, 0.5, index, SURF.PLAIN);
+    this.prism(tb, oct(A + 0.3), [], yD1, yD1 + 0.4, stone, stone, 0.5, index, SURF.PLAIN);   // cornicione del tiburio
+    for (let k = 0; k < 8; k++) {                                                              // finestrelle del tiburio
+      const a = (k * Math.PI) / 4, f = new THREE.BoxGeometry(0.1, 1.4, 0.9);
+      f.translate(0, yB + 1.3, 0); f.translate(A + 0.03, 0, 0); f.rotateY(-a); f.translate(ce, 0, -cn);
+      tb.addGeometry(f, hole);
+    }
+    const R = (A * 0.98) / Math.cos(Math.PI / 8), y0 = yD1 + 0.4;
+    const prof = [[0, 0], [R, 0], [R * 0.97, 1.8], [R * 0.86, 3.7], [R * 0.64, 5.3], [R * 0.34, 6.5], [0.85, 6.9], [0, 6.92]];
+    const cup = new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 8, Math.PI / 8 + Math.PI / 2);
+    cup.translate(ce, y0, -cn); tb.addGeometry(cup, dome);
+    for (let k = 0; k < 8; k++) {
+      const a = Math.PI / 8 + (k * Math.PI) / 4;
+      for (let j = 1; j + 1 < prof.length - 1; j++) {
+        const [r0, h0] = prof[j], [r1, h1] = prof[j + 1], len = Math.hypot(r1 - r0, h1 - h0);
+        const g = new THREE.BoxGeometry(0.25, len + 0.1, 0.25);
+        g.rotateZ(-Math.atan2(r1 - r0, h1 - h0)); g.translate((r0 + r1) / 2 + 0.05, y0 + (h0 + h1) / 2, 0);
+        g.rotateY(a); g.translate(ce, 0, -cn); tb.addGeometry(g, light);
+      }
+    }
+    const yL = y0 + 6.9;
+    const lant = new THREE.CylinderGeometry(0.85, 0.95, 1.9, 8); lant.translate(ce, yL + 0.95, -cn); tb.addGeometry(lant, light);
+    const capL = new THREE.ConeGeometry(1.1, 1.2, 8); capL.translate(ce, yL + 2.5, -cn); tb.addGeometry(capL, dome);
+    const crossV = new THREE.BoxGeometry(0.12, 1.2, 0.12); crossV.translate(ce, yL + 3.6, -cn); tb.addGeometry(crossV, iron);
+    const crossH = new THREE.BoxGeometry(0.6, 0.11, 0.12); crossH.translate(ce, yL + 3.8, -cn); tb.addGeometry(crossH, iron);
+    this.roofs.push({ pts: oct(A + 0.3), top: yL + 4.3, wall: yN });
+    return yN;
   },
 
   /** Campanile a vela sul colmo, verso il lato corto della chiesa, dentro la sagoma. */
@@ -9443,6 +9613,59 @@ const vieMuro = (outer) => {
  * Le parti a rilievo stanno nello strato dei dettagli dei riquadri (solo da vicino); il colore della facciata, il
  * frontone e il campanile a vela nello strato degli edifici (si vedono anche da lontano).
  */
+/**
+ * EDIFICI MISURATI SU GOOGLE EARTH 3D (lavoro-mappa, staffetta «mappa da Google Earth», 08/12/2026).
+ * at = baricentro della sagoma OSM [e, n], r = raggio di ricerca; top = quota del cornicione nel diorama
+ * (quota Earth − 355, letta sul tetto); tetto 'coppi' o 'piano'; colore del tetto; falda = salita della falda.
+ * L'edificio resta un corpo unico (niente unità coi tetti a caso). Senza `top` resta l'altezza dei dati.
+ */
+const EARTH_EDIFICI = [
+  // Piazza Benedetto XIII, fronte nord (Curia Vescovile; Earth zenitale @40.817472,16.414232 e da sud): facciata continua
+  // dal campanile della Cattedrale al palazzo col cortile; le altezze vengono dalla CTR (gronde a 367–371 m, Earth 368–370)
+  { at: [59.4, 5], r: 3, tetto: 'coppi', colore: '#8f5d4c', falda: 1.4 },   // corpo centrale: unico tetto a coppi
+  { at: [76.5, 1.8], r: 3, tetto: 'piano', colore: '#bdb3a0' },             // ala est della Curia: terrazzi
+  { at: [85.2, -0.7], r: 3, tetto: 'piano', colore: '#b8ae9b' },
+  { at: [87.9, 15], r: 3, tetto: 'piano', colore: '#b3a995' },              // corpo dietro, verso il giardino
+  { at: [49.1, 12.7], r: 3, tetto: 'piano' },                               // dietro l'abside: terrazzi a più quote
+  { at: [104.2, 12.3], r: 3, tetto: 'piano', colore: '#c2b8a5' },           // palazzo col cortile accanto al Purgatorio
+  // lato sud della piazza (Earth zenitale @40.817085,16.414589)
+  { at: [106, -24.8], r: 3, tetto: 'coppi', colore: '#9d9686', falda: 1.8 }, // Biblioteca Finia: padiglione in lastre di pietra grigia
+  { at: [93.4, -35.1], r: 3, tetto: 'piano', colore: '#d6d0c2' },           // palazzo bianco a terrazza (coi pannelli solari)
+  { at: [69.6, -38], r: 3, tetto: 'piano' },                                // isolato a terrazzi verso il Fondovito
+  { at: [110.6, -43], r: 3, tetto: 'piano' },                               // isolato a terrazzi dietro la Finia
+  { at: [155.3, -32.8], r: 3, tetto: 'coppi', colore: '#a8704f', falda: 2 }, // grande isolato a est di Piazza Notar Domenico: coppi
+];
+
+/**
+ * FACCIATE CONTATE SU GOOGLE EARTH 3D (lavoro-mappa, 08/12/2026, richiesta del committente: «non mettere le finestre e le porte
+ * a caso, devono essere precise»). Su questi lati le finestre procedurali si spengono e si posano solo le aperture viste:
+ * edifici = baricentri (Plane.centroid) delle sagome OSM del fronte; verso = normale del fronte [est, nord];
+ * colonne = coordinata lungo il fronte (e per i fronti verso nord o sud, n per quelli verso est o ovest) degli assi delle
+ * finestre, ripetuti su ogni fila; file = quote dei centri delle finestre sopra la strada (m); alte = indici delle file con
+ * le porte-finestre alte; balconi = [coordinata, fila]; porte e portoni (ad arco) a filo strada; aperture = singole
+ * [coordinata, quota, 'finestra' | 'alta' | 'porta' | 'arco']. Le parti nascoste su Earth restano senza aperture.
+ */
+const EARTH_FACCIATE = [
+  // Curia Vescovile, fronte su Piazza Benedetto XIII (Earth da sud @40.8174,16.414291, 82°): 11 assi sul corpo dal campanile
+  // all'ala est e 2 sull'ala est, due piani di finestre bianche, un balconcino, il portone ad arco e due porte (il resto del
+  // piano terra è nascosto dalle case davanti: non verificato)
+  { edifici: [[49.1, 12.7], [59.4, 5], [76.5, 1.8], [85.2, -0.7]], verso: [0, -1], c: 0.45, file: [8.4, 12.5],
+    colonne: [47.8, 51.1, 54.4, 56.7, 60.2, 63.1, 66.2, 69.2, 72.2, 75.3, 78.5, 85.3, 87.9], balconi: [[63.1, 1]],
+    aperture: [[60.2, 2.6, 'finestra'], [66.2, 2.6, 'finestra']], porte: [49.6], portoni: [54.4, 69.0] },
+  // palazzo col cortile accanto al Purgatorio (Earth da sud, 62°): 8 assi, finestroni del piano nobile e finestrelle in alto;
+  // al piano terra si vedono tre archi a est (gli altri sono nascosti)
+  { edifici: [[104.2, 12.3]], verso: [0, -1], c: 0.62, file: [9.6, 15.0], alte: [0],
+    colonne: [93.3, 96.3, 99.3, 102.4, 105.5, 108.4, 111.4, 114.2], portoni: [105.5, 108.4, 111.4] },
+  // Chiesa del Purgatorio (Earth da sud, 62°): sopra il portale (Details.purgatorio) il finestrone centinato; finestre nei fianchi
+  { edifici: [[131.5, 8.7]], verso: [0, -1], c: 0.62, aperture: [[126.8, 9.9, 'alta'], [119.6, 4.6, 'finestra'], [133.5, 4.6, 'finestra']] },
+];
+
+/** Zone già rifatte nella staffetta Earth dove vale l'altezza CTR_ALTEZZE: [e0, n0, e1, n1]. */
+const CTR_ZONE = [
+  [40, -75, 210, 20],     // Piazza Benedetto XIII, Purgatorio, Piazza Notar Domenico (08/12/2026)
+  // prossima zona: Via Museo (l'isolato OSM unico a est della via, baricentro [148.5, 22], su Earth sono tante case coi cortili)
+];
+
 const FACCIATE = {
   list: [
     {

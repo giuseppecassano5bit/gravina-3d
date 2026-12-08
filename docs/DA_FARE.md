@@ -32,6 +32,19 @@ Poi (stesso giorno, Belvedere «La Porticina», 4 foto 360° del committente @40
 ringhiera in ferro scuro a sbarre verticali con 4 pilastrini in pietra, muretto in conci con copertina sagomata lungo la discesa,
 muro alto a sud con la porticina grigia, 2 panche in pietra, 3 paletti e scaletta esterna sul lato est (`Details.dirupoCattedrale`);
 alzati i cipressi in lontananza verso il Ponte (8,5–13,5 m) e sbloccati i tetti a falde sui palazzi a est della passeggiata (`e > 4`).
+Poi (stesso giorno, Piazza Benedetto XIII e Purgatorio, Claude Code: Earth 3D zenitale e da sud + **CTR 1:5000 della Regione
+Puglia**): nuovo strumento `tools/ctr_puglia.py` che dagli zip della CTR (fogli 454132 e 454143, nei Download del committente) calcola
+per ogni sagoma del centro storico l'altezza del cornicione (gronda − piede) e la scrive in `CTR_ALTEZZE`; vale solo nelle zone
+rifatte (`CTR_ZONE`, per ora la piazza col Purgatorio). Tabelle a mano `EARTH_EDIFICI` (tetto, colore, corpo unico) ed
+`EARTH_FACCIATE` (finestre, balconi, porte e portoni contati su Earth, al posto di quelli a caso: richiesta del committente).
+Fatto: fronte nord della piazza (Curia Vescovile) continuo e alto come nella CTR, un solo tetto a coppi sul corpo centrale e
+terrazzi sulle ali, 13 assi di finestre su due piani, balconcino, portone e porte; palazzo col cortile accanto al Purgatorio
+(8 assi, finestroni del piano nobile, tre archi); **Purgatorio** rifatto (`Buildings.purgatorioVolume`): fianchi bassi, navata a
+capanna, transetto, tiburio ottagonale, cupola a spicchi grigia coi costoloni, lanterna, campaniletto, oculo e finestrone;
+lato sud: Biblioteca Finia col padiglione in lastre grigie, terrazze bianche, coppi sul grande isolato a est.
+Da fare: Via Museo (isolato OSM unico a est della via, baricentro [148.5, 22]: su Earth tante case coi cortili), facciata
+mistilinea del Purgatorio, piano terra della Curia nascosto su Earth (non verificato); il terreno della piazza nel diorama è circa
+3 m più alto della CTR (piede del Purgatorio 351,5 m = −3,5): non toccato, per le pendenze delle vie.
 Il lavoro continua a staffetta: `riferimenti/PROMPT_STAFFETTA_EARTH.md`.
 
 Stato al 10 novembre 2026: blocco 4.13 unito su `main` (PR #41, 10/11/2026); **blocco 4.14 (rilievo delle vie, secondo lotto) sul branch `fase-4-14-vie`**, pull request in attesa del committente. Viste finora 20 vie; il resto del rilievo 4.12 è ancora `non verificato`: vedi le sezioni «Blocco 4.14» e «Blocco 4.13».
