@@ -4044,6 +4044,9 @@ const World = {
     const foot = new THREE.Color('#d9cba8'), tmp = new THREE.Color();
     for (const edge of network.edges) {
       if (edge.bridge) continue;
+      // lavoro-mappa (08/12/2026, foto committente «La Porticina»): niente anello/rotonda al Belvedere Sulla Gravina,
+      // il piazzale è pavimentato continuo in pietra chiara in Details.dirupoCattedrale
+      if (edge.turn && Math.hypot(edge.samples[0] - 3, -edge.samples[2] - 153) < 9) continue;
       const S = edge.samples, half = edge.width / 2;
       const stride = Math.max(1, Math.round(2 / edge.step));
       const idx = [];
@@ -4077,6 +4080,7 @@ const World = {
     // Slarghi agli incroci: dischi di chianche col bordo (senza la faccia di sotto, che non si vede)
     for (const node of network.nodes) {
       if (!node.plaza || !Tiles.inZ0(node.e, node.n)) continue;
+      if (Math.hypot(node.e - 3, node.n - 153) < 9) continue;   // piazzale «La Porticina»: niente disco rotondo
       const tb = Tiles.builderAt(node.e, node.n, 'vie');
       const g = new THREE.CylinderGeometry(node.plaza, node.plaza * 1.03, 0.9, 14).toNonIndexed();
       g.translate(node.pos.x, node.y + R.lift + 0.02 - 0.45, node.pos.z);
@@ -4797,7 +4801,7 @@ const Buildings = {
             if (p.length < 3 || Math.abs(Plane.signedArea(p)) < 2.5) continue;
             if (Plane.signedArea(p) < 0) p = [...p].reverse();
             const uWall = (old ? facadesOld : facadesNew)[Math.floor(hash2(index * 47 + k * 11, 719) * (old ? facadesOld.length : facadesNew.length))];
-            const inSightCone = ce > -55 && ce < 20 && cn > 10 && cn < 310;
+            const inSightCone = ce > -55 && ce < 4 && cn > 10 && cn < 310;
             const uTiled = earthRoof === 'falda' ? true : (inSightCone ? false : (hash2(index * 31 + k * 13, 523) < 0.68));
             const uRoof = uTiled ? roofTiles[Math.floor(hash2(index * 13 + k, 33) * roofTiles.length)] : roofFlat[Math.floor(hash2(index * 7 + k, 11) * roofFlat.length)];
             const uRise = uTiled ? Math.min(1.6, (z - a) * 0.25) : 0;
@@ -12553,8 +12557,9 @@ const Details = {
     const y = Terrain.heightAt(...f.M), { iron } = this.col;
     // Paletti ogni metro, ma solo fuori dalla carreggiata (al belvedere della Cattedrale la via gira attorno al ciglio).
     const free = (x) => this.net.conformerClearance(e - out[1] * x, n + out[0] * x) > 0.4;
-    // blocco N1: al belvedere «la porticina» del Piaggio la ringhiera sta sui pilastri di pietra (photosphere 2017)
+    // blocco N1: al belvedere «la porticina» del Piaggio la ringhiera ora è costruita su misura dalle foto 360° (lavoro-mappa, 08/12/2026)
     const pillars = Math.hypot(e0 + 10, n0 - 157) < 8, pillar = new THREE.Color('#d6c7a4');
+    if (pillars) return;
     for (let x = -4; x <= 4.01; x += 1) {
       if (!free(x)) continue;
       if (pillars && Math.round(x) % 2 === 0) f.box(0.34, 1.15, 0.34, pillar, x, y - 0.05, 0);
@@ -12652,23 +12657,14 @@ const Details = {
       this.arredoCount.fontanine++;
     }
 
-    // 2. Belvedere «la porticina» del Piaggio: tre panchine di pietra senza schienale e un paletto di pietra
-    //    (OSM n11094118739–42), la ringhiera sui pilastri la fa railing().
-    for (const p0 of [[-7, 152], [-1, 149], [1, 154]]) {
-      const p = spot(p0, 1.1, 3);
-      if (!p) continue;
-      const d = toRoad(p), f = wallFrame(this.near(p), p, [-d[0], -d[1]]), y = Terrain.heightAt(...p);   // seduti verso la gravina
-      f.box(1.6, 0.42, 0.45, marble, 0, y - 0.05, 0);
-      this.arredoCount.panchine++;
-    }
+    // 2. Belvedere «la porticina» del Piaggio: le panchine e i paletti sono ora costruiti su misura con il piazzale,
+    //    la ringhiera a pilastri e il muro della Porticina in Details.dirupoCattedrale (lavoro-mappa, 08/12/2026).
     const pal = (p, h = 0.75) => {
       const f = wallFrame(this.near(p), p, [1, 0]), y = Terrain.heightAt(...p);
       f.box(0.24, h, 0.24, stoneC, 0, y - 0.05, 0);
       f.add(new THREE.ConeGeometry(0.17, 0.14, 4).rotateY(Math.PI / 4), stoneC, 0, y + h + 0.02, 0);
       this.arredoCount.paletti++;
     };
-    const bollard = spot([13, 146], 0.4, 2.5);
-    if (bollard) pal(bollard);
 
     // 3. Davanti alla Cattedrale (committente; satellite e Street View): sul lato sud di Piazza Benedetto XIII,
     //    davanti al Vescovado, un'aiuola rettangolare col bordo di siepe e cinque alberelli dalle chiome
@@ -13331,11 +13327,11 @@ const Details = {
         if (g > -6.5 || g < -35) continue;
         const near = Tiles.builderAt(pe, pn, 'alberi'), rot = rndB() * TAU;
         if (pn >= 202 && rndB() < 0.45) {
-          // cipressi snelli verde scuro sul pendio verso il Ponte Acquedotto (ben visibili su Earth)
-          const ch = 4.2 + rndB() * 2.6;
-          Tiles.put(near, S.trunk, bark, pe, g - 0.2, pn, 0.65, 1.2, 0.65, rot);
-          Tiles.put(near, S.cypress ?? S.round, cypressCol[bi % 3], pe, g + ch * 0.48, pn, 1.05, ch, 1.05, rot);
-          if (bi++ % 2 === 0) Tiles.put(Tiles.builderAt(pe, pn, 'alberiLontani'), S.cypress ?? S.round, cypressCol[bi % 3], pe, g + ch * 0.48, pn, 1.05, ch, 1.05, rot);
+          // cipressi snelli verde scuro alti sul pendio verso il Ponte Acquedotto (foto 360° Belvedere 2017 + Earth)
+          const ch = 8.5 + rndB() * 5.0;
+          Tiles.put(near, S.trunk, bark, pe, g - 0.2, pn, 0.7, 1.4, 0.7, rot);
+          Tiles.put(near, S.cypress ?? S.round, cypressCol[bi % 3], pe, g + ch * 0.48, pn, 1.35, ch, 1.35, rot);
+          if (bi++ % 2 === 0) Tiles.put(Tiles.builderAt(pe, pn, 'alberiLontani'), S.cypress ?? S.round, cypressCol[bi % 3], pe, g + ch * 0.48, pn, 1.35, ch, 1.35, rot);
         } else {
           // macchia mediterranea e alberi fitti sotto il Belvedere Sulla Gravina
           const s = 0.72 + rndB() * 0.5;
@@ -13353,6 +13349,102 @@ const Details = {
         const g = Terrain.heightAt(pe, pn);
         if (g > -9 || g < -34) continue;
         this.near([pe, pn]).box(pe, pn, g - 0.6, 3.1, 1.25, 0.55, [0.18, 0.98], dryWall[Math.round(n) % 2]);
+      }
+    }
+
+    // 7. Belvedere «La Porticina (la purtedd)» (lavoro-mappa, 08/12/2026, dalle 4 foto 360° del committente @40.818796,16.4135444):
+    //    piazzale lastricato continuo in pietra chiara (sostituisce visivamente la rotonda), ringhiera in ferro scuro su 4 pilastrini
+    //    squadrati in pietra lungo il bordo ovest/sud-ovest, muretto in conci con copertina sagomata verso la discesa del Ponte,
+    //    muro alto in conci a sud con la porticina grigia, due panche in blocco di pietra, tre paletti e scaletta esterna sul lato est.
+    {
+      const paveCol = C('#d8d0c0'), stoneP = C('#dfd7c5'), stoneCap = C('#ebe4d4');
+      const ironDark = C('#27292c'), rust = C('#6e3a28'), greyDoor = C('#8b8d8e'), darkWood = C('#4a2d1d');
+      const okClr = (e, n, m = 0.42) => this.net.conformerClearance(e, n) > m;
+      const yPiazza = Math.max(Terrain.heightAt(3.0, 153.5), Terrain.heightAt(7.3, 150.0)) + CONFIG.road.lift + 0.08;
+      // 7a. Pavimentazione continua in pietra chiara nello strato 'vie' (elimina la rotonda col buco in mezzo)
+      const poly = [[-3.5, 148.2], [-3.8, 157.8], [4.6, 160.2], [9.6, 153.6], [8.6, 146.5], [2.2, 146.6]];
+      const vieTb = Tiles.builderAt(3, 154, 'vie');
+      const shape = new THREE.Shape(poly.map(([e, n]) => new THREE.Vector2(e, -n)));
+      const pGeo = new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2).toNonIndexed();
+      // ShapeGeometry in XY ruotato di -90° su X porta (e, -n, 0) -> (e, 0, n): ribaltiamo Z per avere -n
+      const posAttr = pGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i += 3) {
+        const A = [posAttr.getX(i), yPiazza, -posAttr.getZ(i)];
+        const B = [posAttr.getX(i + 1), yPiazza, -posAttr.getZ(i + 1)];
+        const C0 = [posAttr.getX(i + 2), yPiazza, -posAttr.getZ(i + 2)];
+        vieTb.tri(A, C0, B, paveCol, [SURF.PAVE, 0, -1, 0], [0, 1, 0]);
+      }
+      // zoccolo/bastione in conci sotto il bordo ovest e nord-ovest del piazzale (così poggia saldo sulla roccia)
+      const rimEdges = [[poly[0], poly[1]], [poly[1], poly[2]]];
+      for (const [A, B] of rimEdges) {
+        const L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
+        const me = (A[0] + B[0]) / 2, mn = (A[1] + B[1]) / 2;
+        const gOut = Terrain.heightAt(me - u[1] * 1.5, mn + u[0] * 1.5);
+        big(me, mn).box(me, mn, Math.min(gOut, yPiazza - 3.5) - 1.5, L + 0.2, yPiazza - (Math.min(gOut, yPiazza - 3.5) - 1.5), 0.7, u, tufo[0]);
+      }
+
+      // 7b. Ringhiera in ferro scuro a sbarre verticali con 4 pilastrini in pietra (Foto 1, 2, 3) lungo il bordo ovest
+      const pilPts = [[-3.3, 149.8], [-3.5, 152.5], [-3.65, 155.2], [-3.75, 157.8]];
+      const nb = this.near([0, 154]);
+      for (const [pe, pn] of pilPts) {
+        if (!okClr(pe, pn, 0.3)) continue;
+        nb.box(pe, pn, yPiazza - 0.15, 0.56, 1.25, 0.56, [1, 0], stoneP);
+        nb.box(pe, pn, yPiazza + 1.1, 0.64, 0.1, 0.64, [1, 0], stoneCap);
+      }
+      for (let i = 0; i < pilPts.length - 1; i++) {
+        const A = pilPts[i], B = pilPts[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        const u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], me = (A[0] + B[0]) / 2, mn = (A[1] + B[1]) / 2;
+        if (!okClr(me, mn, 0.3)) continue;
+        // cordolo basso + corrimano superiore e inferiore + sbarre verticali
+        nb.box(me, mn, yPiazza - 0.05, L, 0.18, 0.28, u, stoneP);
+        nb.box(me, mn, yPiazza + 1.02, L, 0.06, 0.07, u, ironDark);
+        nb.box(me, mn, yPiazza + 0.18, L, 0.05, 0.06, u, ironDark);
+        const bars = Math.max(4, Math.round(L / 0.28));
+        for (let k = 1; k < bars; k++) {
+          const be = lerp(A[0], B[0], k / bars), bn = lerp(A[1], B[1], k / bars);
+          nb.box(be, bn, yPiazza + 0.18, 0.04, 0.85, 0.04, u, ironDark);
+        }
+      }
+
+      // 7c. Muretto basso in conci di tufo con copertina sagomata a schiena d'asino lungo la discesa verso il Ponte (Foto 1)
+      const wallRun = [[-3.75, 157.8], [4.6, 160.2], [10.6, 169.5]];
+      for (let i = 0; i < wallRun.length - 1; i++) {
+        const A = wallRun[i], B = wallRun[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        const u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], steps = Math.max(2, Math.round(L / 2.2));
+        for (let k = 0; k < steps; k++) {
+          const t = (k + 0.5) / steps, me = lerp(A[0], B[0], t), mn = lerp(A[1], B[1], t);
+          if (!okClr(me, mn, 0.45)) continue;
+          const gy = i === 0 ? yPiazza : Terrain.heightAt(me, mn);
+          nb.box(me, mn, gy - 0.5, L / steps + 0.08, 1.55, 0.52, u, k % 2 ? tufo[0] : stoneP);
+          nb.box(me, mn, gy + 1.05, L / steps + 0.1, 0.16, 0.60, u, stoneCap);
+        }
+      }
+
+      // 7d. Muro alto in conci di tufo sul lato sud con «La Porticina» grigia (Foto 3)
+      const mA = [-3.4, 148.0], mB = [3.6, 145.6], mL = Math.hypot(mB[0] - mA[0], mB[1] - mA[1]);
+      const mU = [(mB[0] - mA[0]) / mL, (mB[1] - mA[1]) / mL], mN = [-mU[1], mU[0]];
+      const mE = (mA[0] + mB[0]) / 2, mN0 = (mA[1] + mB[1]) / 2;
+      if (okClr(mE, mN0, 0.35)) {
+        big(mE, mN0).box(mE, mN0, yPiazza - 1.2, mL, 3.8, 0.65, mU, tufo[1]);
+        // la Porticina grigia incassata sul lato ovest del muro sud
+        const pe = lerp(mA[0], mB[0], 0.28) + mN[0] * 0.34, pn = lerp(mA[1], mB[1], 0.28) + mN[1] * 0.34;
+        nb.box(pe, pn, yPiazza, 1.15, 2.05, 0.1, mU, greyDoor);
+      }
+
+      // 7e. Due panche in blocco di pietra chiara (Foto 3) e 3 paletti/dissuasori all'imbocco est
+      for (const [pe, pn, u] of [[-2.95, 151.6, [0.05, 1]], [1.2, 147.0, mU]]) {
+        if (okClr(pe, pn, 0.35)) nb.box(pe, pn, yPiazza, 1.75, 0.46, 0.52, u, stoneCap);
+      }
+      for (const [pe, pn] of [[5.2, 146.4], [6.8, 146.2], [8.4, 146.0]]) {
+        if (okClr(pe, pn, 0.4)) nb.box(pe, pn, yPiazza, 0.26, 0.72, 0.26, [1, 0], stoneP);
+      }
+
+      // 7f. Scaletta esterna in pietra con ringhiera in ferro ruggine e porta sul lato est del piazzale (Foto 1 e 4)
+      const sE = 10.6, sN = 156.8;
+      if (okClr(sE, sN, 0.5)) {
+        for (let st = 0; st < 6; st++) nb.box(sE - 0.15 * st, sN + 0.35 * st, yPiazza, 1.1, 0.22 * (st + 1), 0.36, [1, 0], stoneP);
+        nb.box(sE - 0.45, sN + 1.0, yPiazza + 0.7, 0.05, 0.95, 2.1, [1, 0], rust);
+        nb.box(sE + 0.35, sN + 2.2, yPiazza + 1.3, 1.0, 2.0, 0.14, [1, 0], darkWood);
       }
     }
   },
