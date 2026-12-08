@@ -4751,11 +4751,23 @@ const Buildings = {
       // alta `height` sopra il suo terreno; i tetti piani fanno da terrazza a quelle sotto.
       // Blocco N1: con le quote vere anche le case del centro storico con più di 2,5 m di dislivello scendono
       // a gradoni, nel verso della pendenza.
+      // lavoro-mappa (08/12/2026, Google Earth 3D): tetti verificati su Earth per isolati con cortili o schiere di Via Piaggio
+      const earthRoof = [
+        [60.7, 113.5, 10, 'rosso'],   // b52: grande palazzo curvo a est di Via Piaggio (tetto a coppi rosso-terracotta)
+        [11.8, 97.4, 8, 'falda'],     // b50: Via Piaggio nord, tetto a falde coi coppi
+        [5.7, 86.3, 8, 'falda'],      // b83: Via Piaggio centro, tetto a falde coi coppi
+        [36.8, 96.1, 8, 'falda'],     // b51: Via Piaggio nord, tetto a falde coi coppi
+        [33.6, 87.5, 8, 'falda'],     // b56: Via Piaggio nord, tetto a falde coi coppi
+        [40.5, 77.1, 8, 'falda'],     // b59: Via Piaggio est, tetto a falde coi coppi
+        [25.5, 105.4, 6, 'falda'],    // b53: casetta nord di Via Piaggio, tetto a falde
+      ].find(([xe, xn, rr]) => Math.hypot(ce - xe, cn - xn) < rr)?.[3] ?? null;
       const steep = kind === 0 && !holes.length && rect.fill > 0.7;
-      const strips = steep && gMax - gMin > 1.2 && this.inRioni(ce, cn) ? this.stepStrips(outer, ce, cn, height)
+      const strips = earthRoof === 'falda' ? null
+        : steep && gMax - gMin > 1.2 && this.inRioni(ce, cn) ? this.stepStrips(outer, ce, cn, height)
         : steep && gMax - gMin > 2.5 ? this.stepStrips(outer, ce, cn, height, this.downhill(outer, outer.map(([e, n]) => Terrain.heightAt(e, n))), gMax - gMin) : null;
-      const tiled = !strips && ((kind === 1 && !holes.length && facade?.tetto !== 'piano') || (rural && !holes.length) || (SCUOLE[name]?.tetto === 'coppi') || (kind === 0 && !holes.length && rect.fill > 0.86 && area < 280 && seed < (old ? 0.3 : 0.15)));
-      const roof = hut ? new THREE.Color('#a39b8c') : tiled ? roofTiles[Math.floor(seed * 13) % 4] : roofFlat[Math.floor(seed * 11) % 4];
+      const tiled = earthRoof === 'falda' ? !strips && !holes.length
+        : !strips && ((kind === 1 && !holes.length && facade?.tetto !== 'piano') || (rural && !holes.length) || (SCUOLE[name]?.tetto === 'coppi') || (kind === 0 && !holes.length && rect.fill > 0.86 && area < 280 && seed < (old ? 0.3 : 0.15)));
+      const roof = earthRoof === 'rosso' ? new THREE.Color('#a35138') : hut ? new THREE.Color('#a39b8c') : tiled ? roofTiles[Math.floor(seed * 13) % 4] : roofFlat[Math.floor(seed * 11) % 4];
       const rise = tiled ? facade?.falda ?? Math.min(rural ? 2.4 : 4.5, rect.hw * (kind === 1 ? 0.7 : rural ? 0.45 : 0.55)) : 0;
       /** Quota del tetto nel punto (e, n): con i gradoni dipende dalla striscia. */
       const topAt = (e, n) => (strips ? strips.at(e, n) : top);
@@ -4777,7 +4789,7 @@ const Buildings = {
             if (Plane.signedArea(p) < 0) p = [...p].reverse();
             const uWall = (old ? facadesOld : facadesNew)[Math.floor(hash2(index * 47 + k * 11, 719) * (old ? facadesOld.length : facadesNew.length))];
             const inSightCone = ce > -55 && ce < 20 && cn > 10 && cn < 310;
-            const uTiled = inSightCone ? false : (hash2(index * 31 + k * 13, 523) < 0.68);
+            const uTiled = earthRoof === 'falda' ? true : (inSightCone ? false : (hash2(index * 31 + k * 13, 523) < 0.68));
             const uRoof = uTiled ? roofTiles[Math.floor(hash2(index * 13 + k, 33) * roofTiles.length)] : roofFlat[Math.floor(hash2(index * 7 + k, 11) * roofFlat.length)];
             const uRise = uTiled ? Math.min(1.6, (z - a) * 0.25) : 0;
             const mid = (a + z) / 2, cc = [rect.c[0] + rect.u[0] * mid, rect.c[1] + rect.u[1] * mid];
@@ -13258,6 +13270,40 @@ const Details = {
       if (far) Tiles.put(far, S.round, green[k % 4], e, top - 1.4 * s, n, 2.9 * s, 1.6 * s, 2.7 * s, rot);
       this.dirupo.alberi++;
     });
+
+    // 5. le 3 case mancanti in OSM ai piedi del giardino della Cola Cola, sul lato sud di Via Piaggio
+    // (misurate su Google Earth 3D, 08/12/2026: 40°49'04.12"-04.26"N, 16°24'46.17"-47.66"E)
+    const winCol = C('#261e18');
+    const casePiaggio = [
+      // [e, n, L, W, h, yaw, wallHex, roofHex, rise, nWin]
+      [-19.6, 44.5, 11.8, 6.6, 6.8, 0.04, '#d8cbb0', '#9c5a42', 1.4, 4],   // casa a 2 piani col tetto a capanna
+      [-31.2, 47.8, 9.0, 6.0, 6.0, -0.10, '#cfc2a8', '#96684f', 1.1, 3],   // casa/rudere adiacente a ovest
+      [-47.8, 46.2, 7.2, 5.4, 4.0, 0.08, '#e6e0d3', '#b3a792', 0.9, 2],    // casetta bianca a 1 piano davanti al muraglione
+    ];
+    for (const [ce, cn, L, W, h, yaw, wHex, rHex, rise, nWin] of casePiaggio) {
+      // controlla solo la distanza dalle strade (le due case a est stanno dentro il poligono del rudere b81)
+      const clr = Terrain.conformer.clearance(ce, cn);
+      if (clr != null && clr < Math.max(L, W) / 2 + 1) continue;
+      const g = Terrain.heightAt(ce, cn), u = [Math.cos(yaw), Math.sin(yaw)], v = [-u[1], u[0]];
+      const wCol = C(wHex), rCol = C(rHex), base = g - 2.2, top = g + h;
+      big(ce, cn).box(ce, cn, base, L, top - base, W, u, wCol);
+      // tetto a due falde (prisma triangolare low-poly)
+      const hl = L / 2 + 0.15, hw = W / 2 + 0.15;
+      const pt = (a, b, y) => [ce + u[0] * a + v[0] * b, y, -(cn + u[1] * a + v[1] * b)];
+      const A = pt(-hl, -hw, top), B = pt(hl, -hw, top), C0 = pt(hl, hw, top), D0 = pt(-hl, hw, top);
+      const R0 = pt(-hl, 0, top + rise), R1 = pt(hl, 0, top + rise);
+      const tb = big(ce, cn);
+      tb.quad(A, B, R1, R0, rCol); tb.quad(C0, D0, R0, R1, rCol);
+      tb.tri(D0, A, R0, wCol); tb.tri(B, C0, R1, wCol);
+      // finestre sul fronte nord (verso Via Piaggio)
+      const nb = this.near([ce, cn]);
+      for (let i = 0; i < nWin; i++) {
+        const s = lerp(-L * 0.36, L * 0.36, nWin > 1 ? i / (nWin - 1) : 0.5);
+        const fe = ce + u[0] * s + v[0] * (W / 2 + 0.04), fn = cn + u[1] * s + v[1] * (W / 2 + 0.04);
+        if (h > 5) nb.box(fe, fn, top - 2.1, 0.95, 1.35, 0.12, u, winCol);
+        nb.box(fe, fn, g + 1.0, 0.95, 1.3, 0.12, u, winCol);
+      }
+    }
   },
 
   /**

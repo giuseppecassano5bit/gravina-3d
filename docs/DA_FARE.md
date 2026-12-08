@@ -13,7 +13,12 @@ Poi (stesso giorno, staffetta Antigravity, Earth 3D su 8 punti): chiuso il pendi
 (`DirupoCattedrale.valloneOvest`): eliminata la gobba artificiale a e = −85 (Earth −38, diorama da −21 a −37,2), abbassato il
 vallone nord (−23,1 a e = −59, n = 45; −31,2 a e = −49, n = 70), approfondita la fondazione dei muraglioni del giardino (−2,5 m)
 e aggiunta la fascia alberata/cespugliosa sul pendio. Verificato che i tornanti sterrati con rete arancione sul pendio non sono
-un sentiero OSM (pista di cantiere): non modellati. Il lavoro continua a staffetta: `riferimenti/PROMPT_STAFFETTA_EARTH.md`.
+un sentiero OSM (pista di cantiere): non modellati.
+Poi (stesso giorno, Zona 2 · Via Piaggio e case a nord, Earth 3D da NW, NE e zenitale): aggiunte in `Details.dirupoCattedrale`
+le 3 case mancanti in OSM ai piedi del giardino della Cola Cola (due case a 2 piani col tetto a capanna e finestre + la casetta
+bianca a 1 piano, coordinate misurate su Earth); tetti a falde coi coppi sulle schiere di Via Piaggio nord (`b50, b83, b51, b53,
+b56, b59`) e tetto terracotta sul grande palazzo curvo coi cortili (`b52`, `[60.7, 113.5]`). Il lavoro continua a staffetta:
+`riferimenti/PROMPT_STAFFETTA_EARTH.md`.
 
 Stato al 10 novembre 2026: blocco 4.13 unito su `main` (PR #41, 10/11/2026); **blocco 4.14 (rilievo delle vie, secondo lotto) sul branch `fase-4-14-vie`**, pull request in attesa del committente. Viste finora 20 vie; il resto del rilievo 4.12 è ancora `non verificato`: vedi le sezioni «Blocco 4.14» e «Blocco 4.13».
 Il **tetto dei triangoli**: su PC la vista «alta» fa 455 432 triangoli; sul telefono centro, scacchi, alta e salsa fanno da 274 000 a 282 000. Draw call massime 57 su PC e 37 sul telefono (limiti del blocco: 60 e 40), 60 fps su Mac M4 (58 in accelerata). Dettagli nelle sezioni «Blocco 4.11» e «Blocco 4.12». **Il rilievo delle vie del 4.12 è da rifare**: vedi la correzione in quella sezione.
