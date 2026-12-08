@@ -446,6 +446,7 @@ Dati geografici della città intera (fase 3.4):
 
 * Vie, edifici, uso del suolo, acque e binari: [Overture Maps](https://overturemaps.org) 2026-09-23.1, derivato da [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL)
 * Luoghi con nome (monumenti, chiese, stazioni, parchi, impianti sportivi): [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), letti con l'[Overpass API](https://overpass-api.de) e messi in cache da `tools/genera_dati.py`
+* Facciate del centro storico (copia di lavoro `lavoro-mappa`, tabella `PROSPETTI`): colori, piani, finestre, balconi, portoni, garage e vetrine rilevati su Google Street View (solo riferimento visivo) e misurati con `tools/sv_misura.py`: Piazza Benedetto XIII (mag e ott 2025), 1, 3 e 11 Via Abbrazzo D'Ales, 7, 14 e 17 Via Lelio Orsini, 11 e 20 Via Museo (ott 2025). Dove la vista è di scorcio le posizioni sono al metro; le insegne e le scritte non si riportano.
 * Altezze delle case (copia di lavoro `lavoro-mappa`, dall'08/12/2026, solo nelle zone rifatte, `CTR_ZONE` in `index.html`):
   Regione Puglia, SIT Puglia, **Carta Tecnica Regionale 1:5000** (volo 2006), fogli 454132 e 454143, punti «quota gronda
   edificio» e «quota piede fabbricato» (UTM 33N WGS84, m s.l.m.); la tabella `CTR_ALTEZZE` la scrive `tools/ctr_puglia.py`

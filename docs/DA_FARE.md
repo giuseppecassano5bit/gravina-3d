@@ -1,3 +1,7 @@
+**`lavoro-mappa`, facciate da Street View (08/12/2026 notte).** Palazzo rosso, porta laterale del Purgatorio, Via Abbrazzo D'Ales, Via Lelio
+Orsini, Via Museo fino a e ≈ 157. Restano: loggia ad archi, Via D'Ales nord-est, Via Museo est, lato sud di Piazza Benedetto XIII; poi San
+Michele delle Grotte e Piazza Pellicciari (`riferimenti/PROMPT_STAFFETTA_EARTH.md`).
+
 **Copia di lavoro `lavoro-mappa` (08/12/2026, non ancora su `main`): il dirupo dietro la Cattedrale.** Dalle viste 3D di Google Earth
 mandate dal committente: a nord della Cattedrale il terreno non continua, c'è un salto di circa 13 m sotto il ciglio e altri 7 m fino a
 Via Piaggio (le quote Copernicus a 30 m ne vedono 2–3). Fatto: `DirupoCattedrale` nel terreno (sezione 4: ciglio, profondità, giardino murato
