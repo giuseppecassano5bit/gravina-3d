@@ -1,0 +1,128 @@
+// Annotatore di facciate (lavoro-mappa). Una sola immagine raddrizzata e in metri al posto di tante misure a pixel.
+//   node tools/facciata.mjs lati E N                      lati delle sagome entro 12 m: a (sinistra) e b (destra) dalla strada
+//   node tools/facciata.mjs raddrizza FOTO out.png --sv LAT,LON,H,P --a E,N --b E,N [--alto 15]     screenshot di Street View (fov 90)
+//   node tools/facciata.mjs raddrizza FOTO out.png --angoli x,y,x,y,x,y,x,y --misure L,H [--sopra 0]  foto propria: angoli
+//        alto-sx, alto-dx, basso-dx, basso-sx della facciata, larghezza e altezza in metri
+//   node tools/facciata.mjs aggiungi riga.js [out.png]   inserisce la riga in PROSPETTI; i colori '@x,y' si leggono dall'immagine
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire(path.join(HERE, 'test/package.json'));
+const [cmd, ...argv] = process.argv.slice(2);
+const opt = (k) => { const i = argv.indexOf(k); return i < 0 ? null : argv[i + 1].split(',').map(Number); };
+const S = 50, M = 40;   // pixel per metro, margine delle etichette
+
+async function sagome() {
+  const cache = path.join(HERE, '.cache/sagome.json');
+  const html = path.join(HERE, '../index.html');
+  if (fs.existsSync(cache) && fs.statSync(cache).mtimeMs > fs.statSync(html).mtimeMs - 864e5 * 7) return JSON.parse(fs.readFileSync(cache));
+  const { open } = await import('./test/common.mjs');
+  const { browser, page } = await open();
+  const out = await page.evaluate(() => window.gravina.GEO.buildings.map((b) => { const r = b[3][0], o = []; for (let k = 0; k < r.length; k += 2) o.push([r[k], r[k + 1]]); return o; }));
+  await browser.close();
+  fs.mkdirSync(path.dirname(cache), { recursive: true });
+  fs.writeFileSync(cache, JSON.stringify(out));
+  return out;
+}
+
+async function canvas(fn, arg) {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  const out = await page.evaluate(fn, arg);
+  await browser.close();
+  return out;
+}
+const dataUrl = (f) => `data:image/${/\.png$/i.test(f) ? 'png' : 'jpeg'};base64,${fs.readFileSync(f).toString('base64')}`;
+
+if (cmd === 'lati') {
+  const [E, N] = argv.map(Number), out = [];
+  for (const p of await sagome()) {
+    const area = p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0);
+    p.forEach((P, i) => {
+      const Q = p[(i + 1) % p.length], L = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+      if (L < 1.5) return;
+      const d = Math.hypot((P[0] + Q[0]) / 2 - E, (P[1] + Q[1]) / 2 - N);
+      const [a, b] = area > 0 ? [P, Q] : [Q, P];   // visto da fuori, a è a sinistra
+      if (d < 12) out.push([d, `a ${a}  b ${b}  L ${L.toFixed(1)}`]);
+    });
+  }
+  out.sort((x, y) => x[0] - y[0]).slice(0, 14).forEach(([d, s]) => console.log(`${d.toFixed(1).padStart(5)} m  ${s}`));
+} else if (cmd === 'raddrizza') {
+  const [foto, uscita] = argv;
+  const sv = opt('--sv'), a = opt('--a'), b = opt('--b'), angoli = opt('--angoli'), misure = opt('--misure');
+  const L = misure ? misure[0] : Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const H = misure ? misure[1] : (opt('--alto')?.[0] ?? 15);
+  const sopra = opt('--sopra')?.[0] ?? 0;   // quota del bordo basso della foto propria sopra la strada
+  const png = await canvas(async ({ src, sv, a, b, angoli, L, H, sopra, S, M }) => {
+    const img = new Image(); img.src = src; await img.decode();
+    const c0 = new OffscreenCanvas(img.width, img.height), g0 = c0.getContext('2d'); g0.drawImage(img, 0, 0);
+    const I = g0.getImageData(0, 0, img.width, img.height).data;
+    let px;
+    if (sv) {
+      const [lat, lon, h, p] = sv, rad = Math.PI / 180, cam = [(lon - 16.4134) * 84132, (lat - 40.8174) * 111132];
+      const f = img.height / 2, t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+      px = (x, y) => {
+        const de = a[0] + t[0] * x - cam[0], dn = a[1] + t[1] * x - cam[1], v = y - 2.5;
+        const fh = de * Math.sin(h * rad) + dn * Math.cos(h * rad), r = de * Math.cos(h * rad) - dn * Math.sin(h * rad);
+        const z = fh * Math.cos(p * rad) + v * Math.sin(p * rad), u = -fh * Math.sin(p * rad) + v * Math.cos(p * rad);
+        return z > 0.3 ? [img.width / 2 + (f * r) / z, img.height / 2 - (f * u) / z] : null;
+      };
+    } else {   // omografia: (x, y) in metri → pixel, dai quattro angoli
+      const src4 = [[0, sopra + H], [L, sopra + H], [L, sopra], [0, sopra]], A = [];
+      src4.forEach(([x, y], i) => { const u = angoli[2 * i], v = angoli[2 * i + 1]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]); });
+      for (let i = 0; i < 8; i++) {
+        let m = i; for (let k = i + 1; k < 8; k++) if (Math.abs(A[k][i]) > Math.abs(A[m][i])) m = k;
+        [A[i], A[m]] = [A[m], A[i]];
+        for (let k = 0; k < 8; k++) if (k !== i) { const q = A[k][i] / A[i][i]; for (let j = i; j < 9; j++) A[k][j] -= q * A[i][j]; }
+      }
+      const h = A.map((r, i) => r[8] / r[i]);
+      px = (x, y) => { const w = h[6] * x + h[7] * y + 1; return [(h[0] * x + h[1] * y + h[2]) / w, (h[3] * x + h[4] * y + h[5]) / w]; };
+    }
+    const W = Math.round(L * S), Hp = Math.round((H + sopra) * S), c = new OffscreenCanvas(W + M, Hp + M), g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, W + M, Hp + M);
+    const out = g.createImageData(W, Hp);
+    for (let j = 0; j < Hp; j++) for (let i = 0; i < W; i++) {
+      const q = px(i / S, (Hp - j) / S), o = (j * W + i) * 4;
+      out.data[o + 3] = 255;
+      if (!q || q[0] < 0 || q[1] < 0 || q[0] >= img.width - 1 || q[1] >= img.height - 1) continue;
+      const k = (Math.round(q[1]) * img.width + Math.round(q[0])) * 4;
+      out.data[o] = I[k]; out.data[o + 1] = I[k + 1]; out.data[o + 2] = I[k + 2];
+    }
+    g.putImageData(out, M, 0);
+    g.font = '16px sans-serif'; g.lineWidth = 1;
+    for (let x = 0; x <= L; x++) { g.strokeStyle = x % 5 ? '#ffffff44' : '#ffff00aa'; g.beginPath(); g.moveTo(M + x * S, 0); g.lineTo(M + x * S, Hp); g.stroke(); g.fillStyle = '#fff'; g.fillText(x, M + x * S - 5, Hp + 20); }
+    for (let y = 0; y <= H + sopra; y++) { const yy = Hp - y * S; g.strokeStyle = y % 5 ? '#ffffff44' : '#ffff00aa'; g.beginPath(); g.moveTo(M, yy); g.lineTo(M + W, yy); g.stroke(); g.fillStyle = '#fff'; g.fillText(y, 12, yy + 5); }
+    const blob = await c.convertToBlob({ type: 'image/png' });
+    return await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(blob); });
+  }, { src: dataUrl(foto), sv, a, b, angoli, L, H, sopra, S, M });
+  fs.writeFileSync(uscita, Buffer.from(png, 'base64'));
+  console.log(`${uscita}: fronte lungo ${L.toFixed(1)} m, griglia 1 m (x da sinistra, y sopra la strada)`);
+  if (sv) {   // il segmento deve seguire la sagoma, altrimenti finisce sulla carreggiata
+    const t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+    const fuori = (await sagome()).flat().filter(([e, n]) => { const s = (e - a[0]) * t[0] + (n - a[1]) * t[1], d = (e - a[0]) * t[1] - (n - a[1]) * t[0]; return s > 0.5 && s < L - 0.5 && Math.abs(d) > 0.25 && Math.abs(d) < 1; });
+    if (fuori.length) console.log(`ATTENZIONE: spezza il fronte sui vertici ${fuori.map((p) => `[${p}]`).join(' ')}`);
+  }
+} else if (cmd === 'aggiungi') {
+  let riga = fs.readFileSync(argv[0], 'utf8').trim().replace(/,?$/, ',');
+  const punti = [...new Set(riga.match(/'@[\d.]+,[\d.]+'/g) ?? [])];
+  if (punti.length) {
+    const colori = await canvas(async ({ src, pts, S, M }) => {
+      const img = new Image(); img.src = src; await img.decode();
+      const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      return pts.map(([x, y]) => {
+        const d = g.getImageData(M + x * S - 4, img.height - M - y * S - 4, 9, 9).data;
+        return `'#${[0, 1, 2].map((k) => { const v = []; for (let i = k; i < d.length; i += 4) v.push(d[i]); v.sort((p, q) => p - q); return v[v.length >> 1].toString(16).padStart(2, '0'); }).join('')}'`;
+      });
+    }, { src: dataUrl(argv[1]), pts: punti.map((p) => p.slice(2, -1).split(',').map(Number)), S, M });
+    punti.forEach((p, i) => { riga = riga.split(p).join(colori[i]); });
+  }
+  const html = path.join(HERE, '../index.html'), s = fs.readFileSync(html, 'utf8');
+  const j = s.indexOf('\n];\n', s.indexOf('const PROSPETTI = ['));
+  new Function(`return [${riga}]`)();   // errore di sintassi: non si scrive niente
+  fs.writeFileSync(html, `${s.slice(0, j)}\n  ${riga}${s.slice(j)}`);
+  console.log(`inserita; colori letti: ${punti.length}`);
+} else console.log('comandi: lati | raddrizza | aggiungi (vedi l’inizio del file)');
