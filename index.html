@@ -4751,15 +4751,19 @@ const Buildings = {
       // alta `height` sopra il suo terreno; i tetti piani fanno da terrazza a quelle sotto.
       // Blocco N1: con le quote vere anche le case del centro storico con più di 2,5 m di dislivello scendono
       // a gradoni, nel verso della pendenza.
-      // lavoro-mappa (08/12/2026, Google Earth 3D): tetti verificati su Earth per isolati con cortili o schiere di Via Piaggio
+      // lavoro-mappa (08/12/2026, Google Earth 3D): tetti verificati su Earth per isolati con cortili o schiere di Via Piaggio e Fondovito
       const earthRoof = [
-        [60.7, 113.5, 10, 'rosso'],   // b52: grande palazzo curvo a est di Via Piaggio (tetto a coppi rosso-terracotta)
-        [11.8, 97.4, 8, 'falda'],     // b50: Via Piaggio nord, tetto a falde coi coppi
-        [5.7, 86.3, 8, 'falda'],      // b83: Via Piaggio centro, tetto a falde coi coppi
-        [36.8, 96.1, 8, 'falda'],     // b51: Via Piaggio nord, tetto a falde coi coppi
-        [33.6, 87.5, 8, 'falda'],     // b56: Via Piaggio nord, tetto a falde coi coppi
-        [40.5, 77.1, 8, 'falda'],     // b59: Via Piaggio est, tetto a falde coi coppi
-        [25.5, 105.4, 6, 'falda'],    // b53: casetta nord di Via Piaggio, tetto a falde
+        [60.7, 113.5, 10, '#a35138'],   // b52: grande palazzo curvo a est di Via Piaggio (tetto a coppi rosso-terracotta)
+        [-34.6, -26.6, 10, '#a66245'],  // b102: isolato con cortili a sud-ovest della Cattedrale (coppi invecchiati)
+        [-31.0, -74.5, 10, '#a35d42'],  // b142: isolato con cortili a nord-ovest di Piazzetta Fondovico (coppi)
+        [43.2, -109.9, 10, '#a3593e'],  // b163: isolato a nord-est di Piazzetta Fondovico (coppi)
+        [56.7, -147.7, 10, '#9c8d78'],  // b177: grande palazzo storico sopra gli orti del Fondovito (coppi chiari grigio-ocra)
+        [11.8, 97.4, 8, 'falda'],       // b50: Via Piaggio nord, tetto a falde coi coppi
+        [5.7, 86.3, 8, 'falda'],        // b83: Via Piaggio centro, tetto a falde coi coppi
+        [36.8, 96.1, 8, 'falda'],       // b51: Via Piaggio nord, tetto a falde coi coppi
+        [33.6, 87.5, 8, 'falda'],       // b56: Via Piaggio nord, tetto a falde coi coppi
+        [40.5, 77.1, 8, 'falda'],       // b59: Via Piaggio est, tetto a falde coi coppi
+        [25.5, 105.4, 6, 'falda'],      // b53: casetta nord di Via Piaggio, tetto a falde
       ].find(([xe, xn, rr]) => Math.hypot(ce - xe, cn - xn) < rr)?.[3] ?? null;
       const steep = kind === 0 && !holes.length && rect.fill > 0.7;
       const strips = earthRoof === 'falda' ? null
@@ -4767,7 +4771,7 @@ const Buildings = {
         : steep && gMax - gMin > 2.5 ? this.stepStrips(outer, ce, cn, height, this.downhill(outer, outer.map(([e, n]) => Terrain.heightAt(e, n))), gMax - gMin) : null;
       const tiled = earthRoof === 'falda' ? !strips && !holes.length
         : !strips && ((kind === 1 && !holes.length && facade?.tetto !== 'piano') || (rural && !holes.length) || (SCUOLE[name]?.tetto === 'coppi') || (kind === 0 && !holes.length && rect.fill > 0.86 && area < 280 && seed < (old ? 0.3 : 0.15)));
-      const roof = earthRoof === 'rosso' ? new THREE.Color('#a35138') : hut ? new THREE.Color('#a39b8c') : tiled ? roofTiles[Math.floor(seed * 13) % 4] : roofFlat[Math.floor(seed * 11) % 4];
+      const roof = earthRoof && earthRoof.startsWith('#') ? new THREE.Color(earthRoof) : hut ? new THREE.Color('#a39b8c') : tiled ? roofTiles[Math.floor(seed * 13) % 4] : roofFlat[Math.floor(seed * 11) % 4];
       const rise = tiled ? facade?.falda ?? Math.min(rural ? 2.4 : 4.5, rect.hw * (kind === 1 ? 0.7 : rural ? 0.45 : 0.55)) : 0;
       /** Quota del tetto nel punto (e, n): con i gradoni dipende dalla striscia. */
       const topAt = (e, n) => (strips ? strips.at(e, n) : top);
@@ -13380,14 +13384,32 @@ const Details = {
         flush();
       }
       const bush = [C('#5d6b36'), C('#6e7a3f'), C('#4f5e2f')], crown = [C('#5f7038'), C('#6b7a3e')], trunk = C('#5c4a35'), rnd = rng(3011);
+      const S = Tiles.treeShapes(), darkGreen = [C('#3d572d'), C('#4b6633'), C('#567337')];
+      let ti = 0;
       for (let e = bb[0]; e < bb[1]; e += 5.5) {
         for (let n = bb[2]; n < bb[3]; n += 5.5) {
           const pe = e + rnd() * 4, pn = n + rnd() * 4, r = rnd();
-          if (r > 0.5 || !Plane.contains(macchia, pe, pn) || !up(pe, pn) || !this.free(pe, pn, 1.6)) continue;
+          if (r > 0.55 || !Plane.contains(macchia, pe, pn) || !up(pe, pn) || !this.free(pe, pn, 1.8)) continue;
           const y = Terrain.heightAt(pe, pn), tb = this.near([pe, pn]);
-          if (r < 0.06) this.tree(tb, pe, pn, 4.5 + rnd() * 2, 2.1, trunk, crown, Math.round(pe * pn));
-          else tb.addGeometry(new THREE.IcosahedronGeometry(0.55 + rnd() * 0.6, 0).scale(1.25, 0.72, 1.1).translate(pe, y + 0.3, -pn), bush[Math.floor(rnd() * 3)]);
+          // lavoro-mappa (08/12/2026, Earth 3D): fascia più fitta di alberi nella macchia del Fondovito sopra la falesia
+          if (r < 0.22) {
+            const s = 0.75 + rnd() * 0.45, rot = rnd() * TAU, near = Tiles.builderAt(pe, pn, 'alberi');
+            Tiles.put(near, S.trunk, trunk, pe, y - 0.2, pn, 1.0, 2.2 * s, 1.0, rot);
+            Tiles.put(near, S.round, darkGreen[ti % 3], pe, y + 2.5 * s, pn, 2.8 * s, 1.8 * s, 2.6 * s, rot);
+            if (ti++ % 2 === 0) Tiles.put(Tiles.builderAt(pe, pn, 'alberiLontani'), S.round, darkGreen[ti % 3], pe, y + 2.5 * s, pn, 2.8 * s, 1.8 * s, 2.6 * s, rot);
+          } else tb.addGeometry(new THREE.IcosahedronGeometry(0.55 + rnd() * 0.6, 0).scale(1.25, 0.72, 1.1).translate(pe, y + 0.3, -pn), bush[Math.floor(rnd() * 3)]);
         }
+      }
+      // lavoro-mappa (08/12/2026, Earth 3D): macchia verde fitta sulla scarpata ovest sotto le case del Fondovito
+      for (let e = -98; e <= -60; e += 5.2) for (let n = -135; n <= -42; n += 5.2) {
+        const pe = e + (rnd() - 0.5) * 3.2, pn = n + (rnd() - 0.5) * 3.2;
+        if (rnd() > 0.48 || !this.free(pe, pn, 2.2)) continue;
+        const y = Terrain.heightAt(pe, pn);
+        if (y > -12.5 || y < -36) continue;
+        const s = 0.7 + rnd() * 0.5, rot = rnd() * TAU, near = Tiles.builderAt(pe, pn, 'alberi');
+        Tiles.put(near, S.trunk, trunk, pe, y - 0.2, pn, 0.9, 1.9 * s, 0.9, rot);
+        Tiles.put(near, S.round, darkGreen[ti % 3], pe, y + 2.2 * s, pn, 2.7 * s, 1.7 * s, 2.5 * s, rot);
+        if (ti++ % 2 === 0) Tiles.put(Tiles.builderAt(pe, pn, 'alberiLontani'), S.round, darkGreen[ti % 3], pe, y + 2.2 * s, pn, 2.7 * s, 1.7 * s, 2.5 * s, rot);
       }
     }
     this.hortus();
