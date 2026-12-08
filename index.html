@@ -2585,6 +2585,67 @@ function pendioFondovico(n, s, y, e = null) {
 }
 
 /**
+ * IL DIRUPO DIETRO LA CATTEDRALE (lavoro-mappa, richiesta del committente dell'08/12/2026, con le sue tre viste 3D di Google
+ * Earth e le quote lette su Google Earth sotto il puntatore, solo come riferimento): la Cattedrale sta in cima a uno sperone.
+ * Subito oltre il fianco nord il terreno cade di circa 13 m in pochi metri (parete di roccia sotto la cappella del Santissimo e
+ * sotto la terrazza «panorama le gravine»), poi una conca alberata scende fino a Via Piaggio, circa 20 m sotto il piano del
+ * cortile accanto alla facciata (quote lette: cortile 354 m, conca 337–342 m, Via Piaggio 332–335 m). Verso est il salto si
+ * smorza (a 60–85 m dalla Cattedrale le case stanno 6–13 m sotto). A nord-ovest il giardino murato del palazzo della
+ * Cola Cola è un terrapieno piano a circa −10 m (345 m) chiuso da muraglioni alti sul pendio della gravina.
+ * Le quote Copernicus a 30 m non vedono il salto (in mappa c'erano solo 2 m): qui la forma è disegnata a mano, come i
+ * gradoni. La conca non alza mai il terreno; il giardino lo spiana. Le vie del mezzo restano fuori (la discesa si smorza
+ * prima di Via Calderoni e del passaggio di Santa Lucia); la ringhiera del belvedere resta sopra, sul ciglio.
+ */
+const DirupoCattedrale = {
+  TOP: -0.3,
+  /** Il ciglio del salto, da ovest a est: la terrazza panoramica, la cappella, il fianco nord, le case a est. */
+  CIGLIO: [[-80, 34.6], [-46, 36.6], [-31, 32.5], [-20, 31], [-10, 27.4], [-3, 21.8], [7, 20.7], [25, 20], [44, 19.6], [58, 23], [72, 30], [90, 41]],
+  /** Profondità della conca (m sotto il ciglio) lungo l'est. */
+  DEPTH: [[-96, 0], [-80, 24], [-44, 21], [30, 20], [50, 15], [70, 7], [92, 0]],
+  /** Il giardino murato del palazzo della Cola Cola, sul terrapieno (contorno dalla vista dall'alto). */
+  GIARDINO: [[-75, 11.5], [-40, 15.4], [-36, 22], [-35.5, 36], [-76, 34]],
+  GIARDINO_Y: -10,
+  depthAt(e) {
+    const D = this.DEPTH;
+    if (e <= D[0][0] || e >= D[D.length - 1][0]) return 0;
+    let i = 0;
+    while (e > D[i + 1][0]) i++;
+    return lerp(D[i][1], D[i + 1][1], smoothstep(D[i][0], D[i + 1][0], e));
+  },
+  /** Quota della conca nel punto, oppure null se il punto non è nella conca (sul ciglio o a sud). */
+  floor(e, n) {
+    if (e < -96 || e > 100 || n < 15 || n > 90) return null;
+    this.line ??= new Polyline2D(this.CIGLIO);
+    const q = this.line.query(e, n);
+    if (q.cross <= 0) return null;
+    const H = this.depthAt(e) * (1 - smoothstep(62, 86, n));
+    if (H <= 0) return null;
+    const d = q.d;
+    return { y: this.TOP - H * (0.64 * smoothstep(0, 4.5, d) + 0.36 * smoothstep(4.5, 30, d)), d, H };
+  },
+  /** Vicino al ciglio (entro 12 m): qui il raccordo delle vie col terreno è corto, se no riempie il dirupo. */
+  vicino(e, n) {
+    if (e < -84 || e > 94 || n < 10 || n > 60) return false;
+    this.line ??= new Polyline2D(this.CIGLIO);
+    return this.line.query(e, n).d < 12 && this.depthAt(e) > 4;
+  },
+  inGiardino(e, n, pad = 0) {
+    if (e < -80 - pad || e > -32 + pad || n < 8 - pad || n > 40 + pad) return false;
+    if (pad <= 0) return Plane.contains(this.GIARDINO, e, n);
+    for (const [de, dn] of [[0, 0], [pad, 0], [-pad, 0], [0, pad], [0, -pad]]) if (Plane.contains(this.GIARDINO, e + de, n + dn)) return true;
+    return false;
+  },
+  /** Corregge un campione del terreno disegnato a mano (lato città). */
+  adjust(e, n, r) {
+    if (r.side <= 0 || e < -96 || e > 100 || n < 8 || n > 90) return r;
+    if (this.inGiardino(e, n)) return { y: this.GIARDINO_Y, zone: ZONE.SLOPE, rough: 0.12, side: 1 };
+    const f = this.floor(e, n);
+    if (!f || f.y >= r.y) return r;
+    return { y: f.y, zone: f.d < 5 && f.H > 8 ? ZONE.WALL : ZONE.SLOPE, rough: f.d < 5 ? 1.1 : 0.55, side: 1 };
+  },
+};
+
+/**
  * Blocco 4.6 (richiesta del committente, con la foto da drone di Street View, febbraio 2019): la sponda ovest del Ponte
  * Acquedotto. Il ponte arriva su uno slargo lastricato alla sua quota; la via (Via giudice Montea, tracciato OSM) sale
  * verso nord dentro una tagliata nella roccia fino al tornante, e torna verso sud sul pianoro, più alto di oltre 4 m,
@@ -2852,8 +2913,11 @@ const Terrain = {
     return { y, zone: ZONE.BANK, rough: 0.35, side: b.d < 60 ? b.side : 1 };
   },
 
+  /** Il canyon e i rioni disegnati a mano, col dirupo dietro la Cattedrale (lavoro-mappa). */
+  sampleProc(e, n) { return DirupoCattedrale.adjust(e, n, this.sampleProc0(e, n)); },
+
   /** Il canyon e i rioni disegnati a mano (fasi 2–3). */
-  sampleProc(e, n) {
+  sampleProc0(e, n) {
     const F = CONFIG.terrain.floorY;
     const L = Ravine.locate(e, n);
     if (L.side > 0) {
@@ -3865,10 +3929,10 @@ const World = {
         const k = i * 3, d = edge.depth?.[i] ?? 0, e = edge.samples[k], n = -edge.samples[k + 2];
         // nella trincea dei sottopassi (blocco M2) il terreno attorno resta al piano stradale: lì si ritaglia
         if (edge.wet?.[i]) continue;                    // blocco N5: sui sassi del guado il terreno resta il letto del torrente
-        features.push({ e, n, y: edge.samples[k + 1] + (d > 0.3 ? d : 0), r: edge.width / 2, b: edge.walk && (terrazza(e, n) || Gola.rock(e, n)) ? 2.5 : undefined });
+        features.push({ e, n, y: edge.samples[k + 1] + (d > 0.3 ? d : 0), r: edge.width / 2, b: (edge.walk && (terrazza(e, n) || Gola.rock(e, n))) || DirupoCattedrale.vicino(e, n) ? 2.5 : undefined });
       }
     }
-    for (const node of network.nodes) if (node.plaza) features.push({ e: node.e, n: node.n, y: node.y, r: node.plaza, b: terrazza(node.e, node.n) ? 2.5 : undefined });
+    for (const node of network.nodes) if (node.plaza) features.push({ e: node.e, n: node.n, y: node.y, r: node.plaza, b: terrazza(node.e, node.n) || DirupoCattedrale.vicino(node.e, node.n) ? 2.5 : undefined });
     features.push(...Stadio.platform());   // blocco M1: lo stadio sta su un terrapieno piano
     // Blocco M1: fuori dal centro storico l'orlo dei dischi segue le vie che arrivano, e il terreno con lui.
     for (const node of network.nodes) {
@@ -4554,6 +4618,8 @@ const Buildings = {
     try {
       const tris = THREE.ShapeUtils.triangulateShape(outer.map(([e, n]) => new THREE.Vector2(e, n)), holes.map((h) => h.map(([e, n]) => new THREE.Vector2(e, n))));
       const all = [outer, ...holes].flat(), hy = all.map(([e, n]) => Terrain.heightAt(e, n) + 0.12);
+      // il fondo è un piano tra i vertici: su un dislivello (il rudere 81 nella conca sotto la Cattedrale) farebbe lastre nel vuoto
+      if (Math.max(...hy) - Math.min(...hy) > 2.5) return;
       tris.forEach(([i, j, k], f) => tb.tri([all[i][0], hy[i], -all[i][1]], [all[j][0], hy[j], -all[j][1]], [all[k][0], hy[k], -all[k][1]],
         c.copy(earth).lerp(rubble, hash2(index, f) * 0.6).clone(), null, [0, 1, 0]));
     } catch { /* sagoma degenere: solo i muri */ }
@@ -4630,7 +4696,7 @@ const Buildings = {
 
       // Blocco N2b: i building=ruins OSM sul lato della città sono ruderi (h = altezza dei muri più alti rimasti in piedi)
       if (kind === 7) {
-        this.roofs.push({ pts: outer, top: gMax + Math.min(h, 2.5) + 0.5 });
+        this.roofs.push({ pts: outer, top: gMax + Math.min(h, 2.5) + 0.5, rudere: true });
         this.ruin(tb, outer, holes, h, index);
         return;
       }
@@ -5095,27 +5161,63 @@ const Buildings = {
       if (s[1] < cut - 0.3) box(0.9, G + 11.2 - base, 0.5, a, s[1] + 0.05, base, stoneDark);
     }
 
-    // Cappellone del Santissimo (1631): due piani sulla sporgenza a nord, verso la gravina
+    // Cappellone del Santissimo (1631) sulla sporgenza a nord, verso la gravina (lavoro-mappa: dalle viste 3D di Google Earth
+    // del committente, 08/12/2026): corpo ottagonale che scende fino in fondo al dirupo, cornicione all'altezza delle navate
+    // laterali, tamburo ottagonale più stretto con le finestrelle, cupola a otto spicchi coi costoloni, lanterna e croce.
     if (chapel) {
-      const top = G + 13.4, cr = Plane.orientedRect(chapel);
-      extrude(chapel, base, top, stone);
-      this.gableOnFootprint(tb, chapel, cr, top, Math.min(2.2, cr.hw * 0.5), tiles, stone);
-      const ccw = Plane.signedArea(chapel) > 0;
-      for (let i = 0; i < chapel.length; i++) {
-        const P = chapel[i], Q = chapel[(i + 1) % chapel.length], len = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
-        if (len < 2 || (Math.abs(B(P) - cut) < 0.05 && Math.abs(B(Q) - cut) < 0.05)) continue;   // lato sul taglio
-        let nx = (Q[1] - P[1]) / len, nn = -(Q[0] - P[0]) / len;
-        if (!ccw) { nx = -nx; nn = -nn; }
-        const f = wallFrame(tb, [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], [nx, nn]);
-        f.box(len + 0.3, 0.26, 0.4, light, 0, G + 5.4, 0.05);                  // marcapiano tra i due piani
-        f.box(len + 0.5, 0.45, 0.5, light, 0, top - 0.45, 0.05);               // cornicione
-        if (len > 4) {
+      const [ce, cn] = Plane.centroid(chapel);
+      const A = clamp(Math.min(...chapel.map(([e, n]) => Math.hypot(e - ce, n - cn))) + 1.2, 3.6, 4.8);   // apotema dell'ottagono
+      const oct = (ap) => Array.from({ length: 8 }, (_, k) => {
+        const a = yaw + Math.PI / 8 + (k * Math.PI) / 4, r = ap / Math.cos(Math.PI / 8);
+        return [ce + Math.cos(a) * r, cn + Math.sin(a) * r];
+      });
+      const faces = Array.from({ length: 8 }, (_, k) => [Math.cos(yaw + (k * Math.PI) / 4), Math.sin(yaw + (k * Math.PI) / 4)]);
+      const fl = DirupoCattedrale.floor(ce + v[0] * (A + 5), cn + v[1] * (A + 5));
+      const low = Math.min(...oct(A).map(([e, n]) => Terrain.heightAt(e, n)), fl ? fl.y : Infinity) - 0.6;
+      Buildings.cappellone = { c: [ce, cn], A };
+      const yC = G + 12.4, yD0 = G + 13.1, yD1 = G + 16.9;                     // cornicione, tamburo
+      extrude(oct(A), Math.min(base, low), yC, light);
+      extrude(oct(A + 0.25), Math.min(base, low), G + 0.2, stone);            // zoccolo di roccia squadrata sul dirupo
+      if (low < G - 4) extrude(oct(A + 1.8), low, G - 3.3, stone);           // lo sperone di conci su cui poggia, sopra la roccia
+      extrude(oct(A + 0.4), yC, yC + 0.55, stone);                            // cornicione
+      extrude(oct(A * 0.78), yD0 - 0.1, yD1, light);                          // tamburo
+      extrude(oct(A * 0.78 + 0.25), yD1, yD1 + 0.35, stone);
+      for (const [nx, nn] of faces) {
+        const f = wallFrame(tb, [ce + nx * A, cn + nn * A], [nx, nn]);
+        f.box(A * 0.83 + 0.1, 0.24, 0.3, stone, 0, G + 5.6, 0.05);           // marcapiano
+        if (nx * v[0] + nn * v[1] > -0.4) {                                  // le facce verso la navata restano cieche
           const win = new THREE.Shape();
-          win.moveTo(-0.6, 0); win.lineTo(0.6, 0); win.lineTo(0.6, 1.8); win.absarc(0, 1.8, 0.6, 0, Math.PI, false); win.closePath();
-          f.add(new THREE.ExtrudeGeometry(win, { depth: 0.08, bevelEnabled: false, curveSegments: 5 }), hole, 0, G + 8, 0);
-          f.box(0.8, 1.2, 0.08, hole, 0, G + 2.2, 0.02);
+          win.moveTo(-0.55, 0); win.lineTo(0.55, 0); win.lineTo(0.55, 1.7); win.absarc(0, 1.7, 0.55, 0, Math.PI, false); win.closePath();
+          f.add(new THREE.ExtrudeGeometry(win, { depth: 0.08, bevelEnabled: false, curveSegments: 5 }), hole, 0, G + 8.2, 0);
+          f.box(0.7, 1.1, 0.08, hole, 0, G + 2.4, 0.02);
+          if (low < G - 4) f.box(0.5, 1, 0.08, hole, 0, low + (G - low) * 0.45, 0.02);   // feritoia nel basamento sul dirupo
+        }
+        const fd = wallFrame(tb, [ce + nx * A * 0.78, cn + nn * A * 0.78], [nx, nn]);
+        fd.box(0.55, 1.3, 0.08, hole, 0, yD0 + 1.2, 0.02);                    // finestrelle del tamburo
+      }
+      // cupola a otto spicchi (LatheGeometry a 8 lati con gli spigoli sugli angoli del tamburo) e costoloni
+      const R = (A * 0.78) / Math.cos(Math.PI / 8);
+      const prof = [[0, 0], [R * 0.98, 0], [R * 0.95, 0.9], [R * 0.82, 1.9], [R * 0.6, 2.85], [R * 0.32, 3.45], [0.55, 3.7], [0, 3.72]];
+      const cup = new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 8, yaw + Math.PI / 8 + Math.PI / 2);
+      cup.translate(ce, yD1 + 0.35, -cn);
+      tb.addGeometry(cup, dome);
+      for (let k = 0; k < 8; k++) {
+        const a = yaw + Math.PI / 8 + (k * Math.PI) / 4;
+        for (let j = 1; j + 1 < prof.length - 1; j++) {
+          const [r0, y0] = prof[j], [r1, y1] = prof[j + 1], len = Math.hypot(r1 - r0, y1 - y0);
+          const g = new THREE.BoxGeometry(0.22, len + 0.1, 0.22);
+          g.rotateZ(-Math.atan2(r1 - r0, y1 - y0));
+          g.translate((r0 + r1) / 2 + 0.05, yD1 + 0.35 + (y0 + y1) / 2, 0);
+          g.rotateY(a);
+          g.translate(ce, 0, -cn);
+          tb.addGeometry(g, light);
         }
       }
+      const lant = new THREE.CylinderGeometry(0.62, 0.68, 1.3, 8); lant.translate(ce, yD1 + 4.6, -cn); tb.addGeometry(lant, light);
+      const capL = new THREE.ConeGeometry(0.8, 0.9, 8); capL.translate(ce, yD1 + 5.7, -cn); tb.addGeometry(capL, dome);
+      const crossV = new THREE.BoxGeometry(0.12, 1.3, 0.12); crossV.translate(ce, yD1 + 6.7, -cn); tb.addGeometry(crossV, iron);
+      const crossH = new THREE.BoxGeometry(0.6, 0.11, 0.12); crossH.rotateY(yaw); crossH.translate(ce, yD1 + 6.95, -cn); tb.addGeometry(crossH, iron);
+      this.roofs.push({ pts: oct(A), top: yD1 + 7.4, wall: yC });
     }
   },
 
@@ -9583,6 +9685,7 @@ const Details = {
     this.vieDalVero();                    // blocco 4.13: alberi, lampioni e arredi delle vie viste su Street View
     this.sanMichele();                    // blocco N2: terrazza, portico, ossario e ponticello di San Michele delle Grotte
     this.fondovico();                     // blocco N2: Piazzetta Fondovico, orti e macchia del rione, Hortus
+    this.dirupoCattedrale();              // lavoro-mappa: dirupo, sagrato col balconcino e giardino murato dietro la Cattedrale
     this.stairs();
     this.placeLanterns(landmarks.filter((l) => l.card !== false));
     Buildings.clearWindows(this.keepOut);
@@ -12972,6 +13075,141 @@ const Details = {
     }
     for (let q = 0; q < 8; q++) f.add(new THREE.BoxGeometry(0.42, 0.04, 0.04).rotateY(rnd() * TAU).rotateZ((rnd() - 0.5) * 0.6), bone[1], -2.1 + (rnd() - 0.5) * 1.1, y0 + 0.15 + rnd() * 0.5, -2.85 + (rnd() - 0.5) * 1.0);
     this.keepOut.push({ M: SM.portico, n: SM.facing, half: 4, top: top + 1 });
+  },
+
+  /**
+   * IL DIRUPO DIETRO LA CATTEDRALE (lavoro-mappa, 08/12/2026; viste 3D di Google Earth del committente, solo come riferimento;
+   * il terreno è `DirupoCattedrale`, sezione 4): la parete di tufo sotto il ciglio con il parapetto della terrazza panoramica,
+   * il sagrato rialzato lungo la facciata ovest che a nord finisce col balconcino a sbalzo sul dirupo (su un pilastro di
+   * conci), i muraglioni del giardino murato del palazzo della Cola Cola sul pendio della gravina, gli alberi della conca.
+   * Parete, muraglioni e pilastro nello strato degli edifici (si vedono anche da lontano), il resto nei dettagli.
+   */
+  dirupoCattedrale() {
+    const D = DirupoCattedrale, C = (h) => new THREE.Color(h);
+    const tufo = [C('#c9b48a'), C('#bfa97e'), C('#d2bf96')], conci = C('#d8c7a0'), cornice = C('#e6d9b8'), tetto = C('#cdbd97');
+    const big = (e, n) => Tiles.builderAt(e, n, 'edifici');
+    const seg = (A, B, step, fn) => {
+      const L = Math.hypot(B[0] - A[0], B[1] - A[1]), k = Math.max(1, Math.round(L / step)), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
+      for (let j = 0; j < k; j++) fn(lerp(A[0], B[0], (j + 0.5) / k), lerp(A[1], B[1], (j + 0.5) / k), L / k, u, [u[1], -u[0]], j);
+    };
+    this.dirupo = { parete: 0, muri: 0, alberi: 0 };
+    // una casa vera blocca la parete; il rudere 81 (sagoma grande quanto la conca) no
+    const casa = (e, n) => Buildings.roofs.some((r) => !r.rudere && Plane.contains(r.pts, e, n));
+
+    // 1. la parete di tufo sotto il ciglio (dove il salto supera 8 m) e il parapetto della terrazza panoramica
+    for (let i = 0; i + 1 < D.CIGLIO.length; i++) {
+      seg(D.CIGLIO[i], D.CIGLIO[i + 1], 2.2, (e, n, L, u, out, j) => {
+        const H = D.depthAt(e);
+        if (H < 8 || e < -36 || casa(e, n)) return;                          // a ovest il salto lo fanno i muraglioni del giardino
+        // un blocco spesso quanto il salto della maglia del terreno (4,6 m): la faccia verso la conca è verticale, a strati di
+        // tufo alti 3,2 m (alla stessa quota lungo tutta la parete) che sporgono e rientrano di poco, come le pareti della gravina
+        const K = Buildings.cappellone;
+        const w = 4.6, lo = D.TOP - H * 0.64 - 1.2;
+        // davanti alla cappella la roccia si ferma 3,5 m più in basso: il corpo ottagonale scende sullo sperone (viste di Earth)
+        const cap = K && Math.hypot(e - out[0] * w / 2 - K.c[0], n - out[1] * w / 2 - K.c[1]) < K.A + w + 0.4;
+        const yTop = cap ? D.TOP - 3.5 : D.TOP + 0.12;
+        for (let y = lo, b = Math.floor(lo / 3.2); y < yTop - 0.02; b++) {
+          const y1 = Math.min(yTop, (b + 1) * 3.2), jut = (hash2(b, i * 31 + j) - 0.5) * 0.5, ww = w + jut;
+          const oe = e - out[0] * ww / 2, on = n - out[1] * ww / 2;
+          big(oe, on).box(oe, on, y, L + 0.12, y1 - y, ww, u, tufo[((b % 3) + 3) % 3]);
+          y = y1;
+        }
+        this.dirupo.parete++;
+        // il parapetto sta sul ciglio; dove il vicolo v1329 corre lungo la terrazza si sposta sul blocco di tufo, fuori dalla via
+        let k = 0.3;
+        while (k > -1.8 && Terrain.conformer.clearance(e + out[0] * k, n + out[1] * k) < 0.55) k -= 0.3;
+        if (e > -31 && e < -3 && k > -1.8 && !casa(e, n)) {
+          this.near([e, n]).box(e + out[0] * k, n + out[1] * k, D.TOP - 0.1, L + 0.05, 0.95, 0.45, u, conci);
+          this.near([e, n]).box(e + out[0] * k, n + out[1] * k, D.TOP + 0.85, L + 0.12, 0.1, 0.6, u, cornice);
+        }
+      });
+    }
+
+    // 2. il sagrato lungo la facciata ovest e, a nord, il balconcino sul dirupo
+    const cat = DATA.building('Cattedrale');
+    if (cat) {
+      const outer = DATA.pairs(cat[3][0]);
+      // la facciata ovest: il lato più lungo che guarda a ovest
+      let W = null;
+      for (let i = 0; i < outer.length; i++) {
+        const P = outer[i], Q = outer[(i + 1) % outer.length], L = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+        const mid = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2];
+        if (L > 12 && mid[0] < Plane.centroid(outer)[0] - 15 && (!W || L > W.L)) W = { P, Q, L };
+      }
+      if (W) {
+        let { P, Q, L } = W;
+        if (P[1] > Q[1]) [P, Q] = [Q, P];                                  // da sud a nord
+        const t = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L], o = [-t[1], t[0]];   // o: verso ovest (fuori dalla facciata)
+        const ow = o[0] < 0 ? o : [-o[0], -o[1]];
+        const y0 = Terrain.heightAt(P[0] + ow[0] * 4, P[1] + ow[1] * 4), top = y0 + 0.85, wid = 2.6;
+        // fin dove arriva a nord: fino al ciglio, poi 2,2 m a sbalzo
+        let sEnd = L;
+        for (let s = L; s < L + 30; s += 0.5) {
+          const e = P[0] + t[0] * s + ow[0] * wid / 2, n = P[1] + t[1] * s + ow[1] * wid / 2;
+          sEnd = s;
+          if (D.floor(e, n)) break;
+        }
+        const sBal = sEnd + 2.2;
+        for (let s = 0.4; s < sBal; s += 2) {
+          const s1 = Math.min(sBal, s + 2), sm = (s + s1) / 2, e = P[0] + t[0] * sm + ow[0] * wid / 2, n = P[1] + t[1] * sm + ow[1] * wid / 2;
+          const over = sm > sEnd;
+          if (!over && !this.free(e, n, 0.3) && !Buildings.occupied(e - ow[0] * wid / 2, n - ow[1] * wid / 2)) continue;
+          const g = Terrain.heightAt(e, n);
+          this.near([e, n]).box(e, n, over ? top - 0.45 : Math.min(g, y0) - 0.3, s1 - s + 0.03, over ? 0.45 : top - Math.min(g, y0) + 0.3, wid, t, conci);
+          // parapetto sul lato esterno (con il varco dei gradini davanti al portale centrale), e in testa al balconcino
+          const portal = Math.abs(sm - L / 2) < 2.2;
+          const pe = e + ow[0] * (wid / 2 - 0.2), pn = n + ow[1] * (wid / 2 - 0.2);
+          if (!portal) this.near([e, n]).box(pe, pn, top, s1 - s + 0.03, 1.0, 0.35, t, cornice);
+          else this.near([e, n]).box(e + ow[0] * (wid / 2 + 0.6), n + ow[1] * (wid / 2 + 0.6), y0 - 0.3, s1 - s, 0.75, 1.2, t, conci);   // gradini
+          if (over) this.near([e, n]).box(e - ow[0] * (wid / 2 - 0.2), n - ow[1] * (wid / 2 - 0.2), top, s1 - s + 0.03, 1.0, 0.35, t, cornice);
+        }
+        // testata del balconcino, mensole e pilastro di conci fino in fondo al dirupo
+        const be = P[0] + t[0] * sBal + ow[0] * wid / 2, bn = P[1] + t[1] * sBal + ow[1] * wid / 2;
+        this.near([be, bn]).box(be, bn, top, wid, 1.0, 0.35, o, cornice);
+        const me = P[0] + t[0] * (sEnd + 0.9) + ow[0] * wid / 2, mn = P[1] + t[1] * (sEnd + 0.9) + ow[1] * wid / 2;
+        const f = D.floor(me, mn), foot = (f ? f.y : y0 - 10) - 1;
+        big(me, mn).box(me, mn, foot, 1.9, top - 0.45 - foot, wid - 0.6, t, conci);
+        for (const k of [-0.8, 0.8]) this.near([me, mn]).box(me + ow[0] * k, mn + ow[1] * k, top - 1.3, 2.6, 0.85, 0.4, t, cornice);
+      }
+    }
+
+    // 3. i muraglioni del giardino murato (non il lato contro il palazzo), alti dal pendio al terrapieno
+    const G = D.GIARDINO, ccw = Plane.signedArea(G) > 0;
+    for (let i = 1; i < G.length; i++) {
+      const A = G[i], B = G[(i + 1) % G.length];
+      seg(A, B, 2.5, (e, n, L, u, out0, j) => {
+        const out = ccw ? out0 : [-out0[0], -out0[1]];
+        const go = Terrain.heightAt(e + out[0] * 1.8, n + out[1] * 1.8);
+        const lo = Math.min(go, D.GIARDINO_Y) - 0.6, hi = Math.max(D.GIARDINO_Y + 1.1, go + 0.9);
+        const ce = e + out[0] * 0.5, cn = n + out[1] * 0.5;
+        big(ce, cn).box(ce, cn, lo, L + 0.1, hi - lo, 1.2, u, j % 2 ? tufo[0] : tufo[2]);
+        this.near([ce, cn]).box(ce, cn, hi, L + 0.15, 0.12, 1.4, u, tetto);
+        this.dirupo.muri++;
+      });
+    }
+
+    // 4. gli alberi della conca e del giardino (chiome basse: sotto la linea d'occhio dalla ringhiera verso il ponte)
+    const S = Tiles.treeShapes(), rnd = rng(1631), green = [C('#3f5a2e'), C('#4d6a34'), C('#5a7838'), C('#465f30')], bark = C('#5b4a3a');
+    const pts = [];
+    for (let e = -30; e <= 52; e += 3.6) for (let n = 22; n <= 74; n += 3.6) {
+      const pe = e + (rnd() - 0.5) * 2.4, pn = n + (rnd() - 0.5) * 2.4, f = D.floor(pe, pn);
+      if (f && f.d > 4.5 && f.H > 9 && rnd() < 0.62) pts.push([pe, pn]);
+    }
+    for (let k = 0; k < 14; k++) {
+      const [a, b, c, d] = Plane.bbox(G), pe = lerp(a, b, rnd()), pn = lerp(c, d, rnd());
+      if (D.inGiardino(pe, pn) && !D.inGiardino(pe, pn, -2.5)) continue;
+      if (D.inGiardino(pe, pn)) pts.push([pe, pn]);
+    }
+    pts.forEach(([e, n], k) => {
+      if (!this.free(e, n, 1.6)) return;
+      const g = Terrain.heightAt(e, n), s = 0.75 + rnd() * 0.45, rot = rnd() * TAU, near = Tiles.builderAt(e, n, 'alberi');
+      const far = k % 2 ? Tiles.builderAt(e, n, 'alberiLontani') : null;
+      const top = Math.min(g + 4.6 * s, -3.5);
+      Tiles.put(near, S.trunk, bark, e, g - 0.2, n, 1.1, Math.max(1, top - g - 2), 1.1, rot);
+      Tiles.put(near, S.round, green[k % 4], e, top - 1.4 * s, n, 2.9 * s, 1.6 * s, 2.7 * s, rot);
+      if (far) Tiles.put(far, S.round, green[k % 4], e, top - 1.4 * s, n, 2.9 * s, 1.6 * s, 2.7 * s, rot);
+      this.dirupo.alberi++;
+    });
   },
 
   /**
