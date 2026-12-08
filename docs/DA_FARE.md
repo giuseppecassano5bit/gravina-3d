@@ -42,9 +42,25 @@ terrazzi sulle ali, 13 assi di finestre su due piani, balconcino, portone e port
 (8 assi, finestroni del piano nobile, tre archi); **Purgatorio** rifatto (`Buildings.purgatorioVolume`): fianchi bassi, navata a
 capanna, transetto, tiburio ottagonale, cupola a spicchi grigia coi costoloni, lanterna, campaniletto, oculo e finestrone;
 lato sud: Biblioteca Finia col padiglione in lastre grigie, terrazze bianche, coppi sul grande isolato a est.
-Da fare: Via Museo (isolato OSM unico a est della via, baricentro [148.5, 22]: su Earth tante case coi cortili), facciata
-mistilinea del Purgatorio, piano terra della Curia nascosto su Earth (non verificato); il terreno della piazza nel diorama è circa
+Da fare: piano terra della Curia nascosto su Earth (non verificato); il terreno della piazza nel diorama è circa
 3 m più alto della CTR (piede del Purgatorio 351,5 m = −3,5): non toccato, per le pendenze delle vie.
+Poi (stesso giorno, Via D'Ales, Via Orsini e Via Museo fino al Museo Pomarici Santomasi, Claude Code: CTR + Earth zenitale e
+obliqua): `tools/ctr_puglia.py --scrivi` divide l'isolato OSM unico a est di Via Museo e le altre 19 sagome della zona
+(`CTR_ZONE`, riga col `true`) in **276 case della CTR** (grafo delle linee «dividente edificio civile» con la sagoma, cortili
+dagli «atrio (cavedio)»), ognuna alta come la sua gronda sopra la strada del diorama (`Buildings.caseCTR`, `deltaCTR`: il
+terreno del diorama sta circa 4,5 m sopra il piede CTR, come il suolo di Earth). Le 38 case senza gronda: 16 con la quota letta su
+Earth (`EARTH_QUOTE_TETTI`), le altre con la mediana delle vicine. Colori dei tetti dalle viste zenitali di Earth
+(`tools/earth_tetti.py`, `EARTH_TETTI`: 223 tetti, 18 a coppi, 53 in ombra con la tavolozza). Finestre e porte solo dove Earth le
+mostra (`EARTH_FACCIATE` con `assolute: true`, quote s.l.m.): fronte su Via Museo dell'isolato a [148.5, 22] e fronte del Museo
+Pomarici Santomasi (portale spostato sotto la porta-finestra del balcone); gli altri fronti dei vicoli (3,4–3,7 m di larghezza)
+su Earth non si vedono: muri ciechi, **non verificati**. **Facciata mistilinea del Purgatorio** (`purgatorioVolume`, Earth da sud:
+cornice 364 m, oculo 366, cima 369): ordine superiore largo circa 10 m con l'oculo, volute convesse, spalle, curve concave e
+tratto piatto in cima; la navata è centrata sull'asse letto su Earth.
+Prove: `simula` verde (0 problemi, 0 case e 0 dettagli sulla strada), `interazioni` 87/87 (0 ostacoli verso il ponte);
+`prestazioni` su PC: «alta» 471 970 triangoli (prima 471 570), «mongolfiera» 423 697 (422 509), «scacchi» 402 368 (402 442),
+«centro» 360 786 (368 940), draw call al massimo 57: il tetto dei 400 000 era già superato prima di questa zona.
+Da fare: il tetto del Museo su Earth ha più falde e un cortiletto (qui un solo tetto a coppi); fronti di Via Orsini e di Via D'Ales
+nord da contare su Earth; poi San Michele delle Grotte e Piazza Pellicciari.
 Il lavoro continua a staffetta: `riferimenti/PROMPT_STAFFETTA_EARTH.md`.
 
 Stato al 10 novembre 2026: blocco 4.13 unito su `main` (PR #41, 10/11/2026); **blocco 4.14 (rilievo delle vie, secondo lotto) sul branch `fase-4-14-vie`**, pull request in attesa del committente. Viste finora 20 vie; il resto del rilievo 4.12 è ancora `non verificato`: vedi le sezioni «Blocco 4.14» e «Blocco 4.13».

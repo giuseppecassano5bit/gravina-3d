@@ -450,6 +450,11 @@ Dati geografici della città intera (fase 3.4):
   Regione Puglia, SIT Puglia, **Carta Tecnica Regionale 1:5000** (volo 2006), fogli 454132 e 454143, punti «quota gronda
   edificio» e «quota piede fabbricato» (UTM 33N WGS84, m s.l.m.); la tabella `CTR_ALTEZZE` la scrive `tools/ctr_puglia.py`
   dagli zip scaricati da sit.puglia.it (non nel repository). Licenza dei dati della Regione da confermare prima di unire su `main`.
+  Nelle righe di `CTR_ZONE` col quinto elemento `true` (Via D'Ales, Via Orsini, Via Museo) le sagome OSM si dividono nelle case
+  della CTR con le linee «dividente edificio civile», i cortili («atrio (cavedio)») e i punti di gronda e di piede di ogni casa:
+  tabella `CTR_UNITA`, scritta da `tools/ctr_puglia.py --scrivi`.
   Tetti, cupole e facciate (finestre, balconi, porte contati sulle viste 3D di Google Earth, solo come riferimento visivo):
-  tabelle `EARTH_EDIFICI` ed `EARTH_FACCIATE`.
+  tabelle `EARTH_EDIFICI`, `EARTH_FACCIATE` ed `EARTH_QUOTE_TETTI` (quote dei tetti lette col cursore dove la CTR non ha la
+  gronda); colori dei tetti e coppi campionati sulle viste zenitali di Google Earth da `tools/earth_tetti.py` (tabella
+  `EARTH_TETTI`; le immagini e le calibrazioni restano in `riferimenti/`, fuori dal repository).
 * Quote del terreno: [Copernicus DEM GLO-30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM), tessera N40 E016 dal [registro Open Data di AWS](https://registry.opendata.aws/copernicus-dem/)

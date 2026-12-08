@@ -137,6 +137,256 @@ def edge_dist(p, x, y):
     return best
 
 
+# ── linee e poligoni della CTR (shapefile PolyLine/Polygon, anche con la Z) ──────────────────────────────
+def shp_parts(b):
+    """Per ogni record: lista di anelli/tratti [(E, N), …] (PolyLine o Polygon), None per gli altri tipi."""
+    o, out = 100, []
+    while o + 8 <= len(b):
+        ln = struct.unpack('>i', b[o + 4:o + 8])[0]; c = b[o + 8:o + 8 + ln * 2]; o += 8 + ln * 2
+        t = struct.unpack('<i', c[:4])[0]
+        if t not in (3, 5, 13, 15):
+            out.append(None); continue
+        nparts, npts = struct.unpack('<ii', c[36:44])
+        parts = list(struct.unpack('<%di' % nparts, c[44:44 + 4 * nparts])) + [npts]
+        p0 = 44 + 4 * nparts
+        pts = [struct.unpack('<dd', c[p0 + 16 * k:p0 + 16 * k + 16]) for k in range(npts)]
+        out.append([pts[parts[k]:parts[k + 1]] for k in range(nparts)])
+    return out
+
+
+def ctr_layer(zips, layer, descr):
+    """Tratti (o anelli) della CTR con la descrizione `descr`, in coordinate locali."""
+    out = []
+    for z in zips:
+        with zipfile.ZipFile(z) as zf:
+            names = zf.namelist()
+            dbf = next(n for n in names if n.endswith('_%s.dbf' % layer)); shp = dbf[:-4] + '.shp'
+            for row, parts in zip(dbf_rows(zf.read(dbf)), shp_parts(zf.read(shp))):
+                if parts and row['DESCR'] == descr:
+                    out.extend([[utm_to_local(E, N) for E, N in r] for r in parts])
+    return out
+
+
+def area(p):
+    return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(p, p[1:] + p[:1])) / 2
+
+
+def seg_x(a, b, c, d):
+    """Parametri (t, u) dell'incrocio dei segmenti a-b e c-d, o None."""
+    rx, ry = b[0] - a[0], b[1] - a[1]; sx, sy = d[0] - c[0], d[1] - c[1]
+    den = rx * sy - ry * sx
+    if abs(den) < 1e-9:
+        return None
+    t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den; u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den
+    return (t, u) if -1e-9 <= t <= 1 + 1e-9 and -1e-9 <= u <= 1 + 1e-9 else None
+
+
+def interior_point(poly):
+    """Un punto sicuramente dentro il poligono (centro del tratto più lungo di una linea orizzontale)."""
+    ys = sorted(set(y for _, y in poly))
+    best = None
+    for k in range(len(ys) - 1):
+        y = (ys[k] + ys[k + 1]) / 2
+        xs = sorted(x0 + (y - y0) * (x1 - x0) / (y1 - y0) for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1])
+                    if (y0 > y) != (y1 > y))
+        for i in range(0, len(xs) - 1, 2):
+            w = xs[i + 1] - xs[i]
+            if best is None or w > best[0]:
+                best = (w, ((xs[i] + xs[i + 1]) / 2, y))
+    return best[1] if best else centroid(poly)
+
+
+def split_building(outer, holes, dividers, ext=1.2, min_area=5.0):
+    """Divide la sagoma OSM (con i cortili) lungo le linee «dividente edificio civile» della CTR: grafo planare dei lati
+    della sagoma e dei divisori (allungati di `ext` alle estremità, che di solito toccano il contorno CTR a meno di 1 m),
+    via i rami pendenti, poi le facce. Le facce più piccole di `min_area` si uniscono alla vicina col lato comune più
+    lungo. Restituisce [(anello, [cortili])]."""
+    rings = [outer] + holes
+    segs = []                                                  # (a, b, divisore?)
+    for r in rings:
+        for a, b in zip(r, r[1:] + r[:1]):
+            segs.append((a, b, False))
+    xs = [x for x, _ in outer]; ys = [y for _, y in outer]
+    bb = (min(xs) - 2, max(xs) + 2, min(ys) - 2, max(ys) + 2)
+    for line in dividers:
+        if not any(bb[0] < x < bb[1] and bb[2] < y < bb[3] for x, y in line):
+            continue
+        pts = list(line)
+        for i0, i1 in ((0, 1), (-1, -2)):                      # allunga i capi
+            (x0, y0), (x1, y1) = pts[i0], pts[i1]
+            L = math.hypot(x0 - x1, y0 - y1) or 1
+            pts[i0] = (x0 + (x0 - x1) / L * ext, y0 + (y0 - y1) / L * ext)
+        for a, b in zip(pts, pts[1:]):
+            segs.append((a, b, True))
+    # spezza i segmenti negli incroci
+    cuts = [[0.0, 1.0] for _ in segs]
+    for i in range(len(segs)):
+        for j in range(i + 1, len(segs)):
+            if not segs[i][2] and not segs[j][2]:
+                continue
+            r = seg_x(segs[i][0], segs[i][1], segs[j][0], segs[j][1])
+            if r:
+                cuts[i].append(r[0]); cuts[j].append(r[1])
+    nodes, key = [], {}
+
+    def node(p):
+        k = (round(p[0] / 0.08), round(p[1] / 0.08))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if (k[0] + dx, k[1] + dy) in key:
+                    return key[(k[0] + dx, k[1] + dy)]
+        key[k] = len(nodes); nodes.append(p); return key[k]
+
+    edges = set()
+    for (a, b, div), ts in zip(segs, cuts):
+        ts = sorted(set(round(t, 6) for t in ts))
+        for t0, t1 in zip(ts, ts[1:]):
+            p = (a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0); q = (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1)
+            u, v = node(p), node(q)
+            if u == v:
+                continue
+            if div:                                            # solo i pezzi di divisore dentro la sagoma
+                m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+                if not inside(outer, *m) or any(inside(h, *m) for h in holes) or edge_dist(outer, *m) < 0.02:
+                    continue
+            edges.add((min(u, v), max(u, v)))
+    adj = {}
+    for u, v in edges:
+        adj.setdefault(u, set()).add(v); adj.setdefault(v, set()).add(u)
+    changed = True
+    while changed:                                             # via i rami pendenti
+        changed = False
+        for u in [u for u, s in adj.items() if len(s) < 2]:
+            for v in adj.pop(u, ()):
+                adj[v].discard(u)
+            changed = True
+    ang = lambda u, v: math.atan2(nodes[v][1] - nodes[u][1], nodes[v][0] - nodes[u][0])
+    order = {u: sorted(s, key=lambda v: ang(u, v)) for u, s in adj.items()}
+    seen, cycles = set(), []
+    for u in order:
+        for v in order[u]:
+            if (u, v) in seen:
+                continue
+            cyc, a, b = [], u, v
+            while (a, b) not in seen:
+                seen.add((a, b)); cyc.append(a)
+                lst = order[b]; i = lst.index(a)
+                a, b = b, lst[(i - 1) % len(lst)]              # gira a destra: la faccia sta a sinistra
+            cycles.append(cyc)
+    faces, negs = [], []
+    for cyc in cycles:
+        poly = [nodes[i] for i in cyc]
+        A = area(poly)
+        (faces if A > 0 else negs).append((A, cyc, poly))
+    faces = [f for f in faces if not any(inside(h, *interior_point(f[2])) for h in holes)]
+    # unisce le facce piccole alla vicina col lato comune più lungo
+    owner = {}
+    for k, (_, cyc, _) in enumerate(faces):
+        for a, b in zip(cyc, cyc[1:] + cyc[:1]):
+            owner[(a, b)] = k
+    group = list(range(len(faces)))
+    find = lambda k: k if group[k] == k else find(group[k])
+    for k in sorted(range(len(faces)), key=lambda k: faces[k][0]):
+        if faces[k][0] >= min_area:
+            continue
+        shared = {}
+        for a, b in zip(faces[k][1], faces[k][1][1:] + faces[k][1][:1]):
+            o = owner.get((b, a))
+            if o is not None and find(o) != find(k):
+                shared[find(o)] = shared.get(find(o), 0) + math.dist(nodes[a], nodes[b])
+        if shared:
+            group[find(k)] = max(shared, key=shared.get)
+    out = []
+    for g in sorted(set(find(k) for k in range(len(faces)))):
+        members = {k for k in range(len(faces)) if find(k) == g}
+        hes = [(a, b) for k in members for a, b in zip(faces[k][1], faces[k][1][1:] + faces[k][1][:1])
+               if owner.get((b, a)) is None or find(owner[(b, a)]) != g]
+        nxt = {}
+        for a, b in hes:
+            nxt.setdefault(a, []).append(b)
+        loops = []
+        while nxt:
+            a = next(iter(nxt)); loop = [a]
+            while True:
+                b = nxt[a].pop()
+                if not nxt[a]:
+                    del nxt[a]
+                if b == loop[0]:
+                    break
+                loop.append(b); a = b
+                if a not in nxt:
+                    break
+            loops.append([nodes[i] for i in loop])
+        loops.sort(key=lambda r: -abs(area(r)))
+        ring, inner = loops[0], [r for r in loops[1:] if abs(area(r)) > 0.5]
+        out.append([simplify(ring), [simplify(r) for r in inner]])
+    # i cortili OSM che non toccano i divisori: dentro la faccia che li contiene
+    for A, cyc, poly in negs:
+        if abs(A) >= abs(area(outer)) - 1:
+            continue
+        p = poly[0]
+        for f in out:
+            if inside(f[0], *interior_point([(x, y) for x, y in reversed(poly)])) and not any(abs(area(h) + A) < 0.5 for h in f[1]):
+                f[1].append(simplify(list(reversed(poly)))); break
+    return out
+
+
+def simplify(r, eps=0.05):
+    """Toglie i vertici allineati (e i doppioni) di un anello."""
+    out = list(r)
+    changed = True
+    while changed and len(out) > 3:
+        changed = False
+        for i in range(len(out)):
+            a, b, c = out[i - 1], out[i], out[(i + 1) % len(out)]
+            cr = abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
+            if math.dist(a, b) < 0.05 or cr / (math.dist(a, c) or 1) < eps:
+                del out[i]; changed = True; break
+    return out
+
+
+def zone_unita(html):
+    """I rettangoli di CTR_ZONE in index.html con le case divise (quinto elemento `true`)."""
+    m = re.search(r'const CTR_ZONE = \[(.*?)\n\];', html, re.S)
+    out = []
+    for z in re.finditer(r'\[\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*true\s*\]', m.group(1) if m else ''):
+        out.append(tuple(float(v) for v in z.groups()))
+    return out
+
+
+def unita(html, zips, gronda, piede):
+    """Righe di CTR_UNITA per le sagome nelle zone con le case divise:
+    [e, n, [[anello piatto, quota gronda − 355 (null se la CTR non la dà), [cortili piatti]], …], [piede: e, n, q − 355, …]]."""
+    dividers = ctr_layer(zips, 'lin', 'dividente edificio civile')
+    zones = zone_unita(html)
+    rows = []
+    for kind, h, rings in geo_buildings(html):
+        outer = rings[0]
+        ce, cn = centroid(outer)
+        if kind in (1, 2, 7) or not any(z[0] < ce < z[2] and z[1] < cn < z[3] for z in zones):
+            continue
+        if area(outer) < 0:
+            outer = outer[::-1]
+        holes = [r for r in rings[1:] if len(r) >= 3]
+        faces = split_building(outer, holes, dividers)
+        if len(faces) < 2:
+            continue
+        units = []
+        for ring, inner in faces:
+            g = sorted(z for x, y, z in gronda if inside(ring, x, y) and not any(inside(hh, x, y) for hh in inner))
+            units.append([ring, round(g[len(g) // 2] - QUOTA0, 1) if g else None, inner])
+        xs, ys = [x for x, _ in outer], [y for _, y in outer]
+        foot = [(x, y, z) for x, y, z in piede if min(xs) - 3 < x < max(xs) + 3 and min(ys) - 3 < y < max(ys) + 3
+                and (inside(outer, x, y) or edge_dist(outer, x, y) < 3)]
+        rows.append((round(ce, 1), round(cn, 1), units, foot))
+    return rows
+
+
+def fmt_ring(r):
+    return '[' + ','.join(f'{x:.1f},{y:.1f}' for x, y in r) + ']'
+
+
+
 def main():
     zips = [a for a in sys.argv[1:] if a.endswith('.zip')]
     html = HTML.read_text(encoding='utf-8')
@@ -159,12 +409,26 @@ def main():
             continue
         rows.append((round(ce, 1), round(cn, 1), alto, round(g75 - QUOTA0, 1)))
     print(f'{len(gronda)} punti di gronda, {len(piede)} al piede; {len(rows)} sagome del centro storico con l\'altezza CTR')
+    urows = unita(html, zips, gronda, piede)
+    print(f'{len(urows)} sagome divise nelle case della CTR ({sum(len(u) for _, _, u, _ in urows)} case)')
+    if '--json' in sys.argv:
+        import json
+        Path(sys.argv[sys.argv.index('--json') + 1]).write_text(json.dumps(urows))
     if '--scrivi' in sys.argv:
         body = ',\n'.join(','.join(f'[{e},{n},{a},{q}]' for e, n, a, q in rows[i:i + 8]) for i in range(0, len(rows), 8))
         block = ('/* @@CTR-INIZIO@@ generato da tools/ctr_puglia.py: non modificare a mano.\n'
                  ' * Regione Puglia, SIT Puglia, CTR 1:5000 (2006), fogli 454132 e 454143: [e, n, altezza del cornicione sopra\n'
                  ' * il piede più alto, quota della gronda − 355], per le sagome di GEO.buildings del centro storico. */\n'
-                 f'const CTR_ALTEZZE = [\n{body}\n];\n/* @@CTR-FINE@@ */')
+                 f'const CTR_ALTEZZE = [\n{body}\n];')
+        ub = []
+        for e, n, units, foot in urows:
+            us = ','.join(f'[{fmt_ring(r)},{"null" if g is None else g},[{",".join(fmt_ring(h) for h in inner)}]]' for r, g, inner in units)
+            fs = ','.join(f'{x:.1f},{y:.1f},{z - QUOTA0:.1f}' for x, y, z in foot)
+            ub.append(f'[{e},{n},[{us}],[{fs}]]')
+        block += ('\n/* @@CTR-UNITA@@ generato da tools/ctr_puglia.py: le sagome OSM delle zone di CTR_ZONE col quinto elemento `true`\n'
+                  ' * divise nelle case della CTR (linee «dividente edificio civile»): [e, n del baricentro, [[anello, quota della gronda − 355\n'
+                  ' * (null: la CTR non la dà), [cortili]], …], [punti al piede: e, n, quota − 355, …]]. */\n'
+                  'const CTR_UNITA = [\n' + ',\n'.join(ub) + '\n];\n/* @@CTR-FINE@@ */')
         new, k = re.subn(r'/\* @@CTR-INIZIO@@.*?@@CTR-FINE@@ \*/', lambda m: block, html, flags=re.S)
         if not k:
             raise SystemExit('marcatori @@CTR-INIZIO@@/@@CTR-FINE@@ non trovati in index.html')
