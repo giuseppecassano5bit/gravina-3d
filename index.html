@@ -9814,6 +9814,139 @@ const EARTH_FACCIATE = [
 ];
 
 /**
+ * PROSPETTI DAL VERO (lavoro-mappa, 08/12/2026, regola tassativa del committente): un fronte per riga, misurato sugli
+ * screenshot di Street View con tools/sv_misura.py (Chrome vero; indirizzo e data in `fonte`).
+ * a, b = spigoli sinistro e destro visti dalla strada [e, n]; alto = sommità del muro sopra la strada; muro = intonaco;
+ * da = quota del piede se è un corpo sopra i tetti (torretta); base = zoccolo/piano terra [altezza, colore]; corpo = [profondità, colore del tetto] se il fronte supera la sagoma;
+ * cornici = [quota del piede, altezza, sporgenza, colore]; lesene = [x, quota piede, quota cima, larghezza];
+ * apri = aperture { t, x: [assi in m da a], y: piede sopra la strada (0 = soglia a filo strada), w, h, c: cornice di pietra,
+ * p: colore di ante o persiane, tim: 'lunetta' | 'triangolo' | 'cappello' } con t = 'f' finestra, 'pf' porta-finestra,
+ * 'porta', 'arco' (portone o vetrina ad arco), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo';
+ * balconi = [x0, x1, quota del piano, sporgenza]. Su questi fronti le finestre generate si spengono.
+ */
+const PROSPETTI = [
+  // Palazzo rosso di Piazza Benedetto XIII, fronte nord-ovest (Street View «Piazza Benedetto XIII», mag 2025, heading 130°):
+  // piano terra di pietra con portone ad arco, caffè ad arco, vetrine e due serrande; piano nobile con 7 porte-finestre
+  // (le due al centro con la lunetta e il balcone lungo), 7 finestre al secondo e 6 finestrelle sotto il tetto
+  { fonte: 'SV Piazza Benedetto XIII, mag 2025', a: [149.2, -14.5], b: [132.4, -35.6], alto: 16.8, muro: '#98453f',
+    base: [4.35, '#d9cdb0'], corpo: [7, '#a8704f'],
+    cornici: [[4.25, 0.38, 0.22], [9.3, 0.16, 0.1], [10.3, 0.12, 0.07], [13.55, 0.5, 0.28], [16.3, 0.5, 0.3]],
+    apri: [
+      { t: 'f', x: [2.28, 6.15, 9.54, 14.2, 17.84, 23.6], y: 14.2, w: 0.85, h: 0.95, c: '#e9dfc6' },
+      { t: 'f', x: [2.2, 6.15, 9.75, 14.15, 17.8, 20.55, 23.6], y: 10.45, w: 1.1, h: 1.8, c: '#e9dfc6' },
+      { t: 'pf', x: [2.26, 6.04, 17.78, 20.56, 23.54], y: 4.7, w: 1.15, h: 2.95, c: '#e9dfc6' },
+      { t: 'pf', x: [9.7, 14.07], y: 4.7, w: 1.2, h: 2.95, c: '#e9dfc6', tim: 'lunetta' },
+      { t: 'arco', x: [13.95], y: 0, w: 2.3, h: 3.95, c: '#e2d6b8', p: '#6b3f27' },
+      { t: 'arco', x: [9.8], y: 0, w: 2.2, h: 3.95, c: '#e2d6b8', p: '#27302f' },
+      { t: 'vetrina', x: [2.45, 6.2], y: 0, w: 2.1, h: 2.9 },
+      { t: 'garage', x: [17.65, 23.45], y: 0, w: 1.9, h: 2.3, p: '#a57c50' },
+    ],
+    balconi: [[7.6, 16.05, 4.62, 0.75], [1.4, 3.15, 4.62, 0.45], [5.25, 6.85, 4.62, 0.12], [17.0, 18.55, 4.62, 0.12],
+      [19.75, 21.35, 4.62, 0.12], [22.75, 24.35, 4.62, 0.12]] },
+  // Via Abbrazzo D'Ales, lato ovest dal Purgatorio a nord: palazzo di conci chiari col portone n. 3 ad arco e la sovraluce in
+  // ferro, l'oculo esagonale, la porta verde, l'androne ad arco imbiancato e le persiane verdi (SV «3 Via Abbrazzo D'Ales», ott 2025)
+  { fonte: "SV 3 Via Abbrazzo D'Ales, ott 2025", a: [134.12, 22], b: [133.8, 39.8], alto: 11.8, muro: '#d9c7a0',
+    cornici: [[4.75, 0.14, 0.1, '#c9b78f'], [11.35, 0.45, 0.25]],
+    apri: [
+      { t: 'f', x: [1.3], y: 1.0, w: 1.0, h: 1.4, c: '#cbb994', p: '#3a342c' },
+      { t: 'arco', x: [7.7], y: 0, w: 2.1, h: 4.4, c: '#e3d4b0', p: '#31483a' },
+      { t: 'oculo', x: [7.9], y: 5.7, w: 1.0, c: '#e3d4b0' },
+      { t: 'porta', x: [12.1], y: 0, w: 1.15, h: 2.9, c: '#e3d4b0', p: '#2f4a39' },
+      { t: 'arco', x: [16.4], y: 0, w: 1.9, h: 3.6, c: '#e8e2d0', p: '#cfc8b6' },
+      { t: 'f', x: [3.0, 11.9, 16.3], y: 5.2, w: 1.1, h: 2.1, c: '#e3d4b0', p: '#40614c', tim: 'cappello' },
+      { t: 'f', x: [3.0, 11.9, 16.3], y: 8.5, w: 1.0, h: 1.9, c: '#e3d4b0', p: '#40614c', tim: 'cappello' },
+    ] },
+  { fonte: "SV 3 Via Abbrazzo D'Ales, ott 2025", a: [133.95, 39.8], b: [135.9, 48.8], alto: 11.4, muro: '#e2dac8',
+    cornici: [[10.95, 0.45, 0.22]],
+    apri: [
+      { t: 'porta', x: [4.6], y: 0, w: 1.2, h: 2.9, c: '#e8e0cc', p: '#2f4a39' },
+      { t: 'porta', x: [7.6], y: 0, w: 1.1, h: 2.7, c: '#e8e0cc', p: '#2f4a39' },
+      { t: 'f', x: [2.6, 7.4], y: 8.3, w: 1.0, h: 1.8, c: '#ece5d2', p: '#40614c' },
+      { t: 'f', x: [2.6], y: 4.8, w: 1.1, h: 2.2, c: '#ece5d2', p: '#40614c', tim: 'cappello' },
+      { t: 'pf', x: [6.2], y: 4.4, w: 1.1, h: 2.5, c: '#ece5d2', p: '#40614c' },
+    ],
+    balconi: [[5.2, 7.4, 4.4, 0.55]] },
+  // Via Abbrazzo D'Ales, lato est: casa chiara con la serranda, il portone di lamiera grigia e due balconi in ferro
+  { fonte: "SV 3 Via Abbrazzo D'Ales, ott 2025", a: [143.3, 28.3], b: [139.2, 23.2], alto: 12, muro: '#ddd5c1', corpo: [3, '#b9ae98'],
+    cornici: [[11.55, 0.4, 0.2]],
+    apri: [
+      { t: 'garage', x: [2.8], y: 0, w: 2.0, h: 3.0, p: '#4c5056' },
+      { t: 'porta', x: [5.2], y: 0, w: 1.9, h: 2.9, p: '#999d9b' },
+      { t: 'pf', x: [3.8], y: 4.35, w: 1.1, h: 2.3, c: '#e9e2cf', p: '#e4e0d4' },
+      { t: 'pf', x: [4.2], y: 8.35, w: 1.1, h: 2.2, c: '#e9e2cf', p: '#6b4630' },
+    ],
+    balconi: [[2.4, 5.2, 4.35, 0.6], [3.0, 5.4, 8.35, 0.4]] },
+  // Via Abbrazzo D'Ales, lato est: casa ocra col lungo balcone di ferro battuto su mensole, il portone grigio ad arco, la serranda
+  { fonte: "SV 3 Via Abbrazzo D'Ales, ott 2025", a: [141.6, 44.2], b: [138.7, 32.3], alto: 12, muro: '#cc9b55', corpo: [2.5, '#b9a07c'],
+    base: [1.0, '#a2705a'], cornici: [[11.5, 0.45, 0.25, '#c58d72']], lesene: [[11.95, 4.4, 11.5, 0.5, '#bd7d62']],
+    apri: [
+      { t: 'garage', x: [3.3], y: 0, w: 1.8, h: 3.0, p: '#7d7f7c' },
+      { t: 'arco', x: [7.8], y: 0, w: 2.7, h: 3.9, c: '#d8c49c', p: '#b4b6b1' },
+      { t: 'arco', x: [11.0], y: 0, w: 1.3, h: 3.1, c: '#c79a5e', p: '#d0a463' },
+      { t: 'pf', x: [4.6, 7.6, 10.7], y: 4.45, w: 1.15, h: 2.7, c: '#c9856c', p: '#6f937c', tim: 'cappello' },
+      { t: 'f', x: [9.2], y: 5.6, w: 0.9, h: 1.0, p: '#6f937c' },
+      { t: 'f', x: [4.6, 10.7], y: 8.3, w: 1.1, h: 2.0, c: '#c9856c', p: '#6f937c' },
+    ],
+    balconi: [[3.2, 12.2, 4.4, 0.95]] },
+  // Piazza Benedetto XIII, lato nord-est (SV «Piazza Benedetto XIII», ott 2025): casa bianca d'angolo con la torretta e i portoni
+  // di legno ad arco; palazzo rosa e palazzo giallo di quattro piani con le persiane verdi e i balconcini
+  { fonte: 'SV Piazza Benedetto XIII, ott 2025', a: [141.3, 2.15], b: [146.1, 2.65], alto: 10.4, muro: '#e9e3d4',
+    cornici: [[10.05, 0.35, 0.22]],
+    apri: [
+      { t: 'arco', x: [2.9], y: 0, w: 2.2, h: 3.4, c: '#ddd0ae', p: '#6d4228' },
+      { t: 'pf', x: [2.7], y: 4.85, w: 1.2, h: 2.8, c: '#ddd0ae', tim: 'cappello' },
+    ],
+    balconi: [[1.0, 4.6, 4.85, 0.75]] },
+  { fonte: 'SV Piazza Benedetto XIII, ott 2025', a: [145.9, 3.55], b: [151.7, 4.05], alto: 10.4, muro: '#e9e3d4',
+    cornici: [[10.05, 0.35, 0.22]],
+    apri: [
+      { t: 'porta', x: [3.4], y: 0, w: 1.2, h: 2.9, p: '#3a3430' },
+      { t: 'f', x: [2.7], y: 5.4, w: 1.0, h: 2.4, p: '#4a382c' },
+    ],
+    balconi: [[0.3, 5.0, 4.85, 0.3]] },
+  { fonte: 'SV Piazza Benedetto XIII, ott 2025', a: [142.5, 3.1], b: [146.6, 3.7], da: 9.4, alto: 14.2, muro: '#ded2b4', corpo: [3.6, '#b5a88c'],
+    cornici: [[12.9, 0.25, 0.18], [13.9, 0.3, 0.2]], apri: [{ t: 'f', x: [2.05], y: 10.9, w: 0.8, h: 1.1, c: '#cdbf9c' }] },
+  { fonte: 'SV Piazza Benedetto XIII, ott 2025', a: [138.6, 18.3], b: [141.2, 2.6], alto: 9.9, muro: '#dccba3',
+    cornici: [[4.6, 0.18, 0.12], [9.55, 0.35, 0.2]],
+    apri: [
+      { t: 'arco', x: [6.4], y: 0, w: 1.7, h: 3.2, c: '#e6d8b6', p: '#7a4a2c' },
+      { t: 'arco', x: [12.2], y: 0, w: 2.3, h: 3.7, c: '#e6d8b6', p: '#7a4a2c' },
+      { t: 'porta', x: [9.2], y: 0, w: 1.0, h: 2.5, p: '#5a3822' },
+      { t: 'f', x: [3.2, 10.6], y: 5.8, w: 1.0, h: 1.8, c: '#e9dfc2' },
+      { t: 'pf', x: [13.6], y: 4.9, w: 1.1, h: 2.5, c: '#e9dfc2' },
+    ],
+    balconi: [[12.6, 14.8, 4.9, 0.6]] },
+  { fonte: 'SV Piazza Benedetto XIII, ott 2025', a: [159.75, 0.8], b: [158.95, -8.2], alto: 18.8, muro: '#dcb683',
+    base: [4.7, '#c99f6e'], cornici: [[4.6, 0.3, 0.18], [10.1, 0.16, 0.1], [18.4, 0.4, 0.28]],
+    apri: [
+      { t: 'porta', x: [2.7], y: 0, w: 1.8, h: 3.4, p: '#cfd2cd' },
+      { t: 'garage', x: [6.9], y: 0, w: 2.0, h: 3.2, p: '#d9d5c8' },
+      { t: 'pf', x: [3.25, 7.1], y: 6.1, w: 1.25, h: 2.9, c: '#eee3c8', p: '#2f5744', tim: 'cappello' },
+      { t: 'pf', x: [3.4, 7.1], y: 11.4, w: 1.2, h: 2.8, c: '#eee3c8', p: '#2f5744', tim: 'cappello' },
+      { t: 'f', x: [3.2, 7.1], y: 15.6, w: 1.1, h: 1.9, c: '#eee3c8', p: '#2f5744' },
+    ],
+    balconi: [[1.6, 8.9, 6.1, 0.7], [2.3, 4.5, 11.4, 0.55], [6.0, 8.2, 11.4, 0.55]] },
+  { fonte: 'SV Piazza Benedetto XIII, ott 2025', a: [160.55, 10.5], b: [159.75, 0.8], alto: 18.8, muro: '#d49c86',
+    cornici: [[4.6, 0.3, 0.18], [10.1, 0.18, 0.12], [15.0, 0.18, 0.12], [18.4, 0.4, 0.3]],
+    apri: [
+      { t: 'arco', x: [2.4, 7.4], y: 0, w: 2.2, h: 4.0, c: '#e3cdb4', p: '#3b3a36' },
+      { t: 'pf', x: [2.4, 5.0, 7.5], y: 5.9, w: 1.15, h: 2.8, c: '#ead5c0', p: '#2f5744', tim: 'cappello' },
+      { t: 'pf', x: [2.4, 5.0, 7.4], y: 11.0, w: 1.15, h: 2.7, c: '#ead5c0', p: '#2f5744', tim: 'cappello' },
+      { t: 'f', x: [2.4, 5.0, 7.4], y: 15.7, w: 1.0, h: 1.8, c: '#ead5c0', p: '#2f5744' },
+    ],
+    balconi: [[1.4, 3.4, 5.9, 0.55], [4.0, 8.5, 5.9, 0.55], [1.4, 3.4, 11.0, 0.55], [6.4, 8.4, 11.0, 0.55]] },
+  { fonte: 'SV Piazza Benedetto XIII, ott 2025', a: [152.9, 15.8], b: [160.55, 10.5], alto: 18.8, muro: '#d49c86',
+    cornici: [[4.6, 0.3, 0.18], [10.1, 0.18, 0.12], [15.0, 0.18, 0.12], [18.4, 0.4, 0.3]],
+    apri: [
+      { t: 'arco', x: [4.2, 7.6], y: 0, w: 2.0, h: 3.9, c: '#e3cdb4', p: '#31302d' },
+      { t: 'pf', x: [2.2, 5.2, 8.1], y: 5.9, w: 1.1, h: 2.8, c: '#ead5c0', p: '#2f5744' },
+      { t: 'pf', x: [2.2, 5.2, 8.1], y: 11.0, w: 1.1, h: 2.7, c: '#ead5c0', p: '#2f5744' },
+      { t: 'f', x: [2.2, 5.2, 8.1], y: 15.7, w: 1.0, h: 1.8, c: '#ead5c0', p: '#2f5744' },
+    ],
+    balconi: [[1.2, 9.1, 5.9, 0.55], [7.1, 9.1, 11.0, 0.55]] },
+];
+
+/**
  * QUOTE DEI TETTI LETTE SU GOOGLE EARTH per le case di CTR_UNITA che nella CTR non hanno il punto di gronda (lavoro-mappa,
  * 08/12/2026, viste zenitali @LAT,16.41524,360a,490d,10y: cursore sul tetto). [e, n, quota Earth − 355]: sui tetti Earth e la
  * CTR coincidono (controllato su tre case: 11/10/9 m contro 11,1/10,4/9,0). Le case più piccole senza gronda prendono la
@@ -10145,6 +10278,8 @@ const Details = {
     this.fondovico();                     // blocco N2: Piazzetta Fondovico, orti e macchia del rione, Hortus
     this.dirupoCattedrale();              // lavoro-mappa: dirupo, sagrato col balconcino e giardino murato dietro la Cattedrale
     this.stairs();
+    this.portaPurgatorio();               // lavoro-mappa: portale laterale in Via Abbrazzo D'Ales
+    this.prospetti();                     // lavoro-mappa: fronti rilevati su Street View (PROSPETTI)
     this.placeLanterns(landmarks.filter((l) => l.card !== false));
     Buildings.clearWindows(this.keepOut);
 
@@ -10154,6 +10289,126 @@ const Details = {
     group.name = 'dettagli';
     group.add(mesh, ...this.lanternMeshes());
     return group;
+  },
+
+  /**
+   * PORTA LATERALE DEL PURGATORIO sul fianco est, in Via Abbrazzo D'Ales (lavoro-mappa; Street View «1 Via Abbrazzo D'Ales»,
+   * ott 2025): portale di pietra con due colonne a rocchetti (tamburi larghi e stretti alternati), trabeazione scolpita,
+   * timpano e tre gradini; all'angolo sud la lesena col cornicione e il pluviale.
+   */
+  portaPurgatorio() {
+    const M = [134.05, 15.8], f = wallFrame(this.near(M), M, [1, 0]), y = Terrain.heightAt(135.6, 15.8);
+    const C = (h) => new THREE.Color(h), tufo = C('#d8c49a'), chiaro = C('#e6d6b0'), legno = C('#4a3a26'), ferro = C('#2b2723');
+    for (let k = 0; k < 3; k++) f.box(2.9 - k * 0.12, 0.17, 0.85 - k * 0.24, C('#a8997c'), 0, y + k * 0.17, (0.85 - k * 0.24) / 2);
+    const y0 = y + 0.5;
+    f.box(1.3, 2.75, 0.06, legno, 0, y0, 0.08);                                   // porta
+    f.box(1.7, 0.28, 0.2, chiaro, 0, y0 + 2.75, 0.14);                            // architrave
+    for (const sd of [-1, 1]) {
+      const x = sd * 0.98;
+      f.box(0.52, 0.45, 0.4, tufo, x, y0, 0.2);                                   // piedistallo
+      let yy = y0 + 0.45;
+      for (let k = 0; k < 11; k++) {                                              // rocchetti
+        const r = k % 2 ? 0.14 : 0.21, h = k % 2 ? 0.13 : 0.23;
+        f.add(new THREE.CylinderGeometry(r, r, h, 8), k % 2 ? chiaro : tufo, x, yy + h / 2, 0.24);
+        yy += h;
+      }
+      f.box(0.48, 0.2, 0.42, chiaro, x, yy, 0.22);                                // capitello
+    }
+    const t = y0 + 0.45 + 6 * 0.23 + 5 * 0.13 + 0.2;                              // sopra i capitelli
+    f.box(2.5, 0.46, 0.3, tufo, 0, t, 0.17);                                      // fregio
+    for (let k = -4; k <= 4; k++) f.box(0.07, 0.3, 0.05, chiaro, k * 0.24, t + 0.08, 0.34);
+    f.box(2.8, 0.16, 0.52, chiaro, 0, t + 0.46, 0.28);                            // cornice
+    for (const sd of [-1, 1]) f.box(1.38, 0.15, 0.46, chiaro, sd * 0.68, t + 0.86, 0.25, -sd * 0.42);   // timpano
+    f.box(0.5, 0.35, 0.12, tufo, 0, t + 0.62, 0.1);
+    // angolo sud: lesena alta col cornicione e pluviale
+    const S = [135.9, 4.2], g = wallFrame(this.near(S), S, [1, 0]), ys = Terrain.heightAt(137.3, 4.2);
+    g.box(1.6, 12.4, 0.3, chiaro, 0, ys - 0.2, 0.05);
+    g.box(1.9, 0.5, 0.55, tufo, 0, ys + 11.4, 0.15);
+    g.box(1.75, 0.9, 0.45, tufo, 0, ys - 0.2, 0.1);
+    g.add(new THREE.CylinderGeometry(0.07, 0.07, 11, 6), ferro, -0.55, ys + 5.5, 0.28);
+    this.keepOut.push({ M, n: [1, 0], half: 2, top: y + 7 });
+  },
+
+  /** Fronti rilevati su Street View (tabella PROSPETTI): muro e corpo si vedono anche da lontano, il resto da vicino. */
+  prospetti() {
+    const col = new Map(), C = (h) => col.get(h) ?? col.set(h, new THREE.Color(h)).get(h);
+    const glass = C('#2f3438'), iron = C('#2b2723'), stone = '#e2d8c0', hole = C('#1d1a17');
+    for (const F of PROSPETTI) {
+      const [a, b] = [F.a, F.b], L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+      const n = [t[1], -t[0]], M = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const street = (x) => Terrain.heightAt(a[0] + t[0] * x + n[0] * 1.4, a[1] + t[1] * x + n[1] * 1.4);
+      const g0 = street(L / 2), low = F.da ? g0 + F.da : Math.min(street(0.3), g0, street(L - 0.3)) - 0.8, top = g0 + F.alto;
+      const far = wallFrame(Tiles.builderAt(...M, 'edifici'), M, n), f = wallFrame(this.near(M), M, n), X = (x) => x - L / 2;
+      const hb = F.base ? g0 + F.base[0] : low;
+      if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
+      far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
+      if (F.corpo) {   // il fronte è più alto della sagoma sotto: il corpo dietro, col suo tetto
+        const [d, roof] = F.corpo, y0 = F.da ? low : top - Math.min(F.alto - 2, 4);
+        far.box(L, top - 0.2 - y0, d, C(F.muro), 0, y0, -d / 2);
+        far.box(L, 0.25, d, C(roof), 0, top - 0.25, -d / 2);
+      }
+      for (const [y, h, s, c] of F.cornici ?? []) f.box(L + s * 0.6, h, s, C(c ?? stone), 0, g0 + y, 0.08 + s / 2);
+      for (const [x, y0, y1, w = 0.4, c] of F.lesene ?? []) f.box(w, y1 - y0, 0.12, C(c ?? stone), X(x), g0 + y0, 0.14);
+      for (const o of F.apri ?? []) {
+        for (const x of o.x) {
+          const u = X(x), w = o.w, h = o.h, y = o.y === 0 ? street(x) : g0 + o.y;
+          const frame = o.c ? C(o.c) : null, fill = o.p ? C(o.p) : null;
+          const arch = (r, hh, color, z, d = 0.06) => {   // sagoma ad arco alta hh, larga 2r
+            const sh = new THREE.Shape();
+            sh.moveTo(-r, 0); sh.lineTo(r, 0); sh.lineTo(r, hh - r); sh.absarc(0, hh - r, r, 0, Math.PI, false); sh.closePath();
+            f.add(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 7 }), color, u, y, z);
+          };
+          if (o.t === 'arco' || o.t === 'loggia') {
+            arch(w / 2 + 0.28, h + 0.28, C(o.c ?? stone), 0.08, 0.07);
+            arch(w / 2, h, o.t === 'loggia' ? hole : fill ?? C('#5a3822'), 0.15, 0.03);
+            if (o.t === 'arco') { f.box(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); f.box(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
+            continue;
+          }
+          if (o.t === 'oculo') {
+            f.add(new THREE.CylinderGeometry(w / 2, w / 2, 0.06, 12).rotateX(Math.PI / 2), glass, u, y + w / 2, 0.14);
+            f.add(new THREE.TorusGeometry(w / 2 + 0.08, 0.09, 4, 14), C(o.c ?? stone), u, y + w / 2, 0.16);
+            continue;
+          }
+          const door = o.t === 'porta' || o.t === 'garage' || o.t === 'vetrina';
+          if (frame || door) {
+            const k = frame ?? C(stone), s = 0.16;
+            for (const sd of [-1, 1]) f.box(s, h, 0.1, k, u + sd * (w / 2 + s / 2), y, 0.13);
+            f.box(w + 2 * s, s * 1.3, 0.12, k, u, y + h, 0.14);
+            if (!door) f.box(w + 2 * s + 0.1, 0.1, 0.18, k, u, y - 0.1, 0.17);
+          }
+          f.box(w, h, 0.05, o.t === 'porta' ? fill ?? C('#5a3822') : o.t === 'garage' ? fill ?? C('#8a8578') : glass, u, y, 0.1);
+          if (o.t === 'garage') for (let k = 0.3; k < h; k += 0.34) f.box(w, 0.04, 0.02, iron, u, y + k, 0.13);
+          else if (o.t === 'porta') f.box(0.05, h, 0.02, iron, u, y, 0.13);
+          else {
+            if (fill) for (const sd of [-1, 1]) f.box(w * 0.46, h - 0.08, 0.05, fill, u + sd * w * 0.27, y + 0.04, 0.13);   // persiane
+            else { f.box(0.06, h, 0.02, C(stone), u, y, 0.13); f.box(w, 0.05, 0.02, C(stone), u, y + h * 0.68, 0.13); }
+          }
+          if (o.tim) {
+            const k = C(o.c ?? stone), yt = y + h + 0.3;
+            if (o.tim === 'cappello') f.box(w + 0.6, 0.16, 0.3, k, u, yt, 0.22);
+            else {
+              const r = w / 2 + 0.18, sh = new THREE.Shape();
+              sh.moveTo(-r, 0); sh.lineTo(r, 0);
+              if (o.tim === 'lunetta') sh.absarc(0, 0, r, 0, Math.PI, false); else sh.lineTo(0, r * 0.65);
+              sh.closePath();
+              f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 7 }), k, u, yt, 0.1);
+            }
+          }
+        }
+      }
+      for (const [x0, x1, y, d = 0.6] of F.balconi ?? []) {
+        const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y;
+        if (d > 0.2) {
+          f.box(w, 0.14, d, C(stone), u, yy - 0.14, 0.08 + d / 2);
+          for (let k = x0 + 0.2; k < x1 - 0.1; k += Math.max(1, w - 0.4)) f.box(0.16, 0.35, d * 0.6, C(stone), X(k), yy - 0.45, 0.08 + d * 0.3);   // mensole
+          for (const sd of [-1, 1]) f.box(0.04, 0.05, d, iron, u + sd * (w / 2 - 0.03), yy + 0.95, 0.08 + d / 2);
+        }
+        f.box(w, 0.06, 0.05, iron, u, yy + 0.95, 0.08 + d);
+        const bars = Math.max(3, Math.round(w / 0.28));
+        for (let k = 0; k <= bars; k++) f.box(0.035, 0.95, 0.035, iron, u - w / 2 + 0.02 + (k * (w - 0.04)) / bars, yy, 0.08 + d);
+      }
+      if (!F.da) this.keepOut.push({ M, n, half: L / 2 - 0.05, top: top + 1 });
+    }
   },
 
   /**
