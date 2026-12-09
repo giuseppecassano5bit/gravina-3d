@@ -1000,3 +1000,7 @@ Da fare / non verificato:
 - fronti rimasti: palazzo crema con la fontana e il terrazzo col rampicante, lato nord di b129 (e 110–126), b123/b124,
   b121 (fronte nord), lato ovest del palazzo bianco, Biblioteca Finia, fianco nord del palazzo rosso;
 - unione in `lavoro-mappa` quando anche Antigravity ha finito (conflitti in `PROSPETTI`: tenere tutte le righe).
+
+
+## Scalinata e discesa di Via Marconi (da rifare)
+Prima versione in `ScalinataMarconi` (index.html): bivio alzato di ~5 m, gradini e ringhiere sul Passaggio pedonale (v1383), muro rosa con corrimano sulla Calata (v1565). Quote 356/350/347/352 m lette dal committente su Earth; numero di gradini e posizione della discesa **non verificati**. Al committente non piace: da rifare con Street View ed Earth, insieme alle case della zona.
