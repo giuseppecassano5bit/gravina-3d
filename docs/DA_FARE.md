@@ -986,3 +986,17 @@ Il committente ha approvato integralmente il lavoro svolto e ha disposto: «appr
 - [ ] I marchi dei mezzi (dal blocco N6 Fiat, Audi, Ferrari, John Deere, più Bell Boeing per il V-22 Osprey) vanno verificati prima di un uso
       commerciale o promozionale.
 09/12/2026: Via Museo est rilevata (24 fronti, SV ott 2025 e giu 2022); restano il fondo del Larghetto del Museo, la fine del fronte del civico 8, l'arco sulla via e il busto davanti al Museo.
+
+## Piazza Benedetto XIII e Cattedrale (ramo `claude-piazza`)
+
+Fatto (fonte: Street View mag 2025 e Earth 3D, righe in `PROSPETTI`): lato nord e sud della piazza a ovest di e = 140,
+fianco sud della Cattedrale (monofore, grate, lesene, portale dorico con statue, croce e lapide), **scalinata di dieci gradini
+con balaustre** dal portale, chiesetta delle Domenicane con **scalinata a ventaglio** (`domenicane()`), muro del monastero
+sul vicolo, edificio col campaniletto a vela dietro la chiesetta.
+
+Da fare / non verificato:
+- piano alto della casa bassa [28,-30.6]→[19,-31.5] e dettagli del fianco ovest della Cattedrale: non verificati;
+- fianco della chiesetta e muro del monastero: finestre e portone letti da una sola foto sul vicolo;
+- fronti rimasti: palazzo crema con la fontana e il terrazzo col rampicante, lato nord di b129 (e 110–126), b123/b124,
+  b121 (fronte nord), lato ovest del palazzo bianco, Biblioteca Finia, fianco nord del palazzo rosso;
+- unione in `lavoro-mappa` quando anche Antigravity ha finito (conflitti in `PROSPETTI`: tenere tutte le righe).
