@@ -10791,7 +10791,7 @@ const PROSPETTI = [
   // scatti a pitch 12–45 raddrizzati sul muro. Qui i muri OSM NON coincidono coi palazzi veri: il fronte 332,6–338,7 («91») e il «vuoto» 338,7–340,3
   // sono un solo palazzo con tabaccheria e casa dalla porta bruna; il palazzo 340,3–347,2 è quello dell'ottica (civici 95 e 97); 347,2–362,15 è
   // un blocco degli anni '30 con balconi ondulati e quattro botteghe; il blocco di travertino 107 e la casa gialla d'angolo (113) hanno il confine
-  // a 375,6 e non a 373,15 come dice OSM. Le misure lungo il muro sono relative agli spigoli dei palazzi (letti negli scatti), a ±0,5 m.
+  // a 375,6 e non a 373,15 come dice OSM. Le posizioni lungo il muro sono assolute (E,N), lette nei raddrizzamenti col panorama nominale e verificate con i confronti; gli spigoli veri (340,3 / 349,3 / 362,15 / 375,6 / 388,6) sono a ±0,3 m.
   // Palazzo 91 con la casa dalla porta bruna (e 329,4–340,3): piano terra grigio chiaro; bottega con serranda stretta e porta a vetri sotto la fascia
   // scura; pilastro bianco; casa con la porta bruna a due ante e il sopraluce grigio; sopra, tre solai di cemento bianco a sbalzo (il primo con il
   // parapetto pieno, il secondo con la ringhiera scura). NON VERIFICATO: finestre e porte-finestre dei piani alti dietro i balconi (nascoste dai
@@ -10860,6 +10860,32 @@ const PROSPETTI = [
     ],
     balconi: [[0.0, 5.7, 6.7, 1.0, '#f1eee7', '#6e7478'], [11.6, 14.1, 6.7, 1.0, '#f1eee7', '#6e7478'], [0.0, 5.7, 9.7, 1.0, '#f1eee7', '#6e7478'],
       [11.6, 14.1, 9.7, 1.0, '#f1eee7', '#6e7478'], [0.0, 14.1, 12.4, 0.0, '#f1eee7', '#6e7478']] },
+  // Casa gialla d'angolo con Piazza Scacchi, Viale Orsini «113» (e 375,6–388,6): intonaco ocra con zoccolo di pietra e fasce bianche, tre serrande
+  // grigie in cornice bianca con le finestrelle a grata fra l'una e l'altra, al primo piano tre balconi con la ringhiera di ferro nera e le
+  // porte-finestre con le persiane verdi (aperte), cornicioni bianchi e fregio. NON VERIFICATO: la quota esatta dei solai (stimata dai tre scatti
+  // a pitch 14–42), il retro. Non modellati: l'insegna del barbiere, il condizionatore, i tubi e i cavi.
+  { fonte: 'SV 113 Viale Orsini, ott 2025 (casa gialla d\'angolo)', a: [375.6, -44.3], b: [388.6, -40.5], alto: 11.5, muro: '#e2b57c', base: [1.15, '#dcd6c6'],
+    corpo: [4, '#a89c8a'],
+    cornici: [[9.3, 0.3, 0.12, '#f1ece0'], [9.9, 0.35, 0.3, '#e9e0cc'], [11.1, 0.4, 0.3, '#e9e0cc']],
+    apri: [
+      { t: 'garage', x: [2.4, 6.8, 10.8], y: 0, w: 1.4, h: 3.2, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
+      { t: 'f', x: [0.9, 4.2, 8.8, 12.4], y: 0.45, w: 0.5, h: 0.5, c: '#d8d2c0', p: '#3b3834', fr: 0.05 },
+      { t: 'pf', x: [2.4, 6.9, 11.0], y: 4.9, w: 1.2, h: 3.0, c: '#f3f0e8', p: '#2f5f4a', fr: 0.35 },
+    ],
+    balconi: [[0.9, 4.0, 4.9, 0.9, '#f0ece2', '#3a3a3a', [1.6, 3.3]], [5.2, 8.6, 4.9, 0.9, '#f0ece2', '#3a3a3a', [5.9, 7.9]], [9.2, 12.8, 4.9, 0.9, '#f0ece2', '#3a3a3a', [10.0, 12.0]]] },
+  // Fianco della casa gialla su Piazza Scacchi (e 388,6–394,0): ocra con zoccolo di pietra, due serrande grigie in cornice bianca (la prima più
+  // larga), due balconi di ferro nero con le porte-finestre a persiane verdi. NON VERIFICATO: le quote dei solai, il tratto dopo il secondo balcone.
+  // Non modellati: l'insegna rossa della CISL, la targa e il cartello stradale davanti.
+  { fonte: 'SV 1 Piazza Arcangelo Scacchi, ott 2025 (fianco CISL)', a: [388.6, -40.5], b: [394.0, -33.4], alto: 11.5, muro: '#e2b57c', base: [1.1, '#dcd6c6'],
+    corpo: [4, '#a89c8a'],
+    cornici: [[9.3, 0.3, 0.12, '#f1ece0'], [9.9, 0.35, 0.3, '#e9e0cc'], [11.1, 0.4, 0.3, '#e9e0cc']],
+    apri: [
+      { t: 'garage', x: [3.55], y: 0, w: 1.5, h: 3.0, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
+      { t: 'garage', x: [7.05], y: 0, w: 1.15, h: 2.6, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
+      { t: 'pf', x: [3.5], y: 4.9, w: 1.2, h: 3.0, c: '#f3f0e8', p: '#2f5f4a', fr: 0.35 },
+      { t: 'pf', x: [7.1], y: 4.9, w: 1.0, h: 2.7, c: '#f3f0e8', p: '#2f5f4a', fr: 0.35 },
+    ],
+    balconi: [[2.1, 4.9, 4.9, 0.85, '#f0ece2', '#3a3a3a', [2.7, 4.3]], [6.0, 8.5, 4.9, 0.85, '#f0ece2', '#3a3a3a', [6.6, 7.9]]] },
   { fonte: 'SV 12 Corso Vittorio Emanuele, ott 2025', a: [223.2, -146.8], b: [208.19, -152.91], alto: 15.8, muro: '#e5b9a3',
     cornici: [[5.2, 0.45, 0.3, '#e8dcc4'], [8.9, 0.25, 0.14, '#e8dcc4'], [12.4, 0.25, 0.14, '#e8dcc4'], [15.0, 0.7, 0.5, '#e8dcc4']],
     lesene: [[0.4, 0, 15.0, 0.8, '#e8dcc4']],
