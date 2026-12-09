@@ -10800,51 +10800,172 @@ const PROSPETTI = [
       { t: 'pf', x: [1.0, 3.6, 8.0, 11.0], y: 5.1, w: 1.1, h: 2.3, c: '#d6c9a8', p: '#8a5a38' },
     ],
     balconi: [[0.0, 5.4, 4.6, 1.0], [6.6, 12.5, 4.6, 1.1]] },
-  { fonte: 'SV 12 Corso Vittorio Emanuele, ott 2025', a: [223.2, -146.8], b: [208.19, -152.91], alto: 15.8, muro: '#e5b9a3',
-    cornici: [[5.2, 0.45, 0.3, '#e8dcc4'], [8.9, 0.25, 0.14, '#e8dcc4'], [12.4, 0.25, 0.14, '#e8dcc4'], [15.0, 0.7, 0.5, '#e8dcc4']],
-    lesene: [[0.4, 0, 15.0, 0.8, '#e8dcc4']],
+  // ==== CORSO VITTORIO EMANUELE, LATO SUD (subagente B, 12/12/2026), da ovest (e 191) a est (e 346). Riscritto da zero col metodo nuovo
+  // (scatti di Street View raddrizzati sui contorni OSM e confrontati col diorama): le vecchie righe 12, 6, 26–30, 18 e scuola 32 sono sostituite.
+  // I valori sono quelli «apparenti» letti dal pano (vedi PROMPT_PROSSIMA_CHAT, lezione 7). Fonte: Street View, ott 2025.
+  // Pano 1 CmStjLb7TuZakhSD5NxM3g (40.8160856, 16.415822, «6 Corso V. Emanuele»): 6 e 12. Pano 2 Uc2vuYNiWPonWvGN_4wwLA (40.81623, 16.4163044,
+  // «22 Corso»): palazzo arancione e palazzo giallo. Pano 3 aEJPX6_OORUuDjXCchGj8Q (40.8162649, 16.4164227, «26 Corso»): banca.
+  // Pano 4 7YB3MR0c4yHyVE53_z4Ofg (40.8164489, 16.4170567), pano 5 nLkmZ3GynEixX4jf-WdcPA (40.8165114, 16.4172776) e pano 6
+  // t269RpI97Z_4ExRbpXp4ow (40.8165788, 16.4175047, «34 Corso»): scuola.
+  // Il contorno OSM della via è una successione di cinque edifici veri: 6 e 12 (un solo poligono OSM, due palazzi: cambio di colore, di
+  // cornicione e di altezza a 16,8 m dall'angolo est), vicolo, palazzo giallo (18), palazzo arancione (20–22), banca (26–30), vicolo, scuola.
+  // 12 (rosa, civico 12): piano terra con la saracinesca a destra, il portale ad arco di pietra con le grandi ante grigio-azzurre e, a sinistra,
+  // il locale con la porta e le piante (non verificato nella forma); sopra due piani con tre porte-finestre sugli stessi assi, persiane verdi
+  // chiare, balconi di ferro a mensole, cantonali e lesene a bugnato, cornicione a modiglioni. Non verificato: il tratto est (s 0–2), l'attico
+  // centrale più alto (circa 1 m), le piccole finestre ovali. Non modellati: insegna, tenda e lanterna del locale a sinistra.
+  { fonte: 'SV 6 Corso Vittorio Emanuele, ott 2025 (12)', a: [223.2, -146.8], b: [207.63, -153.13], alto: 18.0, muro: '#e8b9a5', base: [4.9, '#e2b09c'],
+    lesene: [[0.8, 5.0, 16.6, 0.6, '#ecdfc7'], [6.5, 5.0, 16.6, 0.6, '#ecdfc7'], [10.9, 5.0, 16.6, 0.6, '#ecdfc7'], [16.4, 0, 16.6, 0.8, '#ecdfc7']],
+    cornici: [[4.85, 0.5, 0.22, '#ecdfc7'], [10.8, 0.4, 0.15, '#ecdfc7'], [16.2, 1.7, 0.55, '#ecdfc7']],
     apri: [
-      { t: 'porta', x: [3.0], y: 0, w: 2.1, h: 3.8, c: '#e8dcc4', p: '#4a3524' },
-      { t: 'arco', x: [11.0], y: 0, w: 3.4, h: 4.6, c: '#e8dcc4', p: '#8d93a0' },
-      { t: 'oculo', x: [3.0, 11.0], y: 4.35, w: 0.8, c: '#e8dcc4' },
-      { t: 'pf', x: [3.1, 9.4, 14.6], y: 5.9, w: 1.0, h: 2.6, c: '#e8dcc4', p: '#4f8a5a' },
-      { t: 'pf', x: [3.1, 9.4, 14.6], y: 9.3, w: 1.0, h: 2.4, c: '#e8dcc4', p: '#4f8a5a', tim: 'cappello' },
-      { t: 'f', x: [3.1, 9.4, 14.6], y: 12.8, w: 0.9, h: 1.7, c: '#e8dcc4', p: '#4f8a5a' },
+      { t: 'porta', x: [5.3], y: 0, w: 1.6, h: 3.8, c: '#dccfb8', p: '#4a3b34' },
+      { t: 'arco', x: [9.05], y: 0, w: 2.1, h: 4.7, c: '#e4d8c0', p: '#8f95a8', fr: 0.3 },
+      { t: 'garage', x: [13.55], y: 0, w: 2.0, h: 4.3, c: '#e4d8c0', p: '#a2a9c6', fr: 0.22 },
+      { t: 'f', x: [15.9], y: 0.9, w: 0.8, h: 1.2, p: '#2a2a2a', c: '#cfc2aa' },
+      { t: 'oculo', x: [4.0, 13.5], y: 4.95, w: 0.7, c: '#e4d8c0' },
+      { t: 'pf', x: [4.1, 8.6, 13.2], y: 6.1, w: 1.3, h: 2.9, c: '#ecdfc7', p: '#a9b891', tim: 'cappello' },
+      { t: 'pf', x: [4.1, 8.6, 13.2], y: 11.9, w: 1.3, h: 2.8, c: '#ecdfc7', p: '#a9b891', tim: 'cappello' },
     ],
-    balconi: [[1.3, 4.9, 5.7, 0.9], [7.4, 11.4, 5.7, 0.9], [12.8, 16.0, 5.7, 0.9], [1.9, 4.3, 9.1, 0.7], [8.2, 10.6, 9.1, 0.7], [13.4, 15.8, 9.1, 0.7]] },
-  { fonte: 'SV 6 Corso Vittorio Emanuele, ott 2025', a: [208.1, -152.94], b: [193.47, -158.9], alto: 13.4, muro: '#e9dfb8',
-    cornici: [[5.2, 0.4, 0.3, '#e0d3a8'], [8.9, 0.25, 0.14, '#e0d3a8'], [12.6, 0.6, 0.45, '#e0d3a8']],
-    lesene: [[0.4, 0, 12.6, 0.8, '#e0d3a8']],
+    balconi: [[2.2, 11.1, 5.8, 0.9, '#d9cdb5', '#2b2b2d', [3.3, 5.4, 8.9, 10.3]], [11.6, 14.3, 5.8, 0.9, '#d9cdb5', '#2b2b2d', [12.2, 13.7]],
+      [0.8, 11.2, 11.5, 0.85, '#d9cdb5', '#2b2b2d', [2.0, 4.1, 7.0, 9.3]], [11.6, 14.9, 11.5, 0.85, '#d9cdb5', '#2b2b2d', [12.2, 14.2]]] },
+  // 6 (crema, angolo ovest): piano terra di conci con la porta a vetri nera, il portone verde ad arco e l'ingresso a vetri ad arco; primo piano
+  // con tre porte-finestre verdi (quella centrale col timpano) e i balconi di ferro con i fiori; sopra una fascia, poi il terrazzo con la lunga
+  // ringhiera e tre finestrelle con la grata. Non verificato: l'altezza del terrazzo di sopra (il piccolo corpo a falda sopra il lato ovest non è
+  // modellato), il tratto di facciata nascosto dall'albero. Non modellati: targhe, vasi, la tabella del divieto.
+  { fonte: 'SV 6 Corso Vittorio Emanuele, ott 2025 (6)', a: [207.63, -153.13], b: [191.5, -159.7], alto: 15.3, muro: '#e7dbae', base: [1.2, '#cfc7b5'],
+    lesene: [[6.1, 5.0, 11.2, 0.7, '#e9dec0'], [11.4, 5.0, 11.2, 0.7, '#e9dec0']],
+    cornici: [[4.6, 0.35, 0.2, '#e9dec0'], [11.0, 0.8, 0.32, '#e9dec0'], [14.4, 0.9, 0.4, '#e9dec0']],
     apri: [
-      { t: 'porta', x: [3.5], y: 0, w: 1.8, h: 3.7, c: '#e0d3a8', p: '#1d1d20' },
-      { t: 'arco', x: [10.1], y: 0, w: 2.6, h: 4.0, c: '#e0d3a8', p: '#3f6b55' },
-      { t: 'pf', x: [2.5, 8.1, 13.8], y: 5.8, w: 1.0, h: 2.5, c: '#e0d3a8', p: '#3f7a52', tim: 'cappello' },
-      { t: 'f', x: [2.5, 8.1, 13.8], y: 9.0, w: 0.9, h: 1.9, c: '#e0d3a8', p: '#3f7a52' },
+      { t: 'porta', x: [3.0], y: 0, w: 1.7, h: 3.6, c: '#d6cdb8', p: '#1d1d20', fr: 0.35 },
+      { t: 'arco', x: [8.3], y: 0, w: 2.3, h: 3.7, c: '#d6cdb8', p: '#3b6a4c', fr: 0.3 },
+      { t: 'arco', x: [14.0], y: 0, w: 1.7, h: 3.6, c: '#d6cdb8', p: '#2a2a2c', fr: 0.25 },
+      { t: 'pf', x: [2.9, 14.1], y: 6.3, w: 1.3, h: 3.0, c: '#ece1c4', p: '#2f7a5a' },
+      { t: 'pf', x: [8.4], y: 6.3, w: 1.5, h: 3.0, c: '#ece1c4', p: '#2f7a5a', tim: 'triangolo' },
+      { t: 'f', x: [2.8, 7.8, 13.0], y: 12.4, w: 1.0, h: 0.7, c: '#ece1c4', p: '#2f5a45' },
     ],
-    balconi: [[5.4, 11.0, 5.6, 0.9], [11.5, 15.8, 5.6, 0.9]] },
-  { fonte: 'SV 30 e 26 Corso Vittorio Emanuele, ott 2025', a: [265.12, -130.02], b: [251.77, -135.42], alto: 20.0, muro: '#e8e6e0',
-    cornici: [[4.5, 0.8, 0.3, '#2f6b45'], [5.4, 0.25, 1.4, '#9aa0a3']],
+    balconi: [[2.5, 5.1, 6.0, 0.8, '#d9cdb5', '#2b2b2d', [2.9]], [5.6, 12.8, 6.0, 0.8, '#d9cdb5', '#2b2b2d', [6.9, 10.0]], [12.9, 16.9, 6.0, 0.8, '#d9cdb5', '#2b2b2d', [13.7, 16.2]],
+      [0.1, 16.9, 12.2, 0.45, '#d9cdb5', '#2b2b2d']] },
+  // Vicolo fra il 12 e il palazzo giallo (OSM: lati est del 6–12 e ovest del 18, larghi 5,6 m): fianchi non fotografati, non verificato.
+  // Palazzo giallo (civico 18; i dati OSM lo univano al palazzo arancione e alla banca in un solo poligono): intonaco giallo ocra, piano terra
+  // con il portoncino di legno bruno, il portone ad arco a due ante bruno-rosse e il grande portone ad arco scuro con la finestrella sopra,
+  // tre finestre con le persiane verdi per piano sugli stessi assi (quella centrale col timpano al primo piano), due balconi di ferro per piano
+  // (non uno al centro), marcapiano pallido e cornicione. Larghezza vera ~14 m (la vecchia riga ne misurava 9,9 con due balconi nel posto sbagliato).
+  // Non verificato: il retro, la serranda sotto il balcone destro. Non modellati: la targa e l'insegna rotonda accanto al portoncino.
+  { fonte: 'SV 22 Corso Vittorio Emanuele, ott 2025 (18, pano Uc2vuYNiWPonWvGN_4wwLA)', a: [241.76, -139.47], b: [228.8, -144.7], alto: 15.7, muro: '#e9b552', base: [1.0, '#cfc5ad'],
+    lesene: [[0.4, 5.0, 14.2, 0.8, '#eadfc0'], [13.4, 5.0, 14.2, 0.8, '#eadfc0']],
+    cornici: [[4.7, 0.4, 0.15, '#f0e6c2'], [9.3, 0.3, 0.12, '#f0e6c2'], [14.2, 1.4, 0.4, '#eadfc0']],
     apri: [
-      { t: 'vetrina', x: [2.9, 5.75, 7.55, 9.35, 11.0], y: 0, w: 1.4, h: 3.8, c: '#d8cfb8' },
-      { t: 'porta', x: [13.3], y: 0, w: 1.6, h: 3.8, c: '#d8cfb8', p: '#1d2a30' },
-      { t: 'f', x: [6.1, 8.4, 12.5], y: 7.0, w: 0.9, h: 0.9, c: '#d8d0b9', p: '#3a3d3e' },
-      { t: 'f', x: [3.4], y: 8.8, w: 0.9, h: 1.2, c: '#d8d0b9', p: '#e07a3a' },
-      { t: 'f', x: [3.4], y: 11.6, w: 0.9, h: 1.2, c: '#d8d0b9', p: '#e07a3a' },
-      { t: 'f', x: [3.4], y: 14.4, w: 0.9, h: 1.2, c: '#d8d0b9', p: '#e07a3a' },
-      { t: 'pf', x: [6.0, 8.5, 11.0], y: 8.7, w: 1.1, h: 2.3, c: '#d8d0b9', p: '#e8e0d0' },
+      { t: 'porta', x: [2.85], y: 0, w: 1.6, h: 3.8, c: '#e8dcb4', p: '#5a3a28', fr: 0.25 },
+      { t: 'arco', x: [6.4], y: 0, w: 1.5, h: 4.0, c: '#e8dcb4', p: '#6b3a30' },
+      { t: 'arco', x: [10.25], y: 0, w: 1.7, h: 3.9, c: '#e8dcb4', p: '#3a3028' },
+      { t: 'f', x: [10.2], y: 4.4, w: 0.8, h: 0.7, c: '#e8dcb4', p: '#3a3028' },
+      { t: 'f', x: [8.7, 11.9], y: 0.4, w: 0.6, h: 0.8, c: '#cfc5ad', p: '#1a1a1a' },
+      { t: 'pf', x: [3.0, 10.1], y: 6.2, w: 1.3, h: 2.7, c: '#f0e6c2', p: '#4f9a5c', tim: 'cappello' },
+      { t: 'f', x: [6.8], y: 6.5, w: 1.2, h: 2.3, c: '#f0e6c2', p: '#4f9a5c', tim: 'triangolo' },
+      { t: 'pf', x: [2.9, 10.2], y: 10.4, w: 1.3, h: 2.7, c: '#f0e6c2', p: '#4f9a5c', tim: 'cappello' },
+      { t: 'f', x: [6.8], y: 10.8, w: 1.2, h: 2.2, c: '#f0e6c2', p: '#4f9a5c', tim: 'cappello' },
     ],
-    balconi: [[4.2, 12.3, 8.5, 1.3], [4.2, 12.3, 11.3, 1.3], [4.2, 12.3, 14.1, 1.3], [4.2, 12.3, 16.9, 1.3]] },
-  { fonte: 'SV 18 Corso Vittorio Emanuele, ott 2025', a: [237.95, -141.0], b: [228.77, -144.71], alto: 11.3, muro: '#e6c25a',
-    cornici: [[4.4, 0.4, 0.2, '#f0e6c2'], [7.8, 0.25, 0.14, '#f0e6c2'], [10.7, 0.5, 0.35, '#f0e6c2']],
+    balconi: [[1.6, 5.3, 5.6, 0.7, '#d9c9a3', '#2b2b2d', [2.2, 4.6]], [8.9, 13.4, 5.6, 0.7, '#d9c9a3', '#2b2b2d', [9.5, 12.6]],
+      [1.6, 5.3, 10.1, 0.7, '#d9c9a3', '#2b2b2d', [2.2, 4.6]], [8.9, 12.7, 10.1, 0.7, '#d9c9a3', '#2b2b2d', [9.5, 12.0]]] },
+  // Palazzo arancione (civici 20–22, pano «22 Corso»): piano terra rosso-arancio con la porta a vetri dell'albergo in cornice di pietra (in cima
+  // ai gradini, non modellati), il portale ad arco col portoncino di legno arancio e, a destra, l'ingresso a vetri con la finestra; sopra
+  // l'intonaco chiaro scrostato: primo piano con tre finestre a persiane grigie e balconi di ferro a mensole, secondo con tre porte-finestre
+  // (verde, verde, blu scuro) e tre balconcini, cornicione. Non verificato: il terzo balcone del primo piano (coperto dall'albero), il numero
+  // esatto delle finestrelle di cantina. Non modellati: la torretta/terrazzino sopra il lato est (circa +3 m), il condizionatore, la targa.
+  { fonte: 'SV 22 Corso Vittorio Emanuele, ott 2025 (20–22, pano Uc2vuYNiWPonWvGN_4wwLA)', a: [254.83, -134.18], b: [241.76, -139.47], alto: 15.2, muro: '#e1cdb4', base: [5.0, '#c4644a'],
+    lesene: [[0.3, 5.0, 14.0, 0.6, '#d9c5a8'], [13.7, 5.0, 14.0, 0.9, '#d9c5a8']],
+    cornici: [[4.85, 0.45, 0.18, '#dfcaa9'], [9.7, 0.3, 0.12, '#dfcaa9'], [14.1, 1.0, 0.4, '#dfcaa9']],
     apri: [
-      { t: 'porta', x: [2.7], y: 0.6, w: 1.5, h: 3.1, c: '#f0e6c2', p: '#8a5a38' },
-      { t: 'arco', x: [7.0], y: 0.6, w: 2.0, h: 3.9, c: '#f0e6c2', p: '#6a3d2b' },
-      { t: 'pf', x: [3.4, 9.6], y: 5.1, w: 1.0, h: 2.4, c: '#f0e6c2', p: '#3f7a52' },
-      { t: 'f', x: [6.4], y: 5.2, w: 1.0, h: 1.9, c: '#f0e6c2', p: '#3f7a52', tim: 'cappello' },
-      { t: 'pf', x: [3.4, 9.6], y: 8.3, w: 1.0, h: 2.2, c: '#f0e6c2', p: '#3f7a52' },
-      { t: 'f', x: [6.4], y: 8.4, w: 1.0, h: 1.9, c: '#f0e6c2', p: '#3f7a52' },
+      { t: 'porta', x: [3.4], y: 0, w: 1.3, h: 3.4, c: '#e1d6c0', p: '#1f2a2c', fr: 0.25 },
+      { t: 'arco', x: [7.15], y: 0, w: 1.6, h: 4.0, c: '#e4d8c0', p: '#b5702e' },
+      { t: 'vetrina', x: [10.75], y: 0, w: 1.5, h: 3.2, c: '#e6dccb' },
+      { t: 'vetrina', x: [12.6], y: 1.0, w: 1.1, h: 2.0, c: '#e6dccb' },
+      { t: 'f', x: [8.6, 13.2], y: 0.45, w: 0.6, h: 0.8, c: '#cfc2aa', p: '#1a1a1a' },
+      { t: 'pf', x: [3.5, 10.6], y: 6.2, w: 1.2, h: 2.7, c: '#e8d9bf', p: '#9b9b97', tim: 'cappello' },
+      { t: 'pf', x: [7.0], y: 6.2, w: 1.2, h: 2.7, c: '#e8d9bf', p: '#9b9b97', tim: 'triangolo' },
+      { t: 'pf', x: [3.4, 6.9], y: 10.5, w: 1.2, h: 2.6, c: '#e8d9bf', p: '#3f7a62', tim: 'cappello' },
+      { t: 'pf', x: [10.4], y: 10.5, w: 1.2, h: 2.6, c: '#e8d9bf', p: '#25344f', tim: 'cappello' },
     ],
-    balconi: [[2.2, 4.6, 4.9, 0.8], [8.4, 10.8, 4.9, 0.8], [2.8, 4.0, 8.2, 0.6], [9.0, 10.2, 8.2, 0.6]] },
+    balconi: [[1.2, 4.9, 5.7, 0.8, '#d6c7ae', '#2b2b2d', [1.8, 4.3]], [5.4, 8.6, 5.7, 0.8, '#d6c7ae', '#2b2b2d', [6.0, 8.0]], [8.9, 12.3, 5.7, 0.8, '#d6c7ae', '#2b2b2d', [9.5, 11.7]],
+      [1.7, 4.9, 10.2, 0.7, '#d6c7ae', '#2b2b2d', [2.3, 4.3]], [5.4, 8.5, 10.2, 0.7, '#d6c7ae', '#2b2b2d', [6.0, 7.9]], [8.8, 12.0, 10.2, 0.7, '#d6c7ae', '#2b2b2d', [9.4, 11.4]]] },
+  // Banca (26–30, pano «26 Corso»): palazzo bianco di cinque piani sopra il piano terra di travertino: cinque aperture fra i pilastri (porta a
+  // vetri con lo sportello, quattro vetrine strette, porta a vetri scura a destra), fascia verde (senza scritte), grande pensilina grigia di
+  // lamiera, tre finestre con la grata e la cornice viola, poi quattro file di lunghi balconi con la balaustra bianca e le tapparelle arancio,
+  // finestre isolate a sinistra. Non verificato: il numero esatto delle porte-finestre dietro i balconi (tre per piano, viste dal basso), il
+  // tetto con il piccolo corpo a falda sul lato est e l'ultimo terrazzo. Non modellati: le scritte della banca, le telecamere, i condizionatori.
+  { fonte: 'SV 26 Corso Vittorio Emanuele, ott 2025 (banca 26–30, pano aEJPX6_OORUuDjXCchGj8Q)', a: [266.7, -129.39], b: [254.83, -134.18], alto: 19.8, muro: '#e9e7df', base: [3.0, '#d8cdb3'],
+    cornici: [[3.7, 0.55, 0.12, '#2f5a45'], [4.4, 1.3, 1.0, '#aeaeab']],
+    apri: [
+      { t: 'porta', x: [1.65], y: 0, w: 1.3, h: 2.9, c: '#d3c8ae', p: '#26332f', fr: 0.2 },
+      { t: 'vetrina', x: [3.75, 5.4, 7.05, 8.75], y: 0.3, w: 0.75, h: 2.6, c: '#d3c8ae', fr: 0.12 },
+      { t: 'porta', x: [10.7], y: 0, w: 1.3, h: 2.9, c: '#d3c8ae', p: '#1c1f21', fr: 0.2 },
+      { t: 'f', x: [2.55], y: 5.9, w: 1.1, h: 0.7, c: '#9b92b5', p: '#4a4350' },
+      { t: 'f', x: [5.1], y: 5.9, w: 1.2, h: 0.7, c: '#9b92b5', p: '#4a4350' },
+      { t: 'f', x: [9.9], y: 5.9, w: 1.8, h: 0.7, c: '#9b92b5', p: '#4a4350' },
+      { t: 'f', x: [2.4], y: 8.0, w: 1.0, h: 1.3, c: '#9b92b5', p: '#d28a50' },
+      { t: 'f', x: [2.4], y: 11.4, w: 1.0, h: 1.3, c: '#9b92b5', p: '#d28a50' },
+      { t: 'f', x: [2.4], y: 14.8, w: 1.0, h: 1.3, c: '#9b92b5', p: '#d28a50' },
+      { t: 'pf', x: [5.2, 10.0], y: 8.0, w: 1.1, h: 2.3, c: '#e9e7df', p: '#d4894e' },
+      { t: 'pf', x: [5.2, 10.0], y: 11.4, w: 1.1, h: 2.3, c: '#e9e7df', p: '#d4894e' },
+      { t: 'pf', x: [5.2, 10.0], y: 14.9, w: 1.1, h: 2.3, c: '#e9e7df', p: '#d4894e' },
+      { t: 'pf', x: [8.1], y: 8.0, w: 1.1, h: 2.3, c: '#e9e7df', p: '#e8e6e2' },
+      { t: 'pf', x: [8.1], y: 11.4, w: 1.1, h: 2.3, c: '#e9e7df', p: '#e8e6e2' },
+      { t: 'pf', x: [8.1], y: 14.9, w: 1.1, h: 2.3, c: '#e9e7df', p: '#e8e6e2' },
+    ],
+    balconi: [[4.6, 11.9, 7.9, 1.4, '#b8b8b5', '#e6e6e2'], [4.6, 11.9, 11.3, 1.4, '#b8b8b5', '#e6e6e2'], [4.6, 11.9, 14.8, 1.4, '#b8b8b5', '#e6e6e2'], [4.6, 11.9, 18.3, 1.4, '#b8b8b5', '#e6e6e2']] },
+  // Vicolo fra la banca e la scuola (OSM: fianco est della banca e fianco ovest della scuola, 12 m): fianchi visti solo di scorcio (le finestre
+  // con le tapparelle arancio sul fianco della banca), non verificato.
+  // SCUOLA (Circolo didattico San Giovanni Bosco, Corso V. Emanuele 32–34; i dati OSM la uniscono all'edificio rosso a est, qui non toccato):
+  // lungo edificio rosa a due piani dietro il muro di sostegno e la ringhiera (Details.scuolaBosco li disegna già, con lo zoccolo, il cornicione,
+  // le lesene d'angolo e il portale coi gradini). PIANO TERRA: sta in parte dietro il muro e il filare di alberi potati: si vedono solo i vani
+  // dei finestroni ad arco con la cornice bianca (due righe di finestre: ad arco in basso, rettangolari e alte sopra, sul marcapiano), quindi le
+  // quote sono lette dal corpo d'estremità (pano «34 Corso», senza alberi) e portate sull'ala est (pano «32 Corso», ala vista fra gli alberi).
+  // Non c'è un timpano: il corpo centrale ha pilastri bianchi, trabeazione e attico con la scritta (non modellata) un poco più alti delle ali.
+  // NON VERIFICATO: gli assi e il numero delle finestre del padiglione centrale e dell'ala ovest (alberi, solo di scorcio), il piano terra
+  // sotto il muro, le quote assolute (qui da quota strada, il piano rialzato sta circa 2,4 m sopra). Non modellati: scritta, rampa, cancello,
+  // gradini (già in scuolaBosco), l'edificio rosso a est (altro corpo, non toccato).
+  // Testata ovest del fronte (non verificata: finestre non visibili): solo zoccolo e cornicione.
+  { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025 (testata ovest, non verificata)', a: [291.1, -130.7], b: [280.1, -135.1], alto: 12.0, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
+    cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [10.2, 1.7, 0.45, '#ebdfcd']] },
+  // Ala ovest (scorcio): stesso ritmo dell'ala est, 5 assi, non verificato per ciascuna finestra.
+  { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025 (ala ovest)', a: [305.9, -128.3], b: [292.4, -133.4], alto: 12.0, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
+    cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [10.2, 1.7, 0.45, '#ebdfcd']],
+    apri: [
+      { t: 'f', x: [1.4, 4.05, 6.7, 9.35, 12.0], y: 2.6, w: 1.3, h: 2.5, c: '#f3ebdd', p: '#6e5a46', tim: 'lunetta' },
+      { t: 'f', x: [1.4, 4.05, 6.7, 9.35, 12.0], y: 6.0, w: 1.15, h: 3.3, c: '#f3ebdd', p: '#6e5a46', tim: 'cappello' },
+    ] },
+  { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025 (raccordo ovest del padiglione)', a: [310.14, -125.52], b: [305.6, -127.3], alto: 12.0, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
+    cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [10.2, 1.7, 0.45, '#ebdfcd']],
+    apri: [
+      { t: 'f', x: [2.4], y: 2.6, w: 1.3, h: 2.5, c: '#f3ebdd', p: '#6e5a46', tim: 'lunetta' },
+      { t: 'f', x: [2.4], y: 6.0, w: 1.15, h: 3.3, c: '#f3ebdd', p: '#6e5a46', tim: 'cappello' },
+    ] },
+  // Padiglione centrale: pilastri bianchi a tutta altezza, trabeazione, attico più alto delle ali (circa 1,4 m).
+  { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025 (padiglione centrale)', a: [322.2, -120.8], b: [310.14, -125.52], alto: 13.4, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
+    lesene: [[7.0, 2.4, 11.6, 0.8, '#efe6d8'], [11.75, 2.4, 11.6, 0.8, '#efe6d8']],
+    cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [11.6, 1.8, 0.5, '#ebdfcd']],
+    apri: [
+      { t: 'f', x: [2.4, 5.4, 8.6], y: 2.6, w: 1.3, h: 2.5, c: '#f3ebdd', p: '#6e5a46', tim: 'lunetta' },
+      { t: 'f', x: [2.4, 5.4, 8.6], y: 6.0, w: 1.15, h: 3.3, c: '#f3ebdd', p: '#6e5a46', tim: 'cappello' },
+    ] },
+  // Ala est (pano «32 Corso»): cinque assi, in basso finestre ad arco con la cornice bianca, sopra finestre rettangolari alte.
+  { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025 (ala est)', a: [336.0, -116.2], b: [322.6, -121.4], alto: 12.0, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
+    lesene: [[14.0, 2.4, 10.2, 0.7, '#efe6d8']],
+    cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [10.2, 1.7, 0.45, '#ebdfcd']],
+    apri: [
+      { t: 'f', x: [2.3, 4.9, 7.6, 10.3, 12.9], y: 2.6, w: 1.3, h: 2.5, c: '#f3ebdd', p: '#6e5a46', tim: 'lunetta' },
+      { t: 'f', x: [2.3, 4.9, 7.6, 10.3, 12.9], y: 6.0, w: 1.15, h: 3.3, c: '#f3ebdd', p: '#6e5a46', tim: 'cappello' },
+    ] },
+  // Testata est (corpo avanzato di circa 3 m, pano «34 Corso»): pilastri bianchi, finestre ad arco in basso, tre alte sopra; il portale col
+  // portone e i gradini sono già in scuolaBosco (a s 5,6).
+  { fonte: 'SV 34 Corso Vittorio Emanuele, ott 2025 (testata est, pano t269RpI97Z_4ExRbpXp4ow)', a: [345.8, -109.0], b: [334.8, -113.5], alto: 12.4, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
+    lesene: [[3.7, 2.4, 10.2, 0.8, '#efe6d8'], [7.85, 2.4, 10.2, 0.8, '#efe6d8']],
+    cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [10.4, 1.9, 0.5, '#ebdfcd']],
+    apri: [
+      { t: 'f', x: [2.0], y: 2.6, w: 1.35, h: 2.5, c: '#f3ebdd', p: '#7a5c40', tim: 'lunetta' },
+      { t: 'f', x: [9.6], y: 2.6, w: 1.2, h: 2.4, c: '#f3ebdd', p: '#6a5a4a', tim: 'lunetta' },
+      { t: 'f', x: [1.9, 5.7, 9.6], y: 6.0, w: 1.2, h: 3.3, c: '#f3ebdd', p: '#6a5545', tim: 'cappello' },
+    ] },
+  // ==== fine blocco Corso Vittorio Emanuele, lato sud (subagente B) ====
   { fonte: 'SV Piazza Giuseppe Pellicciari (lato nord), mag 2025', a: [133.8, -115.1], b: [148.7, -118.1], alto: 12.0, muro: '#e8cdb8',
     cornici: [[4.9, 0.35, 0.25, '#efe4cf'], [11.2, 0.6, 0.4, '#efe4cf']],
     lesene: [[0.3, 0, 11.2, 0.9, '#efe4cf'], [14.8, 0, 11.2, 0.9, '#efe4cf']],
@@ -10892,22 +11013,6 @@ const PROSPETTI = [
       { t: 'f', x: [1.8, 5.2], y: 11.4, w: 0.8, h: 1.2, c: '#f1e6bd', p: '#2f5a50' },
     ],
     balconi: [[0.8, 2.8, 4.7, 0.7], [4.2, 6.2, 4.7, 0.7], [8.7, 11.3, 4.7, 0.7]] },
-  // Scuola sul Corso (SV 32 Corso Vittorio Emanuele, ott 2025): lungo edificio di intonaco rosa chiaro con marcapiani e cornicione di
-  // pietra; al primo piano finestre alte rettangolari a ritmo regolare, sopra l'alto muro di sostegno con la ringhiera. Il piano terra
-  // è in parte nascosto dal muro e dagli alberi (si vedono solo le finestre ad arco sopra la ringhiera): finestre del piano terra
-  // non verificate una per una; il corpo avanzato con il timpano e la scalinata non è rilevato
-  { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025', a: [305.9, -128.3], b: [292.4, -133.4], alto: 11.0, muro: '#e9cfb6',
-    cornici: [[4.7, 0.3, 0.2, '#f0e6d2'], [8.9, 0.3, 0.2, '#f0e6d2'], [10.4, 0.6, 0.4, '#f0e6d2']],
-    apri: [
-      { t: 'f', x: [2.0, 5.4, 8.8, 12.2], y: 2.9, w: 1.1, h: 1.8, c: '#f0e6d2', p: '#6a5a48' },
-      { t: 'f', x: [2.0, 5.4, 8.8, 12.2], y: 5.5, w: 1.2, h: 2.6, c: '#f0e6d2', p: '#6a5a48', tim: 'cappello' },
-    ] },
-  { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025', a: [322.2, -120.8], b: [305.6, -127.3], alto: 11.0, muro: '#e9cfb6',
-    cornici: [[4.7, 0.3, 0.2, '#f0e6d2'], [8.9, 0.3, 0.2, '#f0e6d2'], [10.4, 0.6, 0.4, '#f0e6d2']],
-    apri: [
-      { t: 'f', x: [1.7, 5.0, 8.3, 11.6, 14.9], y: 2.9, w: 1.1, h: 1.8, c: '#f0e6d2', p: '#6a5a48' },
-      { t: 'f', x: [1.7, 5.0, 8.3, 11.6, 14.9], y: 5.5, w: 1.2, h: 2.6, c: '#f0e6d2', p: '#6a5a48', tim: 'cappello' },
-    ] },
 ];
 
 /**
