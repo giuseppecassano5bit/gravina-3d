@@ -3,7 +3,7 @@ Fatto: pulsante «A piedi» (tasto F), prima o terza persona (T), WASD/frecce, S
 dita per avvicinare; sul telefono la levetta. Classe `Passeggiata`; prova `node tools/test/passeggiata.mjs [mobile]`.
 **Ordine delle facciate** (non più per quartieri: prima ciò che si vede di più, ogni casa completa):
 1. Piazza Benedetto XIII e Cattedrale (il palazzo rosso è fatto: restano gli altri lati);
-2. Via Matteotti, con Piazza Notar Domenico (Purgatorio) e Piazza della Repubblica (Orsini);
+2. Via Matteotti: **fatta da e 140 a 290 (22 fronti, unita 09/12)**; restano il tratto pedonale e 225–265 (Street View non entra: non verificato), Largo Plebiscito, Piazza Notar Domenico (Purgatorio) e Piazza della Repubblica (Orsini); da correggere in GEO: altezze b494/b495 invertite, scuola b332 a 3 piani;
 3. Via Vittorio Veneto e Via Ingannamorte (la strada verso il ponte);
 4. Via Marconi, Via Meucci, Via Borgo, Piazza Pellicciari;
 5. Via Libertà, Via Fighera, Via Santa Cecilia (teatro Mastrogiacomo, Caduti, Villa);
