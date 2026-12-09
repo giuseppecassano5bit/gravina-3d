@@ -2725,6 +2725,98 @@ function pendioFondovico(n, s, y, e = null) {
  * gradoni. La conca non alza mai il terreno; il giardino lo spiana. Le vie del mezzo restano fuori (la discesa si smorza
  * prima di Via Calderoni e del passaggio di Santa Lucia); la ringhiera del belvedere resta sopra, sul ciglio.
  */
+/**
+ * Scalinata di Via Marconi (lavoro-mappa, 09/12/2026): il Passaggio pedonale (v1383) scende dal bivio con la
+ * Calata fino a Via Marconi. Quote lette dal committente su Google Earth 3D: circa 356 m in alto (dove si vede
+ * Piazza Benedetto XIII) e 350 m a Via Marconi, cioè circa 6 m di dislivello; il diorama ne aveva meno di 1.
+ * Lo strato di terra sotto la via scende in una rampa ripida (la parte a gradini) e si raccorda dolcemente.
+ * Le quote sono approssimate (Earth ha ~1 m di errore): il numero dei gradini è «non verificato».
+ */
+const ScalinataMarconi = {
+  /** Asse del Passaggio pedonale (v1383) dal bivio con la Calata a Via Marconi, dai campioni della via. */
+  PERCORSO: [[87.4, -47.7], [88, -54.4], [87.7, -61], [88, -68.6], [94.4, -71.3], [101, -73.5]],
+  /** Metri di terreno in più che il diorama perdeva tra il bivio e Via Marconi (6 m veri − 0,8 m che c'erano). */
+  DROP: 5.2,
+  /** Tratto a gradini, in metri lungo il percorso dal bivio: i gradini veri sono circa 35 da 17 cm × 29 cm. */
+  S0: 7, S1: 17,
+  RISER: 0.17,
+  _geom() {
+    if (this._g) return this._g;
+    const P = this.PERCORSO, cum = [0];
+    for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    return (this._g = { line: new Polyline2D(P), cum });
+  },
+  /** Distanza dall'asse e metri percorsi dal bivio. */
+  locate(e, n) {
+    const { line, cum } = this._geom(), q = line.query(e, n), i = Math.min(Math.floor(q.i), cum.length - 2), f = q.i - i;
+    return { s: cum[i] + f * (cum[i + 1] - cum[i]), d: q.d };
+  },
+  /** Quanto il terreno è abbassato (m, ≥ 0) nel punto. */
+  lower(e, n) {
+    if (e < 55 || e > 135 || n < -105 || n > -25) return 0;
+    const { s, d } = this.locate(e, n);
+    return this.DROP * Math.min(1, Math.max(0, (s - this.S0) / (this.S1 - this.S0))) * (1 - smoothstep(5, 26, d));
+  },
+  adjust(e, n, r) {
+    const l = this.lower(e, n);
+    return l > 0 ? { ...r, y: r.y - l } : r;
+  },
+  /** La via del Passaggio pedonale nella rete (fra i campioni reali, per mettere i gradini dove sta la via). */
+  edge() {
+    return this._edge ??= Tiles.net.edges.find((x) => Math.hypot(x.samples[0] - this.PERCORSO[0][0], -x.samples[2] - this.PERCORSO[0][1]) < 1.5
+      && Math.hypot(x.samples[x.count * 3] - this.PERCORSO.at(-1)[0], -x.samples[x.count * 3 + 2] - this.PERCORSO.at(-1)[1]) < 1.5) ?? null;
+  },
+  /** Punto della via a s metri dal bivio: [e, n, y, tangente e, tangente n]. */
+  at(edge, s) {
+    const S = edge.samples, k = Math.min(edge.count - 1, Math.max(0, Math.floor(s / edge.step))), f = Math.min(1, Math.max(0, s / edge.step - k));
+    const g = (j, o) => S[j * 3 + o], e = g(k, 0) + (g(k + 1, 0) - g(k, 0)) * f, n = -(g(k, 2) + (g(k + 1, 2) - g(k, 2)) * f);
+    const y = g(k, 1) + (g(k + 1, 1) - g(k, 1)) * f, te = g(k + 1, 0) - g(k, 0), tn = -(g(k + 1, 2) - g(k, 2)), l = Math.hypot(te, tn) || 1;
+    return [e, n, y, te / l, tn / l];
+  },
+  /** Gradini di pietra chiara e ringhiere di ferro ai due lati, sul tratto ripido del Passaggio pedonale. */
+  build(t, tb) {
+    const edge = this.edge();
+    if (!edge) return;
+    const pal = this._pal ??= { step: new THREE.Color('#dcd1b8'), edge: new THREE.Color('#bfb296'), iron: new THREE.Color('#2b2520') };
+    const y0 = this.at(edge, this.S0)[2], y1 = this.at(edge, this.S1)[2];
+    const N = Math.max(4, Math.round((y0 - y1) / this.RISER)), run = (this.S1 - this.S0) / N, hw = edge.width / 2 - 0.1;
+    const box = (e, n, y, yaw, w, h, d, color) => {
+      const g = new THREE.BoxGeometry(w, h, d).rotateY(yaw).translate(e, y + h / 2, -n);
+      tb.addGeometry(g, color);
+    };
+    for (let k = 0; k < N; k++) {
+      const [e, n, y, te, tn] = this.at(edge, this.S0 + (k + 0.5) * run);
+      if (Tiles.at(e, n) !== t) continue;
+      const yaw = Math.atan2(tn, te);          // BoxGeometry: x lungo la via
+      // pedata: dal piano della via fino a mezza alzata sopra
+      box(e, n, y - 0.25, yaw, run * 1.02, 0.25 + this.RISER * 0.5 + 0.03, hw * 2, k % 2 ? pal.edge : pal.step);
+    }
+    // ringhiere: montanti ogni ~1,3 m e due correnti, inclinate come la scala
+    const pitch = Math.atan2(y0 - y1, this.S1 - this.S0);
+    for (const side of [1, -1]) {
+      const post = (s) => {
+        const [e, n, y, te, tn] = this.at(edge, s), pe = e - tn * hw * side, pn = n + te * hw * side;
+        if (Tiles.at(pe, pn) !== t) return null;
+        return [pe, pn, y + this.RISER * 0.5, Math.atan2(tn, te)];
+      };
+      let prev = null;
+      for (let s = this.S0 - 0.5; s <= this.S1 + 0.5; s += 1.3) {
+        const P = post(s);
+        if (P) box(P[0], P[1], P[2] - 0.05, P[3], 0.06, 0.95, 0.06, pal.iron);
+        if (P && prev) {
+          const de = P[0] - prev[0], dn = P[1] - prev[1], dy = P[2] - prev[2], len = Math.hypot(de, dn, dy);
+          for (const h of [0.9, 0.5]) {
+            const g = new THREE.BoxGeometry(len, 0.05, 0.05);
+            g.rotateZ(Math.atan2(dy, Math.hypot(de, dn))).rotateY(Math.atan2(dn, de)).translate((P[0] + prev[0]) / 2, (P[2] + prev[2]) / 2 + h - 0.05, -(P[1] + prev[1]) / 2);
+            tb.addGeometry(g, pal.iron);
+          }
+        }
+        prev = P;
+      }
+    }
+  },
+};
+
 const DirupoCattedrale = {
   TOP: -0.3,
   /** Il ciglio del salto, da ovest a est: la terrazza panoramica, la cappella, il fianco nord, le case a est. */
@@ -3073,7 +3165,7 @@ const Terrain = {
   },
 
   /** Il canyon e i rioni disegnati a mano, col dirupo dietro la Cattedrale (lavoro-mappa). */
-  sampleProc(e, n) { return DirupoCattedrale.adjust(e, n, this.sampleProc0(e, n)); },
+  sampleProc(e, n) { return ScalinataMarconi.adjust(e, n, DirupoCattedrale.adjust(e, n, this.sampleProc0(e, n))); },
 
   /** Il canyon e i rioni disegnati a mano (fasi 2–3). */
   sampleProc0(e, n) {
@@ -7119,6 +7211,7 @@ const Tiles = {
     this._roads(t, tb, t.roads, t.nodes, false);
     if (pre.vie) tb.append(pre.vie);
     Sottopassi.build(t, tb);                           // blocco M2: muri, marciapiedi e impalcati dei sottopassi (opere della via)
+    ScalinataMarconi.build(t, tb);                     // gradini e ringhiere del Passaggio pedonale di Via Marconi
     const s1 = tb.n;
     for (const b of t.buildings) this._building(tb, b, false);
     const s1d = tb.n;                                  // da qui: i dettagli solo da vicino preparati con builderAt
