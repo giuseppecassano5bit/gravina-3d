@@ -5523,38 +5523,109 @@ const Buildings = {
     const arm = new THREE.BoxGeometry(0.9, 0.14, 0.16); arm.rotateY(yaw + Math.PI / 2); arm.translate(te, G + 37.9, -tn); tb.addGeometry(arm, iron);
     this.roofs.push({ pts: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => at(aT + (x * T) / 2, bT + (y * T) / 2)), top: G + 38 });
 
-    // Fianco sud: portale dorico, rilievo e statue; secondo rosone subito a ovest del campanile
-    const southFrame = (a) => { const s = section(body, a); return s && wallFrame(tb, at(a, s[0]), south); };
-    const aP = lerp(aW, aE, 0.47), aR = aT - T / 2 - 2.6;
-    const fp = southFrame(aP), py = Terrain.heightAt(...at(aP, bS - 3));
+    // Fianco sud verso la piazza, misurato sulla foto raddrizzata (SV «17 Piazza Benedetto XIII», mag 2025): x in metri verso
+    // est dal punto a 0,47 della lunghezza, quote sopra il selciato. Basamento a bugne a punta di diamante, lesene, quattro
+    // monofore strombate, le finestrelle con le grate, il portale dorico rialzato con la balaustra e le tre statue.
+    const aP = lerp(aW, aE, 0.47);
+    const su = (x) => {                                                    // cornice di parete e quota del selciato a x metri
+      const a = aP + x, s = section(body, a);
+      return s && [wallFrame(tb, at(a, s[0]), south), Terrain.heightAt(...at(a, s[0] - 2))];
+    };
+    const grata = (x, y, w, h) => {
+      const f = su(x); if (!f) return;
+      f[0].box(w + 0.3, h + 0.3, 0.12, light, 0, f[1] + y - 0.15, 0.03);
+      f[0].box(w, h, 0.06, hole, 0, f[1] + y, 0.12);
+      f[0].box(0.06, h, 0.04, iron, 0, f[1] + y, 0.16);
+      f[0].box(w, 0.06, 0.04, iron, 0, f[1] + y + h / 2, 0.16);
+    };
+    const monofora = (x, y, h, aperta) => {
+      const f = su(x); if (!f) return;
+      f[0].box(1, h, 0.1, stoneDark, 0, f[1] + y, 0.03);
+      f[0].add(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 10, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2), stoneDark, 0, f[1] + y + h, 0.03);
+      if (aperta) f[0].box(0.26, h - 0.9, 0.08, hole, 0.15, f[1] + y + 0.4, 0.08);
+    };
+    for (const [x, y, h] of [[2.05, 8.2, 3.2], [4.75, 8.3, 3.2], [7.9, 8.4, 3.3]]) monofora(x, y, h, true);
+    monofora(13.1, 8.7, 3.2, false);
+    for (const x of [-9.65, -6.65, -3.85]) monofora(x, 8.3, 3.2, true);
+    for (const x of [11, 15.3]) grata(x, 4.7, 0.7, 1.1);
+    for (const x of [17.9, 20.65]) grata(x, 4.65, 0.85, 0.7);
+    grata(7.35, 0.15, 0.7, 0.5);                                           // finestrelle dello scantinato
+    grata(-10.5, 0.15, 0.7, 0.5);
+    monofora(18.45, 6.9, 1.7, false);
+    const fa = su(18.45);
+    if (fa) fa[0].box(0.75, 1.7, 0.08, new THREE.Color('#56687a'), 0, fa[1] + 6.9, 0.1);   // il finestrone ad arco coi vetri
+    for (const [x, w] of [[0.4, 0.8], [3.3, 0.8], [6.2, 0.8], [9.8, 0.8], [16.6, 1.2], [-5.9, 0.8], [-9, 0.8]]) {     // lesene con capitello e testina
+      const f = su(x); if (!f) continue;
+      f[0].box(w, 10.6, 0.3, light, 0, f[1] + 2.7, 0.1);
+      f[0].box(w + 0.3, 0.45, 0.5, light, 0, f[1] + 13.1, 0.18);
+      f[0].add(new THREE.IcosahedronGeometry(0.22, 0), stoneDark, 0, f[1] + 13.8, 0.25);
+    }
+    for (let x = -11.5; x < 16.9; x += 0.8) {                               // basamento a punta di diamante e marcapiano
+      const f = su(x); if (!f) continue;
+      f[0].box(0.8, 1.2, 0.18, stoneDark, 0, f[1], 0.06);
+      for (const y of [1.2, 1.65]) f[0].add(new THREE.ConeGeometry(0.5, 0.26, 4).rotateY(Math.PI / 4).rotateX(Math.PI / 2).scale(1, 0.62, 1), light, y > 1.4 ? 0.2 : -0.2, f[1] + y + 0.22, 0.2);
+      f[0].box(0.82, 0.22, 0.45, light, 0, f[1] + 2.85, 0.14);
+    }
+    const fp = su(-1.15);
     if (fp) {
-      fp.box(2.5, 4.6, 0.12, door, 0, py, 0.04);
-      fp.box(4.4, 0.25, 1.3, stoneDark, 0, py - 0.15, 0.6);                  // gradino
-      for (const s of [-1, 1]) {
-        fp.box(0.9, 0.5, 0.9, light, s * 1.9, py, 0.5);                    // plinto
-        fp.add(new THREE.CylinderGeometry(0.3, 0.34, 4.6, 8), light, s * 1.9, py + 2.8, 0.5);
-        fp.box(0.8, 0.35, 0.8, light, s * 1.9, py + 5.1, 0.5);             // capitello
+      const [f, g0] = fp, py = g0 + 1.8;                                    // ripiano rialzato davanti alla porta
+      // Scalinata (foto del committente, SV 20 Piazza Benedetto XIII, mag 2025): dieci gradini che scendono dritti dalla
+      // porta verso la piazza allargandosi, balaustre a colonnine sui due lati, pilastri in fondo e specchi traforati in cima
+      f.box(4.6, 2.4, 1.5, stoneDark, 0, g0 - 0.6, 0.75);
+      f.box(4.6, 0.12, 1.5, light, 0, py - 0.12, 0.75);
+      for (let i = 0; i < 10; i++) {
+        const h = 1.8 * (1 - (i + 1) / 11), z = 1.5 + 0.38 * i, w = 4.5 + 0.13 * i;
+        f.box(w, h + 0.6, 0.4, i % 2 ? light : stone, 0, g0 - 0.6, z + 0.19);
+        for (const sd of [-1, 1]) f.add(new THREE.CylinderGeometry(0.07, 0.11, 0.72, 6), light, sd * (w / 2 + 0.05), g0 + h + 0.42, z + 0.19);
       }
-      fp.box(5.2, 0.8, 1.1, light, 0, py + 5.45, 0.4);                      // architrave
+      for (const sd of [-1, 1]) {
+        const da = new THREE.Vector3(sd * 2.3, py + 0.9, 1.5), al = new THREE.Vector3(sd * 2.92, g0 + 1.08, 5.1), v = al.clone().sub(da);
+        const m = da.clone().add(al).multiplyScalar(0.5);
+        for (const [dy, hh, wd] of [[0, 0.18, 0.34], [-0.86, 0.14, 0.38]]) {      // corrimano e cordolo inclinati
+          const g = new THREE.BoxGeometry(wd, hh, v.length());
+          g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), v.clone().normalize()));
+          f.add(g, light, m.x, m.y + dy, m.z);
+        }
+        f.box(0.5, 1.6, 0.5, light, sd * 2.95, g0 - 0.25, 5.2);
+        f.box(0.64, 0.16, 0.64, light, sd * 2.95, g0 + 1.35, 5.2);
+        f.box(0.3, 1.05, 0.34, light, sd * 2.3, py, 1.45);
+        for (const y of [0, 0.9]) f.box(0.26, 0.15, 1.4, light, sd * 2.3, py + y, 0.7);
+        for (let z = 0.25; z < 1.3; z += 0.33) for (const r of [-1, 1]) f.add(new THREE.BoxGeometry(0.1, 0.92, 0.07).rotateX(r * 0.55), light, sd * 2.3, py + 0.52, z);
+      }
+      f.box(0.12, 0.9, 0.08, light, -0.3, g0 + 6.9, 0.55);                   // la croce del Cristo al centro
+      f.box(0.5, 0.12, 0.08, light, -0.3, g0 + 7.5, 0.55);
+      f.box(0.9, 0.55, 0.08, new THREE.Color('#f2efe6'), 3.1, g0 + 5.3, 0.05); // la lapide a destra della porta
+      f.box(1.4, 3, 0.12, door, 0, py, 0.04);
+      for (const s of [-1, 1]) {
+        f.add(new THREE.CylinderGeometry(0.18, 0.2, 3, 8), light, s * 1.05, py + 1.5, 0.35);
+        f.box(0.5, 0.25, 0.5, light, s * 1.05, py + 3, 0.35);
+      }
+      f.box(3, 0.5, 0.6, light, 0, py + 3.25, 0.25);                        // architrave
       const ped = new THREE.Shape();
-      ped.moveTo(-2.75, 0); ped.lineTo(2.75, 0); ped.lineTo(0, 1.25); ped.closePath();
-      fp.add(new THREE.ExtrudeGeometry(ped, { depth: 0.9, bevelEnabled: false }), light, 0, py + 6.25, -0.05);
-      fp.box(1.5, 1.9, 0.3, light, 0, py + 7.7, 0.1);                       // rilievo: Madonna col Bambino
-      fp.box(0.55, 1.1, 0.12, stoneDark, 0, py + 8.05, 0.28);
-      for (const s of [-1, 1]) {                                            // statue di San Pietro e San Paolo
-        fp.box(0.7, 0.35, 0.7, light, s * 2.35, py + 6.25, 0.4);
-        fp.box(0.5, 1.2, 0.4, light, s * 2.35, py + 6.6, 0.4);
-        fp.add(new THREE.IcosahedronGeometry(0.2, 0), light, s * 2.35, py + 8, 0.4);
+      ped.moveTo(-1.75, 0); ped.lineTo(1.75, 0); ped.lineTo(0, 0.85); ped.closePath();
+      f.add(new THREE.ExtrudeGeometry(ped, { depth: 0.55, bevelEnabled: false }), light, 0, py + 3.75, -0.02);
+      for (const [x, y] of [[-1.2, 4.6], [0, 5.2], [1.2, 4.6]]) {           // le tre statue sopra il timpano
+        f.box(0.6, 0.35, 0.5, light, x, g0 + y + 1.4, 0.3);
+        f.add(new THREE.CylinderGeometry(0.18, 0.3, 1.2, 6), light, x, g0 + y + 2.35, 0.3);
+        f.add(new THREE.IcosahedronGeometry(0.2, 0), light, x, g0 + y + 3.15, 0.3);
       }
     }
-    const fr = southFrame(aR);
-    if (fr) fr.rose(0, G + 7.6, 1.45, 16, colors);
+    // la campata alta a ovest del campanile, col rosone in cima
+    const fr = su(19.4);
+    if (fr) {
+      fr[0].box(5, 4, 0.4, stone, 0, fr[1] + 12.6, -0.2);
+      fr[0].box(5.2, 0.25, 0.6, light, 0, fr[1] + 16.6, -0.1);
+      fr[0].rose(-1.4, fr[1] + 14.3, 1.6, 16, colors);
+    }
+    // la lapide sul basamento del campanile
+    const fl = wallFrame(tb, [te + south[0] * T / 2, tn + south[1] * T / 2], south), gl = Terrain.heightAt(te, tn - 5);
+    fl.box(1.5, 2, 0.1, new THREE.Color('#f2efe6'), -0.2, gl + 4, 0.03);
 
-    // Lesene lungo i fianchi, sul filo reale dei muri (sporgono 0,3 m)
+    // Lesene lungo gli altri tratti dei fianchi, sul filo reale dei muri (sporgono 0,3 m)
     for (let a = aW + 4; a < aE - 3; a += 5.5) {
       const s = section(body, a);
       if (!s) continue;
-      if (Math.abs(a - aP) > 3.6 && Math.abs(a - aT) > T / 2 + 1 && Math.abs(a - aR) > 2.2) box(0.9, G + 11.2 - base, 0.5, a, s[0] - 0.05, base, stoneDark);
+      if (a < aP - 4.5) box(0.9, G + 11.2 - base, 0.5, a, s[0] - 0.05, base, stoneDark);
       if (s[1] < cut - 0.3) box(0.9, G + 11.2 - base, 0.5, a, s[1] + 0.05, base, stoneDark);
     }
 
@@ -9807,16 +9878,6 @@ const EARTH_EDIFICI = [
  * [coordinata, quota, 'finestra' | 'alta' | 'porta' | 'arco']. Le parti nascoste su Earth restano senza aperture.
  */
 const EARTH_FACCIATE = [
-  // Curia Vescovile, fronte su Piazza Benedetto XIII (Earth da sud @40.8174,16.414291, 82°): 11 assi sul corpo dal campanile
-  // all'ala est e 2 sull'ala est, due piani di finestre bianche, un balconcino, il portone ad arco e due porte (il resto del
-  // piano terra è nascosto dalle case davanti: non verificato)
-  { edifici: [[49.1, 12.7], [59.4, 5], [76.5, 1.8], [85.2, -0.7]], verso: [0, -1], c: 0.45, file: [8.4, 12.5],
-    colonne: [47.8, 51.1, 54.4, 56.7, 60.2, 63.1, 66.2, 69.2, 72.2, 75.3, 78.5, 85.3, 87.9], balconi: [[63.1, 1]],
-    aperture: [[60.2, 2.6, 'finestra'], [66.2, 2.6, 'finestra']], porte: [49.6], portoni: [54.4, 69.0] },
-  // palazzo col cortile accanto al Purgatorio (Earth da sud, 62°): 8 assi, finestroni del piano nobile e finestrelle in alto;
-  // al piano terra si vedono tre archi a est (gli altri sono nascosti)
-  { edifici: [[104.2, 12.3]], verso: [0, -1], c: 0.62, file: [9.6, 15.0], alte: [0],
-    colonne: [93.3, 96.3, 99.3, 102.4, 105.5, 108.4, 111.4, 114.2], portoni: [105.5, 108.4, 111.4] },
   // Via D'Ales, fronte ovest dell'isolato a est della via (Earth da ovest @40.81766,16.41506, 58°, 08/12/2026; quote assolute di
   // Earth, «assolute»): all'ultimo piano la loggia di 6 finestre ad arco (n 34,9–42,6, 367 m); sotto, due finestre a n 36,1 e
   // 33,2 (363 m, quella a sud a due ante). Il resto del fronte è nascosto dalle case di fronte (via larga 3,7 m): non verificato
@@ -10185,6 +10246,170 @@ const PROSPETTI = [
   { fonte: 'SV 1 Via Museo, giu 2022', a: [193.3, 114.3], b: [187.4, 117.8], muro: '#dcd5c5', base: [1.6, '#d2cab6'], cornici: [[5.0, 0.16, 0.08, '#cfc7b5']], apri: [{ t: 'f', x: [4.8], y: 2.1, w: 0.95, h: 1.35, c: '#e2dccb', p: '#3a342c' }, { t: 'f', x: [5.1], y: 5.5, w: 0.6, h: 1.0, c: '#e2dccb', p: '#5a5044' }, { t: 'f', x: [4.8], y: 6.8, w: 1.05, h: 2.2, c: '#e2dccb', p: '#3b8888' }, { t: 'pf', x: [4.8], y: 9.3, w: 1.0, h: 1.9, c: '#e2dccb', p: '#5a4636' }], balconi: [[3.9, 5.7, 9.3, 0.45]] },
   { fonte: 'SV 1 Via Museo e 47 Via Pasquale Cassese, giu 2022', a: [197.1, 112.0], b: [193.3, 114.3], muro: '#dcd5c5', base: [1.6, '#d2cab6'], cornici: [[5.0, 0.16, 0.08, '#cfc7b5']], apri: [{ t: 'f', x: [2.1], y: 2.1, w: 0.95, h: 1.35, c: '#e2dccb', p: '#3a342c' }, { t: 'f', x: [1.9], y: 5.8, w: 1.05, h: 2.3, c: '#e2dccb', p: '#3b8888' }, { t: 'pf', x: [1.9], y: 9.5, w: 1.0, h: 2.0, c: '#e2dccb', p: '#5a4636' }], balconi: [[1.0, 2.8, 9.5, 0.45]] },
   { fonte: 'SV 86 Via Vittorio Veneto (ott 2025) e 47 Via Pasquale Cassese (giu 2022)', a: [204.6, 105.9], b: [199.5, 108.6], muro: '#e5d5c2', base: [1.0, '#d5ccb8'], cornici: [[3.8, 0.14, 0.08, '#e3dfd4'], [8.6, 0.18, 0.12, '#e3dfd4']], apri: [{ t: 'porta', x: [2.45], y: 0, w: 1.45, h: 3.1, c: '#e4ded0', p: '#e8e7e2' }, { t: 'pf', x: [2.4], y: 4.1, w: 1.2, h: 2.9, c: '#e4d8c4', p: '#dcdad2', tim: 'cappello' }, { t: 'pf', x: [2.45], y: 11.1, w: 1.25, h: 2.4, c: '#e4d8c4', p: '#6b3d30' }], balconi: [[1.0, 4.1, 4.1, 0.65], [1.0, 4.2, 11.1, 0.6]] },
+  // Curia vescovile, fronte sulla piazza (SV «28-30 Piazza Benedetto XIII», mag 2025, heading 0°): intonaco crema, zoccolo di
+  // pietra, portale centrale a lesene col sopraluce a raggi, porte brune in cornice bianca, due piani di persiane e i balconi
+  { fonte: 'SV 28-30 Piazza Benedetto XIII, mag 2025', a: [57.7, 0.2], b: [81, -3.5], alto: 17.2, muro: '#e8d3a2',
+    base: [0.7, '#ded3bb'],
+    cornici: [[5.5, 0.15, 0.1], [10.15, 0.15, 0.1], [15.1, 0.7, 0.4], [17.0, 0.2, 0.12]],
+    lesene: [[10.75, 0, 4.35, 0.75, '#f0ece2'], [14.55, 0, 4.35, 0.75, '#f0ece2']],
+    apri: [
+      { t: 'f', x: [2.0, 9.35, 16.5, 23.0], y: 11.75, w: 1.2, h: 2.05, c: '#f0ece2', p: '#8a5a38' },
+      { t: 'pf', x: [5.75, 19.9], y: 10.7, w: 1.2, h: 3.0, c: '#f0ece2', p: '#8a5a38' },
+      { t: 'pf', x: [13.0], y: 10.95, w: 1.25, h: 2.9, c: '#f0ece2', p: '#8a5a38' },
+      { t: 'f', x: [1.9, 5.6, 9.3, 16.4, 19.95, 23.0], y: 7.05, w: 1.05, h: 1.85, c: '#f0ece2', p: '#8a5a38' },
+      { t: 'pf', x: [12.85], y: 6.0, w: 1.15, h: 2.75, c: '#f0ece2', p: '#8a5a38' },
+      { t: 'porta', x: [1.85], y: 0, w: 1.55, h: 2.7, c: '#f0ece2', p: '#6e3a24' },
+      { t: 'arco', x: [1.85], y: 3.45, w: 0.8, h: 1.4, c: '#e9dfc6', p: '#4a3a2c' },
+      { t: 'porta', x: [5.8, 9.45, 16.5, 19.95], y: 0, w: 1.15, h: 3.0, c: '#f0ece2', p: '#6e3a24' },
+      { t: 'f', x: [5.8, 9.45, 16.5, 19.95], y: 3.3, w: 1.1, h: 0.55, c: '#f0ece2' },
+      { t: 'arco', x: [12.65], y: 0, w: 2.2, h: 5.2, c: '#f0ece2', p: '#6e3a24' },
+      { t: 'f', x: [22.95], y: 2.05, w: 1.1, h: 1.0, c: '#f0ece2' },
+    ],
+    balconi: [[9.35, 15.3, 6.0, 0.9], [3.6, 6.8, 10.7, 0.6], [18.8, 21.0, 10.7, 0.5], [9.65, 15.0, 10.95, 1.0]] },
+  // Fra la Curia e il palazzo a colonne (SV «31 Piazza Benedetto XIII», mag 2025): ala liscia a lesene col quadro dei contatori
+  { fonte: 'SV 31 Piazza Benedetto XIII, mag 2025', a: [81, -3.5], b: [83, -3.8], alto: 17.2, muro: '#e8d3a2', base: [0.7, '#ded3bb'],
+    cornici: [[6.3, 0.12, 0.08], [10.45, 0.4, 0.2], [13.8, 0.35, 0.18, '#b9b4a8'], [17.0, 0.2, 0.12]],
+    lesene: [[0.25, 0.7, 15.3, 0.45, '#eee0b8'], [1.8, 0.7, 15.3, 0.4, '#eee0b8']],
+    apri: [{ t: 'porta', x: [1.65], y: 0.4, w: 0.65, h: 2.4, c: '#e9dfc6', p: '#b9b4a8' }] },
+  // … e accanto il garage bruno nella cornice di pietra, una finestra al primo piano e due senza cornice in alto
+  { fonte: 'SV 31 Piazza Benedetto XIII, mag 2025', a: [83.1, -3], b: [90.8, -4.2], alto: 17.2, muro: '#e8d3a2', base: [0.7, '#ded3bb'],
+    cornici: [[6.3, 0.12, 0.08], [10.45, 0.4, 0.2], [13.8, 0.35, 0.18, '#b9b4a8'], [17.0, 0.2, 0.12]],
+    lesene: [[0.25, 0.7, 15.3, 0.45, '#eee0b8'], [2.65, 0, 4.15, 0.35, '#f0ece2'], [5.5, 0, 4.15, 0.35, '#f0ece2']],
+    apri: [
+      { t: 'garage', x: [4.1], y: 0, w: 2.35, h: 3.1, c: '#f0ece2', p: '#6e3a24' },
+      { t: 'f', x: [4.1], y: 3.65, w: 0.7, h: 0.3, c: '#f0ece2', p: '#3a332c' },
+      { t: 'f', x: [4.0], y: 6.5, w: 0.95, h: 1.85, c: '#f0ece2', p: '#8a5a38' },
+      { t: 'f', x: [4.0], y: 10.95, w: 1.05, h: 1.9, c: '#e8d3a2', p: '#8a5a38' },
+      { t: 'f', x: [6.05], y: 10.95, w: 0.95, h: 1.85, c: '#e8d3a2', p: '#8a5a38' },
+    ] },
+  // Palazzo a colonne (SV «1 e 17 Piazza Benedetto XIII», mag 2025): basamento bugnato con le finestre ad arco inferriate e il
+  // portone centrale, colonne doriche, trabeazione pesante, sopra colonne ioniche e sette finestre ad arco, cornicione e attico
+  { fonte: 'SV 1 e 17 Piazza Benedetto XIII, mag 2025', a: [90.8, -4.4], b: [115.3, -6.7], alto: 17.6, muro: '#e9ddbd',
+    base: [6.2, '#d8c7a6'],
+    cornici: [[6.2, 0.35, 0.15], [8.0, 0.4, 0.55], [13.8, 0.3, 0.15], [14.7, 0.6, 0.55], [17.3, 0.3, 0.15]],
+    lesene: [[0.7, 0, 6.2, 0.7, '#e2d4b4'], [4.1, 0, 6.2, 0.7, '#e2d4b4'], [7.4, 0, 6.2, 0.7, '#e2d4b4'], [10.8, 0, 6.2, 0.7, '#e2d4b4'],
+      [14.2, 0, 6.2, 0.7, '#e2d4b4'], [17.55, 0, 6.2, 0.7, '#e2d4b4'], [20.9, 0, 6.2, 0.7, '#e2d4b4'], [24.2, 0, 6.2, 0.7, '#e2d4b4'],
+      [0.7, 8.4, 13.8, 0.55, '#f4f0e4'], [4.1, 8.4, 13.8, 0.55, '#f4f0e4'], [7.4, 8.4, 13.8, 0.55, '#f4f0e4'], [10.8, 8.4, 13.8, 0.55, '#f4f0e4'],
+      [14.2, 8.4, 13.8, 0.55, '#f4f0e4'], [17.55, 8.4, 13.8, 0.55, '#f4f0e4'], [20.9, 8.4, 13.8, 0.55, '#f4f0e4'], [24.2, 8.4, 13.8, 0.55, '#f4f0e4']],
+    apri: [
+      { t: 'arco', x: [2.55, 5.8, 9.1, 15.6, 18.9, 22.2], y: 2.45, w: 1.1, h: 2.35, c: '#e6d9bb', p: '#3d3a36' },
+      { t: 'arco', x: [12.4], y: 0, w: 2.2, h: 5.55, c: '#e6d9bb', p: '#4b4139' },
+      { t: 'arco', x: [2.65, 5.9, 9.1, 12.35, 15.65, 18.9, 22.2], y: 8.4, w: 1.15, h: 2.85, c: '#f4f0e4', p: '#8fa3b0' },
+    ] },
+  // Ala della Curia accanto al campanile (SV «11 Piazza Benedetto XIII», mag 2025): lesene bianche, cornice a cordone, due
+  // nicchie ad arco con la monofora, persiane brune, la porticina e il portale ad arco
+  { fonte: 'SV 11 Piazza Benedetto XIII, mag 2025', a: [43.9, -0.4], b: [52.3, 1.3], alto: 17.4, muro: '#e8d3a2', base: [0.9, '#ded3bb'],
+    cornici: [[5.25, 0.2, 0.14, '#f0ece2'], [9.35, 0.22, 0.16, '#d9cdb0'], [13.95, 0.35, 0.22, '#d9cdb0'], [17.1, 0.3, 0.18, '#d9cdb0']],
+    lesene: [[0.8, 0.9, 17.1, 0.9, '#f0ece2'], [4.5, 5.25, 17.1, 0.6, '#f0ece2']],
+    apri: [
+      { t: 'f', x: [2.75, 6.4], y: 10.75, w: 1.15, h: 1.9, c: '#e8d3a2', p: '#8a5a38' },
+      { t: 'arco', x: [3.0, 6.4], y: 6.8, w: 0.75, h: 1.9, c: '#f6e6b8', p: '#5a4636' },
+      { t: 'porta', x: [4.5], y: 0, w: 1.1, h: 2.35, c: '#f0ece2', p: '#6e3a24' },
+    ] },
+  { fonte: 'SV 11 Piazza Benedetto XIII, mag 2025', a: [52.3, 1.3], b: [57.7, 0.2], alto: 17.4, muro: '#e8d3a2', base: [0.9, '#ded3bb'],
+    cornici: [[5.25, 0.2, 0.14, '#f0ece2'], [13.95, 0.35, 0.22, '#d9cdb0'], [17.1, 0.3, 0.18, '#d9cdb0']],
+    apri: [
+      { t: 'f', x: [1.45, 4.25], y: 10.85, w: 0.95, h: 1.95, c: '#e8d3a2', p: '#8a5a38' },
+      { t: 'f', x: [1.45, 4.25], y: 7.35, w: 0.9, h: 1.45, c: '#f0ece2', p: '#8a5a38' },
+      { t: 'arco', x: [1.35], y: 0, w: 1.25, h: 3.15, c: '#e9dfc6', p: '#6e3a24' },
+    ] },
+  // Lato sud, palazzo bianco (SV «31 Piazza Benedetto XIII», mag 2025, heading 180°): porta di ferro e serranda, il lungo
+  // balcone del piano nobile con le due porte-finestre sotto le lunette, in alto due balconi, la finestrella e il cornicione
+  { fonte: 'SV 31 Piazza Benedetto XIII, mag 2025', a: [97.6, -17.5], b: [84.2, -21.2], alto: 14.7, muro: '#ebe3cf', base: [0.9, '#ddd2b8'],
+    cornici: [[9.05, 0.25, 0.18], [13.7, 0.35, 0.3], [14.45, 0.25, 0.15]],
+    apri: [
+      { t: 'pf', x: [4.0, 11.3], y: 9.95, w: 1.35, h: 2.1, c: '#ebe3cf', p: '#26363f' },
+      { t: 'f', x: [7.3], y: 10.1, w: 0.8, h: 1.5, c: '#ebe3cf', p: '#26363f' },
+      { t: 'pf', x: [3.85], y: 4.2, w: 1.45, h: 2.9, c: '#ebe3cf', p: '#2c4636', tim: 'lunetta' },
+      { t: 'pf', x: [11.25], y: 4.2, w: 1.45, h: 2.95, c: '#ebe3cf', p: '#2c4636', tim: 'lunetta' },
+      { t: 'porta', x: [3.85], y: 0, w: 2.5, h: 2.75, c: '#e2d8c0', p: '#55524c' },
+      { t: 'garage', x: [11.15], y: 0, w: 2.2, h: 2.8, c: '#e2d8c0', p: '#6b6963' },
+      { t: 'f', x: [6.4], y: 0.25, w: 0.85, h: 1.0, c: '#d6ccb6', p: '#4a4740' },
+      { t: 'f', x: [8.1], y: 0.35, w: 0.75, h: 0.5, c: '#d6ccb6', p: '#4a4740' },
+    ],
+    balconi: [[0.2, 13.7, 4.15, 0.9], [2.1, 5.5, 9.9, 0.8], [9.8, 13.4, 9.9, 0.8]] },
+  // Lato sud verso ovest (SV mag 2025 per il pianterreno, Google Earth 3D del 06/06/2024 per le finestre sopra i lecci):
+  // casa d'angolo chiara con la terrazza fiorita
+  { fonte: 'SV 30 Piazza Benedetto XIII, mag 2025 + Earth 06/06/2024', a: [77.4, -25.4], b: [68, -26.4], alto: 10, muro: '#e9e2cf',
+    base: [0.9, '#d6c7a4'], cornici: [[4.7, 0.2, 0.12], [8.9, 0.35, 0.25]], lesene: [[2.6, 10, 10.9, 4.6, '#6f7a3e']],
+    apri: [
+      { t: 'f', x: [2.6, 7.4], y: 5.4, w: 1.15, h: 2.1, c: '#f0ece2', p: '#5a4a3a' },
+      { t: 'porta', x: [2.8], y: 0, w: 1.5, h: 3.1, c: '#e9dfc6', p: '#7a3f2a' },
+      { t: 'porta', x: [7.15], y: 0, w: 1.15, h: 2.9, c: '#f0ece2', p: '#9fb0b4' },
+    ] },
+  // … poi la casa con lo zoccolo e le fasce verdi
+  { fonte: 'SV 14 Piazza Benedetto XIII, mag 2025 + Earth 06/06/2024', a: [68, -26.4], b: [57, -27.6], alto: 9.8, muro: '#e6e0cc',
+    base: [0.9, '#47704c'], cornici: [[4.7, 0.2, 0.12, '#47704c'], [8.8, 0.35, 0.25]],
+    lesene: [[0.25, 0, 8.8, 0.4, '#47704c'], [10.8, 0, 8.8, 0.4, '#47704c']],
+    apri: [
+      { t: 'f', x: [2.4, 4.9, 7.4], y: 5.4, w: 1.1, h: 2.1, c: '#f0ece2', p: '#4a3f34' },
+      { t: 'porta', x: [2.7], y: 0, w: 1.8, h: 3.2, c: '#e9dfc6', p: '#6e3a24' },
+      { t: 'porta', x: [8.0], y: 0, w: 1.6, h: 2.9, c: '#d9d2bd', p: '#2f3436' },
+    ] },
+  // … la casa gialla coi portoni bruni
+  { fonte: 'SV 14 Piazza Benedetto XIII, mag 2025 + Earth 06/06/2024', a: [57, -27.6], b: [44, -29], alto: 9.7, muro: '#e3c483',
+    base: [0.9, '#cdb88c'], cornici: [[4.7, 0.2, 0.12], [8.7, 0.35, 0.25]],
+    apri: [
+      { t: 'f', x: [1.4, 3.8], y: 5.4, w: 1.1, h: 2.1, c: '#f0ece2', p: '#d8d3c4' },
+      { t: 'f', x: [6.2, 7.85, 9.35, 11.0], y: 5.75, w: 1.0, h: 1.65, c: '#f0ece2', p: '#4a3f34' },
+      { t: 'porta', x: [3.1, 7.7], y: 0, w: 1.2, h: 3.0, c: '#d9c49a', p: '#6e3a24' },
+      { t: 'porta', x: [10.3], y: 0, w: 1.15, h: 3.0, c: '#f0ece2', p: '#b9b4a8' },
+    ] },
+  // … il palazzo crema (SV «17 Piazza Benedetto XIII», mag 2025): lunette cieche e porta verde, persiane verdi e il balcone fiorito
+  { fonte: 'SV 17 Piazza Benedetto XIII, mag 2025', a: [44, -29], b: [28, -30.6], alto: 9.6, muro: '#e0c58c', base: [0.9, '#cdb88c'],
+    cornici: [[5.3, 0.4, 0.15], [8.5, 0.3, 0.25], [9.4, 0.2, 0.12]],
+    apri: [
+      { t: 'f', x: [2.05, 5.65], y: 5.95, w: 1.4, h: 1.9, c: '#e0c58c', p: '#2f5a46' },
+      { t: 'pf', x: [9.15, 12.75], y: 5.15, w: 1.35, h: 2.65, c: '#e0c58c', p: '#2f5a46' },
+      { t: 'arco', x: [2.1, 5.55], y: 0, w: 2.0, h: 4.45, c: '#d2b87f', p: '#dcc088' },
+      { t: 'porta', x: [12.7], y: 0, w: 1.25, h: 3.75, c: '#d9cdb0', p: '#1f4a38' },
+    ],
+    balconi: [[7.1, 14.2, 5.1, 0.8]] },
+  // … e la parte bassa fino al vicolo (SV mag 2025: porta verde scuro; il piano alto è dietro l'albero, non verificato)
+  { fonte: 'SV 17 Piazza Benedetto XIII, mag 2025 (piano alto non verificato)', a: [28, -30.6], b: [19, -31.5], alto: 8.25, muro: '#e6d9b8',
+    base: [0.9, '#cdb88c'], cornici: [[8.0, 0.25, 0.15]],
+    apri: [{ t: 'porta', x: [5.5], y: 0, w: 1.3, h: 3.0, c: '#d9cdb0', p: '#1f4a38' }] },
+  // Fondo della piazza dietro la Cattedrale (SV «19 Piazza Benedetto XIII», mag 2025, heading 270°): corpo alto in pietra
+  // imbiancata col campaniletto a vela, due porte, tre finestrine ad arco sotto il cornicione e il balcone con le persiane verdi
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-27.4, -20], b: [-28.36, -11.96], alto: 16.4, muro: '#ded7c6',
+    cornici: [[15.85, 0.55, 0.35, '#cfc5ac']],
+    apri: [{ t: 'porta', x: [1.1], y: 0, w: 1.4, h: 2.8, c: '#e8e2d2', p: '#4a2e22' }, { t: 'porta', x: [5.75], y: 0, w: 1.25, h: 2.9, p: '#43302a' },
+      { t: 'f', x: [1.05], y: 4.3, w: 1, h: 1.5, p: '#4a3328' }, { t: 'f', x: [5.75], y: 4.4, w: 0.95, h: 1.4, p: '#8d877a' },
+      { t: 'pf', x: [8.45], y: 6.5, w: 1.7, h: 2.6, p: '#3f6b57' },
+      { t: 'loggia', x: [1.05, 3.6], y: 13.35, w: 1.1, h: 0.85, c: '#cfc7b2' }, { t: 'loggia', x: [6.25], y: 13.4, w: 0.8, h: 0.7, c: '#cfc7b2' }],
+    balconi: [[7, 10.7, 6.5, 0.8]] },
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-28.36, -11.96], b: [-28.55, -10.37], alto: 14.3, muro: '#ded7c6',
+    apri: [{ t: 'f', x: [0.45], y: 13.15, w: 1.05, h: 0.55 }] },
+  // … il corpo dietro il fronte, che sale oltre la sagoma, e il campaniletto con la campana e il cupolino
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-27.45, -19.7], b: [-28.36, -11.96], da: 6, alto: 16.2, muro: '#d8d0bd', corpo: [6, '#b3a68a'] },
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-27.62, -18.11], b: [-28.04, -14.64], da: 16.2, alto: 19.5, muro: '#e2dbc9', corpo: [1.4, '#c4b89c'],
+    cornici: [[19.15, 0.35, 0.3, '#cfc5ac']], apri: [{ t: 'arco', x: [1.75], y: 16.7, w: 1.15, h: 1.9, c: '#d6cdb6', p: '#3a2f26' }] },
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-27.7, -17.52], b: [-27.97, -15.23], da: 19.5, alto: 20.3, muro: '#c9bea2', corpo: [1, '#a99c80'] },
+  // … e l'ala lunga a due balconi (stessa foto): arco tamponato, finestra verde, porta ad arco con la targa, gronda di coppi
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-28.55, -10.37], b: [-31.8, 16.1], alto: 12, muro: '#d6cdb9', corpo: [6.4, '#b09a7c'],
+    cornici: [[11.8, 0.22, 0.35, '#a98d6e']],
+    lesene: [[1.8, 0, 2.8, 2.8, '#dcd7c9'], [13.9, 9.35, 9.5, 2.6, '#c3bcab'], [14.3, 2.9, 3.4, 1.4, '#eeeade']],
+    apri: [{ t: 'arco', x: [1.8], y: 0, w: 2.8, h: 3.6, p: '#463a30' }, { t: 'f', x: [6.4], y: 7.2, w: 1.6, h: 2, p: '#3f6b57' },
+      { t: 'pf', x: [13.55], y: 6.4, w: 1.2, h: 2.8, p: '#8a4a36' }, { t: 'arco', x: [14], y: 0, w: 1.05, h: 2.4, p: '#8a4434' }],
+    balconi: [[11.9, 16.4, 6.4, 0.8]] },
+  // Fianco della chiesa delle Domenicane, a sinistra della facciata (SV «20 Piazza Benedetto XIII», mag 2025): ala in
+  // conci con la porta di legno, lo stemma e la finestrina
+  { fonte: 'SV 20 Piazza Benedetto XIII, mag 2025', a: [6.95, -30.2], b: [6.65, -27.4], alto: 13, muro: '#e2d7bd', corpo: [2.8, '#b09a7c'],
+    cornici: [[12.75, 0.25, 0.05, '#d3c6a6']],
+    apri: [{ t: 'porta', x: [2], y: 0, w: 1.2, h: 2.7, c: '#ece5d2', p: '#5a2f24' }, { t: 'f', x: [2.2], y: 8.65, w: 0.9, h: 1 }] },
+  // Muro nord del monastero sul vicolo accanto alla Cattedrale (SV «19 e 23 Piazza Benedetto XIII», mag 2025): alto muro
+  // in conci con le sole grate al piede verso la piazza; verso il fondo le finestre con le imposte e il portone ad arco
+  { fonte: 'SV 23 Piazza Benedetto XIII, mag 2025', a: [5.55, -16.45], b: [-17.9, -19.25], alto: 14.4, muro: '#cbbb98', base: [0.8, '#b7a787'],
+    cornici: [[5.9, 0.16, 0.14, '#b3a283'], [14.15, 0.25, 0.25, '#bfae8c']],
+    apri: [{ t: 'f', x: [4.6, 10.4, 14.5, 17.7], y: 0.15, w: 0.9, h: 0.65, p: '#4a3b2e' }] },
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-17.9, -19.25], b: [-27.9, -20.4], alto: 15.8, muro: '#c6b999',
+    cornici: [[5.9, 0.16, 0.14, '#b3a283']],
+    apri: [{ t: 'arco', x: [0.1], y: 0, w: 1.6, h: 2.2, p: '#7a3a28' }, { t: 'f', x: [-0.5], y: 3.8, w: 1.7, h: 0.85, p: '#6b4a34' },
+      { t: 'f', x: [1.55, 7.45], y: 7.15, w: 1, h: 2.1, p: '#7a4634' }, { t: 'f', x: [4.55], y: 3.8, w: 0.65, h: 1, p: '#4a3328' },
+      { t: 'f', x: [7.3], y: 3.85, w: 0.8, h: 1.7, p: '#4a3328' }, { t: 'f', x: [1.65], y: 12.5, w: 0.7, h: 0.8 }] },
+  // … il corpo del monastero dietro i due muri, col tetto
+  { fonte: 'SV 23 Piazza Benedetto XIII, mag 2025', a: [-1.4, -17.3], b: [-17.9, -19.25], da: 6, alto: 14.2, muro: '#cbbb98', corpo: [8.5, '#b09a7c'] },
+  { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-17.9, -19.25], b: [-27.4, -20.35], da: 6, alto: 15.6, muro: '#c6b999', corpo: [8.5, '#a8977a'] },
 ];
 
 /**
@@ -10521,6 +10746,7 @@ const Details = {
     this.stairs();
     this.portaPurgatorio();               // lavoro-mappa: portale laterale in Via Abbrazzo D'Ales
     this.prospetti();                     // lavoro-mappa: fronti rilevati su Street View (PROSPETTI)
+    this.domenicane();                    // chiesa e scalinata delle Domenicane
     this.placeLanterns(landmarks.filter((l) => l.card !== false));
     Buildings.clearWindows(this.keepOut);
 
@@ -10568,6 +10794,102 @@ const Details = {
     g.box(1.75, 0.9, 0.45, tufo, 0, ys - 0.2, 0.1);
     g.add(new THREE.CylinderGeometry(0.07, 0.07, 11, 6), ferro, -0.55, ys + 5.5, 0.28);
     this.keepOut.push({ M, n: [1, 0], half: 2, top: y + 7 });
+  },
+
+  /**
+   * La chiesa delle Domenicane (monastero di Santa Maria) in fondo a Piazza Benedetto XIII, misurata sulla foto raddrizzata
+   * (SV «20 Piazza Benedetto XIII», mag 2025): scalinata a ventaglio, portale col timpano, due ovali, finestra mistilinea e
+   * il frontone a volute con le due statue verdi. x in metri dal portale (a destra = nord), y sopra la strada.
+   */
+  domenicane() {
+    const a = [6.9, -27.4], b = [5.6, -16.35], L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+    const n = [t[1], -t[0]], M = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], g = Terrain.heightAt(M[0] + n[0] * 4.5, M[1] + n[1] * 4.5);
+    const far = wallFrame(Tiles.builderAt(...M, 'edifici'), M, n), f = wallFrame(this.near(M), M, n), C = (h) => new THREE.Color(h);
+    const white = C('#efe8d6'), stone = C('#e2d6b8'), upper = C('#ddd3ba'), shade = C('#c9bc9b'), dark = C('#2f2b26');
+    const door = C('#566e5c'), verde = C('#5f9c86'), iron = C('#2b2723');
+    const slab = (to, pts, depth, color, y, z) => {   // lastra sagomata sul muro
+      const sh = new THREE.Shape(); sh.moveTo(...pts[0]);
+      for (const q of pts.slice(1)) q.length === 4 ? sh.quadraticCurveTo(...q) : sh.lineTo(...q);
+      sh.closePath();
+      to.add(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 6 }), color, 0, y, z);
+    };
+    const disc = (to, rx, ry, color, x, y, z) => to.add(new THREE.CylinderGeometry(1, 1, 0.06, 16).rotateX(Math.PI / 2).scale(rx, ry, 1), color, x, y, z);
+    const ring = (rx, ry, color, x, y, z) => f.add(new THREE.TorusGeometry(1, 0.16, 4, 18).scale(rx, ry, 0.8), color, x, y, z);
+    // muro, zoccolo e corpo della navata dietro
+    far.box(L, 13.8 + 1.2, 0.5, white, 0, g - 1.2, -0.17);
+    far.box(L, 6.8, 7, white, 0, g + 6.6, -3.9);
+    far.box(L, 0.25, 7, C('#b09a7c'), 0, g + 13.4, -3.9);
+    f.box(L, 3.4, 0.14, stone, 0, g - 1.1, 0.1);
+    // lesene corinzie e trabeazione
+    for (const x of [-4.8, 4.5]) {
+      f.box(1.35, 8.7, 0.2, stone, x, g + 2.3, 0.16);
+      f.box(1.5, 0.75, 0.28, shade, x, g + 11, 0.2);
+      f.box(1.7, 0.18, 0.4, stone, x, g + 11.75, 0.22);
+    }
+    for (const x of [-3.85, 3.65]) f.box(0.28, 9.6, 0.12, stone, x, g + 2.3, 0.14);
+    far.box(L + 0.1, 0.35, 0.3, stone, 0, g + 12.05, 0.18);
+    far.box(L + 0.4, 0.3, 0.55, shade, 0, g + 13.15, 0.28);
+    far.box(L + 0.8, 0.35, 0.8, stone, 0, g + 13.45, 0.4);
+    // i due ovali con l'inferriata
+    for (const x of [-2.5, 2.7]) {
+      disc(f, 0.64, 0.94, dark, x, g + 10.5, 0.12);
+      ring(0.72, 1.02, stone, x, g + 10.5, 0.16);
+      for (const k of [-0.25, 0.25]) f.box(0.05, 1.7, 0.03, iron, x + k, g + 9.65, 0.17);
+      f.box(1.2, 0.05, 0.03, iron, x, g + 10.5, 0.17);
+    }
+    // portale: battenti di bronzo verde, stipiti, semicolonne, trabeazione, stemma e timpano
+    f.box(1.9, 4.1, 0.08, door, 0, g + 2.35, 0.16);
+    f.box(0.07, 4.1, 0.03, iron, 0, g + 2.35, 0.21);
+    for (let y = 3; y < 6.2; y += 0.65) f.box(1.9, 0.05, 0.02, iron, 0, g + y, 0.21);
+    for (const sd of [-1, 1]) {
+      f.box(0.3, 4.3, 0.18, stone, sd * 1.12, g + 2.35, 0.2);
+      f.box(0.42, 4.1, 0.34, stone, sd * 1.7, g + 2.35, 0.26);
+      f.box(0.6, 0.45, 0.44, shade, sd * 1.7, g + 6.45, 0.3);
+    }
+    f.box(2.5, 0.3, 0.2, stone, 0, g + 6.45, 0.2);
+    f.box(4.1, 0.3, 0.38, stone, 0, g + 6.9, 0.26);
+    f.box(3.8, 0.75, 0.2, white, 0, g + 7.2, 0.18);
+    f.box(4.6, 0.28, 0.55, stone, 0, g + 7.95, 0.34);
+    slab(f, [[-2.35, 0], [2.35, 0], [0, 1.6]], 0.45, stone, g + 8.2, 0.08);
+    slab(f, [[-1.65, 0.2], [1.65, 0.2], [0, 1.3]], 0.05, shade, g + 8.2, 0.54);
+    f.add(new THREE.SphereGeometry(0.55, 6, 4).scale(1, 1.15, 0.45), shade, 0, g + 7.35, 0.34);
+    f.box(0.6, 0.25, 0.3, stone, 0, g + 7.95, 0.5);
+    // scalinata a ventaglio: dodici gradini, il più basso largo nove metri
+    for (let i = 0; i < 12; i++) {
+      const w = 2.4 + ((11 - i) * 2.3) / 11, d = 0.7 + (11 - i) * 0.27, y = 0.196 * (i + 1);
+      const sh = new THREE.Shape(); sh.moveTo(-w, 0);
+      for (let k = 1; k <= 12; k++) {
+        const c = -Math.cos((Math.PI * k) / 12), s = Math.sin((Math.PI * k) / 12);
+        sh.lineTo(w * Math.sign(c) * Math.abs(c) ** 0.65, d * Math.max(s, 0) ** 0.65);
+      }
+      sh.closePath();
+      far.add(new THREE.ExtrudeGeometry(sh, { depth: i ? 0.26 : y + 0.8, bevelEnabled: false }).rotateX(Math.PI / 2), i % 2 ? C('#cdc2a6') : C('#d6ccb2'), 0, g + y, 0.08);
+    }
+    // frontone: specchiatura bassa, campata centrale alta e volute
+    far.box(10.2, 4.2, 0.45, upper, -0.1, g + 13.8, -0.1);
+    far.box(4.2, 2.9, 0.45, upper, 0.1, g + 18, -0.1);
+    slab(far, [[-4.4, 0], [-2, 0], [-2, 2.5], [-2.3, 0.4, -4.4, 0]], 0.35, upper, g + 18, -0.2);
+    slab(far, [[4.4, 0], [2.2, 0], [2.2, 2.5], [2.4, 0.4, 4.4, 0]], 0.35, upper, g + 18, -0.2);
+    for (const [x, h] of [[-4.65, 4.2], [-1.65, 6.9], [1.8, 6.9], [4.55, 4.2]]) f.box(0.75, h, 0.16, stone, x, g + 13.8, 0.18);
+    for (const x of [-3.3, 3.45]) f.box(3.4, 0.25, 0.35, stone, x, g + 17.8, 0.24);
+    far.box(4.9, 0.35, 0.6, stone, 0.1, g + 20.8, 0.08);
+    slab(far, [[-1, 0], [1.2, 0], [0.8, 0.55], [-0.6, 0.55]], 0.35, upper, g + 21.15, -0.2);
+    for (const [x, y, w] of [[-2.75, 15.55, 1.5], [0.1, 16.5, 2.4], [3.05, 15.7, 1.5]]) { f.box(w, 0.3, 0.05, dark, x, g + y, 0.16); f.box(w + 0.2, 0.14, 0.25, stone, x, g + y + 0.3, 0.2); }
+    // finestra mistilinea e medaglione cieco
+    disc(f, 0.98, 0.5, dark, 0.1, g + 14.45, 0.18); disc(f, 0.55, 0.58, dark, 0.1, g + 14.8, 0.18);
+    ring(1.08, 0.6, stone, 0.1, g + 14.4, 0.16); ring(0.65, 0.68, stone, 0.1, g + 14.8, 0.15);
+    ring(0.6, 0.6, stone, 0.1, g + 19.3, 0.18);
+    disc(f, 0.48, 0.48, shade, 0.1, g + 19.3, 0.16);
+    // statue di rame verde, pinnacoli e banderuola
+    for (const x of [-4.65, 4.55]) {
+      far.box(0.8, 0.5, 0.7, stone, x, g + 18, 0);
+      far.add(new THREE.CylinderGeometry(0.16, 0.42, 1.1, 6), verde, x, g + 19.05, 0);
+      far.add(new THREE.SphereGeometry(0.24, 6, 4), verde, x, g + 19.75, 0);
+    }
+    for (const x of [-1.65, 1.8]) far.add(new THREE.ConeGeometry(0.28, 0.9, 6), stone, x, g + 21.6, 0);
+    far.box(0.07, 1.2, 0.07, iron, 0.1, g + 21.7, 0);
+    f.box(0.7, 0.06, 0.06, iron, 0.1, g + 22.5, 0);
+    this.keepOut.push({ M, n, half: L / 2 - 0.05, top: g + 23 });
   },
 
   /** Fronti rilevati su Street View (tabella PROSPETTI): muro e corpo si vedono anche da lontano, il resto da vicino. */
