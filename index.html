@@ -10872,26 +10872,72 @@ const PROSPETTI = [
       { t: 'f', x: [2.6, 7.2, 11.6], y: 9.4, w: 1.0, h: 1.9, c: '#ead9c4', p: '#7a3a28' },
     ],
     balconi: [[1.5, 3.8, 5.3, 0.8], [5.5, 9.0, 5.3, 0.8], [10.2, 12.8, 5.3, 0.8]] },
-  { fonte: 'SV 6 Via San Vito Vecchio, ott 2025', a: [119.61, -150.58], b: [107.89, -156.2], alto: 12.5, muro: '#e6d7c8',
-    cornici: [[4.6, 0.35, 0.2, '#d99a82'], [8.0, 0.25, 0.14, '#d99a82'], [11.9, 0.5, 0.35, '#d99a82']],
+  // ── VIA SAN VITO VECCHIO, lato sud (muro OSM w180 dal vertice [122.5, -149.2] al vertice [81, -169.1]) ── rifatto col metodo nuovo
+  // (passo 7 del piano, 13/12/2026). Fonte: panorami «6 Via S. Vito Vecchio» (panoid oilomcUhdv7VGZI3tS9-UQ, vero 40.8160927,16.4146208,
+  // ott 2025) e «Via S. Vito Vecchio» (panoid UjNZvM06naY3HB4NaGpulw, vero 40.8160086,16.4144056, ott 2025), scatti raddrizzati
+  // con la griglia a 1 m; le quote sono contate dal piede del muro (la piazza sale di ~1 m verso i palazzi rispetto al pano oilomc).
+  // Da est a ovest: palazzo rosa col n. 6 (3 assi, 3 piani, bottega + portone + garage ad arco), palazzo giallo del dehors (parte alta
+  // a est di 4 livelli + corpo basso a ovest; il piano terra dietro il dehors e la tenda non si vede: non verificato), casetta bianca
+  // coi due portoni ad arco. Il fianco a ovest dopo x 45 m (palazzina color sabbia in angolo) non è rilevato.
+  // Palazzo rosa, n. 6: ai lati lesene rosa, al piano terra a sinistra una bottega con l'arco, il portone ad arco di legno e il garage
+  // ad arco con la serranda marrone; due piani di tre porte-finestre con persiane scure, balconi di ferro su mensole, grandi marcapiani
+  // rosa; sopra il cornicione una balaustra (non modellata) e una piccola serra a vetri sul lato ovest (non modellata)
+  { fonte: 'SV 6 Via S. Vito Vecchio, ott 2025 (pano oilomc…)', a: [122.14, -149.37], b: [106.0, -157.11], alto: 14.35, muro: '#e5dcd2',
+    base: [3.65, '#dccbbb'],
+    cornici: [[3.65, 0.6, 0.25, '#d7a28e'], [9.35, 0.8, 0.3, '#d7a28e'], [13.75, 0.5, 0.3, '#d7a28e']],
+    lesene: [[0.0, 0, 13.75, 0.8, '#d9a28e'], [17.1, 0, 13.75, 0.8, '#d9a28e']],
     apri: [
-      { t: 'vetrina', x: [1.5], y: 0, w: 2.0, h: 3.4, c: '#d99a82' },
-      { t: 'arco', x: [6.7], y: 0, w: 2.0, h: 4.0, c: '#d99a82', p: '#7a4a30' },
-      { t: 'arco', x: [11.3], y: 0, w: 2.4, h: 3.2, c: '#d99a82', p: '#9a8a78' },
-      { t: 'pf', x: [1.8, 6.0, 10.0], y: 5.2, w: 1.0, h: 2.4, c: '#d99a82', p: '#6a4a35' },
-      { t: 'f', x: [1.9, 5.7, 9.3], y: 8.5, w: 0.9, h: 1.8, c: '#d99a82', p: '#6a4a35' },
+      { t: 'arco', x: [3.2], y: 0, w: 2.3, h: 3.4, c: '#d8c4b2', p: '#4a3b34' },
+      { t: 'arco', x: [9.0], y: 0, w: 2.2, h: 3.5, c: '#d3c6b4', p: '#6e4636' },
+      { t: 'arco', x: [14.9], y: 0, w: 2.2, h: 3.0, c: '#cfc2b0', p: '#7b4f3b' },
+      { t: 'pf', x: [3.25, 9.0, 14.85], y: 4.65, w: 1.45, h: 3.2, c: '#d9a28e', p: '#6b4130', tim: 'cappello' },
+      { t: 'pf', x: [3.25, 9.0, 14.85], y: 10.35, w: 1.5, h: 2.5, c: '#d9a28e', p: '#6b4130', tim: 'cappello' },
+      { t: 'f', x: [7.0, 12.7], y: 6.1, w: 0.4, h: 0.4, p: '#2b2723' },
+      { t: 'f', x: [12.0], y: 12.1, w: 0.4, h: 0.4, p: '#2b2723' },
     ],
-    balconi: [[0.4, 3.4, 4.9, 0.8], [4.4, 7.6, 4.9, 0.8], [8.6, 11.6, 4.9, 0.8], [1.2, 2.6, 8.2, 0.5], [5.0, 6.4, 8.2, 0.5], [8.6, 10.0, 8.2, 0.5]] },
-  { fonte: 'SV Via San Vito Vecchio (dehors), ott 2025', a: [106.99, -156.64], b: [94.91, -162.43], alto: 14.0, muro: '#e8d28a',
-    cornici: [[4.4, 0.3, 0.2, '#f1e6bd'], [8.0, 0.25, 0.14, '#f1e6bd'], [13.4, 0.5, 0.35, '#f1e6bd']],
+    balconi: [[0.7, 4.8, 4.45, 0.85, '#cf9f8a', '#5a4538', [1.5, 3.2, 4.3]], [6.2, 11.1, 4.45, 0.85, '#cf9f8a', '#5a4538', [7.4, 9.0, 10.6]], [13.1, 16.3, 4.45, 0.85, '#cf9f8a', '#5a4538', [14.0, 15.6]],
+      [0.7, 4.9, 10.15, 0.85, '#cf9f8a', '#3c4a4a', [1.5, 3.2, 4.3]], [6.2, 11.1, 10.15, 0.85, '#cf9f8a', '#3c4a4a', [7.4, 9.0, 10.6]], [13.1, 16.3, 10.15, 0.85, '#cf9f8a', '#3c4a4a', [14.0, 15.6]]] },
+  // Palazzo giallo del dehors, parte alta (a est): quattro livelli con cornicioni bianchi; tre assi: bottega con la serranda e la
+  // cornice bianca (a sinistra), nicchia ad arco col balcone e la porta-finestra verde (al centro), porta di legno scuro con i gradini
+  // (a destra, in parte dietro il dehors). Sotto il dehors e la tenda il piano terra non si vede: non verificato
+  { fonte: 'SV 6 Via S. Vito Vecchio e Via S. Vito Vecchio, ott 2025', a: [106.0, -157.11], b: [92.74, -163.47], alto: 18.4, muro: '#e6c98c',
+    cornici: [[4.65, 0.35, 0.12, '#f2eee2'], [9.55, 0.25, 0.1, '#f2eee2'], [17.3, 0.7, 0.3, '#f2eee2']],
     apri: [
-      { t: 'arco', x: [6.0], y: 0, w: 1.9, h: 3.3, c: '#f1e6bd', p: '#6a8a70' },
-      { t: 'f', x: [1.8], y: 1.0, w: 1.0, h: 1.8, c: '#f1e6bd', p: '#2f5a50' },
-      { t: 'pf', x: [1.8, 5.2, 10.0], y: 4.9, w: 0.9, h: 2.4, c: '#f1e6bd', p: '#2f5a50' },
-      { t: 'f', x: [1.8, 5.2, 10.0], y: 8.4, w: 0.9, h: 1.9, c: '#f1e6bd', p: '#2f5a50' },
-      { t: 'f', x: [1.8, 5.2], y: 11.4, w: 0.8, h: 1.2, c: '#f1e6bd', p: '#2f5a50' },
+      { t: 'vetrina', x: [3.9], y: 0, w: 1.9, h: 3.2, c: '#ece8dc' },
+      { t: 'arco', x: [11.5], y: 0, w: 1.6, h: 3.0, c: '#e6c98c', p: '#2b2d2f' },
+      { t: 'porta', x: [13.7], y: 0.55, w: 1.1, h: 2.4, c: '#f0ece0', p: '#6b3a26' },
+      { t: 'pf', x: [4.7], y: 5.0, w: 1.2, h: 2.3, c: '#f0ece0', p: '#25405c', tim: 'cappello' },
+      { t: 'arco', x: [10.7], y: 4.8, w: 1.5, h: 3.3, c: '#f0ece0', p: '#2d5a47' },
+      { t: 'f', x: [6.5], y: 6.4, w: 0.4, h: 0.8, p: '#2b2723' },
+      { t: 'pf', x: [4.6], y: 9.85, w: 1.15, h: 2.6, c: '#f0ece0', p: '#25405c', tim: 'cappello' },
+      { t: 'pf', x: [11.0], y: 9.85, w: 1.7, h: 2.6, c: '#f0ece0', p: '#27493f' },
+      { t: 'pf', x: [4.6], y: 14.3, w: 0.9, h: 2.2, c: '#f0ece0', p: '#25405c' },
+      { t: 'pf', x: [11.0], y: 14.2, w: 1.1, h: 2.3, c: '#f0ece0', p: '#27493f' },
     ],
-    balconi: [[0.8, 2.8, 4.7, 0.7], [4.2, 6.2, 4.7, 0.7], [8.7, 11.3, 4.7, 0.7]] },
+    balconi: [[3.0, 6.7, 4.85, 0.7, '#bdb6a6', '#d8d4c8', [3.8, 4.8, 5.6]], [9.5, 12.5, 4.85, 0.5, '#bdb6a6', '#d8d4c8'], [3.0, 6.5, 9.75, 0.75, '#bdb6a6', '#d8d4c8', [3.8, 4.8, 5.6]], [8.8, 12.9, 9.75, 0.7, '#bdb6a6', '#d8d4c8', [9.6, 10.8, 12.0]],
+      [4.0, 5.3, 14.2, 0.45, '#bdb6a6', '#d8d4c8'], [10.3, 11.8, 14.2, 0.45, '#bdb6a6', '#d8d4c8']] },
+  // Palazzo giallo del dehors, corpo basso a ovest di x 33 (quota del tetto più bassa di 4,5 m): garage ad arco con le due ante crema e
+  // l'apertura rettangolare con la grata sopra; porta-finestra col balcone ad ogni piano (due piani); in alto un parapetto liscio
+  { fonte: 'SV Via S. Vito Vecchio, ott 2025 (pano UjNZvM…)', a: [92.74, -163.47], b: [86.61, -166.41], alto: 14.7, muro: '#e6c98c',
+    cornici: [[4.65, 0.35, 0.12, '#f2eee2'], [9.55, 0.25, 0.1, '#f2eee2'], [14.1, 0.5, 0.2, '#f2eee2']],
+    apri: [
+      { t: 'arco', x: [3.1], y: 0, w: 2.0, h: 3.2, c: '#f0ece0', p: '#e6e0d2' },
+      { t: 'oculo', x: [3.1], y: 3.6, w: 0.8, c: '#f0ece0' },
+      { t: 'pf', x: [3.05], y: 5.3, w: 1.3, h: 2.3, c: '#f0ece0', p: '#2a5a47', tim: 'cappello' },
+      { t: 'pf', x: [3.05], y: 10.2, w: 1.25, h: 2.2, c: '#f0ece0', p: '#2a5a47', tim: 'cappello' },
+    ],
+    balconi: [[1.3, 4.6, 5.15, 0.65, '#bdb6a6', '#d8d4c8', [1.9, 3.05, 4.2]], [1.3, 4.6, 10.05, 0.65, '#bdb6a6', '#d8d4c8', [1.9, 3.05, 4.2]]] },
+  // Casetta bianca (grigio chiaro) all'angolo ovest: piccola porta ad arco con la grata e portone ad arco a due ante di ferro scuro con
+  // l'arco di pietra; due porte-finestre a persiane chiare con balconi di ferro nero; parapetto con balaustra in cima (non modellata)
+  { fonte: 'SV Via S. Vito Vecchio, ott 2025 (pano UjNZvM…)', a: [86.61, -166.41], b: [82.18, -168.54], alto: 10.65, muro: '#dcdde0',
+    cornici: [[10.15, 0.4, 0.2, '#e5e5e0']],
+    apri: [
+      { t: 'arco', x: [0.8], y: 0, w: 0.95, h: 2.9, c: '#cbbfae', p: '#555a5e' },
+      { t: 'arco', x: [3.2], y: 0, w: 1.9, h: 3.2, c: '#cbbfae', p: '#43464b' },
+      { t: 'pf', x: [3.1], y: 5.15, w: 1.1, h: 1.9, c: '#e8e4da', p: '#e8e4da' },
+      { t: 'pf', x: [3.1], y: 8.3, w: 1.1, h: 1.9, c: '#e8e4da', p: '#e8e4da' },
+    ],
+    balconi: [[1.4, 4.4, 4.95, 0.6, '#cfcfcf', '#33383f'], [1.4, 4.4, 8.05, 0.6, '#cfcfcf', '#33383f']] },
   // Scuola sul Corso (SV 32 Corso Vittorio Emanuele, ott 2025): lungo edificio di intonaco rosa chiaro con marcapiani e cornicione di
   // pietra; al primo piano finestre alte rettangolari a ritmo regolare, sopra l'alto muro di sostegno con la ringhiera. Il piano terra
   // è in parte nascosto dal muro e dagli alberi (si vedono solo le finestre ad arco sopra la ringhiera): finestre del piano terra
