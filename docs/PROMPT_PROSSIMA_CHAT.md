@@ -2,10 +2,13 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 
 PRIMA DI TUTTO leggi: CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FACCIATE.md (piano e ordine di lavoro) e le prime righe di docs/DA_FARE.md (sezione «zona-villa»: strumenti e Viale Orsini ovest).
 
-Stato (11/12/2026):
+Stato (11/12/2026, sera):
 - Torre dell'orologio e villa: approvate, non toccarle.
 - Strumenti pronti e approvati: `tools/test/confronto.mjs` (foto di Street View a sinistra, diorama a destra, stessa camera), `tools/facciata.mjs raddrizza` con `--ancora px,py=E,N` e `--cam E,N`, `tools/proiezione.mjs`.
-- Fatto col metodo nuovo e committato (5c90989): Viale Orsini 45–53, 55, 57. Prossimo = passo 2 del piano: Viale Orsini, tratto della chiesa e del palazzo rosa (e 255–283: portale ogivale e fianchi della torre, civici 61–65). Poi, una via per sessione: 69–81, 91–103, Corso, Piazza Pellicciari, Via San Vito Vecchio, chiese.
+- Fatto col metodo nuovo e committato: Viale Orsini 45–53, 55, 57 (5c90989); bar 59, casa 61 e palazzo rosa 65 (b6a9553); blocco moderno 69–71 con Pandora (73 ovest), vedi DA_FARE. Prossimo = resto del passo 3: Viale Orsini **73 est** (casa vecchia dopo Pandora), **79–81** e la **casa gialla** (righe ancora vecchie, mai confrontate). Poi, una via per sessione: 91–103, Corso, Piazza Pellicciari, Via San Vito Vecchio, chiese.
+- Approvato dal committente (11/12/2026): per ogni palazzo bastano 2 scatti dal pano più vicino (uno basso, uno alto) e un solo confronto finale; nuovo parametro `fr` (spessore della cornice di pietra) nelle aperture di `PROSPETTI`; helper `pianiOcra` per i blocchi moderni a solai a sbalzo.
+- REGOLA DEL COMMITTENTE: ogni volta che ti fermi o interrompi devi darmi TU, subito, il prompt per aprire una nuova chat (aggiorna questo file, committalo e riportane il testo in un blocco di codice): chiederlo a contesto già pieno costa molto di più.
+- Lezioni (11/12/2026): (1) nei blocchi moderni con balconi a sbalzo il contorno OSM è quello dei solai, non del piano terra: metti le righe sul contorno (altrimenti il muro procedurale le copre) e dichiara che il piano terra è più avanti del vero; (2) il pitch di `raddrizza --sv` e di `confronto --pano` è positivo verso l'alto: nell'URL di Street View `…,Nt` con t = 90 + pitch; (3) in zsh una variabile con più argomenti non si divide: scrivi gli argomenti per esteso; (4) i confronti riescono se la riga sta dove il diorama ha il muro: controlla sempre il punto di vista del pano rispetto al contorno OSM.
 
 Regola del committente (11/12/2026): conta il NUMERO e la FORMA di portoni, balconi e aperture (se in foto ci sono 2 portoni ne vanno 2; balconi quanti sono e come sono fatti, coerenti fra loro); le misure possono essere a grandi linee, non al millimetro. NON chiedere foto, indirizzi o spigoli al committente: non può farle. Gli screenshot di Street View li scatti tu nel Chrome vero (strumenti `claude-in-chrome`). Dove non vedi, scrivi «non verificato» e non inventare.
 

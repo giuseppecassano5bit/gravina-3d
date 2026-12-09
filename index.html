@@ -10052,6 +10052,19 @@ const EARTH_FACCIATE = [
   { edifici: [[131.5, 8.7]], verso: [0, -1], c: 0.62, aperture: [[126.8, 9.9, 'alta'], [119.6, 4.6, 'finestra'], [133.5, 4.6, 'finestra']] },
 ];
 
+/** Piani del blocco moderno di Viale Orsini 69–73 (zona-villa, 11/12/2026): ogni piano ha il solaio a sbalzo ocra (1,25 m), la fascia di
+ *  vetri con i montanti bianchi e, sopra, le tapparelle rosse delle porte-finestre arretrate. Sette solai ogni 3 m da 4,9 m (la gronda dei dati è a 25 m). */
+const pianiOcra = (L, xs, sp = 1.25) => {
+  const cornici = [], apri = [];
+  for (let k = 0; k < 7; k++) {
+    const y = 4.9 + 3 * k;
+    cornici.push([y - 0.32, 0.32, sp, '#b9966a']);
+    apri.push({ t: 'vetrina', x: [L / 2], y: y + 0.05, w: Math.max(1, L - 1.6), h: 0.9, c: '#e8e4da', fr: 0.06 });
+    apri.push({ t: 'pf', x: xs, y: y + 1.3, w: 1.1, h: 1.35, p: '#c76b52' });
+  }
+  return { cornici, apri };
+};
+
 /**
  * PROSPETTI DAL VERO (lavoro-mappa, 08/12/2026, regola tassativa del committente): un fronte per riga, misurato sugli
  * screenshot di Street View con tools/sv_misura.py (Chrome vero; indirizzo e data in `fonte`).
@@ -10060,7 +10073,7 @@ const EARTH_FACCIATE = [
  * cornici = [quota del piede, altezza, sporgenza, colore]; lesene = [x, quota piede, quota cima, larghezza];
  * apri = aperture { t, x: [assi in m da a], y: piede sopra la strada (0 = soglia a filo strada), w, h, c: cornice di pietra,
  * p: colore di ante o persiane, tim: 'lunetta' | 'triangolo' | 'cappello' } con t = 'f' finestra, 'pf' porta-finestra,
- * 'porta', 'arco' (portone o vetrina ad arco), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo';
+ * 'porta', 'arco' (portone o vetrina ad arco), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo'; fr = spessore della cornice (0,16);
  * balconi = [x0, x1, quota del piano, sporgenza]. Su questi fronti le finestre generate si spengono.
  */
 const PROSPETTI = [
@@ -10694,29 +10707,34 @@ const PROSPETTI = [
       { t: 'pf', x: [2.55, 4.8, 7.05], y: 4.75, w: 0.95, h: 2.15, c: '#dfb9a6' },
     ],
     balconi: [[1.95, 3.15, 4.75, 0.38], [4.2, 5.4, 4.75, 0.38], [6.45, 7.65, 4.75, 0.38]] },
-  // Viale Orsini 69–71, fronte moderno a pietra beige (SV, mag 2025): due vetrine (gioielleria e negozio a vetri) fra pilastri di
-  // pietra, sopra il solaio a sbalzo con la balaustra bianca e le porte-finestre con le tapparelle rosa. Posizioni ±1 m
-  { fonte: 'SV Viale Orsini (69–71), mag 2025', a: [291.9, -72.2], b: [299.1, -70], alto: 10.5, muro: '#cfc5aa',
-    cornici: [[4.0, 0.45, 0.4, '#b8ae94']],
-    lesene: [[1.2, 0, 4.0, 1.2, '#bdb39a'], [5.1, 0, 4.0, 1.2, '#bdb39a']],
+  // Viale Orsini 69–71 e Pandora, blocco moderno d'angolo con Via Libertà (SV 71 Viale Orsini, ott 2025, panorami 0M6rMbu1TZJiXuPhzGK6wg
+  // 40.8167796,16.4170308 e 23JHxh2M7Wqh71XXEwKAEg 40.8167581,16.4169383; scatti pitch −5…50, due panorami raddrizzati sul piano terra, posizioni
+  // coerenti fra loro entro ~0,8 m). Piano terra rivestito di pietra a spacco: la vetrina della gioielleria d'angolo in cornice, il pilastro
+  // di pietra, la porta a vetri col lato vetrato, il muro di pietra. Sopra, sette solai ocra a sbalzo con la fascia di vetri e le tapparelle
+  // rosse, che salgono a gradoni (qui tutti sulla stessa linea). Non modellati: le insegne e i cartelloni (niente pubblicità), i condizionatori,
+  // i gradoni dei piani alti; NON VERIFICATO il numero esatto dei piani (7 solai: dalla gronda CTR di 25 m e dai tre scatti dal basso) e il
+  // tratto ovest del fronte (riga sotto, solo dal primo solaio in su: il piano terra dietro non si vede)
+  // Il contorno OSM del blocco è quello dei solai a sbalzo: il piano terra vero sta arretrato sotto lo sbalzo (2,3 m all'angolo), qui lo si disegna
+  // sul contorno (semplificazione dichiarata). Fronte ovest, sull'angolo con Via Libertà: la vetrina della gioielleria in cornice, il pilastro di pietra
+  { fonte: 'SV 71 Viale Orsini, ott 2025 (angolo)', a: [291.9, -72.2], b: [299.1, -70], alto: 24.4, muro: '#c9b89a', base: [4.9, '#d6cfc0'],
+    cornici: [[3.7, 1.2, 0.04, '#e3e1da'], ...pianiOcra(7.5, [], 0.6).cornici],
+    lesene: [[0.3, 0, 4.9, 0.6, '#d9d2c3'], [4.3, 0, 4.9, 0.6, '#d9d2c3'], [7.0, 0, 4.9, 1.0, '#d9d2c3'], [5.5, 4.15, 4.35, 1.4, '#6b6f72']],
+    apri: [{ t: 'vetrina', x: [5.5], y: 1.1, w: 1.8, h: 2.15, c: '#cfc8b8', fr: 0.3 }, ...pianiOcra(7.5, [1.3, 3.75, 6.2], 0.6).apri] },
+  // Fronte est (dopo il rientro di 2,3 m): la porta a vetri con il lato vetrato e il muro di pietra a spacco
+  { fonte: 'SV 71 Viale Orsini, ott 2025', a: [299.1, -67.7], b: [304.8, -66.6], alto: 24.4, muro: '#c9b89a', base: [4.9, '#d6cfc0'],
+    cornici: [[3.7, 1.2, 0.04, '#e3e1da'], ...pianiOcra(5.8, []).cornici],
+    lesene: [[0.12, 0, 4.9, 0.3, '#d9d2c3']],
     apri: [
-      { t: 'vetrina', x: [3.3], y: 0, w: 2.4, h: 3.3, c: '#d8d0b9' },
-      { t: 'vetrina', x: [6.7], y: 0, w: 1.9, h: 3.2, c: '#d8d0b9' },
-      { t: 'pf', x: [2.0, 4.5, 6.8], y: 4.6, w: 1.2, h: 2.4, c: '#d8d0b9', p: '#c9a58a' },
-      { t: 'pf', x: [2.0, 4.5, 6.8], y: 8.0, w: 1.2, h: 2.2, c: '#d8d0b9', p: '#c9a58a' },
-    ],
-    balconi: [[-0.1, 7.5, 4.2, 1.1]] },
-  // Viale Orsini 73, due fronti affiancati (SV 73 Viale Orsini, ott 2025). A ovest edificio moderno a solai di cemento chiaro con
-  // serranda e impianti; dopo il pilastro, casa più vecchia gialla con la serranda dell'attività e il balcone a mensole con la
-  // ringhiera bianca e le persiane verdi
-  { fonte: 'SV 73 Viale Orsini, ott 2025', a: [304.8, -66.6], b: [308.75, -65.16], alto: 12, muro: '#d9d2c0',
-    cornici: [[3.9, 0.3, 0.2, '#c8c0ac'], [7.0, 0.3, 0.2, '#c8c0ac'], [10.1, 0.3, 0.2, '#c8c0ac']],
-    apri: [
-      { t: 'garage', x: [2.0], y: 0, w: 2.3, h: 3.2, p: '#8a8780' },
-      { t: 'f', x: [2.0], y: 4.7, w: 1.1, h: 1.4, c: '#d8d0b9', p: '#9a8a78' },
-      { t: 'f', x: [2.0], y: 8.0, w: 1.1, h: 1.4, c: '#d8d0b9', p: '#9a8a78' },
-    ],
-    balconi: [[0.2, 3.7, 3.9, 0.9], [0.2, 3.7, 7.0, 0.9]] },
+      { t: 'vetrina', x: [0.45], y: 0.2, w: 0.4, h: 2.7, c: '#d6d0c0', fr: 0.08 },
+      { t: 'porta', x: [1.4], y: 0, w: 0.9, h: 2.9, c: '#d6d0c0', p: '#2d3235', fr: 0.12 },
+      ...pianiOcra(5.8, [1.2, 3.0, 4.6]).apri,
+    ] },
+  // Viale Orsini 73 (parte ovest, SV 71 e 73 Viale Orsini, ott 2025): la vetrina di Pandora nello stesso blocco moderno, fra due pilastri di pietra,
+  // coi solai ocra sopra; la parte est dello stesso fronte (casa più vecchia gialla) è la riga dopo
+  { fonte: 'SV 71 Viale Orsini, ott 2025', a: [304.8, -66.6], b: [308.75, -65.16], alto: 24.4, muro: '#c9b89a', base: [4.9, '#d6cfc0'],
+    cornici: pianiOcra(4.2, []).cornici,
+    lesene: [[0.35, 0, 4.9, 0.7, '#d9d2c3'], [3.8, 0, 4.9, 0.6, '#d9d2c3']],
+    apri: [{ t: 'vetrina', x: [2.05], y: 0.3, w: 1.3, h: 2.6, c: '#cfc8b8', fr: 0.2 }, ...pianiOcra(4.2, [1.2, 3.0]).apri] },
   { fonte: 'SV 73 Viale Orsini, ott 2025', a: [309.03, -65.06], b: [315.51, -62.7], alto: 11, muro: '#e8dcc0',
     cornici: [[3.9, 0.35, 0.3, '#d8caa8'], [10.4, 0.35, 0.3, '#d8caa8']],
     apri: [
@@ -11400,7 +11418,7 @@ const Details = {
           }
           const door = o.t === 'porta' || o.t === 'garage' || o.t === 'vetrina';
           if (frame || door) {
-            const k = frame ?? C(stone), s = 0.16;
+            const k = frame ?? C(stone), s = o.fr ?? 0.16;   // fr = spessore della cornice di pietra (default 0,16 m)
             for (const sd of [-1, 1]) f.box(s, h, 0.1, k, u + sd * (w / 2 + s / 2), y, 0.13);
             f.box(w + 2 * s, s * 1.3, 0.12, k, u, y + h, 0.14);
             if (!door) f.box(w + 2 * s + 0.1, 0.1, 0.18, k, u, y - 0.1, 0.17);
