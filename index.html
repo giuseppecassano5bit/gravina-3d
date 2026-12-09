@@ -9906,12 +9906,28 @@ const Villette = {
  */
 /** L'isola di Piazza Pellicciari: contorno OSM w468505107 (metri locali). */
 const ISOLA_PELLICCIARI = [[116.5, -119.1], [113.3, -118.8], [110.8, -120.4], [110.4, -123.3], [114.4, -131.1], [120.0, -135.1], [132.9, -137.9], [163.9, -143.6], [167.6, -142.3], [167.5, -137.4], [162.7, -131.1], [159.4, -129.0]];
-/** Zone senza chiome nella Villa Comunale: il Monumento ai Caduti (13 m), le due fontane (6,5 m) e i due chioschi (Earth 3D zenitale). */
-const ESCLUDI_VILLA = [[286.7, -92.1, 13], [213.8, -123.8, 6.5], [361.9, -66.8, 6.5], [330, -79, 6], [227, -118, 6]];
+/**
+ * zona-villa · LE FILE DELLA VILLA COMUNALE contate su Google Earth 3D (vista zenitale ruotata con l'asse orizzontale, giu 2024,
+ * tre viste a 16,7 px/m; Street View: Corso V. Emanuele ott 2025, Viale Orsini mag 2025). Coordinate (u, v) lungo l'asse della villa
+ * (origine (186,4, −133,65), direzione (0,9335, 0,359), v verso nord). Le file esterne (R1 nord, R5 sud) sono i filari dei marciapiedi
+ * in VIE_ALBERI; qui le tre interne: R2 (nord), R3 (centrale, a tratti) e R4 (sud). Ogni fila è un elenco di tratti [u0, u1] con la
+ * quota v misurata in tre punti (u = 45, 130, 185) e interpolata. Dove la fila non c'è: fontana ovest (u 24–34), chiosco ovest
+ * (u 50–59), aiuola (u 71–83), piazzetta del Monumento ai Caduti (u 90–119), aiuola tonda (u 120–162 al centro), chiosco est (u 150–162),
+ * fontana est (u 186–197). Il numero di file cambia lungo la villa: 5 a ovest (u < 90), 4 attorno al monumento (u 119–150), 5 a est.
+ */
+const VILLA_ASSE = { o: [186.4, -133.65], d: [0.9335, 0.359], n: [-0.359, 0.9335] };
+const villaPunto = (u, v) => [VILLA_ASSE.o[0] + VILLA_ASSE.d[0] * u + VILLA_ASSE.n[0] * v, VILLA_ASSE.o[1] + VILLA_ASSE.d[1] * u + VILLA_ASSE.n[1] * v];
+const FILE_VILLA = [
+  { v: [[45, 3.6], [130, 7.2], [185, 6.2]], seg: [[-12, 90], [119, 222]] },                                                      // R2
+  { v: [[45, -0.6], [130, 0.9], [185, 0.3]], seg: [[-12, 24], [34, 50], [59, 71], [83, 90], [162, 186], [197, 222]] },           // R3
+  { v: [[45, -5.7], [130, -3.6], [185, -5.0]], seg: [[-12, 90], [120, 222]] },                                                   // R4
+];
+const villaV = (anc, u) => (u <= anc[0][0] ? anc[0][1] : u >= anc[anc.length - 1][0] ? anc[anc.length - 1][1]
+  : (() => { const i = anc.findIndex((q) => q[0] > u); return lerp(anc[i - 1][1], anc[i][1], (u - anc[i - 1][0]) / (anc[i][0] - anc[i - 1][0])); })());
 const VIE_ALBERI = [
-  { via: 'Corso Vittorio Emanuele', lato: 'nord', tipo: 'cubo', passo: 6.5 },                       // 36 P.za Scacchi, 34, 32, 14, 6: tutta la via
+  { via: 'Corso Vittorio Emanuele', lato: 'nord', tipo: 'cubo', separate: true, scosta: 4.2, passo: 4.6 },   // 36 P.za Scacchi, 34, 32, 14, 6: tutta la via; zona-villa: chiome separate come in Earth, 7,7 m dalla mezzeria
   { via: 'Corso Vittorio Emanuele', lato: 'sud', tipo: 'palla', est: [177, 262], passo: 11 },       // 14 e 6 C.so V. Emanuele
-  { via: 'Viale Orsini', lato: 'sud', tipo: 'cubo', passo: 6.5 },                                   // 1 P.za Scacchi, 91, 10 Via Libertà, 45: tutta la via
+  { via: 'Viale Orsini', lato: 'sud', tipo: 'cubo', separate: true, passo: 4.6 },                    // 1 P.za Scacchi, 91, 10 Via Libertà, 45: tutta la via; zona-villa: chiome separate
   { via: 'Piazza Benedetto XIII', linea: [[46, -22.5], [106, -19]], tipo: 'cubo', passo: 6.5, marciapiede: true },     // 8, 13 e 18 P.za Benedetto XIII: lato sud, metà est (marciapiede rialzato dietro gli alberi)
   { via: 'Piazza Benedetto XIII', linea: [[22, -27.2], [40, -27.8]], tipo: 'cubo', passo: 6, marciapiede: true },   // SV 20 P.za B. XIII, mag 2025: l'albero davanti alla casa bassa dal portone verde
   { via: 'Corso Aldo Moro', lato: 'est', tipo: 'palla', nord: [345, 760], passo: 12 },              // 8, 19, 37, 38, 75, 104, 138 C.so Aldo Moro, 77 Via Maiorana
@@ -9935,14 +9951,15 @@ const VIE_ALBERI = [
   { via: 'Piazza Giuseppe Pellicciari', linea: [[118.0, -121.5], [157.0, -130.5]], tipo: 'cubo', interno: true, passo: 5.4, escludi: [[162, -137, 3.5]] },
   { via: 'Piazza Giuseppe Pellicciari', linea: [[121.4, -133.4], [153.5, -140.1]], tipo: 'cubo', interno: true, passo: 5.4, fase: 1.4, escludi: [[162, -137, 3.5]] },
   { via: 'Piazza Giuseppe Pellicciari', linea: [[113.2, -122.4], [116.0, -129.4]], tipo: 'cubo', interno: true, passo: 3.6, fase: 0.8 },
-  // zona-villa: dentro la Villa Comunale (OSM w327411255) le chiome sono un tappeto continuo, potate a parallelepipedo come quelle dei
-  // marciapiedi (Earth 3D zenitale e da sud, giu 2024; SV 32 C.so V. Emanuele ott 2025 e 57 Viale Orsini mag 2025): due file interne a
-  // quattro file interne a ±2,9 e ±6,7 m dall'asse, fra le due file dei marciapiedi (a ±10 m); niente chiome sul Monumento ai Caduti (raggio 13 m) né sulle due fontane (6,5 m).
-  { via: 'Villa Comunale', linea: [[199.1, -136.0], [378.8, -66.8]], tipo: 'cubo', interno: true, passo: 6.2, fase: 0.0, escludi: ESCLUDI_VILLA },
-  { via: 'Villa Comunale', linea: [[197.7, -132.4], [377.4, -63.3]], tipo: 'cubo', interno: true, passo: 6.2, fase: 1.6, escludi: ESCLUDI_VILLA },
-  { via: 'Villa Comunale', linea: [[195.6, -127.0], [375.3, -57.9]], tipo: 'cubo', interno: true, passo: 6.2, fase: 3.1, escludi: ESCLUDI_VILLA },
-  { via: 'Villa Comunale', linea: [[194.3, -123.4], [374.0, -54.3]], tipo: 'cubo', interno: true, passo: 6.2, fase: 4.7, escludi: ESCLUDI_VILLA },
 ];
+for (const fila of FILE_VILLA) {
+  for (const [u0, u1] of fila.seg) {
+    for (let ua = u0, k = 0; ua < u1 - 1; ua += 18.4, k++) {
+      const ub = Math.min(u1, ua + 18.4);
+      VIE_ALBERI.push({ via: 'Villa Comunale', linea: [villaPunto(ua, villaV(fila.v, ua)), villaPunto(ub, villaV(fila.v, ub))], tipo: 'cubo', interno: true, passo: 4.6, fase: 2.3 });
+    }
+  }
+}
 const VIE_ARREDO = [
   { via: 'Corso Aldo Moro', lati: ['est', 'ovest'], tipo: 'lampione2', passo: 45 },                 // 8, 38, 75: due bracci, sui due lati quasi di fronte
   { via: 'Viale Orsini', lati: ['nord'], tipo: 'braccio', passo: 45 },                              // 1 P.za Scacchi, 91, 45: un braccio curvo, solo lato nord
@@ -10901,6 +10918,7 @@ const Details = {
     this.campiSportivi();                 // blocco 4.3: campi da calcio e calcetto delle chiese/oratori (senza etichetta)
     this.fiera();
     this.villaComunale();                 // blocco M2: Monumento ai Caduti, panchine e fontane della Villa
+    this.villaAiuole();                   // zona-villa: aiuole e siepi basse della Villa (Earth 3D)
     this.robinson();                      // blocco M2: Pineta e Parco Robinson
     this.colaCola();                      // blocco M2: monumento alla Cola Cola, Via Bari
     this.arredo();                        // blocco N1: fontanine, panchine, alberelli, statua, lampioni del centro storico
@@ -12900,6 +12918,33 @@ const Details = {
   },
 
   /**
+   * zona-villa · AIUOLE della Villa Comunale (Earth 3D zenitale, giu 2024; coordinate (u, v) dell'asse, vedi VILLA_ASSE): il quadrato
+   * di siepe bassa attorno al Monumento ai Caduti (u 101–113, v −2,8…7), l'aiuola rettangolare a ovest (u 74,5–83, v −1…1,5) e
+   * l'aiuola tonda a est del monumento (centro u 131,7 v 1,5, raggio 3,6 m: siepe, prato e un cespuglio al centro). Su Earth si
+   * vedono solo i contorni e il verde: fiori e altezza delle siepi (0,7 m) vengono da Street View (siepi basse lungo i viali,
+   * 57 Viale Orsini, mag 2025); i fiori non si vedono, quindi non si disegnano.
+   */
+  villaAiuole() {
+    const siepe = new THREE.Color('#3f6b36'), cespuglio = new THREE.Color('#5f8d3e');
+    const lato = (A, B) => {
+      const L = Math.hypot(B[0] - A[0], B[1] - A[1]), rot = Math.atan2(B[1] - A[1], B[0] - A[0]), k = Math.max(1, Math.round(L / 2.6));
+      for (let i = 0; i < k; i++) {
+        const t = (i + 0.5) / k, e = lerp(A[0], B[0], t), n = lerp(A[1], B[1], t);
+        this.near([e, n]).addGeometry(new THREE.BoxGeometry(L / k + 0.05, 0.7, 0.55).rotateY(rot).translate(e, Terrain.heightAt(e, n) + 0.3, -n), siepe);
+      }
+    };
+    const rett = (u0, u1, v0, v1) => {
+      const P = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([u, v]) => villaPunto(u, v));
+      for (let i = 0; i < 4; i++) lato(P[i], P[(i + 1) % 4]);
+    };
+    rett(101.5, 112.5, -2.4, 6.6);
+    rett(74.5, 83, -1, 1.5);
+    const [ce, cn] = villaPunto(131.7, 1.5);
+    for (let i = 0; i < 14; i++) lato([ce + Math.cos((i * TAU) / 14) * 3.6, cn + Math.sin((i * TAU) / 14) * 3.6], [ce + Math.cos(((i + 1) * TAU) / 14) * 3.6, cn + Math.sin(((i + 1) * TAU) / 14) * 3.6]);
+    this.near([ce, cn]).addGeometry(new THREE.IcosahedronGeometry(1.0, 0).translate(ce, Terrain.heightAt(ce, cn) + 0.9, -cn), cespuglio);
+  },
+
+  /**
    * BLOCCO M2 · PINETA E PARCO ROBINSON (OSM w473031981, «parco con giochi, panchine, pini»): i pini
    * li mette l'uso del suolo; qui la cancellata sui lati verso le vie con i cancelli dove entrano i
    * vialetti reali, l'area giochi sul punto OSM (altalene, scivolo, giostra girevole, dondoli a molla e
@@ -14229,12 +14274,12 @@ const Details = {
 
     for (const riga of VIE_ALBERI) {
       const tipo = riga.tipo, foglie = riga.colore === 'rosso' ? rossi : tipo === 'grande' ? scuri : verdi;
-      punti(riga, riga.lato, tipo === 'cubo' ? 1.95 : 1.5).forEach((q, k) => {
+      punti(riga, riga.lato, riga.scosta ?? (tipo === 'cubo' ? 1.95 : 1.5)).forEach((q, k) => {
         const tb = this.near([q.e, q.n]), y = Terrain.heightAt(q.e, q.n), jit = hash2(Math.round(q.e * 3), Math.round(q.n * 3));
         const add = (g, c) => tb.addGeometry(g, c), rot = Math.atan2(q.tn, q.te);
         if (tipo === 'cubo') {
           // chioma a parallelepipedo: tocca le vicine, con la cima un po' più stretta; tronco scuro
-          const h = riga.interno ? 2.7 + jit * 0.7 : 3.4 + jit * 0.3, w = riga.passo + (riga.interno ? -0.5 : 0.3), c = foglie[(k + (riga.fase ? 1 : 0) + Math.floor(jit * 3)) % foglie.length];
+          const sep = riga.interno || riga.separate, h = sep ? 2.7 + jit * 0.7 : 3.4 + jit * 0.3, w = riga.passo + (sep ? -0.4 : 0.3), c = foglie[(k + Math.floor(jit * 3)) % foglie.length];
           if (!riga.interno && [-w / 2, 0, w / 2].some((x) => this.net.conformerClearance(q.e + q.te * x, q.n + q.tn * x) < 1.9)) return;   // dove due vie si stringono non c'è posto
           add(new THREE.CylinderGeometry(0.24, 0.34, h, 6).translate(q.e, y + h / 2, -q.n), corteccia);
           // marciapiede rialzato sotto gli alberi e davanti alle case (foto del committente, SV mag 2025): una fascia di pietra
@@ -14247,7 +14292,7 @@ const Details = {
             add(new THREE.BoxGeometry(riga.passo + 0.05, 0.08, 0.22).rotateY(rot).translate(px - pe * 1.5, y + 0.2, -(pz - pn * 1.5)), C('#ddcfae'));
           }
           // sezione a otto lati appena stondata, estrusa lungo la via (una chioma sola con le vicine)
-          add(new THREE.CylinderGeometry(1, 1, w, 8).rotateY(Math.PI / 8).rotateZ(Math.PI / 2).scale(1, 2.0, 1.95).rotateY(rot).translate(q.e, y + h + 1.85, -q.n), c);
+          add(new THREE.CylinderGeometry(1, 1, w, 8).rotateY(Math.PI / 8).rotateZ(Math.PI / 2).scale(1, 2.0, riga.interno || riga.separate ? 2.2 : 1.95).rotateY(rot).translate(q.e, y + h + 1.85, -q.n), c);
         } else if (tipo === 'palla') {
           // la chioma non sporge sulla carreggiata: se c'è poco posto è più piccola, e sotto 0,85 m di raggio non c'è l'albero
           const h = 2.3 + jit * 0.5, r = Math.min(1.35 + jit * 0.35, this.net.conformerClearance(q.e, q.n) - 0.2);
