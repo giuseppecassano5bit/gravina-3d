@@ -57,10 +57,10 @@ Per **ogni** palazzo, prima del commit:
 1. ~~**Viale Orsini ovest, e 211–255**~~ (fatto l'11/12/2026: vedi DA_FARE) (palazzo 45–53 con portone e balconi, poi 55, poi 57 con la cancellata). Serve per mettere a punto il metodo e il `confronto.mjs`.
 2. **Viale Orsini, tratto della chiesa e del palazzo rosa, e 255–283** (portale ogivale e fianchi della torre, 61–65). Dettaglio della base della torre da foto a distanza.
 3. **Viale Orsini, e 289–326** (fronti moderni e casa gialla: 69–73, 79–81).
-4. **Viale Orsini, e 330–394** (91, 97, 103 e il resto fino a Via Libertà est).
-5. **Corso Vittorio Emanuele, lato sud, da ovest (e 191) a est (e 268)**: 12, 6, 18, poi i palazzi fra uno e l'altro. È largo e ben visibile: qui Street View dà foto buone.
-6. **Corso: banca 26–30 e la scuola 32** (e 268–345): il corpo avanzato con il timpano, il muro di sostegno, il piano terra della scuola.
-7. **Piazza Pellicciari**: lato nord (palazzi 34 e vicini), lato sud (6), poi Via San Vito Vecchio (6 e il palazzo giallo del dehors).
+4. ~~**Viale Orsini, e 330–394**~~ (fatto il 12/12/2026) (91, 97, 103 e il resto fino a Via Libertà est).
+5. ~~**Corso Vittorio Emanuele, lato sud, da ovest (e 191) a est (e 268)**~~ (fatto il 12/12/2026, vedi DA_FARE): 12, 6, 18, poi i palazzi fra uno e l'altro. È largo e ben visibile: qui Street View dà foto buone.
+6. ~~**Corso: banca 26–30 e la scuola 32**~~ (fatto il 12/12/2026) (e 268–345): il corpo avanzato con il timpano, il muro di sostegno, il piano terra della scuola.
+7. ~~**Piazza Pellicciari**~~ (fatto il 12/12/2026): lato nord (palazzi 34 e vicini), lato sud (6), poi Via San Vito Vecchio (6 e il palazzo giallo del dehors).
 8. **Chiese**: verificare con il committente quale chiesa oltre alla torre; fianco est e retro della torre solo se ci sono foto.
 9. **Villa, arredo**: lampioni, recinzione, panchine interne (ancora da fare dal primo prompt).
 10. **Chiusura**: `simula` (0/0/0), `interazioni`, `prestazioni` (il telefono è salito da 385 000 a 427 000 triangoli: controllare i costi delle nuove righe), README e DA_FARE, fermarsi per il feedback.
