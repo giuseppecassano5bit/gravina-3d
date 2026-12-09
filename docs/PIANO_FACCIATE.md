@@ -68,5 +68,6 @@ Per **ogni** palazzo, prima del commit:
 ## Prima di cominciare la prossima chat
 
 - Leggere `CLAUDE.md`, `docs/VINCOLI.md`, questo file e la sezione «zona-villa» di `docs/DA_FARE.md`.
-- Costruire prima `tools/test/confronto.mjs` e l'opzione `--ancora` di `tools/facciata.mjs`, provarli su una sola casa (Viale Orsini 51) e **mostrare il confronto al committente** prima di proseguire.
+- ~~Costruire `tools/test/confronto.mjs` e `--ancora`~~: fatto il 10/12/2026 e provato su Viale Orsini 51 (vedi `docs/DA_FARE.md`). Resta da far approvare il confronto al committente prima di riscrivere le righe.
+- Per ogni scatto servono almeno 2 ancore sicure (spigoli di sagome OSM visibili); da un pano si fanno più scatti con heading diverso per vederle: la posizione si ricava una volta e vale per tutti.
 - Branch: `zona-villa`. Non fare push su `main`.

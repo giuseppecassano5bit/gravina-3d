@@ -1,6 +1,9 @@
 // Annotatore di facciate (lavoro-mappa). Una sola immagine raddrizzata e in metri al posto di tante misure a pixel.
 //   node tools/facciata.mjs lati E N                      lati delle sagome entro 12 m: a (sinistra) e b (destra) dalla strada
 //   node tools/facciata.mjs raddrizza FOTO out.png --sv LAT,LON,H,P --a E,N --b E,N [--alto 15]     screenshot di Street View (fov 90)
+//        con --ancora px,py=E,N (ripetibile, almeno 2; facoltativa la quota: px,py=E,N,Z) la camera non è la posizione del pano ma quella
+//        ricavata dai punti noti: stampa posizione vera, distanza dal muro e scarto in pixel di ogni ancora (--stima-f e --stima-occhio
+//        ricavano anche focale e altezza dell'occhio, con ≥3 ancore); --sv serve comunque per heading, pitch e punto di partenza
 //   node tools/facciata.mjs raddrizza FOTO out.png --angoli x,y,x,y,x,y,x,y --misure L,H [--sopra 0]  foto propria: angoli
 //        alto-sx, alto-dx, basso-dx, basso-sx della facciata, larghezza e altezza in metri
 //   node tools/facciata.mjs aggiungi riga.js [out.png]   inserisce la riga in PROSPETTI; i colori '@x,y' si leggono dall'immagine
@@ -8,11 +11,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { aEN, aLL, dimensioni, leggiAncora, risolvi } from './proiezione.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(HERE, 'test/package.json'));
 const [cmd, ...argv] = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(k); return i < 0 ? null : argv[i + 1].split(',').map(Number); };
+const ancoreArg = () => argv.flatMap((v, i) => (v === '--ancora' ? [leggiAncora(argv[i + 1])] : []));
 const S = 50, M = 40;   // pixel per metro, margine delle etichette
 
 async function sagome() {
@@ -57,16 +62,33 @@ if (cmd === 'lati') {
   const L = misure ? misure[0] : Math.hypot(b[0] - a[0], b[1] - a[1]);
   const H = misure ? misure[1] : (opt('--alto')?.[0] ?? 15);
   const sopra = opt('--sopra')?.[0] ?? 0;   // quota del bordo basso della foto propria sopra la strada
-  const png = await canvas(async ({ src, sv, a, b, angoli, L, H, sopra, S, M }) => {
+  let camera = null;   // camera ricavata dalle ancore (al posto del pano)
+  const ancore = ancoreArg();
+  if (ancore.length) {
+    if (!sv) throw new Error('--ancora vuole anche --sv LAT,LON,H,P (heading e pitch, posizione di partenza)');
+    const [w, hh] = dimensioni(foto), [lat, lon, h, p] = sv, [e0, n0] = aEN(lat, lon);
+    const r = risolvi({ ancore, h, p, w, hh, f: hh / 2, inizio: [e0, n0], stimaF: argv.includes('--stima-f'), stimaOcchio: argv.includes('--stima-occhio') });
+    camera = r.cam;
+    const [la, lo] = aLL(camera.e, camera.n), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+    const dMuro = (camera.e - a[0]) * t[1] - (camera.n - a[1]) * t[0], sMuro = (camera.e - a[0]) * t[0] + (camera.n - a[1]) * t[1];
+    console.log(`camera dalle ${ancore.length} ancore: E ${camera.e.toFixed(2)} N ${camera.n.toFixed(2)}  (lat,lon ${la.toFixed(6)},${lo.toFixed(6)})`);
+    console.log(`  pano dall'URL: E ${e0.toFixed(2)} N ${n0.toFixed(2)}  → differenza ${Math.hypot(camera.e - e0, camera.n - n0).toFixed(1)} m`);
+    console.log(`  lungo il muro: ${sMuro.toFixed(1)} m da a; distanza dal muro: ${Math.abs(dMuro).toFixed(1)} m; occhio ${camera.occhio.toFixed(2)} m; focale ${camera.f.toFixed(0)} px (fov verticale ${(2 * Math.atan(hh / 2 / camera.f) / Math.PI * 180).toFixed(1)}°)`);
+    console.log(`  scarto delle ancore: ${r.residui.map((x) => x.toFixed(1)).join(' ')} px  (rms ${r.rms.toFixed(1)} px)`);
+    if (ancore.length < 2) console.log('ATTENZIONE: una sola ancora, posizione esatta ma NESSUN controllo di coerenza: aggiungi almeno un secondo punto noto');
+    if (r.rms > 6) console.log('ATTENZIONE: scarto alto, ancore sbagliate o heading/pitch non quelli dello scatto: non fidarti di questa camera');
+    console.log(`  per il confronto: --cam ${camera.e.toFixed(2)},${camera.n.toFixed(2)},${h},${p} --occhio ${camera.occhio.toFixed(2)} --focale ${camera.f.toFixed(0)}`);
+  }
+  const png = await canvas(async ({ src, sv, camera, a, b, angoli, L, H, sopra, S, M }) => {
     const img = new Image(); img.src = src; await img.decode();
     const c0 = new OffscreenCanvas(img.width, img.height), g0 = c0.getContext('2d'); g0.drawImage(img, 0, 0);
     const I = g0.getImageData(0, 0, img.width, img.height).data;
     let px;
     if (sv) {
-      const [lat, lon, h, p] = sv, rad = Math.PI / 180, cam = [(lon - 16.4134) * 84132, (lat - 40.8174) * 111132];
-      const f = img.height / 2, t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+      const [lat, lon, h, p] = sv, rad = Math.PI / 180, cam = camera ? [camera.e, camera.n] : [(lon - 16.4134) * 84132, (lat - 40.8174) * 111132];
+      const f = camera ? camera.f : img.height / 2, occhio = camera ? camera.occhio : 2.5, t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
       px = (x, y) => {
-        const de = a[0] + t[0] * x - cam[0], dn = a[1] + t[1] * x - cam[1], v = y - 2.5;
+        const de = a[0] + t[0] * x - cam[0], dn = a[1] + t[1] * x - cam[1], v = y - occhio;
         const fh = de * Math.sin(h * rad) + dn * Math.cos(h * rad), r = de * Math.cos(h * rad) - dn * Math.sin(h * rad);
         const z = fh * Math.cos(p * rad) + v * Math.sin(p * rad), u = -fh * Math.sin(p * rad) + v * Math.cos(p * rad);
         return z > 0.3 ? [img.width / 2 + (f * r) / z, img.height / 2 - (f * u) / z] : null;
@@ -98,7 +120,7 @@ if (cmd === 'lati') {
     for (let y = 0; y <= H + sopra; y++) { const yy = Hp - y * S; g.strokeStyle = y % 5 ? '#ffffff44' : '#ffff00aa'; g.beginPath(); g.moveTo(M, yy); g.lineTo(M + W, yy); g.stroke(); g.fillStyle = '#fff'; g.fillText(y, 12, yy + 5); }
     const blob = await c.convertToBlob({ type: 'image/png' });
     return await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(blob); });
-  }, { src: dataUrl(foto), sv, a, b, angoli, L, H, sopra, S, M });
+  }, { src: dataUrl(foto), sv, camera, a, b, angoli, L, H, sopra, S, M });
   fs.writeFileSync(uscita, Buffer.from(png, 'base64'));
   console.log(`${uscita}: fronte lungo ${L.toFixed(1)} m, griglia 1 m (x da sinistra, y sopra la strada)`);
   if (sv) {   // il segmento deve seguire la sagoma, altrimenti finisce sulla carreggiata
