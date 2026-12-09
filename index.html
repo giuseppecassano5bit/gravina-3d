@@ -2729,7 +2729,7 @@ function pendioFondovico(n, s, y, e = null) {
  * Scalinata di Via Marconi (lavoro-mappa, 09/12/2026): il Passaggio pedonale (v1383) scende dal bivio con la
  * Calata fino a Via Marconi. Quote lette dal committente su Google Earth 3D: circa 356 m in alto (dove si vede
  * Piazza Benedetto XIII) e 350 m a Via Marconi, cioè circa 6 m di dislivello; il diorama ne aveva meno di 1.
- * Lo strato di terra sotto la via scende in una rampa ripida (la parte a gradini) e si raccorda dolcemente.
+ * Via Marconi è piana e resta com'era: si alza il terreno attorno al bivio, e la scala scende in una rampa ripida.
  * Le quote sono approssimate (Earth ha ~1 m di errore): il numero dei gradini è «non verificato».
  */
 const ScalinataMarconi = {
@@ -2751,15 +2751,15 @@ const ScalinataMarconi = {
     const { line, cum } = this._geom(), q = line.query(e, n), i = Math.min(Math.floor(q.i), cum.length - 2), f = q.i - i;
     return { s: cum[i] + f * (cum[i + 1] - cum[i]), d: q.d };
   },
-  /** Quanto il terreno è abbassato (m, ≥ 0) nel punto. */
+  /** Quanto il terreno è abbassato (m) nel punto: negativo = alzato. Via Marconi resta piana com'era: si alza il bivio in alto. */
   lower(e, n) {
     if (e < 55 || e > 135 || n < -105 || n > -25) return 0;
     const { s, d } = this.locate(e, n);
-    return this.DROP * Math.min(1, Math.max(0, (s - this.S0) / (this.S1 - this.S0))) * (1 - smoothstep(5, 26, d));
+    return -this.DROP * (1 - Math.min(1, Math.max(0, (s - this.S0) / (this.S1 - this.S0)))) * (1 - smoothstep(6, 34, d));
   },
   adjust(e, n, r) {
     const l = this.lower(e, n);
-    return l > 0 ? { ...r, y: r.y - l } : r;
+    return l !== 0 ? { ...r, y: r.y - l } : r;
   },
   /** La via del Passaggio pedonale nella rete (fra i campioni reali, per mettere i gradini dove sta la via). */
   edge() {
