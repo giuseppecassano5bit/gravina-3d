@@ -968,3 +968,4 @@ Il committente ha approvato integralmente il lavoro svolto e ha disposto: «appr
 **Progetto**
 - [ ] I marchi dei mezzi (dal blocco N6 Fiat, Audi, Ferrari, John Deere, più Bell Boeing per il V-22 Osprey) vanno verificati prima di un uso
       commerciale o promozionale.
+09/12/2026: Via Museo est rilevata (24 fronti, SV ott 2025 e giu 2022); restano il fondo del Larghetto del Museo, la fine del fronte del civico 8, l'arco sulla via e il busto davanti al Museo.
