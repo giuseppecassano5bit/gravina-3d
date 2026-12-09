@@ -11568,34 +11568,34 @@ const Details = {
     f.box(T - 1.4, 0.18, 0.5, calda, 0, y - 0.08, 0.28);                                           // gradino
     // marcapiani
     for (const yy of [7.4, 12.5]) f.box(T - 0.8, 0.28, 0.14, calda, 0, y + yy, 0.12);
-    // ---- l'oriel d'angolo sud-ovest: mensola rovesciata scolpita, blocco dei quadranti, due timpani gotici
-    const ox = -T / 2 + 0.2, oz = -0.4, O = 3.1;                                                   // centro dell'oriel (spigolo SO) e lato
-    const mens = new THREE.CylinderGeometry(O * 0.74, 0.9, 1.9, 4, 1).rotateY(Math.PI / 4);
-    f.add(mens, calda, ox, y + 15.4 + 0.95, oz);
-    for (const [dx, dz] of [[0, O / 2 - 0.3], [-(O / 2 - 0.3), 0]]) f.add(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 10).rotateX(Math.PI / 2).rotateY(dx ? Math.PI / 2 : 0), crema, ox + dx - (dx ? 0.2 : 0), y + 16.4, oz + dz + (dz ? 0.2 : 0));
+    // ---- l'oriel al centro della facciata: un prisma ruotato di 45° (base parallela al muro), con lo spigolo verso la via; su ognuna delle
+    // due facce oblique un quadrante, così si leggono l'ora da est e da ovest lungo la via (foto del committente, 10/12/2026)
+    const so = 2.6, R = so / Math.SQRT2, r2 = Math.SQRT2;
+    f.add(new THREE.CylinderGeometry(R * 1.25, 0.45, 2.0, 4, 1), calda, 0, y + 15.3 + 1.0, 0);   // mensola: piramide rovesciata a 4 facce
     const yo = y + 17.3;
-    f.box(O, 4.0, O, crema, ox, yo, oz);
-    f.box(O + 0.3, 0.3, O + 0.3, calda, ox, yo, oz);                                               // piattabanda sotto
-    f.box(O + 0.3, 0.3, O + 0.3, calda, ox, yo + 3.7, oz);                                         // cornice sopra
-    // quadranti: uno verso sud, uno verso ovest
+    f.add(new THREE.BoxGeometry(so, 4.0, so).rotateY(Math.PI / 4), crema, 0, yo + 2.0, 0);
+    f.add(new THREE.BoxGeometry(so + 0.4, 0.3, so + 0.4).rotateY(Math.PI / 4), calda, 0, yo + 0.15, 0);
+    f.add(new THREE.BoxGeometry(so + 0.4, 0.3, so + 0.4).rotateY(Math.PI / 4), calda, 0, yo + 3.85, 0);
+    f.add(new THREE.ConeGeometry(R * 0.95, 2.2, 4), tetto, 0, yo + 4.0 + 1.1, 0);                  // piccolo tetto a piramide dietro i timpani
     const quad = (fr, xc, zf) => {
-      fr.add(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 24).rotateX(Math.PI / 2), calda, xc, yo + 1.95, zf);
-      fr.add(new THREE.CylinderGeometry(0.88, 0.88, 0.12, 24).rotateX(Math.PI / 2), quadrante, xc, yo + 1.95, zf + 0.1);
-      for (let k = 0; k < 12; k++) { const t = (k * TAU) / 12; fr.box(0.07, 0.17, 0.05, scuro, xc + Math.sin(t) * 0.72, yo + 1.95 + Math.cos(t) * 0.72 - 0.085, zf + 0.17); }
-      fr.box(0.07, 0.55, 0.05, scuro, xc, yo + 1.95, zf + 0.19);                                   // lancetta dei minuti (ore romane, quadrante blu scuro dei numeri)
-      fr.box(0.4, 0.07, 0.05, blu, xc + 0.16, yo + 1.95 - 0.035, zf + 0.19);                       // lancetta delle ore
+      fr.add(new THREE.CylinderGeometry(1.0, 1.0, 0.2, 24).rotateX(Math.PI / 2), calda, xc, yo + 2.0, zf);
+      fr.add(new THREE.CylinderGeometry(0.8, 0.8, 0.12, 24).rotateX(Math.PI / 2), quadrante, xc, yo + 2.0, zf + 0.1);
+      for (let k = 0; k < 12; k++) { const t = (k * TAU) / 12; fr.box(0.07, 0.16, 0.05, scuro, xc + Math.sin(t) * 0.66, yo + 2.0 + Math.cos(t) * 0.66 - 0.08, zf + 0.17); }
+      fr.box(0.07, 0.5, 0.05, scuro, xc, yo + 2.0, zf + 0.19);                                     // lancetta dei minuti
+      fr.box(0.36, 0.07, 0.05, blu, xc + 0.14, yo + 2.0 - 0.035, zf + 0.19);                       // lancetta delle ore
     };
-    quad(f, ox, oz + O / 2 + 0.1);                                                                 // sud
-    const wf = this.frame({ M: [M[0] - n[0] * (-oz) - a[0] * (-ox), M[1] - n[1] * (-oz) - a[1] * (-ox)], n: [-a[0], -a[1]] }, tb);
-    quad(wf, 0, O / 2 + 0.1 + 0);                                                                   // ovest (stesso centro, ruotato)
-    // timpani gotici sopra i quadranti: due cuspidi a pianta triangolare con le crocette
-    for (const [fr, xc, zf] of [[f, ox, oz + O / 2], [wf, 0, O / 2]]) {
+    for (const sx of [-1, 1]) {
+      const nn = [(sx * a[0] + n[0]) / r2, (sx * a[1] + n[1]) / r2], h = so / 2;
+      const Cf = [M[0] + nn[0] * h, M[1] + nn[1] * h], fr = this.frame({ M: Cf, n: nn }, tb);   // centro della faccia obliqua e sua normale
+      quad(fr, 0, 0.02);
+      fr.add(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 10).rotateX(Math.PI / 2), crema, 0, y + 16.4, -0.15);   // rosetta sulla mensola
       const sh = new THREE.Shape();
-      sh.moveTo(-O / 2, 0); sh.lineTo(O / 2, 0); sh.lineTo(0, 2.4); sh.closePath();
-      fr.add(new THREE.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: false }), calda, xc, yo + 4.0, zf - 0.1);
-      fr.add(new THREE.ExtrudeGeometry((() => { const q = new THREE.Shape(); q.moveTo(-O / 2 + 0.5, 0); q.lineTo(O / 2 - 0.5, 0); q.lineTo(0, 1.6); q.closePath(); return q; })(), { depth: 0.1, bevelEnabled: false }), crema, xc, yo + 4.05, zf + 0.15);
-      for (const sx of [-1, 1]) for (let k = 0; k < 4; k++) fr.box(0.14, 0.14, 0.14, calda, xc + sx * (O / 2 - 0.25 - k * 0.32), yo + 4.1 + k * 0.5, zf + 0.1);
-      fr.box(0.1, 0.5, 0.1, calda, xc, yo + 6.3, zf);
+      sh.moveTo(-so / 2, 0); sh.lineTo(so / 2, 0); sh.lineTo(0, 2.3); sh.closePath();
+      fr.add(new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: false }), calda, 0, yo + 4.0, -0.08);
+      const q = new THREE.Shape(); q.moveTo(-so / 2 + 0.45, 0); q.lineTo(so / 2 - 0.45, 0); q.lineTo(0, 1.5); q.closePath();
+      fr.add(new THREE.ExtrudeGeometry(q, { depth: 0.08, bevelEnabled: false }), crema, 0, yo + 4.05, 0.12);
+      for (const t of [-1, 1]) for (let k = 0; k < 3; k++) fr.box(0.13, 0.13, 0.13, calda, t * (so / 2 - 0.3 - k * 0.38), yo + 4.1 + k * 0.5, 0.05);
+      fr.box(0.1, 0.45, 0.1, calda, 0, yo + 6.25, 0.03);                                           // fiorone in cima al timpano
     }
     // ---- la sommità: timpano triangolare sul lato sud con le crocette, due pinnacoli agli spigoli, lanterna campanaria con la croce
     const yc = y + H;
