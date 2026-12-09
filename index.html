@@ -10908,6 +10908,7 @@ const Details = {
     this.portaSanMichele(tops);
     this.piazzaScacchi();
     this.luoghiCultura(tops);                 // blocco N7: cinema, teatri e luoghi della cultura
+    this.torreOrologio();                     // zona-villa: la chiesa con la torre dell'orologio su Viale Orsini
     this.viaGiudiceMontea();                  // blocco 4.3: parapetto di Via giudice Montea (blocco 4.11: tolte case e puntelli)
     if (lm('quattrofontane')) this.quattroFontane(lm('quattrofontane').at);
     for (const [e, n] of GEO.views) this.railing(e, n);
@@ -11524,6 +11525,97 @@ const Details = {
       f.box(0.06, 0.60, 0.06, iron, 0, bellY + bellH - 0.25, 0.22); // perno / fune
       f.add(new THREE.CylinderGeometry(0.14, 0.28, 0.55, 12), goldBronze, 0, bellY + bellH - 0.55, 0.22); // campana
     }
+  },
+
+  /**
+   * zona-villa · LA TORRE DELL'OROLOGIO, sulla facciata della chiesa di Viale Orsini (a ovest di Via Libertà, civico 59 accanto al bar).
+   * Fonti: DUE FOTO DEL COMMITTENTE (10/12/2026): la torre vista dal basso da ovest e la torre vista da sud sopra gli alberi della Villa;
+   * poi Street View «59», «57», «45 Viale Orsini» e «81 Viale Orsini» (mag e ott 2025) e «13 Via Libertà» (fianco). Visto: torre neogotica,
+   * il lato sud a fasce orizzontali alternate rosa e crema, il lato ovest liscio e annerito dal tempo, senza finestre; un oriel d'angolo
+   * (sud-ovest) con DUE quadranti, uno a sud e uno a ovest, sopra una grande mensola rovesciata scolpita, coperto da timpani gotici a
+   * cuspide con i ricami; in cima il timpano triangolare con le crocette sui fianchi, due pinnacoli ottagonali agli spigoli sud, e al
+   * centro la lanterna campanaria con due lancette, la guglia e la croce; a sud, ai lati, lesene con ricami. Il portale ogivale a
+   * più ghiere e il portone scuro sono da Street View «59». Non verificato: le misure (stimate col confronto coi palazzi di 5 piani accanto:
+   * mensola a circa 16 m dalla strada, quadranti a 18 m, timpano a 24 m, croce a 31 m), il lato est e il retro.
+   */
+  torreOrologio() {
+    const C = (h) => new THREE.Color(h), rosa = C('#e1c6b4'), crema = C('#ecdfc9'), calda = C('#d3bf9a'), annerita = C('#d8cdb8'), legno = C('#4a2f20'), scuro = C('#2d2b29');
+    const quadrante = C('#f4efe2'), tetto = C('#a29b8d'), ferro = C('#2c3a30'), blu = C('#2f4358');
+    const n = [0.359, -0.934], a = [0.934, 0.359], M = [264.2, -83.9], T = 5.6, D = 5.2;          // facciata sulla via, direzione lungo la via, larghezza e profondità
+    const tb = this.near(M), f = this.frame({ M, n }, tb), y = f.ground;
+    const H = 24.3;                                                                                // fino alla base del timpano
+    f.box(T, H, D, annerita, 0, y - 0.5, -D / 2);                                                  // corpo: il lato ovest resta liscio e scuro
+    f.box(T + 0.25, 1.1, 0.14, calda, 0, y, 0.07);                                                 // basamento
+    // lato sud a fasce alternate rosa e crema, alte 0,5 m
+    for (let k = 0; y + 1.1 + k * 0.5 < y + H - 0.4; k++) f.box(T - 0.9, 0.5, 0.07, k % 2 ? crema : rosa, 0, y + 1.1 + k * 0.5, 0.035);
+    // lesene d'angolo a sud con i ricami (fasce verticali scolpite)
+    for (const sx of [-1, 1]) {
+      f.box(0.7, H - 0.6, 0.2, calda, sx * (T / 2 - 0.35), y + 0.6, 0.1);
+      for (let k = 0; k < 18; k++) f.box(0.3, 0.55, 0.26, crema, sx * (T / 2 - 0.35), y + 1.5 + k * 1.2, 0.13);
+    }
+    // portale ogivale: ghiera esterna, interna e portone di legno a due ante con due lancette
+    const ogiva = (w, h, d) => {
+      const sh = new THREE.Shape();
+      sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, h - w * 0.62);
+      sh.quadraticCurveTo(w / 2 - 0.05, h - w * 0.18, 0, h); sh.quadraticCurveTo(-w / 2 + 0.05, h - w * 0.18, -w / 2, h - w * 0.62); sh.closePath();
+      return new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false });
+    };
+    f.add(ogiva(3.4, 6.2, 0.18), calda, 0, y, 0.0);
+    f.add(ogiva(2.8, 5.7, 0.12), crema, 0, y, 0.12);
+    f.add(ogiva(2.3, 5.0, 0.06), legno, 0, y, 0.2);
+    for (const sx of [-1, 1]) f.add(ogiva(0.95, 3.3, 0.06), C('#5b3b27'), sx * 0.55, y + 0.35, 0.24);
+    f.box(0.05, 4.3, 0.05, scuro, 0, y, 0.26);
+    f.box(T - 1.4, 0.18, 0.5, calda, 0, y - 0.08, 0.28);                                           // gradino
+    // marcapiani
+    for (const yy of [7.4, 12.5]) f.box(T - 0.8, 0.28, 0.14, calda, 0, y + yy, 0.12);
+    // ---- l'oriel d'angolo sud-ovest: mensola rovesciata scolpita, blocco dei quadranti, due timpani gotici
+    const ox = -T / 2 + 0.2, oz = -0.4, O = 3.1;                                                   // centro dell'oriel (spigolo SO) e lato
+    const mens = new THREE.CylinderGeometry(O * 0.74, 0.9, 1.9, 4, 1).rotateY(Math.PI / 4);
+    f.add(mens, calda, ox, y + 15.4 + 0.95, oz);
+    for (const [dx, dz] of [[0, O / 2 - 0.3], [-(O / 2 - 0.3), 0]]) f.add(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 10).rotateX(Math.PI / 2).rotateY(dx ? Math.PI / 2 : 0), crema, ox + dx - (dx ? 0.2 : 0), y + 16.4, oz + dz + (dz ? 0.2 : 0));
+    const yo = y + 17.3;
+    f.box(O, 4.0, O, crema, ox, yo, oz);
+    f.box(O + 0.3, 0.3, O + 0.3, calda, ox, yo, oz);                                               // piattabanda sotto
+    f.box(O + 0.3, 0.3, O + 0.3, calda, ox, yo + 3.7, oz);                                         // cornice sopra
+    // quadranti: uno verso sud, uno verso ovest
+    const quad = (fr, xc, zf) => {
+      fr.add(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 24).rotateX(Math.PI / 2), calda, xc, yo + 1.95, zf);
+      fr.add(new THREE.CylinderGeometry(0.88, 0.88, 0.12, 24).rotateX(Math.PI / 2), quadrante, xc, yo + 1.95, zf + 0.1);
+      for (let k = 0; k < 12; k++) { const t = (k * TAU) / 12; fr.box(0.07, 0.17, 0.05, scuro, xc + Math.sin(t) * 0.72, yo + 1.95 + Math.cos(t) * 0.72 - 0.085, zf + 0.17); }
+      fr.box(0.07, 0.55, 0.05, scuro, xc, yo + 1.95, zf + 0.19);                                   // lancetta dei minuti (ore romane, quadrante blu scuro dei numeri)
+      fr.box(0.4, 0.07, 0.05, blu, xc + 0.16, yo + 1.95 - 0.035, zf + 0.19);                       // lancetta delle ore
+    };
+    quad(f, ox, oz + O / 2 + 0.1);                                                                 // sud
+    const wf = this.frame({ M: [M[0] - n[0] * (-oz) - a[0] * (-ox), M[1] - n[1] * (-oz) - a[1] * (-ox)], n: [-a[0], -a[1]] }, tb);
+    quad(wf, 0, O / 2 + 0.1 + 0);                                                                   // ovest (stesso centro, ruotato)
+    // timpani gotici sopra i quadranti: due cuspidi a pianta triangolare con le crocette
+    for (const [fr, xc, zf] of [[f, ox, oz + O / 2], [wf, 0, O / 2]]) {
+      const sh = new THREE.Shape();
+      sh.moveTo(-O / 2, 0); sh.lineTo(O / 2, 0); sh.lineTo(0, 2.4); sh.closePath();
+      fr.add(new THREE.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: false }), calda, xc, yo + 4.0, zf - 0.1);
+      fr.add(new THREE.ExtrudeGeometry((() => { const q = new THREE.Shape(); q.moveTo(-O / 2 + 0.5, 0); q.lineTo(O / 2 - 0.5, 0); q.lineTo(0, 1.6); q.closePath(); return q; })(), { depth: 0.1, bevelEnabled: false }), crema, xc, yo + 4.05, zf + 0.15);
+      for (const sx of [-1, 1]) for (let k = 0; k < 4; k++) fr.box(0.14, 0.14, 0.14, calda, xc + sx * (O / 2 - 0.25 - k * 0.32), yo + 4.1 + k * 0.5, zf + 0.1);
+      fr.box(0.1, 0.5, 0.1, calda, xc, yo + 6.3, zf);
+    }
+    // ---- la sommità: timpano triangolare sul lato sud con le crocette, due pinnacoli agli spigoli, lanterna campanaria con la croce
+    const yc = y + H;
+    f.box(T + 0.5, 0.35, D + 0.5, calda, 0, yc, -D / 2);                                           // cornice
+    const sh2 = new THREE.Shape();
+    sh2.moveTo(-T / 2 + 0.55, 0); sh2.lineTo(T / 2 - 0.55, 0); sh2.lineTo(0, 3.6); sh2.closePath();
+    f.add(new THREE.ExtrudeGeometry(sh2, { depth: 0.35, bevelEnabled: false }), rosa, 0, yc + 0.35, -0.05);
+    for (const sx of [-1, 1]) for (let k = 0; k < 6; k++) f.box(0.16, 0.2, 0.2, crema, sx * (T / 2 - 0.65 - k * 0.38), yc + 0.55 + k * 0.52, 0.18);   // crocette lungo gli spioventi
+    for (const sx of [-1, 1]) {                                                                    // pinnacoli ottagonali con la cuspide
+      f.add(new THREE.CylinderGeometry(0.34, 0.4, 3.0, 8), calda, sx * (T / 2 - 0.4), yc + 0.35 + 1.5, -0.4);
+      f.add(new THREE.ConeGeometry(0.46, 1.8, 8), tetto, sx * (T / 2 - 0.4), yc + 0.35 + 3.9, -0.4);
+      f.box(0.1, 0.5, 0.1, ferro, sx * (T / 2 - 0.4), yc + 0.35 + 4.8, -0.4);
+    }
+    // lanterna campanaria: due lancette aperte, cornice, guglia e croce
+    f.box(1.6, 2.6, 1.6, calda, 0, yc + 0.35, -D / 2);
+    for (const sx of [-1, 1]) f.box(0.3, 1.5, 0.08, scuro, sx * 0.3, yc + 0.85, -D / 2 + 0.78);
+    f.add(new THREE.ConeGeometry(1.15, 3.3, 4).rotateY(Math.PI / 4), tetto, 0, yc + 0.35 + 2.6 + 1.65, -D / 2);
+    f.box(0.08, 1.4, 0.08, ferro, 0, yc + 0.35 + 2.6 + 3.3, -D / 2);
+    f.box(0.55, 0.08, 0.08, ferro, 0, yc + 0.35 + 2.6 + 4.2, -D / 2);
+    this.keepOut.push({ M, n, half: T / 2 + 0.5, top: yc + 9 });
   },
 
   /** Punto del lato `w` (da wallNear) più vicino a `pt`: il centro di una facciata che occupa solo un tratto del lato. */
