@@ -4,6 +4,7 @@
 //        con --ancora px,py=E,N (ripetibile, almeno 2; facoltativa la quota: px,py=E,N,Z) la camera non è la posizione del pano ma quella
 //        ricavata dai punti noti: stampa posizione vera, distanza dal muro e scarto in pixel di ogni ancora (--stima-f e --stima-occhio
 //        ricavano anche focale e altezza dell'occhio, con ≥3 ancore); --sv serve comunque per heading, pitch e punto di partenza
+//        con --cam E,N[,occhio,focale] la camera è data (ricavata da un altro scatto dello stesso pano), senza ancore
 //   node tools/facciata.mjs raddrizza FOTO out.png --angoli x,y,x,y,x,y,x,y --misure L,H [--sopra 0]  foto propria: angoli
 //        alto-sx, alto-dx, basso-dx, basso-sx della facciata, larghezza e altezza in metri
 //   node tools/facciata.mjs aggiungi riga.js [out.png]   inserisce la riga in PROSPETTI; i colori '@x,y' si leggono dall'immagine
@@ -63,6 +64,8 @@ if (cmd === 'lati') {
   const H = misure ? misure[1] : (opt('--alto')?.[0] ?? 15);
   const sopra = opt('--sopra')?.[0] ?? 0;   // quota del bordo basso della foto propria sopra la strada
   let camera = null;   // camera ricavata dalle ancore (al posto del pano)
+  const camDiretta = opt('--cam');   // --cam E,N[,occhio,focale]: camera già nota (stesso pano di uno scatto con ancore)
+  if (camDiretta && sv) { const [w, hh] = dimensioni(foto); camera = { e: camDiretta[0], n: camDiretta[1], occhio: camDiretta[2] ?? 2.5, f: camDiretta[3] ?? hh / 2, h: sv[2], p: sv[3], w, hh }; console.log(`camera data: E ${camera.e} N ${camera.n} occhio ${camera.occhio} focale ${camera.f.toFixed(0)}`); }
   const ancore = ancoreArg();
   if (ancore.length) {
     if (!sv) throw new Error('--ancora vuole anche --sv LAT,LON,H,P (heading e pitch, posizione di partenza)');

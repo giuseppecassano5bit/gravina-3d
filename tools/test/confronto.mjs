@@ -15,6 +15,7 @@
  *   --occhio M     altezza della camera sopra la strada (default 2,5: l'auto di Google)
  *   --scala K      riduce il risultato (0,55 per esplorare; 1 per misurare)
  *   --ancora px,py=E,N[,Z]   ripetibile: segna sulla foto il pixel e sul diorama dove cade lo stesso punto reale (controllo della camera)
+ *   --giorno      luce neutra di giorno al posto della golden hour, per confrontare i colori (approssimata: sole alto e bianco)
  *   --griglia      linee di fuga ogni 100 px sopra entrambe le immagini, per confrontare gli assi
  * Uscita: shots/confronto-<nome>.png. Il diorama è di sera (golden hour), la foto di giorno: i colori si leggono dal materiale,
  * non dalla luce; contano numero di aperture, assi, altezze dei piani, balconi.
@@ -39,7 +40,7 @@ const fovV = (2 * Math.atan(H / 2 / f) * 180) / Math.PI;
 const k = Number(val('--scala') ?? 1);
 const nome = val('--nome') ?? path.basename(foto).replace(/\.\w+$/, '');
 const ancore = argv.flatMap((v, i) => (v === '--ancora' ? [leggiAncora(argv[i + 1])] : []));
-const griglia = argv.includes('--griglia');
+const griglia = argv.includes('--griglia'), giorno = argv.includes('--giorno');
 const cam = { e, n, occhio, h, p, f, w: W, hh: H };
 
 console.log(`foto ${W}×${H}; camera E ${e.toFixed(2)} N ${n.toFixed(2)} occhio ${occhio} m, heading ${h}°, pitch ${p}°, fov verticale ${fovV.toFixed(1)}° (focale ${f.toFixed(0)} px)`);
@@ -53,7 +54,7 @@ await page.evaluate(() => {
   const d = document.querySelector('.debug'); if (d) d.hidden = true;
 });
 await page.setViewportSize({ width: W, height: H });   // il resize del diorama rimette il suo fov: lo si imposta dopo
-const { quota, vere } = await page.evaluate(({ e, n, h, p, occhio, fovV, ancore }) => {
+const { quota, vere } = await page.evaluate(({ e, n, h, p, occhio, fovV, ancore, giorno }) => {
   const g = window.gravina, rad = Math.PI / 180, T = g.THREE;
   g.rig.mode = 'free';
   g.rig.setFrame(0, 0, true);
@@ -69,11 +70,16 @@ const { quota, vere } = await page.evaluate(({ e, n, h, p, occhio, fovV, ancore 
   g.camera.up.set(0, 1, 0);
   g.camera.lookAt(g.camera.position.clone().add(dir));
   g.advance(0.05);
+  if (giorno) g.scene.traverse((o) => {
+    if (o.isDirectionalLight) { o.color.set('#fff6e6'); o.intensity = 3.0; o.position.set(o.target.position.x + 40, o.target.position.y + 70, o.target.position.z + 55); }
+    else if (o.isHemisphereLight) { o.color.set('#d6e6ff'); o.groundColor.set('#9a9080'); o.intensity = 1.0; }
+  });
+  if (giorno && g.scene.fog) g.scene.fog.color.set('#cfe0f0');
   g.camera.updateMatrixWorld(true);
   // dove cadono le ancore con la camera VERA di three.js (non con la mia formula): controlla heading, pitch e fov del diorama
   const vere = ancore.map((a) => { const v = new T.Vector3(a.E, g.Terrain.heightAt(a.E, a.N) + a.Z, -a.N).project(g.camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; });
   return { quota: y - occhio, vere };
-}, { e, n, h, p, occhio, fovV, ancore });
+}, { e, n, h, p, occhio, fovV, ancore, giorno });
 console.log(`quota del terreno sotto la camera: ${quota.toFixed(2)} m`);
 await page.waitForTimeout(1500);
 const dio = await page.screenshot();

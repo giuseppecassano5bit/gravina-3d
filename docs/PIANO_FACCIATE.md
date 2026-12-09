@@ -54,7 +54,7 @@ Per **ogni** palazzo, prima del commit:
 
 ## Ordine di lavoro (una voce = una sessione)
 
-1. **Viale Orsini ovest, e 211–255** (palazzo 45–53 con portone e balconi, poi 55, poi 57 con la cancellata). Serve per mettere a punto il metodo e il `confronto.mjs`.
+1. ~~**Viale Orsini ovest, e 211–255**~~ (fatto l'11/12/2026: vedi DA_FARE) (palazzo 45–53 con portone e balconi, poi 55, poi 57 con la cancellata). Serve per mettere a punto il metodo e il `confronto.mjs`.
 2. **Viale Orsini, tratto della chiesa e del palazzo rosa, e 255–283** (portale ogivale e fianchi della torre, 61–65). Dettaglio della base della torre da foto a distanza.
 3. **Viale Orsini, e 289–326** (fronti moderni e casa gialla: 69–73, 79–81).
 4. **Viale Orsini, e 330–394** (91, 97, 103 e il resto fino a Via Libertà est).
