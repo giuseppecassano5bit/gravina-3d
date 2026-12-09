@@ -95,6 +95,12 @@ Il mezzo avanza da solo. Se non scegli, agli incroci prosegue sulla via più dri
 Il menu di pausa compare solo a mezzo fermo; se cambi app o scheda il viaggio va in pausa da
 solo. Il browser ricorda l'ultimo mezzo scelto.
 
+### A piedi in libertà
+
+Durante la visita, **A piedi** (tasto **F**) fa scendere dal mezzo: ci si muove con **WASD** o le frecce (**Shift** di corsa), si guarda
+trascinando, la rotella avvicina i dettagli e **T** passa dalla prima alla terza persona. Sul telefono: levetta per camminare, un dito
+per guardare, due per avvicinare.
+
 ### I mezzi
 
 Dal blocco M3 le auto sono **realistiche nello stile**: carrozzeria per sezioni con i passaruota,

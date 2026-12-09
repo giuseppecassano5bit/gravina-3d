@@ -2,6 +2,9 @@
 
 ## Vincoli non negoziabili
 
+- **A piedi in libertà** (richiesta del committente del 09/12/2026): è un'eccezione a «solo vie reali» che vale solo per il
+  visitatore a piedi (`Passeggiata`): va dove vuole, ma non attraversa le case né salta muraglioni e dirupo. Mezzi e giro invariati.
+
 - Output finale: **un unico file HTML** copiabile, con CSS e JS inclusi (Three.js da CDN).
   Eccezione (approvata il 28/09/2026): `og-image.jpg` e `sitemap.xml` servono solo a social e
   motori di ricerca; il diorama funziona anche senza. Niente `robots.txt`: in `/gravina-3d/` i motori non lo leggono.

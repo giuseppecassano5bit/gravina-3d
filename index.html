@@ -598,6 +598,13 @@
   .view-btn { position: absolute; top: calc(var(--gutter) + 176px + 30px + 280px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right)); }
   .view-btn[hidden], .hud.is-paused .view-btn { display: none; }
   .hud.is-balloon .follow-btn { top: calc(var(--gutter) + 176px + 30px + 336px + var(--safe-top)); }
+  /* A piedi in libertà: il pulsante in basso a sinistra, la levetta sul telefono */
+  .walk-btn { position: absolute; left: calc(var(--gutter) + var(--safe-left)); bottom: calc(var(--gutter) + var(--safe-bottom)); width: auto !important; padding: 0 1rem !important; gap: 0.45rem; }
+  .walk-btn span { display: inline !important; }
+  .walk-btn[hidden], .hud.is-paused .walk-btn, .stick[hidden], .hud.is-paused .stick { display: none; }
+  .stick { position: absolute; left: calc(var(--gutter) + var(--safe-left)); bottom: calc(var(--gutter) + var(--safe-bottom) + 60px); width: 116px; height: 116px; border-radius: 50%; background: rgba(26, 31, 46, 0.35); border: 2px solid rgba(255, 248, 232, 0.55); touch-action: none; pointer-events: auto; }
+  .stick i { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: rgba(255, 248, 232, 0.9); }
+  .hud.is-walk .boost-btn { display: none; }
 
   /* Blocco N8: banner del Giro guidato dei monumenti e toast */
   .tour-hud {
@@ -828,6 +835,8 @@
     .sign { padding: 0.4rem 0.75rem 0.45rem 0.6rem; }
     .touch-arrow { display: none !important; }   /* in orizzontale bastano i cartelli */
     .boost-btn { right: auto; left: calc(var(--gutter) + var(--safe-left)); bottom: calc(var(--gutter) + var(--safe-bottom)); }
+    .hud:not(.is-walk) .walk-btn { bottom: calc(var(--gutter) + var(--safe-bottom) + 86px); }
+    .stick { width: 100px; height: 100px; }
     .pause__sheet { width: min(400px, 58vw); }
   }
 
@@ -1040,6 +1049,16 @@
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3c-2.9 0-5 2-5 4.6 0 2 1.5 3.6 3.6 4.9h2.8C11.5 9.5 13 7.9 13 5.9c0-2.6-2.1-4.6-5-4.6zM6.4 12h3.2l-.3 1H6.7zM6.6 13.6h2.8v1.6H6.6z" fill="currentColor"/></svg>
     <span id="btn-view-label">Vista dalla cesta</span>
   </button>
+
+  <button class="pill walk-btn" id="btn-walk" type="button" hidden aria-keyshortcuts="F" title="A piedi in libertà (tasto F)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="9" cy="2.6" r="1.7" fill="currentColor"/><path d="M8.6 5 6.8 9.4 9.6 11l.2 4M8.6 5.2 11.4 8l2 .6M6.8 9.4 5 14.6M8.4 5.4 5.4 6.8 4.6 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="btn-walk-label">A piedi</span>
+  </button>
+  <button class="pill view-btn" id="btn-walk-view" type="button" hidden aria-keyshortcuts="T" title="Cambia vista (tasto T)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>
+    <span id="btn-walk-view-label">Terza persona</span>
+  </button>
+  <div class="stick" id="stick" hidden aria-label="Levetta per camminare"><i></i></div>
 
   <button class="btn-primary bench-btn" id="btn-bench" type="button" hidden>
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9.5h11M4 9.5V13M12 9.5V13M3.2 9.5l.8-3.5h8l.8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -16638,6 +16657,101 @@ class OspreyFlight {
  *    L'inquadratura può essere spostata (view offset) per restare nella
  *    parte di schermo non coperta dai pannelli.
  * ═══════════════════════════════════════════════════════════════════════ */
+/**
+ * A PIEDI IN LIBERTÀ (richiesta del committente del 09/12/2026): il visitatore guida la figurina dove
+ * vuole, in prima o in terza persona, per guardare i dettagli da vicino. Non segue le vie: si ferma
+ * contro le case e davanti ai salti di quota; sulle vie (e sul ponte) cammina alla quota della strada.
+ */
+class Passeggiata {
+  constructor(network) {
+    this.net = network;
+    this.position = new THREE.Vector3();
+    this.forward = new THREE.Vector3(0, 0, 1);
+    this.yaw = 0; this.pitch = 0; this.fov = 70; this.speed = 0;
+    this.view = 'prima';
+    this.title = 'A piedi';
+    this.keys = new Set();
+    this.stick = { x: 0, y: 0 };
+  }
+
+  /** La via sotto i piedi in (e, n): { edge, d, y } o null. */
+  road(e, n) {
+    const c = this.net.closestSample(e, n, (x) => x.turn);
+    if (!c || c.d > 14) return null;
+    const S = c.edge.samples;
+    let best = null;
+    for (let i = Math.max(0, c.i - 1); i < Math.min(c.edge.count - 1, c.i + 1); i++) {
+      const a = i * 3, b = a + 3, dx = S[b] - S[a], dn = S[a + 2] - S[b + 2];
+      const t = clamp(((e - S[a]) * dx + (n + S[a + 2]) * dn) / (dx * dx + dn * dn || 1), 0, 1);
+      const d = Math.hypot(e - S[a] - dx * t, n + S[a + 2] - dn * t);
+      if (!best || d < best.d) best = { edge: c.edge, d, y: lerp(S[a + 1], S[b + 1], t) };
+    }
+    return best;
+  }
+
+  groundAt(e, n) {
+    const r = this.road(e, n);
+    return r && r.d < r.edge.width / 2 + 0.4 ? r.y + CONFIG.road.lift : Terrain.heightAt(e, n);
+  }
+
+  /** Dentro una casa (con 40 cm di corpo)? Sulla via si passa sempre: androni e archi. */
+  blocked(e, n) {
+    const r = this.road(e, n);
+    if (r && r.d < r.edge.width / 2 - 0.3) return false;
+    const R = 0.4;
+    return [[0, 0], [R, 0], [-R, 0], [0, R], [0, -R]].some(([de, dn]) => Buildings.occupied(e + de, n + dn));
+  }
+
+  place(e, n, yaw = this.yaw) {
+    this.position.set(e, this.groundAt(e, n), -n);
+    this.yaw = yaw; this.pitch = 0; this.speed = 0;
+    this.keys.clear();
+    this.stick.x = this.stick.y = 0;
+    this.#aim();
+  }
+
+  look(dx, dy) {
+    const k = 0.0042 * (this.fov / 70);
+    this.yaw += dx * k;
+    this.pitch = clamp(this.pitch + dy * k, -1.2, 1.35);
+    this.#aim();
+  }
+
+  /** Cannocchiale: rotella o due dita, per avvicinare un dettaglio. */
+  zoom(f) { this.fov = clamp(this.fov * f, 22, 78); }
+
+  #aim() { this.forward.set(Math.sin(this.yaw), 0, Math.cos(this.yaw)); }
+
+  update(dt) {
+    const K = this.keys, has = (...k) => k.some((x) => K.has(x)), P = this.position;
+    this.yaw += ((has('arrowleft') ? 1 : 0) - (has('arrowright') ? 1 : 0)) * 1.9 * dt;
+    this.#aim();
+    let f = (has('w', 'arrowup') ? 1 : 0) - (has('s', 'arrowdown') ? 1 : 0) - this.stick.y;
+    let r = (has('d') ? 1 : 0) - (has('a') ? 1 : 0) + this.stick.x;
+    const len = Math.hypot(f, r);
+    if (len > 1) { f /= len; r /= len; }
+    const run = has('shift') || Math.hypot(this.stick.x, this.stick.y) > 0.97;
+    const v = Math.min(1, len) * (run ? 7 : 2.6);
+    const ds = v * dt;
+    this.speed = 0;
+    if (ds < 1e-4) return;
+    const de = (this.forward.x * f - this.forward.z * r) / (len > 0 ? Math.min(1, len) : 1) * ds;
+    const dn = -(this.forward.z * f + this.forward.x * r) / (len > 0 ? Math.min(1, len) : 1) * ds;
+    const e = P.x, n = -P.z, stuck = this.blocked(e, n);
+    // contro un muro si scivola lungo il lato libero
+    for (const [me, mn] of [[de, dn], [de, 0], [0, dn]]) {
+      const l = Math.hypot(me, mn);
+      if (l < 1e-4) continue;
+      if (!stuck && this.blocked(e + me, n + mn)) continue;
+      const y = this.groundAt(e + me, n + mn);
+      if (Math.abs(y - P.y) > Math.max(0.55, l * 1.6)) continue;     // muraglioni e dirupo
+      P.set(e + me, y, -(n + mn));
+      this.speed = l / dt;
+      break;
+    }
+  }
+}
+
 class CameraRig {
   constructor(camera) {
     this.camera = camera;
@@ -17024,6 +17138,20 @@ class CameraRig {
     return Math.min(need, this.maxLift ?? CONFIG.camera.maxLift);
   }
 
+  /** A piedi in libertà: gli occhi a 1,65 m; in terza persona alle spalle, senza entrare nei muri. */
+  #walkPose(w) {
+    const p = w.position, cp = Math.cos(w.pitch), sp = Math.sin(w.pitch);
+    if (w.view === 'prima') {
+      this._wantPos.set(p.x, p.y + 1.65, p.z);
+      this._wantTarget.set(p.x + w.forward.x * cp * 10, p.y + 1.65 + sp * 10, p.z + w.forward.z * cp * 10);
+      return;
+    }
+    let back = 0.4;
+    while (back < 4.4 && !w.blocked(p.x - w.forward.x * (back + 0.4), -(p.z - w.forward.z * (back + 0.4)))) back += 0.4;
+    this._wantPos.set(p.x - w.forward.x * back, Math.max(p.y + 2.3 - sp * back, Terrain.heightAt(p.x - w.forward.x * back, -(p.z - w.forward.z * back)) + 0.4), p.z - w.forward.z * back);
+    this._wantTarget.set(p.x + w.forward.x * 2, p.y + 1.5 + sp * (back + 2), p.z + w.forward.z * 2);
+  }
+
   #heliPose(dt, heli) {
     const p = heli.position;
     this.t += dt;
@@ -17054,8 +17182,9 @@ class CameraRig {
       else if (this.mode === 'aerial') this.#aerialPose(dt, driver);
       else if (this.mode === 'balloon' || this.mode === 'balloonShow') this.#balloonPose(dt, driver);
       else if (this.mode === 'heli' || this.mode === 'heliShow') this.#heliPose(dt, driver);
+      else if (this.mode === 'walk') this.#walkPose(driver);
       else this.#chasePose(dt, driver);
-      if (this.pending || (this.mode === 'balloon' && this.view === 'in')) {
+      if (this.pending || this.mode === 'walk' || (this.mode === 'balloon' && this.view === 'in')) {
         this.pos.copy(this._wantPos);
         this.target.copy(this._wantTarget);
         this.pending = false;
@@ -17068,7 +17197,7 @@ class CameraRig {
         this.target.lerp(this._wantTarget, damp(2.6, dt));
       }
       const ground = Terrain.heightAt(this.pos.x, -this.pos.z);
-      if (this.pos.y < ground + 2) this.pos.y = ground + 2;
+      if (this.mode !== 'walk' && this.pos.y < ground + 2) this.pos.y = ground + 2;
       this.camera.position.copy(this.pos);
       this.camera.lookAt(this.target);
     }
@@ -19352,6 +19481,7 @@ async function main() {
   const heli = new OspreyFlight(events);
   heli.place(-680, 720, 52);
   const rig = new CameraRig(camera);
+  const walk = new Passeggiata(network);
   const minimap = new MiniMap(document.getElementById('minimap'), network);
   const pauseMap = new PauseMap(ui.el.bigmap, minimap, landmarks);
 
@@ -19534,8 +19664,27 @@ async function main() {
     Walker.mesh.visible = false;
   };
 
+  /** A piedi in libertà: la figurina si vede solo in terza persona; il mezzo resta dov'era. */
+  const poseWalk = (dt) => {
+    const W = Walker.mesh, third = walk.view === 'terza' && phase !== 'pause';
+    W.visible = walk.view === 'terza' || phase === 'pause';
+    W.position.copy(walk.position);
+    W.rotation.y = walk.yaw;
+    const foot = Walker.animate(dt, walk.speed);
+    if (foot && phase === 'drive') Passi.step({ run: foot.run, soft: forestAmount(walk.position.x, -walk.position.z) > 0.3 });
+    const near = third ? 0.5 : 0.25, fov = phase === 'drive' ? walk.fov : CONFIG.camera.fov;
+    if (camera.near !== near || camera.fov !== fov) { camera.near = near; camera.fov = fov; camera.updateProjectionMatrix(); }
+  };
+
   /** Targa: la via (in auto e a piedi), la quota in mongolfiera o i parametri di volo dell'Osprey. */
   const showPlate = () => {
+    if (mode === 'walk') {
+      const p = walk.position, r = walk.road(p.x, -p.z), where = districtAt(p.x, -p.z);
+      ui.el.street.textContent = r && r.d < r.edge.width / 2 + 5 ? r.edge.name : where;
+      ui.el.dest.textContent = `${where} · a piedi, in libertà`;
+      ui.el.plate?.classList.add('is-walking');
+      return;
+    }
     if (mode === 'balloon') {
       const p = flight.position;
       ui.el.street.textContent = 'In mongolfiera';
@@ -19560,8 +19709,59 @@ async function main() {
    * e Osprey si posizionano su Botromagno; tornando a un'auto, si riparte dalla via più vicina.
    */
   let mode = 'car', lastCar = VEHICLES[0].id;
-  const subject = () => (mode === 'balloon' ? flight : mode === 'osprey' ? heli : driver);
+  const subject = () => (mode === 'balloon' ? flight : mode === 'osprey' ? heli : mode === 'walk' ? walk : driver);
+  /** Chiude la passeggiata (camera e figurina com'erano in auto). */
+  const leaveWalk = () => {
+    if (mode !== 'walk') return;
+    mode = 'car';
+    walk.keys.clear();
+    walk.stick.x = walk.stick.y = 0;
+    Walker.mesh.visible = false;
+    camera.near = 0.5;
+    camera.fov = innerWidth < innerHeight ? CONFIG.camera.fovPortrait : CONFIG.camera.fov;
+    camera.updateProjectionMatrix();
+    walkUi();
+  };
+  const walkUi = () => {
+    const on = mode === 'walk';
+    ui.el.hud.classList.toggle('is-walk', on);
+    document.getElementById('btn-walk-view').hidden = !on;
+    document.getElementById('btn-walk-view-label').textContent = walk.view === 'prima' ? 'Terza persona' : 'Prima persona';
+    document.getElementById('btn-walk-label').textContent = on ? 'Torna al mezzo' : 'A piedi';
+    document.getElementById('stick').hidden = !(on && ui.isTouch);
+  };
+  const toggleWalk = () => {
+    if (phase !== 'drive' || busy) return;
+    if (mode === 'car') {
+      if (driver.tour?.active) driver.stopTour();
+      const f = driver.forward, from = driver.onFoot ? Walker.mesh.position : driver.position;
+      // si scende dal lato destro del mezzo, se lì non c'è un muro
+      const e = from.x - f.z * 1.7, n = -(from.z + f.x * 1.7);
+      mode = 'walk';
+      if (driver.onFoot || walk.blocked(e, n)) walk.place(from.x, -from.z, driver.yaw); else walk.place(e, n, driver.yaw);
+      ui.closeDecision();
+      ui.el.btnBench.hidden = true;
+      rig.mode = 'walk';
+      rig.pending = true;
+      walkUi();
+    } else if (mode === 'walk') {
+      const c = car.root.position, r = network.nearest(c.x, -c.z, [driver.forward.x, -driver.forward.z]);
+      leaveWalk();
+      place(r);
+      driver.start();
+      rig.snap(driver);
+      poseCar(0);
+    } else return;
+    showPlate();
+  };
+  const toggleWalkView = () => {
+    if (mode !== 'walk') return;
+    walk.view = walk.view === 'prima' ? 'terza' : 'prima';
+    walkUi();
+  };
+
   const useVehicle = (id) => {
+    leaveWalk();
     const spec = VEHICLES.find((v) => v.id === id) ?? VEHICLES[0];
     const was = mode;
     if (car) scene.remove(car.root);
@@ -19661,6 +19861,8 @@ async function main() {
     } else if (mode === 'osprey') {
       heli.start();
       if (rig.mode !== 'heli') rig.heli();
+    } else if (mode === 'walk') {
+      rig.mode = 'walk';
     } else {
       driver.start();
       if (rig.mode !== 'drive') rig.startDrive(driver);
@@ -19740,6 +19942,25 @@ async function main() {
       useVehicle(lastCar);
     }
     if (!pick.lm && network.nearest(...pick.at).d >= 30) return;
+    if (mode === 'walk') {
+      // a piedi si arriva sulla via più vicina al luogo, rivolti verso di lui
+      const at = pick.lm?.via ?? pick.lm?.at ?? pick.at, r = network.nearest(...at), k = Math.min(Math.round(r.s / r.edge.step), r.edge.count - 1) * 3;
+      const e = r.edge.samples[k], n = -r.edge.samples[k + 2], to = pick.lm?.at ?? pick.at;
+      busy = true;
+      await ui.fade(() => {
+        Tiles.ensure(e, n, 420, areas);
+        walk.place(e, n, Math.hypot(to[0] - e, to[1] - n) > 1 ? Math.atan2(to[0] - e, -(to[1] - n)) : walk.yaw);
+        resume();
+        poseWalk(0);
+        rig.pending = true;
+        minimap.draw(walk);
+        showPlate();
+        rig.setFrame(0, 0, true);
+      });
+      busy = false;
+      if (pick.lm && pick.lm.card !== false) { shown.set(pick.lm.id, elapsed); ui.showCard(pick.lm); }
+      return;
+    }
     const spot = pick.lm?.id === 'ponte' ? startSpot() : pick.lm ? spotNear(pick.lm.via ?? pick.lm.at, 12) : spotNear(pick.at, 3);
     busy = true;
     await ui.fade(() => {
@@ -19799,9 +20020,9 @@ async function main() {
     Object.assign(p, { x: ev.clientX, y: ev.clientY });
     if (touches.size === 2) {
       const d = spread();
-      if (pinch > 0 && d > 0) rig.zoom(pinch / d);
+      if (pinch > 0 && d > 0) (mode === 'walk' ? walk : rig).zoom(pinch / d);
       pinch = d;
-    } else if ((travel += Math.abs(dx) + Math.abs(dy)) > 6) rig.drag(dx, dy);
+    } else if ((travel += Math.abs(dx) + Math.abs(dy)) > 6) { if (mode === 'walk' && phase === 'drive') walk.look(dx, dy); else rig.drag(dx, dy); }
   });
   const lift = (ev) => { touches.delete(ev.pointerId); pinch = 0; };
   canvas.addEventListener('pointerup', lift);
@@ -19809,9 +20030,28 @@ async function main() {
   canvas.addEventListener('wheel', (ev) => {
     if (phase === 'menu') return;
     ev.preventDefault();
-    rig.zoom(Math.exp(clamp(ev.deltaY, -120, 120) * 0.0015));
+    (mode === 'walk' && phase === 'drive' ? walk : rig).zoom(Math.exp(clamp(ev.deltaY, -120, 120) * 0.0015));
   }, { passive: false });
   ui.el.btnFollow.addEventListener('click', () => rig.follow());
+  document.getElementById('btn-walk').addEventListener('click', (ev) => { ev.currentTarget.blur(); toggleWalk(); });
+  document.getElementById('btn-walk-view').addEventListener('click', (ev) => { ev.currentTarget.blur(); toggleWalkView(); });
+  { // la levetta del telefono: spinta fino in fondo si corre
+    const stick = document.getElementById('stick'), knob = stick.firstElementChild;
+    let id = null;
+    const set = (x, y) => { walk.stick.x = x; walk.stick.y = y; knob.style.transform = `translate(${x * 34}px, ${y * 34}px)`; };
+    const move = (ev) => {
+      if (ev.pointerId !== id) return;
+      const b = stick.getBoundingClientRect(), R = b.width * 0.34;
+      const x = (ev.clientX - b.left - b.width / 2) / R, y = (ev.clientY - b.top - b.height / 2) / R, l = Math.max(1, Math.hypot(x, y));
+      set(x / l, y / l);
+    };
+    stick.addEventListener('pointerdown', (ev) => { ev.preventDefault(); id = ev.pointerId; stick.setPointerCapture?.(id); move(ev); });
+    stick.addEventListener('pointermove', move);
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) stick.addEventListener(t, () => { id = null; set(0, 0); });
+    stick.addEventListener('contextmenu', (ev) => ev.preventDefault());
+  }
+  addEventListener('keyup', (ev) => walk.keys.delete(ev.key.toLowerCase()));
+  addEventListener('blur', () => walk.keys.clear());
   // Blocco M3: in mongolfiera il pulsante passa dalla vista dalla cesta (prima persona) a quella esterna (terza)
   ui.el.btnView.addEventListener('click', () => {
     rig.toggleView();
@@ -20104,6 +20344,13 @@ async function main() {
       return;
     }
     if (phase !== 'drive' || onInput) return;           // blocco 4.4: sui cursori del volume le frecce li spostano
+    if (k === 'f' || k === 'F') { toggleWalk(); ev.preventDefault(); return; }
+    if (mode === 'walk') {
+      const key = k.toLowerCase();
+      if (key === 't') toggleWalkView();
+      else if (['w', 'a', 's', 'd', 'shift', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) { walk.keys.add(key); ev.preventDefault(); }
+      return;
+    }
     if (mode === 'osprey') {
       if (k === 'ArrowLeft' || k === 'a' || k === 'A') { heli.input.turn = 1; ev.preventDefault(); }
       else if (k === 'ArrowRight' || k === 'd' || k === 'D') { heli.input.turn = -1; ev.preventDefault(); }
@@ -20192,6 +20439,7 @@ async function main() {
     const S = subject();
     if (mode === 'balloon') { flight.update(dt, elapsed); poseBalloon(dt); }
     else if (mode === 'osprey') { heli.update(dt, elapsed); poseOsprey(dt); }
+    else if (mode === 'walk') { if (phase === 'drive') walk.update(dt); poseWalk(dt); }
     else { driver.update(dt); poseCar(dt); }
     rig.update(dt, S);
     // in volo le ombre restano attorno al suolo sotto il velivolo (il riquadro delle ombre è di 180 m)
@@ -20200,6 +20448,8 @@ async function main() {
     minimap.draw(S);
     ui.tickDecision(driver);
     touchBoost?.();
+    const canWalk = phase === 'drive' && (mode === 'car' || mode === 'walk'), bw = document.getElementById('btn-walk');
+    if (bw.hidden === canWalk) bw.hidden = !canWalk;
     const heliTouch = document.getElementById('heli-touch');
     if (heliTouch) {
       const showHeli = ui.isTouch && mode === 'osprey' && phase === 'drive';
@@ -20207,7 +20457,7 @@ async function main() {
     }
     if (ui.el.btnFollow.hidden === rig.free) ui.el.btnFollow.hidden = !rig.free;
     ui.tickCard(dt);
-    if ((mode === 'balloon' || mode === 'osprey') && (plateTimer -= dt) <= 0) { plateTimer = 0.5; showPlate(); }
+    if ((mode === 'balloon' || mode === 'osprey' || mode === 'walk') && (plateTimer -= dt) <= 0) { plateTimer = 0.5; showPlate(); }
     if (landing > 0 && phase === 'drive' && !busy && (landing -= dt) <= 0) finishTour();
     // In panchina (blocco M2): dopo qualche secondo con la scheda, il pulsante per tornare al mezzo
     if (driver.sitting && phase === 'drive' && (sitTimer += dt) > 5 && ui.el.btnBench.hidden) ui.el.btnBench.hidden = false;
@@ -20232,9 +20482,9 @@ async function main() {
     forestFog += (smoothstep(0.3, 0.8, forestIn) - forestFog) * damp(0.6, dt);
     scene.fog.near = lerp(CONFIG.city.fogNear, 70, forestFog);
     scene.fog.far = lerp(CONFIG.city.fogFar, 640, forestFog);
-    ForestSound.update(dt, { inside: forestIn, tetro: meninniIn, onFoot: mode === 'car' && driver.onFoot, speed: S.speed, paused: phase === 'pause' });
+    ForestSound.update(dt, { inside: forestIn, tetro: meninniIn, onFoot: mode === 'walk' || (mode === 'car' && driver.onFoot), speed: S.speed, paused: phase === 'pause' });
     Radio.duck(1 - 0.65 * ForestSound.level);
-    EngineAudio.update(driver.speed, driver.top, driver.boost > 0.3 ? 1 : 0, phase === 'pause', mode === 'balloon' || mode === 'osprey' || driver.onFoot || driver.sitting);
+    EngineAudio.update(driver.speed, driver.top, driver.boost > 0.3 ? 1 : 0, phase === 'pause', mode === 'balloon' || mode === 'osprey' || mode === 'walk' || driver.onFoot || driver.sitting);
   };
   let forestTimer = 0, forestIn = 0, forestFog = 0, meninniIn = 0;
 
@@ -20244,7 +20494,7 @@ async function main() {
     debugEl = Object.assign(document.createElement('div'), { className: 'debug' });
     document.body.append(debugEl);
     window.gravina = {
-      THREE, CONFIG, scene, camera, renderer, network, driver, rig, Terrain, Ravine, Relief, Guida, Tiles, TileBuilder, MeshFit, Botromagno, Stadio, Sottopassi, Buildings, Details, Scenery, DATA, GEO, Plane, problems, landmarks,
+      THREE, CONFIG, scene, camera, renderer, network, driver, walk, toggleWalk, rig, Terrain, Ravine, Relief, Guida, Tiles, TileBuilder, MeshFit, Botromagno, Stadio, Sottopassi, Buildings, Details, Scenery, DATA, GEO, Plane, problems, landmarks,
       FACCIATE, SCUOLE, Meninni, Corvi, Villette, Gola, GOLA, Capotenda, Scacchi, Sportland,
       takePostcard, TOUR_STOPS,
       startTour: (idx = 0) => driver.startTour(TOUR_STOPS, idx),

@@ -1,3 +1,20 @@
+**09/12/2026 · `lavoro-mappa`: a piedi in libertà e ordine nuovo delle facciate (richieste del committente).**
+Fatto: pulsante «A piedi» (tasto F), prima o terza persona (T), WASD/frecce, Shift di corsa, trascinare per guardare, rotella o due
+dita per avvicinare; sul telefono la levetta. Classe `Passeggiata`; prova `node tools/test/passeggiata.mjs [mobile]`.
+**Ordine delle facciate** (non più per quartieri: prima ciò che si vede di più, ogni casa completa):
+1. Piazza Benedetto XIII e Cattedrale (il palazzo rosso è fatto: restano gli altri lati);
+2. Via Matteotti, con Piazza Notar Domenico (Purgatorio) e Piazza della Repubblica (Orsini);
+3. Via Vittorio Veneto e Via Ingannamorte (la strada verso il ponte);
+4. Via Marconi, Via Meucci, Via Borgo, Piazza Pellicciari;
+5. Via Libertà, Via Fighera, Via Santa Cecilia (teatro Mastrogiacomo, Caduti, Villa);
+6. Calata Grotte San Michele, Calata e Gradoni San Giovanni Battista;
+7. Via Fontana la Stella e Via giudice Montea (ponte e Piaggio);
+8. tutto il resto.
+Ricavato dal percorso del giro dei monumenti (prime 10 tappe) e dai luoghi con scheda.
+**Rimandato per decisione del committente**: le prestazioni (PC 521 000 triangoli contro 400 000, telefono 344 000 contro 250 000,
+60 fps): si alleggerisce a lavoro finito.
+**Da correggere**: nella simulazione il giro guidato non va oltre la tappa 10 (panchina della Villa Comunale, poi non raggiunge il Centrone).
+
 **`lavoro-mappa`, facciate da Street View (08/12/2026 notte).** Palazzo rosso, porta laterale del Purgatorio, Via Abbrazzo D'Ales, Via Lelio
 Orsini, Via Museo fino a e ≈ 157. Restano: loggia ad archi, Via D'Ales nord-est, Via Museo est, lato sud di Piazza Benedetto XIII; poi San
 Michele delle Grotte e Piazza Pellicciari (`riferimenti/PROMPT_STAFFETTA_EARTH.md`).

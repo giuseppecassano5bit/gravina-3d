@@ -782,6 +782,12 @@ controlla saturazione e motore dal vivo. Al minimo le frequenze di scoppio sono 
 
 ---
 
+### A piedi in libertà (09/12/2026)
+
+Per guardare i dettagli da vicino: occhi a 1,65 m (o terza persona con la figurina), 2,6 m/s, 7 di corsa, cannocchiale con la
+rotella. Sulla via la quota è quella della strada (anche sul ponte), altrove quella del terreno; contro i muri si scivola.
+Il mezzo resta dove lo si è lasciato; dalla pausa il teletrasporto porta a piedi.
+
 ## 8. Prestazioni
 
 Misure con `tools/test/prestazioni.mjs` (Mac M4, GPU vera, Chromium headless), nelle viste
