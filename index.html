@@ -10592,6 +10592,166 @@ const PROSPETTI = [
   // … il corpo del monastero dietro i due muri, col tetto
   { fonte: 'SV 23 Piazza Benedetto XIII, mag 2025', a: [-1.4, -17.3], b: [-17.9, -19.25], da: 6, alto: 14.2, muro: '#cbbb98', corpo: [8.5, '#b09a7c'] },
   { fonte: 'SV 19 Piazza Benedetto XIII, mag 2025', a: [-17.9, -19.25], b: [-27.4, -20.35], da: 6, alto: 15.6, muro: '#c6b999', corpo: [8.5, '#a8977a'] },
+  // Viale Orsini, lato nord, primo palazzo da ovest (civici 45–53): SV 45, 47 e 51 Viale Orsini (mag 2025, pitch 25), un solo pano
+  // ogni 10 m. Piano terra alto (5,5 m): cantonale a lesena con spigolo smussato, botteghe ad arco con serranda (45, 47) e a vetri
+  // (51), grande portone ad arco ligneo con il sopraluce di ferro a raggiera, sopra le botteghe lunette inquadrate; marcapiano;
+  // ai due piani alti porte-finestre con balconi di ferro su grandi mensole. Misure dal raddrizzamento (±0,3 m); piano alto: non verificato
+  { fonte: 'SV 45, 47 e 51 Viale Orsini, mag 2025', a: [211.1, -104.7], b: [234.2, -94.2], muro: '#ebe2cc',
+    cornici: [[5.5, 0.35, 0.2, '#e2d8bf'], [9.5, 0.22, 0.14, '#e2d8bf']],
+    lesene: [[0.55, 0, 5.5, 0.9, '#e2d8bf']],
+    apri: [
+      { t: 'arco', x: [3.75, 7.8], y: 0, w: 2.0, h: 3.7, c: '#efe7d2', p: '#8a8578' },
+      { t: 'arco', x: [14.0], y: 0, w: 3.0, h: 4.4, c: '#efe7d2', p: '#b79b72' },
+      { t: 'arco', x: [19.0], y: 0, w: 1.9, h: 3.7, c: '#efe7d2', p: '#6e7a7d' },
+      { t: 'vetrina', x: [24.4], y: 0, w: 1.9, h: 3.5, c: '#efe7d2' },
+      { t: 'f', x: [3.75, 7.8, 19.0, 24.4], y: 4.15, w: 1.3, h: 0.8, c: '#efe7d2', tim: 'lunetta' },
+      { t: 'pf', x: [3.75, 7.8, 14.0, 19.0, 24.4], y: 6.7, w: 1.2, h: 3.0, c: '#e2d8bf', p: '#6a5a46' },
+      { t: 'pf', x: [3.75, 7.8, 14.0, 19.0, 24.4], y: 10.4, w: 1.2, h: 2.8, c: '#e2d8bf', p: '#6a5a46' },
+    ],
+    balconi: [[2.4, 5.1, 6.6, 0.9], [6.4, 9.3, 6.6, 0.9], [12.3, 15.7, 6.6, 0.9], [17.6, 20.4, 6.6, 0.9], [23.0, 25.4, 6.6, 0.9],
+      [6.4, 9.3, 10.3, 0.7], [17.6, 20.4, 10.3, 0.7]] },
+  // Viale Orsini 55, bottega «Délice» (SV 55 Viale Orsini, mag 2025, pitch 25): fronte basso e liscio fra due lesene larghe, vetrina
+  // rettangolare con la cornice di pietra e l'insegna, sopra il cornicione e la terrazza con la ringhiera di ferro. Misure ±0,3 m
+  { fonte: 'SV 55 Viale Orsini, mag 2025', a: [234.93, -93.87], b: [240.73, -91.19], alto: 7.4, muro: '#efe9dc',
+    cornici: [[4.7, 0.5, 0.1, '#6b6860'], [6.2, 0.35, 0.28, '#e4dcc6']],
+    lesene: [[0.5, 0, 6.2, 1.0, '#f4efe4'], [5.3, 0, 6.2, 1.0, '#f4efe4']],
+    apri: [{ t: 'vetrina', x: [2.9], y: 0, w: 2.6, h: 3.5, c: '#e4dcc6' }] },
+  // Viale Orsini 57: casa bianca dietro il cancello di ferro con i pilastri di pietra (SV 57 Viale Orsini, mag 2025): persiane verdi,
+  // portoncino ad arco verde, finestra con la grata, balconcino di ferro; la cancellata resta davanti, non modellata
+  { fonte: 'SV 57 Viale Orsini, mag 2025', a: [245.08, -89.18], b: [251.07, -86.42], alto: 8.4, muro: '#f2f0ea',
+    cornici: [[3.6, 0.2, 0.12, '#e9e5da'], [7.6, 0.3, 0.2, '#e4dcc6']],
+    apri: [
+      { t: 'arco', x: [4.4], y: 0, w: 1.1, h: 2.6, c: '#e9e5da', p: '#2f4a42' },
+      { t: 'f', x: [2.5], y: 0.4, w: 1.1, h: 2.0, c: '#e9e5da', p: '#b08a5a' },
+      { t: 'f', x: [2.5, 6.2], y: 4.4, w: 0.9, h: 1.7, c: '#e9e5da', p: '#3f7a52', tim: 'cappello' },
+      { t: 'pf', x: [4.4], y: 4.1, w: 0.9, h: 2.3, c: '#e9e5da', p: '#3f7a52' },
+    ],
+    balconi: [[3.7, 5.1, 4.0, 0.55]] },
+  // Viale Orsini 61–65, palazzo rosa dopo la chiesa (SV 61 e 65 Viale Orsini, mag 2025, pitch 25): intonaco rosa sbiadito, cantonale
+  // di conci, piano terra con aperture rettangolari incorniciate di pietra e grate/serrande, marcapiano, al piano nobile finestre con
+  // balconcini e, sopra le prime botteghe, un balcone continuo di ferro. Posizioni dagli scatti (±1 m): non da raddrizzamento
+  { fonte: 'SV 61 e 65 Viale Orsini, mag 2025', a: [271.01, -78.32], b: [282.7, -73.1], alto: 10.0, muro: '#d9a7a0',
+    cornici: [[5.2, 0.4, 0.25, '#e0d2b8'], [9.4, 0.4, 0.3, '#e0d2b8']],
+    lesene: [[0.3, 0, 9.4, 0.7, '#e0d2b8']],
+    apri: [
+      { t: 'f', x: [2.25], y: 0.9, w: 1.1, h: 2.4, c: '#e0d2b8', p: '#3a3d3e' },
+      { t: 'garage', x: [4.5], y: 0, w: 2.0, h: 3.7, c: '#e0d2b8', p: '#8a8780' },
+      { t: 'vetrina', x: [6.75, 9.6, 12.2], y: 0, w: 1.7, h: 3.7, c: '#e0d2b8' },
+      { t: 'pf', x: [6.75, 9.6, 12.2], y: 5.8, w: 1.0, h: 2.5, c: '#e0d2b8', p: '#9a8a78' },
+    ],
+    balconi: [[1.0, 5.8, 5.4, 0.9], [6.05, 7.45, 5.4, 0.45], [8.9, 10.3, 5.4, 0.45], [11.5, 12.9, 5.4, 0.45]] },
+  // Viale Orsini 69–71, fronte moderno a pietra beige (SV, mag 2025): due vetrine (gioielleria e negozio a vetri) fra pilastri di
+  // pietra, sopra il solaio a sbalzo con la balaustra bianca e le porte-finestre con le tapparelle rosa. Posizioni ±1 m
+  { fonte: 'SV Viale Orsini (69–71), mag 2025', a: [291.9, -72.2], b: [299.1, -70], alto: 10.5, muro: '#cfc5aa',
+    cornici: [[4.0, 0.45, 0.4, '#b8ae94']],
+    lesene: [[1.2, 0, 4.0, 1.2, '#bdb39a'], [5.1, 0, 4.0, 1.2, '#bdb39a']],
+    apri: [
+      { t: 'vetrina', x: [3.3], y: 0, w: 2.4, h: 3.3, c: '#d8d0b9' },
+      { t: 'vetrina', x: [6.7], y: 0, w: 1.9, h: 3.2, c: '#d8d0b9' },
+      { t: 'pf', x: [2.0, 4.5, 6.8], y: 4.6, w: 1.2, h: 2.4, c: '#d8d0b9', p: '#c9a58a' },
+      { t: 'pf', x: [2.0, 4.5, 6.8], y: 8.0, w: 1.2, h: 2.2, c: '#d8d0b9', p: '#c9a58a' },
+    ],
+    balconi: [[-0.1, 7.5, 4.2, 1.1]] },
+  // Viale Orsini 73, due fronti affiancati (SV 73 Viale Orsini, ott 2025). A ovest edificio moderno a solai di cemento chiaro con
+  // serranda e impianti; dopo il pilastro, casa più vecchia gialla con la serranda dell'attività e il balcone a mensole con la
+  // ringhiera bianca e le persiane verdi
+  { fonte: 'SV 73 Viale Orsini, ott 2025', a: [304.8, -66.6], b: [308.75, -65.16], alto: 12, muro: '#d9d2c0',
+    cornici: [[3.9, 0.3, 0.2, '#c8c0ac'], [7.0, 0.3, 0.2, '#c8c0ac'], [10.1, 0.3, 0.2, '#c8c0ac']],
+    apri: [
+      { t: 'garage', x: [2.0], y: 0, w: 2.3, h: 3.2, p: '#8a8780' },
+      { t: 'f', x: [2.0], y: 4.7, w: 1.1, h: 1.4, c: '#d8d0b9', p: '#9a8a78' },
+      { t: 'f', x: [2.0], y: 8.0, w: 1.1, h: 1.4, c: '#d8d0b9', p: '#9a8a78' },
+    ],
+    balconi: [[0.2, 3.7, 3.9, 0.9], [0.2, 3.7, 7.0, 0.9]] },
+  { fonte: 'SV 73 Viale Orsini, ott 2025', a: [309.03, -65.06], b: [315.51, -62.7], alto: 11, muro: '#e8dcc0',
+    cornici: [[3.9, 0.35, 0.3, '#d8caa8'], [10.4, 0.35, 0.3, '#d8caa8']],
+    apri: [
+      { t: 'garage', x: [3.4], y: 0, w: 2.5, h: 3.4, p: '#8a6a52' },
+      { t: 'f', x: [1.0, 5.0], y: 4.6, w: 1.0, h: 1.9, c: '#d8caa8', p: '#3f7a52' },
+      { t: 'f', x: [1.0, 5.0], y: 7.5, w: 1.0, h: 1.9, c: '#d8caa8', p: '#3f7a52' },
+    ],
+    balconi: [[0.1, 6.3, 4.1, 0.9], [0.1, 6.3, 7.1, 0.7]] },
+  // Viale Orsini 79–81, fronte di pietra chiara (SV 81 Viale Orsini, ott 2025): finestra con grata, serranda del n. 81, sopra il solaio
+  // a sbalzo con la ringhiera bianca e le persiane verdi. Posizioni ±1 m
+  { fonte: 'SV 81 Viale Orsini, ott 2025', a: [315.5, -62.7], b: [321.61, -60.79], alto: 11, muro: '#e6dfd0',
+    cornici: [[3.9, 0.4, 0.25, '#d9d1be']],
+    apri: [
+      { t: 'f', x: [2.5], y: 1.0, w: 1.2, h: 1.8, c: '#d9d1be', p: '#3a3d3e' },
+      { t: 'garage', x: [4.6], y: 0, w: 2.1, h: 3.2, p: '#8d8a84' },
+      { t: 'f', x: [3.9, 5.3], y: 5.3, w: 0.9, h: 1.8, c: '#d9d1be', p: '#3f7a52' },
+      { t: 'f', x: [3.9, 5.3], y: 8.3, w: 0.9, h: 1.8, c: '#d9d1be', p: '#3f7a52' },
+    ],
+    balconi: [[0.0, 6.4, 4.1, 1.0], [0.0, 6.4, 7.4, 0.8]] },
+  // Casa gialla accanto, con la porta di legno azzurro a due ante e il balcone di ferro verde (SV 81 Viale Orsini, ott 2025)
+  { fonte: 'SV 81 Viale Orsini, ott 2025', a: [321.8, -60.73], b: [326.67, -59.21], alto: 11, muro: '#e3b84e',
+    cornici: [[3.9, 0.35, 0.3, '#e8d9a8'], [10.4, 0.35, 0.3, '#e8d9a8']],
+    apri: [
+      { t: 'porta', x: [1.6], y: 0, w: 2.0, h: 3.2, c: '#e8d9a8', p: '#7fa0b8' },
+      { t: 'pf', x: [1.5, 4.0], y: 4.5, w: 1.0, h: 2.3, c: '#e8d9a8', p: '#ece4c6' },
+      { t: 'pf', x: [1.5, 4.0], y: 7.6, w: 1.0, h: 2.3, c: '#e8d9a8', p: '#ece4c6' },
+    ],
+    balconi: [[0.2, 2.8, 4.3, 0.9], [2.9, 4.9, 4.3, 0.9], [0.2, 2.8, 7.4, 0.7], [2.9, 4.9, 7.4, 0.7]] },
+  // Viale Orsini 91, tabaccheria (SV 91 Viale Orsini, ott 2025): grande insegna scura sopra la vetrina e la serranda, solaio a sbalzo
+  { fonte: 'SV 91 Viale Orsini, ott 2025', a: [332.6, -57.5], b: [338.7, -55.7], alto: 11, muro: '#d8d3c6',
+    cornici: [[3.9, 1.0, 0.2, '#2a2b2e']],
+    apri: [{ t: 'garage', x: [2.25], y: 0, w: 1.5, h: 3.3, p: '#8a8a8a' }, { t: 'pf', x: [1.5, 4.5], y: 5.4, w: 1.1, h: 2.3, c: '#cfc8b6', p: '#9a8a78' }],
+    balconi: [[0.0, 6.4, 5.0, 1.0]] },
+  // Viale Orsini 97, ottica e caffetteria (SV 97 Viale Orsini, ott 2025): intonaco giallo scrostato, porta di legno e serranda sotto
+  // l'insegna, grande vetrina della caffetteria, solai a sbalzo con la ringhiera e il sottofondo rosso
+  { fonte: 'SV 97 Viale Orsini, ott 2025', a: [347.2, -53.0], b: [362.17, -48.61], alto: 12, muro: '#e5d3a9',
+    cornici: [[3.9, 0.7, 0.14, '#d6c9a8']],
+    apri: [
+      { t: 'porta', x: [0.8], y: 0, w: 1.5, h: 2.7, c: '#d6c9a8', p: '#8a5a38' },
+      { t: 'garage', x: [3.6], y: 0, w: 2.0, h: 3.3, c: '#d6c9a8', p: '#8a8070' },
+      { t: 'vetrina', x: [9.5], y: 0, w: 4.2, h: 3.3, c: '#1d1d20' },
+      { t: 'pf', x: [1.0, 3.6, 8.0, 11.0], y: 5.1, w: 1.1, h: 2.3, c: '#d6c9a8', p: '#8a5a38' },
+    ],
+    balconi: [[0.0, 5.4, 4.6, 1.0], [6.6, 12.5, 4.6, 1.1]] },
+  { fonte: 'SV 12 Corso Vittorio Emanuele, ott 2025', a: [223.2, -146.8], b: [208.19, -152.91], alto: 15.8, muro: '#e5b9a3',
+    cornici: [[5.2, 0.45, 0.3, '#e8dcc4'], [8.9, 0.25, 0.14, '#e8dcc4'], [12.4, 0.25, 0.14, '#e8dcc4'], [15.0, 0.7, 0.5, '#e8dcc4']],
+    lesene: [[0.4, 0, 15.0, 0.8, '#e8dcc4']],
+    apri: [
+      { t: 'porta', x: [3.0], y: 0, w: 2.1, h: 3.8, c: '#e8dcc4', p: '#4a3524' },
+      { t: 'arco', x: [11.0], y: 0, w: 3.4, h: 4.6, c: '#e8dcc4', p: '#8d93a0' },
+      { t: 'oculo', x: [3.0, 11.0], y: 4.35, w: 0.8, c: '#e8dcc4' },
+      { t: 'pf', x: [3.1, 9.4, 14.6], y: 5.9, w: 1.0, h: 2.6, c: '#e8dcc4', p: '#4f8a5a' },
+      { t: 'pf', x: [3.1, 9.4, 14.6], y: 9.3, w: 1.0, h: 2.4, c: '#e8dcc4', p: '#4f8a5a', tim: 'cappello' },
+      { t: 'f', x: [3.1, 9.4, 14.6], y: 12.8, w: 0.9, h: 1.7, c: '#e8dcc4', p: '#4f8a5a' },
+    ],
+    balconi: [[1.3, 4.9, 5.7, 0.9], [7.4, 11.4, 5.7, 0.9], [12.8, 16.0, 5.7, 0.9], [1.9, 4.3, 9.1, 0.7], [8.2, 10.6, 9.1, 0.7], [13.4, 15.8, 9.1, 0.7]] },
+  { fonte: 'SV 6 Corso Vittorio Emanuele, ott 2025', a: [208.1, -152.94], b: [193.47, -158.9], alto: 13.4, muro: '#e9dfb8',
+    cornici: [[5.2, 0.4, 0.3, '#e0d3a8'], [8.9, 0.25, 0.14, '#e0d3a8'], [12.6, 0.6, 0.45, '#e0d3a8']],
+    lesene: [[0.4, 0, 12.6, 0.8, '#e0d3a8']],
+    apri: [
+      { t: 'porta', x: [3.5], y: 0, w: 1.8, h: 3.7, c: '#e0d3a8', p: '#1d1d20' },
+      { t: 'arco', x: [10.1], y: 0, w: 2.6, h: 4.0, c: '#e0d3a8', p: '#3f6b55' },
+      { t: 'pf', x: [2.5, 8.1, 13.8], y: 5.8, w: 1.0, h: 2.5, c: '#e0d3a8', p: '#3f7a52', tim: 'cappello' },
+      { t: 'f', x: [2.5, 8.1, 13.8], y: 9.0, w: 0.9, h: 1.9, c: '#e0d3a8', p: '#3f7a52' },
+    ],
+    balconi: [[5.4, 11.0, 5.6, 0.9], [11.5, 15.8, 5.6, 0.9]] },
+  { fonte: 'SV 30 e 26 Corso Vittorio Emanuele, ott 2025', a: [265.12, -130.02], b: [251.77, -135.42], alto: 20.0, muro: '#e8e6e0',
+    cornici: [[4.5, 0.8, 0.3, '#2f6b45'], [5.4, 0.25, 1.4, '#9aa0a3']],
+    apri: [
+      { t: 'vetrina', x: [2.9, 5.75, 7.55, 9.35, 11.0], y: 0, w: 1.4, h: 3.8, c: '#d8cfb8' },
+      { t: 'porta', x: [13.3], y: 0, w: 1.6, h: 3.8, c: '#d8cfb8', p: '#1d2a30' },
+      { t: 'f', x: [6.1, 8.4, 12.5], y: 7.0, w: 0.9, h: 0.9, c: '#d8d0b9', p: '#3a3d3e' },
+      { t: 'f', x: [3.4], y: 8.8, w: 0.9, h: 1.2, c: '#d8d0b9', p: '#e07a3a' },
+      { t: 'f', x: [3.4], y: 11.6, w: 0.9, h: 1.2, c: '#d8d0b9', p: '#e07a3a' },
+      { t: 'f', x: [3.4], y: 14.4, w: 0.9, h: 1.2, c: '#d8d0b9', p: '#e07a3a' },
+      { t: 'pf', x: [6.0, 8.5, 11.0], y: 8.7, w: 1.1, h: 2.3, c: '#d8d0b9', p: '#e8e0d0' },
+    ],
+    balconi: [[4.2, 12.3, 8.5, 1.3], [4.2, 12.3, 11.3, 1.3], [4.2, 12.3, 14.1, 1.3], [4.2, 12.3, 16.9, 1.3]] },
+  { fonte: 'SV 18 Corso Vittorio Emanuele, ott 2025', a: [237.95, -141.0], b: [228.77, -144.71], alto: 11.3, muro: '#e6c25a',
+    cornici: [[4.4, 0.4, 0.2, '#f0e6c2'], [7.8, 0.25, 0.14, '#f0e6c2'], [10.7, 0.5, 0.35, '#f0e6c2']],
+    apri: [
+      { t: 'porta', x: [2.7], y: 0.6, w: 1.5, h: 3.1, c: '#f0e6c2', p: '#8a5a38' },
+      { t: 'arco', x: [7.0], y: 0.6, w: 2.0, h: 3.9, c: '#f0e6c2', p: '#6a3d2b' },
+      { t: 'pf', x: [3.4, 9.6], y: 5.1, w: 1.0, h: 2.4, c: '#f0e6c2', p: '#3f7a52' },
+      { t: 'f', x: [6.4], y: 5.2, w: 1.0, h: 1.9, c: '#f0e6c2', p: '#3f7a52', tim: 'cappello' },
+      { t: 'pf', x: [3.4, 9.6], y: 8.3, w: 1.0, h: 2.2, c: '#f0e6c2', p: '#3f7a52' },
+      { t: 'f', x: [6.4], y: 8.4, w: 1.0, h: 1.9, c: '#f0e6c2', p: '#3f7a52' },
+    ],
+    balconi: [[2.2, 4.6, 4.9, 0.8], [8.4, 10.8, 4.9, 0.8], [2.8, 4.0, 8.2, 0.6], [9.0, 10.2, 8.2, 0.6]] },
 ];
 
 /**
