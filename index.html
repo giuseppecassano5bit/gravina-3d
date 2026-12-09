@@ -10649,19 +10649,51 @@ const PROSPETTI = [
       { t: 'pf', x: [4.4], y: 4.1, w: 0.9, h: 2.3, c: '#e9e5da', p: '#3f7a52' },
     ],
     balconi: [[3.7, 5.1, 4.0, 0.55], [0, 6.6, 0, 0], [0, 6.6, 0.95, 0], [0, 6.6, 1.9, 0]] },
-  // Viale Orsini 61–65, palazzo rosa dopo la chiesa (SV 61 e 65 Viale Orsini, mag 2025, pitch 25): intonaco rosa sbiadito, cantonale
-  // di conci, piano terra con aperture rettangolari incorniciate di pietra e grate/serrande, marcapiano, al piano nobile finestre con
-  // balconcini e, sopra le prime botteghe, un balcone continuo di ferro. Posizioni dagli scatti (±1 m): non da raddrizzamento
-  { fonte: 'SV 61 e 65 Viale Orsini, mag 2025', a: [271.01, -78.32], b: [282.7, -73.1], alto: 10.0, muro: '#d9a7a0',
-    cornici: [[5.2, 0.4, 0.25, '#e0d2b8'], [9.4, 0.4, 0.3, '#e0d2b8']],
-    lesene: [[0.3, 0, 9.4, 0.7, '#e0d2b8']],
+  // Viale Orsini 59, bar d'angolo a ovest della chiesa (SV 59 Viale Orsini, mag 2025, pano 72W792cPZ-BmKCIFtlUEFw 40.8166263,16.4164841,
+  // pitch 10 e 40, raddrizzato l'11/12/2026): intonaco bianco, un solo portale di pietra chiara con la serranda grigia, cornice e sopra
+  // la terrazza con la ringhiera di ferro lavorato fra pilastrini. Non modellati: l'insegna a bandiera, il cartello davanti, i vasi sui pilastrini
+  { fonte: 'SV 59 Viale Orsini, mag 2025', a: [254.8, -84.7], b: [259.6, -83.3], alto: 4.8, muro: '#efece3',
+    cornici: [[4.45, 0.35, 0.25, '#e4dccb']],
+    lesene: [[1.9, 0, 3.5, 0.34, '#d9c9a8'], [4.15, 0, 3.5, 0.34, '#d9c9a8'], [3.0, 3.25, 3.6, 2.8, '#d9c9a8'],
+      [0.2, 4.45, 6.0, 0.4, '#e4dccb'], [4.8, 4.45, 6.0, 0.4, '#e4dccb'], [2.5, 5.65, 5.73, 4.2, '#2b2723'],
+      ...Array.from({ length: 21 }, (_, i) => [0.5 + i * 0.2, 4.75, 5.7, 0.035, '#2b2723'])],
+    apri: [{ t: 'garage', x: [3.0], y: 0, w: 1.6, h: 3.2, c: '#d9c9a8', p: '#8e9193' }] },
+  // Viale Orsini 61, casa fra la chiesa e il palazzo rosa (SV 61 Viale Orsini, mag 2025, pano OZEVdkHvCK53s8J1rrU5cw 40.8166615,16.416596,
+  // pitch -5, 18 e 40, raddrizzato l'11/12/2026; è la parte ovest del muro OSM che unisce questa casa al palazzo rosa): intonaco rosato,
+  // cantonale di conci a sinistra e pilastro a destra, al piano terra una finestra alta con la grata sopra il davanzale, il portone con
+  // la serranda e la grata, una finestrella stretta accanto al palazzo rosa; trabeazione con le chiavi, sopra il lungo balcone di ferro
+  // su mensole, rovinato. Non verificato: numero e posizione delle porte-finestre dietro il balcone (due, sugli assi di sotto)
+  { fonte: 'SV 61 Viale Orsini, mag 2025', a: [268.03, -79.64], b: [273.42, -77.24], alto: 9.3, muro: '#dcc0ad',
+    base: [0.4, '#cdbfa5'],
+    cornici: [[3.85, 0.5, 0.18, '#d3c3a8'], [8.75, 0.55, 0.4, '#d6c6aa']],
+    lesene: [[0.45, 0, 8.8, 0.9, '#d9ccb3'], [4.2, 0, 3.8, 0.55, '#d9ccb3'], [1.35, 0.9, 1.95, 1.3, '#d3c3a8']],
     apri: [
-      { t: 'f', x: [2.25], y: 0.9, w: 1.1, h: 2.4, c: '#e0d2b8', p: '#3a3d3e' },
-      { t: 'garage', x: [4.5], y: 0, w: 2.0, h: 3.7, c: '#e0d2b8', p: '#8a8780' },
-      { t: 'vetrina', x: [6.75, 9.6, 12.2], y: 0, w: 1.7, h: 3.7, c: '#e0d2b8' },
-      { t: 'pf', x: [6.75, 9.6, 12.2], y: 5.8, w: 1.0, h: 2.5, c: '#e0d2b8', p: '#9a8a78' },
+      { t: 'vetrina', x: [1.35], y: 1.95, w: 0.75, h: 1.75, c: '#d3c3a8' },
+      { t: 'vetrina', x: [2.9], y: 0.55, w: 1.4, h: 3.1, c: '#d3c3a8' },
+      { t: 'vetrina', x: [5.5], y: 1.7, w: 0.5, h: 1.5, c: '#d3c3a8' },
+      { t: 'pf', x: [1.35, 2.9], y: 5.0, w: 0.95, h: 2.4, c: '#dfc5b4', p: '#d3a79c' },
     ],
-    balconi: [[1.0, 5.8, 5.4, 0.9], [6.05, 7.45, 5.4, 0.45], [8.9, 10.3, 5.4, 0.45], [11.5, 12.9, 5.4, 0.45]] },
+    balconi: [[0.15, 5.85, 5.0, 1.15]] },
+  // Viale Orsini 65, palazzo rosa dopo la chiesa (SV 65 Viale Orsini, mag 2025, pano FFmovKqYwGPtHtllSmk5OQ 40.8166981,16.4167085, 3 m
+  // dal muro; 7 scatti, pitch -10…40, raddrizzati l'11/12/2026 sul muro OSM 267.9,-79.7 → 282.7,-73.1: questo fronte sta fra x 6,1 e 15,7):
+  // intonaco rosa con fasce orizzontali, cantonali di conci, due piani; al piano terra TRE aperture uguali in cornice di pietra con la
+  // grata sopra e la serranda sotto (l'ultima ha la serranda arancione), marcapiano, al primo piano tre porte-finestre sugli stessi assi
+  // con un balconcino di ferro ciascuno, cornicione sporgente. Misure a occhio sul raddrizzamento. Non modellate le fasce orizzontali
+  { fonte: 'SV 65 Viale Orsini, mag 2025', a: [273.47, -77.22], b: [282.24, -73.31], alto: 9.0, muro: '#e0b6a4',
+    base: [0.45, '#cdbfa6'],
+    cornici: [[4.05, 0.3, 0.1, '#d4a794'], [7.85, 0.55, 0.38, '#d3a793'], [8.4, 0.35, 0.45, '#dbb3a0']],
+    lesene: [[0.4, 0, 9.4, 0.8, '#e2d3b9'], [9.15, 0, 9.4, 0.9, '#e2d3b9'],
+      [2.55 - 0.79, 0, 3.1, 0.16, '#e4d6bc'], [2.55 + 0.79, 0, 3.1, 0.16, '#e4d6bc'], [2.55, 2.96, 3.12, 1.75, '#e4d6bc'],
+      [4.8 - 0.84, 0, 3.1, 0.16, '#e4d6bc'], [4.8 + 0.84, 0, 3.1, 0.16, '#e4d6bc'], [4.8, 2.96, 3.12, 1.85, '#e4d6bc'],
+      [7.05 - 0.74, 0, 3.1, 0.16, '#e4d6bc'], [7.05 + 0.74, 0, 3.1, 0.16, '#e4d6bc'], [7.05, 2.96, 3.12, 1.65, '#e4d6bc'],
+      [2.55, 0.45, 1.5, 1.1, '#8f979c'], [4.8, 0.45, 1.5, 1.2, '#8f979c'], [7.05, 0.45, 1.5, 1.0, '#a8663a']],
+    apri: [
+      { t: 'vetrina', x: [2.55], y: 0.4, w: 1.1, h: 2.35, c: '#e4d6bc' },
+      { t: 'vetrina', x: [4.8], y: 0.4, w: 1.2, h: 2.35, c: '#e4d6bc' },
+      { t: 'vetrina', x: [7.05], y: 0.4, w: 1.0, h: 2.35, c: '#e4d6bc' },
+      { t: 'pf', x: [2.55, 4.8, 7.05], y: 4.75, w: 0.95, h: 2.15, c: '#dfb9a6' },
+    ],
+    balconi: [[1.95, 3.15, 4.75, 0.38], [4.2, 5.4, 4.75, 0.38], [6.45, 7.65, 4.75, 0.38]] },
   // Viale Orsini 69–71, fronte moderno a pietra beige (SV, mag 2025): due vetrine (gioielleria e negozio a vetri) fra pilastri di
   // pietra, sopra il solaio a sbalzo con la balaustra bianca e le porte-finestre con le tapparelle rosa. Posizioni ±1 m
   { fonte: 'SV Viale Orsini (69–71), mag 2025', a: [291.9, -72.2], b: [299.1, -70], alto: 10.5, muro: '#cfc5aa',
