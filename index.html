@@ -10966,53 +10966,141 @@ const PROSPETTI = [
       { t: 'f', x: [1.9, 5.7, 9.6], y: 6.0, w: 1.2, h: 3.3, c: '#f3ebdd', p: '#6a5545', tim: 'cappello' },
     ] },
   // ==== fine blocco Corso Vittorio Emanuele, lato sud (subagente B) ====
-  { fonte: 'SV Piazza Giuseppe Pellicciari (lato nord), mag 2025', a: [133.8, -115.1], b: [148.7, -118.1], alto: 12.0, muro: '#e8cdb8',
-    cornici: [[4.9, 0.35, 0.25, '#efe4cf'], [11.2, 0.6, 0.4, '#efe4cf']],
-    lesene: [[0.3, 0, 11.2, 0.9, '#efe4cf'], [14.8, 0, 11.2, 0.9, '#efe4cf']],
+  // ── PIAZZA PELLICCIARI, lato nord (da ovest a est) ── rifatto col metodo nuovo (passo 7 del piano, 13/12/2026). Il fronte dei palazzi
+  // guarda a sud sulla strada stretta fra le case e l'isola alberata (la carreggiata è larga ~6 m: i panorami stanno a 3 m dal muro).
+  // Fonti: SV «33 Piazza Giuseppe Pellicciari», mag 2025, panoid 5e_g-n6suXA5PRrPe3zpfg (vero 40.8163219,16.4151201); SV «34 Piazza
+  // Giuseppe Pellicciari», mag 2025, panoid y7Hw5gfQm22seSe9EiiOpA (vero 40.8162802,16.4153565).
+  // Casa di spigolo a ovest (OSM w170, fronte [124.4, -112.8]→[133.6, -115.5]) e il pezzetto di muro a est: edifici bianchi/crema con
+  // balconi e la farmacia al piano terra visti solo di scorcio da lontano. NON VERIFICATI: aperture, balconi, quote (solo il colore)
+  { fonte: 'SV 33 Piazza Giuseppe Pellicciari, mag 2025 (di scorcio, non verificato)', a: [124.4, -112.8], b: [133.6, -115.5], muro: '#ebe4d4' },
+  { fonte: 'SV 33 Piazza Giuseppe Pellicciari, mag 2025 (di scorcio, non verificato)', a: [133.8, -115.1], b: [136.15, -115.57], muro: '#e6dfd0' },
+  // Palazzo dei tre archi (fra le case a ovest e la traversa Via Angelo Corrado; il fronte OSM w257 comincia 2,4 m prima del palazzo):
+  // intonaco rosa chiaro, piano terra con tre arcate a lunetta con la grata a raggiera (portoncino di legno a sinistra, grande portone di
+  // legno al centro, serranda di lamiera grigia a destra) e due lesene di conci bianchi fra le arcate; due piani di porte-finestre a
+  // persiane con un balcone di ferro su mensole per asse, cornicione. Lunetta e piano terra visti da 3 m
+  { fonte: 'SV 33 Piazza Giuseppe Pellicciari, mag 2025 (pano 5e_g-n6suXA5…)', a: [136.15, -115.57], b: [148.7, -118.1], alto: 15.3, muro: '#ead3c4',
+    cornici: [[4.7, 0.5, 0.25, '#e8e4da'], [9.7, 0.4, 0.2, '#e8e4da'], [14.5, 0.7, 0.4, '#e8e4da']],
+    lesene: [[3.8, 0, 14.3, 1.0, '#e6e1d4'], [7.8, 0, 14.3, 1.2, '#e6e1d4']],
     apri: [
-      { t: 'arco', x: [3.8], y: 0, w: 2.6, h: 4.4, c: '#efe4cf', p: '#8a6a4a' },
-      { t: 'arco', x: [10.1], y: 0, w: 3.2, h: 4.2, c: '#efe4cf', p: '#6b6a68' },
-      { t: 'pf', x: [3.8, 10.1], y: 5.8, w: 1.2, h: 2.6, c: '#efe4cf', p: '#6a6a64' },
+      { t: 'arco', x: [2.2], y: 0, w: 2.0, h: 4.4, c: '#e8e4da', p: '#7a5238' },
+      { t: 'arco', x: [6.65], y: 0, w: 2.0, h: 4.4, c: '#e8e4da', p: '#7a5238' },
+      { t: 'arco', x: [10.5], y: 0, w: 2.0, h: 4.4, c: '#e8e4da', p: '#5b5f66' },
+      { t: 'pf', x: [2.3, 6.3, 10.7], y: 5.3, w: 1.3, h: 3.4, c: '#e8e4da', p: '#6a5e54', tim: 'cappello' },
+      { t: 'pf', x: [2.3, 6.3, 10.7], y: 10.2, w: 1.2, h: 3.2, c: '#e8e4da', p: '#6a5e54', tim: 'cappello' },
     ],
-    balconi: [[1.4, 6.2, 5.5, 1.1], [7.7, 12.5, 5.5, 1.1]] },
-  { fonte: 'SV 34 Piazza Giuseppe Pellicciari, mag 2025', a: [154.9, -119.0], b: [170.41, -122.5], alto: 12.5, muro: '#dcc9a3',
-    cornici: [[4.9, 0.3, 0.2, '#e8dcc2'], [11.6, 0.6, 0.4, '#e8dcc2']],
+    balconi: [[0.5, 3.9, 5.1, 0.85, '#dcd3c4', '#3b3a38', [1.2, 3.2]], [4.5, 7.9, 5.1, 0.85, '#dcd3c4', '#3b3a38', [5.2, 7.2]], [9.0, 12.6, 5.1, 0.85, '#dcd3c4', '#3b3a38', [9.7, 11.9]],
+      [0.5, 3.9, 10.0, 0.85, '#dcd3c4', '#3b3a38', [1.2, 3.2]], [4.5, 7.9, 10.0, 0.85, '#dcd3c4', '#3b3a38', [5.2, 7.2]], [9.0, 12.6, 10.0, 0.85, '#dcd3c4', '#3b3a38', [9.7, 11.9]]] },
+  // Via Angelo Corrado (traversa fra i due palazzi, 6 m): i fianchi dei due edifici non sono rilevati (si vedono solo di scorcio):
+  // fianco est del palazzo dei tre archi [148.7, -118.1]→[157.5, -98.6] e fianco ovest del n. 34 [159.7, -108.7]→[154.9, -119.0]: non verificati
+  // Palazzo n. 34 (OSM w256, fronte [154.9, -119]→[170.4, -122.5]): muratura a bugnato di tufo color crema; piano terra con la porticina
+  // arancione a sinistra, il grande portone ad arco grigio con la grata a raggiera e la scritta incisa (non modellata) e a destra una
+  // porta rettangolare con l'anta di legno scuro; due piani di porte-finestre a persiane blu-grigio con balconi di ferro battuto bianco su
+  // mensole (a sinistra uno piccolo, lungo al centro, a destra uno medio); in cima al corpo centrale un attico con due finestre ad arco (non modellato)
+  { fonte: 'SV 34 Piazza Giuseppe Pellicciari, mag 2025 (pano y7Hw5gfQ…)', a: [154.9, -119.0], b: [170.4, -122.5], alto: 12.2, muro: '#e3d2ad',
+    cornici: [[3.9, 0.3, 0.15, '#d8c79e'], [7.9, 0.3, 0.15, '#d8c79e'], [11.6, 0.5, 0.3, '#d8c79e']],
     apri: [
-      { t: 'arco', x: [4.6], y: 0, w: 3.0, h: 4.4, c: '#e8dcc2', p: '#9a9aa0' },
-      { t: 'porta', x: [12.4], y: 0, w: 2.4, h: 3.2, c: '#e8dcc2', p: '#5a3822' },
-      { t: 'pf', x: [5.7, 10.7], y: 5.8, w: 1.2, h: 2.8, c: '#e8dcc2', p: '#3d5560' },
-      { t: 'pf', x: [6.2, 11.2], y: 9.4, w: 1.1, h: 2.2, c: '#e8dcc2', p: '#3d5560' },
+      { t: 'porta', x: [2.6], y: 0, w: 1.1, h: 2.6, c: '#d8c79e', p: '#b5532a' },
+      { t: 'arco', x: [8.3], y: 0, w: 2.3, h: 3.4, c: '#d8c79e', p: '#9ba0a6' },
+      { t: 'porta', x: [13.8], y: 0, w: 1.5, h: 2.7, c: '#6a4a38', p: '#5a3a2a' },
+      { t: 'pf', x: [2.4], y: 4.0, w: 1.0, h: 3.0, c: '#d8c79e', p: '#2f5058' },
+      { t: 'pf', x: [8.0], y: 4.0, w: 1.5, h: 3.0, c: '#d8c79e', p: '#2f5058' },
+      { t: 'pf', x: [13.7], y: 4.0, w: 1.3, h: 3.0, c: '#d8c79e', p: '#2f5058' },
+      { t: 'pf', x: [2.4], y: 8.0, w: 1.0, h: 2.8, c: '#d8c79e', p: '#2f5058' },
+      { t: 'pf', x: [8.0], y: 8.0, w: 1.0, h: 2.8, c: '#d8c79e', p: '#2f5058' },
+      { t: 'pf', x: [13.7], y: 8.0, w: 1.2, h: 2.8, c: '#d8c79e', p: '#2f5058' },
     ],
-    balconi: [[1.7, 7.7, 5.4, 1.1], [9.7, 14.2, 5.4, 1.1], [4.8, 7.6, 9.3, 0.8], [10.2, 12.2, 9.3, 0.8]] },
-  { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025', a: [152.96, -158.96], b: [143.29, -164.81], alto: 13.0, muro: '#e2b9a3',
-    cornici: [[4.6, 0.4, 0.25, '#ead9c4'], [12.2, 0.6, 0.45, '#ead9c4']],
-    lesene: [[0.3, 0, 12.2, 0.8, '#ead9c4']],
+    balconi: [[0.9, 3.9, 3.9, 0.7, '#d8c79e', '#d9d9d2', [1.5, 3.3]], [4.8, 10.0, 3.9, 0.9, '#d8c79e', '#d9d9d2', [5.8, 8.0, 9.4]], [12.7, 15.9, 3.9, 0.8, '#d8c79e', '#d9d9d2', [13.3, 15.2]],
+      [1.2, 3.6, 7.9, 0.6, '#d8c79e', '#d9d9d2'], [5.2, 10.0, 7.9, 0.9, '#d8c79e', '#d9d9d2', [6.0, 8.0, 9.4]], [12.8, 15.7, 7.9, 0.7, '#d8c79e', '#d9d9d2', [13.4, 15.0]]] },
+  // Piazza Pellicciari, lato sud, n. 6 (palazzo rosa a due piani, fronte nord-ovest della sagoma OSM w251: dal vertice [161, -154.1] al
+  // vertice [143.3, -164.8]). Fonte: SV «6 Piazza Giuseppe Pellicciari», ott 2025, panoid qc5nWZ4dy5MGO80-LWJV-Q (vero 40.8161025,16.4152282).
+  // Intonaco rosa salmone con lesene, marcapiano e cornicione di dentelli bianchi; piano terra con tre grandi finestre ad arco con la
+  // grata a raggiera: la parte bassa è nascosta dal dehors (tenda, tende bianche e siepi: non modellato, piano terra sotto i 3,4 m non
+  // verificato); piano nobile con tre porte-finestre a persiane di legno marrone, balcone di ferro a sé a sinistra, balcone lungo al
+  // centro, balcone a destra; sopra il cornicione la balaustra di ferro con i pilastrini (non modellata). Parete cieca fra le porte-finestre
+  // e il cornicione, com'è.
+  { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025 (pano qc5nWZ4d…)', a: [161.0, -154.1], b: [143.3, -164.8], alto: 12.5, muro: '#e7c9b9',
+    cornici: [[4.6, 0.7, 0.22, '#efe9dd'], [10.7, 0.3, 0.12, '#efe9dd'], [11.6, 0.9, 0.5, '#efe9dd']],
+    lesene: [[0.0, 0, 11.4, 0.9, '#efe9dd'], [6.2, 5.2, 11.0, 0.6, '#efe9dd'], [6.9, 5.2, 11.0, 0.6, '#efe9dd'], [13.8, 5.2, 11.0, 0.9, '#efe9dd'], [19.5, 0, 11.1, 0.9, '#efe9dd']],
     apri: [
-      { t: 'f', x: [2.8, 8.4], y: 1.2, w: 1.3, h: 2.0, c: '#ead9c4', tim: 'lunetta' },
-      { t: 'pf', x: [2.6, 7.2, 11.6], y: 5.4, w: 1.1, h: 2.8, c: '#ead9c4', p: '#7a3a28' },
-      { t: 'f', x: [2.6, 7.2, 11.6], y: 9.4, w: 1.0, h: 1.9, c: '#ead9c4', p: '#7a3a28' },
+      { t: 'arco', x: [3.56, 17.2], y: 0, w: 2.3, h: 4.4, c: '#efe9dd', p: '#2a2d31' },
+      { t: 'arco', x: [10.6], y: 0, w: 2.7, h: 4.6, c: '#efe9dd', p: '#2a2d31' },
+      { t: 'pf', x: [3.55, 17.25], y: 5.6, w: 1.3, h: 3.1, c: '#efe9dd', p: '#7a4a38', tim: 'cappello' },
+      { t: 'pf', x: [10.65], y: 5.6, w: 1.5, h: 3.1, c: '#efe9dd', p: '#7a4a38', tim: 'cappello' },
     ],
-    balconi: [[1.5, 3.8, 5.3, 0.8], [5.5, 9.0, 5.3, 0.8], [10.2, 12.8, 5.3, 0.8]] },
-  { fonte: 'SV 6 Via San Vito Vecchio, ott 2025', a: [119.61, -150.58], b: [107.89, -156.2], alto: 12.5, muro: '#e6d7c8',
-    cornici: [[4.6, 0.35, 0.2, '#d99a82'], [8.0, 0.25, 0.14, '#d99a82'], [11.9, 0.5, 0.35, '#d99a82']],
+    balconi: [[2.0, 5.5, 5.6, 0.8, '#c9c2b4', '#3a3430', [2.8, 4.7]], [6.6, 15.7, 5.6, 0.8, '#c9c2b4', '#3a3430', [7.4, 9.6, 12.2, 14.8]], [15.7, 20.2, 5.5, 0.8, '#c9c2b4', '#3a3430', [16.4, 19.0]]] },
+  // Piazza Pellicciari, lato sud, altri edifici della sagoma OSM: NON VERIFICATI (solo il colore, da SV qc5nWZ4d…, ott 2025, di scorcio e da
+  // 25–30 m): il fronte est del palazzo bianco ad angolo [133.3, -166.1]→[122.5, -149.2] (quattro piani, piano terra ad arcate, fascia rosa e
+  // terrazza: aperture non contate), il fianco [170, -168.7]→[161, -154.1] e il fronte del palazzo ocra [182.3, -161.3]→[170, -168.7]
+  // (quattro piani, tre arcate al piano terra e balconi: aperture non contate); le altezze 13 e 14 m sono stimate dallo scatto, non misurate
+  { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025 (di scorcio, non verificato)', a: [133.3, -166.1], b: [122.5, -149.2], alto: 13.0, muro: '#f0ebe2' },
+  { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025 (di scorcio, non verificato)', a: [170.0, -168.7], b: [161.0, -154.1], muro: '#eadfcc' },
+  { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025 (di scorcio, non verificato)', a: [182.3, -161.3], b: [170.0, -168.7], alto: 14.0, muro: '#e3bd7c' },
+  // ── VIA SAN VITO VECCHIO, lato sud (muro OSM w180 dal vertice [122.5, -149.2] al vertice [81, -169.1]) ── rifatto col metodo nuovo
+  // (passo 7 del piano, 13/12/2026). Fonte: panorami «6 Via S. Vito Vecchio» (panoid oilomcUhdv7VGZI3tS9-UQ, vero 40.8160927,16.4146208,
+  // ott 2025) e «Via S. Vito Vecchio» (panoid UjNZvM06naY3HB4NaGpulw, vero 40.8160086,16.4144056, ott 2025), scatti raddrizzati
+  // con la griglia a 1 m; le quote sono contate dal piede del muro (la piazza sale di ~1 m verso i palazzi rispetto al pano oilomc).
+  // Da est a ovest: palazzo rosa col n. 6 (3 assi, 3 piani, bottega + portone + garage ad arco), palazzo giallo del dehors (parte alta
+  // a est di 4 livelli + corpo basso a ovest; il piano terra dietro il dehors e la tenda non si vede: non verificato), casetta bianca
+  // coi due portoni ad arco. Il fianco a ovest dopo x 45 m (palazzina color sabbia in angolo) non è rilevato.
+  // Palazzo rosa, n. 6: ai lati lesene rosa, al piano terra a sinistra una bottega con l'arco, il portone ad arco di legno e il garage
+  // ad arco con la serranda marrone; due piani di tre porte-finestre con persiane scure, balconi di ferro su mensole, grandi marcapiani
+  // rosa; sopra il cornicione una balaustra (non modellata) e una piccola serra a vetri sul lato ovest (non modellata)
+  { fonte: 'SV 6 Via S. Vito Vecchio, ott 2025 (pano oilomc…)', a: [122.14, -149.37], b: [106.0, -157.11], alto: 14.35, muro: '#e5dcd2',
+    base: [3.65, '#dccbbb'],
+    cornici: [[3.65, 0.6, 0.25, '#d7a28e'], [9.35, 0.8, 0.3, '#d7a28e'], [13.75, 0.5, 0.3, '#d7a28e']],
+    lesene: [[0.0, 0, 13.75, 0.8, '#d9a28e'], [17.1, 0, 13.75, 0.8, '#d9a28e']],
     apri: [
-      { t: 'vetrina', x: [1.5], y: 0, w: 2.0, h: 3.4, c: '#d99a82' },
-      { t: 'arco', x: [6.7], y: 0, w: 2.0, h: 4.0, c: '#d99a82', p: '#7a4a30' },
-      { t: 'arco', x: [11.3], y: 0, w: 2.4, h: 3.2, c: '#d99a82', p: '#9a8a78' },
-      { t: 'pf', x: [1.8, 6.0, 10.0], y: 5.2, w: 1.0, h: 2.4, c: '#d99a82', p: '#6a4a35' },
-      { t: 'f', x: [1.9, 5.7, 9.3], y: 8.5, w: 0.9, h: 1.8, c: '#d99a82', p: '#6a4a35' },
+      { t: 'arco', x: [3.2], y: 0, w: 2.3, h: 3.4, c: '#d8c4b2', p: '#4a3b34' },
+      { t: 'arco', x: [9.0], y: 0, w: 2.2, h: 3.5, c: '#d3c6b4', p: '#6e4636' },
+      { t: 'arco', x: [14.9], y: 0, w: 2.2, h: 3.0, c: '#cfc2b0', p: '#7b4f3b' },
+      { t: 'pf', x: [3.25, 9.0, 14.85], y: 4.65, w: 1.45, h: 3.2, c: '#d9a28e', p: '#6b4130', tim: 'cappello' },
+      { t: 'pf', x: [3.25, 9.0, 14.85], y: 10.35, w: 1.5, h: 2.5, c: '#d9a28e', p: '#6b4130', tim: 'cappello' },
+      { t: 'f', x: [7.0, 12.7], y: 6.1, w: 0.4, h: 0.4, p: '#2b2723' },
+      { t: 'f', x: [12.0], y: 12.1, w: 0.4, h: 0.4, p: '#2b2723' },
     ],
-    balconi: [[0.4, 3.4, 4.9, 0.8], [4.4, 7.6, 4.9, 0.8], [8.6, 11.6, 4.9, 0.8], [1.2, 2.6, 8.2, 0.5], [5.0, 6.4, 8.2, 0.5], [8.6, 10.0, 8.2, 0.5]] },
-  { fonte: 'SV Via San Vito Vecchio (dehors), ott 2025', a: [106.99, -156.64], b: [94.91, -162.43], alto: 14.0, muro: '#e8d28a',
-    cornici: [[4.4, 0.3, 0.2, '#f1e6bd'], [8.0, 0.25, 0.14, '#f1e6bd'], [13.4, 0.5, 0.35, '#f1e6bd']],
+    balconi: [[0.7, 4.8, 4.45, 0.85, '#cf9f8a', '#5a4538', [1.5, 3.2, 4.3]], [6.2, 11.1, 4.45, 0.85, '#cf9f8a', '#5a4538', [7.4, 9.0, 10.6]], [13.1, 16.3, 4.45, 0.85, '#cf9f8a', '#5a4538', [14.0, 15.6]],
+      [0.7, 4.9, 10.15, 0.85, '#cf9f8a', '#3c4a4a', [1.5, 3.2, 4.3]], [6.2, 11.1, 10.15, 0.85, '#cf9f8a', '#3c4a4a', [7.4, 9.0, 10.6]], [13.1, 16.3, 10.15, 0.85, '#cf9f8a', '#3c4a4a', [14.0, 15.6]]] },
+  // Palazzo giallo del dehors, parte alta (a est): quattro livelli con cornicioni bianchi; tre assi: bottega con la serranda e la
+  // cornice bianca (a sinistra), nicchia ad arco col balcone e la porta-finestra verde (al centro), porta di legno scuro con i gradini
+  // (a destra, in parte dietro il dehors). Sotto il dehors e la tenda il piano terra non si vede: non verificato
+  { fonte: 'SV 6 Via S. Vito Vecchio e Via S. Vito Vecchio, ott 2025', a: [106.0, -157.11], b: [92.74, -163.47], alto: 18.4, muro: '#e6c98c',
+    cornici: [[4.65, 0.35, 0.12, '#f2eee2'], [9.55, 0.25, 0.1, '#f2eee2'], [17.3, 0.7, 0.3, '#f2eee2']],
     apri: [
-      { t: 'arco', x: [6.0], y: 0, w: 1.9, h: 3.3, c: '#f1e6bd', p: '#6a8a70' },
-      { t: 'f', x: [1.8], y: 1.0, w: 1.0, h: 1.8, c: '#f1e6bd', p: '#2f5a50' },
-      { t: 'pf', x: [1.8, 5.2, 10.0], y: 4.9, w: 0.9, h: 2.4, c: '#f1e6bd', p: '#2f5a50' },
-      { t: 'f', x: [1.8, 5.2, 10.0], y: 8.4, w: 0.9, h: 1.9, c: '#f1e6bd', p: '#2f5a50' },
-      { t: 'f', x: [1.8, 5.2], y: 11.4, w: 0.8, h: 1.2, c: '#f1e6bd', p: '#2f5a50' },
+      { t: 'vetrina', x: [3.9], y: 0, w: 1.9, h: 3.2, c: '#ece8dc' },
+      { t: 'arco', x: [11.5], y: 0, w: 1.6, h: 3.0, c: '#e6c98c', p: '#2b2d2f' },
+      { t: 'porta', x: [13.7], y: 0.55, w: 1.1, h: 2.4, c: '#f0ece0', p: '#6b3a26' },
+      { t: 'pf', x: [4.7], y: 5.0, w: 1.2, h: 2.3, c: '#f0ece0', p: '#25405c', tim: 'cappello' },
+      { t: 'arco', x: [10.7], y: 4.8, w: 1.5, h: 3.3, c: '#f0ece0', p: '#2d5a47' },
+      { t: 'f', x: [6.5], y: 6.4, w: 0.4, h: 0.8, p: '#2b2723' },
+      { t: 'pf', x: [4.6], y: 9.85, w: 1.15, h: 2.6, c: '#f0ece0', p: '#25405c', tim: 'cappello' },
+      { t: 'pf', x: [11.0], y: 9.85, w: 1.7, h: 2.6, c: '#f0ece0', p: '#27493f' },
+      { t: 'pf', x: [4.6], y: 14.3, w: 0.9, h: 2.2, c: '#f0ece0', p: '#25405c' },
+      { t: 'pf', x: [11.0], y: 14.2, w: 1.1, h: 2.3, c: '#f0ece0', p: '#27493f' },
     ],
-    balconi: [[0.8, 2.8, 4.7, 0.7], [4.2, 6.2, 4.7, 0.7], [8.7, 11.3, 4.7, 0.7]] },
+    balconi: [[3.0, 6.7, 4.85, 0.7, '#bdb6a6', '#d8d4c8', [3.8, 4.8, 5.6]], [9.5, 12.5, 4.85, 0.5, '#bdb6a6', '#d8d4c8'], [3.0, 6.5, 9.75, 0.75, '#bdb6a6', '#d8d4c8', [3.8, 4.8, 5.6]], [8.8, 12.9, 9.75, 0.7, '#bdb6a6', '#d8d4c8', [9.6, 10.8, 12.0]],
+      [4.0, 5.3, 14.2, 0.45, '#bdb6a6', '#d8d4c8'], [10.3, 11.8, 14.2, 0.45, '#bdb6a6', '#d8d4c8']] },
+  // Palazzo giallo del dehors, corpo basso a ovest di x 33 (quota del tetto più bassa di 4,5 m): garage ad arco con le due ante crema e
+  // l'apertura rettangolare con la grata sopra; porta-finestra col balcone ad ogni piano (due piani); in alto un parapetto liscio
+  { fonte: 'SV Via S. Vito Vecchio, ott 2025 (pano UjNZvM…)', a: [92.74, -163.47], b: [86.61, -166.41], alto: 14.7, muro: '#e6c98c',
+    cornici: [[4.65, 0.35, 0.12, '#f2eee2'], [9.55, 0.25, 0.1, '#f2eee2'], [14.1, 0.5, 0.2, '#f2eee2']],
+    apri: [
+      { t: 'arco', x: [3.1], y: 0, w: 2.0, h: 3.2, c: '#f0ece0', p: '#e6e0d2' },
+      { t: 'oculo', x: [3.1], y: 3.6, w: 0.8, c: '#f0ece0' },
+      { t: 'pf', x: [3.05], y: 5.3, w: 1.3, h: 2.3, c: '#f0ece0', p: '#2a5a47', tim: 'cappello' },
+      { t: 'pf', x: [3.05], y: 10.2, w: 1.25, h: 2.2, c: '#f0ece0', p: '#2a5a47', tim: 'cappello' },
+    ],
+    balconi: [[1.3, 4.6, 5.15, 0.65, '#bdb6a6', '#d8d4c8', [1.9, 3.05, 4.2]], [1.3, 4.6, 10.05, 0.65, '#bdb6a6', '#d8d4c8', [1.9, 3.05, 4.2]]] },
+  // Casetta bianca (grigio chiaro) all'angolo ovest: piccola porta ad arco con la grata e portone ad arco a due ante di ferro scuro con
+  // l'arco di pietra; due porte-finestre a persiane chiare con balconi di ferro nero; parapetto con balaustra in cima (non modellata)
+  { fonte: 'SV Via S. Vito Vecchio, ott 2025 (pano UjNZvM…)', a: [86.61, -166.41], b: [82.18, -168.54], alto: 10.65, muro: '#dcdde0',
+    cornici: [[10.15, 0.4, 0.2, '#e5e5e0']],
+    apri: [
+      { t: 'arco', x: [0.8], y: 0, w: 0.95, h: 2.9, c: '#cbbfae', p: '#555a5e' },
+      { t: 'arco', x: [3.2], y: 0, w: 1.9, h: 3.2, c: '#cbbfae', p: '#43464b' },
+      { t: 'pf', x: [3.1], y: 5.15, w: 1.1, h: 1.9, c: '#e8e4da', p: '#e8e4da' },
+      { t: 'pf', x: [3.1], y: 8.3, w: 1.1, h: 1.9, c: '#e8e4da', p: '#e8e4da' },
+    ],
+    balconi: [[1.4, 4.4, 4.95, 0.6, '#cfcfcf', '#33383f'], [1.4, 4.4, 8.05, 0.6, '#cfcfcf', '#33383f']] },
 ];
 
 /**
