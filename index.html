@@ -1762,7 +1762,7 @@ const CTR_ALTEZZE = [
 [44.3,191.0,8.0,8.3],[59.6,187.4,15.9,15.6],[119.7,170.9,8.3,13.1],[87.7,133.6,12.9,12.5],[59.3,149.6,9.7,7.4],[-4.2,145.5,7.1,2.7],[0.7,115.1,6.4,-8.4],[11.8,97.4,7.3,-6.3],
 [36.8,96.1,18.7,9.1],[60.7,113.5,10.0,7.8],[25.5,105.4,4.5,-5.7],[23.5,120.9,8.1,5.9],[113.5,84.8,10.0,8.8],[33.6,87.5,8.1,-0.5],[40.5,77.1,8.1,-6.5],[45.6,82.1,9.2,-1.8],
 [60.2,61.9,7.2,-3.1],[98.9,56.7,3.4,-6.2],[84.6,69.2,14.5,5.1],[97.7,73.5,11.9,8.0],[128.5,58.8,5.0,2.0],[95.4,45.7,3.5,-7.6],[126.8,42.2,5.7,2.2],[116.4,29.9,14.3,11.1],
-[91.3,35.7,11.7,-0.7],[5.7,86.3,7.6,-6.1],[-79.1,-44.0,8.5,-1.4],[-12.8,-44.3,11.0,8.4],[5.5,-35.3,7.5,4.9],[-28.2,-32.4,11.4,7.7],[-7.5,-32.9,10.9,8.5],[0.8,-30.9,10.9,8.5],
+[91.3,35.7,11.7,-0.7],[5.7,86.3,7.6,-6.1],[-79.1,-44.0,8.5,-1.4],[-12.8,-44.3,11.0,8.4],[5.5,-35.3,5.6,4.9],[-28.2,-32.4,11.4,7.7],[-7.5,-32.9,10.9,8.5],[0.8,-30.9,7.2,8.5],
 [-5.3,-24.0,15.5,13.0],[-27.4,-21.5,15.4,12.5],[-34.6,-26.6,12.0,9.5],[-52.7,-30.7,13.1,10.5],[-65.0,-11.2,11.1,6.9],[-54.6,-7.2,9.6,7.0],[-34.6,3.6,11.3,8.5],[49.1,12.7,15.7,13.1],
 [59.4,5.0,14.9,12.1],[104.2,12.3,17.1,14.2],[87.9,15.0,15.3,12.5],[131.6,8.7,15.5,12.1],[85.2,-0.6,19.4,16.5],[76.5,1.8,16.7,13.9],[93.4,-35.1,12.4,10.0],[106.0,-24.8,19.1,15.8],
 [36.0,-34.9,8.4,6.0],[69.6,-38.0,9.8,7.1],[24.2,-36.9,8.2,5.7],[62.5,-47.2,10.0,-2.6],[110.6,-43.0,12.9,8.8],[118.3,-67.2,18.3,13.4],[108.3,-74.8,14.5,9.7],[122.5,-82.9,12.8,7.9],
@@ -9782,7 +9782,8 @@ const VIE_ALBERI = [
   { via: 'Corso Vittorio Emanuele', lato: 'nord', tipo: 'cubo', passo: 6.5 },                       // 36 P.za Scacchi, 34, 32, 14, 6: tutta la via
   { via: 'Corso Vittorio Emanuele', lato: 'sud', tipo: 'palla', est: [177, 262], passo: 11 },       // 14 e 6 C.so V. Emanuele
   { via: 'Viale Orsini', lato: 'sud', tipo: 'cubo', passo: 6.5 },                                   // 1 P.za Scacchi, 91, 10 Via Libertà, 45: tutta la via
-  { via: 'Piazza Benedetto XIII', linea: [[46, -22.5], [106, -19]], tipo: 'cubo', passo: 6.5 },     // 8, 13 e 18 P.za Benedetto XIII: lato sud, metà est
+  { via: 'Piazza Benedetto XIII', linea: [[46, -22.5], [106, -19]], tipo: 'cubo', passo: 6.5, marciapiede: true },     // 8, 13 e 18 P.za Benedetto XIII: lato sud, metà est (marciapiede rialzato dietro gli alberi)
+  { via: 'Piazza Benedetto XIII', linea: [[22, -27.2], [40, -27.8]], tipo: 'cubo', passo: 6, marciapiede: true },   // SV 20 P.za B. XIII, mag 2025: l'albero davanti alla casa bassa dal portone verde
   { via: 'Corso Aldo Moro', lato: 'est', tipo: 'palla', nord: [345, 760], passo: 12 },              // 8, 19, 37, 38, 75, 104, 138 C.so Aldo Moro, 77 Via Maiorana
   { via: 'Corso Aldo Moro', lato: 'ovest', tipo: 'palla', nord: [345, 760], passo: 12 },
   { via: 'Via Libertà', lato: 'est', tipo: 'palla', passo: 8, colore: 'rosso' },                    // 7 Via Libertà: due rossi scuri e uno verde
@@ -10389,8 +10390,8 @@ const PROSPETTI = [
     ],
     balconi: [[7.1, 14.2, 5.1, 0.8]] },
   // … e la parte bassa fino al vicolo (SV mag 2025: porta verde scuro; il piano alto è dietro l'albero, non verificato)
-  { fonte: 'SV 17 Piazza Benedetto XIII, mag 2025 (piano alto non verificato)', a: [28, -30.6], b: [19, -31.5], alto: 8.25, muro: '#e6d9b8',
-    base: [0.9, '#cdb88c'], cornici: [[8.0, 0.25, 0.15]],
+  { fonte: 'SV 17 Piazza Benedetto XIII, mag 2025 (un solo piano sopra la porta: cornicione a 4,9 m come nella foto; il corpo più alto sta dietro)', a: [28, -30.6], b: [19, -31.5], alto: 4.9, muro: '#e6d9b8',
+    base: [0.9, '#cdb88c'], cornici: [[4.65, 0.25, 0.15]],
     apri: [{ t: 'porta', x: [5.5], y: 0, w: 1.3, h: 3.0, c: '#d9cdb0', p: '#1f4a38' }] },
   // Fondo della piazza dietro la Cattedrale (SV «19 Piazza Benedetto XIII», mag 2025, heading 270°): corpo alto in pietra
   // imbiancata col campaniletto a vela, due porte, tre finestrine ad arco sotto il cornicione e il balcone con le persiane verdi
@@ -14092,11 +14093,20 @@ const Details = {
         const add = (g, c) => tb.addGeometry(g, c), rot = Math.atan2(q.tn, q.te);
         if (tipo === 'cubo') {
           // chioma a parallelepipedo: tocca le vicine, con la cima un po' più stretta; tronco scuro
-          const h = 3.4 + jit * 0.3, w = riga.passo + 0.3, c = foglie[k % foglie.length];
+          const h = 3.4 + jit * 0.3, w = riga.passo - 1.6, c = foglie[k % foglie.length];
           if ([-w / 2, 0, w / 2].some((x) => this.net.conformerClearance(q.e + q.te * x, q.n + q.tn * x) < 1.9)) return;   // dove due vie si stringono non c'è posto
-          add(new THREE.CylinderGeometry(0.17, 0.26, h, 5).translate(q.e, y + h / 2, -q.n), corteccia);
+          add(new THREE.CylinderGeometry(0.24, 0.34, h, 6).translate(q.e, y + h / 2, -q.n), corteccia);
+          // marciapiede rialzato sotto gli alberi e davanti alle case (foto del committente, SV mag 2025): una fascia di pietra
+          // alta 0,2 m che corre lungo il filare dal lato dei portoni (sud per i filari su linea), con il bordo chiaro
+          if (riga.marciapiede) {
+            const sgn = q.sn !== 0 || q.se !== 0 ? 1 : (q.te >= 0 ? -1 : 1);
+            const pe = q.se !== 0 || q.sn !== 0 ? q.se : q.tn * sgn, pn = q.se !== 0 || q.sn !== 0 ? q.sn : -q.te * sgn;
+            const px = q.e + pe * 0.6, pz = q.n + pn * 0.6;
+            add(new THREE.BoxGeometry(riga.passo + 0.05, 0.6, 3.2).rotateY(rot).translate(px, y - 0.1, -pz), C('#c7b48b'));
+            add(new THREE.BoxGeometry(riga.passo + 0.05, 0.08, 0.22).rotateY(rot).translate(px - pe * 1.5, y + 0.2, -(pz - pn * 1.5)), C('#ddcfae'));
+          }
           // sezione a otto lati appena stondata, estrusa lungo la via (una chioma sola con le vicine)
-          add(new THREE.CylinderGeometry(1, 1, w, 8).rotateY(Math.PI / 8).rotateZ(Math.PI / 2).scale(1, 2.0, 1.95).rotateY(rot).translate(q.e, y + h + 1.85, -q.n), c);
+          add(new THREE.CylinderGeometry(1, 1, w, 8).rotateY(Math.PI / 8).rotateZ(Math.PI / 2).scale(1, 1.55, 1.5).rotateY(rot).translate(q.e, y + h + 1.2, -q.n), c);
         } else if (tipo === 'palla') {
           // la chioma non sporge sulla carreggiata: se c'è poco posto è più piccola, e sotto 0,85 m di raggio non c'è l'albero
           const h = 2.3 + jit * 0.5, r = Math.min(1.35 + jit * 0.35, this.net.conformerClearance(q.e, q.n) - 0.2);
