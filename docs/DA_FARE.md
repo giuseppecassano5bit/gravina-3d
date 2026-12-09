@@ -1,3 +1,12 @@
+**10/12/2026 · `zona-villa` (da `lavoro-mappa`): Villa Comunale e isola di Piazza Pellicciari.**
+Fatto: alberi della Villa contati su Earth 3D (vista zenitale ruotata, `tools/test/zenit.mjs`): 5 file a ovest, 4 attorno al monumento,
+5 a est, con le interruzioni vere (fontane, due chioschi, piazzetta del monumento, Via Libertà); tabella `FILE_VILLA` in coordinate (u, v)
+dell'asse; aiuola rettangolare a ovest e aiuola tonda a est del monumento; via gli alberi sparsi a caso. Piazza Pellicciari: isola
+pavimentata, due file di chiome, vasi con arbusti, panchine, aiuola con tre palme e scultura (posizione indicativa, non verificata).
+Non verificato / da fare: specie degli alberi (chiome scure potate, probabili lecci); quadrato di siepe attorno al Monumento (tolto: cade sui
+vialetti); lampioni, recinzione e panchine interne della Villa; palazzi attorno a Piazza Pellicciari e case di Corso V. Emanuele e Viale
+Orsini sulla Villa (facciate non ancora rilevate in questa zona). Prove: `simula` verde; `interazioni` e `prestazioni` non ancora rieseguite.
+
 **09/12/2026 · `lavoro-mappa`: a piedi in libertà e ordine nuovo delle facciate (richieste del committente).**
 Fatto: pulsante «A piedi» (tasto F), prima o terza persona (T), WASD/frecce, Shift di corsa, trascinare per guardare, rotella o due
 dita per avvicinare; sul telefono la levetta. Classe `Passeggiata`; prova `node tools/test/passeggiata.mjs [mobile]`.

@@ -12918,8 +12918,7 @@ const Details = {
   },
 
   /**
-   * zona-villa · AIUOLE della Villa Comunale (Earth 3D zenitale, giu 2024; coordinate (u, v) dell'asse, vedi VILLA_ASSE): il quadrato
-   * di siepe bassa attorno al Monumento ai Caduti (u 101–113, v −2,8…7), l'aiuola rettangolare a ovest (u 74,5–83, v −1…1,5) e
+   * zona-villa · AIUOLE della Villa Comunale (Earth 3D zenitale, giu 2024; coordinate (u, v) dell'asse, vedi VILLA_ASSE): l'aiuola rettangolare a ovest (u 74,5–83, v −1…1,5) e
    * l'aiuola tonda a est del monumento (centro u 131,7 v 1,5, raggio 3,6 m: siepe, prato e un cespuglio al centro). Su Earth si
    * vedono solo i contorni e il verde: fiori e altezza delle siepi (0,7 m) vengono da Street View (siepi basse lungo i viali,
    * 57 Viale Orsini, mag 2025); i fiori non si vedono, quindi non si disegnano.
@@ -12937,7 +12936,6 @@ const Details = {
       const P = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([u, v]) => villaPunto(u, v));
       for (let i = 0; i < 4; i++) lato(P[i], P[(i + 1) % 4]);
     };
-    rett(101.5, 112.5, -2.4, 6.6);
     rett(74.5, 83, -1, 1.5);
     const [ce, cn] = villaPunto(131.7, 1.5);
     for (let i = 0; i < 14; i++) lato([ce + Math.cos((i * TAU) / 14) * 3.6, cn + Math.sin((i * TAU) / 14) * 3.6], [ce + Math.cos(((i + 1) * TAU) / 14) * 3.6, cn + Math.sin(((i + 1) * TAU) / 14) * 3.6]);
@@ -14279,7 +14277,7 @@ const Details = {
         const add = (g, c) => tb.addGeometry(g, c), rot = Math.atan2(q.tn, q.te);
         if (tipo === 'cubo') {
           // chioma a parallelepipedo: tocca le vicine, con la cima un po' più stretta; tronco scuro
-          const sep = riga.interno || riga.separate, h = sep ? 2.7 + jit * 0.7 : 3.4 + jit * 0.3, w = riga.passo + (sep ? -0.4 : 0.3), c = foglie[(k + Math.floor(jit * 3)) % foglie.length];
+          const sep = riga.interno || riga.separate, h = sep ? 3.4 + jit * 0.5 : 3.4 + jit * 0.3, w = riga.passo + (sep ? -0.4 : 0.3), c = foglie[(k + Math.floor(jit * 3)) % foglie.length];
           if (!riga.interno && [-w / 2, 0, w / 2].some((x) => this.net.conformerClearance(q.e + q.te * x, q.n + q.tn * x) < 1.9)) return;   // dove due vie si stringono non c'è posto
           add(new THREE.CylinderGeometry(0.24, 0.34, h, 6).translate(q.e, y + h / 2, -q.n), corteccia);
           // marciapiede rialzato sotto gli alberi e davanti alle case (foto del committente, SV mag 2025): una fascia di pietra
