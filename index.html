@@ -6405,7 +6405,7 @@ const Scenery = {
       for (let k = 0; k < (e1 - e0) * (n1 - n0) / 90 && spots.length < 900; k++) {
         const e = lerp(e0, e1, r()), n = lerp(n0, n1, r()), s = 2.2 + r() * 1.6, tone = r() < 0.5 ? '#6f8a3e' : '#5b7a3a';
         if (caduti && Math.hypot(e - caduti[0], n - caduti[1]) < 9 + s) continue;
-        if (Plane.contains(a.pts, 285.3, -96.4)) continue;   // zona-villa: gli alberi della Villa Comunale sono le file di VIE_ALBERI, non sparsi
+        if (Plane.contains(a.pts, 285.3, -96.4) || Plane.contains(a.pts, 139.2, -131.2)) continue;   // zona-villa: gli alberi della Villa Comunale sono le file di VIE_ALBERI, non sparsi
         if (Plane.contains(a.pts, e, n) && free(e, n, Math.max(1.5, s + 0.6))) spots.push({ e, n, s, tone });
       }
     }
@@ -9904,6 +9904,8 @@ const Villette = {
  * VIE_ARREDO: lampioni e arredi fissi, con la stessa forma. Il passo dei lampioni è indicativo.
  * VIE_FACCIATE: [est, nord, colore]: solo dove il diorama è molto lontano dal vero (il punto sta dentro la sagoma OSM/Overture).
  */
+/** L'isola di Piazza Pellicciari: contorno OSM w468505107 (metri locali). */
+const ISOLA_PELLICCIARI = [[116.5, -119.1], [113.3, -118.8], [110.8, -120.4], [110.4, -123.3], [114.4, -131.1], [120.0, -135.1], [132.9, -137.9], [163.9, -143.6], [167.6, -142.3], [167.5, -137.4], [162.7, -131.1], [159.4, -129.0]];
 /** Zone senza chiome nella Villa Comunale: il Monumento ai Caduti (13 m), le due fontane (6,5 m) e i due chioschi (Earth 3D zenitale). */
 const ESCLUDI_VILLA = [[286.7, -92.1, 13], [213.8, -123.8, 6.5], [361.9, -66.8, 6.5], [330, -79, 6], [227, -118, 6]];
 const VIE_ALBERI = [
@@ -9928,7 +9930,11 @@ const VIE_ALBERI = [
   // blocco 4.14 (secondo lotto)
   { via: 'Corso Giuseppe di Vittorio', lato: 'ovest', tipo: 'palla', nord: [695, 738], passo: 12 }, // 172 C.so G. di Vittorio: fino al sottopasso
   { via: 'Corso Giuseppe di Vittorio', lato: 'est', tipo: 'palla', nord: [640, 738], passo: 12, colore: 'rosso' }, // 172: verdi e rossi scuri
-  { via: 'Piazza Giuseppe Pellicciari', linea: [[119, -127.5], [165, -138]], tipo: 'cubo', passo: 6.5 }, // 6 Via S. Vito Vecchio, 33 e 21 P.za Pellicciari: l'isola in mezzo
+  // zona-villa: l'isola ha due file di chiome potate a parallelepipedo lungo i due lati lunghi (una per lato, chiome separate) e un
+  // piccolo gruppo sulla punta ovest (Earth 3D zenitale giu 2024; SV 33 P.za Pellicciari mag 2025: la fila nord)
+  { via: 'Piazza Giuseppe Pellicciari', linea: [[118.0, -121.5], [157.0, -130.5]], tipo: 'cubo', interno: true, passo: 5.4, escludi: [[162, -137, 3.5]] },
+  { via: 'Piazza Giuseppe Pellicciari', linea: [[121.4, -133.4], [153.5, -140.1]], tipo: 'cubo', interno: true, passo: 5.4, fase: 1.4, escludi: [[162, -137, 3.5]] },
+  { via: 'Piazza Giuseppe Pellicciari', linea: [[113.2, -122.4], [116.0, -129.4]], tipo: 'cubo', interno: true, passo: 3.6, fase: 0.8 },
   // zona-villa: dentro la Villa Comunale (OSM w327411255) le chiome sono un tappeto continuo, potate a parallelepipedo come quelle dei
   // marciapiedi (Earth 3D zenitale e da sud, giu 2024; SV 32 C.so V. Emanuele ott 2025 e 57 Viale Orsini mag 2025): due file interne a
   // quattro file interne a ±2,9 e ±6,7 m dall'asse, fra le due file dei marciapiedi (a ±10 m); niente chiome sul Monumento ai Caduti (raggio 13 m) né sulle due fontane (6,5 m).
@@ -14307,6 +14313,54 @@ const Details = {
         }
       }
     }
+    this.isolaPellicciari();
+  },
+
+  /**
+   * zona-villa · l'isola di Piazza Pellicciari dal vero (SV 33 P.za Pellicciari, mag 2025): vasi grigi tondi con arbusti
+   * fioriti allineati al bordo nord, sotto le chiome; panchine di legno; all'estremo ovest un'aiuola rialzata con tre palme nane e una
+   * scultura di pietra chiara a due gambe. Il punto della scultura è indicativo (visto da un solo panorama): non verificato.
+   * Le bancarelle bianche del mercato sono temporanee: non si modellano.
+   */
+  isolaPellicciari() {
+    const C = (h) => new THREE.Color(h), vaso = C('#8b8d90'), arbusto = C('#557a3a'), fiore = C('#c86a8a'), legno = C('#7a5a3a'), ferro = C('#2c3a30');
+    const pietra = C('#ddd7ca'), bordo = C('#bdb6a6'), terra = C('#6b4f3a'), tronco = C('#7b6446'), foglia = C('#4d7a3a');
+    const lungo = (A, B, passo, s0 = 0) => {
+      const L = Math.hypot(B[0] - A[0], B[1] - A[1]), out = [];
+      for (let s = s0; s <= L; s += passo) out.push([A[0] + (B[0] - A[0]) * s / L, A[1] + (B[1] - A[1]) * s / L, (B[0] - A[0]) / L, (B[1] - A[1]) / L]);
+      return out;
+    };
+    // vasi sul bordo nord (a 0,9 m dentro il contorno), uno ogni 3 m, qualcuno con i fiori
+    lungo([117.3, -120.8], [157.2, -129.6], 3, 1.5).forEach(([e, n], k) => {
+      if (!this.free(e, n, 0.5)) return;
+      const tb = this.near([e, n]), y = Terrain.heightAt(e, n);
+      tb.addGeometry(new THREE.CylinderGeometry(0.4, 0.3, 0.62, 8).translate(e, y + 0.31, -n), vaso);
+      tb.addGeometry(new THREE.IcosahedronGeometry(0.42 + (k % 3) * 0.05, 0).translate(e, y + 0.8, -n), arbusto);
+      if (k % 2) tb.addGeometry(new THREE.IcosahedronGeometry(0.17, 0).translate(e + 0.12, y + 1.12, -n), fiore);
+    });
+    // due panchine di legno rivolte a sud, tra i vasi e le chiome
+    for (const [e, n, te, tn] of [[130.5, -124.2, 0.975, -0.225], [147, -128, 0.975, -0.225]]) {
+      if (!this.free(e, n, 0.6)) continue;
+      const f = wallFrame(this.near([e, n]), [e, n], [tn, -te]), y = Terrain.heightAt(e, n);
+      for (const x of [-0.7, 0.7]) f.box(0.07, 0.45, 0.4, ferro, x, y, 0);
+      f.box(1.7, 0.07, 0.45, legno, 0, y + 0.42, 0);
+      f.box(1.7, 0.3, 0.05, legno, 0, y + 0.65, -0.2);
+    }
+    // aiuola rialzata con le palme e la scultura (punto indicativo)
+    const [ae, an] = [134.2, -133.4], tb = this.near([ae, an]), y = Terrain.heightAt(ae, an), f = wallFrame(tb, [ae, an], [0.975, -0.225]);
+    f.box(5.4, 0.42, 2.0, bordo, 0, y, 0);
+    f.box(5.0, 0.2, 1.6, terra, 0, y + 0.3, 0);
+    for (const s of [-1, 1]) {
+      f.add(new THREE.BoxGeometry(0.35, 2.4, 0.3).rotateZ(-s * 0.2), pietra, s * 0.45, y + 1.5, 0);
+    }
+    f.box(1.5, 0.16, 0.34, pietra, 0, y + 2.55, 0);
+    [[-2.0, 0.2, 2.2], [1.9, -0.3, 2.8], [2.3, 0.4, 1.9]].forEach(([x, z, h]) => {
+      f.add(new THREE.CylinderGeometry(0.07, 0.11, h, 5), tronco, x, y + 0.4 + h / 2, z);
+      for (let k = 0; k < 6; k++) {
+        const a = (k * TAU) / 6;
+        f.add(new THREE.BoxGeometry(0.1, 0.05, 1.2).rotateX(0.5).rotateY(a).translate(Math.sin(a) * 0.55, 0, Math.cos(a) * 0.55), foglia, x, y + 0.4 + h, z);
+      }
+    });
   },
 
   /**
@@ -19888,6 +19942,8 @@ async function main() {
     // blocco N2: meadow è la macchia del Fondovico (OSM w385177569)
     return { kind: kind === 'park' || kind === 'grass' || kind === 'garden' ? 'green' : kind === 'meadow' ? 'meadow' : 'paved', pts, bb: Plane.bbox(pts) };
   });
+  // zona-villa: l'isola di Piazza Pellicciari (OSM w468505107, leisure=park) è pavimentata, senza prato (Earth 3D giu 2024; SV 33 P.za Pellicciari, mag 2025)
+  areas.forEach((a) => { if (a.kind === 'green' && Plane.contains(a.pts, 139.2, -131.2)) a.kind = 'paved'; });
   // Blocco M2: la Pineta Parco Robinson (OSM w473031981) sta nel terreno disegnato a mano: prato e pini da qui
   if (GEO.m2?.robinson?.length) { const pts = DATA.pairs(GEO.m2.robinson); areas.push({ kind: 'green', pine: true, pts, bb: Plane.bbox(pts) }); }
 
