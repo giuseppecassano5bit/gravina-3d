@@ -2,6 +2,26 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 
 PRIMA DI TUTTO leggi: CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FACCIATE.md (piano e ordine di lavoro) e le prime righe di docs/DA_FARE.md (sezione «zona-villa»: strumenti e Viale Orsini ovest).
 
+## MODO DI LAVORO DAL 12/12/2026: TU SEI IL COORDINATORE, 3 SUBAGENTI FANNO LE STRADE (richiesta del committente)
+
+Il committente è stufo di incollare un prompt ogni mezzora: in questa chat non rifai le facciate a mano, **coordini tre subagenti** (strumento `Agent`, tipo `general-purpose`, `isolation: "worktree"`, in parallelo, in background). Massimo 3, non 5: il Chrome vero è uno solo e `confronto.mjs` è pesante.
+
+**Incarichi (uno per subagente, ognuno solo le righe di `PROSPETTI` della sua via, sul branch del suo worktree cavato da `zona-villa`):**
+- A · Viale Orsini 91, 97, 103 e il resto fino a Via Libertà est (righe vecchie dopo la casa gialla, e 289–394 del piano).
+- B · Corso Vittorio Emanuele, lato sud: 12, 6, 18, banca 26–30 e scuola 32 (passi 5–6 del piano).
+- C · Piazza Pellicciari (lato nord con il 34, lato sud con il 6) e Via San Vito Vecchio (6 e il palazzo giallo del dehors) (passo 7).
+Le chiese NON si delegano (servono domande al committente: quale chiesa oltre alla torre).
+
+**Brief da dare a ciascuno (scrivilo completo: parte da zero e non vede questa chat):** leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FACCIATE.md, questo file per intero (metodo, regole, lezioni); rispondi in italiano; regola del committente: contano numero e forma di portoni, balconi e aperture, non i millimetri; non chiedere foto né indirizzi; dove non vedi scrivi «non verificato». Nel worktree: `ln -s <cartella principale>/tools/test/node_modules tools/test/node_modules` e `cp <cartella principale>/tools/.cache/sagome.json tools/.cache/` (sono fuori da git). Regole di convivenza:
+1. Chrome: ogni subagente apre un suo tab (`tabs_create_mcp`) e lo chiude alla fine; il primo `navigate` su Street View resta nero ~14 s.
+2. `confronto.mjs` uno alla volta in tutto il sistema: prima `mkdir /tmp/gravina-confronto.lock` (atomico; se esiste, aspetta 20 s e riprova), poi lancia, poi `rmdir /tmp/gravina-confronto.lock`.
+3. Tocca solo le righe e il commento della sua via in `PROSPETTI` (e il costruttore solo se serve una funzione nuova, con campi facoltativi). NON toccare README, DA_FARE, PROMPT: li aggiorni tu coordinatore.
+4. Niente `simula` (lo lanci tu una volta alla fine). Commit piccoli in italiano sul proprio branch, con la riga Co-Authored-By.
+5. Il rapporto finale (breve, non incollare immagini) deve contenere: branch e hash dei commit, righe scritte per palazzo, percorso dei file `tools/test/shots/confronto-*.png` (nel suo worktree), cosa NON è verificato, scarti residui.
+
+**Tu, a fine lavoro:** leggi i rapporti; apri tu almeno 1–2 confronti per subagente e controlli numero di aperture e balconi (un rapporto è un'affermazione, non una prova); unisci i tre branch su `zona-villa` (conflitti in `PROSPETTI`: risolvili tu, ogni via ha il suo blocco); `npm run simula` in background (0/0/0); aggiorna DA_FARE e README (fonti, limiti); un commit di chiusura; poi dai al committente il prompt per la chat dopo (chiese, villa-arredo, chiusura zona con `interazioni` e `prestazioni`).
+Se un subagente non finisce o si blocca: lavoro parziale committato sul suo branch, lo scrivi nel rapporto e nel prompt successivo. Non chiedere nulla al committente se non una vera scelta sua.
+
 Stato (12/12/2026):
 - Torre dell'orologio e villa: approvate, non toccarle.
 - Strumenti pronti e approvati: `tools/test/confronto.mjs` (foto di Street View a sinistra, diorama a destra, stessa camera), `tools/facciata.mjs raddrizza` con `--ancora px,py=E,N` e `--cam E,N`, `tools/proiezione.mjs`.
