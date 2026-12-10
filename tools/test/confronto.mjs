@@ -22,7 +22,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { open, report, SHOTS } from './common.mjs';
+import { apriPerScatti, inquadra, luceGiorno, report, SHOTS } from './common.mjs';
 import { aEN, dimensioni, leggiAncora, proietta } from '../proiezione.mjs';
 
 const argv = process.argv.slice(2);
@@ -45,41 +45,16 @@ const cam = { e, n, occhio, h, p, f, w: W, hh: H };
 
 console.log(`foto ${W}×${H}; camera E ${e.toFixed(2)} N ${n.toFixed(2)} occhio ${occhio} m, heading ${h}°, pitch ${p}°, fov verticale ${fovV.toFixed(1)}° (focale ${f.toFixed(0)} px)`);
 
-const { browser, page, logs } = await open({ w: W, h: H });
-await page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 120000 }).catch(() => {});
-await page.evaluate(() => {
-  document.getElementById('hud').hidden = true;
-  document.querySelector('.labels').hidden = true;
-  document.querySelector('.start')?.setAttribute('hidden', '');
-  const d = document.querySelector('.debug'); if (d) d.hidden = true;
-});
+const { browser, page, logs } = await apriPerScatti({ w: W, h: H });
 await page.setViewportSize({ width: W, height: H });   // il resize del diorama rimette il suo fov: lo si imposta dopo
-const { quota, vere } = await page.evaluate(({ e, n, h, p, occhio, fovV, ancore, giorno }) => {
-  const g = window.gravina, rad = Math.PI / 180, T = g.THREE;
-  g.rig.mode = 'free';
-  g.rig.setFrame(0, 0, true);
-  g.camera.clearViewOffset();
-  g.camera.fov = fovV;
-  g.camera.aspect = innerWidth / innerHeight;
-  g.camera.near = 0.3;
-  g.camera.updateProjectionMatrix();
-  const y = g.Terrain.heightAt(e, n) + occhio;
-  g.camera.position.set(e, y, -n);
-  // heading dal nord in senso orario; nord = −z, est = +x
-  const dir = new T.Vector3(Math.sin(h * rad) * Math.cos(p * rad), Math.sin(p * rad), -Math.cos(h * rad) * Math.cos(p * rad));
-  g.camera.up.set(0, 1, 0);
-  g.camera.lookAt(g.camera.position.clone().add(dir));
-  g.advance(0.05);
-  if (giorno) g.scene.traverse((o) => {
-    if (o.isDirectionalLight) { o.color.set('#fff6e6'); o.intensity = 3.0; o.position.set(o.target.position.x + 40, o.target.position.y + 70, o.target.position.z + 55); }
-    else if (o.isHemisphereLight) { o.color.set('#d6e6ff'); o.groundColor.set('#9a9080'); o.intensity = 1.0; }
-  });
-  if (giorno && g.scene.fog) g.scene.fog.color.set('#cfe0f0');
+const quota = await inquadra(page, { e, n, y: `t+${occhio}`, dir: [h, p], fov: fovV, near: 0.3 });
+if (giorno) await luceGiorno(page);
+// dove cadono le ancore con la camera VERA di three.js (non con la mia formula): controlla heading, pitch e fov del diorama
+const vere = await page.evaluate((ancore) => {
+  const g = window.gravina, T = g.THREE;
   g.camera.updateMatrixWorld(true);
-  // dove cadono le ancore con la camera VERA di three.js (non con la mia formula): controlla heading, pitch e fov del diorama
-  const vere = ancore.map((a) => { const v = new T.Vector3(a.E, g.Terrain.heightAt(a.E, a.N) + a.Z, -a.N).project(g.camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; });
-  return { quota: y - occhio, vere };
-}, { e, n, h, p, occhio, fovV, ancore, giorno });
+  return ancore.map((a) => { const v = new T.Vector3(a.E, g.Terrain.heightAt(a.E, a.N) + a.Z, -a.N).project(g.camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; });
+}, ancore);
 console.log(`quota del terreno sotto la camera: ${quota.toFixed(2)} m`);
 await page.waitForTimeout(1500);
 const dio = await page.screenshot();

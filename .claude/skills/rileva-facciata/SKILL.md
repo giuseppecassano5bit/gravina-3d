@@ -21,5 +21,7 @@ GitHub Pages può servire per qualche minuto le facciate vecchie; `aggiungi` lo 
    `@x,y` copia il colore com'è nella foto: usalo solo su punti al sole, altrimenti scrivi il colore a mano.
    Il comando controlla i campi e i doppioni: se c'è già una riga con gli stessi spigoli a e b si ferma; per rimpiazzarla
    rilancia con `--sostituisci`. Con un errore non scrive niente.
-5. Controllo e commit **una volta per via**, non per casa: `cd tools/test`, `node vista.mjs nome e n t+2.7 e2 n2 t+4`,
+5. Controllo e commit **una volta per via**, non per casa: `cd tools/test`, `npm run snap -- --facciata "<testo della fonte>"`
+   (prospetto raddrizzato da mettere accanto alla foto raddrizzata, più fronte, scorci e vista dall'alto, tutto in
+   `shots/snap-<nome>/foglio.png`; per un'inquadratura a mano `node vista.mjs nome e n t+2.7 e2 n2 t+4`),
    `perl -e 'alarm 1500; exec @ARGV' npm run simula | grep -A3 'problemi\|sullastrada'`. `interazioni` e `prestazioni` solo a fine zona.

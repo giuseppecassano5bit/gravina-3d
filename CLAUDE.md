@@ -48,7 +48,7 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote Copernicus → `dati/geo.json`) |
 | `tools/precarica.mjs` | versioni `?v=` dei dati e precaricamento in `index.html`: da rilanciare dopo ogni cambio di dati o di import (gli strumenti che scrivono `dati/` lo fanno da sé) |
 | `tools/spezza.mjs` | lo script che ha diviso il vecchio monolite (rieseguibile su un monolite rimasto indietro, `--da FILE`) |
-| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi), `difetti`, più `vista`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
+| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi), `difetti`, `snap` (viste rapide di un luogo o di una facciata, con foglio di contatto), più `vista`, `zenit`, `confronto`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
 | `og-image.jpg`, `sitemap.xml` | anteprima per i social (1200×630) e mappa del sito per Google: file separati, il diorama non li usa |
 | `docs/DESIGN.md` | documento di progetto aggiornato, con le decisioni aperte |
 | `docs/DA_FARE.md` | **resoconto di cosa resta da fare**: leggilo a inizio lavoro |
@@ -91,6 +91,7 @@ node prestazioni.mjs dopo        # triangoli, draw call, tempi e memoria con la 
 npm run pages                    # come su GitHub Pages: sotto /gravina-3d/, file 200, precaricamento, versioni dei dati
 npm run impronta -- base         # prima di un cambio di struttura; poi `npm run impronta -- dopo`: il mondo deve restare IDENTICO
 node difetti.mjs                 # difetti delle vie nei riquadri (GRAVINA_ROOT=cartella per un'altra copia del sito)
+npm run snap -- --place duomo    # viste rapide di un luogo (--facciata N per una riga di prospetti.json, --lista per gli id)
 
 # vedere il diorama (da file:// non parte: moduli e dati vogliono un server)
 npm run serve                    # in tools/test: http://localhost:3000/ (con -- --base /gravina-3d/ come su Pages)
