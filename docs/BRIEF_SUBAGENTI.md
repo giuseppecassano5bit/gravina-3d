@@ -38,7 +38,7 @@ Deve contenere: nome del branch e hash dei commit; per ogni palazzo le righe scr
 ## 5. Aggiunte del 10/12/2026 (valgono sopra il resto)
 - **Base del worktree**: appena parti, `git log -1`. Se non sei sull'ultimo commit di `zona-villa` (è già successo: worktree partiti da `lavoro-mappa`), `git reset --hard zona-villa` prima di toccare qualsiasi cosa. Rinomina poi il branch col nome che ti è stato dato.
 - **Commit dopo ogni palazzo** confrontato.
-- **Tetto d'uso**: dopo ogni commit chiama `mcp__ccd_session_mgmt__get_usage` (ToolSearch «select:mcp__ccd_session_mgmt__get_usage»). Se la finestra di 5 ore è ≥ 75% o la settimana è ≥ 93% (o le soglie scritte nel tuo prompt), non cominciare altro: committa, chiudi il tab e consegna il rapporto.
+- **Nessun tetto d'uso** (richiesta del committente del 10/12/2026, vale finché il prompt non ne scrive uno): lavora finché non ti interrompe il limite. Per questo **committa subito dopo ogni palazzo confrontato**, senza accumulare lavoro non salvato. Se vieni ripreso dopo un'interruzione, guarda prima `git status` e `git log` e riparti da lì.
 - **Non finire in anticipo**: la tua assegnazione è una coda in ordine di priorità; finito un punto passa al successivo.
 - Economia: screenshot ridotti (0,55) per esplorare, a scala piena solo per misurare; un solo confronto finale per palazzo, salvo errori.
 - Lezioni dell'ultimo giro: un poligono OSM può contenere 2–4 palazzi veri; se la strada al piede del muro sta più su o più giù del pano, correggi le quote; nelle vie strette il raddrizzamento è indicativo e decide il confronto; controlla anche da un secondo punto di vista (gli alberi ingannano); fidati delle mensole, non delle solette; su macOS non c'è `timeout` (`perl -e 'alarm N; exec @ARGV'`).

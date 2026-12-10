@@ -2,9 +2,9 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 
 PRIMA DI TUTTO leggi: CLAUDE.md, docs/VINCOLI.md, docs/BRIEF_SUBAGENTI.md, le prime righe di docs/DA_FARE.md e questo file per intero.
 
-## PROGRAMMA: SEI IL COORDINATORE, 3 SUBAGENTI IN PARALLELO FINO A POCO PRIMA DEL LIMITE
+## PROGRAMMA: SEI IL COORDINATORE, 3 SUBAGENTI IN PARALLELO FINO A ESAURIRE IL LIMITE
 
-Lancia 3 subagenti (`Agent`, `general-purpose`, `isolation: "worktree"`, in background). Il committente chiede espressamente `model: "sonnet"` ed `effort: "high"` per tutti e tre. Non rifare tu le facciate. Ogni subagente ha una CODA in ordine di priorità e passa al punto successivo finché non scatta il tetto d'uso. Prima di lanciarli stabilisci i confini e scrivili nei prompt: due subagenti non toccano mai lo stesso muro.
+Lancia 3 subagenti (`Agent`, `general-purpose`, `isolation: "worktree"`, in background). Il committente chiede espressamente `model: "sonnet"` ed `effort: "high"` per tutti e tre. Non rifare tu le facciate. Ogni subagente ha una CODA in ordine di priorità e passa al punto successivo finché non li ferma il limite. Prima di lanciarli stabilisci i confini e scrivili nei prompt: due subagenti non toccano mai lo stesso muro.
 
 - **A · Attorno a Sant'Agostino** (branch `agostino-resti`): 1) il palazzo bianco a est del giallo sulla piazzetta (il residuo più visibile: oggi lì c'è un corpo basso color crema che non corrisponde alla foto); 2) i palazzi bianco e ocra del lato sud di Piazza Pellicciari; 3) le altre tre pareti del chiostro e il fronte ovest del convento, per quel che si vede da Earth 3D; 4) confronto della piazzetta e ritocchi (posizioni dell'arredo, un lampione copre la finestra centrale della chiesa nello scatto da «6 Via S. Vito Vecchio»: controlla se è al posto giusto).
 - **B · Via Fighera e Via Santa Cecilia** (branch `fighera-cecilia`): Fighera a est fino a (446,83) e a ovest fino a (288,0); Santa Cecilia: arco o passaggio coperto e resto della via.
@@ -12,12 +12,12 @@ Lancia 3 subagenti (`Agent`, `general-purpose`, `isolation: "worktree"`, in back
 
 Dopo le vie: arredo interno della Villa (lampioni, panchine; non verificato) e chiusura della zona (`interazioni`, `prestazioni`).
 
-## TETTO D'USO (letto con `mcp__ccd_session_mgmt__get_usage`, caricalo con ToolSearch)
+## USO: SI CONSUMA TUTTO (richiesta del committente del 10/12/2026)
 
-- All'avvio leggi percentuali e ora di azzeramento e dimmele in una riga. La settimana si azzera il 14/12 verso le 02:00 italiane (il 10/12 era all'88%).
-- I subagenti chiamano `get_usage` dopo ogni palazzo committato. **Si fermano quando la finestra di 5 ore arriva al 75% oppure la settimana al 93%** (il primo che capita): committano, consegnano il rapporto e basta. Metti queste soglie nel prompt di ognuno.
-- Il margine che resta è tuo: confronti a campione, unione dei branch, `simula`, poi (solo se il tetto lo permette) `interazioni` e `prestazioni`, README, DA_FARE, commit, prompt per la chat dopo. Se all'avvio la settimana è già oltre il 90%, non lanciare subagenti e dimmelo.
-- Tre subagenti in parallelo costano circa 55–60 punti della finestra di 5 ore e 8 punti della settimana in meno di un'ora.
+- Niente soglie: i subagenti lavorano finché non li ferma il limite. Il committente ha un ripristino gratuito delle finestre da usare entro il 10/12/2026: quando i limiti si esauriscono lo usa, poi scrive «continua» e tu riprendi i subagenti con `SendMessage` al loro agentId (non ne lanci di nuovi).
+- All'avvio leggi percentuali e ora di azzeramento (`mcp__ccd_session_mgmt__get_usage`) e dimmele in una riga.
+- Si committa dopo ogni palazzo: il limite può arrivare in qualsiasi momento. Unione, `simula` e documenti si fanno quando i subagenti hanno consegnato (anche dopo il ripristino).
+- Tre subagenti in parallelo costano circa 55–60 punti della finestra di 5 ore e 8–9 punti della settimana in meno di un'ora.
 
 ## STATO
 
