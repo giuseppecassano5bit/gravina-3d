@@ -44,6 +44,16 @@ node difetti.mjs shots/difetti-dopo.json
 GRAVINA_HTML=tools/test/shots/prima.html node difetti.mjs shots/difetti-prima.json   # git show main:index.html > shots/prima.html
 ```
 
+Impronta del diorama (refactor/v2-moduli): un riassunto numerico di ciò che il codice costruisce (GEO e CONFIG,
+rete stradale, monumenti, geometrie e materiali della scena, stili calcolati dell'interfaccia, pixel di tre inquadrature
+fisse). Serve per le modifiche di struttura (moduli, dati esterni), che devono lasciare il mondo identico: si prende
+l'impronta sul codice di partenza e si confronta dopo ogni passo. È deterministica: due esecuzioni danno lo stesso risultato.
+
+```bash
+npm run impronta -- base    # riferimento in shots/impronta-base.json (sul codice di partenza)
+npm run impronta -- dopo    # confronto voce per voce con base: «IDENTICA» o l'elenco delle differenze (uscita 1)
+```
+
 Rumore dei motori (blocco 4.4): per ogni mezzo una guida simulata (minimo, partenza, crociera, a tavoletta
 fino alla sua velocità massima, rilascio, frenata come prima di un incrocio, frenata fino a fermi) resa senza altoparlanti in `shots/motore-<mezzo>.wav`, da ascoltare;
 controlla anche saturazione e valori anomali e che dal vivo il motore cambi giri e marce:
