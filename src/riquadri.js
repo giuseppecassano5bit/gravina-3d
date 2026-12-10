@@ -1,0 +1,1696 @@
+// Sezione 6e del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
+import * as THREE from 'three';
+import { CONFIG, PALETTE } from './config.js';
+import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
+import { COVER, DATA, GEO, setteCamere } from './dati.js';
+import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
+import { Sottopassi } from './rete.js';
+import { World } from './mondo.js';
+import { Buildings } from './edifici.js';
+import { Details, FACCIATE, Meninni, SCUOLE, Scacchi, Sportland, Villette } from './details/index.js';
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 6e. LA CITTÀ A RIQUADRI
+ *     La zolla è divisa in riquadri da 240 m. Ogni riquadro è una mesh sola
+ *     (terreno, vie della città moderna, edifici, alberi, binari, fianco
+ *     della zolla), così il frustum culling lavora e le draw call restano
+ *     poche. Il terreno ha maglie di 5 m nel centro storico, 15 m in città
+ *     e 30 m in campagna; tra maglie diverse i vertici di confine seguono
+ *     la maglia più larga (niente fessure). I riquadri del centro storico
+ *     si costruiscono subito, gli altri pochi per fotogramma, dal più vicino.
+ *     In città finestre, marciapiedi e binari li disegna lo shader: zero
+ *     triangoli. Vie, case, finestre, torrini e alberi del centro storico si
+ *     preparano prima (builderAt) ed entrano nella mesh del loro riquadro.
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+/** Tipi di superficie disegnati dallo shader della città (attributo aInfo.x). */
+const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18 };
+/** Blocco N1: tipo di superficie dello shader per il codice OSM delle vie del centro storico (edge.surface). */
+const PAVING = [SURF.PAVE, SURF.PAVE, SURF.ASPH, SURF.COBBLE, SURF.EARTH, SURF.ROMBI];
+/** Blocco 4.5: quanto sballotta il mezzo su ogni superficie del centro storico (l'asfalto niente). */
+const ROUGH = { [SURF.PAVE]: 1, [SURF.ASPH]: 0, [SURF.COBBLE]: 1, [SURF.EARTH]: 0.7, [SURF.ROMBI]: 1 };
+
+/**
+ * Materiale della città: colori per faccia, come il resto del diorama, più i motivi disegnati
+ * dallo shader a costo zero in triangoli. aInfo = [tipo, a, b, c]:
+ *  - vie (1 urbana, 2 di campagna, 3 sterrato): a = distanza dal centro con segno, b = mezza
+ *    larghezza (+100 con la mezzeria tratteggiata), c = metri percorsi;
+ *  - facciate (4 palazzine, 5 capannoni): a = quota del suolo, b = quota del tetto, c = metri lungo
+ *    il perimetro più 3100 × il seme dell'edificio (campate e varietà senza derivate);
+ *  - binari (6): a = distanza dal centro, b = mezzo scartamento, c = metri percorsi;
+ *  - fianco della zolla (7): strati di tufo per quota;
+ *  - facciate del centro storico (8, blocco N1): a = quota del suolo nel vertice, b = quota del tetto,
+ *    c = metri lungo il muro + 100 × numero del muro: zoccolo in conci, marcapiano, cornicione, pluviali;
+ *  - vie del centro storico secondo la superficie OSM (blocco N1): 9 lastre squadrate (chianche), 10 asfalto,
+ *    11 ciottoli, 12 terra, 13 lastre a rombi (Piazza Benedetto XIII). a = distanza dal centro, b = mezza
+ *    larghezza (negativa: piazze e dischi, il disegno segue le coordinate del mondo), c = metri percorsi;
+ *  - finestre e porte del centro storico (14, blocco N1): a, b = metri dal centro dell'apertura, c = codice
+ *    (1 porta, 2 ad arco, 4 persiane aperte, 8 porta-finestra del balcone, più 16 × il seme): cornice e
+ *    davanzale di pietra, persiane a stecche, portoni a riquadri; fuori dall'arco il pannello sparisce;
+ *  - conci di pietra delle facciate delle chiese (15, blocco N3): a = metri lungo il muro, b = altezza e c = larghezza
+ *    del concio; file sfalsate coi giunti, i conci alti più di 0,45 m sono a bugnato (giunti larghi e scuri);
+ *  - scuole (16, blocco N3): come le facciate (4), ma c = metri lungo il perimetro + 3100 × il codice delle finestre a
+ *    nastro (bit: 1 montanti verdi, 2 a gruppi di tre luci, 4 tapparelle mezze abbassate), coi davanzali chiari.
+ *  - villette (17, blocco N4b): a = quota del suolo, b = quota della cima del muro, c = campate (una ogni 3 m circa, la
+ *    parte frazionaria è la posizione nella campata) + 1000 × codice (bit: 1 fasce ai piani, 2 tapparelle, 4 pluviale
+ *    all'inizio del muro, 8 parapetto della terrazza, 16 zoccolo di pietra); la parte frazionaria del tipo (16,55 +
+ *    0,028 × k) dice quanti piani dal tetto hanno la porta-finestra del balcone (k mod 8), niente zoccolo (8), garage (16).
+ *    Piani da 3 m contati dal tetto; persiane o tapparelle, porte-finestre, zoccolo, pluviali, parapetto con la copertina;
+ *  - ringhiere delle villette (18, blocco N4b): a = metri lungo la ringhiera, b = altezza da 0 a 1, c = tipo (0 sbarre
+ *    di ferro scuro, 1 verdi, 2 bianche, 3 vetro, 4 muratura); il colore della faccia è il muro dietro, in ombra tra le sbarre
+ *    (da 10 a 14 le recinzioni dei giardini: tra le sbarre il colore della faccia così com'è, il verde dietro).
+ * Oltre una certa distanza i motivi si sfumano nel colore medio (niente sfarfallio).
+ */
+function cityMaterial() {
+  const v3 = (hex) => { const c = new THREE.Color(hex); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+  const shutters = PALETTE.shutters.map(v3);
+  const helpers = /* glsl */ `
+    varying vec4 vInfo;
+    varying vec3 vWPos;
+    float cityHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    vec3 cityShutter(float r) { return r < 0.2 ? ${shutters[0]} : r < 0.4 ? ${shutters[1]} : r < 0.6 ? ${shutters[2]} : r < 0.8 ? ${shutters[3]} : ${shutters[4]}; }
+  `;
+  const body = /* glsl */ `
+    float cityKind = floor(vInfo.x + 0.5);
+    if (cityKind > 0.5) {
+      vec3 c = diffuseColor.rgb;
+      vec3 glow = vec3(0.0);
+      if (cityKind < 3.5) {
+        // Vie: asfalto (o terra battuta), marciapiedi con il cordolo, linee bianche.
+        float dash = step(90.0, vInfo.z), hw = vInfo.z - dash * 100.0, lat = abs(vInfo.y), along = vInfo.w;
+        float fade = 1.0 - smoothstep(0.08, 0.25, fwidth(lat));
+        if (cityKind > 2.5) {
+          c = ${v3('#b59a72')} * (0.94 + 0.08 * cityHash(floor(vWPos.xz * 0.7)));
+          c = mix(c, ${v3('#9c8260')}, fade * (1.0 - smoothstep(0.15, 0.35, abs(lat - 0.8))));
+        } else {
+          c = ${v3('#6f6a64')} * (0.95 + 0.07 * cityHash(floor(vWPos.xz * 0.6)));
+          float sw = cityKind < 1.5 && hw > 3.0 ? clamp(hw * 0.24, 1.2, 2.2) : 0.0;
+          if (sw > 0.0 && lat > hw - sw) c = ${v3('#cfc6b4')} * (0.96 + 0.06 * step(0.5, fract(along / 1.2)));
+          else if (sw > 0.0 && lat > hw - sw - 0.2) c = ${v3('#e4dccb')};
+          else if (cityKind > 1.5 && hw > 2.4 && abs(lat - (hw - 0.35)) < 0.09) c = mix(c, ${v3('#e8e2d2')}, fade);
+          else if (dash > 0.5 && lat < 0.09 && fract(along / 6.0) < 0.5) c = mix(c, ${v3('#eee8da')}, fade);
+        }
+      } else if (cityKind < 5.5) {
+        // Facciate: finestre con le persiane per piano e campata, negozi al piano terra.
+        // u = metri lungo il perimetro dell'edificio (più 1000 × seme): niente derivate, niente normali.
+        float u = vInfo.w, h = vWPos.y - vInfo.y, below = vInfo.z - vWPos.y, seed = fract(floor(u / 3100.0) * 0.6180339);
+        if (cityKind < 4.5) {
+          float cu = u / 3.1, fx = fract(cu), fy = h / 3.3, fr = fract(fy), row = floor(fy);
+          float lod = 1.0 - smoothstep(0.3, 0.7, max(fwidth(cu), fwidth(fy)));
+          float r = cityHash(vec2(floor(cu), row));
+          if (below < 0.6) c *= 1.07;                                            // parapetto del terrazzo
+          else if (row < 0.5 && h > 0.2) {
+            float shop = step(0.1, fx) * step(fx, 0.9) * step(fr, 0.78) * step(0.35, seed);
+            float lit = step(r, 0.3);
+            c = mix(c, mix(c * 0.93, lit > 0.5 ? ${v3('#f2c07a')} : ${v3('#3a3a3f')}, shop), lod);
+            glow = ${v3('#ff9d4a')} * 0.35 * shop * lit * lod;
+          } else if (below > 1.2) {
+            float win = step(0.3, fx) * step(fx, 0.7) * step(0.24, fr) * step(fr, 0.8);
+            float slab = step(0.18, fx) * step(fx, 0.82) * step(0.17, fr) * step(fr, 0.24) * step(0.5, fract(seed * 7.0));
+            float lit = step(r, 0.1);
+            vec3 w = lit > 0.5 ? ${v3('#f6c47e')} : r < 0.55 ? cityShutter(fract(r * 13.7)) : ${v3('#34343a')};
+            c = mix(c, w, win * lod);
+            c = mix(c, c * 1.1, slab * lod);
+            glow = ${v3('#ff9d4a')} * 0.45 * win * lit * lod;
+          }
+          c = mix(c * 0.9, c, lod);
+        } else {
+          c *= 0.95 + 0.05 * step(0.5, fract(u / 0.9));                          // lamiera ondulata
+          if (below > 0.9 && below < 1.7) c = mix(c, ${v3('#4a4c50')}, 0.8);    // finestratura alta
+        }
+      } else if (cityKind > 5.5 && cityKind < 6.5) {
+        // Binari: massicciata, traversine e rotaie.
+        float lat = abs(vInfo.y), g = vInfo.z, along = vInfo.w;
+        float fade = 1.0 - smoothstep(0.1, 0.3, fwidth(along));
+        c = ${v3('#8d8174')} * (0.92 + 0.1 * cityHash(floor(vWPos.xz * 1.5)));
+        float sleeper = step(lat, g + 0.45) * step(fract(along / 0.62), 0.38);
+        c = mix(c, ${v3('#6b5a48')}, sleeper * fade);
+        c = mix(c, ${v3('#3c3a38')}, (1.0 - smoothstep(0.03, 0.09, abs(lat - g))) * max(fade, 0.5));
+      } else if (cityKind > 7.5 && cityKind < 8.5) {
+        // Facciate del centro storico (blocco N1): zoccolo di conci squadrati che segue il suolo, cimasa,
+        // marcapiano ai piani (contati dal tetto, come le finestre), cornicione con l'ombra, pluviali agli angoli.
+        float g = vInfo.y, top = vInfo.z, wid = floor(vInfo.w / 100.0 + 0.0005), x = vInfo.w - wid * 100.0;
+        float h = vWPos.y - g, below = top - vWPos.y, r = cityHash(vec2(wid, 7.0));
+        float lod = 1.0 - smoothstep(0.2, 0.5, max(fwidth(x), fwidth(vWPos.y)));
+        vec3 stone = ${v3('#cdb990')} * (0.96 + 0.08 * r);
+        float plinth = 0.85 + 0.35 * r;
+        if (h < plinth) {
+          float row = floor(vWPos.y / 0.42), off = mod(row, 2.0) * 0.5, bx = fract(x / 0.95 + off), by = fract(vWPos.y / 0.42);
+          float joint = 1.0 - step(0.05, bx) * step(bx, 0.95) * step(0.07, by) * step(by, 0.93);
+          vec3 block = stone * (0.88 + 0.14 * cityHash(vec2(floor(x / 0.95 + off) + wid * 13.0, row)));
+          c = mix(stone * 0.9, mix(block, block * 0.72, joint), lod);
+          if (h > plinth - 0.09) c = stone * 1.07;                               // cimasa dello zoccolo
+        } else if (below < 0.26 + 0.1 * r) {
+          c = stone * 1.1;                                                       // cornicione
+        } else if (below < 0.4 + 0.1 * r) {
+          c *= mix(1.0, 0.76, lod);                                              // la sua ombra
+        } else {
+          float fy = (top - 0.6 - vWPos.y) / 3.3, k = floor(fy + 0.5);
+          if (r > 0.3 && k >= 1.0 && h > 2.6 && abs(fy - k) * 3.3 < 0.09) c = mix(c, stone * 1.04, lod);   // marcapiano
+          if (r < 0.22 && x > 0.25 && x < 0.34) c = mix(c, ${v3('#8b8780')}, lod);                     // pluviale, su un muro ogni 4 o 5
+        }
+      } else if (cityKind > 8.5 && cityKind < 13.5) {
+        // Vie del centro storico (blocco N1), secondo la superficie OSM; tombini radi a metà via.
+        float lat = vInfo.y, hw = vInfo.z, along = vInfo.w;
+        vec2 p = hw < 0.0 ? vec2(vWPos.x, -vWPos.z) : vec2(along, lat);
+        float fade = 1.0 - smoothstep(0.05, 0.18, max(fwidth(p.x), fwidth(p.y)));
+        if (cityKind < 9.5) {
+          // lastre squadrate (chianche) a file di traverso, sfalsate, coi giunti
+          float row = floor(p.x / 0.5), w = 0.55 + 0.35 * cityHash(vec2(row, 9.0));
+          float u = (p.y + cityHash(vec2(row, 3.0))) / w, col = floor(u), fu = fract(u), fv = fract(p.x / 0.5);
+          float joint = 1.0 - step(0.045, fv) * step(fv, 0.955) * step(0.035, fu) * step(fu, 0.965);
+          vec3 st = ${v3('#d8cbaf')} * (0.88 + 0.15 * cityHash(vec2(col, row)));
+          c = mix(${v3('#d2c5a8')}, mix(st, st * 0.72, joint), fade);
+        } else if (cityKind < 10.5) {
+          c = ${v3('#77726b')} * (0.94 + 0.08 * cityHash(floor(vWPos.xz * 0.5)));                 // asfalto
+        } else if (cityKind < 11.5) {
+          // ciottoli tondi di calcare, a file sfalsate
+          vec2 q = p / 0.22; q.x += 0.5 * mod(floor(q.y), 2.0);
+          float d = length(fract(q) - 0.5), r = cityHash(floor(q));
+          c = mix(${v3('#bdb197')}, mix(${v3('#9d917a')}, ${v3('#d4c9b0')} * (0.88 + 0.16 * r), 1.0 - smoothstep(0.34, 0.46, d)), fade);
+        } else if (cityKind < 12.5) {
+          c = ${v3('#b49a72')} * (0.93 + 0.09 * cityHash(floor(vWPos.xz * 0.7)));                 // terra battuta
+        } else {
+          // Piazza Benedetto XIII: lastre chiare in diagonale, con file più scure che disegnano i rombi
+          vec2 r = vec2(p.x + p.y, p.x - p.y) * 0.7071 / 0.6, f = fract(r), k = floor(r);
+          float joint = 1.0 - step(0.04, f.x) * step(f.x, 0.96) * step(0.04, f.y) * step(f.y, 0.96);
+          float band = step(mod(k.x, 7.0), 0.5) + step(mod(k.y, 7.0), 0.5);
+          vec3 st = mix(${v3('#e3d8bf')}, ${v3('#c2b398')}, min(band, 1.0)) * (0.92 + 0.1 * cityHash(k));
+          c = mix(${v3('#dacfb5')}, mix(st, st * 0.78, joint), fade);
+        }
+        if (hw > 1.6 && cityKind < 10.5) {
+          float k = floor(along / 70.0), a0 = k * 70.0 + 18.0 + 34.0 * cityHash(vec2(k, floor(hw * 10.0)));
+          float rr = length(vec2(along - a0, lat));
+          if (rr < 0.34) c = mix(c, rr > 0.29 ? ${v3('#3b3835')} : ${v3('#5a5651')} * (0.9 + 0.2 * step(0.5, fract((along - a0) * 6.0))), fade);   // tombino
+        }
+      } else if (cityKind > 17.5) {
+        // Ringhiere delle villette (blocco N4b): sbarre ogni 11 cm col corrimano, vetro coi montanti, o muratura con la
+        // copertina; tra le sbarre si vede il muro dietro, in ombra.
+        float s = vInfo.y, yl = vInfo.z, type = floor(vInfo.w + 0.5), see = step(9.5, type);
+        type -= 10.0 * see;                                                      // 10–14: recinzioni, dietro la siepe del giardino
+        float lod = 1.0 - smoothstep(0.02, 0.07, fwidth(s));
+        vec3 gap = see > 0.5 ? c : c * 0.55, metal = type < 0.5 ? ${v3('#2b2826')} : type < 1.5 ? ${v3('#3f6b45')} : ${v3('#e3e0d8')};
+        float rail = step(0.92, yl) + step(yl, 0.06);
+        if (type > 3.5) {
+          c = c * 1.02;
+          if (yl > 0.9) c = ${v3('#ece8de')};                                   // copertina
+        } else if (type > 2.5) {
+          float post = step(abs(fract(s / 1.1) - 0.5), 0.025);
+          c = mix(gap, ${v3('#a9bcc2')}, 0.55);
+          c = mix(c, ${v3('#9a9da0')}, max(step(0.93, yl), post * lod));
+        } else {
+          float bar = step(abs(fract(s / 0.11) - 0.5), 0.1);
+          c = mix(mix(gap, metal, 0.32), mix(gap, metal, max(bar, rail)), lod);
+          c = mix(c, metal, rail);
+        }
+      } else if (cityKind > 16.5) {
+        // Villette (blocco N4b): intonaco dell'unità (colore della faccia), zoccolo, piani da 3 m contati dal tetto con le
+        // finestre (persiane o tapparelle) o le porte-finestre dei balconi, garage al piano terra, pluviale tra le unità,
+        // parapetto della terrazza con la copertina. Varietà per unità dal colore del muro.
+        float xc = floor((vInfo.x - 16.55) / 0.028 + 0.5), wc = floor(vInfo.w / 1000.0 + 0.0005), bay = vInfo.w - wc * 1000.0;
+        float nBalc = mod(xc, 8.0), noZoc = mod(floor(xc / 8.0), 2.0), garage = mod(floor(xc / 16.0), 2.0);
+        float bands = mod(wc, 2.0), tapp = mod(floor(wc / 2.0), 2.0), pluv = mod(floor(wc / 4.0), 2.0), par = mod(floor(wc / 8.0), 2.0), stoneZ = mod(floor(wc / 16.0), 2.0);
+        float g = vInfo.y, top = vInfo.z, h = vWPos.y - g, below = top - vWPos.y;
+        float d = (below - par) / 3.0, row = floor(d), lh = (1.0 - (d - row)) * 3.0;          // lh: 0 al pavimento, 3 al soffitto
+        float fx = fract(bay), bi = floor(bay), bottom = top - par - (row + 1.0) * 3.0;
+        float lod = 1.0 - smoothstep(0.3, 0.7, max(fwidth(bay), fwidth(d)));
+        float hue = fract(c.r * 31.7 + c.g * 17.3 + c.b * 11.1), r = cityHash(vec2(bi + floor(top * 7.0), row + floor(g)));
+        vec3 shut = hue < 0.3 ? ${v3('#4f7a4a')} : hue < 0.55 ? ${v3('#6b4a33')} : hue < 0.8 ? ${v3('#8e9093')} : ${v3('#e9e6df')};
+        vec3 wallc = c;
+        if (par > 0.5 && below < 1.0) {
+          c = wallc * 1.03;
+          if (below < 0.07) c = ${v3('#ece8de')};                               // copertina del parapetto
+          else if (below > 0.93) c = wallc * 0.9;                                // ombra della soletta del tetto
+        } else if (noZoc < 0.5 && h < 0.85) {
+          if (stoneZ > 0.5) {                                                    // zoccolo di lastre di pietra
+            float bx = fract(bay * 4.0 + 0.5 * step(0.42, h)), by = fract(h / 0.42);
+            float joint = 1.0 - step(0.03, bx) * step(bx, 0.97) * step(0.06, by) * step(by, 0.94);
+            c = mix(${v3('#c9c1b0')}, mix(${v3('#cfc6b4')}, ${v3('#9d968a')}, joint), lod);
+          } else c = mix(wallc * 0.58, ${v3('#7f7466')}, 0.45);                  // zoccolo intonacato scuro
+          if (h > 0.78) c = ${v3('#e6e1d6')};                                    // cimasa
+        } else if (bottom > g - 3.0) {
+          float ground = step(bottom, g + 2.0), door = step(row + 0.5, nBalc) * (1.0 - ground);
+          float x0 = door > 0.5 ? 0.31 : 0.33, x1 = 1.0 - x0, y0 = door > 0.5 ? 0.04 : 0.95, y1 = 2.35;
+          float inW = step(x0, fx) * step(fx, x1) * step(y0, lh) * step(lh, y1);
+          float frame = step(x0 - 0.03, fx) * step(fx, x1 + 0.03) * step(y0 - 0.04, lh) * step(lh, y1 + 0.05) * (1.0 - inW);
+          float sill = (1.0 - door) * step(x0 - 0.05, fx) * step(fx, x1 + 0.05) * step(0.86, lh) * step(lh, 0.95);
+          float gar = garage * ground * step(mod(bi, 2.0), 0.5) * step(0.12, fx) * step(fx, 0.88) * step(0.02, h) * step(h, 2.3);
+          vec3 w = c;
+          if (bands > 0.5 && lh < 0.16) w = wallc * 1.06;                        // fascia della soletta a ogni piano
+          if (pluv > 0.5 && bay < 0.045) w = ${v3('#a6a39c')};                   // pluviale tra le unità
+          if (gar > 0.5) {
+            w = ${v3('#cfccc4')} * (1.0 - 0.1 * step(0.5, fract(h / 0.3)));          // portone sezionale del garage
+          } else if (inW > 0.5) {
+            float lit = step(0.93, r), q = (lh - y0) / (y1 - y0);
+            vec3 glass = lit > 0.5 ? ${v3('#f6c47e')} : ${v3('#353a40')};
+            if (tapp > 0.5) {
+              float down = 0.15 + 0.7 * fract(r * 7.3);                           // tapparella abbassata da sopra
+              w = q > 1.0 - down ? ${v3('#d6d2c8')} * (1.0 - 0.12 * step(0.5, fract(lh / 0.05))) : glass;
+            } else if (r < 0.45) {
+              w = shut * (1.0 - 0.18 * step(0.62, fract(lh / 0.07)));             // persiane chiuse a stecche
+              if (abs(fx - 0.5) < 0.012) w = shut * 0.7;
+            } else w = glass;
+            if (abs(fx - 0.5) < 0.01 || (door < 0.5 && abs(q - 0.68) < 0.012)) w = ${v3('#e2ded6')};   // telaio
+            glow = ${v3('#ff9d4a')} * 0.4 * lit * lod * (tapp > 0.5 ? step(q, 0.3) : 1.0);
+          } else if (frame > 0.5) {
+            w = ${v3('#e7e3da')};                                                 // cornice
+          } else if (sill > 0.5) {
+            w = ${v3('#efece4')};                                                 // davanzale di marmo
+          } else if (tapp < 0.5 && r > 0.45 && r < 0.8 && lh > y0 && lh < y1 && (abs(fx - x0 + 0.09) < 0.08 || abs(fx - x1 - 0.09) < 0.08)) {
+            w = shut * (1.0 - 0.18 * step(0.62, fract(lh / 0.07)));               // persiane aperte ai lati
+          }
+          c = mix(wallc * 0.95, w, lod);
+        }
+      } else if (cityKind > 15.5) {
+        // Scuole (blocco N3): finestre a nastro per piano (3,4 m), vetri coi montanti ogni 1,25 m e il davanzale chiaro.
+        float k = floor(vInfo.w / 3100.0 + 0.0005), x = vInfo.w - k * 3100.0, h = vWPos.y - vInfo.y, below = vInfo.z - vWPos.y;
+        float green = mod(k, 2.0), groups = mod(floor(k / 2.0), 2.0), shut = mod(floor(k / 4.0), 2.0);
+        float fy = h / 3.4, fr = fract(fy), px = x / 1.25, fx = fract(px);
+        float lod = 1.0 - smoothstep(0.3, 0.7, max(fwidth(px), fwidth(fy)));
+        float pier = groups * step(2.5, mod(floor(px), 4.0));
+        if (below > 0.8 && h > 0.5) {
+          float band = step(0.33, fr) * step(fr, 0.72) * (1.0 - pier), sill = step(0.29, fr) * step(fr, 0.33) * (1.0 - pier);
+          float mull = 1.0 - step(0.05, fx) * step(fx, 0.95) * step(0.36, fr) * step(fr, 0.69);
+          vec3 glass = ${v3('#4d5b68')} * (0.85 + 0.3 * cityHash(vec2(floor(px), floor(fy))));
+          if (shut > 0.5 && fr > 0.58) glass = ${v3('#cbc8be')} * (1.0 - 0.12 * step(0.5, fract((fr - 0.58) * 40.0)));   // tapparelle
+          c = mix(c, mix(glass, green > 0.5 ? ${v3('#4f7f4b')} : ${v3('#3a3d41')}, mull), band * lod);
+          c = mix(c, c * 1.12 + 0.03, sill * lod);
+        }
+        c = mix(c * 0.92, c, lod);
+      } else if (cityKind > 14.5) {
+        // Conci squadrati delle facciate delle chiese (blocco N3): file sfalsate coi giunti, un po' di varietà per concio;
+        // i conci alti (bugnato) hanno i giunti più larghi e più scuri.
+        float x = vInfo.y, bh = vInfo.z, bw = vInfo.w, rus = step(0.45, bh);
+        float row = floor(vWPos.y / bh), off = mod(row, 2.0) * 0.5, u = x / bw + off;
+        float bx = fract(u), by = fract(vWPos.y / bh), jw = (0.022 + 0.03 * rus) / bw, jh = (0.022 + 0.03 * rus) / bh;
+        float joint = 1.0 - step(jw, bx) * step(bx, 1.0 - jw) * step(jh, by) * step(by, 1.0 - jh);
+        float lod = 1.0 - smoothstep(0.2, 0.5, max(fwidth(u), fwidth(vWPos.y / bh)));
+        vec3 block = c * (0.93 + 0.1 * cityHash(vec2(floor(u), row)));
+        c = mix(c, mix(block, c * (0.85 - 0.17 * rus), joint), lod);
+      } else if (cityKind > 13.5) {
+        // Finestre e porte del centro storico (blocco N1): cornice di pietra, davanzale, persiane o portone.
+        float x = vInfo.y, y = vInfo.z, code = vInfo.w, seed = floor(code / 16.0) / 64.0;
+        float door = mod(code, 2.0), arch = mod(floor(code / 2.0), 2.0), open = mod(floor(code / 4.0), 2.0), tall = mod(floor(code / 8.0), 2.0);
+        float hw = door > 0.5 ? 0.6 : 0.475, hh = door > 0.5 || tall > 0.5 ? 1.2 : 0.675, ax = abs(x);
+        float lod = 1.0 - smoothstep(0.03, 0.09, max(fwidth(x), fwidth(y)));
+        vec3 frame = ${v3('#e6d9bc')} * (0.95 + 0.08 * seed), wood = c;
+        if (arch > 0.5 && y > hh - hw) {                                         // lunetta: fuori dall'arco niente pannello
+          float r = length(vec2(x, y - (hh - hw)));
+          if (r > hw + 0.17) discard;
+          if (r > hw) { c = frame; }
+          else c = mix(wood * 0.8, ${v3('#2e2b28')}, step(0.5, fract(atan(y - (hh - hw), x) * 1.6)) * 0.6);   // raggiera della lunetta
+        } else if (ax > hw || y > hh) {
+          c = frame;                                                              // cornice
+        } else if (y < -hh) {
+          c = frame * 1.06;                                                       // davanzale o soglia
+        } else if (door > 0.5) {
+          // portone in legno a riquadri, con la battuta al centro
+          float px = fract((x + hw) / (hw * 2.0) * 2.0), py = fract((y + hh) / 0.66);
+          float inset = step(0.14, px) * step(px, 0.86) * step(0.14, py) * step(py, 0.86);
+          c = wood * mix(1.0, 0.82, inset * lod);
+          if (ax < 0.025) c = wood * 0.6;
+        } else if (open > 0.5 && tall < 0.5) {
+          c = ${v3('#2f3133')};                                                   // vetri scuri e telaio
+          if (ax < 0.03 || abs(y - hh * 0.25) < 0.025) c = frame * 0.9;
+        } else {
+          // persiane chiuse a due ante, a stecche orizzontali
+          c = wood * (1.0 - 0.18 * step(0.62, fract((y + hh) / 0.07)) * lod);
+          if (ax < 0.02) c = wood * 0.65;
+        }
+      } else if (cityKind > 6.5 && cityKind < 7.5) {
+        // Fianco della zolla: strati di tufo ogni 5 m.
+        float b = mod(floor((vWPos.y - ${CONFIG.terrain.baseY.toFixed(1)}) / 5.0), 4.0);
+        c = (b < 0.5 ? ${v3(PALETTE.skirt[0])} : b < 1.5 ? ${v3(PALETTE.skirt[1])} : b < 2.5 ? ${v3(PALETTE.skirt[2])} : ${v3(PALETTE.skirt[3])}) * 0.82;
+      }
+      diffuseColor.rgb = c;
+      totalEmissiveRadiance += glow;
+    }
+  `;
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0 });
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 aInfo;\nvarying vec4 vInfo;\nvarying vec3 vWPos;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvInfo = aInfo;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>\n${helpers}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>\n${body}`);
+  };
+  mat.customProgramCacheKey = () => 'gravina-citta';
+  return mat;
+}
+
+/**
+ * Raccoglitore di triangoli per un riquadro, su array tipizzati che crescono da soli:
+ * posizione, colore (16 bit), normale di faccia (8 bit) e aInfo.
+ * `tri` accetta come TriBuilder [x, y, z], THREE.Color; `out` orienta la faccia.
+ */
+class TileBuilder {
+  constructor(cap = 2048) {
+    this.n = 0;
+    this.pos = new Float32Array(cap * 9);
+    this.col = new Uint16Array(cap * 9);
+    this.info = new Float32Array(cap * 12);
+  }
+  #grow() {
+    const grow = (a) => { const b = new a.constructor(a.length * 2); b.set(a); return b; };
+    this.pos = grow(this.pos); this.col = grow(this.col); this.info = grow(this.info);
+  }
+  /**
+   * Triangolo; con `out` (vettore mondo) la faccia viene girata verso quella direzione.
+   * `info`: null, 4 valori per tutti i vertici o 12 (uno per vertice).
+   */
+  tri(a, b, c, color, info = null, out = null) {
+    let ib = 4, ic = 8;
+    if (out) {
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2];
+      if ((uy * wz - uz * wy) * out[0] + (uz * wx - ux * wz) * out[1] + (ux * wy - uy * wx) * out[2] < 0) { [b, c] = [c, b]; [ib, ic] = [8, 4]; }
+    }
+    if ((this.n + 1) * 9 > this.pos.length) this.#grow();
+    const p = this.n * 9, q = this.n * 12, P = this.pos, I = this.info;
+    P[p] = a[0]; P[p + 1] = a[1]; P[p + 2] = a[2];
+    P[p + 3] = b[0]; P[p + 4] = b[1]; P[p + 5] = b[2];
+    P[p + 6] = c[0]; P[p + 7] = c[1]; P[p + 8] = c[2];
+    const r = Math.round(clamp(color.r, 0, 1) * 65535), g = Math.round(clamp(color.g, 0, 1) * 65535), bl = Math.round(clamp(color.b, 0, 1) * 65535);
+    for (let k = 0; k < 3; k++) { this.col[p + k * 3] = r; this.col[p + k * 3 + 1] = g; this.col[p + k * 3 + 2] = bl; }
+    if (!info) I.fill(0, q, q + 12);
+    else if (info.length === 4) for (let k = 0; k < 12; k++) I[q + k] = info[k % 4];
+    else for (let k = 0; k < 4; k++) { I[q + k] = info[k]; I[q + 4 + k] = info[ib + k]; I[q + 8 + k] = info[ic + k]; }
+    this.n++;
+  }
+  /** Quadrilatero; `info` come in `tri`, oppure 16 valori (uno per vertice). */
+  quad(a, b, c, d, color, info = null, out = null) {
+    if (info && info.length === 16) {
+      this.tri(a, b, c, color, info.slice(0, 12), out);
+      this.tri(a, c, d, color, [...info.slice(0, 4), ...info.slice(8, 16)], out);
+    } else { this.tri(a, b, c, color, info, out); this.tri(a, c, d, color, info, out); }
+  }
+  /** Aggiunge una geometria di Three.js (anche indicizzata) con un colore unico. */
+  addGeometry(geo, color) {
+    const g = geo.index ? geo.toNonIndexed() : geo, P = g.attributes.position;
+    for (let i = 0; i < P.count; i += 3) this.tri([P.getX(i), P.getY(i), P.getZ(i)], [P.getX(i + 1), P.getY(i + 1), P.getZ(i + 1)], [P.getX(i + 2), P.getY(i + 2), P.getZ(i + 2)], color);
+  }
+  /** Accoda i triangoli di un altro raccoglitore (gli strati del centro storico preparati prima del riquadro). */
+  append(o) {
+    while ((this.n + o.n) * 9 > this.pos.length) this.#grow();
+    this.pos.set(o.pos.subarray(0, o.n * 9), this.n * 9);
+    this.col.set(o.col.subarray(0, o.n * 9), this.n * 9);
+    this.info.set(o.info.subarray(0, o.n * 12), this.n * 12);
+    this.n += o.n;
+  }
+  /**
+   * Parallelepipedo senza la faccia di sotto (5 facce, 10 triangoli): base al centro (e, n) alla
+   * quota y, lato sx lungo la direzione u = [est, nord], sz di traverso, alto sy.
+   */
+  box(e, n, y, sx, sy, sz, u, color) {
+    const ax = u[0] * sx / 2, an = u[1] * sx / 2, bx = -u[1] * sz / 2, bn = u[0] * sz / 2;
+    const P = (s, t, h) => [e + s * ax + t * bx, y + h, -(n + s * an + t * bn)];
+    const A = P(-1, -1, 0), B = P(1, -1, 0), C = P(1, 1, 0), D = P(-1, 1, 0), A1 = P(-1, -1, sy), B1 = P(1, -1, sy), C1 = P(1, 1, sy), D1 = P(-1, 1, sy);
+    this.quad(A1, B1, C1, D1, color, null, [0, 1, 0]);
+    this.quad(A, B, B1, A1, color, null, [-bx, 0, bn]);           // i quattro fianchi, girati verso l'esterno
+    this.quad(B, C, C1, B1, color, null, [ax, 0, -an]);
+    this.quad(C, D, D1, C1, color, null, [bx, 0, -bn]);
+    this.quad(D, A, A1, D1, color, null, [-ax, 0, an]);
+  }
+  build() {
+    const n = this.n, pos = this.pos.slice(0, n * 9), nrm = new Int8Array(n * 9);
+    for (let t = 0; t < n; t++) {
+      const p = t * 9;
+      const ux = pos[p + 3] - pos[p], uy = pos[p + 4] - pos[p + 1], uz = pos[p + 5] - pos[p + 2];
+      const wx = pos[p + 6] - pos[p], wy = pos[p + 7] - pos[p + 1], wz = pos[p + 8] - pos[p + 2];
+      let x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx;
+      const l = Math.hypot(x, y, z) || 1;
+      x = Math.round((x / l) * 127); y = Math.round((y / l) * 127); z = Math.round((z / l) * 127);
+      for (let k = 0; k < 3; k++) { nrm[p + k * 3] = x; nrm[p + k * 3 + 1] = y; nrm[p + k * 3 + 2] = z; }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(this.col.slice(0, n * 9), 3, true));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3, true));
+    geo.setAttribute('aInfo', new THREE.BufferAttribute(this.info.slice(0, n * 12), 4));
+    return geo;
+  }
+}
+
+const Tiles = {
+  list: [],
+  group: new THREE.Group(),
+  /** Triangoli per strato (per le misure di prestazioni). */
+  stats: { terreno: 0, vie: 0, edifici: 0, alberi: 0, binari: 0, fianchi: 0, lontano: 0 },
+
+  /** Riquadro che contiene il punto (e, n), o null fuori dalle zolle. */
+  at(e, n) {
+    const i = Math.floor((e - this.e0) / this.size), j = Math.floor((n - this.n0) / this.size);
+    return i >= 0 && j >= 0 && i < this.nx && j < this.ny ? this.grid[j * this.nx + i] : null;
+  },
+
+  /** Nel centro storico (zona Z0) vie ed edifici hanno il dettaglio pieno delle fasi 2–3. */
+  inZ0(e, n) { const [a, b, c, d] = GEO.meta.z0; return e >= a && e <= b && n >= c && n <= d; },
+
+  /**
+   * Prepara i riquadri: maglia del terreno, e per ciascuno gli edifici, i tratti di via,
+   * gli incroci e i binari che gli appartengono (per il punto medio).
+   */
+  init(network, { light = false } = {}) {
+    const [e0, e1, n0, n1] = GEO.meta.area, S = GEO.meta.riquadro;
+    Object.assign(this, { e0, n0, size: S, nx: Math.round((e1 - e0) / S), ny: Math.round((n1 - n0) / S), net: network, light });
+    this.group.name = 'citta';
+    this.material = cityMaterial();
+    const [z0a, z0b, z0c, z0d] = GEO.meta.z0, [pa, pb, pc, pd] = CONFIG.terrain.proc;
+    const [fine, city, country] = CONFIG.city.cells;
+    this.grid = new Array(this.nx * this.ny).fill(null);   // null: fuori dalle zolle (blocco F: città, P.I.P., bosco)
+    for (let j = 0; j < this.ny; j++) {
+      for (let i = 0; i < this.nx; i++) {
+        if (!World.inZolle(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S)) continue;
+        const t = { i, j, e0: e0 + i * S, n0: n0 + j * S, e1: e0 + (i + 1) * S, n1: n0 + (j + 1) * S, built: false, mesh: null, buildings: [], roads: [], nodes: [], rails: [] };
+        const overlaps = (a, b, c, d) => t.e0 < b && t.e1 > a && t.n0 < d && t.n1 > c;
+        let urban = 0, river = false;
+        for (let k = 0; k < 64; k++) {
+          const e = t.e0 + ((k % 8) + 0.5) * S / 8, n = t.n0 + (Math.floor(k / 8) + 0.5) * S / 8, c = Relief.coverAt(e, n);
+          if (c === COVER.CITTA || c === COVER.INDUSTRIA || c === COVER.PARCO || c === COVER.SPORT || c === COVER.CIMITERO || c === COVER.PIAZZA) urban++;
+          river ||= Ravine.bed(e, n).d < 40;
+        }
+        t.fine = overlaps(z0a, z0b, z0c, z0d) || (overlaps(pa, pb, pc, pd) && river);
+        const castle = DATA.city().some((b) => b.kind === 7 && b.c[0] > t.e0 - 60 && b.c[0] < t.e1 + 60 && b.c[1] > t.n0 - 60 && b.c[1] < t.n1 + 60);
+        t.cell = t.fine ? fine : urban >= 2 || river || castle ? city : country;
+        t.cell0 = t.cell;                      // la maglia lontana resta questa (×2) anche se quella vicina si raffina (blocco M1)
+        if (river && Gola.touches(t)) t.cell = Math.min(t.cell, CONFIG.city.refine);   // blocco N5: la gola di Capotenda da vicino
+        this.list.push(t);
+        this.grid[j * this.nx + i] = t;
+      }
+    }
+    this._refine(network);
+    this._binRoads(network);
+    this._binRails();
+  },
+
+  /**
+   * Blocco M1: i riquadri attraversati da una via che si scosta dal terreno naturale più di 2 m
+   * (trincee e rilevati, per il limite del 18% o per il tracciato) hanno la maglia di 7,5 m (da
+   * lontano 15): la scarpata resta stretta. Va chiamata prima di adattare il terreno alle vie.
+   */
+  _refine(network) {
+    const fine = CONFIG.city.refine;
+    let count = 0;
+    for (const edge of [...network.edges, ...network.deco]) {
+      if (edge.bridge) continue;
+      const S = edge.samples, st = Math.max(1, Math.round(4 / edge.step));
+      for (let i = 0; i <= edge.count; i += st) {
+        const e = S[i * 3], n = -S[i * 3 + 2];
+        if (this.inZ0(e, n) || Math.abs(S[i * 3 + 1] - Terrain.heightAt(e, n)) < 2) continue;
+        for (const [de, dn] of [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]]) {
+          const t = this.at(e + de, n + dn);
+          if (t && t.cell > fine) { t.cell = fine; count++; }
+        }
+      }
+    }
+    this.refined = count;
+  },
+
+  /**
+   * Orlo del disco di un incrocio fuori dal centro storico (blocco M1): a ogni spicchio la quota
+   * delle vie che arrivano, pesate per l'angolo, così sulle vie in salita il disco non resta piatto.
+   * { r, spokes, ys: quote ai `spokes` + 1 vertici dell'orlo (angolo k / spokes × 2π nel piano x, z) }.
+   */
+  discRim(node) {
+    if (node._rim) return node._rim;
+    const r = node.plaza || Math.max(...node.edges.map((e) => e.width)) / 2 + 0.2, arms = [];
+    for (const edge of node.edges) {
+      const S = edge.samples, k = Math.min(edge.count, Math.round(r / edge.step));
+      for (const idx of edge.a === edge.b ? [k, edge.count - k] : [edge.a === node ? k : edge.count - k]) {
+        arms.push({ a: Math.atan2(S[idx * 3 + 2] - node.pos.z, S[idx * 3] - node.pos.x), y: S[idx * 3 + 1] });
+      }
+    }
+    const spokes = 14, ys = [];
+    for (let k = 0; k <= spokes; k++) {
+      let sw = 0, sy = 0;
+      for (const arm of arms) { const d = angleDiff((k / spokes) * TAU, arm.a), w = 1 / (d * d + 0.02); sw += w; sy += w * arm.y; }
+      ys.push(sw ? sy / sw : node.y);
+    }
+    return (node._rim = { r, spokes, ys });
+  },
+
+  /**
+   * Edifici della città moderna: quota della base, del tetto e del suolo a ogni vertice.
+   * Va chiamata dopo aver adattato il terreno alle vie (Terrain.conformer).
+   */
+  placeBuildings() {
+    this.roofs = [];
+    DATA.city().forEach((b, index) => {
+      const t = this.at(...b.c);
+      if (!t) return;
+      const outer = b.rings[0];
+      let gMin = Infinity, gMax = -Infinity;
+      b.ground = b.rings.map((ring) => ring.map(([e, n]) => { const g = Terrain.heightAt(e, n); gMin = Math.min(gMin, g); gMax = Math.max(gMax, g); return g; }));
+      b.base = gMin - 0.6;
+      b.top = gMax + b.height;
+      // blocco N3: le chiese con la facciata rifatta dalle foto hanno i muri alti come nella foto, sopra la strada
+      b.facade = b.kind === 1 ? FACCIATE.of(outer, b.name) : null;
+      if (b.facade) b.top = b.facade.top = FACCIATE.street(b.facade) + b.facade.alto;
+      b.seed = hash2(index, 1231);
+      b.index = index;
+      if (b.kind === 13 || Villette.shouldPrepare?.(b)) Villette.prepare(b);
+      t.buildings.push(b);
+      this.roofs.push({ pts: outer, top: b.top + (b.kind === 1 ? 4 : 0.5), wall: b.top });
+    });
+  },
+
+  /**
+   * Tratti delle vie fuori dal centro storico, campionati in modo adattivo (da 2 a 8 m:
+   * più fitti in curva e sui cambi di pendenza), e incroci della città.
+   */
+  _binRoads(network) {
+    /** Punti tenuti tra i1 e i2: passo massimo `maxStep` m, scarto massimo `tol` in pianta e `tolY` in quota. */
+    const pick = (edge, i0, i1, maxStep = 8, tol = 0.12, tolY = 0.08) => {
+      const S = edge.samples, keep = [i0];
+      let a = i0;
+      while (a < i1) {
+        let b = a + 1;
+        for (let j = a + 2; j <= i1; j++) {
+          if ((j - a) * edge.step > maxStep) break;
+          let ok = true;
+          for (let m = a + 1; m < j && ok; m++) {
+            const t = (m - a) / (j - a);
+            const dx = lerp(S[a * 3], S[j * 3], t) - S[m * 3], dy = lerp(S[a * 3 + 1], S[j * 3 + 1], t) - S[m * 3 + 1], dz = lerp(S[a * 3 + 2], S[j * 3 + 2], t) - S[m * 3 + 2];
+            ok = Math.hypot(dx, dz) < tol && Math.abs(dy) < tolY;
+          }
+          if (!ok) break;
+          b = j;
+        }
+        keep.push(b);
+        a = b;
+      }
+      return keep;
+    };
+    for (const edge of [...network.edges, ...network.deco]) {
+      if (edge.bridge) continue;
+      const S = edge.samples, stride = Math.max(1, Math.round(2 / edge.step));
+      // stessi punti dei nastri del centro storico (World.buildRoads): i due tratti si toccano
+      const idx = [];
+      for (let i = 0; i < edge.count; i += stride) idx.push(i);
+      idx.push(edge.count);
+      const z0 = (k) => this.inZ0((S[idx[k] * 3] + S[idx[k + 1] * 3]) / 2, -(S[idx[k] * 3 + 2] + S[idx[k + 1] * 3 + 2]) / 2);
+      for (let k = 0; k < idx.length - 1;) {
+        if (z0(k)) { k++; continue; }
+        let m = k;
+        while (m < idx.length - 1 && !z0(m)) m++;
+        const keep = pick(edge, idx[k], idx[m]);
+        for (let q = 0; q + 1 < keep.length; q++) {
+          const a = keep[q], b = keep[q + 1], t = this.at((S[a * 3] + S[b * 3]) / 2, -(S[a * 3 + 2] + S[b * 3 + 2]) / 2);
+          t?.roads.push({ edge, a, b });
+        }
+        k = m;
+      }
+      // Versione lontana: tratti fino a 24 m, anche nel centro storico (lì in chianche, senza
+      // cordoli); le vie cieche del centro storico non ci sono nemmeno da vicino.
+      const deco = network.deco.includes(edge);
+      for (let k = 0; k < idx.length - 1;) {
+        const inside = z0(k);
+        let m = k;
+        while (m < idx.length - 1 && z0(m) === inside) m++;
+        if (!(inside && deco)) {
+          const keep = pick(edge, idx[k], idx[m], 24, 0.6, 0.3);
+          for (let q = 0; q + 1 < keep.length; q++) {
+            const a = keep[q], b = keep[q + 1], t = this.at((S[a * 3] + S[b * 3]) / 2, -(S[a * 3 + 2] + S[b * 3 + 2]) / 2);
+            if (t) (t.roadsFar ??= []).push({ edge, a, b, z0: inside });
+          }
+        }
+        k = m;
+      }
+    }
+    for (const node of network.nodes) {
+      if (node.edges.length < 2) continue;
+      const t = this.at(node.e, node.n);
+      if (!t) continue;
+      if (!this.inZ0(node.e, node.n)) t.nodes.push(node);
+      else if (node.plaza) (t.nodesZ0 ??= []).push(node);      // slarghi del centro storico, solo da lontano
+    }
+  },
+
+  /** Binari FAL e RFI: punti ogni ~4 m, con le quote del terreno smussate (in linea retta sui ponti). */
+  _binRails() {
+    this.railLines = [];
+    for (const [gauge, bridge, flat] of GEO.rails ?? []) {
+      const pts = DATA.pairs(flat), out = [];
+      for (let i = 0; i + 1 < pts.length; i++) {
+        const [a, b] = [pts[i], pts[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(1, Math.ceil(L / 4));
+        for (let s = 0; s < k; s++) out.push([lerp(a[0], b[0], s / k), lerp(a[1], b[1], s / k)]);
+      }
+      out.push(pts[pts.length - 1]);
+      let ys = out.map(([e, n]) => Terrain.roadHeight(e, n));
+      if (bridge) ys = ys.map((_, i) => lerp(ys[0], ys[ys.length - 1], i / (ys.length - 1)));
+      else ys = ys.map((_, i) => { let s = 0, c = 0; for (let k = Math.max(0, i - 3); k <= Math.min(ys.length - 1, i + 3); k++) { s += ys[k]; c++; } return s / c; });
+      const line = { gauge, bridge: !!bridge, pts: out, ys, deck: new Set() };
+      this.railLines.push(line);
+      for (let i = 0; i + 1 < out.length; i++) this.at((out[i][0] + out[i + 1][0]) / 2, (out[i][1] + out[i + 1][1]) / 2)?.rails.push({ line, i });
+    }
+    this._railCrossings();
+  },
+
+  /**
+   * Blocco M2: dove una via passa sotto i binari (trincea dei sottopassi, o viadotto come a Via Spinazzola)
+   * sopra la via devono restare almeno 3,8 m liberi più l'impalcato: se non bastano, i binari salgono, con
+   * una rampa del 3,5% (il terreno li segue: un piccolo rilevato). Sui sottopassi i binari stanno
+   * sull'impalcato (niente terreno sotto) e ne danno la quota.
+   */
+  _railCrossings() {
+    const roads = this.net.edges.filter((e) => e.under || !e.walk), hits = [];
+    const cross = (p, q, a, b) => {
+      const d = (q[0] - p[0]) * (b[1] - a[1]) - (q[1] - p[1]) * (b[0] - a[0]);
+      if (Math.abs(d) < 1e-9) return null;
+      const u = ((a[0] - p[0]) * (b[1] - a[1]) - (a[1] - p[1]) * (b[0] - a[0])) / d, v = ((a[0] - p[0]) * (q[1] - p[1]) - (a[1] - p[1]) * (q[0] - p[0])) / d;
+      return u >= 0 && u <= 1 && v >= 0 && v <= 1 ? [u, v] : null;
+    };
+    for (const L of this.railLines) {
+      const bb = Plane.bbox(L.pts);
+      for (const edge of roads) {
+        const S = edge.samples;
+        if (edge.bridge) continue;
+        const under = !!edge.under;
+        if (!under && !L.bridge) continue;
+        let eb = edge._bb;
+        if (!eb) { const P = []; for (let i = 0; i <= edge.count; i += 4) P.push([S[i * 3], -S[i * 3 + 2]]); P.push([S[edge.count * 3], -S[edge.count * 3 + 2]]); eb = edge._bb = Plane.bbox(P); }
+        if (eb[1] < bb[0] - 5 || eb[0] > bb[1] + 5 || eb[3] < bb[2] - 5 || eb[2] > bb[3] + 5) continue;
+        for (let i = 0; i + 1 < L.pts.length; i++) {
+          const p = L.pts[i], q = L.pts[i + 1];
+          for (let j = 0; j < edge.count; j++) {
+            const a = [S[j * 3], -S[j * 3 + 2]], b = [S[j * 3 + 3], -S[j * 3 + 5]];
+            const x = cross(p, q, a, b);
+            if (!x) continue;
+            const roadY = lerp(S[j * 3 + 1], S[j * 3 + 4], x[1]);
+            hits.push({ L, i, u: x[0], at: [lerp(p[0], q[0], x[0]), lerp(p[1], q[1], x[0])], need: under ? Sottopassi.deckRoad(edge) : roadY + Sottopassi.CAR.clear + 1.4,
+              flat: under ? edge.width / 2 + edge.under.chain.P.side + 2 : 6, edge, under });
+          }
+        }
+      }
+    }
+    // i binari salgono dove serve (le linee vicine dello stesso scartamento, così la massicciata resta unita)
+    for (const h of hits) {
+      for (const L of this.railLines) {
+        if (L.gauge !== h.L.gauge) continue;
+        L.pts.forEach(([e, n], k) => {
+          const d = Math.hypot(e - h.at[0], n - h.at[1]);
+          if (d < 170) L.ys[k] = Math.max(L.ys[k], h.need - 0.035 * Math.max(0, d - h.flat));
+        });
+      }
+    }
+    // sui sottopassi i binari stanno sull'impalcato: niente terreno sotto, e l'impalcato prende la loro quota
+    for (const h of hits) {
+      if (!h.under) continue;
+      const span = h.edge.under.chain.spans.find((sp) => sp.edge === h.edge);
+      if (span) span.railTop = Math.max(span.railTop, lerp(h.L.ys[h.i], h.L.ys[h.i + 1], h.u));
+      const reach = h.edge.width / 2 + h.edge.under.chain.P.side + 6;
+      h.L.pts.forEach(([e, n], k) => { if (Math.hypot(e - h.at[0], n - h.at[1]) < reach) h.L.deck.add(k); });
+    }
+    this.railHits = hits.length;
+  },
+
+  /** Punti delle rotaie per l'adattatore del terreno (niente sui ponti né sugli impalcati dei sottopassi). */
+  railFeatures() {
+    const out = [];
+    for (const L of this.railLines ?? []) if (!L.bridge) L.pts.forEach(([e, n], i) => { if (!L.deck.has(i)) out.push({ e, n, y: L.ys[i] - 0.05, r: 1.8 }); });
+    return out;
+  },
+
+  /** Blocco N1: superficie del disco di un incrocio del centro storico, quella della via più larga che ci arriva. */
+  discPaving(node) {
+    const e = node.edges.reduce((a, b) => (b.width > a.width ? b : a), node.edges[0]);
+    return PAVING[e?.surface ?? 0] ?? SURF.PAVE;
+  },
+
+  /** Maglie di confine dei quattro lati del riquadro. */
+  _sides(t) { return { w: this._edgeCell(t, -1, 0), e: this._edgeCell(t, 1, 0), s: this._edgeCell(t, 0, -1), n: this._edgeCell(t, 0, 1) }; },
+
+  /**
+   * Quota di un vertice di bordo (lati `h` sud/nord e `v` ovest/est), come nella versione piena:
+   * verso un vicino a maglia più larga, interpolata tra i suoi vertici; null: quella del terreno.
+   */
+  _edgeY(t, side, e, n, h, v) {
+    const H = (a, b) => Terrain.heightAt(a, b);
+    const snap = (along, cc, horizontal) => {
+      const u = along / cc, k = Math.floor(u), f = u - k;
+      if (f < 1e-6) return null;
+      return horizontal ? lerp(H(this.e0 + k * cc, n), H(this.e0 + (k + 1) * cc, n), f) : lerp(H(e, this.n0 + k * cc), H(e, this.n0 + (k + 1) * cc), f);
+    };
+    let y = null;
+    if (h && side[h] > t.cell) y = snap(e - this.e0, side[h], true);
+    if (y === null && v && side[v] > t.cell) y = snap(n - this.n0, side[v], false);
+    return y;
+  },
+
+  /** Maglia di confine: la più larga tra il riquadro e il vicino da quel lato (0 = bordo della zolla). */
+  _edgeCell(t, di, dj) {
+    const i = t.i + di, j = t.j + dj;
+    const u = i < 0 || j < 0 || i >= this.nx || j >= this.ny ? null : this.grid[j * this.nx + i];
+    return u ? Math.max(t.cell, u.cell) : 0;
+  },
+
+  /**
+   * Raccoglitore dello strato `layer` ('vie', 'edifici' o 'alberi') del riquadro che contiene
+   * (e, n). Serve al centro storico: vie, case, finestre e alberi delle fasi 2–3 si preparano
+   * prima e finiscono nella mesh del loro riquadro, così il frustum culling li scarta.
+   */
+  builderAt(e, n, layer) {
+    const i = clamp(Math.floor((e - this.e0) / this.size), 0, this.nx - 1), j = clamp(Math.floor((n - this.n0) / this.size), 0, this.ny - 1);
+    const t = this.grid[j * this.nx + i];
+    if (t.mesh) console.warn('[Riquadri] strato aggiunto a un riquadro già costruito', t.i, t.j, layer);
+    t.pre ??= {};
+    return (t.pre[layer] ??= new TileBuilder(1024));
+  },
+
+  /**
+   * Blocco N4b: strati dei dettagli preparati solo quando servono, dopo «Parti» (il Casino di Meninni, le villette):
+   * `fn` si esegue prima di chiudere il primo riquadro che tocca il rettangolo `bb` [e0, e1, n0, n1], che deve contenere
+   * tutto quello che `fn` disegna (così nessun riquadro toccato è già costruito).
+   */
+  later(bb, fn) { (this._later ??= []).push({ bb, fn, done: false }); },
+  _runLater(t) {
+    for (const L of this._later ?? []) {
+      if (L.done || L.bb[0] > t.e1 || L.bb[1] < t.e0 || L.bb[2] > t.n1 || L.bb[3] < t.n0) continue;
+      L.done = true;
+      L.fn();
+    }
+  },
+
+  /** Costruisce un riquadro (se non c'è già) e lo aggiunge alla scena. Restituisce i punti per grotte e abitazioni rupestri. */
+  build(t, areas) {
+    if (t.built) return null;
+    const spots = this._begin(t, areas);
+    this._finish(t);
+    return spots;
+  },
+
+  /** Prima metà della costruzione: il terreno, con i punti per grotte e abitazioni rupestri. */
+  _begin(t, areas) {
+    t.built = true;
+    this.areas = areas;
+    t.tb = new TileBuilder(t.cell === 5 ? 12000 : t.cell < 15 ? 8000 : 2048);   // capienza iniziale: meno copie mentre cresce
+    return this._terrain(t, t.tb, areas);
+  },
+
+  /**
+   * Seconda metà: vie, edifici, binari e alberi (più gli strati preparati con builderAt), poi la mesh.
+   * LIVELLI DI DETTAGLIO: nella stessa mesh ci sono, in fila, le parti solo da vicino (terreno fine,
+   * vie con i cordoli, edifici con cortili e torrini, finestre, alberi), quelle comuni (case del
+   * centro storico, binari) e quelle solo da lontano (terreno a maglia doppia, vie rade, sagome
+   * semplificate, metà degli alberi). updateLod sceglie il pezzo da disegnare con setDrawRange:
+   * nessuna draw call in più.
+   */
+  _finish(t) {
+    this._runLater(t);
+    const tb = t.tb, pre = t.pre ?? {};
+    const s0 = tb.n;
+    this._roads(t, tb, t.roads, t.nodes, false);
+    if (pre.vie) tb.append(pre.vie);
+    Sottopassi.build(t, tb);                           // blocco M2: muri, marciapiedi e impalcati dei sottopassi (opere della via)
+    ScalinataMarconi.buildDiscesa(t, tb);
+    ScalinataMarconi.build(t, tb);                     // gradini e ringhiere del Passaggio pedonale di Via Marconi
+    const s1 = tb.n;
+    for (const b of t.buildings) this._building(tb, b, false);
+    const s1d = tb.n;                                  // da qui: i dettagli solo da vicino preparati con builderAt
+    if (pre.dettagli) tb.append(pre.dettagli);
+    const s2 = tb.n;
+    this._trees(t, tb, null);
+    if (pre.alberi) tb.append(pre.alberi);
+    const s3 = tb.n;                                   // da qui: parti comuni
+    if (pre.edifici) tb.append(pre.edifici);
+    const s4 = tb.n;
+    this._rails(t, tb);
+    const s5 = tb.n;                                   // da qui: solo da lontano
+    this._terrain(t, tb, this.areas, true);
+    const s6 = tb.n;
+    this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
+    Sottopassi.build(t, tb);                           // anche da lontano: la trincea non resta un buco
+    const s7 = tb.n;
+    for (const b of t.buildings) this._building(tb, b, true);
+    const s8 = tb.n;
+    this._trees(t, null, tb);
+    if (pre.alberiLontani) tb.append(pre.alberiLontani);
+    const s9 = tb.n;
+    Object.assign(this.stats, {
+      vie: this.stats.vie + s1 - s0, edifici: this.stats.edifici + s2 - s1 + s4 - s3, alberi: this.stats.alberi + s3 - s2,
+      binari: this.stats.binari + s5 - s4, lontano: this.stats.lontano + s9 - s5,
+    });
+    // Intervalli di triangoli: le prove (simula.mjs) controllano edifici e alberi (le parti in
+    // `controllo`, di tutti e due i livelli), non le superfici.
+    t.ranges = {
+      terreno: [0, s0], vie: [s0, s1], edifici: [s1, s2], dettagli: [s1d, s2], alberi: [s2, s3], comuni: [s3, s5], lontano: [s5, s9], terrenoLontano: [s5, s6], vieLontane: [s6, s7], edificiLontani: [s7, s8], alberiLontani: [s8, s9],
+      controllo: [[s1, s3], [s3, s4], [s7, s9]],
+    };
+    t.lod = { near: [0, s5], far: [s3, s9] };
+    const mesh = new THREE.Mesh(tb.build(), this.material);
+    mesh.name = `riquadro-${t.i}-${t.j}`;
+    mesh.receiveShadow = true;
+    mesh.matrixAutoUpdate = false;
+    t.mesh = mesh;
+    t.far = null;
+    this._setLod(t, false);
+    t.tb = t.pre = t.farCells = null;
+    this.group.add(mesh);
+  },
+
+  /** Mostra il livello pieno o quello semplificato del riquadro (che da lontano non fa ombra). */
+  _setLod(t, far) {
+    if (t.far === far) return;
+    t.far = far;
+    const [a, b] = far ? t.lod.far : t.lod.near;
+    t.mesh.geometry.setDrawRange(a * 3, (b - a) * 3);
+    t.mesh.castShadow = !far && (!this.light || t.fine);
+  },
+
+  /**
+   * Da chiamare a ogni fotogramma: livello di ogni riquadro secondo la distanza dalla camera
+   * (dal punto più vicino del riquadro), con l'isteresi di CONFIG.city.lod.
+   */
+  updateLod(camera) {
+    const [out, back] = CONFIG.city.lod[this.light ? 'light' : 'pc'], p = camera.position, e = p.x, n = -p.z;
+    for (const t of this.list) {
+      if (!t.mesh) continue;
+      const dx = Math.max(t.e0 - e, 0, e - t.e1), dn = Math.max(t.n0 - n, 0, n - t.n1), d = Math.hypot(dx, dn, p.y - t.y);
+      this._setLod(t, t.far ? d > back : d > out);
+    }
+  },
+
+  /** Costruisce subito i riquadri entro `radius` m da (e, n) (teletrasporto). */
+  ensure(e, n, radius, areas) {
+    for (const t of this.list) {
+      const dx = Math.max(t.e0 - e, 0, e - t.e1), dn = Math.max(t.n0 - n, 0, n - t.n1);
+      if (!t.built && Math.hypot(dx, dn) < radius) this.build(t, areas);
+    }
+  },
+
+  /** Costruisce in sottofondo i riquadri mancanti, dal più vicino a `focus`, entro `budget` ms. Vero se ne restano. */
+  buildSome(focus, budget, areas) {
+    const t0 = performance.now();
+    const left = this.list.filter((t) => !t.built);
+    if (!left.length) return false;
+    const d = (t) => Math.hypot((t.e0 + t.e1) / 2 - focus[0], (t.n0 + t.n1) / 2 - focus[1]);
+    left.sort((a, b) => d(a) - d(b));
+    for (const t of left) {
+      this.build(t, areas);
+      if (performance.now() - t0 > budget) break;
+    }
+    return this.list.some((t) => !t.built);
+  },
+
+  /**
+   * Terreno del riquadro: griglia sfalsata come quella delle fasi 2–3; i vertici di confine
+   * restano dritti e, verso un vicino a maglia più larga, seguono le sue maglie.
+   * Nel centro storico colori, grotte e abitazioni rupestri come prima; fuori, uso del suolo reale.
+   * Con `coarse` la versione lontana (maglia doppia, senza punti per grotte e abitazioni): sui lati
+   * verso un vicino i triangoli si dividono nei vertici intermedi della versione piena, così il
+   * bordo combacia con il vicino qualunque livello mostri.
+   */
+  _terrain(t, tb, areas, coarse = false) {
+    const T = CONFIG.terrain, c = coarse ? t.cell0 * 2 : t.cell, m = Math.round(this.size / c), stride = m + 1;
+    const H = (e, n) => Terrain.heightAt(e, n);
+    const vE = new Float32Array(stride * stride), vN = new Float32Array(vE.length), vY = new Float32Array(vE.length);
+    const vZone = new Uint8Array(vE.length), vSide = new Int8Array(vE.length);
+    const jit = T.jitter * Math.min(c / 5, 2.5);
+    const side = this._sides(t);
+    const edgeY = (e, n, h, v) => this._edgeY(t, side, e, n, h, v);
+    /** Lato di bordo (con un vicino) su cui stanno P e Q, se sono a più di una maglia piena di distanza. */
+    const along = (P, Q) => {
+      if (Math.hypot(P[0] - Q[0], P[2] - Q[2]) < t.cell * 1.5) return null;
+      const on = (a, b, x) => Math.abs(a - x) < 1e-3 && Math.abs(b - x) < 1e-3;
+      return on(-P[2], -Q[2], t.n0) ? side.s && 's' : on(-P[2], -Q[2], t.n1) ? side.n && 'n' : on(P[0], Q[0], t.e0) ? side.w && 'w' : on(P[0], Q[0], t.e1) ? side.e && 'e' : null;
+    };
+    for (let j = 0; j <= m; j++) {
+      for (let i = 0; i <= m; i++) {
+        const k = j * stride + i;
+        let e = t.e0 + i * c, n = t.n0 + j * c;
+        const border = i === 0 || i === m || j === 0 || j === m;
+        if (!border) {
+          e += (hash2(Math.round(e * 7), Math.round(n * 3) + 3) - 0.5) * 2 * jit;
+          n += (hash2(Math.round(e * 13) + 5, Math.round(n * 7)) - 0.5) * 2 * jit;
+        }
+        const s = Terrain.sample(e, n);
+        let y = Terrain.finalize(s, e, n);
+        // Versione lontana vicino alle vie: la quota più bassa dei dintorni, così un triangolo
+        // largo non copre la via in trincea.
+        if (coarse && !border && Terrain.conformer.clearance(e, n) < 2 * c) {
+          for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (a || b) y = Math.min(y, H(e + a * c / 2, n + b * c / 2));
+        }
+        if (border) y = edgeY(e, n, j === 0 ? 's' : j === m ? 'n' : null, i === 0 ? 'w' : i === m ? 'e' : null) ?? y;
+        vE[k] = e; vN[k] = n; vY[k] = y; vZone[k] = s.zone; vSide[k] = s.side;
+      }
+    }
+    const col = new THREE.Color(), pal = this.pal ?? (this.pal = Object.fromEntries(Object.entries(PALETTE).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => new THREE.Color(x)) : new THREE.Color(v)])));
+    const caveSpots = [], dwellSpots = [];
+    // Blocco M2: nelle trincee dei sottopassi il terreno si ritaglia (restano i pezzi fuori, sullo stesso piano)
+    const cuts = Sottopassi.cutsFor(t);
+    // Blocco N1: Piazza Benedetto XIII (sagoma OSM in GEO.centro) lastricata a rombi dallo shader
+    const piazza = this._piazza ??= GEO.centro?.piazza?.length ? DATA.pairs(GEO.centro.piazza) : [];
+    const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
+    let faceInfo = null;
+    const put = (A, B, D) => {
+      const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts) : null;
+      if (!pieces) { tb.tri(A, B, D, col, faceInfo, [0, 1, 0]); return; }
+      for (const P of pieces) for (let k = 1; k + 1 < P.length; k++) tb.tri(P[0], P[k], P[k + 1], col, null, [0, 1, 0]);
+    };
+    const pushTri = (a, b, d) => {
+      const A = [vE[a], vY[a], -vN[a]], B = [vE[b], vY[b], -vN[b]], D = [vE[d], vY[d], -vN[d]];
+      const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], wx = D[0] - A[0], wy = D[1] - A[1], wz = D[2] - A[2];
+      let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const len = Math.hypot(nx, ny, nz) || 1, slope = ny / len;
+      const cy = (A[1] + B[1] + D[1]) / 3, ce = (vE[a] + vE[b] + vE[d]) / 3, cn = (vN[a] + vN[b] + vN[d]) / 3;
+      const zone = Math.max(vZone[a], vZone[b], vZone[d]);
+      faceInfo = ce > pbb[0] && ce < pbb[1] && cn > pbb[2] && cn < pbb[3] && Plane.contains(piazza, ce, cn) ? rombi : null;
+      if (Terrain.procWeight(ce, cn) >= 0.5) {
+        World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas });
+        if (coarse) { /* niente punti per grotte e abitazioni */ }
+        else if (zone === ZONE.WALL && slope < 0.55 && vSide[a] > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
+        else if (zone === ZONE.WALL && slope < 0.6 && vSide[a] < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
+        else if (zone === ZONE.SLOPE && slope < 0.62 && vSide[a] > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
+      } else this._groundColor(col, pal, { cy, slope, zone, ce, cn });
+      if (coarse) emit(A, B, D); else put(A, B, D);
+    };
+    /** Versione lontana: divide il triangolo sui lati di bordo lunghi (vedi sopra). */
+    const emit = (A, B, D) => {
+      const V = [A, B, D];
+      for (let q = 0; q < 3; q++) {
+        const P = V[q], Q = V[(q + 1) % 3], R = V[(q + 2) % 3], sd = along(P, Q);
+        if (!sd) continue;
+        const e = (P[0] + Q[0]) / 2, n = -(P[2] + Q[2]) / 2, h = sd === 's' || sd === 'n';
+        const M = [e, edgeY(e, n, h ? sd : null, h ? null : sd) ?? H(e, n), -n];
+        emit(P, M, R); emit(M, Q, R);
+        return;
+      }
+      put(A, B, D);
+    };
+    // Versione lontana: primo triangolo di ogni cella, per ritrovare in fretta la quota (vie lontane)
+    const cells = coarse ? (t.farCells = { m, c, start: new Int32Array(m * m + 1) }).start : null;
+    for (let j = 0; j < m; j++) {
+      for (let i = 0; i < m; i++) {
+        const k00 = j * stride + i, k10 = k00 + 1, k01 = k00 + stride, k11 = k01 + 1;
+        if (cells) cells[j * m + i] = tb.n;
+        if ((i + j) & 1) { pushTri(k00, k10, k11); pushTri(k00, k11, k01); }
+        else { pushTri(k00, k10, k01); pushTri(k10, k11, k01); }
+      }
+    }
+    if (cells) cells[m * m] = tb.n;
+    if (!coarse) {
+      t._vy = vY;                                       // quote dei vertici: i muretti delle vie le leggono (blocco M1)
+      this.stats.terreno += 2 * m * m;
+      let sum = 0;
+      for (const y of vY) sum += y;
+      t.y = sum / vY.length;                            // quota media: serve alla scelta del livello
+    }
+    // Fianco della zolla, a strati di tufo, sui lati di bordo
+    const n0 = tb.n, skirt = new THREE.Color('#ffffff'), info = [SURF.SKIRT, 0, 0, 0];
+    const wall = (k0, k1, out) => {
+      const x0 = vE[k0], z0 = -vN[k0], y0 = vY[k0], x1 = vE[k1], z1 = -vN[k1], y1 = vY[k1], yb = T.baseY;
+      tb.quad([x0, yb, z0], [x1, yb, z1], [x1, y1, z1], [x0, y0, z0], skirt, info, out);
+    };
+    if (!side.s) for (let i = 0; i < m; i++) wall(i, i + 1, [0, 0, 1]);
+    if (!side.n) for (let i = 0; i < m; i++) wall(m * stride + i, m * stride + i + 1, [0, 0, -1]);
+    if (!side.w) for (let j = 0; j < m; j++) wall(j * stride, (j + 1) * stride, [-1, 0, 0]);
+    if (!side.e) for (let j = 0; j < m; j++) wall(j * stride + m, (j + 1) * stride + m, [1, 0, 0]);
+    if (!coarse) this.stats.fianchi += tb.n - n0;
+    return { caveSpots, dwellSpots };
+  },
+
+  /**
+   * Blocco N5b: tra i due cigli della gravina (Ravine.locate) dove l'uso del suolo è campagna, campo o macchia: roccia.
+   * Ravine.locate scorre tutte le polilinee: si chiede solo vicino al torrente (Ravine.bed) e si tiene in una cache a celle di 12 m.
+   */
+  _banks(e, n) {
+    if (Ravine.bed(e, n).d > 120) return false;
+    const code = Relief.coverAt(e, n);
+    if (code !== COVER.CAMPAGNA && code !== COVER.CAMPO && code !== COVER.MACCHIA) return false;
+    const k = Math.round(e / 12) * 8191 + Math.round(n / 12), cache = (this._bankCache ??= new Map());
+    let v = cache.get(k);
+    if (v === undefined) cache.set(k, (v = Ravine.locate(e, n).t < 1));
+    return v;
+  },
+
+  /** Colore del suolo fuori dal centro storico: pareti di roccia, letto del torrente, uso del suolo reale. */
+  _groundColor(c, pal, { cy, slope, zone, ce, cn }) {
+    const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
+    const fields = () => { const f = fbm(ce * 0.012, cn * 0.012, 2); return f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold; };
+    const gola = Gola.rock(ce, cn);                    // blocco N5: nella gola di Capotenda calcare chiaro a strati
+    if (gola && zone === ZONE.FLOOR) c.copy(GOLA.pal[0]).lerp(pal.scrub, r > 0.6 ? 0.55 : 0.12);
+    else if (zone === ZONE.FLOOR) c.copy(r > 0.35 ? pal.scrub : pal.scrubDark);
+    else if (gola && slope < 0.85) {
+      const band = Math.floor((cy - CONFIG.terrain.floorY) / 2.2);
+      c.copy(GOLA.pal[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.68 ? 0.45 : r > 0.85 ? 0.3 : 0);
+    } else if (Meninni.inside(ce, cn)) {
+      c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.3 + r * 0.25).multiplyScalar(0.8);   // blocco N4: aghi e ombra sotto i pini del Casino
+      if (slope < 0.9) c.lerp(pal.slope, 0.25);
+    } else if (Sportland.gravel(ce, cn)) {
+      c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
+    } else if (slope < 0.8) {
+      const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);        // strati di tufo, come nel canyon
+      c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
+      if (fbm(ce * 0.035, cn * 0.035, 2) > 0.22) c.lerp(pal.scrubDark, 0.55);   // blocco N5b: chiazze di macchia sulla roccia (satellite)
+    } else if (this._banks(ce, cn)) {
+      // blocco N5b (richiesta del committente): le sponde della gravina tra i due cigli sono calcare grigio-bianco con la
+      // macchia a chiazze (satellite: sotto lo stadio e lungo tutto il torrente), non campi
+      const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);
+      c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, r > 0.8 ? 0.4 : 0);
+      if (fbm(ce * 0.035, cn * 0.035, 2) > 0.12) c.lerp(pal.scrubDark, 0.6);
+    } else {
+      switch (Relief.coverAt(ce, cn)) {
+        case COVER.CITTA: c.copy(pal.townGround).lerp(pal.paving, 0.35 + r * 0.3); break;
+        case COVER.PIAZZA: c.copy(pal.plaza); break;
+        case COVER.PARCO: c.copy(pal.park).lerp(pal.fieldOlive, r * 0.3); break;
+        case COVER.SPORT: c.set('#7f9e48'); break;
+        case COVER.BOSCO: c.copy(pal.scrubDark).lerp(pal.park, r * 0.4); break;
+      case COVER.QUERCE: c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.25 + r * 0.2); break;   // lettiera di foglie
+        case COVER.FITTO: c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.35 + r * 0.25).multiplyScalar(0.9); break;   // foglie nel bosco fitto (blocco L)
+        case COVER.BRUCIATO: c.copy(pal.scrub).lerp(c.set('#8f8676'), 0.55 + r * 0.2); break;   // dopo gli incendi del 2017 e 2021
+        case COVER.MACCHIA: c.copy(pal.scrub).lerp(pal.fieldGold, r * 0.3); break;
+        case COVER.ULIVETO: c.copy(pal.fieldOlive).lerp(pal.scrub, 0.3); break;
+        case COVER.INDUSTRIA: c.set('#cdbfa6'); break;
+        case COVER.CIMITERO: c.set('#d8cdb6'); break;
+        case COVER.CAVA: c.set('#dccfb2'); break;
+        case COVER.ROCCIA: World.rockColor(c, ce, cn); break;
+        case COVER.VIGNA: c.copy(pal.townGround).lerp(pal.fieldOlive, 0.3 + r * 0.15); break;   // blocco N5: terra chiara tra i filari
+        case COVER.FILARI: c.copy(pal.fieldOlive).lerp(pal.townGround, 0.35 + r * 0.15); break;   // blocco N5b: terra lavorata tra gli ulivi
+        case COVER.CAMPO: c.copy(fields()); break;
+        default: c.copy(fields()).lerp(pal.scrub, 0.18);
+      }
+      if (slope < 0.9) c.lerp(pal.slope, 0.4);
+    }
+    c.multiplyScalar(0.95 + r * 0.1);
+  },
+
+  /**
+   * Nastri delle vie (asfalto, marciapiedi, sterrato: li disegna lo shader) e gli incroci.
+   * Con `far` la versione lontana: tratti lunghi, un po' più alti sul terreno a maglia larga,
+   * dischi degli incroci a 6 spicchi; nel centro storico chianche in tinta unita.
+   */
+  _roads(t, tb, roads = [], nodes = [], far = false) {
+    const lift = far ? 0.3 : CONFIG.city.roadLift, white = new THREE.Color('#ffffff');
+    /**
+     * Versione lontana: la via resta sopra il terreno lontano del riquadro (maglia larga), cercato
+     * nelle celle attorno al punto (t.farCells).
+     */
+    const P = tb.pos, F = t.farCells;
+    const above = (x, z, y) => {
+      const i = Math.floor((x - t.e0) / F.c), j = Math.floor((-z - t.n0) / F.c);
+      if (i < 0 || j < 0 || i >= F.m || j >= F.m) return y;
+      for (let q = Math.max(0, j - 1) * F.m + Math.max(0, i - 1), last = Math.min(F.m - 1, j + 1) * F.m + Math.min(F.m - 1, i + 1); q <= last; q++) {
+        if (q % F.m < i - 1 || q % F.m > i + 1) continue;
+        for (let k = F.start[q]; k < F.start[q + 1]; k++) {
+        const p = k * 9, ax = P[p], az = P[p + 2], bx = P[p + 3], bz = P[p + 5], cx = P[p + 6], cz = P[p + 8];
+        const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+        if (Math.abs(d) < 1e-9) continue;
+        const l1 = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, l2 = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, l3 = 1 - l1 - l2;
+        if (l1 >= -1e-4 && l2 >= -1e-4 && l3 >= -1e-4) return Math.max(y, l1 * P[p + 1] + l2 * P[p + 4] + l3 * P[p + 7] + 0.15);
+        }
+      }
+      return y;
+    };
+    const pal = this.rpal ??= { paving: new THREE.Color(PALETTE.paving), foot: new THREE.Color('#d9cba8') };
+    const L = [0, 0, 0], R = [0, 0, 0], plain = [SURF.PLAIN, 0, 0, 0];
+    const kindOf = (edge) => (edge.dirt ? SURF.DIRT : edge.urban || edge.foot ? SURF.STREET : SURF.ROAD);
+    for (const { edge, a, b, z0 } of roads) {
+      if (edge.wet && (edge.wet[a] || edge.wet[b])) continue;   // blocco N5: sul guado i sassi, non il sentiero
+      const S = edge.samples, half = edge.width / 2, kind = kindOf(edge);
+      const dash = edge.cls <= 1 && half >= 3.5 && !edge.dirt ? 100 : 0;
+      const side = (i, out, sgn) => {
+        const i0 = Math.max(0, i - 1) * 3, i1 = Math.min(edge.count, i + 1) * 3;
+        let tx = S[i1] - S[i0], tz = S[i1 + 2] - S[i0 + 2];
+        const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+        out[0] = S[i * 3] - tz * half * sgn; out[1] = S[i * 3 + 1] + lift; out[2] = S[i * 3 + 2] + tx * half * sgn;
+        if (far) out[1] = Math.max(above(out[0], out[2], out[1]), above(S[i * 3], S[i * 3 + 2], out[1]));
+        return out;
+      };
+      const La = [...side(a, L, 1)], Ra = [...side(a, R, -1)], Lb = [...side(b, L, 1)], Rb = [...side(b, R, -1)];
+      if (z0) {                                         // blocco N1: anche da lontano la superficie OSM
+        const k0 = PAVING[edge.surface] ?? SURF.PAVE, sa = a * edge.step, sb = b * edge.step;
+        tb.quad(La, Ra, Rb, Lb, edge.foot ? pal.foot : pal.paving, [k0, half, half, sa, k0, -half, half, sa, k0, -half, half, sb, k0, half, half, sb], [0, 1, 0]);
+        continue;
+      }
+      // blocco M2: i tratti a piedi lastricati fuori dal centro storico (parchi, scale, Fiera) in pietra chiara
+      pal.stone ??= new THREE.Color('#dcd6c8');
+      // blocco M3: nel sottopassaggio pedonale della stazione, da vicino, gradini veri dove la rampa supera il 12%
+      if (edge.walk && !far && edge.under?.chain.walk && this._steps(tb, La, Ra, Lb, Rb, pal, plain)) continue;
+      if (edge.walk && !edge.dirt) { tb.quad(La, Ra, Rb, Lb, pal.stone, plain, [0, 1, 0]); continue; }
+      const sa = a * edge.step, sb = b * edge.step, h = half + dash;
+      const info = [kind, -half, h, sa, kind, half, h, sa, kind, half, h, sb, kind, -half, h, sb];
+      tb.quad(La, Ra, Rb, Lb, white, info, [0, 1, 0]);
+      if (!far) { this._wall(t, tb, La, Lb, S, a, b); this._wall(t, tb, Ra, Rb, S, a, b); }
+    }
+    const spokes = far ? 6 : 14;
+    for (const node of nodes) {
+      const r = node.plaza || Math.max(...node.edges.map((e) => e.width)) / 2 + 0.2;
+      const z0 = this.inZ0(node.e, node.n);
+      const kind = node.edges.every((e) => e.dirt) ? SURF.DIRT : SURF.STREET;
+      let y = node.y + lift + 0.03;
+      if (far) for (let k = 0; k <= spokes; k++) y = k < spokes ? above(node.pos.x + Math.cos((k / spokes) * TAU) * r, node.pos.z + Math.sin((k / spokes) * TAU) * r, y) : above(node.pos.x, node.pos.z, y);
+      // b = 50 (sotto 90): niente mezzeria, con 99 il disco intero prendeva il colore della striscia (blocco M1)
+      const info = z0 ? [this.discPaving(node), 0, -1, 0] : [kind, 0, 50, 0], color = z0 ? pal.paving : white;
+      // Da vicino l'orlo segue le vie che arrivano (blocco M1): sulle vie in salita il disco non resta piatto.
+      const rim = far || z0 ? null : this.discRim(node), ry = (k) => (rim ? rim.ys[k] + lift + 0.03 : y);
+      for (let k = 0; k < spokes; k++) {
+        const a0 = (k / spokes) * TAU, a1 = ((k + 1) / spokes) * TAU;
+        tb.tri([node.pos.x, y, node.pos.z], [node.pos.x + Math.cos(a0) * r, ry(k), node.pos.z + Math.sin(a0) * r], [node.pos.x + Math.cos(a1) * r, ry(k + 1), node.pos.z + Math.sin(a1) * r], color, info, [0, 1, 0]);
+      }
+    }
+  },
+
+  /**
+   * Gradini (blocco M3) al posto della rampa tra i bordi La–Ra e Lb–Rb: alzate da 16 cm, pedate
+   * uguali, più il frontalino di ogni alzata. Falso (e niente gradini) se la pendenza resta entro il 12%.
+   */
+  _steps(tb, La, Ra, Lb, Rb, pal, info) {
+    const run = Math.hypot((La[0] + Ra[0] - Lb[0] - Rb[0]) / 2, (La[2] + Ra[2] - Lb[2] - Rb[2]) / 2), rise = Lb[1] - La[1];
+    if (run < 0.5 || Math.abs(rise) <= 0.12 * run) return false;
+    const n = Math.max(1, Math.round(Math.abs(rise) / 0.16)), riser = pal.riser ??= new THREE.Color('#b9b09e');
+    const at = (A, B, u, y) => [lerp(A[0], B[0], u), y, lerp(A[2], B[2], u)];
+    const fx = (Lb[0] + Rb[0] - La[0] - Ra[0]) / 2 / run, fz = (Lb[2] + Rb[2] - La[2] - Ra[2]) / 2 / run, up = Math.sign(rise);
+    // quote su una griglia comune di 16 cm: i gradini di due tratti vicini combaciano
+    const q = (k) => Math.round((La[1] + (rise * (k + 0.5)) / n) / 0.16) * 0.16;
+    for (let k = 0; k < n; k++) {
+      const u0 = k / n, u1 = (k + 1) / n, y = q(k);
+      tb.quad(at(La, Lb, u0, y), at(Ra, Rb, u0, y), at(Ra, Rb, u1, y), at(La, Lb, u1, y), k % 2 ? pal.stone : pal.tread ??= riser.clone().lerp(pal.stone, 0.75), info, [0, 1, 0]);
+      const y2 = k + 1 < n ? q(k + 1) : y;                               // alzata verso la pedata dopo
+      if (y2 !== y) tb.quad(at(La, Lb, u1, Math.min(y, y2)), at(Ra, Rb, u1, Math.min(y, y2)), at(Ra, Rb, u1, Math.max(y, y2)), at(La, Lb, u1, Math.max(y, y2)), riser, info, [-fx * up, 0, -fz * up]);
+    }
+    return true;
+  },
+
+  /** Quota della maglia vicina nel punto (e, n), dai vertici del riquadro costruito; altrimenti quella del terreno. */
+  _meshY(e, n) {
+    const t = this.at(e, n), L = t?._vy && MeshFit.locate(t, e, n, this._ml ??= { k: [0, 0, 0], l: [0, 0, 0] });
+    return L ? L.l[0] * t._vy[L.k[0]] + L.l[1] * t._vy[L.k[1]] + L.l[2] * t._vy[L.k[2]] : Terrain.heightAt(e, n);
+  },
+
+  /**
+   * Muretto di contenimento sotto il bordo P–Q di una via (blocco M1): solo dove la maglia, appena
+   * fuori dal bordo, resta più di 65 cm sotto la via (agli incroci in forte pendenza nessun
+   * triangolo può seguire tutte le vie). Parte dal bordo e scende fin sotto il terreno.
+   */
+  _wall(t, tb, P, Q, S, a, b) {
+    const out = (X, i) => { const dx = X[0] - S[i * 3], dz = X[2] - S[i * 3 + 2], l = Math.hypot(dx, dz) || 1; return [dx / l, dz / l]; };
+    const oa = out(P, a), ob = out(Q, b);
+    const ya = this._meshY(P[0] + oa[0] * 0.3, -(P[2] + oa[1] * 0.3)), yb = this._meshY(Q[0] + ob[0] * 0.3, -(Q[2] + ob[1] * 0.3));
+    if (P[1] - ya < 0.65 && Q[1] - yb < 0.65) return;
+    const c = this._wallCol ??= new THREE.Color('#c4ad80');
+    const nx = (oa[0] + ob[0]) / 2, nz = (oa[1] + ob[1]) / 2;
+    tb.quad([P[0], Math.min(ya, P[1]) - 0.25, P[2]], [Q[0], Math.min(yb, Q[1]) - 0.25, Q[2]], [Q[0], Q[1], Q[2]], [P[0], P[1], P[2]], c, null, [nx, 0, nz]);
+    (t.walls ??= []).push([P[0], -P[2], Q[0], -Q[2], Math.min(ya, yb) - 0.25]);
+  },
+
+  /** Binari: massicciata larga 3,2 m, traversine e rotaie disegnate dallo shader. */
+  _rails(t, tb) {
+    const white = new THREE.Color('#ffffff'), half = 1.6;
+    for (const { line, i } of t.rails) {
+      const P = line.pts, g = line.gauge ? 0.72 : 0.48;
+      const at = (k) => {
+        const a = P[Math.max(0, k - 1)], b = P[Math.min(P.length - 1, k + 1)];
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ne = -(b[1] - a[1]) / l, nn = (b[0] - a[0]) / l, y = line.ys[k] + 0.15;
+        return [[P[k][0] + ne * half, y, -(P[k][1] + nn * half)], [P[k][0] - ne * half, y, -(P[k][1] - nn * half)]];
+      };
+      const [La, Ra] = at(i), [Lb, Rb] = at(i + 1), sa = i * 4, sb = (i + 1) * 4;
+      tb.quad(La, Ra, Rb, Lb, white, [SURF.RAIL, half, g, sa, SURF.RAIL, -half, g, sa, SURF.RAIL, -half, g, sb, SURF.RAIL, half, g, sb], [0, 1, 0]);
+      if (line.bridge) this._viaduct(tb, line, i, La, Ra, Lb, Rb);
+    }
+  },
+
+  /**
+   * Blocco M2: i ponti dei binari (viadotti OSM, come a Via Spinazzola) hanno l'impalcato sotto la
+   * massicciata, i muretti ai lati e le pile ogni 16 m, fino al terreno; niente pile sulle vie.
+   */
+  _viaduct(tb, line, i, La, Ra, Lb, Rb) {
+    const pal = this._vpal ??= { slab: new THREE.Color('#c9bda2'), pier: new THREE.Color('#bfb196'), wall: new THREE.Color('#d6cbb0') };
+    const P = line.pts, dx = Lb[0] - La[0], dz = Lb[2] - La[2], l = Math.hypot(dx, dz) || 1, w = 0.6;
+    const nx = -dz / l, nz = dx / l;                                  // di traverso, verso sinistra
+    const grow = (A, s) => [A[0] + nx * w * s, A[1], A[2] + nz * w * s];
+    const L0 = grow(La, 1), L1 = grow(Lb, 1), R0 = grow(Ra, -1), R1 = grow(Rb, -1), d = 0.85;
+    const low = (A) => [A[0], A[1] - d, A[2]];
+    tb.quad(low(L0), low(L1), low(R1), low(R0), pal.slab, null, [0, -1, 0]);                  // intradosso
+    for (const [A, B, s] of [[L0, L1, 1], [R0, R1, -1]]) {
+      tb.quad(low(A), low(B), [B[0], B[1] + 0.55, B[2]], [A[0], A[1] + 0.55, A[2]], pal.wall, null, [nx * s, 0, nz * s]);   // fianco e muretto
+      tb.quad(low(A), low(B), [B[0], B[1] + 0.55, B[2]], [A[0], A[1] + 0.55, A[2]], pal.wall, null, [-nx * s, 0, -nz * s]);
+    }
+    if (i % 4 !== 2) return;
+    const e = P[i][0], n = P[i][1], top = line.ys[i] + 0.15 - d, ground = Terrain.heightAt(e, n);
+    if (top - ground < 1.5 || Terrain.conformer.clearance(e, n) < 2.2) return;
+    tb.box(e, n, ground - 0.4, 1.1, top - ground + 0.4, 3.6, [dx / l, -dz / l], pal.pier);
+  },
+
+  /**
+   * Edificio della città moderna: prisma sulla sagoma reale (con i cortili), tetto piano a
+   * terrazza; le chiese in pietra con il tetto a capanna, il Castello Svevo come rovina
+   * merlata. Finestre e negozi li disegna lo shader.
+   */
+  _building(tb, b, far = false) {
+    const pal = this.bpal ?? (this.bpal = {
+      walls: PALETTE.facadesNew.map((h) => new THREE.Color(h)), roofs: PALETTE.roofFlat.map((h) => new THREE.Color(h)),
+      tiles: PALETTE.roofTiles.map((h) => new THREE.Color(h)), stone: new THREE.Color(PALETTE.stone), stoneDark: new THREE.Color(PALETTE.stoneDark),
+      shed: new THREE.Color('#d9d2c4'), shedRoof: new THREE.Color('#b9b4ac'), canopy: new THREE.Color('#a39b8e'),
+      school: [new THREE.Color('#d6ab74'), new THREE.Color('#c98f6a')], schoolRoof: new THREE.Color('#a9a197'), rosa: new THREE.Color('#e6ada4'),
+    });
+    let { kind, rings, ground, base, top, seed } = b;
+    if (kind === 7) return this._castle(tb, b, pal, far);
+    if (kind === 11) return;                          // tribune dello stadio: le disegna Details.stadio (blocco M1)
+    if (kind === 12) {                                // blocco N4: ruderi del Casino di Meninni (Meninni, sezione 6d)
+      if (far && b.name) (b.name === 'Casino Scacchi' ? Scacchi : Meninni).far(tb);   // da lontano il guscio; da vicino i dettagli (N5b: Casino Scacchi)
+      return;
+    }
+    if (kind === 13 || b.vil) return Villette.building(tb, b, far);
+    if (far) {
+      // Da lontano: sagoma semplificata (scarto 1,2 m), senza cortili né torrini.
+      const keep = Plane.simplify(rings[0], 1.2);
+      rings = [keep.map((i) => rings[0][i])];
+      ground = [keep.map((i) => ground[0][i])];
+    }
+    // Blocco E: scuole in mattoni e intonaco ocra, le case rosa (il Casino di Meninni dal blocco N4 è un rudere, tipo 12).
+    // blocco N3: le scuole della tabella SCUOLE col loro colore e le finestre a nastro; quelle al piano terra di un palazzo
+    // (Street View) restano palazzi, con l'etichetta
+    const sc = kind === 8 ? SCUOLE[b.name] : null;
+    const church = kind === 1, pav = kind === 10, shed = kind === 6 || pav, canopy = kind === 3, school = kind === 8 && !sc?.palazzo, villa = kind === 9;
+    const wall = b.facade?.muro ? (b.facade._muro ??= new THREE.Color(b.facade.muro)) : sc?.muro ? (sc._muro ??= new THREE.Color(sc.muro))
+      : pav ? (pal.pav ??= new THREE.Color('#d9cbaa')) : church || villa ? pal.stone : shed ? pal.shed : canopy ? pal.canopy : school ? pal.school[Math.floor(seed * 2)]
+      : b.name === 'Case rosa' ? pal.rosa : pal.walls[Math.floor(seed * 6) % 6];
+    const roof = shed ? pal.shedRoof : church ? pal.stone : school ? pal.schoolRoof : pal.roofs[Math.floor(seed * 11) % 4];
+    const surf = church || canopy ? SURF.PLAIN : shed ? SURF.SHED : school && sc?.finestre !== undefined ? SURF.SCUOLA : b.height >= 6 ? SURF.FACADE : SURF.PLAIN;
+    const c = new THREE.Color();
+    rings.forEach((ring, r) => {
+      const ccw = Plane.signedArea(ring) > 0;
+      let u = (surf === SURF.SCUOLA ? sc.finestre : Math.floor(seed * 31)) * 3100 + r * 310;   // metri lungo il perimetro: campate da 3,1 m
+      for (let i = 0; i < ring.length; i++) {
+        const P = ring[i], Q = ring[(i + 1) % ring.length], gp = ground[r][i], gq = ground[r][(i + 1) % ring.length];
+        const len = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+        if (len < 0.05) continue;
+        // normale verso l'esterno (per i cortili, verso il cortile)
+        let ox = (Q[1] - P[1]) / len, on = -(Q[0] - P[0]) / len;
+        if (ccw === (r > 0)) { ox = -ox; on = -on; }
+        c.copy(wall).multiplyScalar(0.96 + hash2(b.index, i) * 0.05);
+        const u0 = u - 0.4, u1 = u - 0.4 + len;                  // ogni muro parte da un pilastro, non da una finestra
+        u += Math.ceil((len + 0.8) / 3.1) * 3.1;
+        const info = [surf, gp, top, u0, surf, gq, top, u1, surf, gq, top, u1, surf, gp, top, u0];
+        tb.quad([P[0], base, -P[1]], [Q[0], base, -Q[1]], [Q[0], top, -Q[1]], [P[0], top, -P[1]], c, info, [ox, 0, -on]);
+      }
+    });
+    if ((church || villa) && rings.length === 1 && b.facade?.tetto !== 'piano') {
+      const rect = Plane.orientedRect(rings[0]);
+      Buildings.gableOnFootprint(tb, rings[0], rect, top, b.facade?.falda ?? Math.min(villa ? 2.6 : 4.5, rect.hw * 0.7), pal.tiles[Math.floor(seed * 4) % 4], wall);
+      return;
+    }
+    const tris = THREE.ShapeUtils.triangulateShape(rings[0].map(([e, n]) => new THREE.Vector2(e, n)), rings.slice(1).map((h) => h.map(([e, n]) => new THREE.Vector2(e, n))));
+    const all = rings.flat();
+    c.copy(b.facade?.tetto === 'piano' ? pal.roofs[1] : roof).multiplyScalar(0.97 + seed * 0.05);
+    for (const [i, j, k] of tris) tb.tri([all[i][0], top, -all[i][1]], [all[j][0], top, -all[j][1]], [all[k][0], top, -all[k][1]], c, null, [0, 1, 0]);
+    // Torrini delle scale sulle palazzine (non sul profilo leggero)
+    if (!far && !this.light && surf === SURF.FACADE && b.height > 9 && Math.abs(Plane.signedArea(rings[0])) > 120 && seed > 0.35) {
+      const rect = Plane.orientedRect(rings[0]), a = (seed - 0.5) * rect.hl, [ce, cn] = [rect.c[0] + rect.u[0] * a, rect.c[1] + rect.u[1] * a];
+      if (Plane.contains(rings[0], ce, cn)) {
+        const g = new THREE.BoxGeometry(3, 2.6, 3.4);
+        g.rotateY(Math.atan2(rect.u[1], rect.u[0]));
+        g.translate(ce, top + 1.3, -cn);
+        tb.addGeometry(g, c.copy(wall).multiplyScalar(0.97));
+      }
+    }
+  },
+
+  /** CASTELLO SVEVO (1231): rovina a pianta rettangolare, muri spessi merlati e il cortile aperto. */
+  _castle(tb, b, pal, far = false) {
+    const ring = b.rings[0], ccw = Plane.signedArea(ring) > 0, c = new THREE.Color();
+    for (let i = 0; i < ring.length; i++) {
+      const P = ring[i], Q = ring[(i + 1) % ring.length], len = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+      if (len < 1) continue;
+      let ox = (Q[1] - P[1]) / len, on = -(Q[0] - P[0]) / len;
+      if (!ccw) { ox = -ox; on = -on; }
+      const k = far ? 1 : Math.max(1, Math.round(len / 2.4));   // da lontano un muro solo, senza merli
+      for (let s = 0; s < k; s++) {
+        const t0 = s / k, t1 = (s + 1) / k, merlon = s % 2 === 0;
+        const A = [lerp(P[0], Q[0], t0), lerp(P[1], Q[1], t0)], B = [lerp(P[0], Q[0], t1), lerp(P[1], Q[1], t1)];
+        const h = b.top - (merlon ? 0 : 1.1) - (hash2(b.index, i * 31 + s) > 0.8 ? 2.5 : 0);   // qualche tratto crollato
+        const g = new THREE.BoxGeometry(Math.hypot(B[0] - A[0], B[1] - A[1]) + 0.05, h - b.base, 2.2);
+        g.rotateY(Math.atan2(B[1] - A[1], B[0] - A[0]));
+        g.translate((A[0] + B[0]) / 2 - ox * 1.1, (h + b.base) / 2, -((A[1] + B[1]) / 2 - on * 1.1));
+        tb.addGeometry(g, c.copy(hash2(i, s) > 0.5 ? pal.stone : pal.stoneDark).multiplyScalar(0.92 + hash2(s, i) * 0.1));
+      }
+    }
+  },
+
+  /**
+   * Alberi dei parchi e dei boschi reali, cipressi nel cimitero, ulivi e macchia in campagna.
+   * Punti su una griglia sfalsata di 8 m, mai sulle vie né dentro le case. Vanno nella mesh
+   * del riquadro: si tagliano fuori dalla vista insieme al resto.
+   */
+  /** Forme degli alberi: chioma tonda (icosaedro), cono dei cipressi, tronco aperto a 4 lati. */
+  treeShapes() {
+    return this._shapes ??= {
+      round: new THREE.IcosahedronGeometry(1, 0).toNonIndexed(), cone: new THREE.ConeGeometry(1, 1, 5, 1, true).toNonIndexed(),
+      trunk: new THREE.CylinderGeometry(0.1, 0.16, 1, 4, 1, true).translate(0, 0.5, 0).toNonIndexed(),
+    };
+  },
+
+  /** Copia una forma (non indicizzata) nel raccoglitore: scalata, ruotata di `rot` attorno alla verticale, in (e, y, n). */
+  put(tb, geo, color, e, y, n, sx, sy, sz, rot) {
+    const P = geo.attributes.position, cr = Math.cos(rot), sr = Math.sin(rot), v = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    const c = this._c ??= new THREE.Color();
+    for (let i = 0; i < P.count; i += 3) {
+      for (let k = 0; k < 3; k++) {
+        const x = P.getX(i + k) * sx, z = P.getZ(i + k) * sz;
+        v[k][0] = e + x * cr - z * sr; v[k][1] = y + P.getY(i + k) * sy; v[k][2] = -n + x * sr + z * cr;
+      }
+      tb.tri(v[0], v[1], v[2], c.copy(color).multiplyScalar(0.9 + hash2(i, Math.round(e)) * 0.18));
+    }
+  },
+
+  /** Con `near` la versione piena; con `far` quella lontana: metà degli alberi, senza tronco. */
+  _trees(t, near, far) {
+    const shapes = this.treeShapes();
+    const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CIMITERO]: 0.14, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
+    const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
+    let keepFar = false;
+    const put = (geo, color, e, y, n, sx, sy, sz, rot) => {
+      if (near) this.put(near, geo, color, e, y, n, sx, sy, sz, rot);
+      if (far && keepFar && geo !== shapes.trunk) this.put(far, geo, color, e, y, n, sx, sy, sz, rot);
+    };
+    const step = 8, k = this.size / step, dens = CONFIG.city.trees * (this.light ? 0.5 : 1);
+    for (let gj = 0; gj < k; gj++) {
+      for (let gi = 0; gi < k; gi++) {
+        const h1 = hash2(t.i * 97 + gi, t.j * 89 + gj), h2 = hash2(t.i * 31 + gi * 7, t.j * 17 + gj * 5);
+        const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
+        const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
+        if (hash2(gi * 13 + t.i, gj * 11 + t.j) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
+        keepFar = hash2(gi * 7 + t.j, gj * 5 + t.i) < 0.5;
+        if (!near && !keepFar) continue;
+        const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
+        // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
+        const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
+          : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 1.9 * s : 2.4 * s;
+        if (Terrain.conformer.clearance(e, n) < reach + 0.6 || Buildings.occupied(e, n) || Ravine.bed(e, n).d < 5) continue;
+        const g = Terrain.heightAt(e, n);
+        if (code === COVER.CIMITERO) {                                            // cipresso
+          put(shapes.trunk, bark, e, g - 0.2, n, 1, 1.2, 1, rot);
+          put(shapes.cone, c.set('#3f5a32'), e, g + 4.2 * s, n, 0.9 * s, 7 * s, 0.9 * s, rot);
+        } else if (code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5)) { // pino d'Aleppo, chioma a ombrello
+          put(shapes.trunk, bark, e, g - 0.2, n, 1.2, 5.5 * s, 1.2, rot);
+          put(shapes.round, c.set(h2 < 0.5 ? '#4f6b35' : '#5b7a3a'), e, g + 5.8 * s, n, 3 * s, 1.3 * s, 3 * s, rot);
+        } else if (code === COVER.BRUCIATO && h1 < 0.75) {                     // quercia morta dopo gli incendi: tronco grigio e rami spogli
+          put(shapes.trunk, c.set('#8d877c'), e, g - 0.2, n, 1.5, 7 * s, 1.5, rot);
+          put(shapes.trunk, c.set('#7b756b'), e + 0.8, g + 3.2 * s, n, 0.8, 3 * s, 0.8, rot + 1.1);
+        } else if (code === COVER.QUERCE || code === COVER.BRUCIATO) {          // roverella o cerro: chioma larga e bassa
+          put(shapes.trunk, bark, e, g - 0.2, n, 1.6, 4.2 * s, 1.6, rot);
+          put(shapes.round, c.set(h2 < 0.33 ? '#56682f' : h2 < 0.66 ? '#6a7a36' : '#4a5e2c'), e, g + 5.4 * s, n, 3.6 * s, 2.6 * s, 3.2 * s, rot);
+        } else if (code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO) {   // ulivo
+          put(shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot);
+          put(shapes.round, c.set('#8a9a5b'), e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
+        } else if (code === COVER.MACCHIA) {                                      // cespuglio della macchia
+          put(shapes.round, c.set(h2 < 0.5 ? '#6d7c3f' : '#7f8a4a'), e, g + 0.4, n, 1.4 * s, 0.9 * s, 1.4 * s, rot);
+        } else {                                                                 // leccio o platano nei giardini
+          put(shapes.trunk, bark, e, g - 0.2, n, 1, 2.6 * s, 1, rot);
+          put(shapes.round, c.set(h2 < 0.5 ? '#6f8a3e' : '#5b7a3a'), e, g + 3.2 * s, n, 2.4 * s, 2 * s, 2.4 * s, rot);
+        }
+      }
+    }
+    this._olives(t, near, far, shapes, bark, c);
+  },
+
+  /**
+   * Blocco N5b: gli uliveti a filari (GEO.uliveti: angolo dei filari e anello; tools/genera_dati.py, ULIVETI). Un ulivo ogni
+   * 7 m sulla stessa griglia in tutta la zolla (così i riquadri vicini combaciano), col tronco e la chioma come gli ulivi sparsi;
+   * da lontano metà degli ulivi, senza tronco. Fuori dalle carreggiate e dalle case.
+   */
+  _olives(t, near, far, shapes, bark, c) {
+    const L = this._olv ??= (GEO.uliveti ?? []).map(([a, ...flat]) => {
+      const ring = DATA.pairs(flat), r = (a * Math.PI) / 180;
+      return { ring, bb: Plane.bbox(ring), u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
+    });
+    const p = 7, e1 = t.e0 + this.size, n1 = t.n0 + this.size, dens = this.light ? 0.75 : 1;
+    for (const U of L) {
+      const [a, b, c0, d] = U.bb;
+      if (a > e1 || b < t.e0 || c0 > n1 || d < t.n0) continue;
+      const X = [t.e0, e1, e1, t.e0], Y = [t.n0, t.n0, n1, n1];
+      const pu = X.map((x, k) => x * U.u[0] + Y[k] * U.u[1]), pv = X.map((x, k) => x * U.v[0] + Y[k] * U.v[1]);
+      for (let i = Math.floor(Math.min(...pu) / p); i <= Math.ceil(Math.max(...pu) / p); i++) {
+        for (let j = Math.floor(Math.min(...pv) / p); j <= Math.ceil(Math.max(...pv) / p); j++) {
+          const h1 = hash2(i * 13 + 7, j * 17 + 3), h2 = hash2(i * 5 + 11, j * 7 + 19);
+          const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.8, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.8;
+          if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1 || !Plane.contains(U.ring, e, n) || hash2(i + 3, j + 29) > dens) continue;
+          const s = 0.85 + h2 * 0.4, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
+          if ((!near && !keep) || Terrain.conformer.clearance(e, n) < 1.9 * s + 0.6 || Buildings.occupied(e, n)) continue;
+          const g = Terrain.heightAt(e, n);
+          c.set(h1 < 0.5 ? '#8a9a5b' : '#7f9152');
+          if (near) {
+            this.put(near, shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot);
+            this.put(near, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
+          }
+          if (far && keep) this.put(far, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
+          this.olives = (this.olives ?? 0) + (near ? 1 : 0);
+        }
+      }
+    }
+  },
+};
+
+/**
+ * ADATTAMENTO DELLA MAGLIA ALLE VIE (blocco M1).
+ * Fuori dal centro storico la maglia del terreno è larga (7,5–30 m) e il RoadConformer spiana il
+ * terreno solo a ridosso della via: dove la via scende in trincea o sale in rilevato, un triangolo
+ * che la scavalcava la copriva (il mezzo entrava nella collina) o la lasciava sospesa. Prima di
+ * costruire i riquadri si controlla la maglia vera (gli stessi vertici di Tiles._terrain) al centro
+ * e ai bordi di ogni via e sui dischi degli incroci, e si spostano i vertici interni del minimo che
+ * serve: prima si abbassa (la via non va mai coperta), poi si alza. Gli scarti entrano in
+ * Terrain.heightAt interpolati sul triangolo, così case, alberi e dettagli restano sulla maglia.
+ */
+const MeshFit = {
+  ready: false,
+
+  /** Posizioni [est, nord] dei vertici della maglia vicina del riquadro, come in Tiles._terrain (in cache). */
+  grid(t) {
+    if (t._fg?.cell === t.cell) return t._fg;
+    const c = t.cell, m = Math.round(Tiles.size / c), st = m + 1, jit = CONFIG.terrain.jitter * Math.min(c / 5, 2.5);
+    const P = new Float32Array(st * st * 2);
+    for (let j = 0; j <= m; j++) for (let i = 0; i <= m; i++) {
+      let e = t.e0 + i * c, n = t.n0 + j * c;
+      if (i > 0 && j > 0 && i < m && j < m) {
+        e += (hash2(Math.round(e * 7), Math.round(n * 3) + 3) - 0.5) * 2 * jit;
+        n += (hash2(Math.round(e * 13) + 5, Math.round(n * 7)) - 0.5) * 2 * jit;
+      }
+      P[(j * st + i) * 2] = e; P[(j * st + i) * 2 + 1] = n;
+    }
+    return (t._fg = { cell: c, m, st, P });
+  },
+
+  /**
+   * Triangolo della maglia vicina che contiene (e, n): { k: [tre indici j × (m + 1) + i], l: [tre pesi] },
+   * o null. I vertici interni sono sfalsati: si guardano anche le celle vicine.
+   */
+  locate(t, e, n, out = { k: [0, 0, 0], l: [0, 0, 0] }) {
+    const { cell: c, m, st, P } = this.grid(t), ci = Math.floor((e - t.e0) / c), cj = Math.floor((n - t.n0) / c);
+    for (let q = 0; q < 9; q++) {
+      const i = ci + [0, 1, -1, 0, 0, 1, -1, 1, -1][q], j = cj + [0, 0, 0, 1, -1, 1, -1, -1, 1][q];
+      if (i < 0 || j < 0 || i >= m || j >= m) continue;
+      const k00 = j * st + i, k10 = k00 + 1, k01 = k00 + st, k11 = k01 + 1;
+      const tris = this._tris ??= [0, 0, 0, 0, 0, 0];
+      if ((i + j) & 1) { tris[0] = k00; tris[1] = k10; tris[2] = k11; tris[3] = k00; tris[4] = k11; tris[5] = k01; }
+      else { tris[0] = k00; tris[1] = k10; tris[2] = k01; tris[3] = k10; tris[4] = k11; tris[5] = k01; }
+      for (let h = 0; h < 6; h += 3) {
+        const a = tris[h] * 2, b = tris[h + 1] * 2, d = tris[h + 2] * 2;
+        const det = (P[b + 1] - P[d + 1]) * (P[a] - P[d]) + (P[d] - P[b]) * (P[a + 1] - P[d + 1]);
+        if (Math.abs(det) < 1e-9) continue;
+        const l1 = ((P[b + 1] - P[d + 1]) * (e - P[d]) + (P[d] - P[b]) * (n - P[d + 1])) / det;
+        const l2 = ((P[d + 1] - P[a + 1]) * (e - P[d]) + (P[a] - P[d]) * (n - P[d + 1])) / det, l3 = 1 - l1 - l2;
+        if (l1 >= -1e-6 && l2 >= -1e-6 && l3 >= -1e-6) {
+          out.k[0] = tris[h]; out.k[1] = tris[h + 1]; out.k[2] = tris[h + 2]; out.l[0] = l1; out.l[1] = l2; out.l[2] = l3;
+          return out;
+        }
+      }
+    }
+    return null;
+  },
+
+  /** Correzione della quota nel punto (e, n): lo scarto dei vertici, interpolato sul triangolo. */
+  at(e, n) {
+    if (!this.ready) return 0;
+    const t = Tiles.at(e, n);
+    if (!t?.fitCells) return 0;
+    const m = Math.round(Tiles.size / t.cell), i = clamp(Math.floor((e - t.e0) / t.cell), 0, m - 1), j = clamp(Math.floor((n - t.n0) / t.cell), 0, m - 1);
+    if (!t.fitCells[j * m + i]) return 0;
+    const L = this.locate(t, e, n, this._at ??= { k: [0, 0, 0], l: [0, 0, 0] });
+    if (!L) return 0;
+    let d = 0;
+    for (let q = 0; q < 3; q++) d += L.l[q] * (t.fitDelta.get(L.k[q]) ?? 0);
+    return d;
+  },
+
+  /** Quota dei vertici della maglia prima delle correzioni (in cache per riquadro), come in Tiles._terrain. */
+  base(t, k) {
+    const { m, st, P } = this.grid(t);
+    t._fy ??= new Float32Array(st * st).fill(NaN);
+    if (Number.isNaN(t._fy[k])) {
+      const i = k % st, j = Math.floor(k / st), e = P[k * 2], n = P[k * 2 + 1];
+      const border = i === 0 || j === 0 || i === m || j === m;
+      const y = border ? Tiles._edgeY(t, t._side ??= Tiles._sides(t), e, n, j === 0 ? 's' : j === m ? 'n' : null, i === 0 ? 'w' : i === m ? 'e' : null) : null;
+      t._fy[k] = y ?? Terrain.heightAt(e, n);
+    }
+    return t._fy[k];
+  },
+
+  /**
+   * Controlla la maglia lungo tutte le vie e sposta i vertici che servono. Dove la maglia larga
+   * sbaglia di molto (vie vicine a quote diverse, curve, cambi di pendenza) il riquadro passa a
+   * 7,5 m da vicino, poi si correggono i vertici.
+   */
+  fit(network) {
+    const t0 = performance.now(), lift = CONFIG.city.roadLift;
+    // Punti di controllo [est, nord, quota voluta, verso]: +1 la maglia deve stare sotto (la via non
+    // va coperta), −1 sopra (la via non resta sospesa). Ogni 3 m, al centro, ai bordi e appena fuori.
+    const raw = [];
+    for (const edge of [...network.edges, ...network.deco]) {
+      if (edge.bridge) continue;
+      const S = edge.samples, half = edge.width / 2, st = Math.max(1, Math.round(3 / edge.step));
+      for (let i = 0; i <= edge.count; i += st) {
+        const e = S[i * 3], n = -S[i * 3 + 2], y = S[i * 3 + 1];
+        if (Tiles.inZ0(e, n) || edge.depth?.[i] > 0.25) continue;     // nelle trincee il terreno si ritaglia (blocco M2)
+        const i0 = Math.max(0, i - 1) * 3, i1 = Math.min(edge.count, i + 1) * 3;
+        let te = S[i1] - S[i0], tn = -(S[i1 + 2] - S[i0 + 2]);
+        const l = Math.hypot(te, tn) || 1; te /= l; tn /= l;
+        for (const s of [0, 1, -1]) { const w = s * Math.max(0, half - 0.15); raw.push(e + tn * w, n - te * w, y + lift - 0.03, 1); }
+        for (const s of [1, -1]) raw.push(e + tn * (half + 0.4) * s, n - te * (half + 0.4) * s, y + lift - 0.4, -1);
+      }
+    }
+    for (const node of network.nodes) {
+      if (node.edges.length < 2 || Tiles.inZ0(node.e, node.n) || Sottopassi.nodeDepth(node) > 0.25) continue;
+      const { r, spokes, ys } = Tiles.discRim(node);
+      raw.push(node.e, node.n, node.y + lift - 0.05, 1);
+      for (let k = 0; k < spokes; k += 2) {
+        const a = (k / spokes) * TAU;
+        raw.push(node.e + Math.cos(a) * r * 0.8, node.n - Math.sin(a) * r * 0.8, lerp(node.y, ys[k], 0.8) + lift - 0.05, 1);
+      }
+    }
+    const value = (t, L) => L.l[0] * this.base(t, L.k[0]) + L.l[1] * this.base(t, L.k[1]) + L.l[2] * this.base(t, L.k[2]);
+    // 1. Dove la maglia di partenza sbaglia di molto, il riquadro passa a 7,5 m (solo da vicino).
+    const fine = CONFIG.city.refine, wrong = new Map(), L1 = { k: [0, 0, 0], l: [0, 0, 0] };
+    for (let q = 0; q < raw.length; q += 4) {
+      const t = Tiles.at(raw[q], raw[q + 1]);
+      if (!t || t.cell <= fine || !this.locate(t, raw[q], raw[q + 1], L1)) continue;
+      if ((value(t, L1) - raw[q + 2]) * raw[q + 3] > (raw[q + 3] > 0 ? 0.1 : 0.3)) wrong.set(t, (wrong.get(t) ?? 0) + 1);
+    }
+    let refined = 0;
+    for (const [t, count] of wrong) if (count >= 3) { t.cell = fine; refined++; }
+    for (const t of Tiles.list) t._fy = t._side = null;
+    // 2. Punti nei triangoli della maglia definitiva, in array compatti (sono più di 150 000)
+    const N = raw.length / 4, PT = new Int16Array(N), PK = new Int32Array(N * 3), PL = new Float32Array(N * 3);
+    const PY = new Float32Array(N), PD = new Int8Array(N), PF = new Uint8Array(N), PG = new Float32Array(N);
+    const tiles = Tiles.list, index = new Map(tiles.map((t, i) => [t, i])), L = { k: [0, 0, 0], l: [0, 0, 0] };
+    const free = (t, k) => { const { m, st } = this.grid(t), i = k % st, j = Math.floor(k / st); return i > 0 && j > 0 && i < m && j < m; };
+    let np = 0;
+    for (let q = 0; q < raw.length; q += 4) {
+      const t = Tiles.at(raw[q], raw[q + 1]);
+      if (!t || !this.locate(t, raw[q], raw[q + 1], L)) continue;
+      let fl = 0, fsum = 0, den = 0;
+      for (let h = 0; h < 3; h++) {
+        this.base(t, L.k[h]);
+        if (free(t, L.k[h])) { fl |= 1 << h; fsum += L.l[h]; den += L.l[h] * L.l[h]; }
+      }
+      // vicino a un vertice di bordo (fermo) lo spostamento esploderebbe: quel punto non si corregge
+      if (fsum < 0.35) continue;
+      PT[np] = index.get(t); PF[np] = fl; PG[np] = den; PY[np] = raw[q + 2]; PD[np] = raw[q + 3];
+      for (let h = 0; h < 3; h++) { PK[np * 3 + h] = L.k[h]; PL[np * 3 + h] = L.l[h]; }
+      np++;
+    }
+    const start = new Map();
+    for (const t of tiles) if (t._fy) start.set(t, Float32Array.from(t._fy));
+    // 3. Proiezioni successive: ogni punto in errore sposta i vertici interni del suo triangolo del
+    // minimo che serve, in proporzione al peso. Dove i vincoli si contraddicono vince «sotto»: la via
+    // non va mai coperta (e le ultime passate guardano solo quello).
+    let bad = 0;
+    for (let sweep = 0; sweep < 30; sweep++) {
+      bad = 0;
+      const last = sweep >= 24;
+      for (let p = 0; p < np; p++) {
+        const dir = PD[p];
+        if (last && dir < 0) continue;
+        const Y = tiles[PT[p]]._fy, a = PK[p * 3], b = PK[p * 3 + 1], c = PK[p * 3 + 2];
+        const err = (PL[p * 3] * Y[a] + PL[p * 3 + 1] * Y[b] + PL[p * 3 + 2] * Y[c] - PY[p]) * dir + 0.01;
+        if (err <= 0) continue;
+        if (err > 0.03) bad++;
+        const g = Math.min(err * (dir > 0 ? 1 : 0.5), 1) / PG[p];
+        for (let h = 0; h < 3; h++) if (PF[p] & (1 << h)) Y[PK[p * 3 + h]] -= dir * g * PL[p * 3 + h];
+      }
+      if (!bad) break;
+    }
+    // 4. Scarti nei riquadri, con le celle da controllare in Terrain.heightAt
+    let moved = 0;
+    for (const [t, Y0] of start) {
+      const { m, st } = this.grid(t), map = new Map();
+      for (let k = 0; k < Y0.length; k++) {
+        const d = clamp(t._fy[k] - Y0[k], -16, 6);
+        if (Number.isFinite(d) && Math.abs(d) > 0.002) map.set(k, d);
+      }
+      if (!map.size) continue;
+      t.fitDelta = map;
+      t.fitCells = new Uint8Array(m * m);
+      for (const k of map.keys()) {
+        moved++;
+        const i = k % st, j = Math.floor(k / st);
+        for (let b = j - 2; b <= j + 1; b++) for (let a = i - 2; a <= i + 1; a++) if (a >= 0 && b >= 0 && a < m && b < m) t.fitCells[b * m + a] = 1;
+      }
+    }
+    for (const t of Tiles.list) t._fy = t._side = null;
+    this.ready = true;
+    this.stats = { punti: np, raffinati: refined, vertici: moved, restano: bad, ms: Math.round(performance.now() - t0) };
+  },
+};
+
+/**
+ * IL VERSANTE DI BOTROMAGNO (blocco M1): le sagome OSM building=ruins a ovest del ciglio e l'area
+ * degli scavi (GEO.botromagno). Servono ai dettagli (rovine, tombe) e a tenere lontani gli alberi.
+ */
+const Botromagno = {
+  get data() {
+    if (this._d) return this._d;
+    const B = GEO.botromagno ?? { rovine: [], scavi: [] };
+    const ruins = B.rovine.map((f) => { const pts = DATA.pairs(f); return { pts, bb: Plane.bbox(pts), c: Plane.centroid(pts), area: Math.abs(Plane.signedArea(pts)) }; });
+    const scavi = B.scavi.length > 5 ? DATA.pairs(B.scavi) : null;
+    return (this._d = { ruins, scavi, scaviBB: scavi && Plane.bbox(scavi) });
+  },
+  /** Distanza dal contorno di un anello. */
+  edgeDist(pts, e, n) {
+    let d = Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const P = pts[i], Q = pts[(i + 1) % pts.length], dx = Q[0] - P[0], dn = Q[1] - P[1];
+      const t = clamp(((e - P[0]) * dx + (n - P[1]) * dn) / (dx * dx + dn * dn || 1), 0, 1);
+      d = Math.min(d, Math.hypot(P[0] + dx * t - e, P[1] + dn * t - n));
+    }
+    return d;
+  },
+  /** Vero se (e, n) sta dentro una rovina o a meno di `pad` m. */
+  nearRuin(e, n, pad = 0) {
+    return this.data.ruins.some((r) => e > r.bb[0] - pad && e < r.bb[1] + pad && n > r.bb[2] - pad && n < r.bb[3] + pad
+      && (Plane.contains(r.pts, e, n) || this.edgeDist(r.pts, e, n) < pad));
+  },
+  /** Vero se (e, n) sta nell'area degli scavi (OSM w484764621). */
+  inScavi(e, n) {
+    const { scavi, scaviBB: b } = this.data;
+    return !!scavi && e > b[0] && e < b[1] && n > b[2] && n < b[3] && Plane.contains(scavi, e, n);
+  },
+};
+
+/**
+ * STADIO «STEFANO VICINO» E FIERA DI SAN GIORGIO (blocco M1): sagome OSM in GEO.sport. Lo stadio sta
+ * sul ciglio della gravina e le quote a 30 m lo facevano in pendenza di 15 m: il terreno si spiana
+ * alla quota del centro del campo dentro il recinto (RoadConformer), come un terrapieno.
+ */
+const Stadio = {
+  get data() {
+    if (this._d) return this._d;
+    const S = GEO.sport;
+    if (!S?.campo?.length) return (this._d = null);
+    const P = (f) => (f?.length ? DATA.pairs(f) : null), campo = P(S.campo), r = Plane.orientedRect(campo);
+    const y = Terrain.heightAt(...r.c);
+    return (this._d = { stadio: P(S.stadio), campo, tribuna: P(S.tribuna), anello: P(S.anello), fiera: P(S.fiera), cancello: S.cancello, rect: r, y });
+  },
+  /** Punti del terrapieno per il RoadConformer: ogni 5 m dentro il recinto dello stadio. */
+  platform() {
+    const D = this.data;
+    if (!D?.stadio) return [];
+    const out = [], bb = Plane.bbox(D.stadio);
+    for (let e = bb[0]; e <= bb[1]; e += 5) for (let n = bb[2]; n <= bb[3]; n += 5) {
+      if (Plane.contains(D.stadio, e, n)) out.push({ e, n, y: D.y + 0.25, r: 3.6, flat: true });
+    }
+    return out;
+  },
+};
+
+export { Botromagno, MeshFit, PAVING, ROUGH, SURF, Stadio, TileBuilder, Tiles };
