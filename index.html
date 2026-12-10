@@ -10057,6 +10057,9 @@ const EARTH_EDIFICI = [
   // convento di Sant'Agostino (Street View ott 2025 ed Earth 2024): tetti piani grigi sotto l'attico; cortile = il chiostro
   { at: [56.7, -147.7], r: 1.5, top: 9.0, tetto: 'piano', colore: '#a7a297', senzaFinestre: true,
     cortile: [[55.0, -139.0], [65.8, -143.1], [61.0, -155.8], [50.2, -151.7]] },
+  // palazzo bianco della farmacia in Piazza Pellicciari (OSM w170, agostino-resti): i dati lo davano di 7,8 m, in Street View è
+  // alto quanto il palazzo dei tre archi (~15 m sulla strada, quota assoluta 11,6); aperture solo quelle di PROSPETTI
+  { at: [129.8, -110.5], r: 1.5, top: 11.6, tetto: 'piano', colore: '#b9b1a2', senzaFinestre: true },
 ];
 
 /**
@@ -11237,10 +11240,50 @@ const PROSPETTI = [
   // guarda a sud sulla strada stretta fra le case e l'isola alberata (la carreggiata è larga ~6 m: i panorami stanno a 3 m dal muro).
   // Fonti: SV «33 Piazza Giuseppe Pellicciari», mag 2025, panoid 5e_g-n6suXA5PRrPe3zpfg (vero 40.8163219,16.4151201); SV «34 Piazza
   // Giuseppe Pellicciari», mag 2025, panoid y7Hw5gfQm22seSe9EiiOpA (vero 40.8162802,16.4153565).
-  // Casa di spigolo a ovest (OSM w170, fronte [124.4, -112.8]→[133.6, -115.5]) e il pezzetto di muro a est: edifici bianchi/crema con
-  // balconi e la farmacia al piano terra visti solo di scorcio da lontano. NON VERIFICATI: aperture, balconi, quote (solo il colore)
-  { fonte: 'SV 33 Piazza Giuseppe Pellicciari, mag 2025 (di scorcio, non verificato)', a: [124.4, -112.8], b: [133.6, -115.5], muro: '#ebe4d4' },
-  { fonte: 'SV 33 Piazza Giuseppe Pellicciari, mag 2025 (di scorcio, non verificato)', a: [133.8, -115.1], b: [136.15, -115.57], muro: '#e6dfd0' },
+  // ── PALAZZO BIANCO della farmacia (agostino-resti, 10/12/2026) ── il palazzo alto a est del giallo, «bianco» sulla piazzetta:
+  // OSM w170 (corpo alzato in EARTH_EDIFICI: i dati lo davano di 7,8 m) più il pilastro a bugne al confine col palazzo rosa
+  // ([133.8, -115.1]→[136.15, -115.57], primo tratto del muro OSM w257). Fronte sud: SV «28 Piazza G. Pellicciari», mag 2025,
+  // panoid e0qP73TF9xkOnSHsSLi-RQ (40.8163584,16.4148875) e SV «30 Piazza G. Pellicciari», mag 2025, panoid Li4fusdVFujzVWsLOpODfQ
+  // (40.8163402,16.4150047), a 2–3 m dal muro (pitch 15–50). Fianco ovest: SV «20» e «26 Piazza G. Pellicciari», ott 2025
+  // (panoid sfhhNttcWWWOEKs57fjXVQ e Sbsrx9ZDeRTLi0HdmPz88w): muro intonacato quasi cieco, un pluviale e il coronamento.
+  // Zoccolo di pietra, piano terra grigio chiaro con la vetrina e la porta della farmacia (cornici di pietra), due piani di
+  // porte-finestre con persiane verdi e cappello su due assi, un balcone di ferro su mensole per asse e per piano, cornicione e
+  // coronamento con due pilastrini. NON modellati: insegne, croce, targa, condizionatore, telecamere. NON VERIFICATO: le quote
+  // sopra i 12 m (stimate da due pano a 19–23 m, ±1 m).
+  { fonte: 'SV 28 e 30 Piazza Giuseppe Pellicciari, mag 2025 (pano e0qP73TF…, Li4fusdV…)', a: [124.4, -112.8], b: [133.6, -115.5], alto: 15.4, muro: '#e9e7df',
+    base: [1.2, '#cdbfa6'],
+    cornici: [[1.2, 3.55, 0.02, '#d8dedb'], [4.75, 0.08, 0.05, '#e6e1d4'], [14.2, 0.2, 0.18, '#e6e1d4'], [14.4, 0.4, 0.45, '#ded8ca']],
+    lesene: [[0.35, 1.2, 14.2, 0.6, '#efeee8'], [4.6, 1.2, 14.2, 0.12, '#5f4636'], [0.35, 15.4, 16.4, 0.45, '#e6e1d4'], [4.9, 15.4, 16.4, 0.45, '#e6e1d4']],
+    apri: [
+      { t: 'vetrina', x: [2.55], y: 0, w: 1.65, h: 3.6, c: '#d6cab0', fr: 0.3 },
+      { t: 'porta', x: [7.55], y: 0, w: 1.6, h: 3.2, c: '#d6cab0', fr: 0.3, p: '#52695c' },
+      { t: 'pf', x: [2.65, 7.65], y: 5.2, w: 1.35, h: 3.0, c: '#e6e1d4', p: '#4c675a', tim: 'cappello' },
+      { t: 'pf', x: [2.65, 7.65], y: 9.55, w: 1.25, h: 2.85, c: '#e6e1d4', p: '#4c675a', tim: 'cappello' },
+    ],
+    balconi: [[1.2, 4.1, 5.1, 0.8, '#dcd6c8', '#82847f', [1.7, 3.6]], [6.1, 9.1, 5.1, 0.8, '#dcd6c8', '#82847f', [6.6, 8.6]],
+      [1.3, 3.95, 9.45, 0.75, '#dcd6c8', '#82847f', [1.75, 3.5]], [6.3, 9.0, 9.45, 0.75, '#dcd6c8', '#82847f', [6.75, 8.55]]] },
+  { fonte: 'SV 30 Piazza Giuseppe Pellicciari, mag 2025 (pano Li4fusdV…)', a: [133.8, -115.1], b: [136.15, -115.57], alto: 15.4, muro: '#e8e5dc', corpo: [3, '#b3a995'],
+    base: [1.2, '#cdbfa6'],
+    cornici: [[1.65, 0.05, 0.05, '#c9c3b4'], [2.15, 0.05, 0.05, '#c9c3b4'], [2.65, 0.05, 0.05, '#c9c3b4'], [3.15, 0.05, 0.05, '#c9c3b4'],
+      [3.65, 0.05, 0.05, '#c9c3b4'], [4.15, 0.05, 0.05, '#c9c3b4'], [4.65, 0.14, 0.12, '#e6e1d4'], [5.3, 0.05, 0.05, '#c9c3b4'], [5.8, 0.05, 0.05, '#c9c3b4'],
+      [6.3, 0.05, 0.05, '#c9c3b4'], [6.8, 0.05, 0.05, '#c9c3b4'], [7.3, 0.05, 0.05, '#c9c3b4'], [7.8, 0.05, 0.05, '#c9c3b4'], [8.3, 0.05, 0.05, '#c9c3b4'],
+      [8.8, 0.18, 0.14, '#e6e1d4'], [14.4, 0.4, 0.4, '#ded8ca']],
+    lesene: [[2.25, 0, 14.4, 0.14, '#d9b7a8']] },
+  // fianco ovest (a nord→sud): il pluviale vicino allo spigolo sud, il coronamento; nessuna apertura (visto da SV 20 e 26)
+  { fonte: 'SV 20 e 26 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…, Sbsrx9ZD…)', a: [126.7, -105.2], b: [124.4, -112.8], alto: 15.9, muro: '#e4e0d5',
+    cornici: [[15.65, 0.25, 0.1, '#d6d0c0']], lesene: [[6.85, 0, 15.65, 0.12, '#6a4a3a']] },
+  // L'estremità est del palazzo giallo, di fianco al fianco bianco (OSM w167, [122.6, -108]→[125.7, -108.7]): il quarto arco con la
+  // serranda, una finestra al primo piano e la terrazza con la ringhiera al secondo. Fonte: SV «28 Piazza G. Pellicciari», mag 2025,
+  // pano e0qP…, e SV «20», ott 2025, pano sfhhNtt… (l'arco è in parte coperto dallo spigolo bianco)
+  { fonte: 'SV 28 e 20 Piazza Giuseppe Pellicciari, 2025 (pano e0qP73TF…, sfhhNtt…)', a: [122.6, -108.0], b: [125.7, -108.7], alto: 9.1, muro: '#e3c78e', base: [4.4, '#d9cfbb'],
+    cornici: [[4.4, 0.18, 0.12, '#d9cfbb'], [9.0, 0.12, 0.25, '#efe9de'], [10.0, 0.06, 0.04, '#33302d']],
+    lesene: [[0.15, 9.1, 10.05, 0.05, '#33302d'], [0.65, 9.1, 10.05, 0.05, '#33302d'], [1.15, 9.1, 10.05, 0.05, '#33302d'], [1.65, 9.1, 10.05, 0.05, '#33302d'],
+      [2.15, 9.1, 10.05, 0.05, '#33302d'], [2.65, 9.1, 10.05, 0.05, '#33302d'], [3.05, 9.1, 10.05, 0.05, '#33302d']],
+    apri: [
+      { t: 'arco', x: [1.4], y: 0, w: 1.45, h: 3.45, c: '#e6ddca', p: '#8f8d84' },
+      { t: 'f', x: [1.8], y: 5.6, w: 0.95, h: 2.2, c: '#efe9de', p: '#4f655e' },
+    ] },
+  // ── fine palazzo bianco della farmacia ──
   // Palazzo dei tre archi (fra le case a ovest e la traversa Via Angelo Corrado; il fronte OSM w257 comincia 2,4 m prima del palazzo):
   // intonaco rosa chiaro, piano terra con tre arcate a lunetta con la grata a raggiera (portoncino di legno a sinistra, grande portone di
   // legno al centro, serranda di lamiera grigia a destra, la più larga) e due lesene di conci bianchi fra le arcate; due piani di porte-finestre a
