@@ -2,11 +2,15 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 
 PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primo punto), docs/DESIGN.md sezione 1b e le prime ~40 righe di docs/DA_FARE.md.
 
-Stato: fase 1 del refactor v2 unita su main (PR #43, commit 74e2b4b) e pubblicata; sito verificato (59 file uguali a main, impronta
-identica alla base, console pulita). Il diorama è index.html + 52 moduli ES in src/ + 5 JSON in dati/, senza build.
-Da fare a fase chiusa: rifare la .venv di Python; decidere le due altezze CTR lasciate com'erano.
-Prossimo passo: proponimi il piano della fase 2 (comando rapido in tools/test per screenshot multi-vista di un monumento o di
-una facciata) e aspetta la mia approvazione. Lavora su un branch nuovo, niente push automatici, non toccare i branch del 9 dicembre,
+Stato: fase 1 del refactor v2 su main (PR #43). Fase 2 (viste rapide, `npm run snap` in tools/test: luoghi, facciate col
+prospetto raddrizzato ortogonale, foglio di contatto foglio.png) fatta sul branch refactor/v2-fase2-snap, pushato, PR #44 verso
+main aperta: https://github.com/giuseppecassano5bit/gravina-3d/pull/44 (simula, interazioni e pages verdi; vista, zenit e
+confronto identici byte per byte a prima). Il diorama è index.html + 52 moduli ES in src/ + 5 JSON in dati/, senza build.
+Da fare: se la PR #44 non è ancora unita, chiedimi se unirla (gh pr merge 44) e verifica il sito pubblicato; poi rifare la
+.venv di Python; decidere le due altezze CTR lasciate com'erano.
+Prossimo passo: proponimi il piano della fase 3 (facciate e materia: skill rileva-facciata in blocco da screenshot ampi,
+.glb Draco solo per 10–15 landmark, resa materica procedurale, offset_y nei JSON; vedi la roadmap in docs/DA_FARE.md) e
+aspetta la mia approvazione. Lavora su un branch nuovo da main, niente push automatici, non toccare i branch del 9 dicembre,
 non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit piccoli in italiano.
 
 ---
