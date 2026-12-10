@@ -9978,8 +9978,35 @@ const VIE_ARREDO = [
   { via: 'Via Federico Meninni', tipo: 'sospesa', est: [1262, 1335], passo: 40 },                   // 294 e 304 Via F. Meninni
   { via: 'Via Firenze', tipo: 'sospesa', est: [338, 417], passo: 40 },                              // 47 Via A. De Gasperi
   { via: 'Via Firenze', lati: ['sud'], tipo: 'palo', est: [417, 545], passo: 45 },                  // 11 Via Firenze, 94 Via Trieste
-  { via: 'Piazza Giuseppe Pellicciari', lati: ['nord', 'sud'], tipo: 'pastorale', passo: 30 },      // 6 Via S. Vito Vecchio, 21 e 33 P.za Pellicciari
+  { via: 'Piazza Giuseppe Pellicciari', lati: ['nord', 'sud'], tipo: 'pastorale', passo: 30,         // 6 Via S. Vito Vecchio, 21 e 33 P.za Pellicciari
+    escludi: [[104, -135, 24], [118, -147, 13]] },                                                   // sulla piazzetta di Sant'Agostino ci sono quelli veri (PIAZZETTA)
 ];
+
+/**
+ * zona-villa · LA PIAZZETTA davanti a Sant'Agostino (lo slargo senza nome di Piazza G. Pellicciari) dal vero: SV «2 Via S.
+ * Sebastiano» (panoid CVK-ykNjSOiGWsAhzkZ46Q), «18/26 Piazza G. Pellicciari» (87Vpe5MoFgxCUDp40jxGbw, Sbsrx9ZDeRTLi0HdmPz88w),
+ * «Via S. Vito Vecchio» (6rAatdSJiZEj26H43JC5Yg, oilomcUhdv7VGZI3tS9-UQ), tutti ott 2025. Posizioni a terra triangolate da
+ * più pano (±1 m). `suolo`: i due contorni pedonali OSM (piazzetta in lastre grigie, a sud i ciottoli del dehors); `lampioni`
+ * [e, n, direzione del braccio]; `ulivi` i grandi vasi con l'ulivo; `transenne` i paletti di ferro uno dopo l'altro; `tavoli`
+ * [e, n, asse lungo]; `ombrelloni` chiusi; `fioriere` cassette grigie; `gazebo` il dehors chiuso davanti al palazzo giallo
+ * (4 angoli); `pergola` il telaio del caffè davanti al palazzo rosa.
+ * Non modellati: auto, cassonetti, cartelli stradali, insegne. I vasi ai piedi della facciata della chiesa non stanno qui.
+ */
+const PIAZZETTA = {
+  suolo: [
+    { pts: [[77.5, -152.5], [81.5, -155.6], [85.3, -152.2], [114.5, -137.1], [100, -109], [93.6, -109.4], [93.6, -112.1], [88.8, -128]], colori: ['#aca89e', '#a29e95', '#b2ada2'], fascia: null },
+    { pts: [[81, -169.1], [125.7, -147.6], [121.9, -142], [114.5, -137.1], [85.3, -152.2], [81.5, -155.6], [73.9, -167.8]], colori: ['#918c83', '#969187', '#8c877f'], fascia: '#a7a194' },
+  ],
+  lampioni: [[95.3, -113.9, [-0.89, -0.47]], [99.8, -121.1, [-0.89, -0.47]], [104.3, -128.2, [-0.89, -0.47]], [108.8, -135.4, [-0.89, -0.47]],
+    [111.3, -143.6, [-0.46, 0.89]], [108, -147.7, [-0.46, 0.89]], [96.4, -152.4, [-0.46, 0.89]]],
+  ulivi: [[87.4, -142.2], [92.2, -138.7], [102.8, -134]],
+  transenne: [[118.4, -144.2], [116.4, -143.2], [114.8, -141.8], [113.6, -139.9]],
+  tavoli: [[115.9, -149.6, [0.89, 0.46]], [113.1, -148.7, [0.89, 0.46]]],
+  ombrelloni: [[116.4, -147.5], [110.7, -148.4], [94.6, -115], [92.9, -120.5]],
+  fioriere: [[115.4, -147.1, [0.89, 0.46]], [110.2, -149.3, [0.89, 0.46]], [93.9, -117.8, [0.26, 0.97]]],
+  gazebo: [[96.3, -154.2], [90.6, -157], [93.9, -162.2], [99.8, -159.3]],
+  pergola: [[94.4, -114.6], [92.6, -121]],
+};
 const VIE_FACCIATE = [
   [94, -62, '#e8c9bc'], [110, -68, '#e8c9bc'], [110, -78, '#e4bdae'], [104, -78, '#e4bdae'], [89, -102, '#efebe2'],  // 20 Via G. Marconi: rosa, salmone e bianco
   [296, 230.3, '#efece4'],                                                                                           // 29 Via S. Matteo: intonaco bianco
@@ -11182,6 +11209,95 @@ const PROSPETTI = [
   { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025 (di scorcio, non verificato)', a: [133.3, -166.1], b: [122.5, -149.2], alto: 13.0, muro: '#f0ebe2' },
   { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025 (di scorcio, non verificato)', a: [170.0, -168.7], b: [161.0, -154.1], muro: '#eadfcc' },
   { fonte: 'SV 6 Piazza Giuseppe Pellicciari, ott 2025 (di scorcio, non verificato)', a: [182.3, -161.3], b: [170.0, -168.7], alto: 14.0, muro: '#e3bd7c' },
+  // ── LA PIAZZETTA DI SANT'AGOSTINO (subagente B) ── le case che si affacciano sulla piazzetta davanti alla chiesa.
+  // Palazzo rosa a due piani con la balaustra (fronte est [90.7, -122.9]→[93.6, -112.1]→[93.6, -106.7] e fronte sud
+  // [76.2, -117.2]→[90.7, -122.9]). Fonte: SV «26 Piazza Giuseppe Pellicciari», ott 2025, panoid Sbsrx9ZDeRTLi0HdmPz88w (vero
+  // 40.816331,16.4146806) per il fronte est; SV «6 Via S. Vito Vecchio», ott 2025, panoid oilomcUhdv7VGZI3tS9-UQ (da 30 m, quote
+  // indicative) per il fronte sud. Fronte est: lesene bianche, marcapiano, cornicione e balaustra rosa coi pilastrini; piano terra
+  // con la porta ad arco del caffè, la serranda con l'architrave e il portone ad arco con la serranda grigia; al primo piano tre
+  // porte-finestre con persiane verde scuro, timpano a cappello e balcone di ferro. Fronte sud: zoccolo di pietra chiara alto, due
+  // finestre ad arco, la fascia chiara con l'oculo e la porticina, due nicchie ad arco cieche; sopra quattro finestre e un riquadro
+  // cieco. Non modellati: insegne, targa, vasi sui balconi. Il fianco nord verso il palazzo accanto non è visibile: non verificato.
+  { fonte: 'SV 26 Piazza Giuseppe Pellicciari, ott 2025 (pano Sbsrx9ZD…)', a: [90.7, -122.9], b: [93.6, -112.1], alto: 10.55, muro: '#d88c7c', base: [4.65, '#cf8172'],
+    cornici: [[4.65, 0.4, 0.2, '#efe6da'], [8.85, 0.5, 0.3, '#efe6da'], [9.35, 0.13, 0.2, '#efe6da'], [9.48, 0.62, 0.02, '#a5655a'], [10.15, 0.22, 0.14, '#e9c4b8']],
+    lesene: [[0.28, 0, 8.85, 0.5, '#efe6da'], [10.9, 0, 8.85, 0.5, '#efe6da'], [0.2, 9.5, 10.15, 0.11, '#e9c4b8'], [0.58, 9.5, 10.15, 0.11, '#e9c4b8'], [0.96, 9.5, 10.15, 0.11, '#e9c4b8'], [1.34, 9.5, 10.15, 0.11, '#e9c4b8'], [2.48, 9.5, 10.15, 0.11, '#e9c4b8'], [2.86, 9.5, 10.15, 0.11, '#e9c4b8'], [3.24, 9.5, 10.15, 0.11, '#e9c4b8'], [4.0, 9.5, 10.15, 0.11, '#e9c4b8'], [4.38, 9.5, 10.15, 0.11, '#e9c4b8'], [4.76, 9.5, 10.15, 0.11, '#e9c4b8'], [5.14, 9.5, 10.15, 0.11, '#e9c4b8'], [5.9, 9.5, 10.15, 0.11, '#e9c4b8'], [6.28, 9.5, 10.15, 0.11, '#e9c4b8'], [6.66, 9.5, 10.15, 0.11, '#e9c4b8'], [7.04, 9.5, 10.15, 0.11, '#e9c4b8'], [7.8, 9.5, 10.15, 0.11, '#e9c4b8'], [8.18, 9.5, 10.15, 0.11, '#e9c4b8'], [8.56, 9.5, 10.15, 0.11, '#e9c4b8'], [8.94, 9.5, 10.15, 0.11, '#e9c4b8'], [9.7, 9.5, 10.15, 0.11, '#e9c4b8'], [10.08, 9.5, 10.15, 0.11, '#e9c4b8'], [10.46, 9.5, 10.15, 0.11, '#e9c4b8'], [10.84, 9.5, 10.15, 0.11, '#e9c4b8'], [1.86, 9.35, 10.4, 0.3, '#efe6da'], [3.73, 9.35, 10.4, 0.3, '#efe6da'], [5.59, 9.35, 10.4, 0.3, '#efe6da'], [7.45, 9.35, 10.4, 0.3, '#efe6da'], [9.32, 9.35, 10.4, 0.3, '#efe6da']],
+    apri: [
+      { t: 'arco', x: [3.55], y: 0, w: 1.4, h: 3.6, c: '#efe6da', p: '#4a5258' },
+      { t: 'garage', x: [7.6], y: 0, w: 1.45, h: 3.5, c: '#efe6da', fr: 0.28, p: '#8d9094', tim: 'cappello' },
+      { t: 'pf', x: [3.6, 7.65], y: 5.05, w: 1.35, h: 3.3, c: '#efe6da', p: '#2d4a39', tim: 'cappello' },
+    ],
+    balconi: [[2.0, 4.9, 5.1, 0.7, '#e4dcd0', '#33302d'], [6.2, 8.9, 5.1, 0.7, '#e4dcd0', '#33302d']] },
+  { fonte: 'SV 26 Piazza Giuseppe Pellicciari, ott 2025 (pano Sbsrx9ZD…)', a: [93.6, -112.1], b: [93.6, -106.7], alto: 10.55, muro: '#d88c7c', base: [4.65, '#cf8172'],
+    cornici: [[4.65, 0.4, 0.2, '#efe6da'], [8.85, 0.5, 0.3, '#efe6da'], [9.35, 0.13, 0.2, '#efe6da'], [9.48, 0.62, 0.02, '#a5655a'], [10.15, 0.22, 0.14, '#e9c4b8']],
+    lesene: [[5.15, 0, 8.85, 0.45, '#efe6da'], [0.2, 9.5, 10.15, 0.11, '#e9c4b8'], [0.58, 9.5, 10.15, 0.11, '#e9c4b8'], [0.96, 9.5, 10.15, 0.11, '#e9c4b8'], [1.34, 9.5, 10.15, 0.11, '#e9c4b8'], [2.1, 9.5, 10.15, 0.11, '#e9c4b8'], [2.48, 9.5, 10.15, 0.11, '#e9c4b8'], [2.86, 9.5, 10.15, 0.11, '#e9c4b8'], [3.24, 9.5, 10.15, 0.11, '#e9c4b8'], [4.0, 9.5, 10.15, 0.11, '#e9c4b8'], [4.38, 9.5, 10.15, 0.11, '#e9c4b8'], [4.76, 9.5, 10.15, 0.11, '#e9c4b8'], [5.14, 9.5, 10.15, 0.11, '#e9c4b8'], [1.8, 9.35, 10.4, 0.3, '#efe6da'], [3.6, 9.35, 10.4, 0.3, '#efe6da']],
+    apri: [
+      { t: 'arco', x: [2.35], y: 0, w: 1.25, h: 3.55, c: '#efe6da', p: '#74777b' },
+      { t: 'pf', x: [2.1], y: 5.05, w: 1.35, h: 3.3, c: '#efe6da', p: '#3a5a43', tim: 'cappello' },
+    ],
+    balconi: [[1.1, 3.8, 5.1, 0.7, '#e4dcd0', '#33302d']] },
+  { fonte: 'SV 6 Via S. Vito Vecchio, ott 2025 (pano oilomc…, da 30 m)', a: [76.2, -117.2], b: [90.7, -122.9], alto: 10.55, muro: '#d48879', base: [1.9, '#d9d1c1'],
+    cornici: [[4.7, 0.4, 0.18, '#efe6da'], [8.95, 0.5, 0.28, '#efe6da'], [9.45, 0.13, 0.18, '#efe6da'], [9.58, 0.55, 0.02, '#a5655a'], [10.15, 0.22, 0.14, '#e9c4b8']],
+    lesene: [[0.3, 0, 8.95, 0.55, '#efe6da'], [8.3, 0, 4.7, 1.9, '#ded6c6'], [15.25, 0, 8.95, 0.5, '#efe6da'], [0.2, 9.5, 10.15, 0.11, '#e9c4b8'], [0.65, 9.5, 10.15, 0.11, '#e9c4b8'], [1.1, 9.5, 10.15, 0.11, '#e9c4b8'], [1.55, 9.5, 10.15, 0.11, '#e9c4b8'], [2.45, 9.5, 10.15, 0.11, '#e9c4b8'], [2.9, 9.5, 10.15, 0.11, '#e9c4b8'], [3.35, 9.5, 10.15, 0.11, '#e9c4b8'], [4.25, 9.5, 10.15, 0.11, '#e9c4b8'], [4.7, 9.5, 10.15, 0.11, '#e9c4b8'], [5.15, 9.5, 10.15, 0.11, '#e9c4b8'], [6.5, 9.5, 10.15, 0.11, '#e9c4b8'], [6.95, 9.5, 10.15, 0.11, '#e9c4b8'], [7.4, 9.5, 10.15, 0.11, '#e9c4b8'], [8.3, 9.5, 10.15, 0.11, '#e9c4b8'], [8.75, 9.5, 10.15, 0.11, '#e9c4b8'], [9.2, 9.5, 10.15, 0.11, '#e9c4b8'], [10.1, 9.5, 10.15, 0.11, '#e9c4b8'], [10.55, 9.5, 10.15, 0.11, '#e9c4b8'], [11.0, 9.5, 10.15, 0.11, '#e9c4b8'], [12.35, 9.5, 10.15, 0.11, '#e9c4b8'], [12.8, 9.5, 10.15, 0.11, '#e9c4b8'], [13.25, 9.5, 10.15, 0.11, '#e9c4b8'], [14.15, 9.5, 10.15, 0.11, '#e9c4b8'], [14.6, 9.5, 10.15, 0.11, '#e9c4b8'], [15.05, 9.5, 10.15, 0.11, '#e9c4b8'], [15.5, 9.5, 10.15, 0.11, '#e9c4b8'], [1.95, 9.35, 10.4, 0.3, '#efe6da'], [3.9, 9.35, 10.4, 0.3, '#efe6da'], [5.85, 9.35, 10.4, 0.3, '#efe6da'], [7.8, 9.35, 10.4, 0.3, '#efe6da'], [9.75, 9.35, 10.4, 0.3, '#efe6da'], [11.7, 9.35, 10.4, 0.3, '#efe6da'], [13.65, 9.35, 10.4, 0.3, '#efe6da']],
+    apri: [
+      { t: 'arco', x: [2.85, 6.4], y: 1.9, w: 1.15, h: 2.3, c: '#efe6da', p: '#2f4348' },
+      { t: 'arco', x: [10.55, 13.65], y: 1.9, w: 1.05, h: 2.3, c: '#efe6da', p: '#d48879' },
+      { t: 'oculo', x: [8.35], y: 2.9, w: 0.6, c: '#efe6da' },
+      { t: 'porta', x: [8.35], y: 0, w: 0.9, h: 1.5, c: '#cfc7b6', p: '#3b4038' },
+      { t: 'f', x: [2.85, 6.3, 8.4, 13.7], y: 6.35, w: 1.1, h: 2.1, c: '#efe6da', p: '#53605a' },
+      { t: 'f', x: [10.4], y: 5.5, w: 0.9, h: 2.9, c: '#efe6da', p: '#d48879' },
+    ] },
+  // Palazzo salmone con l'arco di via Marconi (a nord della piazzetta) e casetta bianca accanto. Fonte: SV «20 Piazza Giuseppe
+  // Pellicciari», ott 2025, panoid sfhhNttcWWWOEKs57fjXVQ (vero 40.8163553,16.4146537). Tre righe perché il muro lasci libero
+  // l'arco (il volume dell'arco viene dai dati; i pennacchi chiari li disegna piazzettaAgostino()): piano terra chiaro, lesene e
+  // cornicioni bianchi, due piani di porte-finestre con cappello e balconi di ferro, due finestrelle a destra, portone di legno.
+  // Non modellati: targa, cartelli, cavi, condizionatore, il terrazzo con le piante. La parte a sinistra è coperta dal palazzo
+  // rosa: non verificata.
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [93.6, -103.4], b: [96.35, -103.46], alto: 15.3, muro: '#dfa28c', base: [5.2, '#e9e2d6'], corpo: [5.5, '#b9a894'],
+    cornici: [[5.25, 0.32, 0.16, '#efe9de'], [13.85, 0.45, 0.32, '#efe9de'], [14.9, 0.4, 0.5, '#efe9de']],
+    lesene: [[2.35, 0, 13.85, 0.75, '#efe9de']],
+    apri: [{ t: 'pf', x: [0.6], y: 5.8, w: 1.1, h: 2.7, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'pf', x: [0.6], y: 9.8, w: 1.1, h: 2.5, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' }],
+    balconi: [[0.05, 1.5, 9.65, 0.8, '#e4ded2'], [1.9, 2.75, 5.65, 0.9, '#e4ded2']] },
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [96.35, -103.46], b: [100.15, -103.56], alto: 15.3, muro: '#dfa28c', da: 5.3, corpo: [5.5, '#b9a894'],
+    cornici: [[5.25, 0.32, 0.16, '#efe9de'], [13.85, 0.45, 0.32, '#efe9de'], [14.9, 0.4, 0.5, '#efe9de']],
+    apri: [{ t: 'pf', x: [1.95], y: 5.8, w: 1.2, h: 2.7, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'pf', x: [1.95], y: 9.8, w: 1.2, h: 2.5, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' }],
+    balconi: [[0, 3.8, 5.65, 0.9, '#e4ded2'], [0, 3.45, 9.65, 0.8, '#e4ded2']] },
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [100.15, -103.56], b: [106.7, -103.75], alto: 15.3, muro: '#dfa28c', base: [5.2, '#e6cfc0'], corpo: [5.5, '#b9a894'],
+    cornici: [[5.25, 0.32, 0.16, '#efe9de'], [13.85, 0.45, 0.32, '#efe9de'], [14.9, 0.4, 0.5, '#efe9de']],
+    lesene: [[0.9, 0, 13.85, 0.85, '#efe9de'], [4.65, 5.25, 13.85, 0.85, '#efe9de'], [6.4, 0, 13.85, 0.28, '#efe9de']],
+    apri: [{ t: 'porta', x: [3.9], y: 0, w: 1.35, h: 2.75, c: '#efe9de', fr: 0.22, p: '#8a6a48' },
+      { t: 'pf', x: [2.7], y: 5.8, w: 1.1, h: 2.6, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'pf', x: [2.8], y: 9.7, w: 1.1, h: 2.5, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'f', x: [5.6], y: 5.55, w: 0.7, h: 0.9, c: '#efe9de' },
+      { t: 'f', x: [5.75], y: 10.0, w: 0.8, h: 1.5, c: '#efe9de', tim: 'cappello' }],
+    balconi: [[1.75, 3.65, 5.65, 0.7, '#e4ded2'], [1.75, 3.75, 9.6, 0.7, '#e4ded2']] },
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [106.7, -103.75], b: [110.4, -104.25], alto: 5.5, muro: '#ebe6da', cornici: [[5.25, 0.25, 0.14, '#efe9de']],
+    apri: [{ t: 'garage', x: [2.05], y: 0, w: 1.9, h: 2.8, c: '#efe9de', fr: 0.22, p: '#b4b6b4', tim: 'cappello' },
+      { t: 'f', x: [2.15], y: 3.4, w: 0.85, h: 0.8, c: '#efe9de' }] },
+  // Palazzo giallo (OSM, a est della casetta bianca): stesso panorama, heading 45. Piano terra di pietra con i due portali ad
+  // arco (saracinesca e portone di legno), a sinistra il corpo bianco con le finestrelle; due balconate di ferro lunghe, persiane
+  // verde-grigie, travetti della pergola sul tetto. Non modellati: cartello stradale, lampioncini sul muro.
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [110.4, -104.25], b: [114.58, -105.24], alto: 13.4, muro: '#ece6d8', corpo: [5, '#a89a86'],
+    cornici: [[9.0, 0.2, 0.14, '#efe9de'], [13.2, 0.22, 0.18, '#efe9de']],
+    lesene: [[0.6, 13.25, 13.95, 0.18, '#7a5a40'], [1.8, 13.25, 13.95, 0.18, '#7a5a40'], [3.0, 13.25, 13.95, 0.18, '#7a5a40']],
+    apri: [{ t: 'f', x: [2.2], y: 0.9, w: 1.15, h: 1.4, c: '#d8cdb8', p: '#b4b0a6' },
+      { t: 'f', x: [2.2], y: 3.1, w: 1.2, h: 0.7, c: '#d8cdb8' },
+      { t: 'f', x: [2.2], y: 5.5, w: 1.15, h: 2.1, c: '#efe9de', p: '#5d6f66' },
+      { t: 'pf', x: [1.92], y: 9.15, w: 1.3, h: 2.1, c: '#efe9de', p: '#5d6f66' }],
+    balconi: [[0.4, 4.18, 9.1, 0.8, '#d9d2c2', '#8d8c86'], [3.9, 4.18, 4.55, 0.9, '#d9d2c2', '#8d8c86']] },
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [114.58, -105.24], b: [122.8, -107.2], alto: 13.4, muro: '#e3c78e', base: [4.4, '#d9cfbb'], corpo: [5, '#a89a86'],
+    cornici: [[4.4, 0.18, 0.12, '#d9cfbb'], [9.0, 0.2, 0.14, '#efe9de'], [13.2, 0.22, 0.18, '#efe9de']],
+    lesene: [[0.2, 13.25, 13.95, 0.18, '#7a5a40'], [1.4, 13.25, 13.95, 0.18, '#7a5a40'], [2.6, 13.25, 13.95, 0.18, '#7a5a40'], [3.8, 13.25, 13.95, 0.18, '#7a5a40'], [5.0, 13.25, 13.95, 0.18, '#7a5a40'], [6.2, 13.25, 13.95, 0.18, '#7a5a40'], [7.4, 13.25, 13.95, 0.18, '#7a5a40']],
+    apri: [{ t: 'arco', x: [1.2], y: 0, w: 2.25, h: 3.7, c: '#e6ddca', p: '#8f8d84' },
+      { t: 'arco', x: [4.95], y: 0, w: 2.25, h: 3.7, c: '#e6ddca', p: '#8a5530' },
+      { t: 'garage', x: [7.65], y: 0, w: 1.0, h: 2.3, c: '#e6ddca', p: '#77746c' },
+      { t: 'f', x: [7.65], y: 3.1, w: 1.0, h: 0.7, c: '#e6ddca' },
+      { t: 'pf', x: [1.15, 5.05], y: 4.6, w: 1.5, h: 3.1, c: '#efe9de', p: '#4f655e' },
+      { t: 'f', x: [7.8], y: 5.6, w: 0.95, h: 2.2, c: '#efe9de', p: '#4f655e' },
+      { t: 'pf', x: [0.8, 4.5], y: 9.15, w: 1.3, h: 2.1, c: '#efe9de', p: '#4f655e' }],
+    balconi: [[0, 7.9, 4.55, 0.9, '#d9d2c2', '#8d8c86'], [0, 8.2, 9.1, 0.8, '#d9d2c2', '#8d8c86']] },
+  // ==== fine blocco piazzetta di Sant'Agostino (subagente B) ====
   // ── VIA SAN VITO VECCHIO, lato sud (muro OSM w180 dal vertice [122.5, -149.2] al vertice [81, -169.1]) ── rifatto col metodo nuovo
   // (passo 7 del piano, 13/12/2026). Fonte: panorami «6 Via S. Vito Vecchio» (panoid oilomcUhdv7VGZI3tS9-UQ, vero 40.8160927,16.4146208,
   // ott 2025) e «Via S. Vito Vecchio» (panoid UjNZvM06naY3HB4NaGpulw, vero 40.8160086,16.4144056, ott 2025), scatti raddrizzati
@@ -15146,6 +15262,7 @@ const Details = {
           const sd = (-tn * B[0] + te * B[1]) >= 0 ? 1 : -1;
           for (const x of [scosta, scosta - 0.35]) {                                // se il marciapiede è stretto, un po' più vicino al bordo
             const d = edge.width / 2 + x, e = S[k] - tn * d * sd, n = -S[k + 2] + te * d * sd;
+            if ((riga.escludi ?? []).some(([xe, xn, xr]) => Math.hypot(e - xe, n - xn) < xr)) break;
             if (!dentro(e, n) || vicino(e, n) || !this.free(e, n, gap) || Buildings.occupied(e - tn * 0.5 * sd, n + te * 0.5 * sd)) continue;
             out.push({ e, n, te, tn, se: -tn * sd, sn: te * sd });
             break;
@@ -15242,6 +15359,111 @@ const Details = {
       }
     }
     this.isolaPellicciari();
+    this.piazzettaAgostino();
+  },
+
+  /** zona-villa · la piazzetta davanti a Sant'Agostino (tabella PIAZZETTA): suolo, lampioni, ulivi, transenne e dehors. */
+  piazzettaAgostino() {
+    // pennacchi chiari attorno all'arco di via Marconi, sotto il palazzo salmone (il volume dell'arco viene dai dati)
+    {
+      const M = [98.25, -103.51], n = [-0.026, -0.9997], f = wallFrame(this.near(M), M, n), R = 1.9;
+      const sh = new THREE.Shape();
+      sh.moveTo(R, 0); sh.lineTo(R, R); sh.lineTo(-R, R); sh.lineTo(-R, 0); sh.absarc(0, 0, R, Math.PI, 0, true);
+      f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 9 }), new THREE.Color('#e9e2d6'), 0, Terrain.heightAt(M[0], M[1] - 1) + 3.4, -0.06);
+    }
+    const C = (h) => new THREE.Color(h), P = PIAZZETTA, ferro = C('#34383a'), pietra = C('#bdb6a6'), legno = C('#9a7a52'), tela = C('#ece7dc');
+    const alto = (e, n) => Terrain.heightAt(e, n);
+    // il suolo: lastre da 1,5 m orientate come la strada, un filo sopra il selciato, mai sulla carreggiata né nelle case
+    const [ue, un] = [0.89, 0.46], lato = 1.5, v = (u, w) => [u * ue - w * un, u * un + w * ue];
+    for (const { pts, colori, fascia } of P.suolo) {
+      const U = pts.map(([e, n]) => e * ue + n * un), W = pts.map(([e, n]) => -e * un + n * ue);
+      for (let i = Math.floor(Math.min(...U) / lato); i * lato < Math.max(...U); i++) {
+        for (let j = Math.floor(Math.min(...W) / lato); j * lato < Math.max(...W); j++) {
+          const q = [v(i * lato, j * lato), v((i + 1) * lato, j * lato), v((i + 1) * lato, (j + 1) * lato), v(i * lato, (j + 1) * lato)];
+          const [ce, cn] = v((i + 0.5) * lato, (j + 0.5) * lato);
+          if (!Plane.contains(pts, ce, cn) || Buildings.occupied(ce, cn) || q.some(([e, n]) => Terrain.conformer.clearance(e, n) < 0.05)) continue;
+          const riga = fascia && (((j % 4) + 4) % 4 === 0), jit = hash2(i, j);
+          const c = riga ? C(fascia) : C(colori[Math.floor(jit * colori.length) % colori.length]);
+          this.near([ce, cn]).quad(...q.map(([e, n]) => [e, alto(e, n) + 0.06, -n]), c, null, [0, 1, 0]);
+        }
+      }
+    }
+    // lampioni di ferro scuro col braccio curvo e la campana
+    const H = 5.6, R = 0.45;
+    for (const [e, n, dir] of P.lampioni) {
+      if (!this.free(e, n, 0.3)) continue;
+      const f = wallFrame(this.near([e, n]), [e, n], dir), y = alto(e, n);
+      f.add(new THREE.CylinderGeometry(0.17, 0.23, 0.22, 7), ferro, 0, y + 0.11, 0);
+      f.add(new THREE.CylinderGeometry(0.09, 0.14, 0.9, 6), ferro, 0, y + 0.66, 0);
+      f.add(new THREE.CylinderGeometry(0.055, 0.075, H - 1.1, 5), ferro, 0, y + 1.1 + (H - 1.1) / 2, 0);
+      f.add(new THREE.TorusGeometry(R, 0.035, 4, 8, Math.PI).rotateY(-Math.PI / 2), ferro, 0, y + H, R);
+      f.add(new THREE.ConeGeometry(0.27, 0.24, 7), ferro, 0, y + H - 0.12, R * 2);
+      this.lanterns.push({ e: e + dir[0] * R * 2, n: n + dir[1] * R * 2, y: y + H - 0.42, ne: -dir[0], nn: -dir[1] });
+    }
+    // grandi vasi grigio scuro con l'ulivo e il verde al piede
+    const vaso = C('#45474a'), tronco = C('#6e5c44'), chiaro = C('#8a9a70'), scuro = C('#6c7c58'), basso = C('#55703c');
+    for (const [e, n] of P.ulivi) {
+      if (!this.free(e, n, 0.8)) continue;
+      const tb = this.near([e, n]), y = alto(e, n), add = (g, c, x, h, z) => tb.addGeometry(g.translate(e + x, y + h, -n + z), c);
+      add(new THREE.CylinderGeometry(0.78, 0.54, 0.9, 9), vaso, 0, 0.45, 0);
+      add(new THREE.CylinderGeometry(0.07, 0.11, 1.0, 5), tronco, 0, 1.35, 0);
+      add(new THREE.IcosahedronGeometry(0.75, 0), chiaro, 0, 2.35, 0);
+      add(new THREE.IcosahedronGeometry(0.52, 0), scuro, 0.45, 1.95, 0.14);
+      add(new THREE.IcosahedronGeometry(0.5, 0), scuro, -0.42, 2.05, -0.2);
+      for (const [x, z] of [[0.38, 0.3], [-0.42, 0.18], [0.05, -0.45]]) add(new THREE.IcosahedronGeometry(0.3, 0), basso, x, 1.0, z);
+    }
+    // transenne: pannelli pieni grigio scuro fra paletti col pomello
+    const T = P.transenne.filter(([e, n]) => this.free(e, n, 0.3));
+    T.forEach(([e, n], k) => {
+      const tb = this.near([e, n]), y = alto(e, n);
+      tb.addGeometry(new THREE.CylinderGeometry(0.05, 0.06, 1.08, 6).translate(e, y + 0.54, -n), ferro);
+      tb.addGeometry(new THREE.IcosahedronGeometry(0.085, 0).translate(e, y + 1.14, -n), ferro);
+      if (!k) return;
+      const [a, b] = T[k - 1], L = Math.hypot(e - a, n - b);
+      tb.addGeometry(new THREE.BoxGeometry(L - 0.14, 0.74, 0.05).rotateY(Math.atan2(n - b, e - a)).translate((a + e) / 2, (alto(a, b) + y) / 2 + 0.6, -(b + n) / 2), C('#4b4f55'));
+    });
+    // tavoli di legno con le due panche
+    for (const [e, n, [te, tn]] of P.tavoli) {
+      if (!this.free(e, n, 0.8)) continue;
+      const f = wallFrame(this.near([e, n]), [e, n], [-tn, te]), y = alto(e, n);
+      f.box(1.9, 0.07, 0.8, legno, 0, y + 0.72, 0);
+      for (const z of [-0.68, 0.68]) f.box(1.9, 0.06, 0.28, legno, 0, y + 0.42, z);
+      for (const x of [-0.75, 0.75]) { f.box(0.07, 0.72, 0.5, ferro, x, y, 0); for (const z of [-0.68, 0.68]) f.box(0.07, 0.42, 0.22, ferro, x, y, z); }
+    }
+    // ombrelloni chiusi
+    for (const [e, n] of P.ombrelloni) {
+      if (!this.free(e, n, 0.5)) continue;
+      const tb = this.near([e, n]), y = alto(e, n), add = (g, c, h) => tb.addGeometry(g.translate(e, y + h, -n), c);
+      add(new THREE.BoxGeometry(0.45, 0.12, 0.45), pietra, 0.06);
+      add(new THREE.CylinderGeometry(0.035, 0.035, 2.7, 5), ferro, 1.35);
+      add(new THREE.CylinderGeometry(0.09, 0.22, 1.35, 6), tela, 1.8);
+      add(new THREE.ConeGeometry(0.09, 0.3, 6), tela, 2.62);
+    }
+    // cassette grigie con le piante
+    for (const [e, n, [te, tn]] of P.fioriere) {
+      if (!this.free(e, n, 0.5)) continue;
+      const tb = this.near([e, n]), y = alto(e, n);
+      tb.addGeometry(new THREE.BoxGeometry(1.2, 0.45, 0.45).rotateY(Math.atan2(tn, te)).translate(e, y + 0.23, -n), C('#6d7074'));
+      for (const s of [-0.35, 0.05, 0.42]) tb.addGeometry(new THREE.IcosahedronGeometry(0.26, 0).translate(e + te * s, y + 0.6, -(n + tn * s)), basso);
+    }
+    // il dehors chiuso: pilastrini neri, vetri bassi e copertura di tela bianca con la mantovana
+    const G = P.gazebo, gy = Math.max(...G.map(([e, n]) => alto(e, n)));
+    if (G.every(([e, n]) => this.free(e, n, 0.4))) {
+      G.forEach(([a, b], k) => {
+        const [c, d] = G[(k + 1) % 4], L = Math.hypot(c - a, d - b), rot = Math.atan2(d - b, c - a), tb = this.near([a, b]);
+        const lungo = (w, h, spess, color, yy) => tb.addGeometry(new THREE.BoxGeometry(w, h, spess).rotateY(rot).translate((a + c) / 2, gy + yy, -(b + d) / 2), color);
+        for (const t of [0, 0.5]) tb.addGeometry(new THREE.BoxGeometry(0.09, 2.6, 0.09).translate(a + (c - a) * t, gy + 1.3, -(b + (d - b) * t)), ferro);
+        lungo(L, 0.95, 0.04, C('#56606a'), 0.55);
+        lungo(L, 0.07, 0.07, ferro, 1.07);
+        lungo(L + 0.3, 0.38, 0.08, tela, 2.5);
+      });
+      const q = G.map(([e, n]) => [e, gy + 2.69, -n]), m = [(q[0][0] + q[2][0]) / 2, gy + 3.2, (q[0][2] + q[2][2]) / 2], tb = this.near(G[0]);
+      for (let k = 0; k < 4; k++) tb.quad(q[(k + 1) % 4], q[k], m, m, tela, null, [0, 1, 0]);
+    }
+    // il telaio nero della pergola davanti al caffè del palazzo rosa
+    const [A, B] = P.pergola, py = alto(...A);
+    for (const [e, n] of P.pergola) if (this.free(e, n, 0.3)) this.near([e, n]).addGeometry(new THREE.BoxGeometry(0.1, 2.9, 0.1).translate(e, py + 1.45, -n), ferro);
+    this.near(A).addGeometry(new THREE.BoxGeometry(Math.hypot(B[0] - A[0], B[1] - A[1]), 0.12, 0.1).rotateY(Math.atan2(B[1] - A[1], B[0] - A[0])).translate((A[0] + B[0]) / 2, py + 2.9, -(A[1] + B[1]) / 2), ferro);
   },
 
   /**
