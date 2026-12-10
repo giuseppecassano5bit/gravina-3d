@@ -11572,9 +11572,9 @@ const PROSPETTI = [
     apri: [
       { t: 'f', x: [3.25], y: 1.95, w: 0.7, h: 0.65, c: '#bdb9b0' },
       { t: 'porta', x: [6.25], y: 0, w: 0.95, h: 2.45, c: '#c9c5bc', p: '#2e6a4a' },
-      { t: 'pf', x: [3.4], y: 3.65, w: 1.1, h: 2.3, c: '#d9d3c4' },
+      { t: 'pf', x: [3.4], y: 4.05, w: 1.1, h: 2.3, c: '#d9d3c4' },
     ],
-    balconi: [[0.3, 6.9, 3.6, 0.9, '#a9a49a', '#c9c9c4']] },
+    balconi: [[0.3, 6.9, 4.0, 0.9, '#a9a49a', '#c9c9c4']] },   // quota alzata di 0,4 m: le mensole restano sopra i 3,2 m dei mezzi
   // VIA GUGLIELMO MARCONI (residui, subagente C, 10/12/2026). SV «17 Via Guglielmo Marconi», ott 2025, panoid 4yVdrG5E9lrbhQYqZLWNrQ
   // (vero 40.8167795,16.4146472), due scatti raddrizzati. Palazzo Popolizio (civico 19): porta ad arco con la lunetta a grata, portale
   // centrale di pietra col balcone sopra, serranda a destra, due piani di balconi di ferro, frontoni sulle finestre del primo piano. Il muro
@@ -15618,9 +15618,9 @@ const Details = {
     // pennacchi chiari attorno all'arco di via Marconi, sotto il palazzo salmone (il volume dell'arco viene dai dati)
     {
       const M = [98.25, -103.51], n = [-0.026, -0.9997], f = wallFrame(this.near(M), M, n), R = 1.9;
-      const sh = new THREE.Shape();
-      sh.moveTo(R, 0); sh.lineTo(R, R); sh.lineTo(-R, R); sh.lineTo(-R, 0); sh.absarc(0, 0, R, Math.PI, 0, true);
-      f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 9 }), new THREE.Color('#e9e2d6'), 0, Terrain.heightAt(M[0], M[1] - 1) + 3.4, -0.06);
+      const sh = new THREE.Shape(), H = 1.4;   // arco ribassato: l'imposta sta a 3,9 m, fuori dalla sagoma dei mezzi
+      sh.moveTo(R, 0); sh.lineTo(R, H); sh.lineTo(-R, H); sh.lineTo(-R, 0); sh.absellipse(0, 0, R, H, Math.PI, 0, true);
+      f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 9 }), new THREE.Color('#e9e2d6'), 0, Terrain.heightAt(M[0], M[1] - 1) + 3.9, -0.06);
     }
     const C = (h) => new THREE.Color(h), P = PIAZZETTA, ferro = C('#34383a'), pietra = C('#bdb6a6'), legno = C('#9a7a52'), tela = C('#ece7dc');
     const alto = (e, n) => Terrain.heightAt(e, n);
