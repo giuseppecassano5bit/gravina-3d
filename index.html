@@ -10105,7 +10105,8 @@ const pianiOcra = (L, xs, sp = 1.25) => {
  * cornici = [quota del piede, altezza, sporgenza, colore]; lesene = [x, quota piede, quota cima, larghezza];
  * apri = aperture { t, x: [assi in m da a], y: piede sopra la strada (0 = soglia a filo strada), w, h, c: cornice di pietra,
  * p: colore di ante o persiane, tim: 'lunetta' | 'triangolo' | 'cappello' } con t = 'f' finestra, 'pf' porta-finestra,
- * 'porta', 'arco' (portone o vetrina ad arco), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo'; fr = spessore della cornice (0,16);
+ * 'porta', 'arco' (portone o vetrina ad arco; cieca: true = arco murato), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo', 'cieca'
+ * (finestra murata); fr = spessore della cornice (0,16);
  * balconi = [x0, x1, quota del piano, sporgenza, colore del solaio, colore della ringhiera, assi delle mensole] (gli ultimi tre facoltativi). Su questi fronti le finestre generate si spengono.
  */
 const PROSPETTI = [
@@ -10889,10 +10890,10 @@ const PROSPETTI = [
     corpo: [4, '#a89c8a'],
     lesene: [[5.35, 3.9, 4.9, 3.1, '#55636e'], [7.26, 0, 5.0, 0.9, '#e6e3dc']],
     apri: [
-      { t: 'garage', x: [4.45], y: 0, w: 0.75, h: 3.0, c: '#e9e6df', p: '#c9c3b2', fr: 0.2 },
-      { t: 'vetrina', x: [6.2], y: 0, w: 0.95, h: 3.0, c: '#e9e6df', fr: 0.2 },
-      { t: 'porta', x: [10.45], y: 0, w: 1.4, h: 3.25, c: '#cfcbc0', p: '#4e3a2c', fr: 0.2 },
-      { t: 'f', x: [10.45], y: 3.55, w: 1.4, h: 0.65, c: '#cfcbc0', fr: 0.0 },
+      { t: 'garage', x: [4.45], y: 0, w: 0.75, h: 3.3, c: '#e9e6df', p: '#c9c3b2', fr: 0.2 },
+      { t: 'vetrina', x: [6.2], y: 0, w: 0.95, h: 3.3, c: '#e9e6df', fr: 0.2 },
+      { t: 'porta', x: [10.45], y: 0, w: 1.4, h: 3.55, c: '#cfcbc0', p: '#4e3a2c', fr: 0.2 },
+      { t: 'f', x: [10.45], y: 3.85, w: 1.4, h: 0.65, c: '#cfcbc0', fr: 0.0 },
       { t: 'f', x: [9.7], y: 7.5, w: 0.9, h: 1.4, c: '#bdbab2', p: '#6e7a82' },
     ],
     balconi: [[0.3, 11.3, 5.0, 1.1, '#e6e4de', '#dcdcda'], [5.3, 11.3, 8.3, 1.0, '#e6e4de', '#47423d'], [4.8, 11.3, 11.4, 1.0, '#e6e4de', '#d5d8da']] },
@@ -10903,9 +10904,9 @@ const PROSPETTI = [
   { fonte: 'SV 97 Viale Orsini, ott 2025 (95 e 97)', a: [340.3, -55.0], b: [349.3, -52.4], alto: 14, muro: '#e3d1aa', base: [0.9, '#e0dacb'],
     corpo: [4, '#a89c8a'],
     apri: [
-      { t: 'porta', x: [3.1], y: 0, w: 2.0, h: 3.35, c: '#d8c8a8', p: '#a65b2d', fr: 0.22 },
-      { t: 'f', x: [3.1], y: 3.5, w: 2.0, h: 0.65, c: '#d8c8a8', fr: 0.0 },
-      { t: 'garage', x: [6.8], y: 0, w: 1.9, h: 3.2, c: '#f0ebe0', p: '#a7a292', fr: 0.25 },
+      { t: 'porta', x: [3.1], y: 0, w: 2.0, h: 3.65, c: '#d8c8a8', p: '#a65b2d', fr: 0.22 },
+      { t: 'f', x: [3.1], y: 3.8, w: 2.0, h: 0.65, c: '#d8c8a8', fr: 0.0 },
+      { t: 'garage', x: [6.8], y: 0, w: 1.9, h: 3.5, c: '#f0ebe0', p: '#a7a292', fr: 0.25 },
       { t: 'pf', x: [3.1, 6.8], y: 5.1, w: 1.0, h: 2.3, c: '#e8e0cd', p: '#b98a5a' },
       { t: 'pf', x: [3.1, 6.8], y: 8.4, w: 1.0, h: 2.2, c: '#e8e0cd', p: '#b98a5a' },
     ],
@@ -10933,16 +10934,15 @@ const PROSPETTI = [
   // mensola; sul tetto la ringhiera. NON VERIFICATO: le quote dei solai dei piani alti (da prospettive molto oblique, errore ~0,7 m), il numero dei
   // piani (2 sopra il piano terra e l'ammezzato), la porta bruna e la striscia bianca fra questo palazzo e la casa gialla. Non modellati: insegna
   // «Info point», cassette postali, condizionatori, cavi.
-  { fonte: 'SV 107 Viale Orsini, ott 2025 (blocco di travertino)', a: [362.15, -48.6], b: [375.6, -44.3], alto: 13.8, muro: '#f0ede6', base: [4.0, '#d9d2c3'],
+  { fonte: 'SV 107 Viale Orsini, ott 2025 (blocco di travertino)', a: [362.15, -48.6], b: [375.6, -44.3], alto: 13.8, muro: '#f0ede6', base: [3.25, '#d9d2c3'],
     corpo: [4, '#a89c8a'],
-    cornici: [[4.0, 0.6, 0.5, '#ece9e2']],
+    cornici: [[3.25, 0.75, 0.5, '#ece9e2']],
     apri: [
-      { t: 'vetrina', x: [3.1], y: 0.5, w: 1.95, h: 3.15, c: '#cfc9bb', p: '#a9c4bd', fr: 0.12 },
-      { t: 'vetrina', x: [7.05], y: 0.5, w: 2.0, h: 3.15, c: '#cfc9bb', p: '#a9c4bd', fr: 0.12 },
-      { t: 'garage', x: [10.0], y: 0, w: 1.1, h: 3.1, c: '#d8d2c4', p: '#b9bcbe', fr: 0.2 },
-      { t: 'porta', x: [12.0], y: 0, w: 1.2, h: 3.1, c: '#d8d2c4', p: '#b3652f', fr: 0.2 },
-      { t: 'f', x: [2.95, 7.55], y: 4.75, w: 2.4, h: 0.9, c: '#d8d2c4', p: '#2f3d36', fr: 0.05 },
-      { t: 'f', x: [11.1], y: 4.75, w: 1.3, h: 0.9, c: '#d8d2c4', p: '#3b2f2f', fr: 0.05 },
+      { t: 'vetrina', x: [2.85, 6.75], y: 0.8, w: 2.3, h: 2.65, c: '#cfc9bb', p: '#a9c4bd', fr: 0.1 },
+      { t: 'garage', x: [10.0], y: 0, w: 1.1, h: 3.35, c: '#d8d2c4', p: '#b9bcbe', fr: 0.2 },
+      { t: 'porta', x: [12.0], y: 0, w: 1.2, h: 3.35, c: '#d8d2c4', p: '#b3652f', fr: 0.2 },
+      { t: 'f', x: [2.8, 6.75], y: 4.05, w: 2.35, h: 0.8, c: '#d8d2c4', p: '#2f3d36', fr: 0.05 },
+      { t: 'f', x: [11.1], y: 4.05, w: 1.3, h: 0.8, c: '#d8d2c4', p: '#3b2f2f', fr: 0.05 },
       { t: 'f', x: [8.35], y: 9.4, w: 1.5, h: 2.1, c: '#ece8de', p: '#b9774a', tim: 'cappello', fr: 0.1 },
       { t: 'pf', x: [2.8], y: 6.9, w: 0.95, h: 2.2, c: '#ece8de', p: '#a8643d', fr: 0.05 },
     ],
@@ -10952,24 +10952,24 @@ const PROSPETTI = [
   // grigie in cornice bianca con le finestrelle a grata fra l'una e l'altra, al primo piano tre balconi con la ringhiera di ferro nera e le
   // porte-finestre con le persiane verdi (aperte), cornicioni bianchi e fregio. NON VERIFICATO: la quota esatta dei solai (stimata dai tre scatti
   // a pitch 14–42), il retro. Non modellati: l'insegna del barbiere, il condizionatore, i tubi e i cavi.
-  { fonte: 'SV 113 Viale Orsini, ott 2025 (casa gialla d\'angolo)', a: [375.6, -44.3], b: [388.6, -40.5], alto: 11.5, muro: '#e2b57c', base: [1.15, '#dcd6c6'],
+  { fonte: 'SV 113 Viale Orsini, ott 2025 (casa gialla d\'angolo)', a: [375.6, -44.3], b: [388.6, -40.5], alto: 11.5, muro: '#e2b57c', base: [1.35, '#dcd6c6'],
     corpo: [4, '#a89c8a'],
     cornici: [[9.3, 0.3, 0.12, '#f1ece0'], [9.9, 0.35, 0.3, '#e9e0cc'], [11.1, 0.4, 0.3, '#e9e0cc']],
     apri: [
-      { t: 'garage', x: [2.4, 6.8, 10.8], y: 0, w: 1.4, h: 3.2, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
-      { t: 'f', x: [0.9, 4.2, 8.8, 12.4], y: 0.45, w: 0.5, h: 0.5, c: '#d8d2c0', p: '#3b3834', fr: 0.05 },
+      { t: 'garage', x: [2.4, 6.8, 10.8], y: 0, w: 1.4, h: 3.55, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
+      { t: 'f', x: [0.9, 4.2, 8.8, 12.4], y: 0.65, w: 0.5, h: 0.5, c: '#d8d2c0', p: '#3b3834', fr: 0.05 },
       { t: 'pf', x: [2.4, 6.9, 11.0], y: 4.9, w: 1.2, h: 3.0, c: '#f3f0e8', p: '#2f5f4a', fr: 0.35 },
     ],
     balconi: [[0.9, 4.0, 4.9, 0.9, '#f0ece2', '#3a3a3a', [1.6, 3.3]], [5.2, 8.6, 4.9, 0.9, '#f0ece2', '#3a3a3a', [5.9, 7.9]], [9.2, 12.8, 4.9, 0.9, '#f0ece2', '#3a3a3a', [10.0, 12.0]]] },
   // Fianco della casa gialla su Piazza Scacchi (e 388,6–394,0): ocra con zoccolo di pietra, due serrande grigie in cornice bianca (la prima più
   // larga), due balconi di ferro nero con le porte-finestre a persiane verdi. NON VERIFICATO: le quote dei solai, il tratto dopo il secondo balcone.
   // Non modellati: l'insegna rossa della CISL, la targa e il cartello stradale davanti.
-  { fonte: 'SV 1 Piazza Arcangelo Scacchi, ott 2025 (fianco CISL)', a: [388.6, -40.5], b: [394.0, -33.4], alto: 11.5, muro: '#e2b57c', base: [1.1, '#dcd6c6'],
+  { fonte: 'SV 1 Piazza Arcangelo Scacchi, ott 2025 (fianco CISL)', a: [388.6, -40.5], b: [394.0, -33.4], alto: 11.5, muro: '#e2b57c', base: [1.35, '#dcd6c6'],
     corpo: [4, '#a89c8a'],
     cornici: [[9.3, 0.3, 0.12, '#f1ece0'], [9.9, 0.35, 0.3, '#e9e0cc'], [11.1, 0.4, 0.3, '#e9e0cc']],
     apri: [
-      { t: 'garage', x: [3.55], y: 0, w: 1.5, h: 3.0, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
-      { t: 'garage', x: [7.05], y: 0, w: 1.15, h: 2.6, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
+      { t: 'garage', x: [3.55], y: 0, w: 1.5, h: 3.35, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
+      { t: 'garage', x: [7.05], y: 0, w: 1.15, h: 2.95, c: '#f3f0e8', p: '#8f9296', fr: 0.3 },
       { t: 'pf', x: [3.5], y: 4.9, w: 1.2, h: 3.0, c: '#f3f0e8', p: '#2f5f4a', fr: 0.35 },
       { t: 'pf', x: [7.1], y: 4.9, w: 1.0, h: 2.7, c: '#f3f0e8', p: '#2f5f4a', fr: 0.35 },
     ],
@@ -11018,7 +11018,45 @@ const PROSPETTI = [
     ],
     balconi: [[2.5, 5.1, 6.0, 0.8, '#d9cdb5', '#2b2b2d', [2.9]], [5.6, 12.8, 6.0, 0.8, '#d9cdb5', '#2b2b2d', [6.9, 10.0]], [12.9, 16.9, 6.0, 0.8, '#d9cdb5', '#2b2b2d', [13.7, 16.2]],
       [0.1, 16.9, 12.2, 0.45, '#d9cdb5', '#2b2b2d']] },
-  // Vicolo fra il 12 e il palazzo giallo (OSM: lati est del 6–12 e ovest del 18, larghi 5,6 m): fianchi non fotografati, non verificato.
+  // Vicolo fra il 12 e il palazzo giallo (Via XXIV Maggio, residui subagente C, 10/12/2026). Fonte: SV «2» e «4 Via XXIV Maggio», mag 2025,
+  // panoid oknvD0qAERzSezxvBJeKTA (vero 40.8160522,16.416118) e Vf64Yvy9r7fEbqojlG5LMA (40.8159676,16.4161694), scatti raddrizzati.
+  // Fianco est del palazzo rosa del 12: cantonali bianchi, portale ad arco a sud, due grandi archi murati (nel primo la grata in alto e il
+  // portello di ferro), marcapiani, tre assi di finestre col cappello, finestrelle quadre, il balcone di ferro sul secondo piano.
+  { fonte: 'SV 2 Via XXIV Maggio, mag 2025 (fianco del 12)', a: [231.1, -163.1], b: [223.2, -146.8], alto: 18.0, muro: '#e8b9a5', base: [1.2, '#cfc7b5'],
+    lesene: [[0.55, 0, 16.2, 1.0, '#ecdfc7'], [17.5, 0, 16.2, 1.0, '#ecdfc7']],
+    cornici: [[5.0, 0.6, 0.2, '#ecdfc7'], [10.6, 0.5, 0.18, '#ecdfc7'], [16.2, 1.7, 0.55, '#ecdfc7']],
+    apri: [
+      { t: 'arco', x: [4.25], y: 0, w: 1.1, h: 3.5, c: '#d8cdb8', p: '#7a6252' },
+      { t: 'arco', x: [8.7], y: 0, w: 2.4, h: 4.8, c: '#d9d0bc', p: '#e4b29e', cieca: true },
+      { t: 'arco', x: [13.15], y: 0, w: 2.3, h: 3.9, c: '#d9d0bc', p: '#e4b29e', cieca: true },
+      { t: 'f', x: [8.6], y: 3.6, w: 0.6, h: 0.7, c: '#d9d0bc', p: '#3a3530' },
+      { t: 'garage', x: [8.6], y: 0, w: 1.2, h: 2.2, c: '#d9d0bc', p: '#6a6258' },
+      { t: 'f', x: [4.3, 8.75, 13.2], y: 6.5, w: 1.15, h: 2.3, c: '#efe3c9', p: '#d8d2c4', tim: 'cappello' },
+      { t: 'f', x: [10.1], y: 7.0, w: 0.45, h: 0.6, c: '#efe3c9' },
+      { t: 'f', x: [4.4], y: 11.5, w: 1.0, h: 1.7, c: '#efe3c9', p: '#d8d2c4', tim: 'cappello' },
+      { t: 'f', x: [5.7], y: 11.3, w: 0.55, h: 0.9, c: '#efe3c9' },
+      { t: 'pf', x: [8.75], y: 11.15, w: 1.15, h: 2.8, c: '#efe3c9', p: '#d8d2c4', tim: 'cappello' },
+      { t: 'f', x: [11.7], y: 11.6, w: 0.65, h: 1.1, c: '#efe3c9' },
+      { t: 'f', x: [13.2], y: 12.2, w: 1.15, h: 2.1, c: '#efe3c9', p: '#d8d2c4', tim: 'cappello' },
+    ],
+    balconi: [[7.5, 10.0, 11.1, 0.8, '#d9cdb5', '#2b2b2d', [8.0, 9.5]]] },
+  // Fianco ovest del palazzo giallo (18): quasi tutto muro intonacato, zoccolo di pietra, finestrella e finestra alta con la grata, al
+  // piano una finestra con le persiane verdi e il cappello, marcapiani; a sud il portone ad arco di legno con la finestrella a grata sopra.
+  // Il pano è molto vicino al muro (la via è più stretta che nel dato OSM): posizioni corrette in scala. NON VERIFICATO: le finestre del
+  // secondo piano a sud della finestra verde.
+  { fonte: 'SV 4 Via XXIV Maggio, mag 2025 (fianco del 18)', a: [228.8, -144.7], b: [236.5, -161.0], alto: 15.7, muro: '#e9b552', base: [1.0, '#cfc5ad'],
+    lesene: [[0.4, 0, 14.2, 0.8, '#eadfc0'], [17.5, 0, 14.2, 0.9, '#eadfc0']],
+    cornici: [[4.7, 0.4, 0.15, '#f0e6c2'], [9.3, 0.3, 0.12, '#f0e6c2'], [14.2, 1.4, 0.4, '#eadfc0']],
+    apri: [
+      { t: 'f', x: [7.2, 11.0], y: 2.5, w: 0.55, h: 0.7, c: '#e8e2d0', p: '#4a3a2a' },
+      { t: 'f', x: [8.65], y: 1.9, w: 0.95, h: 1.8, c: '#e8e2d0', p: '#4a3028' },
+      { t: 'arco', x: [14.2], y: 0, w: 1.5, h: 3.1, c: '#e8e2d0', p: '#4a2e22', fr: 0.25 },
+      { t: 'f', x: [14.3], y: 3.7, w: 0.9, h: 0.7, c: '#e8e2d0', p: '#3a3028' },
+      { t: 'f', x: [7.4], y: 6.3, w: 0.45, h: 0.65, c: '#e8e2d0' },
+      { t: 'f', x: [9.25], y: 6.1, w: 1.25, h: 2.1, c: '#f0e6c2', p: '#4f9a5c', tim: 'cappello' },
+      { t: 'f', x: [7.4], y: 10.2, w: 0.45, h: 0.6, c: '#e8e2d0' },
+      { t: 'f', x: [9.35], y: 10.5, w: 1.2, h: 2.1, c: '#f0e6c2', p: '#4f9a5c', tim: 'cappello' },
+    ] },
   // Palazzo giallo (civico 18; i dati OSM lo univano al palazzo arancione e alla banca in un solo poligono): intonaco giallo ocra, piano terra
   // con il portoncino di legno bruno, il portone ad arco a due ante bruno-rosse e il grande portone ad arco scuro con la finestrella sopra,
   // tre finestre con le persiane verdi per piano sugli stessi assi (quella centrale col timpano al primo piano), due balconi di ferro per piano
@@ -11086,9 +11124,64 @@ const PROSPETTI = [
       { t: 'pf', x: [8.1], y: 14.9, w: 1.1, h: 2.3, c: '#e9e7df', p: '#e8e6e2' },
     ],
     balconi: [[4.6, 11.9, 7.9, 1.4, '#b8b8b5', '#e6e6e2'], [4.6, 11.9, 11.3, 1.4, '#b8b8b5', '#e6e6e2'], [4.6, 11.9, 14.8, 1.4, '#b8b8b5', '#e6e6e2'], [4.6, 11.9, 18.3, 1.4, '#b8b8b5', '#e6e6e2']] },
-  // Vicolo fra la banca e la scuola (OSM: fianco est della banca e fianco ovest della scuola, 12 m): fianchi visti solo di scorcio (le finestre
-  // con le tapparelle arancio sul fianco della banca), non verificato.
-  // SCUOLA (Circolo didattico San Giovanni Bosco, Corso V. Emanuele 32–34; i dati OSM la uniscono all'edificio rosso a est, qui non toccato):
+  // Fianco est della banca su Via Giuseppe Lopriore (residui, subagente C). Fonte: SV «2 Via Giuseppe Lopriore», mag 2025, panoid
+  // 28YFgnxW-_tu85MpembDwA (vero 40.8162226,16.4166452): piano terra di travertino con le vetrine strette, fascia verde (senza scritte),
+  // la pensilina grigia che continua dal Corso, due colonne di lunghi balconi a quattro livelli, l'ultimo tratto verso il Corso liscio.
+  // NON VERIFICATO: il numero esatto di vetrine e porte-finestre (scorcio molto stretto).
+  { fonte: 'SV 2 Via Giuseppe Lopriore, mag 2025 (fianco della banca, di scorcio)', a: [275.8, -145.5], b: [267.9, -128.9], alto: 19.8, muro: '#e9e7df', base: [3.0, '#d8cdb3'],
+    cornici: [[3.7, 0.55, 0.12, '#2f5a45'], [4.4, 1.3, 1.0, '#aeaeab']],
+    apri: [
+      { t: 'vetrina', x: [1.8, 3.8, 5.8, 7.9, 9.9, 11.8, 13.7, 15.7], y: 0.3, w: 0.85, h: 2.65, c: '#d3c8ae', fr: 0.12 },
+      { t: 'f', x: [2.5, 5.6, 11.8], y: 5.9, w: 1.1, h: 0.8, c: '#9b92b5', p: '#4a4350' },
+      { t: 'pf', x: [3.7, 10.0], y: 8.0, w: 1.2, h: 2.3, c: '#e9e7df', p: '#d4894e' },
+      { t: 'pf', x: [3.7, 10.0], y: 11.4, w: 1.2, h: 2.3, c: '#e9e7df', p: '#d4894e' },
+      { t: 'pf', x: [3.7, 10.0], y: 14.9, w: 1.2, h: 2.3, c: '#e9e7df', p: '#d4894e' },
+    ],
+    balconi: [[1.2, 6.2, 7.9, 1.2, '#b8b8b5', '#e6e6e2'], [7.4, 12.6, 7.9, 1.2, '#b8b8b5', '#e6e6e2'], [1.2, 6.2, 11.3, 1.2, '#b8b8b5', '#e6e6e2'],
+      [7.4, 12.6, 11.3, 1.2, '#b8b8b5', '#e6e6e2'], [1.2, 6.2, 14.8, 1.2, '#b8b8b5', '#e6e6e2'], [7.4, 12.6, 14.8, 1.2, '#b8b8b5', '#e6e6e2'],
+      [1.2, 6.2, 18.3, 1.2, '#b8b8b5', '#e6e6e2'], [7.4, 12.6, 18.3, 1.2, '#b8b8b5', '#e6e6e2']] },
+  // Fianco ovest della scuola su Via Giuseppe Lopriore (residui, subagente C, 10/12/2026; muro OSM di 47 m). Fonte: SV «10 Via Giuseppe
+  // Lopriore», mag 2025, panoid PxqR16Fm1U039ZNKWrEGuQ (vero 40.8160477,16.4167413), scatti a heading 25, 70 e 105 raddrizzati. Basamento
+  // di pietra con le finestrelle a grata (telaio chiaro, rombo), marcapiano, finestre ad arco al primo piano, finestre alte rettangolari
+  // al secondo, cornicione a dentelli; una lesena bianca fra le due campate. Quattro assi a nord della lesena, sei a sud (contati dagli
+  // scorci). NON VERIFICATO: la posizione precisa degli assi del tratto sud (±1 m).
+  { fonte: 'SV 10 Via Giuseppe Lopriore, mag 2025 (fianco della scuola)', a: [280.1, -135.1], b: [300.4, -177.8], alto: 14.6, muro: '#ecc4ad', base: [3.6, '#c3b8a4'],
+    lesene: [[0.45, 3.6, 13.3, 0.9, '#efe6d8'], [15.9, 3.6, 13.3, 1.2, '#efe6d8'], [46.8, 3.6, 13.3, 0.9, '#efe6d8']],
+    cornici: [[4.5, 0.25, 0.14, '#efe6d8'], [13.3, 1.2, 0.45, '#ebdfcd']],
+    apri: [
+      { t: 'f', x: [1.8, 5.5, 9.3, 13.1, 19.2, 24.3, 29.4, 34.5, 39.6, 44.7], y: 1.8, w: 1.3, h: 1.15, c: '#e3d9c4', p: '#5a5048' },
+      { t: 'f', x: [1.8, 5.5, 9.3, 13.1, 19.2, 24.3, 29.4, 34.5, 39.6, 44.7], y: 4.8, w: 1.4, h: 2.7, c: '#f3ebdd', p: '#7a5c40', tim: 'lunetta' },
+      { t: 'f', x: [1.8, 5.5, 9.3, 13.1, 19.2, 24.3, 29.4, 34.5, 39.6, 44.7], y: 9.4, w: 1.35, h: 2.9, c: '#f3ebdd', p: '#7a5c40', fr: 0.24 },
+    ] },
+  // Edificio a est della scuola, fronte sul Corso (residui, subagente C, 10/12/2026): è un solo muro OSM di 14,7 m ma sono due facciate,
+  // gialla a est (quattro piani) e rossa a ovest (due piani e attico, col portone arcuato). Fonte: SV «50 Corso Vittorio Emanuele», ott 2025,
+  // panoid ddDJBGjYuKtG2SCfpQNI6w (vero 40.8166486,16.4177289), raddrizzato; basamento e vani del piano terra controllati dal pano «34 Corso»
+  // t269RpI97Z_4ExRbpXp4ow. NON VERIFICATO: il portone giallo e la finestra sopra (dietro gli alberi), il fianco ovest oltre l'intonaco liscio.
+  { fonte: 'SV 50 Corso Vittorio Emanuele, ott 2025 (casa gialla a est della scuola)', a: [366.8, -89.9], b: [359.9, -92.7], alto: 19.2, muro: '#ecd493', base: [2.3, '#c4b69c'],
+    corpo: [10, '#a9583c'], lesene: [[0.68, 2.3, 18.6, 0.95, '#efe8d4']],
+    cornici: [[5.9, 0.4, 0.15, '#efe6cf'], [18.6, 0.6, 0.45, '#e8dec2']],
+    apri: [
+      { t: 'porta', x: [4.3], y: 0, w: 2.4, h: 4.3, c: '#efe8d4', p: '#c9a862', fr: 0.26 },
+      { t: 'f', x: [4.3], y: 4.8, w: 1.0, h: 0.95, c: '#efe8d4' },
+      { t: 'f', x: [2.3], y: 1.3, w: 0.35, h: 0.65, p: '#8e2f24' },
+      { t: 'pf', x: [4.05], y: 7.05, w: 1.25, h: 2.6, c: '#efe6cf', p: '#2f5a46', tim: 'cappello' },
+      { t: 'pf', x: [2.35, 5.7], y: 12.0, w: 1.15, h: 1.8, c: '#efe6cf', tim: 'cappello' },
+      { t: 'pf', x: [2.35, 5.7], y: 16.0, w: 1.15, h: 1.35, c: '#efe6cf', tim: 'cappello' },
+    ],
+    balconi: [[2.7, 6.65, 7.0, 0.7, '#e8e0c8', '#eeeae0'], [0.9, 8.05, 11.95, 1.1, '#d9d0b6', '#e4e0d2', []], [0.9, 8.05, 15.95, 1.1, '#d9d0b6', '#e4e0d2', []]] },
+  { fonte: 'SV 50 Corso Vittorio Emanuele, ott 2025 (casa rossa a est della scuola)', a: [359.9, -92.7], b: [353.2, -95.4], alto: 13.6, muro: '#d98166', base: [2.3, '#c4b69c'],
+    lesene: [[6.6, 2.3, 13.3, 0.9, '#d8d0c2']],
+    cornici: [[5.9, 0.4, 0.15, '#efe6d8'], [11.6, 0.4, 0.3, '#efe6d8'], [12.0, 1.35, 0.03, '#bd9b86'], [13.35, 0.25, 0.1, '#cfc6b8']],
+    apri: [
+      { t: 'porta', x: [3.05], y: 0, w: 2.5, h: 4.3, c: '#eee8da', p: '#d9c28f', fr: 0.28 },
+      { t: 'f', x: [3.05], y: 4.75, w: 1.15, h: 1.0, c: '#eee8da' },
+      { t: 'f', x: [1.1, 4.95], y: 1.25, w: 0.6, h: 0.75, p: '#8e2f24' },
+      { t: 'pf', x: [3.0], y: 7.1, w: 1.7, h: 2.75, c: '#efe6d8', p: '#d8cfa8', tim: 'cappello' },
+    ],
+    balconi: [[1.25, 6.55, 7.0, 0.9, '#cfc4ad', '#2b2723', [2.2, 5.5]]] },
+  // fianco ovest sul cortile della scuola: intonaco liscio segnato dal tempo, nessuna finestra visibile.
+  { fonte: 'SV 34 Corso Vittorio Emanuele, ott 2025 (fianco ovest della casa rossa)', a: [353.2, -95.4], b: [355.8, -102.3], alto: 12.6, muro: '#ddd3c6' },
+  // SCUOLA (Circolo didattico San Giovanni Bosco, Corso V. Emanuele 32–34; i dati OSM la uniscono all'edificio a est, che ha le sue righe sopra):
   // lungo edificio rosa a due piani dietro il muro di sostegno e la ringhiera (Details.scuolaBosco li disegna già, con lo zoccolo, il cornicione,
   // le lesene d'angolo e il portale coi gradini). PIANO TERRA: sta in parte dietro il muro e il filare di alberi potati: si vedono solo i vani
   // dei finestroni ad arco con la cornice bianca (due righe di finestre: ad arco in basso, rettangolari e alte sopra, sul marcapiano), quindi le
@@ -11096,7 +11189,7 @@ const PROSPETTI = [
   // Non c'è un timpano: il corpo centrale ha pilastri bianchi, trabeazione e attico con la scritta (non modellata) un poco più alti delle ali.
   // NON VERIFICATO: gli assi e il numero delle finestre del padiglione centrale e dell'ala ovest (alberi, solo di scorcio), il piano terra
   // sotto il muro, le quote assolute (qui da quota strada, il piano rialzato sta circa 2,4 m sopra). Non modellati: scritta, rampa, cancello,
-  // gradini (già in scuolaBosco), l'edificio rosso a est (altro corpo, non toccato).
+  // gradini (già in scuolaBosco).
   // Testata ovest del fronte (non verificata: finestre non visibili): solo zoccolo e cornicione.
   { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025 (testata ovest, non verificata)', a: [291.1, -130.7], b: [280.1, -135.1], alto: 12.0, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
     cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [10.2, 1.7, 0.45, '#ebdfcd']] },
@@ -11150,22 +11243,62 @@ const PROSPETTI = [
   { fonte: 'SV 33 Piazza Giuseppe Pellicciari, mag 2025 (di scorcio, non verificato)', a: [133.8, -115.1], b: [136.15, -115.57], muro: '#e6dfd0' },
   // Palazzo dei tre archi (fra le case a ovest e la traversa Via Angelo Corrado; il fronte OSM w257 comincia 2,4 m prima del palazzo):
   // intonaco rosa chiaro, piano terra con tre arcate a lunetta con la grata a raggiera (portoncino di legno a sinistra, grande portone di
-  // legno al centro, serranda di lamiera grigia a destra) e due lesene di conci bianchi fra le arcate; due piani di porte-finestre a
+  // legno al centro, serranda di lamiera grigia a destra, la più larga) e due lesene di conci bianchi fra le arcate; due piani di porte-finestre a
   // persiane con un balcone di ferro su mensole per asse, cornicione. Lunetta e piano terra visti da 3 m
   { fonte: 'SV 33 Piazza Giuseppe Pellicciari, mag 2025 (pano 5e_g-n6suXA5…)', a: [136.15, -115.57], b: [148.7, -118.1], alto: 15.3, muro: '#ead3c4',
     cornici: [[4.7, 0.5, 0.25, '#e8e4da'], [9.7, 0.4, 0.2, '#e8e4da'], [14.5, 0.7, 0.4, '#e8e4da']],
-    lesene: [[3.8, 0, 14.3, 1.0, '#e6e1d4'], [7.8, 0, 14.3, 1.2, '#e6e1d4']],
+    lesene: [[4.3, 0, 14.3, 1.4, '#e6e1d4'], [8.5, 0, 14.3, 1.2, '#e6e1d4']],
     apri: [
-      { t: 'arco', x: [2.2], y: 0, w: 2.0, h: 4.4, c: '#e8e4da', p: '#7a5238' },
-      { t: 'arco', x: [6.65], y: 0, w: 2.0, h: 4.4, c: '#e8e4da', p: '#7a5238' },
-      { t: 'arco', x: [10.5], y: 0, w: 2.0, h: 4.4, c: '#e8e4da', p: '#5b5f66' },
+      { t: 'arco', x: [2.4], y: 0, w: 1.8, h: 4.35, c: '#e8e4da', p: '#7a5238' },
+      { t: 'arco', x: [6.4], y: 0, w: 1.7, h: 4.35, c: '#e8e4da', p: '#7a5238' },
+      { t: 'arco', x: [10.6], y: 0, w: 2.1, h: 4.55, c: '#e8e4da', p: '#5b5f66' },
       { t: 'pf', x: [2.3, 6.3, 10.7], y: 5.3, w: 1.3, h: 3.4, c: '#e8e4da', p: '#6a5e54', tim: 'cappello' },
       { t: 'pf', x: [2.3, 6.3, 10.7], y: 10.2, w: 1.2, h: 3.2, c: '#e8e4da', p: '#6a5e54', tim: 'cappello' },
     ],
     balconi: [[0.5, 3.9, 5.1, 0.85, '#dcd3c4', '#3b3a38', [1.2, 3.2]], [4.5, 7.9, 5.1, 0.85, '#dcd3c4', '#3b3a38', [5.2, 7.2]], [9.0, 12.6, 5.1, 0.85, '#dcd3c4', '#3b3a38', [9.7, 11.9]],
       [0.5, 3.9, 10.0, 0.85, '#dcd3c4', '#3b3a38', [1.2, 3.2]], [4.5, 7.9, 10.0, 0.85, '#dcd3c4', '#3b3a38', [5.2, 7.2]], [9.0, 12.6, 10.0, 0.85, '#dcd3c4', '#3b3a38', [9.7, 11.9]]] },
-  // Via Angelo Corrado (traversa fra i due palazzi, 6 m): i fianchi dei due edifici non sono rilevati (si vedono solo di scorcio):
-  // fianco est del palazzo dei tre archi [148.7, -118.1]→[157.5, -98.6] e fianco ovest del n. 34 [159.7, -108.7]→[154.9, -119.0]: non verificati
+  // Via Angelo Corrado (traversa fra i due palazzi): i due fianchi (residui, subagente C, 10/12/2026). Fonte: SV «47 Via Angelo
+  // Raffaele Corrado», mag 2025, panoid vDDJqgPSxjKKxqaNK5YHJw (vero 40.8163714,16.4152249), e «40 Via Angelo Raffaele Corrado»,
+  // panoid _xcXmnlWR-RMOmChvU11uw (vero 40.8164561,16.4152762), scatti raddrizzati. Fianco est del palazzo dei tre archi (lo stesso
+  // edificio rosa): tre assi a distanza regolare di ~6,3 m (lunetta con la parte bassa murata e finestrina con grata; lunetta e
+  // serranda; lunetta e portone di legno del n. 40), balcone di ferro al primo piano su ogni asse, finestre con cappello al secondo
+  // (un solo balconcino, sull'asse centrale), lesena di conci bianchi e una campata stretta con finestra a grata sopra la serranda.
+  // La via nel dato OSM è larga ~0,8 m più del vero (posizioni corrette con le due viste). Non verificato: il secondo piano della campata nord.
+  { fonte: 'SV 40 Via Angelo Raffaele Corrado, mag 2025 (fianco del palazzo dei tre archi)', a: [148.7, -118.1], b: [157.5, -98.6], alto: 15.0, muro: '#e8ccbb',
+    cornici: [[3.15, 0.3, 0.12, '#e9e2d4'], [5.6, 0.45, 0.25, '#e9e2d4'], [14.2, 0.8, 0.4, '#e9e2d4']],
+    lesene: [[0.45, 0, 14.2, 0.9, '#ece7da'], [18.2, 0, 14.2, 1.2, '#ece7da']],
+    apri: [
+      { t: 'arco', x: [3.0, 9.35, 15.7], y: 3.3, w: 2.1, h: 1.05, c: '#e9e2d4', p: '#3d3833' },
+      { t: 'f', x: [2.7], y: 1.9, w: 0.9, h: 0.65, c: '#d8c4b2' },
+      { t: 'garage', x: [9.35], y: 0, w: 1.5, h: 3.15, c: '#e9e2d4', p: '#76675a', fr: 0.28 },
+      { t: 'porta', x: [15.7], y: 0, w: 2.0, h: 3.15, c: '#e9e2d4', p: '#5e3424', fr: 0.28 },
+      { t: 'garage', x: [20.2], y: 0, w: 1.3, h: 2.9, c: '#e9e2d4', p: '#76675a' },
+      { t: 'f', x: [20.2], y: 3.9, w: 1.0, h: 0.9, c: '#d8c4b2' },
+      { t: 'pf', x: [3.0, 9.35, 15.7], y: 6.15, w: 1.25, h: 3.0, c: '#e9e2d4', p: '#8a8d8c', tim: 'cappello' },
+      { t: 'pf', x: [20.2], y: 6.15, w: 1.1, h: 3.0, c: '#e9e2d4', p: '#8a8d8c' },
+      { t: 'pf', x: [9.35], y: 10.5, w: 1.15, h: 2.6, c: '#e9e2d4', p: '#8a8d8c', tim: 'cappello' },
+      { t: 'f', x: [3.0, 15.7], y: 11.0, w: 1.1, h: 2.0, c: '#e9e2d4', p: '#8a8d8c', tim: 'cappello' },
+    ],
+    balconi: [[1.55, 4.45, 6.1, 0.8, '#d8cdbd', '#2f2b2a', [1.9, 4.1]], [7.9, 10.8, 6.1, 0.8, '#d8cdbd', '#2f2b2a', [8.25, 10.45]], [14.25, 17.15, 6.1, 0.8, '#d8cdbd', '#2f2b2a', [14.6, 16.8]],
+      [19.1, 21.3, 6.1, 0.7, '#d8cdbd', '#2f2b2a'], [8.4, 10.3, 10.45, 0.55, '#d8cdbd', '#2f2b2a']] },
+  // Fianco ovest del n. 34 (in realtà un edificio a sé, ocra rosato, ~14,5 m: continua 3 m oltre lo spigolo OSM [159.7, -108.7] verso
+  // nord, fino al pluviale e alla scala coperta): portone ad arco grigio, porticina, serranda ad arco, arco cieco; al primo piano
+  // porta-finestra con balcone di ferro chiaro sopra il portone, una finestra e una finestra cieca incorniciata; al secondo due
+  // finestre e una cieca; cappelli sopra le finestre, marcapiano e cornicione
+  { fonte: 'SV 47 Via Angelo Raffaele Corrado, mag 2025 (fianco del n. 34)', a: [160.97, -105.8], b: [154.9, -119.0], alto: 14.4, muro: '#dbbb97',
+    cornici: [[3.65, 0.35, 0.12, '#e8dcc4'], [8.65, 0.35, 0.18, '#e8dcc4'], [13.4, 0.9, 0.45, '#e8dcc4']],
+    apri: [
+      { t: 'arco', x: [2.2], y: 0, w: 1.35, h: 2.9, c: '#e6d6ba', p: '#a8a3a0' },
+      { t: 'porta', x: [4.35], y: 0, w: 0.8, h: 2.35, c: '#c9ab88', p: '#8a4030' },
+      { t: 'arco', x: [7.25], y: 0, w: 1.3, h: 2.95, c: '#e6d6ba', p: '#6e6a66' },
+      { t: 'arco', x: [12.3], y: 0, w: 1.6, h: 3.05, c: '#e6d6ba', p: '#d2b28e', cieca: true },
+      { t: 'pf', x: [2.2], y: 4.45, w: 1.25, h: 2.95, c: '#e6d6ba', p: '#3e505c', tim: 'cappello' },
+      { t: 'f', x: [7.3], y: 5.1, w: 1.35, h: 2.25, c: '#e6d6ba', p: '#3e505c', tim: 'cappello' },
+      { t: 'cieca', x: [12.3], y: 5.1, w: 1.3, h: 2.25, c: '#e8dcc4', tim: 'cappello' },
+      { t: 'f', x: [2.2, 7.25], y: 9.65, w: 1.25, h: 1.7, c: '#e6d6ba', p: '#3e505c', tim: 'cappello' },
+      { t: 'cieca', x: [12.3], y: 9.65, w: 1.25, h: 1.7, c: '#e8dcc4', tim: 'cappello' },
+    ],
+    balconi: [[0.7, 4.4, 4.45, 0.8, '#ddd5c6', '#d9d6cc']] },
   // Palazzo n. 34 (OSM w256, fronte [154.9, -119]→[170.4, -122.5]): muratura a bugnato di tufo color crema; piano terra con la porticina
   // arancione a sinistra, il grande portone ad arco grigio con la grata a raggiera e la scritta incisa (non modellata) e a destra una
   // porta rettangolare con l'anta di legno scuro; due piani di porte-finestre a persiane blu-grigio con balconi di ferro battuto bianco su
@@ -11174,7 +11307,7 @@ const PROSPETTI = [
     cornici: [[3.9, 0.3, 0.15, '#d8c79e'], [7.9, 0.3, 0.15, '#d8c79e'], [11.6, 0.5, 0.3, '#d8c79e']],
     apri: [
       { t: 'porta', x: [2.6], y: 0, w: 1.1, h: 2.6, c: '#d8c79e', p: '#b5532a' },
-      { t: 'arco', x: [8.3], y: 0, w: 2.3, h: 3.4, c: '#d8c79e', p: '#9ba0a6' },
+      { t: 'arco', x: [8.3], y: 0, w: 2.0, h: 3.3, c: '#d8c79e', p: '#9ba0a6' },
       { t: 'porta', x: [13.8], y: 0, w: 1.5, h: 2.7, c: '#6a4a38', p: '#5a3a2a' },
       { t: 'pf', x: [2.4], y: 4.0, w: 1.0, h: 3.0, c: '#d8c79e', p: '#2f5058' },
       { t: 'pf', x: [8.0], y: 4.0, w: 1.5, h: 3.0, c: '#d8c79e', p: '#2f5058' },
@@ -11364,6 +11497,124 @@ const PROSPETTI = [
       { t: 'pf', x: [3.1], y: 8.3, w: 1.1, h: 1.9, c: '#e8e4da', p: '#e8e4da' },
     ],
     balconi: [[1.4, 4.4, 4.95, 0.6, '#cfcfcf', '#33383f'], [1.4, 4.4, 8.05, 0.6, '#cfcfcf', '#33383f']] },
+  // VIA SALVATORE FIGHERA, tratto ovest vicino all'incrocio con Via Santa Cecilia (residui, subagente C, 10/12/2026). Fonte: Street View
+  // gen 2012 (non ci sono scatti più recenti). I muri OSM qui sono a gradini: sul tratto ovest della casa rosa le posizioni sono ±1 m.
+  // Casa rosa, fronte principale (pano LX7L7Pp4i2ypZ5r4yc9brg, vero 40.8177938,16.4175807, raddrizzato): due serrande, due porte-finestre con
+  // le persiane verdi aperte al primo piano, due porte-finestre chiuse al secondo sotto le pensiline di legno, due balconi lunghi di ferro
+  // sottile; zoccolo di lastre chiare. Non modellati: l'attico con la torretta e le ringhiere del terrazzo.
+  { fonte: 'SV 22 Via Salvatore Fighera, gen 2012 (casa rosa)', a: [342.1, 45.4], b: [351.3, 50.0], alto: 11.2, muro: '#e3b3a4', base: [1.35, '#d8ccb8'],
+    lesene: [[0.55, 10.0, 10.5, 1.1, '#8a5a36'], [4.45, 10.15, 10.55, 3.3, '#8a5a36'], [8.55, 10.15, 10.55, 3.3, '#8a5a36']],
+    apri: [
+      { t: 'garage', x: [4.85], y: 0, w: 1.9, h: 2.55, c: '#e8e2d6', p: '#8c8e90' },
+      { t: 'garage', x: [8.55], y: 0, w: 2.0, h: 2.55, c: '#e8e2d6', p: '#8c8e90' },
+      { t: 'pf', x: [4.8, 8.55], y: 3.2, w: 1.1, h: 2.55, c: '#efe8dc' },
+      { t: 'cieca', x: [3.95, 5.65, 7.7, 9.4], y: 3.2, w: 0.55, h: 2.55, p: '#2e4437' },
+      { t: 'pf', x: [4.75, 8.5], y: 7.55, w: 1.15, h: 2.35, c: '#efe8dc', p: '#357052' },
+    ],
+    balconi: [[0.05, 10.3, 3.15, 0.75, '#d8cfc0', '#8d8a84', []], [0.05, 10.3, 7.55, 1.0, '#d8cfc0', '#8d8a84', []]] },
+  // Ala ovest della casa rosa (pano k2pu9v1wa2rZWkcSYaUyGw, vero 40.817762,16.4174777): portone ad arco col sopraluce, porta-finestra a
+  // persiane verdi sul balcone; accanto, il corpo basso col garage largo e il terrazzo con la balaustra. NON VERIFICATO: il piano alto.
+  { fonte: 'SV 15 Via Salvatore Fighera, gen 2012 (casa rosa, portale)', a: [340.1, 42.9], b: [342.1, 45.4], alto: 11.2, muro: '#e3b3a4', base: [1.35, '#d8ccb8'],
+    apri: [
+      { t: 'arco', x: [2.3], y: 0, w: 1.4, h: 3.1, c: '#d6cbb6', p: '#4a3a30' },
+      { t: 'pf', x: [1.6], y: 3.95, w: 1.1, h: 2.1, c: '#efe8dc', p: '#2e4437' },
+    ],
+    balconi: [[0.05, 3.15, 3.85, 0.7, '#d8cfc0', '#8d8a84', []], [0.05, 3.15, 7.55, 1.0, '#d8cfc0', '#8d8a84', []]] },
+  { fonte: 'SV 15 Via Salvatore Fighera, gen 2012 (casa rosa, corpo basso col garage)', a: [337.6, 39.5], b: [339.5, 41.3], alto: 4.0, muro: '#e3b3a4', base: [0.6, '#d8ccb8'],
+    cornici: [[3.8, 0.25, 0.4, '#d8ccb8'], [4.95, 0.15, 0.2, '#d8ccb8']],
+    lesene: [[0.25, 4.05, 4.95, 0.18, '#d8ccb8'], [0.75, 4.05, 4.95, 0.18, '#d8ccb8'], [1.25, 4.05, 4.95, 0.18, '#d8ccb8'], [1.75, 4.05, 4.95, 0.18, '#d8ccb8'], [2.25, 4.05, 4.95, 0.18, '#d8ccb8']],
+    apri: [{ t: 'garage', x: [1.3], y: 0, w: 2.2, h: 2.5, c: '#d6cbb6', p: '#8c8e90' }] },
+  // Casa chiara a est della casa rosa (stesso pano LX7L7…): corpo alto liscio, poi corpo a due piani col terrazzo; serranda, porta-finestra
+  // con la tenda sul balcone dei panni, porta-finestra più stretta sul secondo balconcino. NON VERIFICATO: la finestrella in alto.
+  { fonte: 'SV 22 Via Salvatore Fighera, gen 2012 (casa chiara, corpo alto)', a: [351.3, 50.0], b: [353.4, 51.0], alto: 10.6, muro: '#dcd6c8', base: [1.4, '#d4cab6'] },
+  { fonte: 'SV 22 Via Salvatore Fighera, gen 2012 (casa chiara, corpo col terrazzo)', a: [353.4, 51.0], b: [356.9, 52.2], alto: 7.4, muro: '#d2cbbd', base: [1.4, '#d4cab6'],
+    cornici: [[7.1, 0.25, 0.2, '#c9c0ae']],
+    apri: [
+      { t: 'garage', x: [1.05], y: 0, w: 1.9, h: 2.5, c: '#e8e2d6', p: '#8c8e90' },
+      { t: 'pf', x: [0.65], y: 3.75, w: 1.05, h: 2.4, c: '#d9d3c4', p: '#c9c9cc' },
+      { t: 'pf', x: [3.1], y: 3.8, w: 0.75, h: 2.0, c: '#d9d3c4', p: '#e8e4da' },
+    ],
+    balconi: [[0.05, 2.2, 3.7, 0.6, '#c9c0ae', '#8d8a84'], [2.45, 3.65, 3.7, 0.5, '#c9c0ae', '#e8e4da']] },
+  // Lato sud di fronte (pano k2pu9… e LX7L7…, scatti molto vicini e di scorcio): casa bianca col numero 16 (porta-finestra con le persiane
+  // bianche sul balconcino dalla ringhiera bianca, porta ad arco sotto), a est la serranda e il balcone alto di ferro. NON VERIFICATO: le
+  // posizioni lungo il muro (±1,5 m) e il corpo con la tettoia di legno all'estremità ovest.
+  { fonte: 'SV 15 Via Salvatore Fighera, gen 2012 (casa bianca n. 16)', a: [352.5, 41.9], b: [342.2, 38.2], muro: '#d9d5cd',
+    apri: [
+      { t: 'garage', x: [3.3], y: 0, w: 2.2, h: 2.5, c: '#cdbb8e', p: '#7d7f80' },
+      { t: 'pf', x: [3.3], y: 5.15, w: 1.1, h: 2.3, c: '#d9d3c4', p: '#8a6246' },
+      { t: 'porta', x: [7.7], y: 0, w: 1.1, h: 2.25, c: '#e8e4da', p: '#8a6246' },
+      { t: 'pf', x: [7.7], y: 3.2, w: 1.2, h: 2.45, c: '#e8e4da', p: '#e8e6e0' },
+      { t: 'f', x: [9.7], y: 1.0, w: 0.85, h: 1.2, c: '#e8e4da', p: '#6b4a34' },
+    ],
+    balconi: [[1.9, 5.7, 5.1, 0.85, '#bdb6a8', '#6b5d4e'], [6.4, 9.0, 3.15, 0.8, '#cfcac0', '#e8e6e0']] },
+  // VIA SANTA CECILIA (residui, subagente C, 10/12/2026). Casa arancione del lato sud, dall'estremità est: SV «17 Via Santa Cecilia», gen 2012,
+  // panoid twWKE-yx48iWSWZH8iUJ5A (vero 40.8175271,16.4180241), raddrizzato sul muro OSM di 18,4 m: lesene chiare, due portoncini ad arco,
+  // tre portoni, due balconi lunghi (uno basso a ovest, uno alto a est), finestre del primo piano col cappello, cornicione e finestrella
+  // dell'attico. NON VERIFICATO: i dettagli oltre il cornicione.
+  { fonte: 'SV 17 Via Santa Cecilia, gen 2012 (casa arancione)', a: [409.6, -1.3], b: [393.2, 7.0], alto: 12.8, muro: '#e8946a', base: [1.15, '#cbc3b2'],
+    lesene: [[1.15, 1.15, 10.1, 0.75, '#efe6d8'], [7.9, 1.15, 10.1, 0.75, '#efe6d8'], [17.05, 1.15, 10.1, 0.4, '#efe6d8']],
+    cornici: [[10.1, 0.8, 0.4, '#efe6d8']],
+    apri: [
+      { t: 'arco', x: [2.8, 6.0], y: 0, w: 1.15, h: 3.0, c: '#efe6d8', p: '#d9d3c4' },
+      { t: 'porta', x: [10.15], y: 0, w: 1.0, h: 3.3, c: '#b8b2a6', p: '#6b3f28', fr: 0.4 },
+      { t: 'porta', x: [13.95], y: 0, w: 1.85, h: 2.85, c: '#b8b2a6', p: '#2e2a28', fr: 0.35 },
+      { t: 'porta', x: [16.3], y: 0, w: 0.75, h: 2.5, c: '#b8b2a6', p: '#6b3f28' },
+      { t: 'f', x: [17.7], y: 2.9, w: 0.7, h: 0.75, c: '#efe6d8' },
+      { t: 'pf', x: [13.6], y: 3.8, w: 1.2, h: 2.35, c: '#efe6d8', p: '#8a6a45' },
+      { t: 'pf', x: [3.1, 6.2, 9.9], y: 6.6, w: 1.1, h: 2.25, c: '#efe6d8', tim: 'cappello' },
+      { t: 'f', x: [13.8], y: 6.8, w: 1.15, h: 2.15, c: '#efe6d8', tim: 'cappello' },
+      { t: 'f', x: [13.8], y: 11.5, w: 0.8, h: 0.9, c: '#efe6d8' },
+    ],
+    balconi: [[9.7, 16.7, 3.75, 0.85, '#d8d0c0', '#9a9a95', []], [0.3, 10.8, 6.6, 0.9, '#d8d0c0', '#9a9a95']] },
+  // Casa bianca col numero 24d, accanto a ovest (stesso scatto): zoccolo grigio, finestrella con la grata, porta con la tenda verde, balcone
+  // lungo coi panni. NON VERIFICATO: la porta-finestra dietro i panni (posizione stimata) e il piano alto.
+  { fonte: 'SV 17 Via Santa Cecilia, gen 2012 (casa bianca 24d)', a: [393.2, 7.0], b: [387.8, 12.8], muro: '#dad7d0', base: [1.4, '#8f9194'],
+    apri: [
+      { t: 'f', x: [3.25], y: 1.95, w: 0.7, h: 0.65, c: '#bdb9b0' },
+      { t: 'porta', x: [6.25], y: 0, w: 0.95, h: 2.45, c: '#c9c5bc', p: '#2e6a4a' },
+      { t: 'pf', x: [3.4], y: 3.65, w: 1.1, h: 2.3, c: '#d9d3c4' },
+    ],
+    balconi: [[0.3, 6.9, 3.6, 0.9, '#a9a49a', '#c9c9c4']] },
+  // VIA GUGLIELMO MARCONI (residui, subagente C, 10/12/2026). SV «17 Via Guglielmo Marconi», ott 2025, panoid 4yVdrG5E9lrbhQYqZLWNrQ
+  // (vero 40.8167795,16.4146472), due scatti raddrizzati. Palazzo Popolizio (civico 19): porta ad arco con la lunetta a grata, portale
+  // centrale di pietra col balcone sopra, serranda a destra, due piani di balconi di ferro, frontoni sulle finestre del primo piano. Il muro
+  // OSM fa un gomito a 7,2 m: due righe. NON VERIFICATO: il secondo piano oltre i balconi e il coronamento.
+  { fonte: 'SV 17 Via G. Marconi, ott 2025 (Palazzo Popolizio, nord)', a: [109.4, -67.7], b: [105.5, -73.8], alto: 13.8, muro: '#df9a8a', base: [1.2, '#d9ceb8'],
+    lesene: [[0.8, 1.2, 13.2, 0.7, '#e8ddc6'], [5.35, 0, 5.2, 0.9, '#ded0b4'], [6.8, 4.05, 5.2, 2.0, '#ded0b4'], [5.5, 5.3, 8.95, 0.35, '#e3d6bc']],
+    cornici: [[4.85, 0.25, 0.15, '#e3d6bc'], [9.3, 0.2, 0.12, '#e3d6bc'], [13.2, 0.6, 0.35, '#e3d6bc']],
+    apri: [
+      { t: 'arco', x: [3.1], y: 0, w: 1.4, h: 3.25, c: '#e3d6bc', p: '#4a2822' },
+      { t: 'arco', x: [3.1], y: 3.65, w: 1.1, h: 0.9, c: '#e3d6bc', p: '#3a3a3c' },
+      { t: 'arco', x: [6.8], y: 0, w: 1.7, h: 3.6, c: '#e3d6bc', p: '#6b3028' },
+      { t: 'pf', x: [3.05], y: 5.4, w: 1.2, h: 2.15, c: '#e3d6bc', p: '#3f5a70', tim: 'triangolo' },
+      { t: 'pf', x: [6.75], y: 5.4, w: 1.2, h: 2.1, c: '#e3d6bc', p: '#3f5a70', tim: 'lunetta' },
+      { t: 'pf', x: [3.05, 6.75], y: 10.25, w: 1.15, h: 2.3, c: '#e3d6bc', p: '#3f5a70' },
+    ],
+    balconi: [[1.45, 4.55, 5.35, 0.8, '#cfc3a8', '#2b2723', [2.0, 4.1]], [4.8, 9.1, 5.25, 1.0, '#cfc3a8', '#2b2723', [5.4, 8.4]],
+      [1.5, 4.5, 10.2, 0.8, '#cfc3a8', '#2b2723', [2.0, 4.0]], [5.4, 8.5, 10.2, 0.8, '#cfc3a8', '#2b2723', [5.8, 8.0]]] },
+  { fonte: 'SV 17 Via G. Marconi, ott 2025 (Palazzo Popolizio, sud)', a: [105.5, -73.8], b: [103.1, -79.6], alto: 13.8, muro: '#df9a8a', base: [1.2, '#d9ceb8'],
+    lesene: [[1.05, 0, 5.2, 0.8, '#ded0b4']],
+    cornici: [[4.85, 0.25, 0.15, '#e3d6bc'], [9.3, 0.2, 0.12, '#e3d6bc'], [13.2, 0.6, 0.35, '#e3d6bc']],
+    apri: [
+      { t: 'garage', x: [3.0], y: 0, w: 1.6, h: 3.35, c: '#e3d6bc', p: '#c4c4c0' },
+      { t: 'arco', x: [3.15], y: 3.7, w: 1.0, h: 0.85, c: '#e3d6bc', p: '#3a3a3c' },
+      { t: 'pf', x: [3.35], y: 5.4, w: 1.2, h: 2.15, c: '#e3d6bc', p: '#3f5a70', tim: 'triangolo' },
+      { t: 'pf', x: [3.35], y: 10.25, w: 1.15, h: 2.3, c: '#e3d6bc', p: '#3f5a70' },
+    ],
+    balconi: [[2.05, 5.9, 5.35, 0.8, '#cfc3a8', '#2b2723', [2.6, 5.2]], [2.5, 5.7, 10.2, 0.8, '#cfc3a8', '#2b2723', [3.0, 5.2]]] },
+  // Palazzo rosa sullo slargo di fronte (stesso pano): porticina ad arco a sinistra, portale ad arco con la grata, due piani di porte-finestre
+  // a persiane verde-blu coi balconi di ferro (mensole di pietra al secondo), cornici e lesena a destra. NON VERIFICATO: il coronamento.
+  { fonte: 'SV 17 Via G. Marconi, ott 2025 (palazzo rosa sullo slargo)', a: [94.0, -63.0], b: [105.1, -61.2], alto: 15.4, muro: '#e0a393', base: [2.1, '#d9ceb8'],
+    lesene: [[10.25, 2.1, 14.9, 0.5, '#e6d3bd']],
+    cornici: [[5.15, 0.25, 0.15, '#e3d0b6'], [10.15, 0.2, 0.12, '#e3d0b6'], [14.9, 0.5, 0.35, '#e3d0b6']],
+    apri: [
+      { t: 'arco', x: [1.95], y: 0, w: 1.1, h: 3.25, c: '#cdb187', p: '#b9bcc0' },
+      { t: 'arco', x: [6.85], y: 0, w: 1.5, h: 3.9, c: '#d5bf9a', p: '#5d6066' },
+      { t: 'pf', x: [1.75, 6.65], y: 5.5, w: 1.1, h: 2.9, c: '#f0e9dc', p: '#2f4e52', tim: 'cappello', fr: 0.3 },
+      { t: 'pf', x: [1.8, 6.65], y: 11.4, w: 1.1, h: 2.45, c: '#f0e9dc', p: '#2f4e52', tim: 'cappello' },
+    ],
+    balconi: [[0.1, 2.75, 5.55, 0.7, '#cfc3a8', '#2b2723', [0.5, 2.3]], [5.4, 7.65, 5.55, 0.7, '#cfc3a8', '#2b2723', [5.8, 7.3]],
+      [0.1, 3.2, 11.35, 0.9, '#cfc3a8', '#2b2723', [0.6, 1.7, 2.8]], [4.95, 8.05, 11.35, 0.9, '#cfc3a8', '#2b2723', [5.5, 6.6, 7.6]]] },
 ];
 
 /**
@@ -11894,7 +12145,7 @@ const Details = {
           if (o.t === 'arco' || o.t === 'loggia') {
             arch(w / 2 + 0.28, h + 0.28, C(o.c ?? stone), 0.08, 0.07);
             arch(w / 2, h, o.t === 'loggia' ? hole : fill ?? C('#5a3822'), 0.15, 0.03);
-            if (o.t === 'arco') { f.box(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); f.box(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
+            if (o.t === 'arco' && !o.cieca) { f.box(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); f.box(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
             continue;
           }
           if (o.t === 'oculo') {
@@ -11909,10 +12160,10 @@ const Details = {
             f.box(w + 2 * s, s * 1.3, 0.12, k, u, y + h, 0.14);
             if (!door) f.box(w + 2 * s + 0.1, 0.1, 0.18, k, u, y - 0.1, 0.17);
           }
-          f.box(w, h, 0.05, o.t === 'porta' ? fill ?? C('#5a3822') : o.t === 'garage' ? fill ?? C('#8a8578') : glass, u, y, 0.1);
+          f.box(w, h, 0.05, o.t === 'porta' ? fill ?? C('#5a3822') : o.t === 'garage' ? fill ?? C('#8a8578') : o.t === 'cieca' ? fill ?? C(F.muro) : glass, u, y, 0.1);
           if (o.t === 'garage') for (let k = 0.3; k < h; k += 0.34) f.box(w, 0.04, 0.02, iron, u, y + k, 0.13);
           else if (o.t === 'porta') f.box(0.05, h, 0.02, iron, u, y, 0.13);
-          else {
+          else if (o.t !== 'cieca') {   // 'cieca': finestra murata, solo cornice e specchiatura
             if (fill) for (const sd of [-1, 1]) f.box(w * 0.46, h - 0.08, 0.05, fill, u + sd * w * 0.27, y + 0.04, 0.13);   // persiane
             else { f.box(0.06, h, 0.02, C(stone), u, y, 0.13); f.box(w, 0.05, 0.02, C(stone), u, y + h * 0.68, 0.13); }
           }
