@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Genera i dati geografici REALI di Gravina 3D e li incorpora in index.html.
+Genera i dati geografici REALI di Gravina 3D in dati/geo.json (caricato da index.html con fetch() all'avvio).
 
 Fonti: Overture Maps Foundation (release indicata in RELEASE), i cui temi
 "transportation", "buildings", "base" e "places" derivano in gran parte da
@@ -8,13 +8,13 @@ OpenStreetMap; OpenStreetMap via Overpass API (luoghi con nome); Copernicus DEM
 GLO-30 (quote). Licenze: ODbL (© OpenStreetMap contributors), CDLA-Permissive-2.0
 e la licenza del Copernicus DEM (attribuzione dell'art. 6(b) in GEO.meta.quote).
 
-Il diorama resta un file unico: i dati NON vengono caricati a runtime, ma
-scritti come costante JavaScript (`GEO`) tra due marcatori dentro index.html.
+Dal refactor v2 (passo 3) i dati stanno in dati/geo.json: index.html li carica con
+fetch() all'avvio nella costante `GEO`, e il diorama si apre da un server.
 
 Uso
     python3 -m venv .venv
     .venv/bin/pip install -r tools/requirements.txt
-    .venv/bin/python tools/genera_dati.py              # scarica (se serve), elabora, aggiorna index.html
+    .venv/bin/python tools/genera_dati.py              # scarica (se serve), elabora, aggiorna dati/geo.json
     .venv/bin/python tools/genera_dati.py --forza      # riscarica ignorando la cache
     .venv/bin/python tools/genera_dati.py --anteprima tools/anteprima.png   # disegna una mappa di controllo
 
@@ -194,9 +194,7 @@ WEST_RIM = [(-240, -420), (-205, -300), (-182, -160), (-168, 20), (-156, 113), (
 
 CACHE = Path(__file__).with_name('.cache')
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / 'index.html'
-MARK_START = '/* @@DATI-GEO-INIZIO@@'
-MARK_END = '/* @@DATI-GEO-FINE@@ */'
+GEO_JSON = ROOT / 'dati' / 'geo.json'   # refactor v2 (passo 3): i dati non stanno più dentro index.html
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Geografia
@@ -3886,7 +3884,7 @@ def smooth_line(pts, k=2):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 5. Scrittura del blocco dati in index.html
+# 5. Scrittura dei dati in dati/geo.json
 # ─────────────────────────────────────────────────────────────────────────────
 CLASS_CODE = {'secondary': 0, 'tertiary': 1, 'residential': 2, 'unclassified': 2, 'living_street': 3,
               'pedestrian': 4, 'footway': 5, 'path': 5, 'steps': 5, 'track': 6, 'unknown': 2}
@@ -4035,25 +4033,23 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
-    lines = ['const GEO = {']
+    # JSON con una chiave per riga (e un elemento per riga nelle liste lunghe), così i diff restano leggibili
+    dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    keys = []
     for k, v in geo.items():
         if k in ('arches', 'places', 'pois', 'areas', 'cliffs', 'walls', 'views', 'bridges', 'steps', 'rails'):
-            lines.append(f'  {k}: [')
-            lines += [f'    {json.dumps(x, ensure_ascii=False, separators=(",", ":"))},' for x in v]
-            lines.append('  ],')
+            keys.append(f'  {dump(k)}: [\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]')
         else:
-            lines.append(f'  {k}: {json.dumps(v, ensure_ascii=False, separators=(",", ":"))},')
-    lines.append('};')
-    return '\n'.join(lines)
+            keys.append(f'  {dump(k)}: {dump(v)}')
+    return '{\n' + ',\n'.join(keys) + '\n}\n'
 
 
-def write_html(block: str):
-    html = HTML.read_text()
-    a = html.index(MARK_START)
-    b = html.index(MARK_END)
-    head = html[:a] + MARK_START + ' generato da tools/genera_dati.py: non modificare a mano */\n'
-    HTML.write_text(head + block + '\n' + html[b:])
-    print(f'  index.html aggiornato ({len(block) / 1024:.0f} KB di dati)')
+def write_geo(text: str):
+    """Scrive dati/geo.json, che index.html carica con fetch() all'avvio (refactor v2, passo 3)."""
+    json.loads(text)                            # deve essere JSON valido: altrimenti non si scrive niente
+    GEO_JSON.parent.mkdir(exist_ok=True)
+    GEO_JSON.write_text(text, encoding='utf-8')
+    print(f'  {GEO_JSON.relative_to(ROOT)} aggiornato ({len(text.encode()) / 1024:.0f} KB di dati)')
 
 
 def preview(path, edges, deco, buildings, city, arches, feats, extra):
@@ -4157,7 +4153,7 @@ def main():
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }
     print('5. Scrittura')
-    write_html(encode(edges, deco, pos, old, city, arches, feats, extra))
+    write_geo(encode(edges, deco, pos, old, city, arches, feats, extra))
     print(f'  fatto in {time.time() - t0:.0f} s')
     if args.anteprima:
         preview(args.anteprima, edges, deco, old, city, arches, feats, extra)

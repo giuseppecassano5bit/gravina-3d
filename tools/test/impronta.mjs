@@ -26,6 +26,8 @@ const { browser, page, logs } = await open({ w: 1280, h: 720 });
 
 // Stili calcolati: subito, in menu, prima che il ciclo cambi l'interfaccia.
 const stili = await page.evaluate(() => {
+  // le transizioni in corso (per esempio «Parti» che si accende) si portano alla fine: contano gli stili di arrivo
+  for (const a of document.getAnimations()) { try { a.finish(); } catch { /* animazione infinita */ } }
   const PROPS = ['display', 'position', 'visibility', 'opacity', 'font-family', 'font-size', 'font-weight', 'line-height', 'color',
     'background-color', 'background-image', 'border-top-width', 'border-top-color', 'border-radius', 'padding-top', 'padding-left',
     'margin-top', 'margin-left', 'z-index', 'transform', 'grid-template-columns', 'flex-direction', 'gap', 'box-shadow'];

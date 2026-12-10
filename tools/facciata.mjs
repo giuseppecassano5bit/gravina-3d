@@ -23,8 +23,8 @@ const S = 50, M = 40;   // pixel per metro, margine delle etichette
 
 async function sagome() {
   const cache = path.join(HERE, '.cache/sagome.json');
-  const html = path.join(HERE, '../index.html');
-  if (fs.existsSync(cache) && fs.statSync(cache).mtimeMs > fs.statSync(html).mtimeMs - 864e5 * 7) return JSON.parse(fs.readFileSync(cache));
+  const geo = path.join(HERE, '../dati/geo.json');   // refactor v2: le sagome vengono da dati/geo.json
+  if (fs.existsSync(cache) && fs.statSync(cache).mtimeMs > fs.statSync(geo).mtimeMs - 864e5 * 7) return JSON.parse(fs.readFileSync(cache));
   const { open } = await import('./test/common.mjs');
   const { browser, page } = await open();
   const out = await page.evaluate(() => window.gravina.GEO.buildings.map((b) => { const r = b[3][0], o = []; for (let k = 0; k < r.length; k += 2) o.push([r[k], r[k + 1]]); return o; }));

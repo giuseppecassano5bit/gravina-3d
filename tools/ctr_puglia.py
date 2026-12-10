@@ -9,23 +9,25 @@ Gli zip si scaricano da sit.puglia.it e NON vanno nel repository (stanno nei Dow
 Per ogni sagoma del centro storico in GEO.buildings (tranne ruderi e Cattedrale) prende i punti di gronda dentro la
 sagoma e i punti al piede dentro o a meno di 1,5 m dal contorno: altezza = gronda (mediana) − piede più alto,
 cioè l'altezza del cornicione sopra il lato alto della strada, come `top = gMax + altezza` in Buildings.
-Scrive in index.html, tra i marcatori @@CTR-INIZIO@@ e @@CTR-FINE@@, la costante CTR_ALTEZZE:
-[e, n, altezza, quota della gronda − 355] (media dei vertici della sagoma a 0,1 m, come Plane.centroid).
+Scrive dati/ctr.json (refactor v2, passo 3; index.html lo carica con fetch() all'avvio): `altezze` (la costante
+CTR_ALTEZZE nel diorama) = [e, n, altezza, quota della gronda − 355] (media dei vertici della sagoma a 0,1 m, come
+Plane.centroid) e `unita` (CTR_UNITA). Legge le sagome da dati/geo.json e le zone da dati/ctr-zone.json (CTR_ZONE).
 
 Uso (solo libreria standard):
     python3 tools/ctr_puglia.py ~/Downloads/454132_ctr.zip ~/Downloads/454143_ctr.zip            # riepilogo
-    python3 tools/ctr_puglia.py ~/Downloads/454132_ctr.zip ~/Downloads/454143_ctr.zip --scrivi   # aggiorna index.html
+    python3 tools/ctr_puglia.py ~/Downloads/454132_ctr.zip ~/Downloads/454143_ctr.zip --scrivi   # aggiorna dati/ctr.json
 """
 import io
+import json
 import math
-import re
 import struct
 import sys
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / 'index.html'
+DATI = ROOT / 'dati'                              # refactor v2 (passo 3): i dati non stanno più dentro index.html
+GEO_JSON, CTR_JSON, ZONE_JSON = DATI / 'geo.json', DATI / 'ctr.json', DATI / 'ctr-zone.json'
 ORIGIN = (40.8174, 16.4134)                       # come in genera_dati.py
 M_LAT = 111132
 M_LON = 111320 * math.cos(math.radians(ORIGIN[0]))
@@ -88,8 +90,8 @@ def ctr_points(zips):
 
 
 # ── sagome del centro storico da GEO.buildings (stesso codice di CODEC in index.html) ─────────────────────
-def geo_buildings(html):
-    s = re.search(r'\n  buildings: "([^"]*)"', html).group(1)
+def geo_buildings():
+    s = json.loads(GEO_JSON.read_text(encoding='utf-8'))['buildings']
     lut = {c: i for i, c in enumerate('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_')}
     i = 0
 
@@ -345,22 +347,19 @@ def simplify(r, eps=0.05):
     return out
 
 
-def zone_unita(html):
-    """I rettangoli di CTR_ZONE in index.html con le case divise (quinto elemento `true`)."""
-    m = re.search(r'const CTR_ZONE = \[(.*?)\n\];', html, re.S)
-    out = []
-    for z in re.finditer(r'\[\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*true\s*\]', m.group(1) if m else ''):
-        out.append(tuple(float(v) for v in z.groups()))
-    return out
+def zone_unita():
+    """I rettangoli di CTR_ZONE (dati/ctr-zone.json) con le case divise (quinto elemento `true`)."""
+    zone = json.loads(ZONE_JSON.read_text(encoding='utf-8'))['zone']
+    return [tuple(float(v) for v in z['zona'][:4]) for z in zone if len(z['zona']) > 4 and z['zona'][4] is True]
 
 
-def unita(html, zips, gronda, piede):
+def unita(zips, gronda, piede):
     """Righe di CTR_UNITA per le sagome nelle zone con le case divise:
     [e, n, [[anello piatto, quota gronda − 355 (null se la CTR non la dà), [cortili piatti]], …], [piede: e, n, q − 355, …]]."""
     dividers = ctr_layer(zips, 'lin', 'dividente edificio civile')
-    zones = zone_unita(html)
+    zones = zone_unita()
     rows = []
-    for kind, h, rings in geo_buildings(html):
+    for kind, h, rings in geo_buildings():
         outer = rings[0]
         ce, cn = centroid(outer)
         if kind in (1, 2, 7) or not any(z[0] < ce < z[2] and z[1] < cn < z[3] for z in zones):
@@ -382,17 +381,42 @@ def unita(html, zips, gronda, piede):
     return rows
 
 
-def fmt_ring(r):
-    return '[' + ','.join(f'{x:.1f},{y:.1f}' for x, y in r) + ']'
+def unita_piatta(row):
+    """Una riga di CTR_UNITA come la legge il diorama: anelli e punti al piede in array piatti a 0,1 m, quote − 355."""
+    e, n, units, foot = row
+    flat = lambda r: [round(v, 1) for x, y in r for v in (x, y)]
+    return [e, n, [[flat(r), g, [flat(h) for h in inner]] for r, g, inner in units],
+            [round(v, 1) for x, y, z in foot for v in (x, y, z - QUOTA0)]]
+
+
+NOTA_CTR = {
+    'generato': 'da tools/ctr_puglia.py: non modificare a mano',
+    'fonte': 'Regione Puglia, SIT Puglia, CTR 1:5000 (2006), fogli 454132 e 454143',
+    'altezze': '[e, n, altezza del cornicione sopra il piede più alto, quota della gronda − 355], per le sagome di '
+               'GEO.buildings del centro storico (CTR_ALTEZZE nel diorama)',
+    'unita': 'le sagome OSM delle zone di CTR_ZONE col quinto elemento true divise nelle case della CTR (linee «dividente '
+             'edificio civile»): [e, n del baricentro, [[anello, quota della gronda − 355 (null: la CTR non la dà), [cortili]], …], '
+             '[punti al piede: e, n, quota − 355, …]] (CTR_UNITA nel diorama)',
+}
+
+
+def scrivi_ctr(rows, urows):
+    """Scrive dati/ctr.json: `altezze` otto righe per riga di testo, `unita` una per riga (diff leggibili)."""
+    dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    alt = ',\n'.join(','.join(dump(list(r)) for r in rows[i:i + 8]) for i in range(0, len(rows), 8))
+    text = ('{\n"_nota": ' + json.dumps(NOTA_CTR, ensure_ascii=False, indent=1) + ',\n'
+            '"altezze": [\n' + alt + '\n],\n"unita": [\n' + ',\n'.join(dump(r) for r in urows) + '\n]\n}\n')
+    json.loads(text)                                      # deve essere JSON valido: altrimenti non si scrive niente
+    CTR_JSON.write_text(text, encoding='utf-8')
+    print(f'{CTR_JSON.relative_to(ROOT)} aggiornato')
 
 
 
 def main():
     zips = [a for a in sys.argv[1:] if a.endswith('.zip')]
-    html = HTML.read_text(encoding='utf-8')
     gronda, piede = ctr_points(zips)
     rows = []
-    for kind, h, rings in geo_buildings(html):
+    for kind, h, rings in geo_buildings():
         outer = rings[0]
         ce, cn = centroid(outer)
         if kind in (2, 7) or not (CENTRO[0] < ce < CENTRO[1] and CENTRO[2] < cn < CENTRO[3]):
@@ -409,31 +433,13 @@ def main():
             continue
         rows.append((round(ce, 1), round(cn, 1), alto, round(g75 - QUOTA0, 1)))
     print(f'{len(gronda)} punti di gronda, {len(piede)} al piede; {len(rows)} sagome del centro storico con l\'altezza CTR')
-    urows = unita(html, zips, gronda, piede)
+    urows = unita(zips, gronda, piede)
     print(f'{len(urows)} sagome divise nelle case della CTR ({sum(len(u) for _, _, u, _ in urows)} case)')
     if '--json' in sys.argv:
         import json
         Path(sys.argv[sys.argv.index('--json') + 1]).write_text(json.dumps(urows))
     if '--scrivi' in sys.argv:
-        body = ',\n'.join(','.join(f'[{e},{n},{a},{q}]' for e, n, a, q in rows[i:i + 8]) for i in range(0, len(rows), 8))
-        block = ('/* @@CTR-INIZIO@@ generato da tools/ctr_puglia.py: non modificare a mano.\n'
-                 ' * Regione Puglia, SIT Puglia, CTR 1:5000 (2006), fogli 454132 e 454143: [e, n, altezza del cornicione sopra\n'
-                 ' * il piede più alto, quota della gronda − 355], per le sagome di GEO.buildings del centro storico. */\n'
-                 f'const CTR_ALTEZZE = [\n{body}\n];')
-        ub = []
-        for e, n, units, foot in urows:
-            us = ','.join(f'[{fmt_ring(r)},{"null" if g is None else g},[{",".join(fmt_ring(h) for h in inner)}]]' for r, g, inner in units)
-            fs = ','.join(f'{x:.1f},{y:.1f},{z - QUOTA0:.1f}' for x, y, z in foot)
-            ub.append(f'[{e},{n},[{us}],[{fs}]]')
-        block += ('\n/* @@CTR-UNITA@@ generato da tools/ctr_puglia.py: le sagome OSM delle zone di CTR_ZONE col quinto elemento `true`\n'
-                  ' * divise nelle case della CTR (linee «dividente edificio civile»): [e, n del baricentro, [[anello, quota della gronda − 355\n'
-                  ' * (null: la CTR non la dà), [cortili]], …], [punti al piede: e, n, quota − 355, …]]. */\n'
-                  'const CTR_UNITA = [\n' + ',\n'.join(ub) + '\n];\n/* @@CTR-FINE@@ */')
-        new, k = re.subn(r'/\* @@CTR-INIZIO@@.*?@@CTR-FINE@@ \*/', lambda m: block, html, flags=re.S)
-        if not k:
-            raise SystemExit('marcatori @@CTR-INIZIO@@/@@CTR-FINE@@ non trovati in index.html')
-        HTML.write_text(new, encoding='utf-8')
-        print('index.html aggiornato')
+        scrivi_ctr(rows, [unita_piatta(r) for r in urows])
 
 
 if __name__ == '__main__':
