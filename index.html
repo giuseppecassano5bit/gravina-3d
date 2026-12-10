@@ -9976,8 +9976,35 @@ const VIE_ARREDO = [
   { via: 'Via Federico Meninni', tipo: 'sospesa', est: [1262, 1335], passo: 40 },                   // 294 e 304 Via F. Meninni
   { via: 'Via Firenze', tipo: 'sospesa', est: [338, 417], passo: 40 },                              // 47 Via A. De Gasperi
   { via: 'Via Firenze', lati: ['sud'], tipo: 'palo', est: [417, 545], passo: 45 },                  // 11 Via Firenze, 94 Via Trieste
-  { via: 'Piazza Giuseppe Pellicciari', lati: ['nord', 'sud'], tipo: 'pastorale', passo: 30 },      // 6 Via S. Vito Vecchio, 21 e 33 P.za Pellicciari
+  { via: 'Piazza Giuseppe Pellicciari', lati: ['nord', 'sud'], tipo: 'pastorale', passo: 30,         // 6 Via S. Vito Vecchio, 21 e 33 P.za Pellicciari
+    escludi: [[104, -135, 24], [118, -147, 13]] },                                                   // sulla piazzetta di Sant'Agostino ci sono quelli veri (PIAZZETTA)
 ];
+
+/**
+ * zona-villa · LA PIAZZETTA davanti a Sant'Agostino (lo slargo senza nome di Piazza G. Pellicciari) dal vero: SV «2 Via S.
+ * Sebastiano» (panoid CVK-ykNjSOiGWsAhzkZ46Q), «18/26 Piazza G. Pellicciari» (87Vpe5MoFgxCUDp40jxGbw, Sbsrx9ZDeRTLi0HdmPz88w),
+ * «Via S. Vito Vecchio» (6rAatdSJiZEj26H43JC5Yg, oilomcUhdv7VGZI3tS9-UQ), tutti ott 2025. Posizioni a terra triangolate da
+ * più pano (±1 m). `suolo`: i due contorni pedonali OSM (piazzetta in lastre grigie, a sud i ciottoli del dehors); `lampioni`
+ * [e, n, direzione del braccio]; `ulivi` i grandi vasi con l'ulivo; `transenne` i paletti di ferro uno dopo l'altro; `tavoli`
+ * [e, n, asse lungo]; `ombrelloni` chiusi; `fioriere` cassette grigie; `gazebo` il dehors chiuso davanti al palazzo giallo
+ * (4 angoli); `pergola` il telaio del caffè davanti al palazzo rosa.
+ * Non modellati: auto, cassonetti, cartelli stradali, insegne. I vasi ai piedi della facciata della chiesa non stanno qui.
+ */
+const PIAZZETTA = {
+  suolo: [
+    { pts: [[77.5, -152.5], [81.5, -155.6], [85.3, -152.2], [114.5, -137.1], [100, -109], [93.6, -109.4], [93.6, -112.1], [88.8, -128]], colori: ['#aca89e', '#a29e95', '#b2ada2'], fascia: null },
+    { pts: [[81, -169.1], [125.7, -147.6], [121.9, -142], [114.5, -137.1], [85.3, -152.2], [81.5, -155.6], [73.9, -167.8]], colori: ['#918c83', '#969187', '#8c877f'], fascia: '#a7a194' },
+  ],
+  lampioni: [[95.3, -113.9, [-0.89, -0.47]], [99.8, -121.1, [-0.89, -0.47]], [104.3, -128.2, [-0.89, -0.47]], [108.8, -135.4, [-0.89, -0.47]],
+    [111.3, -143.6, [-0.46, 0.89]], [108, -147.7, [-0.46, 0.89]], [96.4, -152.4, [-0.46, 0.89]]],
+  ulivi: [[87.4, -142.2], [92.2, -138.7], [102.8, -134]],
+  transenne: [[118.4, -144.2], [116.4, -143.2], [114.8, -141.8], [113.6, -139.9]],
+  tavoli: [[115.9, -149.6, [0.89, 0.46]], [113.1, -148.7, [0.89, 0.46]]],
+  ombrelloni: [[116.4, -147.5], [110.7, -148.4], [94.6, -115], [92.9, -120.5]],
+  fioriere: [[115.4, -147.1, [0.89, 0.46]], [110.2, -149.3, [0.89, 0.46]], [93.9, -117.8, [0.26, 0.97]]],
+  gazebo: [[96.3, -154.2], [90.6, -157], [93.9, -162.2], [99.8, -159.3]],
+  pergola: [[94.4, -114.6], [92.6, -121]],
+};
 const VIE_FACCIATE = [
   [94, -62, '#e8c9bc'], [110, -68, '#e8c9bc'], [110, -78, '#e4bdae'], [104, -78, '#e4bdae'], [89, -102, '#efebe2'],  // 20 Via G. Marconi: rosa, salmone e bianco
   [296, 230.3, '#efece4'],                                                                                           // 29 Via S. Matteo: intonaco bianco
@@ -14949,6 +14976,7 @@ const Details = {
           const sd = (-tn * B[0] + te * B[1]) >= 0 ? 1 : -1;
           for (const x of [scosta, scosta - 0.35]) {                                // se il marciapiede è stretto, un po' più vicino al bordo
             const d = edge.width / 2 + x, e = S[k] - tn * d * sd, n = -S[k + 2] + te * d * sd;
+            if ((riga.escludi ?? []).some(([xe, xn, xr]) => Math.hypot(e - xe, n - xn) < xr)) break;
             if (!dentro(e, n) || vicino(e, n) || !this.free(e, n, gap) || Buildings.occupied(e - tn * 0.5 * sd, n + te * 0.5 * sd)) continue;
             out.push({ e, n, te, tn, se: -tn * sd, sn: te * sd });
             break;
@@ -15045,6 +15073,104 @@ const Details = {
       }
     }
     this.isolaPellicciari();
+    this.piazzettaAgostino();
+  },
+
+  /** zona-villa · la piazzetta davanti a Sant'Agostino (tabella PIAZZETTA): suolo, lampioni, ulivi, transenne e dehors. */
+  piazzettaAgostino() {
+    const C = (h) => new THREE.Color(h), P = PIAZZETTA, ferro = C('#34383a'), pietra = C('#bdb6a6'), legno = C('#9a7a52'), tela = C('#ece7dc');
+    const alto = (e, n) => Terrain.heightAt(e, n);
+    // il suolo: lastre da 1,5 m orientate come la strada, un filo sopra il selciato, mai sulla carreggiata né nelle case
+    const [ue, un] = [0.89, 0.46], lato = 1.5, v = (u, w) => [u * ue - w * un, u * un + w * ue];
+    for (const { pts, colori, fascia } of P.suolo) {
+      const U = pts.map(([e, n]) => e * ue + n * un), W = pts.map(([e, n]) => -e * un + n * ue);
+      for (let i = Math.floor(Math.min(...U) / lato); i * lato < Math.max(...U); i++) {
+        for (let j = Math.floor(Math.min(...W) / lato); j * lato < Math.max(...W); j++) {
+          const q = [v(i * lato, j * lato), v((i + 1) * lato, j * lato), v((i + 1) * lato, (j + 1) * lato), v(i * lato, (j + 1) * lato)];
+          const [ce, cn] = v((i + 0.5) * lato, (j + 0.5) * lato);
+          if (!Plane.contains(pts, ce, cn) || Buildings.occupied(ce, cn) || q.some(([e, n]) => Terrain.conformer.clearance(e, n) < 0.05)) continue;
+          const riga = fascia && (((j % 4) + 4) % 4 === 0), jit = hash2(i, j);
+          const c = riga ? C(fascia) : C(colori[Math.floor(jit * colori.length) % colori.length]);
+          this.near([ce, cn]).quad(...q.map(([e, n]) => [e, alto(e, n) + 0.06, -n]), c, null, [0, 1, 0]);
+        }
+      }
+    }
+    // lampioni di ferro scuro col braccio curvo e la campana
+    const H = 5.6, R = 0.45;
+    for (const [e, n, dir] of P.lampioni) {
+      if (!this.free(e, n, 0.3)) continue;
+      const f = wallFrame(this.near([e, n]), [e, n], dir), y = alto(e, n);
+      f.add(new THREE.CylinderGeometry(0.17, 0.23, 0.22, 7), ferro, 0, y + 0.11, 0);
+      f.add(new THREE.CylinderGeometry(0.09, 0.14, 0.9, 6), ferro, 0, y + 0.66, 0);
+      f.add(new THREE.CylinderGeometry(0.055, 0.075, H - 1.1, 5), ferro, 0, y + 1.1 + (H - 1.1) / 2, 0);
+      f.add(new THREE.TorusGeometry(R, 0.035, 4, 8, Math.PI).rotateY(-Math.PI / 2), ferro, 0, y + H, R);
+      f.add(new THREE.ConeGeometry(0.27, 0.24, 7), ferro, 0, y + H - 0.12, R * 2);
+      this.lanterns.push({ e: e + dir[0] * R * 2, n: n + dir[1] * R * 2, y: y + H - 0.42, ne: -dir[0], nn: -dir[1] });
+    }
+    // grandi vasi grigio scuro con l'ulivo e il verde al piede
+    const vaso = C('#45474a'), tronco = C('#6e5c44'), chiaro = C('#8a9a70'), scuro = C('#6c7c58'), basso = C('#55703c');
+    for (const [e, n] of P.ulivi) {
+      if (!this.free(e, n, 0.8)) continue;
+      const tb = this.near([e, n]), y = alto(e, n), add = (g, c, x, h, z) => tb.addGeometry(g.translate(e + x, y + h, -n + z), c);
+      add(new THREE.CylinderGeometry(0.78, 0.54, 0.9, 9), vaso, 0, 0.45, 0);
+      add(new THREE.CylinderGeometry(0.07, 0.11, 1.0, 5), tronco, 0, 1.35, 0);
+      add(new THREE.IcosahedronGeometry(0.75, 0), chiaro, 0, 2.35, 0);
+      add(new THREE.IcosahedronGeometry(0.52, 0), scuro, 0.45, 1.95, 0.14);
+      add(new THREE.IcosahedronGeometry(0.5, 0), scuro, -0.42, 2.05, -0.2);
+      for (const [x, z] of [[0.38, 0.3], [-0.42, 0.18], [0.05, -0.45]]) add(new THREE.IcosahedronGeometry(0.3, 0), basso, x, 1.0, z);
+    }
+    // transenne: pannelli pieni grigio scuro fra paletti col pomello
+    const T = P.transenne.filter(([e, n]) => this.free(e, n, 0.3));
+    T.forEach(([e, n], k) => {
+      const tb = this.near([e, n]), y = alto(e, n);
+      tb.addGeometry(new THREE.CylinderGeometry(0.05, 0.06, 1.08, 6).translate(e, y + 0.54, -n), ferro);
+      tb.addGeometry(new THREE.IcosahedronGeometry(0.085, 0).translate(e, y + 1.14, -n), ferro);
+      if (!k) return;
+      const [a, b] = T[k - 1], L = Math.hypot(e - a, n - b);
+      tb.addGeometry(new THREE.BoxGeometry(L - 0.14, 0.74, 0.05).rotateY(Math.atan2(n - b, e - a)).translate((a + e) / 2, (alto(a, b) + y) / 2 + 0.6, -(b + n) / 2), C('#4b4f55'));
+    });
+    // tavoli di legno con le due panche
+    for (const [e, n, [te, tn]] of P.tavoli) {
+      if (!this.free(e, n, 0.8)) continue;
+      const f = wallFrame(this.near([e, n]), [e, n], [-tn, te]), y = alto(e, n);
+      f.box(1.9, 0.07, 0.8, legno, 0, y + 0.72, 0);
+      for (const z of [-0.68, 0.68]) f.box(1.9, 0.06, 0.28, legno, 0, y + 0.42, z);
+      for (const x of [-0.75, 0.75]) { f.box(0.07, 0.72, 0.5, ferro, x, y, 0); for (const z of [-0.68, 0.68]) f.box(0.07, 0.42, 0.22, ferro, x, y, z); }
+    }
+    // ombrelloni chiusi
+    for (const [e, n] of P.ombrelloni) {
+      if (!this.free(e, n, 0.5)) continue;
+      const tb = this.near([e, n]), y = alto(e, n), add = (g, c, h) => tb.addGeometry(g.translate(e, y + h, -n), c);
+      add(new THREE.BoxGeometry(0.45, 0.12, 0.45), pietra, 0.06);
+      add(new THREE.CylinderGeometry(0.035, 0.035, 2.7, 5), ferro, 1.35);
+      add(new THREE.CylinderGeometry(0.09, 0.22, 1.35, 6), tela, 1.8);
+      add(new THREE.ConeGeometry(0.09, 0.3, 6), tela, 2.62);
+    }
+    // cassette grigie con le piante
+    for (const [e, n, [te, tn]] of P.fioriere) {
+      if (!this.free(e, n, 0.5)) continue;
+      const tb = this.near([e, n]), y = alto(e, n);
+      tb.addGeometry(new THREE.BoxGeometry(1.2, 0.45, 0.45).rotateY(Math.atan2(tn, te)).translate(e, y + 0.23, -n), C('#6d7074'));
+      for (const s of [-0.35, 0.05, 0.42]) tb.addGeometry(new THREE.IcosahedronGeometry(0.26, 0).translate(e + te * s, y + 0.6, -(n + tn * s)), basso);
+    }
+    // il dehors chiuso: pilastrini neri, vetri bassi e copertura di tela bianca con la mantovana
+    const G = P.gazebo, gy = Math.max(...G.map(([e, n]) => alto(e, n)));
+    if (G.every(([e, n]) => this.free(e, n, 0.4))) {
+      G.forEach(([a, b], k) => {
+        const [c, d] = G[(k + 1) % 4], L = Math.hypot(c - a, d - b), rot = Math.atan2(d - b, c - a), tb = this.near([a, b]);
+        const lungo = (w, h, spess, color, yy) => tb.addGeometry(new THREE.BoxGeometry(w, h, spess).rotateY(rot).translate((a + c) / 2, gy + yy, -(b + d) / 2), color);
+        for (const t of [0, 0.5]) tb.addGeometry(new THREE.BoxGeometry(0.09, 2.6, 0.09).translate(a + (c - a) * t, gy + 1.3, -(b + (d - b) * t)), ferro);
+        lungo(L, 0.95, 0.04, C('#56606a'), 0.55);
+        lungo(L, 0.07, 0.07, ferro, 1.07);
+        lungo(L + 0.3, 0.38, 0.08, tela, 2.5);
+      });
+      const q = G.map(([e, n]) => [e, gy + 2.69, -n]), m = [(q[0][0] + q[2][0]) / 2, gy + 3.2, (q[0][2] + q[2][2]) / 2], tb = this.near(G[0]);
+      for (let k = 0; k < 4; k++) tb.quad(q[(k + 1) % 4], q[k], m, m, tela, null, [0, 1, 0]);
+    }
+    // il telaio nero della pergola davanti al caffè del palazzo rosa
+    const [A, B] = P.pergola, py = alto(...A);
+    for (const [e, n] of P.pergola) if (this.free(e, n, 0.3)) this.near([e, n]).addGeometry(new THREE.BoxGeometry(0.1, 2.9, 0.1).translate(e, py + 1.45, -n), ferro);
+    this.near(A).addGeometry(new THREE.BoxGeometry(Math.hypot(B[0] - A[0], B[1] - A[1]), 0.12, 0.1).rotateY(Math.atan2(B[1] - A[1], B[0] - A[0])).translate((A[0] + B[0]) / 2, py + 2.9, -(A[1] + B[1]) / 2), ferro);
   },
 
   /**
