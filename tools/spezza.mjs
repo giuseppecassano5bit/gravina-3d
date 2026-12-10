@@ -416,7 +416,18 @@ if (PROVA) process.exit(0);
 const generati = new Set([...FILE.map(([, f]) => f), ...LUOGHI.map(([f]) => f), TUTTI, MAIN]);
 for (const f of generati) { const p = path.join(ROOT, 'src', f); if (!out.has(f) && fs.existsSync(p)) fs.rmSync(p); }
 for (const [f, t] of out) { const p = path.join(ROOT, 'src', f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); }
-const nuovo = `${html.slice(0, m0)}<script type="module" src="./src/main.js"></script>${html.slice(m1 + CHIUDI.length)}`;
+// il riquadro in testa alla pagina non dice più «un unico file» (passo 8)
+const RIQUADRO = [
+  "  ║  Pagina del diorama. Il codice è in src/ (moduli ES nativi, Three.js   ║",
+  "  ║  da CDN), i dati in dati/ (JSON caricati all'avvio): nessuna build.    ║",
+  "  ║  Geometria procedurale su dati reali (vie, edifici, torrente)          ║",
+  "  ║  da © OpenStreetMap contributors (ODbL) via Overture Maps.             ║",
+  "  ║  Quote: Copernicus WorldDEM-30 © DLR e.V., © Airbus DS (Copernicus).   ║",
+  "  ║  Nessun modello né texture: low-poly, flatShading, tutto procedurale.  ║",
+  "  ║  Documento di progetto: docs/DESIGN.md (architettura: sezione 1b)      ║"
+].join('\n');
+const nuovo = `${html.slice(0, m0)}<script type="module" src="./src/main.js"></script>${html.slice(m1 + CHIUDI.length)}`
+  .replace(/^ *║ *Un unico file:[^\n]*\n(?:[^\n]*\n)*? *║ *Documento di progetto:[^\n]*$/m, RIQUADRO);
 fs.writeFileSync(path.join(ROOT, 'index.html'), nuovo);
 // passo 7: versioni dei dati e precaricamento, come dopo ogni modifica
 const { stato } = await import('./precarica.mjs');

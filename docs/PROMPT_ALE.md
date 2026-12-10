@@ -21,14 +21,15 @@ Lavori sul progetto open source «Gravina 3D» (diorama 3D del centro storico di
    Giuseppe). Ogni casa deve avere i suoi dettagli veri, mai a caso e mai muri ciechi: colore dell'intonaco, piani,
    finestre, balconi, portali, piano terra com'è. Due fonti sempre: Google Earth 3D (forme, tetti, quote) e Street View nel
    Chrome vero (le facciate; annota la data del panorama). Metodo e strumenti: la skill rileva-facciata e tools/facciata.mjs
-   (raddrizza → misura → aggiungi una riga a PROSPETTI in index.html). Dove non riesci a verificare un dettaglio scrivilo
+   (raddrizza → misura → `node tools/facciata.mjs aggiungi`, che aggiunge la riga a dati/prospetti.json). Dove non riesci a verificare un dettaglio scrivilo
    nella riga come «non verificato»: non inventare.
 
 3. REGOLE TASSATIVE
    - Lavora SOLO sul tuo ramo ale-<zona>. Mai su main o lavoro-mappa, mai force-push, mai cancellare rami altrui.
-   - Non modificare a mano la costante GEO in index.html (è generata). Non inventare vie. Tutto resta in un solo
-     index.html, low-poly, flat-shaded, procedurale; nessun modello, texture o dato caricato a runtime.
-   - Aggiungi le tue righe di PROSPETTI in un blocco a parte, con un commento «// Ale: <zona>», in fondo alla tabella.
+   - Non modificare a mano dati/geo.json (è generato). Non inventare vie. Il diorama è index.html + moduli ES in src/ +
+     dati in dati/ (niente build), low-poly, flat-shaded, procedurale; nessun modello o texture.
+   - Aggiungi le tue righe con `node tools/facciata.mjs aggiungi` (vanno in fondo a dati/prospetti.json), con «Ale: <zona>»
+     nella prima riga di commento in testa al file della riga (diventa il campo `nota`).
    - Prima di ogni push, dalla cartella tools/test: npm run simula (0 problemi, 0 case, 0 dettagli sulla strada) e
      npm run interazioni (tutte ✓, non fermarti alle ultime righe). Poi guarda gli screenshot dei tuoi fronti
      (node vista.mjs nome e n t+Y e2 n2 t+Y2 …) e confrontali con Street View: se un fronte non corrisponde, correggilo.

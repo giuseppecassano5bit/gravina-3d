@@ -1,4 +1,35 @@
-**Refactor v2, da fare a fase 1 chiusa (10/12/2026)**: rifare la `.venv` di Python (i suoi collegamenti puntano a un python3.15 che non c'è più); fino ad allora gli script della pipeline girano col Python 3.14 di sistema e `PYTHONPATH=.venv/lib/python3.14/site-packages`. Le due altezze CTR che `ctr_puglia.py --scrivi` cambierebbe (e 5.5 n -35.3: 5.6 → 7.5 m; e 0.8 n -30.9: 7.2 → 10.9 m) restano come sono: durante il refactor non si cambiano dati.
+**Refactor v2, fase 1 chiusa sul branch `refactor/v2-moduli` (10/12/2026, da unire su `main` con l'approvazione del committente)**:
+il file unico è diventato `index.html` (solo la pagina) più 52 moduli ES in `src/` e 5 file di dati in `dati/`, senza build
+(`docs/DESIGN.md`, sezione 1b). Il mondo è identico a prima (`npm run impronta`: rete, geometrie, materiali, stili e pixel
+uguali dopo ogni passo); `simula`, `interazioni` e `pages` verdi, prestazioni come prima. Facciate in `dati/prospetti.json`
+con le fonti nel campo `nota` (`node tools/facciata.mjs aggiungi` controlla campi e doppioni); `Details` diviso per luogo in
+`src/details/`; versioni `?v=` dei dati e precaricamento scritti da `tools/precarica.mjs`; chi tocca cosa in `AGENTS.md`.
+Da fare ora che la fase 1 è chiusa:
+- rifare la `.venv` di Python (i suoi collegamenti puntano a un python3.15 che non c'è più); fino ad allora gli script della
+  pipeline girano col Python 3.14 di sistema e `PYTHONPATH=.venv/lib/python3.14/site-packages`;
+- le due altezze CTR che `ctr_puglia.py --scrivi` cambierebbe (e 5.5 n -35.3: 5.6 → 7.5 m; e 0.8 n -30.9: 7.2 → 10.9 m)
+  sono rimaste come prima, perché durante il refactor non si cambiano dati: da decidere col committente;
+- i branch rimasti sul vecchio file unico (`zona-finia`, `antigravity-museo-est`, `prova-antigravity`) per ora non si
+  toccano; se il committente vorrà riprenderli: applicare le loro modifiche al monolite `2f95111` e rilanciare
+  `node tools/spezza.mjs --da quel-file`, oppure riportarle a mano nei moduli; le righe nuove di `PROSPETTI` vanno in
+  `dati/prospetti.json` con `facciata.mjs aggiungi`.
+
+**Roadmap del refactor v2 dopo la fase 1 (promemoria del committente, 10/12/2026)**: ogni fase si apre col suo piano e
+aspetta l'approvazione esplicita del committente.
+- **Fase 2: viste rapide.** Un comando in `tools/test` (`npm run snap -- --place <id>`) che fa da solo gli screenshot da
+  più punti di vista di un singolo monumento o di una facciata, per confrontarli con Street View e le foto senza guidare
+  il diorama a mano (base già pronta: `window.gravina.goTo`/`placeAt`, `vista.mjs`, `zenit.mjs`, `confronto.mjs`).
+- **Fase 3: facciate e materia.**
+  - aggiornare la skill `rileva-facciata` per lavorare **in blocco** da screenshot ampi (più fronti per scatto, una via per volta);
+  - modelli `.glb` compressi con Draco **solo per i landmark principali** (10–15: Cattedrale, Ponte Acquedotto, chiese
+    maggiori…), il resto procedurale;
+  - resa materica procedurale (texture disegnate su canvas, PMREM, nebbia);
+  - campi facoltativi nei JSON per correggere altezza e quota d'appoggio dei singoli edifici sui pendii (`offset_y` e
+    correzioni locali), senza toccare la pipeline.
+- **Fase 4: mappa a riquadri caricati a pezzi.**
+  - caricamento dinamico a riquadri (tiling dei dati, non solo della scena) e LOD lontano pensato per il volo libero del
+    V-22 Osprey;
+  - fusione di un DTM più fine sul centro storico e sul canyon.
 
 **Pubblicato su `main` il 10/12/2026**: oltre al giro qui sotto, il palazzo bianco della farmacia (Piazza Pellicciari), i civici 34 e 38 di Via Fighera e il lato ovest di Via Marconi verso nord (fino al palazzetto con le mensole). I tre subagenti si sono fermati per il limite d'uso: **restano** le loro code (lato sud ocra di Pellicciari e pareti del chiostro; resto di Via Fighera e Santa Cecilia; Via Marconi, Libertà, Meucci, Borgo). Gli archi acuti del palazzetto non sono modellati.
 

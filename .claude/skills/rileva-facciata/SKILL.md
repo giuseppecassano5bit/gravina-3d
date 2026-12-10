@@ -4,7 +4,8 @@ description: Rileva una facciata di Gravina e la aggiunge a dati/prospetti.json 
 ---
 Regole: solo ciò che si vede; il piano terra com'è; niente muri ciechi per comodità; ciò che non si vede è «non verificato».
 Le righe stanno in `dati/prospetti.json` (campi spiegati in `_nota` in testa al file): le nuove si aggiungono con `aggiungi`,
-che rimette in ordine anche l'impaginazione; una correzione puntuale si può fare a mano nel JSON.
+che rimette in ordine anche l'impaginazione; una correzione puntuale si può fare a mano nel JSON, poi `node tools/precarica.mjs` (nuova versione `?v=` dei dati, altrimenti
+GitHub Pages può servire per qualche minuto le facciate vecchie; `aggiungi` lo fa da sé).
 
 1. Lati: `node tools/facciata.mjs lati E N` (punto sulla via) → a e b di ogni fronte vicino.
 2. Street View nel Chrome vero, **di fronte** al muro:

@@ -43,8 +43,13 @@ veri. Lancia una prova alla volta, non in parallelo.
 
 ## 4. Vedere il diorama sul PC (e sul telefono di casa)
 
+Dal refactor v2 (dicembre 2026) il diorama è fatto di moduli JavaScript (`src/`) e file di dati (`dati/`): il browser li
+carica solo da un server, non con il doppio clic su `index.html` (da `file://` la pagina dice come avviarlo).
+
 ```bash
-npx serve .
+npx serve .                         # dalla cartella del progetto
+cd tools/test && npm run serve      # oppure il server del progetto, senza scaricare niente
+npm run serve -- --base /gravina-3d/   # come su GitHub Pages: http://localhost:3000/gravina-3d/
 ```
 
 Apri l'indirizzo che compare (di solito http://localhost:3000). Per provarlo sul telefono
@@ -68,7 +73,9 @@ py -m venv .venv
 .venv\Scripts\python tools\genera_dati.py --anteprima tools\anteprima.png
 ```
 
-Con la stessa release di Overture (`RELEASE` nello script) i dati escono identici.
+Con la stessa release di Overture (`RELEASE` nello script) i dati escono identici. Lo script scrive `dati/geo.json` e chiama
+`node tools/precarica.mjs`, che aggiorna la versione dei dati (`?v=`) in `src/dati.js` e il precaricamento in `index.html`:
+servono perché GitHub Pages tiene i file in cache per qualche minuto.
 
 ## 6. Lavorare con Claude Code
 
@@ -87,7 +94,8 @@ Il sito pubblico è GitHub Pages dal branch `main`:
 **https://giuseppecassano5bit.github.io/gravina-3d/**
 
 - Ogni push su `main` aggiorna il sito in 1–2 minuti.
-- Il flusso consigliato: branch → commit → prove verdi → pull request → unione su `main`.
+- Il flusso consigliato: branch → commit → prove verdi (`npm run simula`, `npm run interazioni`, `npm run pages`) →
+  pull request → unione su `main`.
   Con GitHub CLI: `gh pr create --base main` e poi `gh pr merge --merge`.
 - **Attivazione di GitHub Pages (una volta sola, se il sito non risponde):** su GitHub apri il
   repository → **Settings** → **Pages** → in *Build and deployment* scegli **Deploy from a

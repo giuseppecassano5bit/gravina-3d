@@ -13,7 +13,7 @@ Biblioteca Finia (at [106,-24]), fianco nord del palazzo rosso. Chiedi al commit
 della prima casa da sistemare, se non è chiaro quale sia.
 
 **Fuori programma (rimandato, non toccare):** la scalinata e la discesa tra Via Marconi e la Calata Grotte San Michele
-(`ScalinataMarconi` in `index.html`) sono una prima versione che al committente non piace; si rifanno in futuro con
+(`ScalinataMarconi` in `src/terreno.js`) sono una prima versione che al committente non piace; si rifanno in futuro con
 Street View ed Earth, e con le case intorno. Via Marconi deve restare piana.
 
 Controlli: `npm run simula` (0/0/0), `npm run interazioni`, `node prestazioni.mjs dopo`; guarda gli screenshot;

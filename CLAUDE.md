@@ -26,30 +26,49 @@ I prompt delle chat e le foto di riferimento stanno in `riferimenti/`, nella car
 
 ## Dove sono le cose
 
+Dal refactor v2 (fase 1, dicembre 2026) il diorama non è più un file unico: `index.html` è solo la pagina, il codice sta in
+moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna build: GitHub Pages serve i file così come sono.
+
 | File | Contenuto |
 |---|---|
-| `index.html` | tutto il diorama: CSS, HTML e JS in sezioni numerate 0–13 |
-| `index.html`, sezione 3 | la costante `GEO` è **generata**: non modificarla a mano. Il diorama è fatto di tre zolle (città, P.I.P., Bosco) in `GEO.meta.zolle` |
-| `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote Copernicus → `GEO` dentro `index.html`) |
-| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `foto`, `prestazioni` (GPU vera: triangoli, draw call, tempi; dal blocco M3 anche la vista «mongolfiera», il punto più pesante del giro), `difetti` (vie sotto il terreno o sospese, dischi, decorative sovrapposte), più `vista`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
+| `index.html` | la pagina: meta SEO/OG, JSON-LD, HTML dell'interfaccia, import map di Three.js, precaricamento (generato), `<script type="module" src="./src/main.js">` |
+| `src/stile.css` | tutto il CSS |
+| `src/main.js` | avvio e ciclo principale (vecchia sezione 13); importa tutti gli altri moduli |
+| `src/config.js`, `util.js`, `geo.js`, `dati.js` | configurazione (0), utilità (1), geografia (2), caricamento dei dati e dati curati (3: `Dati`, `DATA`, `LANDMARKS`, `START`) |
+| `src/terreno.js`, `rete.js`, `mondo.js`, `edifici.js`, `paesaggio.js`, `riquadri.js`, `bosco.js` | il mondo (sezioni 4, 5, 6, 6b, 6c, 6e, 6f) |
+| `src/details/` | i luoghi (6d): `index.js` è il nucleo di `Details` (build, prospetti, attrezzi comuni, tabelle condivise), un file per luogo (`chiese.js`, `villa.js`, `meninni.js`, `villette.js`…), `tutti.js` unisce i metodi dei luoghi a `Details` |
+| `src/mezzi/` | mezzi, mongolfiera, Osprey, figurina, conducente e volo (7, 8) |
+| `src/camera.js`, `scena.js` | camera (9); scena, luci, cielo e qualità adattiva (12) |
+| `src/ui/` | minimappa, mappa della pausa, interfaccia e testi in due lingue (10, 11, `I18N`) |
+| `src/audio/` | radio, suoni del bosco, bruciatore e Osprey, passi, motori (11b–11e) |
+| `dati/geo.json` | `GEO`, **generato** da `tools/genera_dati.py`: non modificarlo a mano. Il diorama è fatto di tre zolle (città, P.I.P., Bosco) in `GEO.meta.zolle` |
+| `dati/ctr.json`, `earth-tetti.json` | altezze CTR e colori dei tetti, generati da `tools/ctr_puglia.py` e `tools/earth_tetti.py` |
+| `dati/ctr-zone.json` | zone dove vale l'altezza CTR, curate a mano |
+| `dati/prospetti.json` | le facciate rilevate su Street View (`PROSPETTI`), una riga per fronte con `fonte` e `nota`: si aggiungono con la skill `rileva-facciata` |
+| `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote Copernicus → `dati/geo.json`) |
+| `tools/precarica.mjs` | versioni `?v=` dei dati e precaricamento in `index.html`: da rilanciare dopo ogni cambio di dati o di import (gli strumenti che scrivono `dati/` lo fanno da sé) |
+| `tools/spezza.mjs` | lo script che ha diviso il vecchio monolite (rieseguibile su un monolite rimasto indietro, `--da FILE`) |
+| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi), `difetti`, più `vista`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
 | `og-image.jpg`, `sitemap.xml` | anteprima per i social (1200×630) e mappa del sito per Google: file separati, il diorama non li usa |
 | `docs/DESIGN.md` | documento di progetto aggiornato, con le decisioni aperte |
 | `docs/DA_FARE.md` | **resoconto di cosa resta da fare**: leggilo a inizio lavoro |
 | `docs/LAVORARE_IN_LOCALE.md` | installazione sul PC e flusso di lavoro |
 | `README.md` | panoramica, comandi, dati, licenze e **fonti** delle schede |
 
+I commenti nel codice citano ancora le «sezioni» (6d, 11e…): sono le vecchie sezioni del file unico, e ogni modulo dice in
+testa da quale sezione viene.
+
 ## Vincoli non negoziabili
 
 Il testo completo, con le eccezioni approvate, è in `docs/VINCOLI.md`: **vale tutto**. Prima di toccare vie, percorsi a piedi,
 mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che riguarda ciò che cambi. Sempre validi:
 
-> **Branch `refactor/v2-moduli` (decisione del committente del 10/12/2026)**: qui il file unico è superato. Il diorama
-> diventa moduli ES nativi (`src/`) più dati in `dati/` caricati con `fetch()`, senza build, serviti da GitHub Pages così
-> come sono; in locale si apre da un server (`npm run serve` in `tools/test`). Dettagli in `docs/VINCOLI.md`. Il resto dei
-> vincoli vale invariato; questo file si riscrive alla fine della fase 1 del refactor.
-
-- Un unico file `index.html` (Three.js da CDN), low-poly, `flatShading`, tutto procedurale; nessun modello, texture o dato caricato a runtime. *(Su `refactor/v2-moduli`: vedi la nota sopra.)*
-- Solo vie reali; non inventarne. `GEO` non si modifica a mano.
+- **Moduli ES nativi + dati in JSON, senza build** (decisione del committente del 10/12/2026): `index.html` più `src/` e
+  `dati/`, serviti così come sono da GitHub Pages; Three.js da CDN con l'import map; percorsi sempre relativi (il sito sta
+  sotto `/gravina-3d/`); in locale si apre da un server, non da `file://`. Low-poly, `flatShading`, tutto procedurale; i soli
+  file caricati a runtime sono i nostri JSON di dati (niente modelli, texture o servizi esterni; i `.glb` dei landmark sono
+  una decisione della fase 3, non ancora presa).
+- Solo vie reali; non inventarne. `dati/geo.json` non si modifica a mano.
 - Niente sulla carreggiata: `npm run simula` verde (0 problemi, 0 case, 0 dettagli sulla strada); giro senza vicoli ciechi.
 - **Ogni casa coi suoi dettagli veri** (Earth 3D + Street View o foto del committente): colore, piani, finestre, balconi,
   piano terra com'è; niente a caso, niente muri ciechi per comodità; fonte annotata, altrimenti «non verificato».
@@ -69,19 +88,25 @@ npm run simula                   # un'ora di guida simulata + controlli sulla ca
 npm run interazioni              # come un visitatore: partenza, pausa, teletrasporto, cambio mezzo
 npm run foto                     # screenshot in tools/test/shots/ (poi: node foto.mjs mobile / orizzontale)
 node prestazioni.mjs dopo        # triangoli, draw call, tempi e memoria con la GPU vera (PC e telefono)
-node difetti.mjs                 # difetti delle vie nei riquadri (GRAVINA_HTML=copia.html per un'altra versione)
+npm run pages                    # come su GitHub Pages: sotto /gravina-3d/, file 200, precaricamento, versioni dei dati
+npm run impronta -- base         # prima di un cambio di struttura; poi `npm run impronta -- dopo`: il mondo deve restare IDENTICO
+node difetti.mjs                 # difetti delle vie nei riquadri (GRAVINA_ROOT=cartella per un'altra copia del sito)
 
-# vedere il diorama
-npx serve .                      # dalla radice del progetto, poi apri l'indirizzo che stampa
+# vedere il diorama (da file:// non parte: moduli e dati vogliono un server)
+npm run serve                    # in tools/test: http://localhost:3000/ (con -- --base /gravina-3d/ come su Pages)
+npx serve .                      # in alternativa, dalla radice del progetto
 
-# rigenerare i dati (serve Internet; di solito non serve)
+# dopo aver cambiato a mano dati/*.json o gli import di src/
+node tools/precarica.mjs         # versioni ?v= dei dati e modulepreload in index.html
+
+# rigenerare i dati (serve Internet; di solito non serve); scrivono dati/*.json e chiamano tools/precarica.mjs
 python -m venv .venv
 # macOS/Linux: .venv/bin/pip …   ·   Windows: .venv\Scripts\pip …
 .venv/bin/pip install -r tools/requirements.txt
 .venv/bin/python tools/genera_dati.py --anteprima tools/anteprima.png
 ```
 
-Debug nel browser: `index.html?debug` espone `window.gravina` (`advance`, `placeAt`,
+Debug nel browser: `?debug` in fondo all'indirizzo (per esempio `http://localhost:3000/?debug`) espone `window.gravina` (`advance`, `placeAt`,
 `useVehicle`, `pause`, `resume`, `goTo`, `rig`, `driver`, `Radio`, `CONFIG`, `Buildings`, `Details`,
 `Scenery`…). A piedi: `driver.onFoot`, `driver.car` (dove aspetta il mezzo); camera libera:
 `rig.drag(dx, dy)`, `rig.zoom(f)`, `rig.follow()`.
@@ -90,7 +115,10 @@ Guarda sempre gli screenshot prima di dire che una modifica è finita.
 ## Come si lavora
 
 - Lavora su un branch (`git switch -c nome-breve`), commit piccoli con messaggi in italiano.
-- Prima di unire su `main`: `npm run simula` e `npm run interazioni` verdi, screenshot guardati.
+- Un modulo usa un nome di un altro solo importandolo: aggiungi l'`import` in testa (e l'`export` in fondo al file che lo
+  dichiara); dopo un nuovo import o un nuovo file in `src/` lancia `node tools/precarica.mjs`. Codice che gira mentre il modulo
+  si carica (fuori dalle funzioni) può usare solo moduli già valutati: meglio tenerlo dentro `init()` o `build()`.
+- Prima di unire su `main`: `npm run simula`, `npm run interazioni` e `npm run pages` verdi, screenshot guardati.
 - Il sito pubblico è **GitHub Pages dal branch `main`**:
   https://giuseppecassano5bit.github.io/gravina-3d/ (si aggiorna da solo dopo ogni push su main).
 - Quando l'utente approva una fase: pull request verso `main` e unione (con `gh pr create` e
