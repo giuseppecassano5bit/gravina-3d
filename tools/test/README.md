@@ -10,6 +10,14 @@ node foto.mjs mobile        # le stesse scene su un telefono in verticale
 node foto.mjs orizzontale   # e in orizzontale
 ```
 
+Per vedere il diorama nel browser (dal refactor v2 non si apre più col doppio clic: moduli e dati non si caricano da
+`file://`) c'è un server locale senza dipendenze:
+
+```bash
+npm run serve                          # http://localhost:3000/
+npm run serve -- --base /gravina-3d/   # lo stesso percorso di GitHub Pages: http://localhost:3000/gravina-3d/
+```
+
 L'immagine di anteprima per i social e i motori di ricerca (`og-image.jpg` nella radice,
 1200×630, al massimo 150 KB) si rigenera con:
 
