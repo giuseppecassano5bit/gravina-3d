@@ -1,0 +1,150 @@
+// Sezione 6c del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
+import * as THREE from 'three';
+import { CONFIG, PALETTE } from './config.js';
+import { Plane, TAU, fbm, hash2, lerp, rng } from './util.js';
+import { COVER, DATA, GEO, PRATO_STELLA } from './dati.js';
+import { Ravine, Relief, Terrain } from './terreno.js';
+import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
+import { Buildings } from './edifici.js';
+import { Botromagno, Tiles } from './riquadri.js';
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 6c. DETTAGLI DEL PAESAGGIO: grotte nel tufo, alberi e ulivi
+ * ═══════════════════════════════════════════════════════════════════════ */
+const Scenery = {
+  /** Bocche di grotta ad arco sulle pareti del canyon, lato città, e le Sette Camere di fronte. */
+  caves(spots) {
+    const shape = new THREE.Shape();
+    shape.moveTo(-1, 0); shape.lineTo(1, 0); shape.lineTo(1, 1.2);
+    shape.absarc(0, 1.2, 1, 0, Math.PI, false);
+    shape.lineTo(-1, 0);
+    const geo = new THREE.ShapeGeometry(shape, 4);
+    const picks = [], sette = [];
+    const r = rng(314);
+    for (const s of spots) {
+      if (!s.sette) { if (r() < 0.12 && picks.length < 220) picks.push(s); continue; }
+      // Sette Camere: una fila fitta di grotte sulla parete di fronte (foto su Wikimedia Commons)
+      if (sette.length < 36 && !sette.some((q) => Math.hypot(q.e - s.e, q.n - s.n, q.y - s.y) < 3.6)) sette.push(s);
+    }
+    picks.push(...sette);
+    this.setteCount = sette.length;
+    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: PALETTE.cave, roughness: 1, flatShading: true }), Math.max(1, picks.length));
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+    picks.forEach((s, i) => {
+      const k = 0.9 + r() * 1.4;
+      q.setFromAxisAngle(up, Math.atan2(s.nx, s.nz));
+      m.compose(p.set(s.e + s.nx * 0.6, s.y - 1.2, -s.n + s.nz * 0.6), q, sc.set(k, k, 1));
+      mesh.setMatrixAt(i, m);
+    });
+    mesh.count = picks.length;
+    return mesh;
+  },
+
+  /**
+   * ABITAZIONI RUPESTRI dei rioni Piaggio e Fondovico: sui pendii della gravina se ne
+   * contano circa ottanta (fonti nel README), grotte chiuse da una fronte in muratura
+   * con la porta e una finestrella. Qui stanno sui salti dei gradoni lato città, lontano
+   * da vie ed edifici. Una sola mesh.
+   */
+  dwellings(spots, network) {
+    const tb = new TriBuilder(), r = rng(999), picked = [];
+    const tufo = PALETTE.facadesOld.map((h) => new THREE.Color(h)), white = new THREE.Color(PALETTE.facadesOld[4]);
+    const hole = new THREE.Color(PALETTE.cave), door = new THREE.Color('#4a2e1c'), stone = new THREE.Color(PALETTE.stoneDark);
+    const order = spots.map((sp) => [r(), sp]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    for (const sp of order) {
+      if (picked.length >= 70) break;
+      const l = Math.hypot(sp.nx, sp.nz) || 1, o = [sp.nx / l, -sp.nz / l];   // normale orizzontale [est, nord]
+      const M = [sp.e + o[0] * 0.4, sp.n + o[1] * 0.4], F = [M[0] + o[0] * 2.5, M[1] + o[1] * 2.5];
+      if (picked.some((q) => Math.hypot(q[0] - M[0], q[1] - M[1]) < 5.5)) continue;
+      if (network.conformerClearance(...M) < 2.5 || network.conformerClearance(...F) < 1.5) continue;
+      if (Buildings.occupied(...M) || Buildings.occupied(...F) || Buildings.occupied(M[0] - o[0] * 2, M[1] - o[1] * 2)) continue;
+      const yb = Terrain.heightAt(...F);
+      if (sp.y - yb < 0.3) continue;                                      // serve un salto di roccia sopra la porta
+      picked.push(M);
+      const f = wallFrame(tb, M, o), k = r();
+      const wall = k < 0.35 ? white : tufo[Math.floor(r() * tufo.length)];
+      const w = 2.6 + r() * 1.4;
+      f.box(w, 3, 2.2, wall, 0, yb - 0.4, -0.9);                            // fronte in muratura, incassata nella roccia
+      f.box(w + 0.3, 0.22, 2.3, stone, 0, yb + 2.6, -0.9);                  // cornice sopra
+      const x = (r() - 0.5) * (w - 1.6);
+      if (k < 0.6) {                                                        // porta ad arco
+        const sh = new THREE.Shape();
+        sh.moveTo(-0.55, 0); sh.lineTo(0.55, 0); sh.lineTo(0.55, 1.5); sh.absarc(0, 1.5, 0.55, 0, Math.PI, false); sh.closePath();
+        f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: false, curveSegments: 4 }), door, x, yb, 0.18);
+      } else f.box(1.05, 2, 0.08, door, x, yb, 0.22);
+      const wx = x + (x > 0 ? -1 : 1) * 1;
+      if (Math.abs(wx) < w / 2 - 0.3) f.box(0.5, 0.5, 0.08, hole, wx, yb + 1.3, 0.22);
+    }
+    this.dwellPts = picked;
+    this.dwellCount = picked.length;
+    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.9 }));
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.name = 'abitazioni-rupestri';
+    return mesh;
+  },
+
+  /**
+   * Alberi low-poly del centro storico: pini e lecci nei giardini, ulivi verso Botromagno,
+   * macchia nel canyon. Vanno nello strato "alberi" del riquadro in cui cadono (come quelli
+   * della città) e la chioma resta fuori dalla carreggiata: distanza dal bordo della via
+   * maggiore del raggio della chioma più 0,6 m. Sul profilo leggero sono la metà.
+   */
+  trees(network, areas) {
+    const spots = [];
+    const r = rng(1743);
+    const [minX, maxX, minN, maxN] = CONFIG.terrain.proc, B = { minX, maxX, minN, maxN };   // fuori ci pensano i riquadri
+    const free = (e, n, margin) => network.conformerClearance(e, n) > margin && !Buildings.occupied(e, n)
+      && !(this.dwellPts ?? []).some(([x, y]) => Math.hypot(x - e, y - n) < 4);
+    // Giardini e parchi reali (blocco M2: niente alberi addosso al Monumento ai Caduti)
+    const caduti = GEO.m2?.caduti?.length ? Plane.centroid(DATA.pairs(GEO.m2.caduti)) : null;
+    for (const a of areas.filter((x) => x.kind === 'green' && !x.pine)) {
+      const [e0, e1, n0, n1] = a.bb;
+      for (let k = 0; k < (e1 - e0) * (n1 - n0) / 90 && spots.length < 900; k++) {
+        const e = lerp(e0, e1, r()), n = lerp(n0, n1, r()), s = 2.2 + r() * 1.6, tone = r() < 0.5 ? '#6f8a3e' : '#5b7a3a';
+        if (caduti && Math.hypot(e - caduti[0], n - caduti[1]) < 9 + s) continue;
+        if (Plane.contains(a.pts, 285.3, -96.4) || Plane.contains(a.pts, 139.2, -131.2)) continue;   // zona-villa: gli alberi della Villa Comunale sono le file di VIE_ALBERI, non sparsi
+        if (Plane.contains(a.pts, e, n) && free(e, n, Math.max(1.5, s + 0.6))) spots.push({ e, n, s, tone });
+      }
+    }
+    // Blocco M2: la Pineta Parco Robinson, pini d'Aleppo a ombrello (tronco alto, chioma larga e piatta),
+    // lontani da vialetti, giochi e busto (GEO.m2)
+    const M2 = GEO.m2 ?? {}, clearings = [[M2.giochi, 11], [M2.busto?.length ? Plane.centroid(DATA.pairs(M2.busto)) : null, 6], [M2.fontanella, 3], [M2.riparo, 4]].filter(([p]) => p);
+    for (const a of areas.filter((x) => x.pine)) {
+      const [e0, e1, n0, n1] = a.bb;
+      for (let k = 0, got = 0; k < (e1 - e0) * (n1 - n0) / 70 && got < 420; k++) {
+        const e = lerp(e0, e1, r()), n = lerp(n0, n1, r()), s = 2.6 + r() * 1.4, tone = r() < 0.5 ? '#4f6b35' : '#5b7a3a';
+        if (!Plane.contains(a.pts, e, n) || !free(e, n, 2.2) || clearings.some(([p, d]) => Math.hypot(p[0] - e, p[1] - n) < d)) continue;
+        spots.push({ e, n, s, tone, pine: true });
+        got++;
+      }
+    }
+    // Ulivi e macchia sull'altopiano di Botromagno e nel canyon
+    for (let k = 0; k < 2600 && spots.length < 1400; k++) {
+      const e = lerp(B.minX + 8, B.maxX - 8, r()), n = lerp(B.minN + 8, B.maxN - 8, r());
+      const L = Ravine.locate(e, n);
+      if (L.side > 0 && L.t >= 1) continue;
+      const olive = L.side < 0 && L.t >= 1;
+      if (olive && fbm(e * 0.02, n * 0.02) < -0.05) continue;
+      if (olive && (Relief.coverAt(e, n) === COVER.ROCCIA || Botromagno.nearRuin(e, n, 3))) continue;   // blocco M1: roccia e rovine
+      if (olive && (Plane.contains(PRATO_STELLA, e, n) || Relief.coverAt(e, n) === COVER.FILARI)) continue;   // blocco N5b: il prato tra Via Madonna della Stella e la gravina è senza alberi
+      const s = olive ? 1.5 + r() * 0.7 : 1.0 + r() * 1.3, tone = olive ? '#8a9a5b' : r() < 0.5 ? '#6d7c3f' : '#7f8a4a';
+      if (free(e, n, Math.max(2, s + 0.6))) spots.push({ e, n, s, tone });
+    }
+    const shapes = Tiles.treeShapes(), bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
+    let count = 0;
+    spots.forEach((t, i) => {
+      if (Tiles.light && hash2(i, 31) < 0.5) return;
+      const g = Terrain.heightAt(t.e, t.n), rot = hash2(i, 5) * TAU, tb = Tiles.builderAt(t.e, t.n, 'alberi');
+      // il pino a ombrello: tronco alto e chioma larga e schiacciata in cima (sopra i 5 m: fuori dalla carreggiata)
+      const [th, cy, cw, ch] = t.pine ? [t.s * 2.1, t.s * 2.4, t.s * 1.25, t.s * 0.45] : [t.s * 0.7, t.s * 0.95, t.s, t.s * 0.8];
+      Tiles.put(tb, shapes.trunk, bark, t.e, g - 0.2, t.n, t.pine ? 1.3 : 1.15, th, t.pine ? 1.3 : 1.15, rot);
+      Tiles.put(tb, shapes.round, c.set(t.tone).multiplyScalar(0.9 + hash2(i, 9) * 0.2), t.e, g + cy, t.n, cw, ch, cw, rot);
+      // da lontano: metà degli alberi, solo la chioma (uguale: deve restare fuori dalla carreggiata)
+      if (hash2(i, 47) < 0.5) Tiles.put(Tiles.builderAt(t.e, t.n, 'alberiLontani'), shapes.round, c, t.e, g + cy, t.n, cw, ch, cw, rot);
+      count++;
+    });
+    return count;
+  },
+};
+
+export { Scenery };

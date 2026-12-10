@@ -10,6 +10,14 @@ node foto.mjs mobile        # le stesse scene su un telefono in verticale
 node foto.mjs orizzontale   # e in orizzontale
 ```
 
+Per vedere il diorama nel browser (dal refactor v2 non si apre più col doppio clic: moduli e dati non si caricano da
+`file://`) c'è un server locale senza dipendenze:
+
+```bash
+npm run serve                          # http://localhost:3000/
+npm run serve -- --base /gravina-3d/   # lo stesso percorso di GitHub Pages: http://localhost:3000/gravina-3d/
+```
+
 L'immagine di anteprima per i social e i motori di ricerca (`og-image.jpg` nella radice,
 1200×630, al massimo 150 KB) si rigenera con:
 
@@ -29,7 +37,8 @@ pesante. Usano la **GPU vera** del computer (il Chromium completo, non la "headl
 node prestazioni.mjs dopo   # tabella in console e shots/prestazioni-dopo.json
 ```
 
-Per PC (1280×720 a 2×) e telefono (390×844 a 3×, profilo leggero) misura peso del file, tempo
+Per PC (1280×720 a 2×) e telefono (390×844 a 3×, profilo leggero) misura il peso dei file (pagina, moduli di `src/`, stile e
+dati, anche compressi file per file come li serve GitHub Pages), tempo
 di costruzione fino a "Parti" e della città completa, memoria, triangoli per strato (anche dentro
 i riquadri) e, in cinque viste (partenza, centro, Piazza Scacchi, pausa, panoramica sulla città),
 fps, tempo di CPU, triangoli e draw call del fotogramma più pesante.
@@ -37,11 +46,32 @@ fps, tempo di CPU, triangoli e draw call del fotogramma più pesante.
 Difetti delle vie nei riquadri (blocco M1; lo strumento viene dal piano dei blocchi M): vie sotto
 il terreno, vie sospese (dove sotto il bordo non c'è né terreno né un'altra via, il disco di un
 incrocio o un muretto), dischi degli incroci sfasati, curve spezzate, vie decorative sovrapposte.
-Per confrontare con un'altra versione del diorama si indica la copia con `GRAVINA_HTML`:
+Per confrontare con un'altra versione del diorama (vale per tutte le prove che usano `common.mjs`):
+- `GRAVINA_ROOT=cartella`: un'altra copia intera del sito (dal refactor v2 il diorama è `index.html` più `src/` e `dati/`);
+- `GRAVINA_HTML=file.html`: un'altra pagina, per esempio un vecchio monolite in un solo file;
+- `GRAVINA_URL=indirizzo`: un server vero al posto dei file.
 
 ```bash
 node difetti.mjs shots/difetti-dopo.json
-GRAVINA_HTML=tools/test/shots/prima.html node difetti.mjs shots/difetti-prima.json   # git show main:index.html > shots/prima.html
+# dalla radice del progetto (in una sottocartella git archive prende solo quella):
+mkdir -p tools/test/shots/prima && git archive main | tar -x -C tools/test/shots/prima
+GRAVINA_ROOT=tools/test/shots/prima node difetti.mjs shots/difetti-prima.json
+```
+
+Come su GitHub Pages (refactor v2, passo 7): `npm run pages` serve il progetto sotto `/gravina-3d/` e lo apre da lì. Controlla
+che ogni file risponda 200 e stia sotto `/gravina-3d/`, che ogni modulo e ogni file di dati si scarichi una volta sola (il
+precaricamento viene usato), che ogni modulo caricato sia precaricato, che le versioni `?v=` dei dati corrispondano ai file
+(`node tools/precarica.mjs --controlla`) e che da `file://` il diorama dica come avviarlo. Va lanciata dopo ogni cambio di
+import o di dati, prima di unire su `main`.
+
+Impronta del diorama (refactor/v2-moduli): un riassunto numerico di ciò che il codice costruisce (GEO e CONFIG,
+rete stradale, monumenti, geometrie e materiali della scena, stili calcolati dell'interfaccia, pixel di tre inquadrature
+fisse). Serve per le modifiche di struttura (moduli, dati esterni), che devono lasciare il mondo identico: si prende
+l'impronta sul codice di partenza e si confronta dopo ogni passo. È deterministica: due esecuzioni danno lo stesso risultato.
+
+```bash
+npm run impronta -- base    # riferimento in shots/impronta-base.json (sul codice di partenza)
+npm run impronta -- dopo    # confronto voce per voce con base: «IDENTICA» o l'elenco delle differenze (uscita 1)
 ```
 
 Rumore dei motori (blocco 4.4): per ogni mezzo una guida simulata (minimo, partenza, crociera, a tavoletta

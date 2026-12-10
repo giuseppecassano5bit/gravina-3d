@@ -7,13 +7,12 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { open, report, SHOTS, ROOT } from './common.mjs';
+import { open, report, SHOTS, vaiAlDiorama } from './common.mjs';
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['panda', 'rs6', 'huracan', 'deere'];
 const { browser, page, logs } = await open({ w: 800, h: 600 });
 // l'AudioWorklet vuole una pagina sicura (https o localhost): la stessa pagina servita come https://local
-await page.route('https://local/**', (r) => r.fulfill({ path: path.join(ROOT, new URL(r.request().url()).pathname) }));
-await page.goto(`https://local/${process.env.GRAVINA_HTML ?? 'index.html'}?debug`);
+await vaiAlDiorama(page, 'https');
 await page.waitForFunction(() => window.gravina?.EngineAudio, null, { timeout: 120000 });
 let ok = true;
 for (const id of ids) {

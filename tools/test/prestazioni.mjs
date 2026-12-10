@@ -1,6 +1,6 @@
 /**
  * Misure di prestazioni, da lanciare prima e dopo ogni modifica pesante (piano della fase 3.4,
- * sezione 3): peso di index.html, tempo di costruzione, memoria JavaScript, triangoli e draw
+ * sezione 3): peso dei file (pagina, codice, stile e dati, anche compressi), tempo di costruzione, memoria JavaScript, triangoli e draw
  * call della scena e di ogni fotogramma, fps. Usa la GPU vera del computer (Chromium headless).
  *
  * Profili: "pc" (1280×720 a 2×) e "telefono" (390×844 a 3×, touch: profilo leggero).
@@ -17,11 +17,26 @@
 import fs from 'fs';
 import zlib from 'zlib';
 import path from 'path';
-import { open, report, ROOT, SHOTS } from './common.mjs';
+import { open, report, SITO, SHOTS } from './common.mjs';
 
 const label = process.argv[2] ?? 'misura';
-const html = fs.readFileSync(path.join(ROOT, 'index.html'));
-const file = { kb: Math.round(html.length / 1024), gzipKb: Math.round(zlib.gzipSync(html, { level: 9 }).length / 1024) };
+// Peso di ciò che scarica il visitatore (refactor v2, passo 7): la pagina, i moduli di src/, lo stile e i dati; «compresso» come
+// lo serve GitHub Pages (gzip, file per file). Three.js e i font vengono dai CDN e non si contano.
+const gruppi = { pagina: ['index.html'], codice: [], stile: [], dati: [] };
+(function giro(dir, rel) {
+  if (!fs.existsSync(dir)) return;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const r = `${rel}/${e.name}`;
+    if (e.isDirectory()) giro(path.join(dir, e.name), r);
+    else if (r.endsWith('.js')) gruppi.codice.push(r);
+    else if (r.endsWith('.css')) gruppi.stile.push(r);
+    else if (r.endsWith('.json')) gruppi.dati.push(r);
+  }
+})(path.join(SITO, 'src'), 'src');
+gruppi.dati.push(...(fs.existsSync(path.join(SITO, 'dati')) ? fs.readdirSync(path.join(SITO, 'dati')).filter((f) => f.endsWith('.json')).map((f) => `dati/${f}`) : []));
+const peso = (lista) => lista.reduce((t, f) => { const b = fs.readFileSync(path.join(SITO, f)); t.kb += b.length / 1024; t.gzipKb += zlib.gzipSync(b, { level: 9 }).length / 1024; t.file++; return t; }, { kb: 0, gzipKb: 0, file: 0 });
+const arrot = (t) => ({ kb: Math.round(t.kb), gzipKb: Math.round(t.gzipKb), file: t.file });
+const file = { ...arrot(peso(Object.values(gruppi).flat())), gruppi: Object.fromEntries(Object.entries(gruppi).map(([k, l]) => [k, arrot(peso(l))])) };
 
 /** Nella pagina: registra i "long task" (blocchi del thread principale oltre 50 ms). */
 const init = () => {
@@ -164,7 +179,7 @@ async function measure(profile) {
 const out = { label, date: new Date().toISOString(), file, profiles: [] };
 for (const p of ['pc', 'telefono']) out.profiles.push(await measure(p));
 
-console.log(`\nPrestazioni · ${label} · index.html ${file.kb} KB (${file.gzipKb} KB compresso)`);
+console.log(`\nPrestazioni · ${label} · ${file.file} file, ${file.kb} KB (${file.gzipKb} KB compressi): ${Object.entries(file.gruppi).map(([k, g]) => `${k} ${g.kb} KB (${g.gzipKb})`).join(', ')}`);
 for (const p of out.profiles) {
   console.log(`\n[${p.profile}] ${p.gpu}`);
   console.log(`  pronto (Parti) ${p.build.pronto} ms dall'apertura (${p.build.pronto - p.build.inizio} ms di costruzione) · completo ${p.build.completo} ms · memoria JS ${p.memoryMb} MB · triangoli nella scena ${p.scene.total} (${p.scene.meshes} mesh)`);

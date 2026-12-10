@@ -1,8 +1,8 @@
 # Gravina 3D: documento di progetto
 
 Diorama interattivo low-poly del centro storico di Gravina in Puglia, costruito sulle
-**vie, gli edifici e il torrente reali**. È un unico file HTML (`index.html`) con Three.js:
-tutta la geometria è procedurale, i dati geografici sono incorporati come costante.
+**vie, gli edifici e il torrente reali**, con Three.js: tutta la geometria è procedurale. Dal refactor v2 (dicembre 2026,
+sezione 1b) è una pagina `index.html` con il codice in moduli ES (`src/`) e i dati in file JSON (`dati/`), senza build.
 
 Progetto open source di **Giuseppe Cassano** ([github.com/giuseppecassano5bit](https://github.com/giuseppecassano5bit)).
 
@@ -26,6 +26,36 @@ mappa. Lungo il percorso compaiono schede brevi sui monumenti.
 | Vie libere | Nessun edificio sulla carreggiata: il mezzo non attraversa mai le case. Dove una casa scavalca davvero la via c'è un arco. |
 | Zero collisioni, 60 fps | Il mezzo segue spline precalcolate sulla rete reale: niente fisica. |
 | Anche su telefono | Interfaccia touch, pannelli che si adattano a verticale e orizzontale, risoluzione adattiva. |
+
+---
+
+## 1b. Architettura (refactor v2, fase 1, dicembre 2026)
+
+Fino al 10/12/2026 il diorama era un unico `index.html` di 1,8 MB e 22 700 righe (CSS, HTML e JavaScript in sezioni 0–13,
+dati generati compresi). Il committente ha deciso di superarlo per preparare il caricamento a riquadri e allargare la mappa;
+la fase 1 del refactor ha cambiato solo la struttura, con il mondo **identico** (`tools/test/impronta.mjs`: rete, geometrie,
+materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
+
+- **Pagina**: `index.html` tiene meta SEO/OG, JSON-LD, l'HTML dell'interfaccia, l'import map di Three.js (CDN), il
+  precaricamento e `<script type="module" src="./src/main.js">`. Il CSS sta in `src/stile.css`.
+- **Codice**: 52 moduli ES nativi in `src/`, uno per vecchia sezione (`config`, `util`, `terreno`, `rete`, `riquadri`,
+  `mezzi/`, `ui/`, `audio/`…); `Details` (i luoghi, 6d) è diviso per luogo in `src/details/`, e `details/tutti.js` unisce i
+  metodi dei luoghi al nucleo. La divisione l'ha fatta `tools/spezza.mjs`, che calcola import ed export dai nomi usati e
+  dichiarati e si può rieseguire su un monolite rimasto indietro. Nessun modulo tocca un altro mentre si carica (salvo
+  `VehicleFactory` per registrare mongolfiera e Osprey): tutto il lavoro parte da `main()`.
+- **Dati**: `dati/geo.json` (`GEO`, da `genera_dati.py`), `ctr.json` e `earth-tetti.json` (da `ctr_puglia.py` ed
+  `earth_tetti.py`), `ctr-zone.json` (a mano) e `prospetti.json` (le facciate, dalla skill `rileva-facciata`, con le fonti
+  nei campi `fonte` e `nota`). `Dati.carica()` li scarica all'inizio di `main()`; le richieste partono già dal precaricamento.
+- **GitHub Pages**: nessuna build, percorsi relativi (il sito sta sotto `/gravina-3d/`). Pages tiene i file in cache per
+  qualche minuto senza nomi con l'impronta, quindi gli URL dei dati portano `?v=<impronta del file>` (scritti da
+  `tools/precarica.mjs`): il codice vecchio in cache chiede i dati vecchi, il nuovo i nuovi. Il resto del rischio (moduli
+  nuovi e vecchi mescolati per qualche minuto dopo un deploy) è accettato. `npm run pages` prova il sito come su Pages.
+- **In locale** serve un server (`npm run serve` in `tools/test`); da `file://` la pagina lo dice.
+- **Peso**: 59 file, 1 802 KB (647 KB compressi file per file come li serve Pages) contro 1 756 KB (603 KB compressi) del
+  file unico: compressi uno per uno i file guadagnano un po' meno. Il guadagno vero arriva con la fase 4 (riquadri caricati
+  a pezzi); già ora, cambiando una facciata, il browser riscarica solo `dati/prospetti.json`.
+- **Chi tocca cosa**: in `AGENTS.md` (Claude Code su architettura, `tools/`, dati e moduli di base; Antigravity su `src/ui/`,
+  `src/stile.css`, rifinitura visiva dei luoghi in `src/details/` e luci/materiali quando Claude non ci lavora).
 
 ---
 
@@ -77,8 +107,8 @@ Dalla fase 3.4 servono anche:
    e le 7 **scalinate reali** (`highway=steps`, 165 m in tutto: Via giudice Montea, Gradoni San Giovanni Battista…).
 5. **Ciglio del canyon.** È tracciato a mano, una volta sola, su belvederi, mura del Fondovico,
    falesie e testate del ponte (costanti `EAST_RIM` e `WEST_RIM`).
-6. **Scrittura.** La costante `GEO` viene scritta tra i marcatori `@@DATI-GEO-INIZIO@@` e
-   `@@DATI-GEO-FINE@@` di `index.html` (circa 420 KB, 170 KB compressi).
+6. **Scrittura.** `GEO` viene scritto in `dati/geo.json` (dal refactor v2; prima tra i marcatori `@@DATI-GEO-…@@` di
+   `index.html`), una chiave per riga, circa 265 KB (153 KB compressi); poi `tools/precarica.mjs` ne aggiorna la versione.
 7. **Città intera (fase 3.4).** Tutto gira in circa 18 s con i dati in cache.
    - Zolla `AREA` di 2,88 × 3,12 km, divisa in 12 × 13 riquadri da 240 m (`TILE`); il centro
      storico è la zona `Z0` (est −340…450, nord −320…540).
@@ -773,7 +803,7 @@ controlla saturazione e motore dal vivo. Al minimo le frequenze di scoppio sono 
   in linea (il Ponte Acquedotto al tramonto), JSON-LD con `WebSite`, `CreativeWork` (basato su
   OpenStreetMap, ODbL, e Overture Maps), `Place` Gravina in Puglia (Wikipedia, Wikidata Q51829) e
   `Person` Giuseppe Cassano.
-* **File separati** (eccezione al file unico: il diorama non li usa):
+* **File separati** (il diorama non li usa):
   - `og-image.jpg`, 1200×630, generata dal diorama con `npm run anteprima` (`tools/test/anteprima.mjs`);
   - `sitemap.xml`, da inviare da Google Search Console.
   - Niente `robots.txt`: su GitHub Pages il sito sta in `/gravina-3d/`, mentre i motori di

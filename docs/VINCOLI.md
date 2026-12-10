@@ -2,14 +2,29 @@
 
 ## Vincoli non negoziabili
 
+- **Moduli ES e dati esterni (decisione del committente del 10/12/2026; refactor v2, fase 1)**: il vincolo del file unico è
+  superato. Il diorama è `index.html` (solo la pagina) più **moduli ES nativi** in `src/` e **file di dati** JSON in `dati/`
+  caricati con `fetch()` all'avvio, serviti così come sono da GitHub Pages: **nessuna build** che li ricompatti in un file
+  solo, nessun bundler, nessuna dipendenza da installare per far girare il sito. Regole che ne seguono:
+  - percorsi sempre relativi (`./src/…`, `dati/…`): il sito sta sotto `/gravina-3d/`;
+  - Three.js da CDN con l'import map in `index.html`, **prima** del precaricamento (un modulo precaricato prima della mappa
+    non risolve `three`);
+  - i dati hanno `?v=<impronta>` negli URL e `index.html` precarica dati e moduli: lo scrive `tools/precarica.mjs`, che gli
+    strumenti chiamano da sé dopo aver scritto `dati/`; a mano va rilanciato dopo ogni cambio di dati o di import;
+  - meta SEO/OG e JSON-LD restano nell'HTML (i social non eseguono JavaScript);
+  - in locale il diorama si apre da un server (`npm run serve` in `tools/test`, oppure `npx serve .`), non più col doppio
+    clic su `index.html`: da `file://` la pagina lo dice;
+  - restano validi Three.js da CDN, low-poly, `flatShading`, tutto procedurale, niente servizi a pagamento né backend.
+
 - **A piedi in libertà** (richiesta del committente del 09/12/2026): è un'eccezione a «solo vie reali» che vale solo per il
   visitatore a piedi (`Passeggiata`): va dove vuole, ma non attraversa le case né salta muraglioni e dirupo. Mezzi e giro invariati.
 
-- Output finale: **un unico file HTML** copiabile, con CSS e JS inclusi (Three.js da CDN).
+- Output finale: *(fino al 10/12/2026: un unico file HTML copiabile, con CSS e JS inclusi; ora vedi il primo punto)*.
   Eccezione (approvata il 28/09/2026): `og-image.jpg` e `sitemap.xml` servono solo a social e
   motori di ricerca; il diorama funziona anche senza. Niente `robots.txt`: in `/gravina-3d/` i motori non lo leggono.
 - Stile a blocchi, low-poly, materiali con `flatShading: true`, tutto procedurale. Nessun
-  modello, texture o GeoJSON caricato a runtime: i dati reali restano nella costante `GEO`.
+  modello, texture o GeoJSON di terzi caricato a runtime: i dati reali stanno nei nostri `dati/*.json` (`GEO` in
+  `dati/geo.json`, generato da `tools/genera_dati.py`).
 - Con il mezzo si percorrono **solo vie reali** che si incrociano con altre vie reali. Non
   inventare vie. Eccezioni ammesse: il Ponte Acquedotto (pedonale nella realtà) e le
   inversioni a goccia negli slarghi reali.

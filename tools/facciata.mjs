@@ -7,7 +7,8 @@
 //        con --cam E,N[,occhio,focale] la camera è data (ricavata da un altro scatto dello stesso pano), senza ancore
 //   node tools/facciata.mjs raddrizza FOTO out.png --angoli x,y,x,y,x,y,x,y --misure L,H [--sopra 0]  foto propria: angoli
 //        alto-sx, alto-dx, basso-dx, basso-sx della facciata, larghezza e altezza in metri
-//   node tools/facciata.mjs aggiungi riga.js [out.png]   inserisce la riga in PROSPETTI; i colori '@x,y' si leggono dall'immagine
+//   node tools/facciata.mjs aggiungi riga.js [out.png] [--sostituisci]   aggiunge la riga a dati/prospetti.json (i commenti // in testa
+//        diventano `nota`); i colori '@x,y' si leggono dall'immagine; se il fronte c'è già si ferma, salvo --sostituisci
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,8 +24,8 @@ const S = 50, M = 40;   // pixel per metro, margine delle etichette
 
 async function sagome() {
   const cache = path.join(HERE, '.cache/sagome.json');
-  const html = path.join(HERE, '../index.html');
-  if (fs.existsSync(cache) && fs.statSync(cache).mtimeMs > fs.statSync(html).mtimeMs - 864e5 * 7) return JSON.parse(fs.readFileSync(cache));
+  const geo = path.join(HERE, '../dati/geo.json');   // refactor v2: le sagome vengono da dati/geo.json
+  if (fs.existsSync(cache) && fs.statSync(cache).mtimeMs > fs.statSync(geo).mtimeMs - 864e5 * 7) return JSON.parse(fs.readFileSync(cache));
   const { open } = await import('./test/common.mjs');
   const { browser, page } = await open();
   const out = await page.evaluate(() => window.gravina.GEO.buildings.map((b) => { const r = b[3][0], o = []; for (let k = 0; k < r.length; k += 2) o.push([r[k], r[k + 1]]); return o; }));
@@ -132,22 +133,46 @@ if (cmd === 'lati') {
     if (fuori.length) console.log(`ATTENZIONE: spezza il fronte sui vertici ${fuori.map((p) => `[${p}]`).join(' ')}`);
   }
 } else if (cmd === 'aggiungi') {
-  let riga = fs.readFileSync(argv[0], 'utf8').trim().replace(/,?$/, ',');
-  const punti = [...new Set(riga.match(/'@[\d.]+,[\d.]+'/g) ?? [])];
+  // refactor v2 (passo 4): la riga va in dati/prospetti.json. Le righe di commento `//` in testa al file diventano `nota`
+  // (se la riga non ne ha già una); i colori '@x,y' (apici semplici o doppi) si leggono dall'immagine.
+  const { leggi, scrivi, controlla } = await import('./prospetti.mjs');
+  const testo = fs.readFileSync(argv[0], 'utf8');
+  const commento = testo.match(/^(\s*\/\/.*\n)+/)?.[0].split('\n').map((l) => l.replace(/^\s*\/\/\s?/, '').trim()).filter(Boolean).join(' ');
+  let riga = testo.replace(/^(\s*\/\/.*\n)+/, '').trim().replace(/,$/, '');
+  const punti = [...new Set(riga.match(/(['"])@[\d.]+,[\d.]+\1/g) ?? [])];
   if (punti.length) {
     const colori = await canvas(async ({ src, pts, S, M }) => {
       const img = new Image(); img.src = src; await img.decode();
       const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0);
       return pts.map(([x, y]) => {
         const d = g.getImageData(M + x * S - 4, img.height - M - y * S - 4, 9, 9).data;
-        return `'#${[0, 1, 2].map((k) => { const v = []; for (let i = k; i < d.length; i += 4) v.push(d[i]); v.sort((p, q) => p - q); return v[v.length >> 1].toString(16).padStart(2, '0'); }).join('')}'`;
+        return `#${[0, 1, 2].map((k) => { const v = []; for (let i = k; i < d.length; i += 4) v.push(d[i]); v.sort((p, q) => p - q); return v[v.length >> 1].toString(16).padStart(2, '0'); }).join('')}`;
       });
     }, { src: dataUrl(argv[1]), pts: punti.map((p) => p.slice(2, -1).split(',').map(Number)), S, M });
-    punti.forEach((p, i) => { riga = riga.split(p).join(colori[i]); });
+    punti.forEach((p, i) => { riga = riga.split(p).join(`'${colori[i]}'`); });
   }
-  const html = path.join(HERE, '../index.html'), s = fs.readFileSync(html, 'utf8');
-  const j = s.indexOf('\n];\n', s.indexOf('const PROSPETTI = ['));
-  new Function(`return [${riga}]`)();   // errore di sintassi: non si scrive niente
-  fs.writeFileSync(html, `${s.slice(0, j)}\n  ${riga}${s.slice(j)}`);
-  console.log(`inserita; colori letti: ${punti.length}`);
+  let nuove;
+  try { nuove = new Function(`return [${riga}]`)(); } catch (e) { console.error(`riga non valida, non scrivo niente: ${e.message}`); process.exit(1); }
+  const doc = leggi(), sostituisci = argv.includes('--sostituisci');
+  const vicino = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.3;
+  let errori = 0;
+  for (const r0 of nuove) {
+    const { fonte, nota = commento, ...resto } = r0;
+    const r = nota ? { fonte, nota, ...resto } : { fonte, ...resto };
+    const problemi = controlla(r);
+    if (problemi.length) { console.error(`riga «${fonte}»: ${problemi.join('; ')}`); errori++; continue; }
+    // doppione: una riga con gli stessi spigoli a e b (entro 30 cm)
+    const k = doc.prospetti.findIndex((x) => vicino(x.a, r.a) && vicino(x.b, r.b));
+    if (k >= 0 && !sostituisci) {
+      console.error(`c'è già una riga per questo fronte (n. ${k}, «${doc.prospetti[k].fonte}»): rilancia con --sostituisci per rimpiazzarla`);
+      errori++; continue;
+    }
+    if (k >= 0) doc.prospetti[k] = r; else doc.prospetti.push(r);
+    console.log(`${k >= 0 ? 'sostituita la riga' : 'aggiunta la riga'} n. ${k >= 0 ? k : doc.prospetti.length - 1} · ${r.fonte}`);
+  }
+  if (errori) { console.error('niente scritto: correggi e rilancia'); process.exit(1); }
+  scrivi(doc);
+  const st = (await import('./precarica.mjs')).stato();   // nuova versione ?v= dei dati (passo 7)
+  if (!st.aggiornato) st.scrivi();
+  console.log(`dati/prospetti.json aggiornato; colori letti dall'immagine: ${punti.length}; versione dei dati aggiornata`);
 } else console.log('comandi: lati | raddrizza | aggiungi (vedi l’inizio del file)');

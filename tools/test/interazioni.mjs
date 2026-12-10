@@ -43,11 +43,22 @@ check('Esc riprende il viaggio', s.phase === 'drive' && s.speed > 1 && !(await p
 await page.click('#minimap-btn');
 check('la minimappa apre la pausa', (await state()).phase === 'pause');
 
-const label = await page.evaluate(() => {
-  const el = [...document.querySelectorAll('.pin-label')].find((e) => e.style.display !== 'none' && getComputedStyle(e).pointerEvents === 'auto');
-  const r = el?.getBoundingClientRect();
-  return el ? { name: el.textContent, x: r.x + r.width / 2, y: r.y + r.height / 2 } : null;
-});
+// refactor/v2-moduli: entrando in pausa la camera si sposta e le etichette con lei; la prova cliccava dove l'etichetta era
+// un attimo prima (a volte fuori dalla finestra o sotto un'altra etichetta) e falliva a caso, anche sul monolite. Si aspetta
+// che le etichette stiano ferme e si sceglie un'etichetta che sia davvero l'elemento in cima nel punto del clic.
+const pickLabel = () => page.evaluate(() => [...document.querySelectorAll('.pin-label')]
+  .filter((e) => e.style.display !== 'none' && getComputedStyle(e).pointerEvents === 'auto')
+  .map((el) => { const r = el.getBoundingClientRect(); return { el, name: el.textContent, x: r.x + r.width / 2, y: r.y + r.height / 2 }; })
+  .filter((l) => l.x > 0 && l.y > 0 && l.x < innerWidth && l.y < innerHeight && document.elementFromPoint(l.x, l.y) === l.el)
+  .map(({ name, x, y }) => ({ name, x, y }))[0] ?? null);
+let label = await pickLabel();
+for (let k = 0; k < 20; k++) {
+  await page.waitForTimeout(150);
+  const again = await pickLabel();
+  const still = label && again && again.name === label.name && Math.hypot(again.x - label.x, again.y - label.y) < 1;
+  label = again;
+  if (still) break;
+}
 check('in pausa le etichette sono cliccabili', !!label, label?.name);
 if (label) {
   await page.mouse.click(label.x, label.y);

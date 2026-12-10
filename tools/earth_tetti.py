@@ -11,12 +11,13 @@ piccole restano senza colore (il diorama usa quello della vicina). Le viste e i 
 (posizione sullo schermo → lat/lon letti col cursore) stanno in un file JSON accanto alle immagini, in `riferimenti/`
 (fuori da git: sono schermate di Google Earth).
 
-Scrive in index.html, tra @@EARTH-TETTI-INIZIO@@ e @@EARTH-TETTI-FINE@@, la costante EARTH_TETTI:
-[e, n di un punto dentro la casa, colore '#rrggbb', 1 se è un tetto di coppi (a falde)].
+Scrive dati/earth-tetti.json (refactor v2, passo 3; index.html lo carica con fetch() all'avvio nella costante EARTH_TETTI):
+`tetti` = [e, n di un punto dentro la casa, colore '#rrggbb', 1 se è un tetto di coppi (a falde)]. Legge le case da
+dati/ctr.json (`unita`).
 
 Uso (macOS: le immagini si leggono convertendole con `sips`):
     python3 tools/earth_tetti.py riferimenti/earth_via_museo/viste.json            # riepilogo
-    python3 tools/earth_tetti.py riferimenti/earth_via_museo/viste.json --scrivi   # aggiorna index.html
+    python3 tools/earth_tetti.py riferimenti/earth_via_museo/viste.json --scrivi   # aggiorna dati/earth-tetti.json
 """
 import json
 import math
@@ -30,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ctr_puglia as C   # noqa: E402
 
-HTML = C.HTML
+TETTI_JSON = C.DATI / 'earth-tetti.json'   # refactor v2 (passo 3): i dati non stanno più dentro index.html
 
 
 def dms(s):
@@ -56,13 +57,30 @@ def load_bmp(path):
     return w, h, px
 
 
-def ctr_unita(html):
-    m = re.search(r'const CTR_UNITA = (\[.*?\n\]);', html, re.S)
-    if not m:
-        raise SystemExit('CTR_UNITA non trovata: lancia prima tools/ctr_puglia.py --scrivi')
-    rows = json.loads(re.sub(r'\bnull\b', 'null', m.group(1)))
+def ctr_unita():
+    if not C.CTR_JSON.exists():
+        raise SystemExit('dati/ctr.json non trovato: lancia prima tools/ctr_puglia.py --scrivi')
+    rows = json.loads(C.CTR_JSON.read_text(encoding='utf-8'))['unita']
     pairs = lambda f: [(f[i], f[i + 1]) for i in range(0, len(f), 2)]
     return [[(pairs(r), g, [pairs(h) for h in inner]) for r, g, inner in units] for _, _, units, _ in rows]
+
+
+NOTA_TETTI = {
+    'generato': 'da tools/earth_tetti.py: non modificare a mano',
+    'fonte': 'colori dei tetti delle case di CTR_UNITA presi dalle viste zenitali di Google Earth 3D (08/12/2026)',
+    'tetti': '[e, n di un punto dentro la casa, colore, 1 = tetto di coppi a falde] (EARTH_TETTI nel diorama)',
+}
+
+
+def scrivi_tetti(rows):
+    """Scrive dati/earth-tetti.json, sei tetti per riga di testo (diff leggibili)."""
+    dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    body = ',\n'.join(','.join(dump(list(r)) for r in rows[i:i + 6]) for i in range(0, len(rows), 6))
+    text = '{\n"_nota": ' + json.dumps(NOTA_TETTI, ensure_ascii=False, indent=1) + ',\n"tetti": [\n' + body + '\n]\n}\n'
+    json.loads(text)                                      # deve essere JSON valido: altrimenti non si scrive niente
+    TETTI_JSON.write_text(text, encoding='utf-8')
+    print(f'{TETTI_JSON.relative_to(C.ROOT)} aggiornato')
+    C.aggiorna_versioni(C.ROOT)
 
 
 def main():
@@ -75,9 +93,8 @@ def main():
         w, h, px = load_bmp(conf.parent / v['img'])
         views.append(dict(X=lambda e, x0=x0, e0=e0, sx=sx: x0 + (e - e0) / sx, Y=lambda n, y0=y0, n0=n0, sy=sy: y0 + (n0 - n) / sy,
                           w=w, h=h, px=px))
-    html = HTML.read_text(encoding='utf-8')
     rows, senza = [], 0
-    for units in ctr_unita(html):
+    for units in ctr_unita():
         for ring, _, inner in units:
             ce = sum(x for x, _ in ring) / len(ring); cn = sum(y for _, y in ring) / len(ring)
             # la vista dove la casa sta più vicina al centro dello schermo (meno prospettiva), fuori da barre e pulsanti
@@ -113,16 +130,7 @@ def main():
             rows.append((round(p[0], 1), round(p[1], 1), '#%02x%02x%02x' % tuple(rgb), 1 if coppi else 0))
     print(f'{len(rows)} tetti col colore di Earth ({sum(r[3] for r in rows)} di coppi), {senza} senza (in ombra o fuori vista)')
     if '--scrivi' in sys.argv:
-        body = ',\n'.join(','.join(f"[{e},{n},'{c}',{k}]" for e, n, c, k in rows[i:i + 6]) for i in range(0, len(rows), 6))
-        block = ('/* @@EARTH-TETTI-INIZIO@@ generato da tools/earth_tetti.py: non modificare a mano.\n'
-                 ' * Colori dei tetti delle case di CTR_UNITA presi dalle viste zenitali di Google Earth 3D (08/12/2026):\n'
-                 " * [e, n di un punto dentro la casa, colore, 1 = tetto di coppi a falde]. */\n"
-                 f'const EARTH_TETTI = [\n{body}\n];\n/* @@EARTH-TETTI-FINE@@ */')
-        new, k = re.subn(r'/\* @@EARTH-TETTI-INIZIO@@.*?@@EARTH-TETTI-FINE@@ \*/', lambda m: block, html, flags=re.S)
-        if not k:
-            new = html.replace('/* @@CTR-FINE@@ */', '/* @@CTR-FINE@@ */\n' + block, 1)
-        HTML.write_text(new, encoding='utf-8')
-        print('index.html aggiornato')
+        scrivi_tetti(rows)
 
 
 if __name__ == '__main__':

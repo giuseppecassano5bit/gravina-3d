@@ -15,18 +15,21 @@ In mongolfiera si decolla da Botromagno per un giro di sette minuti sopra la nec
 Acquedotto e il centro storico, con la vista esterna o dalla cesta.
 Puoi fermarti quando vuoi: dal menu di pausa cambi mezzo oppure tocchi un luogo sulla mappa e
 ti teletrasporti lì.
-Tutto sta in **un unico file HTML**: la geometria è procedurale e i dati geografici sono
-incorporati nel file, senza modelli, texture o GeoJSON caricati a runtime.
+La geometria è tutta procedurale, senza modelli né texture: la pagina `index.html`, il codice in moduli JavaScript
+(`src/`) e i dati geografici in file JSON (`dati/`), pubblicati così come sono, senza nessuna compilazione.
 
 ## Come si apre
 
-Apri `index.html` in un browser moderno (Chrome, Edge, Firefox o Safari recenti), anche su
-telefono o tablet. Serve una connessione a Internet: Three.js e i font vengono caricati da CDN.
+Il modo più semplice è l'indirizzo pubblico: `https://giuseppecassano5bit.github.io/gravina-3d/`, in un browser moderno
+(Chrome, Edge, Firefox o Safari recenti), anche su telefono o tablet. Serve una connessione a Internet: Three.js e i font
+vengono caricati da CDN.
 
-In alternativa puoi avviare un piccolo server locale:
+Sul proprio computer il diorama si apre da un piccolo server locale (aperto con un doppio clic su `index.html`, da `file://`,
+il browser non carica moduli e dati, e la pagina lo dice):
 
 ```bash
-npx serve .
+npx serve .                     # dalla cartella del progetto, poi apri l'indirizzo che stampa
+cd tools/test && npm run serve  # oppure il server del progetto: http://localhost:3000/
 ```
 
 ### Pubblicarlo online (GitHub Pages)
@@ -39,8 +42,10 @@ dispositivo, gratis:
 3. in **Build and deployment** scegli **Deploy from a branch**, branch `main`, cartella `/ (root)`, e salva.
 
 Dopo un paio di minuti il diorama è su `https://giuseppecassano5bit.github.io/gravina-3d/`.
-Non serve nessun passaggio di compilazione: `index.html` è già il sito (il file `.nojekyll`
-dice a GitHub di pubblicarlo così com'è). Da lì in poi ogni push su `main` aggiorna il sito.
+Non serve nessun passaggio di compilazione: `index.html`, `src/` e `dati/` sono già il sito (il file `.nojekyll`
+dice a GitHub di pubblicarlo così com'è). Da lì in poi ogni push su `main` aggiorna il sito. GitHub Pages tiene i file in
+cache per qualche minuto: per questo gli indirizzi dei dati portano una versione (`?v=`), che `tools/precarica.mjs` tiene
+allineata ai file. Prima di unire su `main`, `npm run pages` in `tools/test` prova il sito come su Pages, sotto `/gravina-3d/`.
 
 ### Ricerca su Google e anteprime nei social
 
@@ -59,7 +64,7 @@ servisse ripeterli (per esempio con un altro account):
 3. quando il sito è aggiornato premi **Verifica**;
 4. in **Sitemap** invia `sitemap.xml`.
 
-Due file stanno fuori da `index.html` perché servono solo a social e motori di ricerca:
+Due file servono solo a social e motori di ricerca (il diorama non li usa):
 `og-image.jpg` (1200×630, si rigenera con `npm run anteprima` in `tools/test`) e `sitemap.xml`
 (aggiornare `lastmod` quando il sito cambia molto). Non c'è `robots.txt`: su GitHub Pages il
 sito sta in `/gravina-3d/` e i motori di ricerca leggono solo quello alla radice del dominio
@@ -118,30 +123,31 @@ modello, fari al tramonto, **stop** quando rallentano e **frecce** prima delle s
 
 ## Com'è fatto
 
-Il file `index.html` è diviso in sezioni numerate e commentate:
+Fino al dicembre 2026 il diorama era un unico file `index.html` diviso in sezioni numerate; col refactor v2 le sezioni sono
+diventate moduli ES in `src/` (ogni modulo dice in testa da quale sezione viene) e i dati file JSON in `dati/`:
 
-| # | Sezione | Contenuto |
+| # | Modulo | Contenuto |
 |---|---|---|
-| 0 | Configurazione | tutti i parametri (velocità, frenata, camera, sole…) |
-| 1 | Utilità | matematica, rumore procedurale, geometria piana |
-| 2 | Geografia | conversione da latitudine/longitudine a metri |
-| 3 | Dati | blocco `GEO` generato (vie, incroci, edifici, torrente…) e monumenti curati |
-| 4 | Gravina e terreno | canyon sul corso reale del torrente, falesie, gradoni e discesa dei rioni Piaggio e Fondovico (`RIONI`) |
-| 5 | Rete stradale | vie reali come spline, uscite agli incroci, cartelli, controlli |
-| 6 | Mondo | terreno, strade, Ponte Acquedotto ad archi, edifici reali con le case a gradoni dei rioni, archi sulle vie, Cattedrale, chiese rupestri, grotte, abitazioni rupestri, alberi |
-| 6e | Città a riquadri | la zolla in riquadri da 240 m (una mesh ciascuno): terreno a 5/15/30 m (7,5 m da vicino lungo le vie difficili), vie ed edifici della città, binari, alberi, fianco della zolla; finestre e marciapiedi disegnati dallo shader; da lontano una versione semplificata nella stessa mesh (livelli di dettaglio, blocco I); la maglia adattata alle vie (`MeshFit`, blocco M1) |
-| 6d | Dettagli | portali delle chiese, portale del Purgatorio, palazzi, Fontana della Stella, scalinate, belvederi, lanterne; dal blocco M1 le rovine e le tombe di Botromagno, lo stadio e la Fiera; dal blocco N4 il Casino di Meninni, dal blocco N4b le villette del Liceo Tarantino (`Villette`: unità della schiera, balconi, terrazze, coppi, giardinetti, piazzette), dal blocco N5 Capotenda (`Capotenda`: sassi del guado, passerella, cave di salnitro, grotta del Padre Eterno, muretti, filari della vigna) |
-| 7 | Mezzi | Panda 2013, RS Q8, Monza SP2 e John Deere 8R per sezioni (`Shop.loft`), con abitacolo, guidatore, luci da uniform e 4 mesh per mezzo; mappa d'ambiente al tramonto solo per i mezzi |
-| 7c | Mongolfiera | pallone a 14 spicchi, cesta, funi, bruciatore con la fiamma, pilota e visitatore (circa 2 400 triangoli) |
-| 7 | Figurina | il visitatore a piedi (`Walker`), circa 200 triangoli in una mesh |
-| 8 | Conducente | movimento automatico, incroci, pausa con frenata, tratti a piedi (sosta all'imbocco, mezzo che aspetta all'uscita), sosta in panchina alla Villa |
-| 8b | Volo | il giro della mongolfiera (`Volo`, `Flight`): curva chiusa, quota sopra tetti e monumenti, decollo e atterraggio |
-| 9 | Camera | vetrina a due tempi (primo piano e campo lungo sulle arcate), inseguimento che scavalca i tetti nei vicoli, giro automatico attorno al mezzo, camera libera, panoramiche, vista dall'alto in pausa; in mongolfiera giro largo attorno al pallone e vista dalla cesta |
-| 10–11 | Interfaccia | minimappa vettoriale, mappa della pausa con zoom e trascinamento, luoghi per gruppi, scelta del mezzo, targa, cartelli, schede, teletrasporto |
-| 11b | Radio | sei brani ambient generati con Web Audio, senza file audio |
-| 11c–11d | Suoni | suoni del bosco (dal blocco 4.6 grilli, cicale, gufo comune, civetta e cinghiale) e soffio del bruciatore della mongolfiera, generati con Web Audio |
-| 11e | Motori | un motore per mezzo in un AudioWorklet: scoppi per cilindro con l'ordine di scoppio, tubi di scarico, silenziatore, aspirazione, turbo, cambio con le marce; nessun file audio |
-| 12–13 | Scena e avvio | cielo al tramonto, luci, ombre agganciate ai texel, qualità adattiva, ciclo principale |
+| 0 | `config.js` | tutti i parametri (velocità, frenata, camera, sole…) |
+| 1 | `util.js` | matematica, rumore procedurale, geometria piana |
+| 2 | `geo.js` | conversione da latitudine/longitudine a metri |
+| 3 | `dati.js` | caricamento di `dati/*.json` (`GEO` generato: vie, incroci, edifici, torrente…; facciate in `dati/prospetti.json`) e monumenti curati |
+| 4 | `terreno.js` | canyon sul corso reale del torrente, falesie, gradoni e discesa dei rioni Piaggio e Fondovico (`RIONI`) |
+| 5 | `rete.js` | vie reali come spline, uscite agli incroci, cartelli, controlli |
+| 6 | `mondo.js`, `edifici.js`, `paesaggio.js` | terreno, strade, Ponte Acquedotto ad archi, edifici reali con le case a gradoni dei rioni, archi sulle vie, Cattedrale, chiese rupestri, grotte, abitazioni rupestri, alberi |
+| 6e | `riquadri.js` | la zolla in riquadri da 240 m (una mesh ciascuno): terreno a 5/15/30 m (7,5 m da vicino lungo le vie difficili), vie ed edifici della città, binari, alberi, fianco della zolla; finestre e marciapiedi disegnati dallo shader; da lontano una versione semplificata nella stessa mesh (livelli di dettaglio, blocco I); la maglia adattata alle vie (`MeshFit`, blocco M1) |
+| 6d | `details/` (un file per luogo) | portali delle chiese, portale del Purgatorio, palazzi, Fontana della Stella, scalinate, belvederi, lanterne; dal blocco M1 le rovine e le tombe di Botromagno, lo stadio e la Fiera; dal blocco N4 il Casino di Meninni, dal blocco N4b le villette del Liceo Tarantino (`Villette`: unità della schiera, balconi, terrazze, coppi, giardinetti, piazzette), dal blocco N5 Capotenda (`Capotenda`: sassi del guado, passerella, cave di salnitro, grotta del Padre Eterno, muretti, filari della vigna) |
+| 7 | `mezzi/mezzi.js` | Panda 2013, RS Q8, Monza SP2 e John Deere 8R per sezioni (`Shop.loft`), con abitacolo, guidatore, luci da uniform e 4 mesh per mezzo; mappa d'ambiente al tramonto solo per i mezzi |
+| 7c | `mezzi/mongolfiera.js` | pallone a 14 spicchi, cesta, funi, bruciatore con la fiamma, pilota e visitatore (circa 2 400 triangoli) |
+| 7 | `mezzi/pedone.js` | il visitatore a piedi (`Walker`), circa 200 triangoli in una mesh |
+| 8 | `mezzi/conducente.js` | movimento automatico, incroci, pausa con frenata, tratti a piedi (sosta all'imbocco, mezzo che aspetta all'uscita), sosta in panchina alla Villa |
+| 8b | `mezzi/volo.js` | il giro della mongolfiera (`Volo`, `Flight`): curva chiusa, quota sopra tetti e monumenti, decollo e atterraggio |
+| 9 | `camera.js` | vetrina a due tempi (primo piano e campo lungo sulle arcate), inseguimento che scavalca i tetti nei vicoli, giro automatico attorno al mezzo, camera libera, panoramiche, vista dall'alto in pausa; in mongolfiera giro largo attorno al pallone e vista dalla cesta |
+| 10–11 | `ui/` | minimappa vettoriale, mappa della pausa con zoom e trascinamento, luoghi per gruppi, scelta del mezzo, targa, cartelli, schede, teletrasporto |
+| 11b | `audio/radio.js` | sei brani ambient generati con Web Audio, senza file audio |
+| 11c–11d | `audio/bosco.js`, `audio/bruciatore.js`, `audio/passi.js` | suoni del bosco (dal blocco 4.6 grilli, cicale, gufo comune, civetta e cinghiale) e soffio del bruciatore della mongolfiera, generati con Web Audio |
+| 11e | `audio/motori.js` | un motore per mezzo in un AudioWorklet: scoppi per cilindro con l'ordine di scoppio, tubi di scarico, silenziatore, aspirazione, turbo, cambio con le marce; nessun file audio |
+| 12–13 | `scena.js`, `main.js` | cielo al tramonto, luci, ombre agganciate ai texel, qualità adattiva, ciclo principale |
 
 Il documento di progetto completo è in [`docs/DESIGN.md`](docs/DESIGN.md); cosa resta da fare
 è in [`docs/DA_FARE.md`](docs/DA_FARE.md).
@@ -235,8 +241,8 @@ python3 -m venv .venv
 
 Lo script scarica solo i pochi MB che riguardano Gravina (la prima volta, con la città intera
 e la tessera Copernicus di 39 MB, servono una decina di minuti; poi circa 18 s dalla cache in
-`tools/.cache/`), costruisce la rete stradale senza vicoli ciechi e riscrive il blocco `GEO`
-dentro `index.html`. Le scelte (vie cieche da
+`tools/.cache/`), costruisce la rete stradale senza vicoli ciechi e riscrive `dati/geo.json` (poi aggiorna la versione
+dei dati con `tools/precarica.mjs`). Le scelte (vie cieche da
 conservare, ciglio del canyon, area del diorama) sono costanti commentate in cima allo script.
 
 Oltre alle vie esporta le **scalinate reali** (in OpenStreetMap `highway=steps`: la scalinata
@@ -262,7 +268,7 @@ notizie storiche da fonti pubbliche citate qui sotto.
 
 ## Personalizzare
 
-* **Punto di partenza**: costante `START` in `index.html` (metri prima della testata est del ponte, oggi 12).
+* **Punto di partenza**: costante `START` in `src/dati.js` (metri prima della testata est del ponte, oggi 12).
 * **Vetrina**: `CONFIG.camera.showroom` (durate del primo piano e del campo lungo, pose del campo lungo).
 * **Rioni**: costante `RIONI` (tratto di ciglio, larghezza e profondità della discesa verso la gravina).
 * **Mezzi**: array `VEHICLES` (nome, colore, ritmo `pace`, sagoma per i menu) e le funzioni in `VehicleFactory`.
@@ -273,7 +279,7 @@ notizie storiche da fonti pubbliche citate qui sotto.
 
 ## Strumenti per sviluppatori
 
-Aggiungi `?debug` all'indirizzo (per esempio `index.html?debug`) per vedere fps, triangoli e
+Aggiungi `?debug` all'indirizzo (per esempio `http://localhost:3000/?debug`) per vedere fps, triangoli e
 posizione sulla rete, e per avere in console l'oggetto `window.gravina`. Esempi:
 
 ```js
@@ -305,13 +311,13 @@ sotto il terreno o sospese, dischi sfasati, decorative sovrapposte) con `node di
 
 * **Autore**: Giuseppe Cassano ([github.com/giuseppecassano5bit](https://github.com/giuseppecassano5bit)).
 
-* **Dati cartografici** (blocco `GEO` in `index.html`): © OpenStreetMap contributors, disponibili
+* **Dati cartografici** (`GEO`, in `dati/geo.json`): © OpenStreetMap contributors, disponibili
   sotto [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). Sono un
   database derivato e restano sotto ODbL; l'attribuzione è visibile nella pagina.
 * **Musica**: i sei brani della radio sono composizioni originali generate dal codice (Web Audio),
   senza campioni né brani di terzi.
 * **Rumore dei motori**: generato dal codice (sezione 11e) dai dati dei motori veri, senza
-  registrazioni: le registrazioni dei motori sono di terzi e il diorama resta un file unico.
+  registrazioni: le registrazioni dei motori sono di terzi e il diorama non carica file audio.
 * **Quote del terreno** della città e della campagna (`GEO.dem`), e la discesa dei rioni del centro
   storico (`GEO.rioni`): modello di elevazione
   Copernicus DEM GLO-30, distribuito gratuitamente con la
@@ -323,7 +329,7 @@ sotto il terreno o sospese, dischi sfasati, decorative sovrapposte) con `node di
   Come chiede l'art. 6(c): "The organisations in charge of the Copernicus programme by law or
   by delegation do not incur any liability for any use of the Copernicus WorldDEM-30".
 * **Codice**: licenza [MIT](LICENSE), © 2026 Giuseppe Cassano. Vale per il codice (CSS, HTML e
-  JavaScript di `index.html`, `tools/`); i dati in `GEO` restano sotto le loro licenze (ODbL per
+  JavaScript di `index.html` e `src/`, `tools/`); i dati in `GEO` restano sotto le loro licenze (ODbL per
   quelli derivati da OSM, licenza del Copernicus DEM per le quote), come scritto qui sopra.
 * **Librerie e caratteri**: [Three.js](https://threejs.org) (MIT) da CDN; Marcellus SC, Barlow e
   Barlow Semi Condensed (SIL Open Font License) da Google Fonts.
@@ -405,7 +411,7 @@ Notizie storiche e posizioni dei monumenti da fonti pubbliche, tra cui:
   Fontana la Stella**: tre alberi sul lato nord verso il ponte (Street View, ottobre 2025). **Via Vittorio
   Veneto**: lampioni a palo neri e paletti di pietra agli incroci (Street View, ottobre 2025). In OSM nel centro
   storico non ci sono alberi né lampioni: ci sono solo quelli visti
-* Facciate delle chiese (blocco N3, tabella `FACCIATE` in `index.html`), solo come riferimento visivo: posizioni e sagome
+* Facciate delle chiese (blocco N3, tabella `FACCIATE` in `src/details/chiese.js`), solo come riferimento visivo: posizioni e sagome
   restano quelle di OSM e Overture, ogni elemento si vede in una foto, nessuna scritta coi nomi. **Santa Sofia**: foto su
   Wikimedia Commons di [Lucrezia Gennaro](https://commons.wikimedia.org/wiki/File:Santa_Sofia_1.jpg) e
   [Asia](https://commons.wikimedia.org/wiki/File:Chiesa_di_Santa_Sofia_(Gravina_in_Puglia).jpg) (CC BY-SA 4.0) e Street View
@@ -425,7 +431,7 @@ Notizie storiche e posizioni dei monumenti da fonti pubbliche, tra cui:
   dall'ombra sul satellite), **Mater Ecclesiae e San Matteo** (ottobre 2025, «15 Via Ciro Menotti»), **SS. Crocifisso e San
   Sebastiano** (ottobre 2025, «148 Via S. Sebastiano»). **San Domenico**: una foto di un utente su Google Maps (ottobre 2024)
   e il satellite (la chiesa è il corpo a sud del chiostro, la facciata su Piazza Cavour). Campanili solo dove si vedono.
-* Scuole (blocco N3, tabella `SCUOLE` in `index.html`), da Street View: Liceo scientifico Tarantino (maggio 2022), ITT
+* Scuole (blocco N3, tabella `SCUOLE` in `src/details/scuole.js`), da Street View: Liceo scientifico Tarantino (maggio 2022), ITT
   Bachelet · IPSIA Galilei (aprile 2025, le due scale antincendio), Montemurro (maggio 2025, «56 Via Tripoli»), Don Saverio
   Valerio (ottobre 2025, «23 Via Sandro Pertini»), Ingannamorte (maggio 2025, «5 Via Carlo Rosselli»), Savio-Fiore (ottobre
   2025, «16 Via Fratelli Cervi»), Benedetto XIII (maggio 2025, «9 Via Libertà»), San Giovanni Bosco (maggio 2025, «14 Via
@@ -459,7 +465,7 @@ Dati geografici della città intera (fase 3.4):
   Piazzetta e palazzi attorno: Street View, ottobre 2025 (`CVK-ykNjSOiGWsAhzkZ46Q`, `87Vpe5MoFgxCUDp40jxGbw`, `Sbsrx9ZDeRTLi0HdmPz88w`, `sfhhNttcWWWOEKs57fjXVQ`); arredo con posizioni stimate (1–2 m).
   Via Angelo Corrado (`_xcXmnlWR-RMOmChvU11uw`), Via XXIV Maggio (`oknvD0qAERzSezxvBJeKTA`) e Via Lopriore (`PxqR16Fm1U039ZNKWrEGuQ`, `28YFgnxW-_tu85MpembDwA`, maggio 2025), casa a est della scuola (`ddDJBGjYuKtG2SCfpQNI6w`, `t269RpI97Z_4ExRbpXp4ow`) e Via Marconi (`4yVdrG5E9lrbhQYqZLWNrQ`), ottobre 2025; Via Fighera (`LX7L7Pp4i2ypZ5r4yc9brg`, `k2pu9v1wa2rZWkcSYaUyGw`) e Via Santa Cecilia (`twWKE-yx48iWSWZH8iUJ5A`) **gennaio 2012**: possono essere cambiate. Numero e forma delle aperture confrontati col diorama, misure a grandi linee.
 * Aggiunte del 10/12/2026 sera, Street View (solo riferimento visivo): palazzo bianco della farmacia in Piazza Pellicciari e testata del palazzo giallo (maggio e ottobre 2025; `e0qP73TF9xkOnSHsSLi-RQ`, `Li4fusdVFujzVWsLOpODfQ`); civici 34 e 38 di Via Fighera (ottobre 2025; `ugULpy9xm1DCtYrUpiQXig`, `qk8W0HbKAUBiBiddUYGc2g`); Via Marconi, lato ovest verso nord (ottobre 2025; `4yVdrG5E9lrbhQYqZLWNrQ`, `gJRP3pJu-cOL1LbOrlAx6A`).
-* Altezze delle case (copia di lavoro `lavoro-mappa`, dall'08/12/2026, solo nelle zone rifatte, `CTR_ZONE` in `index.html`):
+* Altezze delle case (copia di lavoro `lavoro-mappa`, dall'08/12/2026, solo nelle zone rifatte, `dati/ctr-zone.json`):
   Regione Puglia, SIT Puglia, **Carta Tecnica Regionale 1:5000** (volo 2006), fogli 454132 e 454143, punti «quota gronda
   edificio» e «quota piede fabbricato» (UTM 33N WGS84, m s.l.m.); la tabella `CTR_ALTEZZE` la scrive `tools/ctr_puglia.py`
   dagli zip scaricati da sit.puglia.it (non nel repository). Licenza dei dati della Regione da confermare prima di unire su `main`.

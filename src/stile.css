@@ -1,0 +1,764 @@
+/* Gravina 3D · stile dell'interfaccia (spostato da index.html nel passo 2 del refactor, contenuto invariato). */
+/* ────────────────────────────────────────────────────────────────────
+ * TOKEN DI DESIGN
+ * Palette ricavata dal soggetto: tufo, cielo al tramonto, cartelli
+ * turistici marroni della segnaletica italiana, targhe stradali in marmo.
+ * Il diorama ha un solo aspetto (golden hour), quindi un solo tema.
+ * ──────────────────────────────────────────────────────────────────── */
+:root {
+  --tufo: #E8D2A0;
+  --tufo-deep: #B8925A;
+  --gold-tufo: #DFC17B;
+  --bronze: #2E241A;
+  --bronze-light: #4A3A2B;
+  --dusk: #1E2536;
+  --dusk-glass: rgba(26, 31, 46, 0.74);
+  --sunset: #F0A04B;
+  --sunset-soft: rgba(240, 160, 75, 0.35);
+  --sign-brown: #6A3A1C;
+  --marble: #F4EEE2;
+  --marble-edge: #7A6F60;
+  --ink: #2C2620;
+  --ink-soft: #6B5F50;
+  --font-display: "Marcellus SC", "Trajan Pro", Georgia, serif;
+  --font-ui: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-sign: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --gutter: 16px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  color-scheme: dark;
+}
+
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #2A2833; }
+body {
+  font-family: var(--font-ui);
+  color: var(--marble);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--sunset); outline-offset: 3px; }
+
+/* Tela WebGL a tutto schermo */
+#app { position: fixed; inset: 0; }
+#app canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* ── Schermata iniziale ─────────────────────────────────────────────── */
+.start {
+  position: fixed; inset: 0;
+  display: grid; align-items: end;
+  padding: calc(var(--gutter) + var(--safe-top)) calc(var(--gutter) + var(--safe-right))
+           calc(clamp(24px, 7vh, 72px) + var(--safe-bottom)) calc(clamp(16px, 6vw, 88px) + var(--safe-left));
+  background: linear-gradient(90deg, rgba(22, 24, 36, 0.82) 0%, rgba(22, 24, 36, 0.45) 36%, rgba(22, 24, 36, 0) 62%);
+  transition: opacity 1.2s ease, visibility 1.2s;
+}
+.start.is-leaving { opacity: 0; visibility: hidden; }
+.start__panel { max-width: 32rem; display: grid; gap: 1.15rem; }
+.eyebrow {
+  margin: 0;
+  font: 600 0.78rem/1 var(--font-sign);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sunset);
+  font-variant-numeric: tabular-nums;
+}
+.start h1 {
+  margin: 0;
+  font: 400 clamp(2.7rem, 6.4vw, 4.8rem)/0.94 var(--font-display);
+  letter-spacing: 0.02em;
+  color: var(--tufo);
+  /* effetto "inciso nel tufo": luce sotto, ombra sopra */
+  text-shadow: 0 1px 0 rgba(255, 244, 214, 0.35), 0 -1px 0 rgba(60, 38, 16, 0.55), 0 10px 40px rgba(0, 0, 0, 0.35);
+  text-wrap: balance;
+}
+.start h1 small { display: block; font-size: 0.42em; letter-spacing: 0.32em; color: #F3E4C3; margin-bottom: 0.35em; }
+.lede { margin: 0; max-width: 36ch; font: 400 1.06rem/1.55 var(--font-ui); color: #EFE6D4; }
+.start__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; }
+.btn-primary {
+  padding: 1rem 1.7rem;
+  font: 700 1.02rem/1 var(--font-sign);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: #2A1A0C; background: var(--sunset);
+  border: 0; border-radius: 2px; cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(240, 160, 75, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s;
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 16px 40px rgba(240, 160, 75, 0.5); }
+.btn-primary:disabled { opacity: 0.55; cursor: progress; }
+.btn-secondary {
+  padding: 0.95rem 1.4rem;
+  font: 700 0.96rem/1 var(--font-sign);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: #fff; background: var(--dusk-glass);
+  border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 2px; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.3s;
+}
+.btn-secondary:hover:not(:disabled) { transform: translateY(-2px); background: rgba(255, 255, 255, 0.2); border-color: #fff; }
+.btn-secondary:disabled { opacity: 0.55; cursor: progress; }
+.status { font: 500 0.85rem/1.3 var(--font-sign); letter-spacing: 0.06em; color: #D9CCB4; }
+.controls-hint { margin: 0; font: 400 0.9rem/1.5 var(--font-ui); color: #D9CCB4; }
+kbd {
+  display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 0.3em;
+  font: 600 0.8rem/1 var(--font-sign); color: var(--ink);
+  background: var(--marble); border-radius: 3px; box-shadow: 0 2px 0 var(--marble-edge);
+}
+/* Credito e accesso al pannello "Il progetto" */
+.credit {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem;
+  padding-top: 1rem; margin-top: 0.3rem;
+  border-top: 1px solid rgba(232, 210, 160, 0.28);
+}
+.credit__by { margin: 0; display: grid; gap: 0.2rem; }
+.credit__label { font: 600 0.7rem/1 var(--font-sign); letter-spacing: 0.2em; text-transform: uppercase; color: #CDBB98; }
+.credit__name { font: 400 1.25rem/1.2 var(--font-display); color: var(--tufo); letter-spacing: 0.04em; }
+.btn-about {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem 0 0.8rem;
+  font: 700 0.8rem/1 var(--font-sign); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--tufo); background: rgba(244, 238, 226, 0.06);
+  border: 1.5px solid rgba(232, 210, 160, 0.55); border-radius: 99px; cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.btn-about svg { width: 18px; height: 18px; flex: none; }
+.btn-about:hover { background: rgba(244, 238, 226, 0.14); border-color: var(--tufo); transform: translateY(-1px); }
+
+/* Selettore lingua bilingue (Italiano / Inglese) */
+.btn-lang {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem;
+  font: 700 0.82rem/1 var(--font-sign); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--tufo); background: rgba(244, 238, 226, 0.06);
+  border: 1.5px solid rgba(232, 210, 160, 0.55); border-radius: 99px; cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.btn-lang:hover { background: rgba(244, 238, 226, 0.14); border-color: var(--tufo); transform: translateY(-1px); }
+.btn-lang svg { width: 16px; height: 16px; flex: none; color: var(--sunset); }
+
+.lang-pills { display: flex; gap: 0.6rem; margin-top: 0.2rem; }
+.pill-lang {
+  flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  font: 600 0.88rem/1 var(--font-sign); letter-spacing: 0.06em;
+  color: var(--tufo); background: rgba(244, 238, 226, 0.07);
+  border: 1px solid rgba(232, 210, 160, 0.3); border-radius: 4px; cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pill-lang:hover { background: rgba(244, 238, 226, 0.14); border-color: var(--tufo); }
+.pill-lang.is-selected {
+  background: rgba(240, 160, 75, 0.22); border-color: var(--sunset); color: #fff;
+  box-shadow: inset 0 0 0 1px var(--sunset);
+}
+
+/* Senza JavaScript: due righe su cos'è il progetto al posto dei comandi */
+.noscript { margin: 0; padding: 0.8rem 1rem; font: 400 0.95rem/1.5 var(--font-ui); color: var(--ink); background: var(--marble); border-radius: 3px; }
+.noscript p { margin: 0 0 0.5rem; }
+.noscript p:last-child { margin: 0; }
+.noscript a { color: var(--sign-brown); }
+
+/* ── Pannello "Il progetto" ─────────────────────────────────────────────
+ * Un foglio di marmo come le targhe del centro storico, con la testata
+ * marrone dei cartelli turistici. Testo vero nel DOM: lo leggono anche i
+ * motori di ricerca. È un <dialog> nativo: Esc chiude, il fuoco resta dentro. */
+.about {
+  position: fixed; inset: 0 auto 0 0; box-sizing: border-box;
+  width: min(38rem, 100vw); height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: visible;
+  color: var(--ink); background: transparent;
+}
+.about::backdrop { background: rgba(22, 24, 36, 0.5); }
+.about__sheet {
+  box-sizing: border-box; height: 100%;
+  display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: 5px;
+  padding: calc(12px + var(--safe-top)) 12px 0 calc(12px + var(--safe-left));
+  background: var(--marble);
+  box-shadow: 18px 0 48px rgba(0, 0, 0, 0.35);
+}
+.about[open] .about__sheet { animation: sheet-in-left 0.35s ease both; }
+@keyframes sheet-in-left { from { transform: translateX(-32px); opacity: 0; } }
+.about__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.85rem 0.85rem 0.85rem 1.25rem;
+  color: #fff; background: var(--sign-brown);
+  border: 2px solid #fff; outline: 3px solid var(--sign-brown); border-radius: 4px;
+}
+.about__title { margin: 0; font: 400 1.7rem/1.1 var(--font-display); letter-spacing: 0.04em; }
+.about__close {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  color: #fff; background: transparent; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; cursor: pointer;
+}
+.about__close svg { width: 18px; height: 18px; }
+.about__close:hover { background: rgba(255, 255, 255, 0.14); }
+.about__body {
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 1.2rem 1.3rem calc(2rem + var(--safe-bottom)) 1.3rem;
+  /* il testo che scorre sfuma sotto la testata invece di tagliarsi di netto */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+  font: 400 1rem/1.6 var(--font-ui); color: #3D352D;
+  user-select: text;
+}
+.about__body > * { max-width: 62ch; }
+.about__lede { margin: 0; font-size: 1.1rem; line-height: 1.55; color: var(--ink); }
+.about__body h3 { margin: 1.7rem 0 0.45rem; font: 400 1.22rem/1.2 var(--font-display); letter-spacing: 0.03em; color: var(--sign-brown); }
+.about__body p { margin: 0 0 0.7rem; }
+.about__body a { color: var(--sign-brown); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.about__body a:hover { text-decoration-thickness: 2px; }
+.about__body ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+.about__body li { margin-bottom: 0.45rem; }
+.about__body li::marker { color: var(--tufo-deep); }
+.about__keys { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.55rem 1rem; margin: 0.3rem 0 0; }
+.about__keys dt { font: 600 0.98rem/1.6 var(--font-sign); color: var(--ink); }
+.about__keys dd { margin: 0; }
+.about kbd { background: #fff; box-shadow: inset 0 0 0 1px var(--marble-edge), 0 2px 0 var(--marble-edge); }
+
+/* ── HUD durante la visita ──────────────────────────────────────────── */
+.hud { position: fixed; inset: 0; pointer-events: none; transition: opacity 0.8s ease; }
+.hud[hidden] { display: none !important; }
+.hud > * { pointer-events: auto; }
+
+/* Targa stradale in marmo (come quelle del centro storico) */
+.plaque {
+  position: absolute;
+  top: calc(var(--gutter) + var(--safe-top)); left: calc(var(--gutter) + var(--safe-left));
+  box-sizing: border-box;          /* il limite di larghezza comprende il margine interno: niente targa sotto la minimappa */
+  max-width: min(420px, calc(100vw - 2 * var(--gutter) - 200px));
+  padding: 0.55rem 1.05rem 0.6rem;
+  color: var(--ink); background: var(--marble);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 3px var(--marble), inset 0 0 0 4px var(--marble-edge), 0 10px 26px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+.plaque__street { display: block; font: 400 1.18rem/1.2 var(--font-display); letter-spacing: 0.06em; }
+.plaque__dest {
+  display: block; margin-top: 0.15rem;
+  font: 600 0.72rem/1.25 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+/* Minimappa */
+.minimap {
+  position: absolute;
+  top: calc(var(--gutter) + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right));
+  width: 176px; height: 176px; padding: 0; border: 0;
+  border-radius: 4px; background: rgba(244, 238, 226, 0.92);
+  box-shadow: inset 0 0 0 1px var(--marble-edge), 0 10px 26px rgba(0, 0, 0, 0.3);
+  overflow: hidden; cursor: pointer;
+}
+.minimap canvas { display: block; width: 100%; height: 100%; }
+
+/* Scheda monumento: didascalia da museo */
+.card {
+  position: absolute; box-sizing: border-box;
+  top: calc(92px + var(--safe-top)); left: calc(var(--gutter) + var(--safe-left));
+  width: min(340px, calc(100vw - 2 * var(--gutter)));
+  max-height: min(280px, 46dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  display: grid; gap: 0.35rem;
+  padding: 0.95rem 1.1rem 1.05rem;
+  color: var(--ink); background: rgba(244, 238, 226, 0.96);
+  border-radius: 2px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+  opacity: 0; transform: translateY(-8px);
+  /* blocco 4.4: nascosta davvero quando sparisce (non ferma più i tocchi sulla scena, non si raggiunge col Tab) */
+  visibility: hidden;
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+}
+.card.is-visible { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+/* blocco 4.4: se il testo continua sotto, il fondo sfuma (si scorre col dito, la rotella o i tasti) */
+.card.card--more { -webkit-mask-image: linear-gradient(#000 calc(100% - 2.2rem), transparent); mask-image: linear-gradient(#000 calc(100% - 2.2rem), transparent); }
+.card.card--bench { max-height: min(150px, 25dvh); padding: 0.65rem 0.85rem; font-size: 0.88rem; }
+/* Blocco M2: in panchina davanti al monumento, il pulsante per tornare al mezzo */
+.bench-btn {
+  position: absolute; left: 50%; bottom: calc(26px + var(--safe-bottom)); transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
+  animation: bench-in 0.5s ease both;
+}
+.bench-btn { max-width: calc(100vw - 2 * var(--gutter)); font-size: clamp(0.78rem, 2.6vw, 1.02rem); padding: 0.95rem 1.3rem; }
+.bench-btn:hover:not(:disabled) { transform: translateX(-50%) translateY(-2px); }
+.bench-btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.bench-btn[hidden] { display: none; }
+.hud.is-paused .bench-btn { display: none; }
+@keyframes bench-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translateX(-50%); } }
+.card__kicker { font: 600 0.7rem/1.2 var(--font-sign); letter-spacing: 0.16em; text-transform: uppercase; color: #8A5A2B; font-variant-numeric: tabular-nums; }
+.card__title { margin: 0; font: 400 1.32rem/1.15 var(--font-display); letter-spacing: 0.03em; text-wrap: balance; }
+.card__text { margin: 0; font: 400 0.92rem/1.5 var(--font-ui); color: #3D352D; }
+
+/* Incrocio: cartelli turistici marroni */
+.junction {
+  position: absolute; left: 50%;
+  bottom: calc(22px + var(--safe-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100vw - 2 * var(--gutter)), 760px);
+  display: grid; justify-items: center; gap: 0.55rem;
+}
+.junction__head {
+  padding: 0.32rem 0.8rem;
+  font: 600 0.74rem/1 var(--font-sign); letter-spacing: 0.16em; text-transform: uppercase;
+  color: #fff; background: var(--dusk-glass); border-radius: 99px;
+  font-variant-numeric: tabular-nums;
+}
+.signs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+.sign {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.2rem 0.6rem;
+  min-width: 150px; max-width: 240px;
+  padding: 0.55rem 0.9rem 0.6rem 0.7rem;
+  text-align: left; color: #fff; background: var(--sign-brown);
+  border: 2px solid #fff; outline: 3px solid var(--sign-brown); outline-offset: 0;
+  border-radius: 4px; cursor: pointer;
+  opacity: 0.82; transform: scale(0.96);
+  transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
+}
+.sign[aria-checked="true"] {
+  opacity: 1; transform: scale(1.04);
+  outline-color: var(--sunset);
+  box-shadow: 0 0 0 7px var(--sunset-soft), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+.sign__arrow { grid-row: span 2; width: 30px; height: 30px; transition: transform 0.25s ease; }
+.sign__dest { font: 700 1.02rem/1.1 var(--font-sign); letter-spacing: 0.02em; }
+.sign__street { font: 500 0.74rem/1.2 var(--font-sign); letter-spacing: 0.04em; opacity: 0.85; }
+.junction__hint { margin: 0; font: 500 0.8rem/1 var(--font-sign); color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+
+/* Frecce touch ai lati (solo dispositivi con puntatore "grossolano") */
+.touch-arrow {
+  position: absolute; bottom: calc(150px + var(--safe-bottom));
+  width: 66px; height: 66px; display: grid; place-items: center;
+  color: #fff; background: var(--dusk-glass);
+  border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%;
+  cursor: pointer;
+}
+.touch-arrow svg { width: 30px; height: 30px; }
+.touch-arrow--left { left: calc(var(--gutter) + var(--safe-left)); }
+.touch-arrow--right { right: calc(var(--gutter) + var(--safe-right)); }
+.touch-arrow:active { background: var(--sign-brown); }
+/* Blocco 4.5: acceleratore sul telefono, da tenere premuto (sopra i cartelli, a portata di pollice) */
+.boost-btn {
+  position: absolute; right: calc(var(--gutter) + var(--safe-right)); bottom: calc(196px + var(--safe-bottom));
+  width: 68px; height: 68px; display: grid; place-items: center; align-content: center; gap: 1px;
+  color: #fff; background: var(--dusk-glass); border: 2px solid var(--sunset); border-radius: 50%;
+  cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.boost-btn svg { width: 26px; height: 26px; }
+.boost-btn span { font: 700 0.56rem/1 var(--font-sign); letter-spacing: 0.08em; text-transform: uppercase; }
+.boost-btn.is-on { background: var(--sunset); color: #1a1f2e; transform: scale(0.93); }
+.boost-btn[hidden], .hud.is-paused .boost-btn { display: none; }
+@media (prefers-reduced-motion: reduce) { .boost-btn { transition: none; } }
+.boost-opt { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.65rem 0 0; font: 400 0.78rem/1.35 var(--font-ui); color: #D9CCB4; cursor: pointer; }
+.boost-opt[hidden] { display: none; }
+.boost-opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--sunset); }
+.boost-opt strong { color: #f4eee2; font-weight: 600; margin-right: 0.2em; }
+.boost-opt__short { display: none; }
+@media (max-height: 520px) { .boost-opt { margin-top: 0.45rem; } .boost-opt input { width: 18px; height: 18px; } .boost-opt__long { display: none; } .boost-opt__short { display: inline; } }
+
+/* Volo libero V-22 Osprey: comandi touch per smartphone */
+.heli-touch {
+  position: absolute; left: 0; right: 0; bottom: calc(18px + var(--safe-bottom));
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 0 calc(var(--gutter) + var(--safe-left)) 0 calc(var(--gutter) + var(--safe-right));
+  pointer-events: none; z-index: 10;
+}
+.heli-touch[hidden], .hud.is-paused .heli-touch { display: none !important; }
+.heli-dpad, .heli-altitude { display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: auto; }
+.heli-dpad__row { display: flex; gap: 6px; }
+.heli-btn {
+  background: var(--dusk-glass); border: 1.5px solid var(--sunset); border-radius: 8px;
+  color: #fff; font: 700 0.8rem/1 var(--font-sign); text-transform: uppercase;
+  min-width: 44px; height: 44px; display: grid; place-items: center;
+  cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35); transition: transform 0.1s ease, background 0.1s ease;
+}
+.heli-btn:active, .heli-btn.is-active { background: var(--sunset); color: #1a1f2e; transform: scale(0.92); }
+.heli-btn--climb, .heli-btn--descend { width: 72px; font-size: 0.72rem; }
+
+/* Etichette 3D dei monumenti (proiettate ogni frame) */
+.labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.5s ease 1s; }
+.labels.is-visible { opacity: 1; }
+.pin-label {
+  position: absolute; left: 0; top: 0; margin: 0; border: 0; cursor: default;
+  padding: 0.2rem 0.5rem;
+  font: 600 0.72rem/1.1 var(--font-sign); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink); background: rgba(244, 238, 226, 0.92); border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  will-change: transform, opacity;
+}
+/* In pausa le etichette diventano pulsanti: toccale per andarci. */
+.labels.is-interactive .pin-label {
+  pointer-events: auto; cursor: pointer; padding: 0.4rem 0.65rem;
+  color: #2A1A0C; background: var(--sunset);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.labels.is-interactive .pin-label:hover { background: #ffc07a; }
+
+/* Attribuzione dei dati cartografici (licenza ODbL) e delle quote (Copernicus WorldDEM-30, art. 6(b)) */
+.attribution { margin: 0; font: 400 0.72rem/1.4 var(--font-ui); color: #BFB29A; }
+.attribution a { color: inherit; }
+.attribution--hud {
+  position: absolute; right: calc(var(--gutter) + var(--safe-right)); top: calc(var(--gutter) + 176px + 6px + var(--safe-top));
+  font-size: 0.66rem; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); pointer-events: none;
+}
+.attribution--map { margin-top: 0.4rem; font-size: 0.66rem; }
+.attribution--overlay {
+  position: absolute; right: 6px; bottom: 6px; max-width: calc(100% - 150px); padding: 2px 6px;
+  font-size: 0.6rem; line-height: 1.3; text-align: right; color: var(--ink-soft); background: rgba(244, 238, 226, 0.82); border-radius: 2px; pointer-events: none;
+}
+
+/* ── Scelta del mezzo (schermata iniziale e pausa) ──────────────────── */
+.picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+.picker[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.picker__legend { margin: 0 0 0.6rem; font: 600 0.72rem/1 var(--font-sign); letter-spacing: 0.2em; text-transform: uppercase; color: #CDBB98; }
+.vcard {
+  position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; column-gap: 0.65rem;
+  min-height: 60px; padding: 0.5rem 0.7rem;
+  background: rgba(244, 238, 226, 0.07); border: 1px solid rgba(232, 210, 160, 0.3); border-radius: 4px;
+  cursor: pointer; touch-action: manipulation;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.vcard:hover { background: rgba(244, 238, 226, 0.14); }
+.vcard.is-selected { background: rgba(240, 160, 75, 0.2); border-color: var(--sunset); box-shadow: inset 0 0 0 1px var(--sunset); }
+.vcard input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.vcard:has(input:focus-visible) { outline: 3px solid var(--sunset); outline-offset: 2px; }
+.vcard__icon { grid-row: span 2; width: 52px; height: 26px; }
+.vcard__name { font: 700 0.95rem/1.15 var(--font-sign); color: var(--marble); }
+.vcard__tag { font: 500 0.74rem/1.25 var(--font-sign); color: #CDBB98; }
+.vcard__short { display: none; }
+/* Con due velivoli (mongolfiera e Osprey) stanno affiancati a due colonne come le auto */
+.vcard--air { grid-column: auto; }
+
+/* ── Pausa ──────────────────────────────────────────────────────────── */
+.pause-btn {
+  position: absolute;
+  top: calc(var(--gutter) + 176px + 30px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right));
+  display: flex; align-items: center; gap: 0.45rem; height: 46px; padding: 0 1.05rem 0 0.85rem;
+  font: 700 0.84rem/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase;
+  color: #fff; background: var(--dusk-glass); border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 99px;
+  cursor: pointer;
+}
+.pause-btn svg { width: 15px; height: 15px; }
+.pause-btn:active { background: var(--sign-brown); }
+.hud.is-paused .pause-btn, .hud.is-paused .junction, .hud.is-paused .touch-arrow, .hud.is-paused .card { display: none; }
+
+/* Musica e camera libera: pillole come «Pausa», nella stessa colonna a destra */
+.pill {
+  display: flex; align-items: center; gap: 0.45rem; height: 46px; padding: 0 1.05rem 0 0.85rem;
+  font: 700 0.84rem/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase;
+  color: #fff; background: rgba(24, 28, 40, 0.82); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(232, 210, 160, 0.48); border-radius: 99px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.pill:hover { background: rgba(36, 42, 60, 0.92); border-color: var(--sunset); transform: translateY(-1px); }
+.pill svg { width: 15px; height: 15px; flex: none; }
+.pill:active { background: var(--sign-brown); }
+.pill:focus-visible, .radio__next:focus-visible, .radio__vol:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px; }
+.radio {
+  position: absolute; display: flex; flex-direction: row-reverse; align-items: center; gap: 0.45rem;
+  top: calc(var(--gutter) + 176px + 30px + 56px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right));
+}
+/* accesa: bordo e nota color tramonto, e al posto di «Musica» il titolo del brano */
+.radio__toggle[aria-pressed="true"] { border-color: var(--sunset); }
+.radio__toggle[aria-pressed="true"] svg { color: var(--sunset); }
+.radio__toggle[aria-pressed="true"] .radio__label { font: 400 1rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: none; }
+.radio__next {
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  color: #fff; background: var(--dusk-glass); border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 50%; cursor: pointer;
+}
+.radio__next[hidden], .radio__vol[hidden] { display: none; }
+.radio__next svg { width: 13px; height: 13px; }
+.radio__vol { width: 88px; accent-color: var(--sunset); }
+
+/* Blocco 4.2: controllo audio procedurale del motore */
+.engine {
+  position: absolute; display: flex; flex-direction: row-reverse; align-items: center; gap: 0.45rem;
+  top: calc(var(--gutter) + 176px + 30px + 112px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right));
+}
+.engine__toggle[aria-pressed="true"] { border-color: var(--sunset); }
+.engine__toggle[aria-pressed="true"] svg { color: var(--sunset); }
+.engine__toggle[aria-pressed="true"] .engine__label { font: 400 1rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: none; }
+.engine__vol { width: 88px; accent-color: var(--sunset); cursor: pointer; }   /* blocco 4.4: come quello della musica, più facile da prendere */
+.engine__vol[hidden] { display: none; }
+.engine__vol:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px; }
+
+.postcard-btn { position: absolute; top: calc(var(--gutter) + 176px + 30px + 168px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right)); }
+.fullscreen-btn { position: absolute; top: calc(var(--gutter) + 176px + 30px + 224px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right)); }
+.follow-btn { position: absolute; top: calc(var(--gutter) + 176px + 30px + 280px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right)); }
+.follow-btn[hidden] { display: none; }
+.hud.is-paused .radio, .hud.is-paused .engine, .hud.is-paused .follow-btn, .hud.is-paused .fullscreen-btn { display: none; }
+/* mongolfiera (blocco M3): «Vista dalla cesta / Vista esterna» al posto di «Segui il mezzo», che scende di una riga */
+.view-btn { position: absolute; top: calc(var(--gutter) + 176px + 30px + 280px + var(--safe-top)); right: calc(var(--gutter) + var(--safe-right)); }
+.view-btn[hidden], .hud.is-paused .view-btn { display: none; }
+.hud.is-balloon .follow-btn { top: calc(var(--gutter) + 176px + 30px + 336px + var(--safe-top)); }
+/* A piedi in libertà: il pulsante in basso a sinistra, la levetta sul telefono */
+.walk-btn { position: absolute; left: calc(var(--gutter) + var(--safe-left)); bottom: calc(var(--gutter) + var(--safe-bottom)); width: auto !important; padding: 0 1rem !important; gap: 0.45rem; }
+.walk-btn span { display: inline !important; }
+.walk-btn[hidden], .hud.is-paused .walk-btn, .stick[hidden], .hud.is-paused .stick { display: none; }
+.stick { position: absolute; left: calc(var(--gutter) + var(--safe-left)); bottom: calc(var(--gutter) + var(--safe-bottom) + 60px); width: 116px; height: 116px; border-radius: 50%; background: rgba(26, 31, 46, 0.35); border: 2px solid rgba(255, 248, 232, 0.55); touch-action: none; pointer-events: auto; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: rgba(255, 248, 232, 0.9); }
+.hud.is-walk .boost-btn { display: none; }
+
+/* Blocco N8: banner del Giro guidato dei monumenti e toast */
+.tour-hud {
+  position: absolute; top: calc(var(--gutter) + var(--safe-top)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 0.65rem; padding: 0.4rem 0.85rem;
+  background: rgba(22, 24, 28, 0.9); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(230, 186, 66, 0.85); border-radius: 99px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); color: #fff; z-index: 10;
+}
+.tour-hud[hidden] { display: none; }
+.tour-hud__badge { display: flex; align-items: center; gap: 0.35rem; font: 700 0.72rem/1 var(--font-sign); text-transform: uppercase; letter-spacing: 0.12em; color: #e6ba42; }
+.tour-hud__info { font: 500 0.88rem/1.2 var(--font-display); color: #f4eee2; white-space: nowrap; }
+.tour-hud__actions { display: flex; align-items: center; gap: 0.35rem; }
+.tour-hud__btn {
+  padding: 0.3rem 0.65rem; border-radius: 99px;
+  font: 700 0.72rem/1 var(--font-sign); text-transform: uppercase; letter-spacing: 0.08em;
+  color: #fff; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.35); cursor: pointer;
+}
+.tour-hud__btn:hover { background: rgba(255, 255, 255, 0.3); }
+.tour-hud__btn--exit { color: #ffb8b8; border-color: rgba(255, 120, 120, 0.45); }
+.tour-hud__btn--exit:hover { background: rgba(240, 80, 80, 0.3); }
+.hud.is-paused .tour-hud { display: none; }
+
+.toast {
+  position: absolute; bottom: calc(var(--gutter) + 40px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+  padding: 0.65rem 1.35rem; background: rgba(30, 24, 18, 0.94); border: 1.5px solid #cca84a; border-radius: 99px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); color: #fdfaf4; font: 600 0.92rem/1 var(--font-display); letter-spacing: 0.06em;
+  pointer-events: none; z-index: 99; opacity: 0; transform: translateX(-50%) translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* A piedi: pittogramma del pedone nella targa e sui cartelli dei tratti pedonali */
+.plaque.is-walking .plaque__dest::before, .sign--walk .sign__dest::before {
+  content: ''; display: inline-block; width: 0.8em; height: 1em; margin-right: 0.4em; vertical-align: -0.12em;
+  background: currentColor;
+  -webkit-mask: var(--pedone) no-repeat center / contain; mask: var(--pedone) no-repeat center / contain;
+}
+.hud { --pedone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Ccircle cx='9' cy='2.5' r='2.2'/%3E%3Cpath d='M7 6h3.2l2.3 4.2-1.6.8-1.4-2.4-.7 3.4 2.6 3.3V20h-1.8v-4.1l-2.3-2.7-1 3.4L4 20l-1.6-.9 2.5-4.3.9-4.5-1.3.8V14H2.7V9.8z'/%3E%3C/svg%3E"); }
+
+.pause { position: fixed; inset: 0; display: flex; justify-content: flex-end; pointer-events: none; }
+.pause__sheet {
+  pointer-events: auto; box-sizing: border-box;
+  width: min(440px, 100vw); height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; align-content: start; gap: 1.25rem;
+  padding: calc(var(--gutter) + var(--safe-top)) calc(var(--gutter) + 4px + var(--safe-right)) calc(var(--gutter) + 8px + var(--safe-bottom)) calc(var(--gutter) + 4px);
+  background: rgba(24, 27, 40, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.35);
+  animation: sheet-in-right 0.35s ease both;
+}
+@keyframes sheet-in-right { from { transform: translateX(32px); opacity: 0; } }
+@keyframes sheet-in-up { from { transform: translateY(40px); opacity: 0; } }
+.pause__head {
+  position: sticky; top: calc(-1 * (var(--gutter) + var(--safe-top))); z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin: calc(-1 * (var(--gutter) + var(--safe-top))) -4px 0; padding: calc(var(--gutter) + var(--safe-top)) 4px 0.7rem;
+  background: #1c1f2c; box-shadow: 0 1px 0 rgba(232, 210, 160, 0.16);
+}
+.pause__title { margin: 0.3rem 0 0; font: 400 1.3rem/1.15 var(--font-display); letter-spacing: 0.03em; color: var(--tufo); text-wrap: balance; }
+.btn-resume { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.95rem 1.25rem; }
+.btn-resume svg { width: 15px; height: 15px; }
+.pause__h { margin: 0 0 0.6rem; font: 600 0.72rem/1 var(--font-sign); letter-spacing: 0.2em; text-transform: uppercase; color: var(--sunset); }
+/* Interruttore dei suoni del bosco (blocco L): stessa carta scura e accento del tramonto */
+.sound-switch {
+  display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 48px; padding: 0.55rem 0.75rem; text-align: left; cursor: pointer;
+  font: inherit; color: var(--tufo); background: rgba(244, 238, 226, 0.07); border: 1px solid rgba(232, 210, 160, 0.3); border-radius: 4px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.sound-switch:hover { background: rgba(244, 238, 226, 0.14); }
+.sound-switch:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+.sound-switch__track { flex: none; position: relative; width: 38px; height: 22px; border-radius: 11px; background: rgba(244, 238, 226, 0.22); transition: background 0.2s ease; }
+.sound-switch__dot { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #f4eee2; transition: transform 0.2s ease; }
+.sound-switch[aria-checked="true"] .sound-switch__track { background: var(--sunset); }
+.sound-switch[aria-checked="true"] .sound-switch__dot { transform: translateX(16px); }
+.sound-switch__text { display: grid; gap: 0.15rem; }
+.sound-switch__text strong { font: 600 0.92rem/1.2 var(--font-ui); }
+.sound-switch__text small { font: 400 0.78rem/1.35 var(--font-ui); color: #D9CCB4; }
+@media (prefers-reduced-motion: reduce) { .sound-switch__track, .sound-switch__dot { transition: none; } }
+.pause__hint { margin: -0.15rem 0 0.7rem; font: 400 0.86rem/1.45 var(--font-ui); color: #D9CCB4; }
+.bigmap { position: relative; aspect-ratio: 780 / 860; border-radius: 4px; overflow: hidden; background: #efe6d2; box-shadow: inset 0 0 0 1px var(--marble-edge); }
+.bigmap canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+/* Comandi della mappa come piccole targhe di marmo, le stesse delle vie */
+.map-tools { position: absolute; top: 8px; right: 8px; display: grid; gap: 6px; }
+.map-tool, .map-home {
+  min-width: 44px; min-height: 44px; padding: 0 0.7rem;
+  color: var(--ink); background: var(--marble); border: 0; border-radius: 3px; cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--marble), inset 0 0 0 3px var(--marble-edge), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.map-tool { font: 600 1.35rem/1 var(--font-sign); padding: 0; }
+.map-home { position: absolute; left: 8px; bottom: 8px; font: 400 0.95rem/1 var(--font-display); letter-spacing: 0.05em; }
+.map-tool:hover, .map-home:hover { background: #fffaf0; }
+.map-tool:active, .map-home:active { transform: translateY(1px); }
+.map-pick { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 48px; margin-top: 0.5rem; }
+.map-pick__name { font: 600 0.95rem/1.2 var(--font-sign); color: var(--marble); }
+.btn-go {
+  flex: none; min-height: 44px; padding: 0 1.1rem;
+  font: 700 0.84rem/1 var(--font-sign); letter-spacing: 0.1em; text-transform: uppercase;
+  color: #2A1A0C; background: var(--sunset); border: 0; border-radius: 2px; cursor: pointer;
+}
+.btn-go:disabled { opacity: 0.35; cursor: default; }
+.poi-list { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.poi-groups { display: grid; gap: 0.85rem; margin-top: 0.9rem; }
+.poi-group__name { margin: 0 0 0.4rem; font: 600 0.9rem/1.2 var(--font-sign); letter-spacing: 0.02em; color: var(--tufo); }
+.poi {
+  min-height: 40px; padding: 0.45rem 0.75rem;
+  font: 600 0.84rem/1.1 var(--font-sign); letter-spacing: 0.02em; text-align: left;
+  color: #fff; background: var(--sign-brown); border: 1.5px solid rgba(255, 255, 255, 0.8); border-radius: 3px; cursor: pointer;
+}
+.poi--minor { background: rgba(106, 58, 28, 0.5); border-color: rgba(255, 255, 255, 0.45); }
+.poi:hover { background: #82491f; }
+
+/* Dissolvenza del teletrasporto */
+.fade { position: fixed; inset: 0; background: #1d1b24; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+.fade.is-on { opacity: 1; pointer-events: auto; }
+
+/* Pannello di debug (solo con ?debug) */
+.debug { position: fixed; left: 8px; bottom: 8px; font: 12px/1.3 ui-monospace, monospace; color: #fff; background: rgba(0, 0, 0, 0.55); padding: 6px 8px; pointer-events: none; white-space: pre; }
+
+/* ── Adattamento a schermi stretti (telefono in verticale) ──────────── */
+@media (max-width: 640px) {
+  .start { align-items: end; padding-top: calc(var(--gutter) + var(--safe-top)); background: linear-gradient(0deg, rgba(22, 24, 36, 0.92) 0%, rgba(22, 24, 36, 0.78) 54%, rgba(22, 24, 36, 0) 70%); }
+  .start__panel { gap: 0.75rem; max-height: calc(100dvh - var(--gutter) - var(--safe-top)); overflow-y: auto; }
+  .start h1 { font-size: clamp(2.1rem, 10.5vw, 2.8rem); }
+  .lede { font-size: 0.93rem; line-height: 1.45; }
+  .btn-primary { flex: 1 1 auto; }
+  .controls-hint { display: none; }
+  .credit { padding-top: 0.6rem; margin-top: 0; }
+  .credit__name { font-size: 1.1rem; }
+  /* il pannello del progetto occupa tutto lo schermo e sale dal basso */
+  .about { width: 100vw; }
+  .about__sheet { padding: calc(10px + var(--safe-top)) calc(10px + var(--safe-right)) 0 calc(10px + var(--safe-left)); box-shadow: none; }
+  .about[open] .about__sheet { animation-name: sheet-in-up; }
+  .about__title { font-size: 1.4rem; }
+  .about__body { padding: 1.1rem 0.6rem calc(1.6rem + var(--safe-bottom)); font-size: 1rem; }
+  .about__keys { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .about__keys dd { margin-bottom: 0.6rem; }
+  .start { padding-bottom: calc(var(--gutter) + var(--safe-bottom)); }
+  .start__panel { gap: 0.65rem; }
+  .attribution:not(.attribution--hud):not(.attribution--map):not(.attribution--overlay) { font-size: 0.62rem; line-height: 1.35; }
+  .minimap { width: 104px; height: 104px; }
+  .attribution--hud { top: calc(var(--gutter) + 104px + 4px + var(--safe-top)); font-size: 0.6rem; }
+  .pause-btn { top: calc(var(--gutter) + 104px + 24px + var(--safe-top)); width: 48px; height: 48px; padding: 0; justify-content: center; }
+  .pause-btn span { display: none; }
+  .pill { width: 48px; height: 48px; padding: 0; justify-content: center; }
+  .pill span { display: none; }
+  .radio { top: calc(var(--gutter) + 104px + 24px + 58px + var(--safe-top)); }
+  .radio__vol { display: none !important; }     /* sul telefono bastano i tasti del volume */
+  .engine { top: calc(var(--gutter) + 104px + 24px + 116px + var(--safe-top)); }
+  .engine__vol { display: none !important; }
+  .postcard-btn { top: calc(var(--gutter) + 104px + 24px + 174px + var(--safe-top)); }
+  .fullscreen-btn { top: calc(var(--gutter) + 104px + 24px + 232px + var(--safe-top)); }
+  .follow-btn, .view-btn { top: calc(var(--gutter) + 104px + 24px + 290px + var(--safe-top)); }
+  .hud.is-balloon .follow-btn { top: calc(var(--gutter) + 104px + 24px + 348px + var(--safe-top)); }
+  .plaque { max-width: calc(100vw - 2 * var(--gutter) - 116px); padding: 0.45rem 0.8rem 0.5rem; }
+  .plaque__street { font-size: 1rem; }
+  /* blocco 4.4: in verticale la scheda sta nella fascia alta (al massimo un terzo dello schermo) e
+     scorre; il mezzo, a metà schermo, resta libero */
+  .card {
+    top: calc(132px + var(--safe-top)); width: calc(100vw - 2 * var(--gutter) - 116px);
+    max-height: min(15.5rem, 32dvh); padding: 0.65rem 0.8rem 0.75rem; gap: 0.25rem;
+  }
+  .card__kicker { font-size: 0.64rem; letter-spacing: 0.12em; }
+  .card__title { font-size: clamp(1rem, 4.4vw, 1.15rem); }
+  .card__text { font-size: clamp(0.8rem, 3.5vw, 0.88rem); line-height: 1.45; }
+  /* cartelli affiancati in griglia, freccia sopra e destinazione sotto */
+  .signs { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); width: 100%; gap: 0.5rem; }
+  .sign { min-width: 0; max-width: none; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 0.5rem 0.4rem 0.55rem; }
+  .sign__arrow { grid-row: auto; width: 26px; height: 26px; }
+  .sign__dest { font-size: 0.9rem; }
+  .sign__street { display: none; }
+  .junction__hint { display: none; }
+  .touch-arrow { top: 50%; bottom: auto; transform: translateY(-50%); }
+  /* la pausa sale dal basso e lascia vedere il diorama sopra */
+  .pause { align-items: flex-end; }
+  .pause__sheet {
+    width: 100%; height: auto; max-height: 74dvh; border-radius: 14px 14px 0 0;
+    padding-top: 0.9rem; box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.35); animation-name: sheet-in-up;
+  }
+  .pause__head { top: -0.9rem; margin-top: -0.9rem; padding-top: 0.9rem; }
+  .pause__title { font-size: 1.12rem; }
+  .btn-resume { padding: 0.85rem 1.05rem; }
+}
+
+/* ── Portatili e finestre basse: la schermata iniziale deve entrare tutta,
+ *    credito e attribuzione compresi (a 1280×720 finivano sotto il bordo). */
+@media (min-width: 641px) and (max-height: 880px) {
+  .start { padding-bottom: calc(clamp(12px, 2vh, 24px) + var(--safe-bottom)); }
+  .start__panel { gap: 0.62rem; }
+  .start h1 { font-size: clamp(2.1rem, 7vh, 4rem); }
+  .lede { font-size: 0.95rem; line-height: 1.4; }
+  .picker { gap: 0.42rem; }
+  .vcard { min-height: 52px; padding: 0.35rem 0.55rem; }
+  .credit { padding-top: 0.45rem; margin-top: 0; }
+}
+
+/* ── Schermi bassi (telefono in orizzontale) ────────────────────────── */
+@media (max-height: 520px) {
+  .start { align-items: center; padding-top: calc(12px + var(--safe-top)); padding-bottom: calc(12px + var(--safe-bottom)); }
+  .start__panel { max-width: min(30rem, 56vw); max-height: calc(100dvh - 24px); overflow-y: auto; gap: 0.6rem; }
+  .start h1 { font-size: 1.9rem; }
+  .start h1 small { display: inline; margin-right: 0.4em; }
+  .lede, .controls-hint { display: none; }
+  .attribution:not(.attribution--hud):not(.attribution--map):not(.attribution--overlay) { font-size: 0.6rem; line-height: 1.35; }
+  .credit { padding-top: 0.5rem; }
+  .about { width: min(36rem, 72vw); }
+  .about__head { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+  .about__title { font-size: 1.3rem; }
+  .minimap { width: 92px; height: 92px; }
+  .attribution--hud { top: calc(var(--gutter) + 92px + 4px + var(--safe-top)); }
+  .pause-btn { top: calc(var(--gutter) + 92px + 24px + var(--safe-top)); }
+  .radio { top: calc(var(--gutter) + 92px + 24px + 58px + var(--safe-top)); }
+  .engine { top: calc(var(--gutter) + 92px + 24px + 116px + var(--safe-top)); }
+  .engine__vol { display: none !important; }
+  .postcard-btn { top: calc(var(--gutter) + 92px + 24px + 174px + var(--safe-top)); }
+  .fullscreen-btn { top: calc(var(--gutter) + 92px + 24px + 232px + var(--safe-top)); }
+  .follow-btn, .view-btn { top: calc(var(--gutter) + 92px + 24px + 290px + var(--safe-top)); }
+  .hud.is-balloon .follow-btn { top: calc(var(--gutter) + 92px + 24px + 348px + var(--safe-top)); }
+  .plaque { padding: 0.4rem 0.8rem 0.45rem; }
+  .plaque__street { font-size: 1rem; }
+  .card {
+    top: calc(var(--gutter) + 52px + var(--safe-top)); width: min(340px, 46vw);
+    max-height: min(150px, 42dvh); padding: 0.65rem 0.85rem 0.75rem; gap: 0.25rem;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .card__title { font-size: 1.05rem; }
+  .card__text { font-size: 0.82rem; line-height: 1.4; display: block; overflow: visible; }
+  .junction { bottom: calc(10px + var(--safe-bottom)); gap: 0.35rem; }
+  .sign { padding: 0.4rem 0.75rem 0.45rem 0.6rem; }
+  .touch-arrow { display: none !important; }   /* in orizzontale bastano i cartelli */
+  .boost-btn { right: auto; left: calc(var(--gutter) + var(--safe-left)); bottom: calc(var(--gutter) + var(--safe-bottom)); }
+  .hud:not(.is-walk) .walk-btn { bottom: calc(var(--gutter) + var(--safe-bottom) + 86px); }
+  .stick { width: 100px; height: 100px; }
+  .pause__sheet { width: min(400px, 58vw); }
+}
+
+/* ── Telefono, verticale e orizzontale (blocco M3): con cinque mezzi le schede diventano
+ *    tessere su una sola riga, sagoma sopra e nome breve sotto; il nome intero resta per
+ *    i lettori di schermo. Il pannello iniziale si abbassa e il mezzo resta in vista. */
+@media (max-width: 640px), (max-height: 520px) {
+  .picker { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.28rem; }
+  @media (max-width: 440px) and (orientation: portrait) { .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; } }
+  .picker__legend { margin-bottom: 0.45rem; }
+  .vcard {
+    grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 0.3rem;
+    min-height: 62px; padding: 0.5rem 0.15rem 0.45rem; text-align: center;
+  }
+  .vcard--air { grid-column: auto; }
+  .vcard__icon { grid-row: auto; width: 46px; height: 23px; }
+  .vcard__name, .vcard__tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vcard__short {
+    display: block; max-width: 100%;
+    font: 700 clamp(0.62rem, 2.9vw, 0.76rem)/1.1 var(--font-sign); letter-spacing: 0.01em; color: var(--marble);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}
+
+/* Sui touch i suggerimenti da tastiera non servono. */
+@media (pointer: coarse) {
+  .junction__hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start, .card, .sign, .sign__arrow, .btn-primary, .vcard, .fade, .btn-about { transition: none; }
+  .pause__sheet, .about[open] .about__sheet { animation: none; }
+}

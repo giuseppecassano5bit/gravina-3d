@@ -5,6 +5,13 @@
  * - WebGL gira via SwiftShader: più lento di una GPU vera, ma affidabile.
  * Con `gpu: true` usa la GPU vera del computer (per misurare gli fps).
  * Percorso di Chromium personalizzabile con la variabile CHROMIUM_PATH.
+ *
+ * Quale diorama (refactor v2, passo 7):
+ * - GRAVINA_ROOT=cartella  un'altra copia intera del sito (index.html, src/, dati/), per confrontare prima e dopo; percorso
+ *   assoluto o dalla radice del progetto. Una versione da git, dalla radice del progetto (in una sottocartella git archive
+ *   prenderebbe solo quella): `mkdir -p tools/test/shots/prima && git archive main | tar -x -C tools/test/shots/prima`.
+ * - GRAVINA_HTML=file.html un'altra pagina dentro la copia (per esempio un vecchio monolite: shots/prima.html).
+ * - GRAVINA_URL=indirizzo  un server vero al posto dei file (per esempio `npm run serve -- --base /gravina-3d/`, come su Pages).
  */
 import { chromium } from 'playwright';
 import path from 'path';
@@ -16,6 +23,28 @@ export const ROOT = path.resolve(HERE, '../..');
 const THREE_DIR = path.join(HERE, 'node_modules/three');
 export const SHOTS = path.join(HERE, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
+
+/** La cartella del sito provato (GRAVINA_ROOT, altrimenti questo progetto). */
+export const SITO = process.env.GRAVINA_ROOT ? path.resolve(ROOT, process.env.GRAVINA_ROOT) : ROOT;
+
+/**
+ * Apre il diorama nella pagina: dai file di SITO (http://local/… o, per l'AudioWorklet, https://local/…), oppure da GRAVINA_URL.
+ * Il percorso della pagina è GRAVINA_HTML, altrimenti index.html.
+ */
+export async function vaiAlDiorama(page, proto = 'http') {
+  if (process.env.GRAVINA_URL) return page.goto(`${process.env.GRAVINA_URL.replace(/\/?$/, '/')}${process.env.GRAVINA_HTML ?? ''}?debug`);
+  await page.route(`${proto}://local/**`, (r) => r.fulfill({ path: path.join(SITO, decodeURIComponent(new URL(r.request().url()).pathname)) }));
+  return page.goto(`${proto}://local/${process.env.GRAVINA_HTML ?? 'index.html'}?debug`);
+}
+
+// Se dati/ o gli import sono cambiati senza tools/precarica.mjs, il diorama funziona ma su Pages i visitatori potrebbero avere
+// dati vecchi in cache: lo si dice una volta, all'inizio delle prove.
+if (!process.env.GRAVINA_ROOT && !process.env.GRAVINA_URL && fs.existsSync(path.join(ROOT, 'tools/precarica.mjs'))) {
+  try {
+    const { stato } = await import('../precarica.mjs');
+    if (!stato(ROOT).aggiornato) console.log('ATTENZIONE: versioni dei dati o precaricamento da aggiornare: node tools/precarica.mjs');
+  } catch (e) { console.log(`ATTENZIONE: controllo del precaricamento non riuscito (${e.message})`); }
+}
 
 export async function open(opts = {}) {
   // Blocco 4.11: con la GPU vera Chromium a volte apre il «telefono» senza il tocco (pointer: fine, maxTouchPoints 0), e il
@@ -52,9 +81,7 @@ async function openOnce({ w = 1280, h = 720, mobile = false, landscape = false, 
     r.fulfill({ path: path.join(THREE_DIR, r.request().url().split('three@0.170.0/')[1]), contentType: 'application/javascript' }));
   await page.route('https://fonts.googleapis.com/**', (r) => r.fulfill({ body: '', contentType: 'text/css' }));
   await page.route('https://fonts.gstatic.com/**', (r) => r.abort());
-  await page.route('http://local/**', (r) => r.fulfill({ path: path.join(ROOT, new URL(r.request().url()).pathname) }));
-  // GRAVINA_HTML: un'altra copia del diorama (percorso dalla radice), per confrontare prima e dopo
-  await page.goto(`http://local/${process.env.GRAVINA_HTML ?? 'index.html'}?debug`);
+  await vaiAlDiorama(page);
   await page.waitForFunction(() => !document.getElementById('btn-start').disabled
     || /Impossibile/.test(document.getElementById('status').textContent), null, { timeout: 120000 });
   return { browser, page, logs };
