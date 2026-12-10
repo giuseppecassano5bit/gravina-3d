@@ -93,3 +93,74 @@ export function report(logs) {
   console.log(bad.length ? bad.join('\n') : 'Nessun errore in console.');
   return bad.length === 0;
 }
+
+// ── Inquadrature libere (refactor v2, fase 2): pezzi comuni a vista, zenit, confronto e snap ─────────────────────────────
+
+/** Aspetta che i riquadri siano tutti costruiti (segno «gravina:completo», blocco 4.11): prima e dopo si confrontano. */
+export async function pronto(page) {
+  await page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 120000 }).catch(() => {});
+}
+
+/** Nasconde HUD, etichette, schermata iniziale e pannello di debug: negli scatti resta solo il diorama. */
+export async function nascondiInterfaccia(page) {
+  await page.evaluate(() => {
+    document.getElementById('hud').hidden = true;
+    document.querySelector('.labels').hidden = true;
+    document.querySelector('.start')?.setAttribute('hidden', '');
+    const d = document.querySelector('.debug'); if (d) d.hidden = true;
+  });
+}
+
+/** Apre il diorama pronto per gli scatti: riquadri costruiti e interfaccia nascosta. */
+export async function apriPerScatti(opts = {}) {
+  const r = await open(opts);
+  await pronto(r.page);
+  await nascondiInterfaccia(r.page);
+  return r;
+}
+
+/**
+ * Porta la camera libera in un punto. Coordinate del diorama: e (est), n (nord), quote assolute in metri;
+ * una quota "t+3" (stringa) è relativa al terreno in quel punto. Direzione con `guarda: [e, n, quota]` oppure con
+ * `dir: [heading dal nord in senso orario, pitch]` in gradi. Facoltativi: `up` [x, y, z] della scena (default verticale),
+ * `fov` verticale in gradi, `near`. Restituisce la quota del terreno sotto la camera.
+ */
+export async function inquadra(page, cam) {
+  return page.evaluate((c) => {
+    const g = window.gravina, T = g.THREE, rad = Math.PI / 180;
+    const q = (s, e, n) => (String(s).startsWith('t') ? g.Terrain.heightAt(e, n) + Number(String(s).slice(1) || 0) : Number(s));
+    g.rig.mode = 'free';
+    g.rig.setFrame(0, 0, true);
+    g.camera.clearViewOffset();
+    if (c.fov != null || c.near != null) {
+      if (c.fov != null) g.camera.fov = c.fov;
+      if (c.near != null) g.camera.near = c.near;
+      g.camera.aspect = innerWidth / innerHeight;
+      g.camera.updateProjectionMatrix();
+    }
+    g.camera.position.set(+c.e, q(c.y, +c.e, +c.n), -c.n);
+    g.camera.up.set(...(c.up ?? [0, 1, 0]));
+    if (c.dir) {
+      const [h, p] = c.dir;
+      const d = new T.Vector3(Math.sin(h * rad) * Math.cos(p * rad), Math.sin(p * rad), -Math.cos(h * rad) * Math.cos(p * rad));
+      g.camera.lookAt(g.camera.position.clone().add(d));
+    } else {
+      const [te, tn, ty] = c.guarda;
+      g.camera.lookAt(+te, q(ty, +te, +tn), -tn);
+    }
+    g.advance(0.05);
+    return g.Terrain.heightAt(+c.e, +c.n);
+  }, cam);
+}
+
+/** Luce neutra di giorno al posto della golden hour, per confrontare i colori con le foto (approssimata: sole alto e bianco). */
+export async function luceGiorno(page) {
+  await page.evaluate(() => {
+    const g = window.gravina;
+    g.scene.traverse((o) => {
+      if (o.isDirectionalLight) { o.color.set('#fff6e6'); o.intensity = 3.0; o.position.set(o.target.position.x + 40, o.target.position.y + 70, o.target.position.z + 55); }
+      else if (o.isHemisphereLight) { o.color.set('#d6e6ff'); o.groundColor.set('#9a9080'); o.intensity = 1.0; }
+    });
+    if (g.scene.fog) g.scene.fog.color.set('#cfe0f0');
+  });
+}
