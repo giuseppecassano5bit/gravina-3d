@@ -11065,7 +11065,35 @@ const PROSPETTI = [
       { t: 'f', x: [1.8, 5.5, 9.3, 13.1, 19.2, 24.3, 29.4, 34.5, 39.6, 44.7], y: 4.8, w: 1.4, h: 2.7, c: '#f3ebdd', p: '#7a5c40', tim: 'lunetta' },
       { t: 'f', x: [1.8, 5.5, 9.3, 13.1, 19.2, 24.3, 29.4, 34.5, 39.6, 44.7], y: 9.4, w: 1.35, h: 2.9, c: '#f3ebdd', p: '#7a5c40', fr: 0.24 },
     ] },
-  // SCUOLA (Circolo didattico San Giovanni Bosco, Corso V. Emanuele 32–34; i dati OSM la uniscono all'edificio rosso a est, qui non toccato):
+  // Edificio a est della scuola, fronte sul Corso (residui, subagente C, 10/12/2026): è un solo muro OSM di 14,7 m ma sono due facciate,
+  // gialla a est (quattro piani) e rossa a ovest (due piani e attico, col portone arcuato). Fonte: SV «50 Corso Vittorio Emanuele», ott 2025,
+  // panoid ddDJBGjYuKtG2SCfpQNI6w (vero 40.8166486,16.4177289), raddrizzato; basamento e vani del piano terra controllati dal pano «34 Corso»
+  // t269RpI97Z_4ExRbpXp4ow. NON VERIFICATO: il portone giallo e la finestra sopra (dietro gli alberi), il fianco ovest oltre l'intonaco liscio.
+  { fonte: 'SV 50 Corso Vittorio Emanuele, ott 2025 (casa gialla a est della scuola)', a: [366.8, -89.9], b: [359.9, -92.7], alto: 19.2, muro: '#ecd493', base: [2.3, '#c4b69c'],
+    corpo: [10, '#a9583c'], lesene: [[0.68, 2.3, 18.6, 0.95, '#efe8d4']],
+    cornici: [[5.9, 0.4, 0.15, '#efe6cf'], [18.6, 0.6, 0.45, '#e8dec2']],
+    apri: [
+      { t: 'porta', x: [4.3], y: 0, w: 2.4, h: 4.3, c: '#efe8d4', p: '#c9a862', fr: 0.26 },
+      { t: 'f', x: [4.3], y: 4.8, w: 1.0, h: 0.95, c: '#efe8d4' },
+      { t: 'f', x: [2.3], y: 1.3, w: 0.35, h: 0.65, p: '#8e2f24' },
+      { t: 'pf', x: [4.05], y: 7.05, w: 1.25, h: 2.6, c: '#efe6cf', p: '#2f5a46', tim: 'cappello' },
+      { t: 'pf', x: [2.35, 5.7], y: 12.0, w: 1.15, h: 1.8, c: '#efe6cf', tim: 'cappello' },
+      { t: 'pf', x: [2.35, 5.7], y: 16.0, w: 1.15, h: 1.35, c: '#efe6cf', tim: 'cappello' },
+    ],
+    balconi: [[2.7, 6.65, 7.0, 0.7, '#e8e0c8', '#eeeae0'], [0.9, 8.05, 11.95, 1.1, '#d9d0b6', '#e4e0d2', []], [0.9, 8.05, 15.95, 1.1, '#d9d0b6', '#e4e0d2', []]] },
+  { fonte: 'SV 50 Corso Vittorio Emanuele, ott 2025 (casa rossa a est della scuola)', a: [359.9, -92.7], b: [353.2, -95.4], alto: 13.6, muro: '#d98166', base: [2.3, '#c4b69c'],
+    lesene: [[6.6, 2.3, 13.3, 0.9, '#d8d0c2']],
+    cornici: [[5.9, 0.4, 0.15, '#efe6d8'], [11.6, 0.4, 0.3, '#efe6d8'], [12.0, 1.35, 0.03, '#bd9b86'], [13.35, 0.25, 0.1, '#cfc6b8']],
+    apri: [
+      { t: 'porta', x: [3.05], y: 0, w: 2.5, h: 4.3, c: '#eee8da', p: '#d9c28f', fr: 0.28 },
+      { t: 'f', x: [3.05], y: 4.75, w: 1.15, h: 1.0, c: '#eee8da' },
+      { t: 'f', x: [1.1, 4.95], y: 1.25, w: 0.6, h: 0.75, p: '#8e2f24' },
+      { t: 'pf', x: [3.0], y: 7.1, w: 1.7, h: 2.75, c: '#efe6d8', p: '#d8cfa8', tim: 'cappello' },
+    ],
+    balconi: [[1.25, 6.55, 7.0, 0.9, '#cfc4ad', '#2b2723', [2.2, 5.5]]] },
+  // fianco ovest sul cortile della scuola: intonaco liscio segnato dal tempo, nessuna finestra visibile.
+  { fonte: 'SV 34 Corso Vittorio Emanuele, ott 2025 (fianco ovest della casa rossa)', a: [353.2, -95.4], b: [355.8, -102.3], alto: 12.6, muro: '#ddd3c6' },
+  // SCUOLA (Circolo didattico San Giovanni Bosco, Corso V. Emanuele 32–34; i dati OSM la uniscono all'edificio a est, che ha le sue righe sopra):
   // lungo edificio rosa a due piani dietro il muro di sostegno e la ringhiera (Details.scuolaBosco li disegna già, con lo zoccolo, il cornicione,
   // le lesene d'angolo e il portale coi gradini). PIANO TERRA: sta in parte dietro il muro e il filare di alberi potati: si vedono solo i vani
   // dei finestroni ad arco con la cornice bianca (due righe di finestre: ad arco in basso, rettangolari e alte sopra, sul marcapiano), quindi le
@@ -11073,7 +11101,7 @@ const PROSPETTI = [
   // Non c'è un timpano: il corpo centrale ha pilastri bianchi, trabeazione e attico con la scritta (non modellata) un poco più alti delle ali.
   // NON VERIFICATO: gli assi e il numero delle finestre del padiglione centrale e dell'ala ovest (alberi, solo di scorcio), il piano terra
   // sotto il muro, le quote assolute (qui da quota strada, il piano rialzato sta circa 2,4 m sopra). Non modellati: scritta, rampa, cancello,
-  // gradini (già in scuolaBosco), l'edificio rosso a est (altro corpo, non toccato).
+  // gradini (già in scuolaBosco).
   // Testata ovest del fronte (non verificata: finestre non visibili): solo zoccolo e cornicione.
   { fonte: 'SV 32 Corso Vittorio Emanuele, ott 2025 (testata ovest, non verificata)', a: [291.1, -130.7], b: [280.1, -135.1], alto: 12.0, muro: '#ecc4ad', base: [2.4, '#d9c3b0'],
     cornici: [[5.1, 0.25, 0.1, '#efe6d8'], [10.2, 1.7, 0.45, '#ebdfcd']] },
