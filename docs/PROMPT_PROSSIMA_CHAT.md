@@ -1,28 +1,17 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `refactor/v2-moduli`. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch main. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primo punto), docs/DESIGN.md sezione 1b e le prime ~40 righe di docs/DA_FARE.md
-(resoconto della fase 1 del refactor v2 e roadmap delle fasi 2–4).
+PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primo punto), docs/DESIGN.md sezione 1b e le prime ~40 righe di docs/DA_FARE.md.
 
-## STATO (10/12/2026)
-
-- **Fase 1 del refactor v2 chiusa** sul branch `refactor/v2-moduli` (passi 0–8, un commit per passo da 79d87cd): `index.html` è solo la
-  pagina, il codice sta in 52 moduli ES in `src/`, i dati in 5 JSON in `dati/`, senza build; `tools/precarica.mjs` scrive le versioni
-  `?v=` dei dati e il precaricamento; `npm run pages` prova il sito sotto `/gravina-3d/`. Mondo identico a prima (`npm run impronta`).
-- **Il branch NON è unito su `main`** e non è stato spinto: l'unione la decide il committente. Prima di unire: `npm run simula`,
-  `npm run interazioni`, `npm run pages` verdi; poi pull request verso `main`.
-- Da fare a fase chiusa (in DA_FARE): rifare la `.venv` di Python; decidere le due altezze CTR lasciate com'erano.
-
-## PROSSIMO PASSO
-
-Aspetta l'indicazione del committente: (a) unire `refactor/v2-moduli` su `main`, oppure (b) aprire la **fase 2** (comando rapido in
-`tools/test` per screenshot multi-vista di un monumento o di una facciata). Ogni fase si apre con un piano e aspetta l'approvazione
-esplicita. Regole: lavora solo sul branch indicato, niente push automatici, non toccare `main` senza ok; non toccare i branch del
-9 dicembre (`prova-antigravity`, `antigravity-museo-est`, `zona-finia`); non committare `.claude/worktrees/`, `.codegraph/`,
-`.graphifyignore`. Commit piccoli in italiano. A ogni stop dai tu il prompt per la nuova chat (aggiorna questo file).
+Stato: fase 1 del refactor v2 unita su main (PR #43, commit 74e2b4b) e pubblicata; sito verificato (59 file uguali a main, impronta
+identica alla base, console pulita). Il diorama è index.html + 52 moduli ES in src/ + 5 JSON in dati/, senza build.
+Da fare a fase chiusa: rifare la .venv di Python; decidere le due altezze CTR lasciate com'erano.
+Prossimo passo: proponimi il piano della fase 2 (comando rapido in tools/test per screenshot multi-vista di un monumento o di
+una facciata) e aspetta la mia approvazione. Lavora su un branch nuovo, niente push automatici, non toccare i branch del 9 dicembre,
+non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit piccoli in italiano.
 
 ---
 
-## (Sospeso fino all'unione del refactor) Programma delle facciate
+## (Sospeso) Programma delle facciate
 
 Le righe qui sotto valgono quando si riprendono le facciate; dal refactor le righe si aggiungono con
 `node tools/facciata.mjs aggiungi` in `dati/prospetti.json`, non più in `index.html`.
