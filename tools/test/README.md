@@ -97,7 +97,25 @@ la scelta arrivi sotto i 25 km/h:
 npm run velocita
 ```
 
-Due strumenti per lo sviluppo:
+Viste rapide (refactor v2, fase 2): un luogo o una facciata da più punti di vista, senza guidare il diorama, per
+confrontarli con Street View e le foto. Per ogni vista stampa la camera; tutte insieme finiscono in un foglio di contatto.
+
+```bash
+npm run snap -- --lista                     # id dei luoghi e facciate di dati/prospetti.json (con l'indice)
+npm run snap -- --place duomo               # nord, est, sud, ovest (oblique), alto (nord in alto), occhio (da una via che lo vede)
+npm run snap -- --facciata 132              # prospetto raddrizzato, fronte, scorcio-sx, scorcio-dx, alto
+npm run snap -- --facciata "65 Viale Orsini" # anche per testo cercato in fonte e nota (se ne trova più d'una, le elenca)
+npm run snap -- --punto 66.7,-177.8 --raggio 20   # un punto qualunque, come un luogo
+#   --viste prospetto,fronte   solo alcune viste · --giorno luce neutra · --nome cartella di uscita
+# uscita: shots/snap-<nome>/<vista>.png e shots/snap-<nome>/foglio.png
+```
+
+Il **prospetto** è in proiezione ortogonale, perpendicolare al muro, col piano vicino 2,5 m davanti al fronte (alberi, lampioni
+e case di fronte non coprono niente; balconi e cornici restano): si legge come una foto raddrizzata con `facciata.mjs raddrizza`,
+e la scala in px/m è stampata. Le viste dalla strada restano sulla via davanti al fronte e prima del primo ostacolo, come l'auto
+di Street View: nelle vie strette il fov si allarga (fino a 100°). Una sessione di Chromium alla volta, circa un minuto a comando.
+
+Altri strumenti per lo sviluppo:
 
 ```bash
 # inquadrature libere: nome, poi gruppi di sei numeri (camera est nord quota, punto guardato est nord quota);

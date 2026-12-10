@@ -16,9 +16,15 @@ Da fare ora che la fase 1 è chiusa:
 
 **Roadmap del refactor v2 dopo la fase 1 (promemoria del committente, 10/12/2026)**: ogni fase si apre col suo piano e
 aspetta l'approvazione esplicita del committente.
-- **Fase 2: viste rapide.** Un comando in `tools/test` (`npm run snap -- --place <id>`) che fa da solo gli screenshot da
-  più punti di vista di un singolo monumento o di una facciata, per confrontarli con Street View e le foto senza guidare
-  il diorama a mano (base già pronta: `window.gravina.goTo`/`placeAt`, `vista.mjs`, `zenit.mjs`, `confronto.mjs`).
+- **Fase 2: viste rapide — fatta sul branch `refactor/v2-fase2-snap` (11/12/2026), da unire su `main` con l'approvazione del
+  committente.** `npm run snap -- --place <id>` (quattro oblique, dall'alto, ad altezza d'occhio da una via che vede il luogo),
+  `--facciata <indice o testo>` (prospetto raddrizzato in proiezione ortogonale con la scala in px/m, fronte dalla strada, due
+  scorci, dall'alto), `--punto e,n`, `--lista`; tutte le viste anche in `shots/snap-<nome>/foglio.png`. I pezzi comuni delle
+  inquadrature (`apriPerScatti`, `inquadra`, `luceGiorno`) stanno in `tools/test/common.mjs`, e `vista`, `zenit` e `confronto`
+  li usano (scatti identici byte per byte a prima). **Limiti**: l'altezza di un luogo è stimata coi raggi verticali vicino al
+  centro (un campanile ai margini può restare fuori dal quadro delle oblique); una facciata senza `alto` usa la gronda CTR come
+  il diorama, o 9 m; la vista «alto» di una facciata guarda dalla strada a 50° e nelle vie strette mostra soprattutto i tetti;
+  il comando di `vista.mjs` stampato per ogni vista usa il fov del diorama, non quello dello scatto.
 - **Fase 3: facciate e materia.**
   - aggiornare la skill `rileva-facciata` per lavorare **in blocco** da screenshot ampi (più fronti per scatto, una via per volta);
   - modelli `.glb` compressi con Draco **solo per i landmark principali** (10–15: Cattedrale, Ponte Acquedotto, chiese
