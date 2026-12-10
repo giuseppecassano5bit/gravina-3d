@@ -107,6 +107,72 @@
   ╚══════════════════════════════════════════════════════════════════════╝
 -->
 <link rel="stylesheet" href="./src/stile.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<!-- @@PRECARICA-INIZIO@@ generato da tools/precarica.mjs: non modificare a mano -->
+<link rel="preload" href="./dati/geo.json?v=5d27c2eda3" as="fetch" crossorigin>
+<link rel="preload" href="./dati/ctr.json?v=8bebfe68fc" as="fetch" crossorigin>
+<link rel="preload" href="./dati/earth-tetti.json?v=227e965b3d" as="fetch" crossorigin>
+<link rel="preload" href="./dati/ctr-zone.json?v=c56b8ba158" as="fetch" crossorigin>
+<link rel="preload" href="./dati/prospetti.json?v=473316168d" as="fetch" crossorigin>
+<link rel="modulepreload" href="./src/config.js">
+<link rel="modulepreload" href="./src/util.js">
+<link rel="modulepreload" href="./src/dati.js">
+<link rel="modulepreload" href="./src/geo.js">
+<link rel="modulepreload" href="./src/details/meninni.js">
+<link rel="modulepreload" href="./src/details/capotenda.js">
+<link rel="modulepreload" href="./src/details/casino-scacchi.js">
+<link rel="modulepreload" href="./src/details/sportland.js">
+<link rel="modulepreload" href="./src/details/villette.js">
+<link rel="modulepreload" href="./src/details/chiese.js">
+<link rel="modulepreload" href="./src/details/scuole.js">
+<link rel="modulepreload" href="./src/details/index.js">
+<link rel="modulepreload" href="./src/edifici.js">
+<link rel="modulepreload" href="./src/mondo.js">
+<link rel="modulepreload" href="./src/riquadri.js">
+<link rel="modulepreload" href="./src/rete.js">
+<link rel="modulepreload" href="./src/bosco.js">
+<link rel="modulepreload" href="./src/terreno.js">
+<link rel="modulepreload" href="./src/paesaggio.js">
+<link rel="modulepreload" href="./src/details/san-michele.js">
+<link rel="modulepreload" href="./src/details/hortus.js">
+<link rel="modulepreload" href="./src/mezzi/pedone.js">
+<link rel="modulepreload" href="./src/scena.js">
+<link rel="modulepreload" href="./src/mezzi/mezzi.js">
+<link rel="modulepreload" href="./src/mezzi/conducente.js">
+<link rel="modulepreload" href="./src/mezzi/volo.js">
+<link rel="modulepreload" href="./src/mezzi/volo-osprey.js">
+<link rel="modulepreload" href="./src/camera.js">
+<link rel="modulepreload" href="./src/ui/minimappa.js">
+<link rel="modulepreload" href="./src/ui/mappa.js">
+<link rel="modulepreload" href="./src/ui/i18n.js">
+<link rel="modulepreload" href="./src/ui/interfaccia.js">
+<link rel="modulepreload" href="./src/audio/radio.js">
+<link rel="modulepreload" href="./src/audio/bosco.js">
+<link rel="modulepreload" href="./src/audio/motori.js">
+<link rel="modulepreload" href="./src/audio/bruciatore.js">
+<link rel="modulepreload" href="./src/audio/passi.js">
+<link rel="modulepreload" href="./src/mezzi/mongolfiera.js">
+<link rel="modulepreload" href="./src/mezzi/osprey.js">
+<link rel="modulepreload" href="./src/details/cattedrale.js">
+<link rel="modulepreload" href="./src/details/piazza-scacchi.js">
+<link rel="modulepreload" href="./src/details/centro-storico.js">
+<link rel="modulepreload" href="./src/details/cultura.js">
+<link rel="modulepreload" href="./src/details/villa.js">
+<link rel="modulepreload" href="./src/details/vie.js">
+<link rel="modulepreload" href="./src/details/parchi.js">
+<link rel="modulepreload" href="./src/details/bosco-da-vicino.js">
+<link rel="modulepreload" href="./src/details/botromagno.js">
+<link rel="modulepreload" href="./src/details/sport.js">
+<link rel="modulepreload" href="./src/details/fiera.js">
+<link rel="modulepreload" href="./src/details/tutti.js">
+<!-- @@PRECARICA-FINE@@ -->
 </head>
 <body>
 
@@ -437,15 +503,6 @@
 
 <!-- Dissolvenza per il teletrasporto -->
 <div class="fade" id="fade" aria-hidden="true"></div>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
 
 <script type="module" src="./src/main.js"></script>
 </body>

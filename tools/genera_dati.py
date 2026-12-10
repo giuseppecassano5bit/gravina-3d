@@ -4050,6 +4050,16 @@ def write_geo(text: str):
     GEO_JSON.parent.mkdir(exist_ok=True)
     GEO_JSON.write_text(text, encoding='utf-8')
     print(f'  {GEO_JSON.relative_to(ROOT)} aggiornato ({len(text.encode()) / 1024:.0f} KB di dati)')
+    aggiorna_versioni()
+
+
+def aggiorna_versioni():
+    """Nuove versioni ?v= in src/dati.js e precaricamento in index.html (tools/precarica.mjs, refactor v2, passo 7)."""
+    import subprocess
+    try:
+        subprocess.run(['node', str(ROOT / 'tools' / 'precarica.mjs')], check=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f'  ATTENZIONE: versioni dei dati non aggiornate ({e}): lancia `node tools/precarica.mjs`')
 
 
 def preview(path, edges, deco, buildings, city, arches, feats, extra):

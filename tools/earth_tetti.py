@@ -80,6 +80,7 @@ def scrivi_tetti(rows):
     json.loads(text)                                      # deve essere JSON valido: altrimenti non si scrive niente
     TETTI_JSON.write_text(text, encoding='utf-8')
     print(f'{TETTI_JSON.relative_to(C.ROOT)} aggiornato')
+    C.aggiorna_versioni(C.ROOT)
 
 
 def main():

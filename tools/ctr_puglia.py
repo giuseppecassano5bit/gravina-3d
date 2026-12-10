@@ -409,6 +409,16 @@ def scrivi_ctr(rows, urows):
     json.loads(text)                                      # deve essere JSON valido: altrimenti non si scrive niente
     CTR_JSON.write_text(text, encoding='utf-8')
     print(f'{CTR_JSON.relative_to(ROOT)} aggiornato')
+    aggiorna_versioni(ROOT)
+
+
+def aggiorna_versioni(root):
+    """Dopo aver scritto dati/: nuove versioni ?v= in src/dati.js e precaricamento in index.html (tools/precarica.mjs, refactor v2)."""
+    import subprocess
+    try:
+        subprocess.run(['node', str(root / 'tools' / 'precarica.mjs')], check=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f'ATTENZIONE: versioni dei dati non aggiornate ({e}): lancia `node tools/precarica.mjs`')
 
 
 

@@ -1,6 +1,6 @@
 // Cerca difetti visibili delle vie nei riquadri (fuori dal centro storico): vie sotto il terreno,
 // vie che galleggiano, dischi degli incroci sfasati, curve spezzate, vie decorative sovrapposte.
-// Uso: node difetti.mjs shots/difetti.json   (con GRAVINA_HTML=percorso/copia.html un'altra versione)
+// Uso: node difetti.mjs shots/difetti.json   (con GRAVINA_ROOT=cartella un'altra copia del sito; GRAVINA_HTML per un vecchio monolite)
 // Scritto nel piano dei blocchi M; blocco M1: una via «galleggia» solo se sotto il suo bordo non c'è
 // né terreno né un'altra via o il disco di un incrocio (agli incroci il bordo sta sul disco), e il
 // disco si confronta con il suo orlo (Tiles.discRim) dove c'è.

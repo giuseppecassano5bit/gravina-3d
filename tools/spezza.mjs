@@ -21,7 +21,9 @@
 // descrittori: un getter resterebbe un getter). Nessun file tocca Details mentre si carica, quindi l'ordine in cui il browser
 // valuta i moduli non conta; tutti.js lo importa main.js, e Details si usa solo dentro main().
 //
+// Alla fine chiama tools/precarica.mjs (versioni dei dati e modulepreload in index.html, passo 7).
 // Dopo averlo eseguito: `cd tools/test && npm run impronta -- dopo` (un errore di ordine fra moduli si vede al caricamento).
+// Dal passo 6 la fonte del codice è src/: lo script serve solo a ripartire da un monolite (vedi --da).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -416,4 +418,8 @@ for (const f of generati) { const p = path.join(ROOT, 'src', f); if (!out.has(f)
 for (const [f, t] of out) { const p = path.join(ROOT, 'src', f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); }
 const nuovo = `${html.slice(0, m0)}<script type="module" src="./src/main.js"></script>${html.slice(m1 + CHIUDI.length)}`;
 fs.writeFileSync(path.join(ROOT, 'index.html'), nuovo);
-console.log('scritti src/ e index.html');
+// passo 7: versioni dei dati e precaricamento, come dopo ogni modifica
+const { stato } = await import('./precarica.mjs');
+const st = stato(ROOT);
+if (!st.aggiornato) st.scrivi();
+console.log(`scritti src/ e index.html (precaricati ${st.dati.length} file di dati e ${st.moduli.length} moduli)`);

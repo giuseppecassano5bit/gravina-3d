@@ -172,5 +172,7 @@ if (cmd === 'lati') {
   }
   if (errori) { console.error('niente scritto: correggi e rilancia'); process.exit(1); }
   scrivi(doc);
-  console.log(`dati/prospetti.json aggiornato; colori letti dall'immagine: ${punti.length}`);
+  const st = (await import('./precarica.mjs')).stato();   // nuova versione ?v= dei dati (passo 7)
+  if (!st.aggiornato) st.scrivi();
+  console.log(`dati/prospetti.json aggiornato; colori letti dall'immagine: ${punti.length}; versione dei dati aggiornata`);
 } else console.log('comandi: lati | raddrizza | aggiungi (vedi l’inizio del file)');
