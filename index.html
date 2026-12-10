@@ -5118,7 +5118,7 @@ const Buildings = {
       // soglia del piano terra è più alta della strada ci sono i gradini, dove c'è posto fuori dalla
       // carreggiata (altrimenti è una finestra); sotto un piano terra molto rialzato, una porta a filo strada.
       // lavoro-mappa (richiesta del committente): sulle case CTR solo le aperture contate su Earth (EARTH_FACCIATE), mai a caso
-      if (kind === 3 || height < 3.5 || unita) return;
+      if (kind === 3 || height < 3.5 || unita || facade?.senzaFinestre) return;   // Sant'Agostino: solo le aperture viste
       const ccw = Plane.signedArea(outer) > 0, H = CONFIG.buildings.floorHeight;
       const earthFronti = EARTH_FACCIATE.filter((f) => f.edifici.some(([x, y]) => Math.hypot(ce - x, cn - y) < 0.3));
       for (let i = 0; i < outer.length; i++) {
@@ -11287,6 +11287,21 @@ const FACCIATE = {
       gradini: { n: 3, w: 1.9, fondo: 1.15, x: 3.0 },
       ringhiera: [[-0.6, 1.7, 2.2]],
     },
+    // ── Sant'Agostino (subagente A, 10/12/2026) ──
+    {
+      // SANT'AGOSTINO (OSM kind=church tra Via San Vito Vecchio e Piazza Pellicciari), verso est-sud-est sulla piazzetta
+      // (Street View, ottobre 2025: «6 Via S. Vito Vecchio», pano oilomcUhdv7VGZI3tS9-UQ e 6rAatdSJiZEj26H43JC5Yg;
+      // «20 Piazza Pellicciari»). Facciata di pietra chiara a due ordini: quattro lesene sui piedistalli, fregio con
+      // formelle e rosette, cornicione; finestra col timpanetto curvo, portale col frontone spezzato, due porte piccole,
+      // due nicchie fra le targhe; in alto lo schermo col finto oculo ovale, le volute concave, i due vasi di pietra agli
+      // angoli, il frontone triangolare con la croce e il galletto. Il campanile (cella con la campana e la balaustra,
+      // cupolino, croce) sta sopra l'angolo del convento, a sinistra. Larghezza e quote dal raddrizzamento (18,75 m).
+      id: 'agostino', dentro: [70, -131], a: [79.1, -145.5], b: [85.0, -127.7], alto: 12.8, tetto: 'capanna', falda: 2.4,
+      frontone: false, colore: '#ebe4d2', muro: '#e4dac3', soglia: 0, senzaFinestre: true,
+      lesene: [[-8.8, 1.1, 2.55], [-4.55, 1.3, 2.55], [4.55, 1.3, 2.55], [8.8, 1.1, 2.55]],
+      cornicione: { y: 12.45 },
+      speciale: 'agostino',
+    },
     // ── Città ──
     {
       // SANTUARIO MADONNA DELLE GRAZIE (OSM w411139821), su Via Madonna della Grazia, verso sud-sud-ovest (foto su Commons;
@@ -11451,7 +11466,6 @@ const Details = {
     this.senzaGiardini = [];             // blocco 4.10: zone senza i giardinetti delle unità (Villette._gardens), { c, r }
 
     // Chiese: portale con timpano, gradino e oculo sul lato che guarda la via.
-    const agostino = DATA.locate("Parrocchia San Giovanni Battista in Sant'Agostino - Gravina in Puglia");
     GEO.buildings.forEach(([kind, nameIdx, , rings], index) => {
       const name = DATA.name(nameIdx);
       if (kind !== 1 || Buildings.rockChurches.has(index)) return;   // le chiese rupestri hanno il fronte scavato
@@ -11468,11 +11482,6 @@ const Details = {
       if (purgatorio) this.purgatorio(f);
       else this.churchPortal(f, big, !sanFrancesco);
       if (sanFrancesco) this.sanFrancescoFront(f, front.len);
-      // Blocco D: Sant'Agostino ha i vasi di pietra agli angoli della facciata.
-      const top = tops.get(name ?? `#${index}`)?.top;
-      if (agostino && top && outer.some(([e, n]) => Math.hypot(e - agostino[0], n - agostino[1]) < 6)) {
-        for (const s of [-1, 1]) f.add(new THREE.LatheGeometry([[0, 0], [0.3, 0], [0.22, 0.2], [0.38, 0.55], [0.2, 0.9], [0.26, 1.0], [0, 1.1]].map(([a, b]) => new THREE.Vector2(a, b)), 6), this.col.light, s * (front.len / 2 - 0.5), top, 0.1);
-      }
       this.keepOut.push({ M: f.M, n: f.n, half: purgatorio ? 3.4 : big ? 2.6 : 2.2, top: f.ground + (purgatorio ? 9.6 : big ? 10.5 : 8.5) });
     });
 
@@ -14079,6 +14088,133 @@ const Details = {
     if (S.vela && !S.speciale) this._vela(fe, S.vela, at(S.vela.x), light);
     if (S.speciale) this['_' + S.speciale](f, fe, S, { M, n, t, w, y, top, wall, light, pier });
     this.keepOut.push({ M, n, half: w / 2 + 0.3, top: Math.max(top + (roof?.rise ?? 0), y + (S.secondo?.y1 ?? 0)) + 1 });
+  },
+
+  /**
+   * SANT'AGOSTINO, il resto della facciata (Street View, ottobre 2025): fregio, portale col frontone spezzato, finestra,
+   * porte piccole, nicchie e targhe; lo schermo del secondo ordine col finto oculo, le volute, i vasi e il frontone; il
+   * campanile sopra l'angolo del convento.
+   */
+  _agostino(f, fe, S, { w, y, wall, light, pier }) {
+    const shade = wall.clone().multiplyScalar(0.9), wood = new THREE.Color('#6f604a'), inner = new THREE.Color('#8a5632');
+    const glass = new THREE.Color('#3a4248'), iron = this.col.iron, hole = new THREE.Color('#2a2620');
+    const prism = (pts, d, color, z) => fe.add(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))), { depth: d, bevelEnabled: false }), color, 0, y, z);
+    // fregio: formelle quadre e rosette alternate sotto un architrave sottile, uguale in basso e in alto
+    const fregio = (x0, x1, yy) => {
+      f.box(x1 - x0, 0.12, 0.2, light, (x0 + x1) / 2, y + yy - 0.12, 0.1);
+      const N = Math.round((x1 - x0) / 0.74);
+      for (let k = 0; k < N; k++) {
+        const x = x0 + (k + 0.5) * (x1 - x0) / N;
+        if (k % 2) f.add(new THREE.CylinderGeometry(0.25, 0.25, 0.1, 8).rotateX(Math.PI / 2), shade, x, y + yy + 0.45, 0.1);
+        else f.box(0.44, 0.5, 0.1, shade, x, y + yy + 0.2, 0.1);
+      }
+    };
+    fregio(-w / 2 + 0.1, w / 2 - 0.1, 11.45);
+    for (const x of [-8.8, -4.55, 4.55, 8.8]) f.box(1.5, 0.36, 0.3, light, x, y + 11.0, 0.17);     // capitelli
+    for (const [x0, x1] of [[-w / 2, -2.2], [2.2, w / 2]]) f.box(x1 - x0, 0.14, 0.18, light, (x0 + x1) / 2, y + 2.5, 0.1);   // marcapiano basso
+
+    // portale: portone alto a due ante con la porticina aperta, stipiti, mensole, frontone spezzato e arco cieco
+    f.box(2.12, 4.1, 0.1, wood, 0, y, 0.07);
+    f.box(0.05, 4.0, 0.03, hole, 0, y + 0.05, 0.13);
+    for (const s of [-1, 1]) for (let k = 0; k < 4; k++) f.box(0.8, 0.8, 0.04, wood.clone().multiplyScalar(1.14), s * 0.52, y + 0.15 + k * 0.99, 0.13);
+    f.box(1.05, 2.05, 0.05, inner, 0, y, 0.16);
+    f.box(0.05, 2.0, 0.02, hole, 0, y, 0.2);
+    for (const s of [-1, 1]) {
+      f.box(0.3, 4.35, 0.2, light, s * 1.22, y, 0.1);
+      f.box(0.34, 4.9, 0.1, pier, s * 1.62, y, 0.08);
+      f.box(0.34, 0.65, 0.34, light, s * 1.62, y + 4.2, 0.2);                       // mensole
+      f.box(1.55, 0.2, 0.38, light, s * 1.45, y + 5.4, 0.19, s * -0.55);             // le due falde del frontone spezzato
+    }
+    f.box(3.9, 0.34, 0.34, light, 0, y + 4.8, 0.17);
+    f.box(2.7, 0.2, 0.16, light, 0, y + 4.35, 0.09);
+    f.add(new THREE.TorusGeometry(2.05, 0.07, 3, 14, Math.PI * 0.62).rotateZ(Math.PI * 0.19), light, 0, y + 4.95, 0.08);
+
+    // finestra del primo ordine con la cornice e il timpanetto curvo
+    f.box(2.48, 2.42, 0.06, glass, 0, y + 7.65, 0.08);
+    f.box(0.05, 2.42, 0.02, hole, 0, y + 7.65, 0.12);
+    for (const s of [-1, 1]) f.box(0.27, 2.9, 0.18, light, s * 1.37, y + 7.4, 0.1);
+    f.box(3.1, 0.26, 0.22, light, 0, y + 7.2, 0.12);
+    f.box(3.1, 0.26, 0.22, light, 0, y + 10.1, 0.12);
+    f.add(new THREE.TorusGeometry(2.4, 0.08, 3, 12, Math.PI * 0.43).rotateZ(Math.PI * 0.285), light, 0, y + 8.6, 0.12);
+
+    for (const x of [-6.65, 6.65]) {                                               // porte piccole
+      f.box(1.05, 2.15, 0.08, wood, x, y, 0.07);
+      for (const s of [-1, 1]) f.box(0.17, 2.3, 0.14, light, x + s * 0.61, y, 0.09);
+      f.box(1.45, 0.2, 0.16, light, x, y + 2.15, 0.1);
+    }
+    const nicchia = shade.clone().multiplyScalar(0.93);
+    for (const x of [-6.85, 6.85]) {                                              // nicchie ad arco fra due targhe
+      f.box(0.98, 1.75, 0.04, nicchia, x, y + 5.45, 0.08);
+      f.add(new THREE.CircleGeometry(0.49, 8, 0, Math.PI), nicchia, x, y + 7.2, 0.1);
+      for (const s of [-1, 1]) f.box(0.1, 1.75, 0.12, light, x + s * 0.54, y + 5.45, 0.09);
+      f.add(new THREE.TorusGeometry(0.54, 0.06, 3, 8, Math.PI), light, x, y + 7.2, 0.12);
+      f.box(1.3, 0.12, 0.2, light, x, y + 5.33, 0.11);
+      for (const py of [3.65, 8.35]) {
+        f.box(1.12, 1.3, 0.08, light, x, y + py, 0.08);
+        f.box(0.8, 0.98, 0.04, shade, x, y + py + 0.16, 0.13);
+      }
+    }
+
+    // secondo ordine: lo schermo di pietra davanti al tetto, con le volute concave (si vede anche da lontano)
+    prism([[-5.4, 12.8], [5.4, 12.8], [5.4, 20.4], [-5.4, 20.4]], 0.62, wall, -0.55);
+    for (const s of [-1, 1]) {
+      const v = new THREE.Shape();
+      v.moveTo(s * 5.35, 12.8); v.lineTo(s * 8.45, 12.8); v.lineTo(s * 8.45, 13.15);
+      v.quadraticCurveTo(s * 5.4, 13.6, s * 5.4, 18.6); v.lineTo(s * 5.35, 18.6); v.closePath();
+      fe.add(new THREE.ExtrudeGeometry(v, { depth: 0.5, bevelEnabled: false, curveSegments: 7 }), wall, 0, y, -0.45);
+      f.add(new THREE.TorusGeometry(0.26, 0.09, 3, 8), light, s * 5.62, y + 18.55, 0.1);
+      f.add(new THREE.TorusGeometry(0.3, 0.1, 3, 8), light, s * 8.1, y + 13.45, 0.1);
+      f.box(1.25, 6.8, 0.14, pier, s * 4.6, y + 12.85, 0.14);                       // lesene del secondo ordine
+      f.box(1.45, 0.3, 0.26, light, s * 4.6, y + 19.35, 0.18);
+      // vasi di pietra sui piedistalli alle estremità
+      fe.box(1.05, 1.5, 0.8, wall, s * 8.9, y + 12.85, -0.2);
+      fe.box(1.3, 0.2, 1.0, light, s * 8.9, y + 14.3, -0.2);
+      const P = [[0, 0], [0.3, 0], [0.18, 0.28], [0.2, 0.45], [0.48, 0.95], [0.4, 1.35], [0.16, 1.5], [0.26, 1.68], [0, 1.95]];
+      fe.add(new THREE.LatheGeometry(P.map(([a, b]) => new THREE.Vector2(a, b)), 6), light, s * 8.9, y + 14.5, -0.2);
+    }
+    // finto oculo ovale con la cornice
+    f.add(new THREE.CircleGeometry(1.0, 16).scale(1.0, 0.8, 1), shade, 0, y + 14.1, 0.09);
+    f.add(new THREE.TorusGeometry(1.1, 0.12, 4, 18).scale(1.0, 0.82, 1), light, 0, y + 14.1, 0.1);
+    fregio(-5.3, 5.3, 19.6);
+    fe.box(11.5, 0.2, 0.9, light, 0, y + 20.4, -0.2);
+    fe.box(11.9, 0.28, 1.05, light, 0, y + 20.58, -0.2);
+    // frontone triangolare con le cornici, l'ovale, i pinnacoli, la croce e il galletto segnavento
+    prism([[-5.75, 20.85], [5.75, 20.85], [0, 23.95]], 0.55, wall, -0.5);
+    for (const s of [-1, 1]) {
+      fe.box(Math.hypot(5.9, 3.15), 0.3, 0.8, light, s * 2.95, y + 22.3, -0.2, -s * Math.atan2(3.15, 5.9));
+      this._pinnacolo(fe, s * 5.6, y + 21.05, -0.2, light);
+    }
+    f.add(new THREE.TorusGeometry(0.46, 0.07, 3, 12).scale(1.2, 0.8, 1), light, 0, y + 21.95, 0.1);
+    fe.box(0.5, 0.45, 0.4, light, 0, y + 23.95, -0.2);
+    fe.box(0.09, 1.7, 0.09, iron, 0, y + 24.4, -0.2);
+    fe.box(0.85, 0.09, 0.09, iron, 0, y + 25.3, -0.2);
+    fe.box(0.5, 0.26, 0.05, iron, -0.05, y + 25.75, -0.2, 0.25);
+
+    // campanile sopra l'angolo del convento: fusto, cella aperta sulle quattro facce, cornicione, cupolino, palla e croce
+    const cx = -10.85, cz = -1.45, L = 2.8, o = 1.2, p = (L - o) / 2, bell = new THREE.Color('#5d5140');
+    fe.box(L, 1.8, L, wall, cx, y + 12.0, cz);
+    fe.box(L + 0.2, 0.2, L + 0.2, light, cx, y + 13.65, cz);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) fe.box(p, 3.4, p, wall, cx + sx * (L - p) / 2, y + 13.8, cz + sz * (L - p) / 2);
+    fe.box(L, 1.1, L, wall, cx, y + 17.2, cz);
+    for (const s of [-1, 1]) {                                                     // archi, balaustre e lesene sulle facce
+      fe.add(new THREE.TorusGeometry(o / 2 + 0.06, 0.1, 3, 8, Math.PI), light, cx, y + 16.7, cz + s * (L / 2));
+      fe.add(new THREE.TorusGeometry(o / 2 + 0.06, 0.1, 3, 8, Math.PI).rotateY(Math.PI / 2), light, cx + s * (L / 2), y + 16.7, cz);
+      for (const [dx, dz, rw, rd] of [[0, s * (L / 2 - 0.08), o, 0.12], [s * (L / 2 - 0.08), 0, 0.12, o]]) {
+        fe.box(rw, 0.14, rd, light, cx + dx, y + 14.85, cz + dz);
+        for (const k of [-0.34, 0, 0.34]) f.box(0.13, 1.05, 0.13, light, cx + dx + (rw > rd ? k : 0), y + 13.8, cz + dz + (rd > rw ? k : 0));
+      }
+      for (const sx of [-1, 1]) fe.box(0.26, 4.4, 0.16, pier, cx + sx * (L / 2 - 0.2), y + 13.8, cz + s * (L / 2 + 0.02));
+    }
+    fe.add(new THREE.CylinderGeometry(0.22, 0.42, 0.65, 8), bell, cx, y + 16.2, cz + L / 2 - 0.45);
+    fe.box(o, 0.12, 0.12, iron, cx, y + 16.55, cz + L / 2 - 0.45);
+    fe.box(L + 0.4, 0.22, L + 0.4, light, cx, y + 18.05, cz);
+    fe.box(L + 0.65, 0.22, L + 0.65, light, cx, y + 18.27, cz);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) this._pinnacolo(fe, cx + sx * (L / 2), y + 18.49, cz + sz * (L / 2), light);
+    const dome = [[1.65, 0], [1.6, 0.35], [1.05, 0.6], [0.9, 1.15], [0.45, 1.65], [0.3, 1.95], [0, 2.05]];
+    fe.add(new THREE.LatheGeometry(dome.map(([a, b]) => new THREE.Vector2(a, b)), 4).rotateY(Math.PI / 4), light, cx, y + 18.49, cz);
+    fe.add(new THREE.IcosahedronGeometry(0.28, 0), light, cx, y + 20.75, cz);
+    fe.box(0.08, 1.2, 0.08, iron, cx, y + 20.95, cz);
+    fe.box(0.6, 0.08, 0.08, iron, cx, y + 21.65, cz);
   },
 
   /** Croce di pietra su un piedistallo a gradoni, davanti alla facciata (z metri dal muro). */
