@@ -11615,6 +11615,55 @@ const PROSPETTI = [
     ],
     balconi: [[0.1, 2.75, 5.55, 0.7, '#cfc3a8', '#2b2723', [0.5, 2.3]], [5.4, 7.65, 5.55, 0.7, '#cfc3a8', '#2b2723', [5.8, 7.3]],
       [0.1, 3.2, 11.35, 0.9, '#cfc3a8', '#2b2723', [0.6, 1.7, 2.8]], [4.95, 8.05, 11.35, 0.9, '#cfc3a8', '#2b2723', [5.5, 6.6, 7.6]]] },
+  // ════ VIA GUGLIELMO MARCONI VERSO NORD (subagente C, marconi-nord, 10/12/2026) ════
+  // Street View ott 2025: pano 4yVdrG5E9lrbhQYqZLWNrQ (40.8167795,16.4146472), gJRP3pJu-cOL1LbOrlAx6A (40.8169158,16.4148089),
+  // 1nY0xtTh4iyPnsnUM_iMdw (l'URL dà 40.8169839,16.4148955 ma è fuori di 2 m: vero circa 40.816996,16.414914, ricavato dagli spigoli).
+  // LATO OVEST. Il palazzo rosa dello slargo gira su Via Marconi (civici 14 e 12): finestrella con la grata, portone scuro, finestrella
+  // e porta-finestra con balcone, secondo piano uguale; poi, nella stessa casa, il portale ad arco a vetri del 12 con un balcone per
+  // piano. NON VERIFICATO: il coronamento e la porta-finestra del secondo piano sopra il 12 (nascosta dal balcone).
+  { fonte: 'SV Via G. Marconi 12–14, ott 2025 (palazzo rosa, fianco)', a: [105.1, -61.2], b: [111.1, -56.8], alto: 15.4, muro: '#e0a393', base: [1.6, '#d9ceb8'],
+    lesene: [[0.12, 1.6, 14.9, 0.3, '#e6d3bd']],
+    cornici: [[5.15, 0.25, 0.15, '#e3d0b6'], [10.15, 0.2, 0.12, '#e3d0b6'], [14.9, 0.5, 0.35, '#e3d0b6']],
+    apri: [
+      { t: 'f', x: [1.1], y: 3.7, w: 0.55, h: 0.95, c: '#cdb187', p: '#3a3a3c' },
+      { t: 'porta', x: [5.25], y: 0, w: 2.2, h: 4.0, c: '#d5bf9a', p: '#33251f', fr: 0.25 },
+      { t: 'pf', x: [0.6], y: 7.0, w: 0.8, h: 2.2, c: '#f0e9dc', p: '#4d6270' },
+      { t: 'pf', x: [5.25], y: 5.45, w: 1.5, h: 3.0, c: '#f0e9dc', p: '#4d6270', tim: 'cappello' },
+      { t: 'f', x: [0.9], y: 11.1, w: 0.55, h: 0.85, c: '#f0e9dc' },
+      { t: 'pf', x: [4.75], y: 10.45, w: 1.4, h: 2.5, c: '#f0e9dc', p: '#2f4e52', tim: 'cappello' },
+    ],
+    balconi: [[0.05, 1.2, 6.95, 0.25, '#cfc3a8', '#2b2723', []], [2.7, 7.2, 5.35, 0.9, '#cfc3a8', '#2b2723', [3.3, 5.0, 6.7]],
+      [2.6, 6.9, 10.35, 0.9, '#cfc3a8', '#2b2723', [3.2, 4.75, 6.3]]] },
+  { fonte: 'SV Via G. Marconi 12, ott 2025 (palazzo rosa, portale del 12)', a: [111.1, -56.8], b: [114.9, -52.3], alto: 15.4, muro: '#e0a393', base: [1.6, '#d9ceb8'],
+    cornici: [[5.15, 0.25, 0.15, '#e3d0b6'], [10.15, 0.2, 0.12, '#e3d0b6'], [14.9, 0.5, 0.35, '#e3d0b6']],
+    apri: [
+      { t: 'arco', x: [2.7], y: 0, w: 1.9, h: 3.7, c: '#d5bf9a', p: '#3b3f45', fr: 0.3 },
+      { t: 'f', x: [4.85], y: 0.45, w: 0.65, h: 0.95, c: '#cfc2a6', p: '#3a3a3c' },
+      { t: 'pf', x: [2.35], y: 5.35, w: 1.4, h: 3.2, c: '#f0e9dc', p: '#4d6270' },
+      { t: 'pf', x: [2.35], y: 10.45, w: 1.3, h: 2.4, c: '#f0e9dc', p: '#4d6270' },
+    ],
+    balconi: [[0.4, 5.2, 5.35, 0.95, '#cfc3a8', '#2b2723', [1.0, 2.7, 4.5]], [0.6, 4.9, 10.35, 0.9, '#cfc3a8', '#2b2723', [1.3, 4.2]]] },
+  // Casa color crema dei civici 10 e 8 (ceramiche e souvenir): zoccolo di pietra, portone di legno, porta del souvenir con la
+  // lunetta, pluviali bruni, un lungo balcone al primo piano con due porte-finestre dalle persiane verdi (le tende verdi non sono
+  // modellate), due balconcini al secondo. Il muro OSM piega a 5,7 m: due righe. NON VERIFICATO: il coronamento.
+  { fonte: 'SV Via G. Marconi 10, ott 2025 (casa crema, portone)', a: [114.9, -52.3], b: [118.6, -47.9], alto: 14.8, muro: '#e2dac9', base: [1.5, '#cabd9f'],
+    lesene: [[0.9, 0, 14.6, 0.14, '#8a6456']],
+    cornici: [[14.45, 0.35, 0.22, '#d3c5a6']],
+    apri: [
+      { t: 'porta', x: [3.2], y: 0, w: 2.1, h: 3.15, c: '#d3c5a6', p: '#9a5c34', fr: 0.2 },
+      { t: 'pf', x: [3.9], y: 4.8, w: 1.35, h: 2.7, c: '#cfc4ae', p: '#3f5a45' },
+      { t: 'pf', x: [3.3], y: 9.7, w: 0.9, h: 2.7, c: '#cfc4ae', tim: 'cappello' },
+    ],
+    balconi: [[2.0, 5.7, 4.75, 0.8, '#d8cfbc', '#2b2723', []], [2.3, 4.2, 9.7, 0.5, '#d8cfbc', '#3f5a45', []]] },
+  { fonte: 'SV Via G. Marconi 8, ott 2025 (casa crema, souvenir)', a: [118.6, -47.9], b: [122.1, -45.4], alto: 14.8, muro: '#e2dac9', base: [1.5, '#cabd9f'],
+    lesene: [[1.45, 0, 14.6, 0.14, '#8a6456']],
+    cornici: [[14.45, 0.35, 0.22, '#d3c5a6']],
+    apri: [
+      { t: 'arco', x: [2.85], y: 0, w: 1.45, h: 3.25, c: '#d3c5a6', p: '#9a5c34', fr: 0.2 },
+      { t: 'pf', x: [2.7], y: 4.8, w: 1.2, h: 2.7, c: '#cfc4ae', p: '#3f5a45' },
+      { t: 'pf', x: [3.4], y: 9.9, w: 0.85, h: 2.5, c: '#cfc4ae' },
+    ],
+    balconi: [[0, 4.2, 4.75, 0.8, '#d8cfbc', '#2b2723', []], [2.6, 4.2, 9.9, 0.5, '#d8cfbc', '#3f5a45', []]] },
 ];
 
 /**
