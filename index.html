@@ -11185,6 +11185,35 @@ const PROSPETTI = [
       { t: 'f', x: [2.85, 6.3, 8.4, 13.7], y: 6.35, w: 1.1, h: 2.1, c: '#efe6da', p: '#53605a' },
       { t: 'f', x: [10.4], y: 5.5, w: 0.9, h: 2.9, c: '#efe6da', p: '#d48879' },
     ] },
+  // Palazzo salmone con l'arco di via Marconi (a nord della piazzetta) e casetta bianca accanto. Fonte: SV «20 Piazza Giuseppe
+  // Pellicciari», ott 2025, panoid sfhhNttcWWWOEKs57fjXVQ (vero 40.8163553,16.4146537). Tre righe perché il muro lasci libero
+  // l'arco (il volume dell'arco viene dai dati; i pennacchi chiari li disegna piazzettaAgostino()): piano terra chiaro, lesene e
+  // cornicioni bianchi, due piani di porte-finestre con cappello e balconi di ferro, due finestrelle a destra, portone di legno.
+  // Non modellati: targa, cartelli, cavi, condizionatore, il terrazzo con le piante. La parte a sinistra è coperta dal palazzo
+  // rosa: non verificata.
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [93.6, -103.4], b: [96.35, -103.46], alto: 15.3, muro: '#dfa28c', base: [5.2, '#e9e2d6'], corpo: [5.5, '#b9a894'],
+    cornici: [[5.25, 0.32, 0.16, '#efe9de'], [13.85, 0.45, 0.32, '#efe9de'], [14.9, 0.4, 0.5, '#efe9de']],
+    lesene: [[2.35, 0, 13.85, 0.75, '#efe9de']],
+    apri: [{ t: 'pf', x: [0.6], y: 5.8, w: 1.1, h: 2.7, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'pf', x: [0.6], y: 9.8, w: 1.1, h: 2.5, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' }],
+    balconi: [[0.05, 1.5, 9.65, 0.8, '#e4ded2'], [1.9, 2.75, 5.65, 0.9, '#e4ded2']] },
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [96.35, -103.46], b: [100.15, -103.56], alto: 15.3, muro: '#dfa28c', da: 5.3, corpo: [5.5, '#b9a894'],
+    cornici: [[5.25, 0.32, 0.16, '#efe9de'], [13.85, 0.45, 0.32, '#efe9de'], [14.9, 0.4, 0.5, '#efe9de']],
+    apri: [{ t: 'pf', x: [1.95], y: 5.8, w: 1.2, h: 2.7, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'pf', x: [1.95], y: 9.8, w: 1.2, h: 2.5, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' }],
+    balconi: [[0, 3.8, 5.65, 0.9, '#e4ded2'], [0, 3.45, 9.65, 0.8, '#e4ded2']] },
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [100.15, -103.56], b: [106.7, -103.75], alto: 15.3, muro: '#dfa28c', base: [5.2, '#e6cfc0'], corpo: [5.5, '#b9a894'],
+    cornici: [[5.25, 0.32, 0.16, '#efe9de'], [13.85, 0.45, 0.32, '#efe9de'], [14.9, 0.4, 0.5, '#efe9de']],
+    lesene: [[0.9, 0, 13.85, 0.85, '#efe9de'], [4.65, 5.25, 13.85, 0.85, '#efe9de'], [6.4, 0, 13.85, 0.28, '#efe9de']],
+    apri: [{ t: 'porta', x: [3.9], y: 0, w: 1.35, h: 2.75, c: '#efe9de', fr: 0.22, p: '#8a6a48' },
+      { t: 'pf', x: [2.7], y: 5.8, w: 1.1, h: 2.6, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'pf', x: [2.8], y: 9.7, w: 1.1, h: 2.5, c: '#efe9de', p: '#d8d2c6', tim: 'cappello' },
+      { t: 'f', x: [5.6], y: 5.55, w: 0.7, h: 0.9, c: '#efe9de' },
+      { t: 'f', x: [5.75], y: 10.0, w: 0.8, h: 1.5, c: '#efe9de', tim: 'cappello' }],
+    balconi: [[1.75, 3.65, 5.65, 0.7, '#e4ded2'], [1.75, 3.75, 9.6, 0.7, '#e4ded2']] },
+  { fonte: 'SV 20 Piazza Giuseppe Pellicciari, ott 2025 (pano sfhhNtt…)', a: [106.7, -103.75], b: [110.4, -104.25], alto: 5.5, muro: '#ebe6da', cornici: [[5.25, 0.25, 0.14, '#efe9de']],
+    apri: [{ t: 'garage', x: [2.05], y: 0, w: 1.9, h: 2.8, c: '#efe9de', fr: 0.22, p: '#b4b6b4', tim: 'cappello' },
+      { t: 'f', x: [2.15], y: 3.4, w: 0.85, h: 0.8, c: '#efe9de' }] },
   // ==== fine blocco piazzetta di Sant'Agostino (subagente B) ====
   // ── VIA SAN VITO VECCHIO, lato sud (muro OSM w180 dal vertice [122.5, -149.2] al vertice [81, -169.1]) ── rifatto col metodo nuovo
   // (passo 7 del piano, 13/12/2026). Fonte: panorami «6 Via S. Vito Vecchio» (panoid oilomcUhdv7VGZI3tS9-UQ, vero 40.8160927,16.4146208,
@@ -15116,6 +15145,13 @@ const Details = {
 
   /** zona-villa · la piazzetta davanti a Sant'Agostino (tabella PIAZZETTA): suolo, lampioni, ulivi, transenne e dehors. */
   piazzettaAgostino() {
+    // pennacchi chiari attorno all'arco di via Marconi, sotto il palazzo salmone (il volume dell'arco viene dai dati)
+    {
+      const M = [98.25, -103.51], n = [-0.026, -0.9997], f = wallFrame(this.near(M), M, n), R = 1.9;
+      const sh = new THREE.Shape();
+      sh.moveTo(R, 0); sh.lineTo(R, R); sh.lineTo(-R, R); sh.lineTo(-R, 0); sh.absarc(0, 0, R, Math.PI, 0, true);
+      f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 9 }), new THREE.Color('#e9e2d6'), 0, Terrain.heightAt(M[0], M[1] - 1) + 3.4, -0.06);
+    }
     const C = (h) => new THREE.Color(h), P = PIAZZETTA, ferro = C('#34383a'), pietra = C('#bdb6a6'), legno = C('#9a7a52'), tela = C('#ece7dc');
     const alto = (e, n) => Terrain.heightAt(e, n);
     // il suolo: lastre da 1,5 m orientate come la strada, un filo sopra il selciato, mai sulla carreggiata né nelle case
