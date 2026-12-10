@@ -71,6 +71,9 @@ const FILE = [
   ['5c', 'scena.js', ['12', '12b']],
 ];
 const MAIN = 'main.js';
+// Nomi che in un file sono solo variabili locali omonime di un nome di primo livello: lo script non vede gli ambiti e li
+// importerebbe (senza danni, ma l'import confonde). Trovati col controllo degli ambiti fatto a parte con un parser vero.
+const LOCALI = { 'edifici.js': ['main'] };
 
 // Passo 6: i luoghi di Details. [file, costanti di primo livello della sezione 6d, membri di Details (nome esatto o /regex/)].
 // Ciò che non è qui resta in details/index.js: il nucleo (build, prospetti, gli attrezzi comuni come wallNear, tree, fence,
@@ -159,7 +162,9 @@ function leggi(s) {
       const nome = s.slice(i, j);
       let k = i - 1; while (k >= 0 && /[ \t\r\n]/.test(s[k])) k--;
       const dopoPunto = s[k] === '.' && s[k - 1] !== '.';   // a.b e a?.b, ma non ...b
-      id.push({ nome, pos: i, dopoPunto });
+      let q = j; while (q < n && /[ \t\r\n]/.test(s[q])) q++;
+      const chiave = (s[k] === '{' || s[k] === ',') && s[q] === ':' && s[q + 1] !== ':';   // { nome: … } e , nome: …
+      id.push({ nome, pos: i, dopoPunto, chiave });
       ultimo = KW_REGEX.has(nome) ? nome : 'x';
       i = j; continue;
     }
@@ -210,7 +215,7 @@ const idIn = (a, b) => id.filter((t) => t.pos >= a && t.pos < b);
 for (const p of pezzi) {
   const a = righe[p.riga].pos, b = righe[p.a].pos;
   p.testo = src.slice(righe[p.da].pos, b);
-  p.usa = new Set(idIn(a, b).filter((t) => !t.dopoPunto).map((t) => t.nome));
+  p.usa = new Set(idIn(a, b).filter((t) => !t.dopoPunto && !t.chiave).map((t) => t.nome));
   p.dich = [];
   const t = testoRiga(p.riga);
   let m;
@@ -320,11 +325,11 @@ function dividiDetails() {
     if (!/,\s*(\/\/[^\n]*)?\s*$/.test(testo.replace(/\n\s*$/, ''))) throw new Error(`membro ${x.nome} senza virgola finale`);
     const e = per.get(f) ?? per.set(f, { file: f, nome: metodiDi(f), membri: [], nomi: [], usa: new Set() }).get(f);
     e.membri.push(testo); e.nomi.push(x.nome);
-    for (const u of ids) if (!u.dopoPunto && u.pos >= rr[x.da].pos && u.pos < (rr[x.a]?.pos ?? corpo.length)) e.usa.add(u.nome);
+    for (const u of ids) if (!u.dopoPunto && !u.chiave && u.pos >= rr[x.da].pos && u.pos < (rr[x.a]?.pos ?? corpo.length)) e.usa.add(u.nome);
   }
   // il nucleo resta in details/index.js
   p.testo = t.slice(0, corpo0) + resto.join('') + t.slice(corpo1);
-  p.usa = new Set(leggi(p.testo).id.filter((u) => !u.dopoPunto).map((u) => u.nome));
+  p.usa = new Set(leggi(p.testo).id.filter((u) => !u.dopoPunto && !u.chiave).map((u) => u.nome));
   // le costanti dei luoghi passano nei loro file
   for (const [f, costanti] of LUOGHI) for (const c of costanti) {
     const q = pezzi.find((x) => x.dich.includes(c));
@@ -356,6 +361,7 @@ const imp = new Map();
 for (const f of files) {
   const daFile = new Map();
   for (const x of usa.get(f)) {
+    if (LOCALI[f]?.includes(x)) continue;
     const g = nomiDi.get(x);
     if (!g || g === f) continue;
     (daFile.get(g) ?? daFile.set(g, []).get(g)).push(x);

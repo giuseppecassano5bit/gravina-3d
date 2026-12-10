@@ -8,7 +8,6 @@ import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './ter
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { SURF, Tiles } from './riquadri.js';
 import { EARTH_EDIFICI, EARTH_FACCIATE, EARTH_QUOTE_TETTI, FACCIATE, SCUOLE, vieMuro } from './details/index.js';
-import { main } from './main.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6b. EDIFICI REALI E MONUMENTI

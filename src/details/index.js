@@ -1,7 +1,7 @@
 // Sezione 6d del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from '../config.js';
-import { Plane, TAU, clamp, damp, hash2, lerp, rng, smoothstep, valueNoise } from '../util.js';
+import { Plane, TAU, clamp, hash2, lerp, rng, smoothstep, valueNoise } from '../util.js';
 import { COVER, DATA, GEO, PROSPETTI } from '../dati.js';
 import { DirupoCattedrale, GOLA, Gola, PENDIO, Ravine, Relief, Terrain } from '../terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from '../mondo.js';

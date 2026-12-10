@@ -1,7 +1,7 @@
 // Sezione 11e del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5a).
 import { CONFIG } from '../config.js';
 import { clamp } from '../util.js';
-import { VEHICLES } from '../main.js';
+import { VEHICLES } from '../mezzi/mezzi.js';
 
 /**
  * 11e. RUMORE DEI MOTORI (blocco 4.2, rifatto nel blocco 4.4): niente file audio, niente registrazioni.
