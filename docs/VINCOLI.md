@@ -2,6 +2,14 @@
 
 ## Vincoli non negoziabili
 
+- **Moduli ES e dati esterni (decisione del committente del 10/12/2026, branch `refactor/v2-moduli`)**: sul branch
+  `refactor/v2-moduli` il vincolo del file unico è superato. Il diorama diventa **moduli ES nativi** (`src/`) più **file di
+  dati** (`dati/`) caricati con `fetch()`, serviti così come sono da GitHub Pages: **nessuna build** che li ricompatti in un
+  file solo. In locale il diorama si apre da un server (`npm run serve` in `tools/test`, oppure `npx serve .`), non più col
+  doppio clic su `index.html`. Restano validi Three.js da CDN, low-poly, `flatShading`, tutto procedurale, niente servizi a
+  pagamento né backend. Il testo qui sotto sul file unico vale per `main` finché il refactor non viene unito; i documenti si
+  riscrivono alla fine della fase 1 del refactor (passo 8).
+
 - **A piedi in libertà** (richiesta del committente del 09/12/2026): è un'eccezione a «solo vie reali» che vale solo per il
   visitatore a piedi (`Passeggiata`): va dove vuole, ma non attraversa le case né salta muraglioni e dirupo. Mezzi e giro invariati.
 

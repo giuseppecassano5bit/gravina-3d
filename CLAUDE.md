@@ -43,7 +43,12 @@ I prompt delle chat e le foto di riferimento stanno in `riferimenti/`, nella car
 Il testo completo, con le eccezioni approvate, è in `docs/VINCOLI.md`: **vale tutto**. Prima di toccare vie, percorsi a piedi,
 mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che riguarda ciò che cambi. Sempre validi:
 
-- Un unico file `index.html` (Three.js da CDN), low-poly, `flatShading`, tutto procedurale; nessun modello, texture o dato caricato a runtime.
+> **Branch `refactor/v2-moduli` (decisione del committente del 10/12/2026)**: qui il file unico è superato. Il diorama
+> diventa moduli ES nativi (`src/`) più dati in `dati/` caricati con `fetch()`, senza build, serviti da GitHub Pages così
+> come sono; in locale si apre da un server (`npm run serve` in `tools/test`). Dettagli in `docs/VINCOLI.md`. Il resto dei
+> vincoli vale invariato; questo file si riscrive alla fine della fase 1 del refactor.
+
+- Un unico file `index.html` (Three.js da CDN), low-poly, `flatShading`, tutto procedurale; nessun modello, texture o dato caricato a runtime. *(Su `refactor/v2-moduli`: vedi la nota sopra.)*
 - Solo vie reali; non inventarne. `GEO` non si modifica a mano.
 - Niente sulla carreggiata: `npm run simula` verde (0 problemi, 0 case, 0 dettagli sulla strada); giro senza vicoli ciechi.
 - **Ogni casa coi suoi dettagli veri** (Earth 3D + Street View o foto del committente): colore, piani, finestre, balconi,
