@@ -10073,7 +10073,8 @@ const pianiOcra = (L, xs, sp = 1.25) => {
  * cornici = [quota del piede, altezza, sporgenza, colore]; lesene = [x, quota piede, quota cima, larghezza];
  * apri = aperture { t, x: [assi in m da a], y: piede sopra la strada (0 = soglia a filo strada), w, h, c: cornice di pietra,
  * p: colore di ante o persiane, tim: 'lunetta' | 'triangolo' | 'cappello' } con t = 'f' finestra, 'pf' porta-finestra,
- * 'porta', 'arco' (portone o vetrina ad arco), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo'; fr = spessore della cornice (0,16);
+ * 'porta', 'arco' (portone o vetrina ad arco; cieca: true = arco murato), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo', 'cieca'
+ * (finestra murata); fr = spessore della cornice (0,16);
  * balconi = [x0, x1, quota del piano, sporgenza, colore del solaio, colore della ringhiera, assi delle mensole] (gli ultimi tre facoltativi). Su questi fronti le finestre generate si spengono.
  */
 const PROSPETTI = [
@@ -11076,8 +11077,48 @@ const PROSPETTI = [
     ],
     balconi: [[0.5, 3.9, 5.1, 0.85, '#dcd3c4', '#3b3a38', [1.2, 3.2]], [4.5, 7.9, 5.1, 0.85, '#dcd3c4', '#3b3a38', [5.2, 7.2]], [9.0, 12.6, 5.1, 0.85, '#dcd3c4', '#3b3a38', [9.7, 11.9]],
       [0.5, 3.9, 10.0, 0.85, '#dcd3c4', '#3b3a38', [1.2, 3.2]], [4.5, 7.9, 10.0, 0.85, '#dcd3c4', '#3b3a38', [5.2, 7.2]], [9.0, 12.6, 10.0, 0.85, '#dcd3c4', '#3b3a38', [9.7, 11.9]]] },
-  // Via Angelo Corrado (traversa fra i due palazzi, 6 m): i fianchi dei due edifici non sono rilevati (si vedono solo di scorcio):
-  // fianco est del palazzo dei tre archi [148.7, -118.1]→[157.5, -98.6] e fianco ovest del n. 34 [159.7, -108.7]→[154.9, -119.0]: non verificati
+  // Via Angelo Corrado (traversa fra i due palazzi): i due fianchi (residui, subagente C, 10/12/2026). Fonte: SV «47 Via Angelo
+  // Raffaele Corrado», mag 2025, panoid vDDJqgPSxjKKxqaNK5YHJw (vero 40.8163714,16.4152249), e «40 Via Angelo Raffaele Corrado»,
+  // panoid _xcXmnlWR-RMOmChvU11uw (vero 40.8164561,16.4152762), scatti raddrizzati. Fianco est del palazzo dei tre archi (lo stesso
+  // edificio rosa): tre assi a distanza regolare di ~6,3 m (lunetta con la parte bassa murata e finestrina con grata; lunetta e
+  // serranda; lunetta e portone di legno del n. 40), balcone di ferro al primo piano su ogni asse, finestre con cappello al secondo
+  // (un solo balconcino, sull'asse centrale), lesena di conci bianchi e una campata stretta con finestra a grata sopra la serranda.
+  // La via nel dato OSM è larga ~0,8 m più del vero (posizioni corrette con le due viste). Non verificato: il secondo piano della campata nord.
+  { fonte: 'SV 40 Via Angelo Raffaele Corrado, mag 2025 (fianco del palazzo dei tre archi)', a: [148.7, -118.1], b: [157.5, -98.6], alto: 15.0, muro: '#e8ccbb',
+    cornici: [[3.15, 0.3, 0.12, '#e9e2d4'], [5.6, 0.45, 0.25, '#e9e2d4'], [14.2, 0.8, 0.4, '#e9e2d4']],
+    lesene: [[0.45, 0, 14.2, 0.9, '#ece7da'], [18.2, 0, 14.2, 1.2, '#ece7da']],
+    apri: [
+      { t: 'arco', x: [3.0, 9.35, 15.7], y: 3.3, w: 2.1, h: 1.05, c: '#e9e2d4', p: '#3d3833' },
+      { t: 'f', x: [2.7], y: 1.9, w: 0.9, h: 0.65, c: '#d8c4b2' },
+      { t: 'garage', x: [9.35], y: 0, w: 1.5, h: 3.15, c: '#e9e2d4', p: '#76675a', fr: 0.28 },
+      { t: 'porta', x: [15.7], y: 0, w: 2.0, h: 3.15, c: '#e9e2d4', p: '#5e3424', fr: 0.28 },
+      { t: 'garage', x: [20.2], y: 0, w: 1.3, h: 2.9, c: '#e9e2d4', p: '#76675a' },
+      { t: 'f', x: [20.2], y: 3.9, w: 1.0, h: 0.9, c: '#d8c4b2' },
+      { t: 'pf', x: [3.0, 9.35, 15.7], y: 6.15, w: 1.25, h: 3.0, c: '#e9e2d4', p: '#8a8d8c', tim: 'cappello' },
+      { t: 'pf', x: [20.2], y: 6.15, w: 1.1, h: 3.0, c: '#e9e2d4', p: '#8a8d8c' },
+      { t: 'pf', x: [9.35], y: 10.5, w: 1.15, h: 2.6, c: '#e9e2d4', p: '#8a8d8c', tim: 'cappello' },
+      { t: 'f', x: [3.0, 15.7], y: 11.0, w: 1.1, h: 2.0, c: '#e9e2d4', p: '#8a8d8c', tim: 'cappello' },
+    ],
+    balconi: [[1.55, 4.45, 6.1, 0.8, '#d8cdbd', '#2f2b2a', [1.9, 4.1]], [7.9, 10.8, 6.1, 0.8, '#d8cdbd', '#2f2b2a', [8.25, 10.45]], [14.25, 17.15, 6.1, 0.8, '#d8cdbd', '#2f2b2a', [14.6, 16.8]],
+      [19.1, 21.3, 6.1, 0.7, '#d8cdbd', '#2f2b2a'], [8.4, 10.3, 10.45, 0.55, '#d8cdbd', '#2f2b2a']] },
+  // Fianco ovest del n. 34 (in realtà un edificio a sé, ocra rosato, ~14,5 m: continua 3 m oltre lo spigolo OSM [159.7, -108.7] verso
+  // nord, fino al pluviale e alla scala coperta): portone ad arco grigio, porticina, serranda ad arco, arco cieco; al primo piano
+  // porta-finestra con balcone di ferro chiaro sopra il portone, una finestra e una finestra cieca incorniciata; al secondo due
+  // finestre e una cieca; cappelli sopra le finestre, marcapiano e cornicione
+  { fonte: 'SV 47 Via Angelo Raffaele Corrado, mag 2025 (fianco del n. 34)', a: [160.97, -105.8], b: [154.9, -119.0], alto: 14.4, muro: '#dbbb97',
+    cornici: [[3.65, 0.35, 0.12, '#e8dcc4'], [8.65, 0.35, 0.18, '#e8dcc4'], [13.4, 0.9, 0.45, '#e8dcc4']],
+    apri: [
+      { t: 'arco', x: [2.2], y: 0, w: 1.35, h: 2.9, c: '#e6d6ba', p: '#a8a3a0' },
+      { t: 'porta', x: [4.35], y: 0, w: 0.8, h: 2.35, c: '#c9ab88', p: '#8a4030' },
+      { t: 'arco', x: [7.25], y: 0, w: 1.3, h: 2.95, c: '#e6d6ba', p: '#6e6a66' },
+      { t: 'arco', x: [12.3], y: 0, w: 1.6, h: 3.05, c: '#e6d6ba', p: '#d2b28e', cieca: true },
+      { t: 'pf', x: [2.2], y: 4.45, w: 1.25, h: 2.95, c: '#e6d6ba', p: '#3e505c', tim: 'cappello' },
+      { t: 'f', x: [7.3], y: 5.1, w: 1.35, h: 2.25, c: '#e6d6ba', p: '#3e505c', tim: 'cappello' },
+      { t: 'cieca', x: [12.3], y: 5.1, w: 1.3, h: 2.25, c: '#e8dcc4', tim: 'cappello' },
+      { t: 'f', x: [2.2, 7.25], y: 9.65, w: 1.25, h: 1.7, c: '#e6d6ba', p: '#3e505c', tim: 'cappello' },
+      { t: 'cieca', x: [12.3], y: 9.65, w: 1.25, h: 1.7, c: '#e8dcc4', tim: 'cappello' },
+    ],
+    balconi: [[0.7, 4.4, 4.45, 0.8, '#ddd5c6', '#d9d6cc']] },
   // Palazzo n. 34 (OSM w256, fronte [154.9, -119]→[170.4, -122.5]): muratura a bugnato di tufo color crema; piano terra con la porticina
   // arancione a sinistra, il grande portone ad arco grigio con la grata a raggiera e la scritta incisa (non modellata) e a destra una
   // porta rettangolare con l'anta di legno scuro; due piani di porte-finestre a persiane blu-grigio con balconi di ferro battuto bianco su
@@ -11708,7 +11749,7 @@ const Details = {
           if (o.t === 'arco' || o.t === 'loggia') {
             arch(w / 2 + 0.28, h + 0.28, C(o.c ?? stone), 0.08, 0.07);
             arch(w / 2, h, o.t === 'loggia' ? hole : fill ?? C('#5a3822'), 0.15, 0.03);
-            if (o.t === 'arco') { f.box(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); f.box(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
+            if (o.t === 'arco' && !o.cieca) { f.box(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); f.box(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
             continue;
           }
           if (o.t === 'oculo') {
@@ -11723,10 +11764,10 @@ const Details = {
             f.box(w + 2 * s, s * 1.3, 0.12, k, u, y + h, 0.14);
             if (!door) f.box(w + 2 * s + 0.1, 0.1, 0.18, k, u, y - 0.1, 0.17);
           }
-          f.box(w, h, 0.05, o.t === 'porta' ? fill ?? C('#5a3822') : o.t === 'garage' ? fill ?? C('#8a8578') : glass, u, y, 0.1);
+          f.box(w, h, 0.05, o.t === 'porta' ? fill ?? C('#5a3822') : o.t === 'garage' ? fill ?? C('#8a8578') : o.t === 'cieca' ? fill ?? C(F.muro) : glass, u, y, 0.1);
           if (o.t === 'garage') for (let k = 0.3; k < h; k += 0.34) f.box(w, 0.04, 0.02, iron, u, y + k, 0.13);
           else if (o.t === 'porta') f.box(0.05, h, 0.02, iron, u, y, 0.13);
-          else {
+          else if (o.t !== 'cieca') {   // 'cieca': finestra murata, solo cornice e specchiatura
             if (fill) for (const sd of [-1, 1]) f.box(w * 0.46, h - 0.08, 0.05, fill, u + sd * w * 0.27, y + 0.04, 0.13);   // persiane
             else { f.box(0.06, h, 0.02, C(stone), u, y, 0.13); f.box(w, 0.05, 0.02, C(stone), u, y + h * 0.68, 0.13); }
           }
