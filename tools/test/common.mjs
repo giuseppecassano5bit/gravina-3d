@@ -123,7 +123,8 @@ export async function apriPerScatti(opts = {}) {
  * Porta la camera libera in un punto. Coordinate del diorama: e (est), n (nord), quote assolute in metri;
  * una quota "t+3" (stringa) è relativa al terreno in quel punto. Direzione con `guarda: [e, n, quota]` oppure con
  * `dir: [heading dal nord in senso orario, pitch]` in gradi. Facoltativi: `up` [x, y, z] della scena (default verticale),
- * `fov` verticale in gradi, `near`. Restituisce la quota del terreno sotto la camera.
+ * `fov` verticale in gradi, `near`. Con `orto: [larghezza, altezza, near, far]` (metri) la proiezione è ortogonale: un prospetto
+ * raddrizzato, col piano vicino che taglia ciò che sta fra la camera e il muro. Restituisce la quota del terreno sotto la camera.
  */
 export async function inquadra(page, cam) {
   return page.evaluate((c) => {
@@ -132,6 +133,7 @@ export async function inquadra(page, cam) {
     g.rig.mode = 'free';
     g.rig.setFrame(0, 0, true);
     g.camera.clearViewOffset();
+    if (window.__ortoSnap) { delete window.__ortoSnap; g.camera.updateProjectionMatrix(); }   // si torna alla prospettiva
     if (c.fov != null || c.near != null) {
       if (c.fov != null) g.camera.fov = c.fov;
       if (c.near != null) g.camera.near = c.near;
@@ -147,6 +149,12 @@ export async function inquadra(page, cam) {
     } else {
       const [te, tn, ty] = c.guarda;
       g.camera.lookAt(+te, q(ty, +te, +tn), -tn);
+    }
+    if (c.orto) {   // il ciclo del diorama ricalcola la proiezione solo al resize o a piedi: resta questa fino alla prossima inquadra
+      const [w, h, near, far] = c.orto;
+      g.camera.projectionMatrix.makeOrthographic(-w / 2, w / 2, h / 2, -h / 2, near, far);
+      g.camera.projectionMatrixInverse.copy(g.camera.projectionMatrix).invert();
+      window.__ortoSnap = true;
     }
     g.advance(0.05);
     return g.Terrain.heightAt(+c.e, +c.n);
