@@ -19,7 +19,7 @@
  * (a ±35°, sinistra e destra per chi guarda il fronte dalla strada), alto (dalla strada, 50° dall'alto). La camera non va oltre
  * il primo ostacolo davanti al fronte (casa di fronte, albero): nelle vie strette il fov si allarga per farci stare tutto il fronte
  * (fino a 100°). Uscita: shots/snap-<nome>/<vista>.png. Per ogni vista stampa la camera e il comando
- * di vista.mjs che la rifà.
+ * di vista.mjs che la rifà (col fov del diorama). Tutte le viste insieme, in griglia, in shots/snap-<nome>/foglio.png.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -195,11 +195,34 @@ for (const v of piano.viste) {
   await page.waitForTimeout(500);
   const file = path.join(dir, `${v.vista}.png`);
   await page.screenshot({ path: file });
-  fatti.push({ ...v, file });
   const f = (x) => x.toFixed(1);
+  fatti.push({ ...v, file, didascalia: v.orto ? `ortogonale, ${f(v.scala)} px/m` : `fov ${f(v.fov)}°` });
   console.log(`  ${v.vista.padEnd(8)} camera ${f(v.e)}, ${f(v.n)}, quota ${f(v.y)} → ${v.guarda.map(f).join(', ')} · ${v.orto ? `ortogonale ${f(v.orto[0])}×${f(v.orto[1])} m, ${f(v.scala)} px/m` : `fov ${f(v.fov)}°`}${v.libero != null && v.libero < 30 ? ` (libero ${f(v.libero)} m)` : ''}`
-    + (v.up || v.orto ? '' : `   (node vista.mjs ${nome}-${v.vista} ${f(v.e)} ${f(v.n)} ${f(v.y)} ${v.guarda.map(f).join(' ')})`));
+    + (v.up || v.orto ? '' : `   (col fov del diorama: node vista.mjs ${nome}-${v.vista} ${f(v.e)} ${f(v.n)} ${f(v.y)} ${v.guarda.map(f).join(' ')})`));
 }
-console.log(`${fatti.length} scatti in ${path.relative(process.cwd(), dir)}/`);
+
+// Foglio di contatto: le viste in griglia (3 colonne, metà risoluzione) con il nome e la camera, in un'immagine sola.
+// Composto con una pagina HTML nello stesso Chromium, come confronto.mjs: nessuna dipendenza in più.
+if (fatti.length) {
+  const col = Math.min(3, fatti.length), tw = W / 2, th = H / 2, gap = 10, testaH = 54, etH = 26;
+  const larg = col * tw + (col + 1) * gap, alt = testaH + Math.ceil(fatti.length / col) * (th + etH + gap) + gap;
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const quando = new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
+  const foglio = await browser.newPage({ viewport: { width: larg, height: alt } });
+  await foglio.setContent(`<body style="margin:0;background:#16130f;color:#f2e8d8;font:14px/1.3 system-ui,sans-serif">
+    <div style="height:${testaH}px;padding:8px ${gap}px 0;box-sizing:border-box">
+      <div style="font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(piano.titolo)}</div>
+      <div style="opacity:.7;font-size:12px">Gravina 3D · npm run snap · ${esc(quando)}${argv.includes('--giorno') ? ' · luce di giorno' : ' · golden hour'}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(${col},${tw}px);gap:${gap}px;padding:0 ${gap}px">
+      ${fatti.map((v) => `<figure style="margin:0">
+        <img src="data:image/png;base64,${fs.readFileSync(v.file).toString('base64')}" style="display:block;width:${tw}px;height:${th}px">
+        <figcaption style="height:${etH}px;line-height:${etH}px;font-size:12px;white-space:nowrap;overflow:hidden">
+          <b style="font-size:13px">${esc(v.vista)}</b> · ${esc(v.didascalia)}</figcaption></figure>`).join('')}
+    </div></body>`);
+  await foglio.waitForTimeout(200);
+  await foglio.screenshot({ path: path.join(dir, 'foglio.png') });
+}
+console.log(`${fatti.length} scatti e foglio.png in ${path.relative(process.cwd(), dir)}/`);
 report(logs);
 await browser.close();
