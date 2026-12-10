@@ -7,7 +7,9 @@ import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, GEO } from './dati
 import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { SURF, Tiles } from './riquadri.js';
-import { EARTH_EDIFICI, EARTH_FACCIATE, EARTH_QUOTE_TETTI, FACCIATE, SCUOLE, vieMuro } from './details/index.js';
+import { EARTH_EDIFICI, EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
+import { FACCIATE } from './details/chiese.js';
+import { SCUOLE } from './details/scuole.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6b. EDIFICI REALI E MONUMENTI

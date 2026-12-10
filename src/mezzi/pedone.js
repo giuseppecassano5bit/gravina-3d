@@ -4,7 +4,7 @@ import { Plane, lerp, smoothstep } from '../util.js';
 import { Geo } from '../geo.js';
 import { DATA, GEO } from '../dati.js';
 import { Terrain } from '../terreno.js';
-import { HORTUS } from '../details/index.js';
+import { HORTUS } from '../details/hortus.js';
 
 /**
  * La figurina che percorre i tratti a piedi (blocco G): un visitatore stilizzato con cappello

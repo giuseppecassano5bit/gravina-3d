@@ -1,4 +1,4 @@
-// Sezione 13 del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5c).
+// Sezione 13 del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 6).
 import * as THREE from 'three';
 import { CONFIG } from './config.js';
 import { Emitter, Plane, clamp, damp, lerp, nextFrame, smoothstep } from './util.js';
@@ -9,7 +9,15 @@ import { World } from './mondo.js';
 import { Balconi, Buildings } from './edifici.js';
 import { Scenery } from './paesaggio.js';
 import { Botromagno, MeshFit, PAVING, ROUGH, SURF, Stadio, TileBuilder, Tiles } from './riquadri.js';
-import { Capotenda, Cascata, Corvi, Details, FACCIATE, Meninni, SAN_MICHELE, SCUOLE, Scacchi, Sportland, Villette } from './details/index.js';
+import { Cascata, SAN_MICHELE } from './details/san-michele.js';
+import { Corvi, Meninni } from './details/meninni.js';
+import { Capotenda } from './details/capotenda.js';
+import { Scacchi } from './details/casino-scacchi.js';
+import { Sportland } from './details/sportland.js';
+import { Villette } from './details/villette.js';
+import { Details } from './details/index.js';
+import { FACCIATE } from './details/chiese.js';
+import { SCUOLE } from './details/scuole.js';
 import { Forest, forestAmount } from './bosco.js';
 import { VEHICLES, VehicleFactory } from './mezzi/mezzi.js';
 import { Soste, Walker } from './mezzi/pedone.js';
@@ -28,6 +36,7 @@ import { EngineAudio } from './audio/motori.js';
 import { Quality, createScene, updateSunShadow } from './scena.js';
 import './mezzi/mongolfiera.js';
 import './mezzi/osprey.js';
+import './details/tutti.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 13. AVVIO E CICLO PRINCIPALE

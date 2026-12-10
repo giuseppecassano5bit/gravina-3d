@@ -5,7 +5,7 @@ import { Plane, clamp, fbm, lerp, rng, smoothstep } from './util.js';
 import { CODEC, DATA, GEO } from './dati.js';
 import { FLAG } from './rete.js';
 import { MeshFit, Tiles } from './riquadri.js';
-import { Meninni } from './details/index.js';
+import { Meninni } from './details/meninni.js';
 import { forestAmount } from './bosco.js';
 
 /* ═══════════════════════════════════════════════════════════════════════

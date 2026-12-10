@@ -7,7 +7,13 @@ import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './t
 import { Sottopassi } from './rete.js';
 import { World } from './mondo.js';
 import { Buildings } from './edifici.js';
-import { Details, FACCIATE, Meninni, SCUOLE, Scacchi, Sportland, Villette } from './details/index.js';
+import { Meninni } from './details/meninni.js';
+import { Scacchi } from './details/casino-scacchi.js';
+import { Sportland } from './details/sportland.js';
+import { Villette } from './details/villette.js';
+import { Details } from './details/index.js';
+import { FACCIATE } from './details/chiese.js';
+import { SCUOLE } from './details/scuole.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6e. LA CITTÀ A RIQUADRI

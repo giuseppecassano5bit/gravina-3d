@@ -91,7 +91,7 @@ const LUOGHI = [
   ['details/villa.js', ['ISOLA_PELLICCIARI', 'PIAZZETTA'], ['villaComunale', 'villaAiuole', 'isolaPellicciari', 'torreOrologio', 'piazzettaAgostino']],
   ['details/vie.js', [], ['vieDalVero']],
   ['details/parchi.js', [], ['robinson', 'colaCola']],
-  ['details/bosco.js', [], ['bosco', 'picnic', 'scritta']],
+  ['details/bosco-da-vicino.js', [], ['bosco', 'picnic', 'scritta']],   // da non confondere con src/bosco.js (il bosco fitto)
   ['details/botromagno.js', [], ['botromagno']],
   ['details/sport.js', [], ['stadio', 'campiSportivi']],
   ['details/fiera.js', [], ['fiera']],
@@ -377,7 +377,8 @@ for (const f of filePerOrdine) {
   const righeImp = [];
   for (const [nome, riga] of Object.entries(ESTERNI)) if (usa.get(f).has(nome)) righeImp.push(riga);
   const daFile = imp.get(f);
-  for (const g of filePerOrdine) if (daFile.has(g)) righeImp.push(`import { ${daFile.get(g).sort().join(', ')} } from '${rel(f, g)}';`);
+  const fonti = f === TUTTI ? ['details/index.js', ...LUOGHI.map(([g]) => g)] : filePerOrdine;   // tutti.js: Details, poi i luoghi in ordine
+  for (const g of fonti) if (daFile.has(g)) righeImp.push(`import { ${daFile.get(g).sort().join(', ')} } from '${rel(f, g)}';`);
   if (f === MAIN) {
     // main importa per effetto i file che nessuno importa (i mezzi che si registrano, i luoghi di Details), nell'ordine del monolite
     const importati = new Set([...imp.values()].flatMap((m) => [...m.keys()]));
@@ -395,7 +396,7 @@ for (const f of filePerOrdine) {
   if (f === TUTTI) {
     corpo = '/** Aggiunge a Details i metodi dei luoghi, copiando i descrittori (un getter resta un getter). */\n'
       + 'const estendi = (...gruppi) => { for (const m of gruppi) Object.defineProperties(Details, Object.getOwnPropertyDescriptors(m)); };\n\n'
-      + `estendi(\n${estensioni.map((e) => `  ${e.nome},`).join('\n')}\n);\n`;
+      + `estendi(\n${LUOGHI.map(([g]) => estensioni.find((e) => e.file === g)).filter(Boolean).map((e) => `  ${e.nome},`).join('\n')}\n);\n`;
   }
   corpo = corpo.replace(/\n+$/, '\n');
   const esporta = [...serve.get(f)].sort();
