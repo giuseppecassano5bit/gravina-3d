@@ -235,8 +235,8 @@ const Details = {
     this.villaAiuole();                   // zona-villa: aiuole e siepi basse della Villa (Earth 3D)
     this.robinson();                      // blocco M2: Pineta e Parco Robinson
     this.colaCola();                      // blocco M2: monumento alla Cola Cola, Via Bari
-    this.arredo();                        // blocco N1: fontanine, panchine, alberelli, statua, lampioni del centro storico
-    this.vieDalVero();                    // blocco 4.13: alberi, lampioni e arredi delle vie viste su Street View
+    this.inMinori(this.arredo);           // fase 4, blocco 2: nelle celle dei dettagli minori · blocco N1: fontanine, panchine, alberelli, statua, lampioni del centro storico
+    this.inMinori(this.vieDalVero);       // fase 4, blocco 2: l'arredo nelle celle, gli alberi no · blocco 4.13: alberi, lampioni e arredi delle vie viste su Street View
     this.sanMichele();                    // blocco N2: terrazza, portico, ossario e ponticello di San Michele delle Grotte
     this.fondovico();                     // blocco N2: Piazzetta Fondovico, orti e macchia del rione, Hortus
     this.dirupoCattedrale();              // lavoro-mappa: dirupo, sagrato col balconcino e giardino murato dietro la Cattedrale
@@ -406,7 +406,7 @@ const Details = {
    * Fase 4, blocco 2: strato dei dettagli minori della cella da 60 m che contiene il punto (spento oltre CONFIG.celle.minori).
    * Nelle zone protette (la skyline) resta quello di prima: `tb`, o lo strato dei dettagli del riquadro.
    */
-  minore([e, n], tb = null) { return Celle.at(e, n, 'minori') ?? tb ?? this.near([e, n]); },
+  minore([e, n], tb = null) { return Celle.at(e, n, 'minori') ?? tb ?? Tiles.builderAt(e, n, 'dettagli'); },
 
   /** Fase 4, blocco 2: esegue `fn` (un metodo dei luoghi) con `near` che porta nelle celle dei dettagli minori. */
   inMinori(fn) {

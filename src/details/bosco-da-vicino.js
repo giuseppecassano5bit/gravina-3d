@@ -87,7 +87,7 @@ const metodiBoscoDaVicino = {
         }
       }
       const k = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, yy]) => at(r.c, r.a, (x * r.L) / 2, (yy * r.W) / 2));
-      k.forEach((A, i) => this.fence(tb, A, k[(i + 1) % 4], 3.2, col.mesh, { step: 3, rail: true, thin: true }));
+      k.forEach((A, i) => this.fence(this.minore(A, tb), A, k[(i + 1) % 4], 3.2, col.mesh, { step: 3, rail: true, thin: true }));   // fase 4, blocco 2
     }
     {
       const r = rectOf(P(B.tribuna)), tb = this.near(r.c), y = Terrain.heightAt(...r.c);   // tribunetta a tre gradoni
@@ -146,14 +146,14 @@ const metodiBoscoDaVicino = {
     }
     const stairX = 13;
     for (const [vy, from, to] of [[v1, -18, 18], [v2, -18, 18]]) {
-      for (const [x0, x1] of [[from, stairX - 1], [stairX + 1, to]]) this.fence(this.near(L((x0 + x1) / 2, vy)), L(x0, vy), L(x1, vy), 1.1, col.wood, { rail: true, step: 2.5 });
+      for (const [x0, x1] of [[from, stairX - 1], [stairX + 1, to]]) this.fence(this.minore(L((x0 + x1) / 2, vy)), L(x0, vy), L(x1, vy), 1.1, col.wood, { rail: true, step: 2.5 });
     }
     for (let i = 0; i < 9; i++) {                                     // scaletta di legno col corrimano
       const vy = v1 + (i + 0.5) * ((v2 - v1) / 9), p = L(stairX, vy), tb = this.near(p), y = Terrain.heightAt(...p) + i * 0.08;
       tb.addGeometry(new THREE.BoxGeometry(1.6, 0.12, 0.5).rotateY(a).translate(p[0], y + 0.1, -p[1]), col.wood);
       for (const s of [-1, 1]) if (i % 2 === 0) { const q = L(stairX + s * 0.9, vy); tb.addGeometry(new THREE.BoxGeometry(0.08, 1, 0.08).translate(q[0], y + 0.5, -q[1]), col.woodDark); }
     }
-    for (const s of [-1, 1]) this.fence(this.near(L(stairX + s * 0.9, (v1 + v2) / 2)), L(stairX + s * 0.9, v1), L(stairX + s * 0.9, v2), 1, col.woodDark, { rail: true, step: 6 });
+    for (const s of [-1, 1]) this.fence(this.minore(L(stairX + s * 0.9, (v1 + v2) / 2)), L(stairX + s * 0.9, v1), L(stairX + s * 0.9, v2), 1, col.woodDark, { rail: true, step: 6 });
     this.scritta(L(-2, (v1 + v2) / 2 - 0.6), [-v[0], -v[1]], col);
     // prato in pendio: vialetti di ghiaia bordati di travetti, tavoli, alberi giovani coi tutori, pini, cipressi, un lampione
     const lawn = L(0, v2 + 16);

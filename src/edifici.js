@@ -7,6 +7,7 @@ import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, EDIFICI, GEO } fro
 import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { SURF, Tiles } from './riquadri.js';
+import { Celle } from './celle.js';
 import { EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
@@ -1312,7 +1313,7 @@ const Buildings = {
       const tb = Tiles.builderAt(w.e, w.n, 'dettagli');
       tb.quad(P(X0, Y0), P(X1, Y0), P(X1, Y1), P(X0, Y1), w.door ? woods[Math.floor(fract(w.c * 5.1) * woods.length)] : shutters[Math.floor(w.c * shutters.length)],
         [SURF.WIN, X0, Y0, code, SURF.WIN, X1, Y0, code, SURF.WIN, X1, Y1, code, SURF.WIN, X0, Y1, code], [ox, 0, -on]);
-      if (w.steps) this.doorSteps(tb, w, ox, on);
+      if (w.steps) this.doorSteps(Celle.at(w.e, w.n, 'minori') ?? tb, w, ox, on);   // fase 4, blocco 2: i gradini nella cella
     }
   },
 

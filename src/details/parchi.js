@@ -114,7 +114,7 @@ const metodiParchi = {
       // steccato basso colorato attorno ai giochi, aperto verso il vialetto
       const corner = (x, z) => [ge + x, gn + z];
       [[corner(-7.2, -5.2), corner(7.2, -5.2)], [corner(-7.2, 5.2), corner(7.2, 5.2)], [corner(-7.2, -5.2), corner(-7.2, 5.2)]]
-        .forEach(([A, B]) => this.fence(tb, A, B, 0.8, green, { step: 1.8, rail: true }));
+        .forEach(([A, B]) => this.fence(this.minore(A, tb), A, B, 0.8, green, { step: 1.8, rail: true }));   // fase 4, blocco 2
     }
     // Busto al centro dei vialetti (OSM historic=memorial, bust), sul piedistallo
     if (M2.busto?.length) {
