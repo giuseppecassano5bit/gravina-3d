@@ -63,6 +63,15 @@ class Mondo:
         return (np.asarray(lon) - self.lon0) * self.m_lon, (np.asarray(lat) - self.lat0) * self.m_lat
 
 
+RIGHE = []                           # tutto ciò che si stampa finisce anche nel rapporto in tools/test/shots/
+
+
+def out(*a, **k):
+    if k.get('file') is None:
+        RIGHE.append(' '.join(str(x) for x in a))
+    print(*a, **k)
+
+
 def carica_geo():
     return json.loads(GEO_JSON.read_text(encoding='utf-8'))
 
@@ -186,14 +195,14 @@ def cmd_riepilogo(args):
     geo = carica_geo()
     mondo = Mondo(geo)
     dtm = leggi_fogli(args.zip)
-    print(f'Origine del diorama: lat {mondo.lat0}, lon {mondo.lon0}; quota0 {mondo.quota0} m; sistema EPSG:{EPSG_DTM}')
-    print(f'Cattedrale in UTM 33N: {tuple(round(float(v), 1) for v in mondo.utm(0, 0))}')
+    out(f'Origine del diorama: lat {mondo.lat0}, lon {mondo.lon0}; quota0 {mondo.quota0} m; sistema EPSG:{EPSG_DTM}')
+    out(f'Cattedrale in UTM 33N: {tuple(round(float(v), 1) for v in mondo.utm(0, 0))}')
     for f in dtm.fogli:
         v = f.z[~np.isnan(f.z)]
-        print(f'\nFoglio {f.nome}: {f.nx}×{f.ny} celle da {f.cs:g} m, x {f.xll:.1f}…{f.x1:.1f}, y {f.yll:.1f}…{f.y1:.1f}')
-        print(f'  quote {v.min():.1f}…{v.max():.1f} m (media {v.mean():.1f}); buchi NODATA {f.nodata}')
+        out(f'\nFoglio {f.nome}: {f.nx}×{f.ny} celle da {f.cs:g} m, x {f.xll:.1f}…{f.x1:.1f}, y {f.yll:.1f}…{f.y1:.1f}')
+        out(f'  quote {v.min():.1f}…{v.max():.1f} m (media {v.mean():.1f}); buchi NODATA {f.nodata}')
         e, n = mondo.locale([f.xll, f.x1, f.x1, f.xll], [f.yll, f.yll, f.y1, f.y1])
-        print(f'  angoli nel diorama (e, n): {[(round(float(a)), round(float(b))) for a, b in zip(e, n)]}')
+        out(f'  angoli nel diorama (e, n): {[(round(float(a)), round(float(b))) for a, b in zip(e, n)]}')
     a = dtm.fogli
     if len(a) == 2:
         x0, x1 = max(a[0].xll, a[1].xll), min(a[0].x1, a[1].x1)
@@ -202,27 +211,175 @@ def cmd_riepilogo(args):
             gx, gy = np.meshgrid(np.arange(x0 + 4, x1 - 4, 8.0), np.arange(y0 + 4, y1 - 4, 8.0))
             d = a[0].at(gx, gy) - a[1].at(gx, gy)
             d = d[~np.isnan(d)]
-            print(f'\nSovrapposizione dei due fogli: {x1 - x0:.0f} × {y1 - y0:.0f} m, {d.size} punti, differenza media {d.mean():+.2f} m, '
+            out(f'\nSovrapposizione dei due fogli: {x1 - x0:.0f} × {y1 - y0:.0f} m, {d.size} punti, differenza media {d.mean():+.2f} m, '
                   f'scarto tipico {d.std():.2f} m, massimo {np.abs(d).max():.2f} m')
     e0, e1, n0, n1 = mondo.area
-    print('\nCopertura dell\'area del diorama (est ' f'{e0}…{e1}, nord {n0}…{n1}):')
+    out('\nCopertura dell\'area del diorama (est ' f'{e0}…{e1}, nord {n0}…{n1}):')
     ge, gn = np.meshgrid(np.arange(e0, e1 + 1, 20.0), np.arange(n0, n1 + 1, 20.0))
     z = dtm_locale(mondo, dtm, ge, gn)
     ok = ~np.isnan(z)
-    print(f'  {ok.mean() * 100:.0f}% dell\'area ha una quota DTM; nord coperto da {gn[ok].min():.0f} a {gn[ok].max():.0f}, '
+    out(f'  {ok.mean() * 100:.0f}% dell\'area ha una quota DTM; nord coperto da {gn[ok].min():.0f} a {gn[ok].max():.0f}, '
           f'est da {ge[ok].min():.0f} a {ge[ok].max():.0f}')
-    print('\nQuote nei punti noti (m s.l.m.; «y diorama» = quota − quota0):')
+    out('\nQuote nei punti noti (m s.l.m.; «y diorama» = quota − quota0):')
     cop = Copernicus(mondo)
     for nome, e, n in punti_noti(geo):
         q = float(dtm_locale(mondo, dtm, e, n))
         c = float(cop.at(e, n))
-        print(f'  {nome:38s} DTM {q:7.1f} (y {q - mondo.quota0:+6.1f})   Copernicus {c:7.1f} (y {c - mondo.quota0:+6.1f})')
+        out(f'  {nome:38s} DTM {q:7.1f} (y {q - mondo.quota0:+6.1f})   Copernicus {c:7.1f} (y {c - mondo.quota0:+6.1f})')
+
+# ── Dati del diorama: uso del suolo, torrente ─────────────────────────────────────────────────────
+
+ALFABETO = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+COVER = {'campagna': 0, 'citta': 1, 'parco': 2, 'bosco': 3, 'campo': 4, 'uliveto': 5, 'industria': 6, 'cimitero': 7, 'sport': 8,
+         'piazza': 9, 'macchia': 10, 'cava': 11, 'querce': 12, 'bruciato': 13, 'fitto': 14, 'roccia': 15, 'vigna': 16, 'filari': 17}
+VEGETATI = [COVER[k] for k in ('parco', 'bosco', 'uliveto', 'macchia', 'querce', 'fitto', 'vigna', 'filari')]
+
+
+def interi(stringa):
+    """Decodifica `varint` di genera_dati.py (5 bit per carattere, zigzag)."""
+    lut = {c: i for i, c in enumerate(ALFABETO)}
+    out_, v, mul = [], 0, 1
+    for ch in stringa:
+        c = lut[ch]
+        v += (c & 31) * mul
+        mul *= 32
+        if not c & 32:
+            out_.append(-(v + 1) // 2 if v % 2 else v // 2)
+            v, mul = 0, 1
+    return out_
+
+
+class Suolo:
+    """`GEO.cover`: uso del suolo a 15 m, righe dal sud (stessa lettura di Terrain in terreno.js)."""
+
+    def __init__(self, geo):
+        c = geo['cover']
+        v = interi(c['dati'])
+        self.g = np.concatenate([np.full(r, k, np.uint8) for k, r in zip(v[0::2], v[1::2])]).reshape(c['ny'], c['nx'])
+        self.passo, self.e0, self.n0 = c['passo'], geo['meta']['area'][0], geo['meta']['area'][2]
+
+    def at(self, e, n):
+        i = np.clip(np.floor((np.asarray(e) - self.e0) / self.passo).astype(int), 0, self.g.shape[1] - 1)
+        j = np.clip(np.floor((np.asarray(n) - self.n0) / self.passo).astype(int), 0, self.g.shape[0] - 1)
+        return self.g[j, i]
+
+
+def dist_polilinea(e, n, flat):
+    """Distanza (m) di ogni punto dalla polilinea piatta [e0, n0, e1, n1, …]."""
+    p = np.array(flat, float).reshape(-1, 2)
+    a, b = p[:-1], p[1:]
+    d = np.full(np.shape(e), np.inf)
+    for (ax, ay), (bx, by) in zip(a, b):
+        vx, vy = bx - ax, by - ay
+        t = np.clip(((e - ax) * vx + (n - ay) * vy) / max(vx * vx + vy * vy, 1e-9), 0, 1)
+        d = np.minimum(d, np.hypot(e - (ax + t * vx), n - (ay + t * vy)))
+    return d
+
+
+# ── Confronto DTM ↔ Copernicus ────────────────────────────────────────────────────────────────────
+
+class Confronto:
+    """Griglia comune a 10 m sull'area del diorama: quote DTM e Copernicus (m s.l.m.), uso del suolo, distanza dal torrente."""
+
+    PASSO = 10.0
+
+    def __init__(self, mondo, dtm, cop, geo):
+        e0, e1, n0, n1 = mondo.area
+        self.E = np.arange(e0, e1 + 1, self.PASSO)
+        self.N = np.arange(n0, n1 + 1, self.PASSO)
+        self.ge, self.gn = np.meshgrid(self.E, self.N)
+        self.dtm = dtm_locale(mondo, dtm, self.ge, self.gn)
+        self.cop = cop.at(self.ge, self.gn)
+        self.delta = self.cop - self.dtm                           # DSM − DTM: positivo dove Copernicus vede case e alberi
+        self.suolo = Suolo(geo).at(self.ge, self.gn)
+        self.fiume = dist_polilinea(self.ge, self.gn, geo['river'])
+        gy, gx = np.gradient(self.dtm, self.PASSO)
+        self.pend = np.hypot(gx, gy)                               # pendenza del DTM (m/m)
+        self.valido = ~np.isnan(self.dtm)
+
+    def zone(self, geo):
+        z0 = geo['meta']['z0']
+        centro = (self.ge >= z0[0]) & (self.ge <= z0[1]) & (self.gn >= z0[2]) & (self.gn <= z0[3])
+        aperta = np.isin(self.suolo, [COVER['campagna'], COVER['campo']]) & (self.pend < 0.05) & (self.fiume > 200)
+        return {
+            'tutta l\'area con DTM': self.valido,
+            'centro storico (z0)': centro,
+            'gravina (entro 150 m dal torrente)': self.fiume < 150,
+            'città moderna (uso del suolo «città»)': self.suolo == COVER['citta'],
+            'vegetazione (parco, bosco, uliveti, macchia…)': np.isin(self.suolo, VEGETATI),
+            'terreno aperto (campagna o campo, pendenza < 5%, a più di 200 m dal torrente)': aperta,
+        }
+
+
+def riga_stat(nome, d):
+    d = d[~np.isnan(d)]
+    if d.size < 20:
+        return f'| {nome} | {d.size} | | | | | | |'
+    p = np.percentile(d, [10, 50, 90])
+    return (f'| {nome} | {d.size} | {d.mean():+.1f} | {p[1]:+.1f} | {p[0]:+.1f} | {p[2]:+.1f} | {d.std():.1f} | '
+            f'{(np.abs(d) > 5).mean() * 100:.0f}% |')
+
+
+def cmd_confronto(args):
+    geo = carica_geo()
+    mondo = Mondo(geo)
+    dtm = leggi_fogli(args.zip)
+    cf = Confronto(mondo, dtm, Copernicus(mondo), geo)
+    zone = cf.zone(geo)
+    out('## Copernicus GLO-30 (DSM) contro DTM Puglia: Δ = Copernicus − DTM, in metri (griglia a 10 m)\n')
+    out('| zona | punti | media | mediana | p10 | p90 | scarto tip. | \\|Δ\\| > 5 m |')
+    out('|---|---|---|---|---|---|---|---|')
+    for nome, m in zone.items():
+        out(riga_stat(nome, np.where(m & cf.valido, cf.delta, np.nan)))
+    ap = zone[next(k for k in zone if k.startswith('terreno aperto'))] & cf.valido
+    out('')
+    out('### Offset fisso fra i due modelli (geoide, datum verticale) su terreno aperto\n')
+    if ap.sum() < 50:
+        out('Troppo pochi punti di terreno aperto con DTM per stimare un offset.')
+    else:
+        d = cf.delta[ap]
+        out(f'- {ap.sum()} punti: media {d.mean():+.2f} m, mediana {np.median(d):+.2f} m, scarto tipico {d.std():.2f} m.')
+        a = np.column_stack([np.ones(d.size), cf.ge[ap] / 1000, cf.gn[ap] / 1000])
+        coef, *_ = np.linalg.lstsq(a, d, rcond=None)
+        res = d - a @ coef
+        out(f'- inclinazione sul piano (Δ = a + b·est + c·nord, km): a {coef[0]:+.2f} m, b {coef[1]:+.2f} m/km, c {coef[2]:+.2f} m/km; '
+            f'scarto residuo {res.std():.2f} m (prima {d.std():.2f}).')
+        out('- mediana per blocchi di 600 m (est × nord), con almeno 30 punti:')
+        blocchi = []
+        for e in np.arange(cf.E[0], cf.E[-1], 600):
+            for n in np.arange(cf.N[0], cf.N[-1], 600):
+                m = ap & (cf.ge >= e) & (cf.ge < e + 600) & (cf.gn >= n) & (cf.gn < n + 600)
+                if m.sum() >= 30:
+                    blocchi.append((e, n, float(np.median(cf.delta[m])), int(m.sum())))
+        for e, n, v, k in blocchi:
+            out(f'  - est {e:+.0f}…{e + 600:+.0f}, nord {n:+.0f}…{n + 600:+.0f}: {v:+.2f} m ({k} punti)')
+        if blocchi:
+            vs = np.array([b[2] for b in blocchi])
+            out(f'- mediane dei blocchi: da {vs.min():+.2f} a {vs.max():+.2f} m (media {vs.mean():+.2f}): '
+                f'{"offset costante" if vs.max() - vs.min() < 1.5 else "l\'offset cambia nello spazio"}.')
+    out('')
+    out('### Spostamento planimetrico fra i due modelli (ricerca del miglior allineamento)\n')
+    box = cf.valido & (cf.fiume < 300) & (cf.ge > -400) & (cf.ge < 500) & (cf.gn > -400) & (cf.gn < 700)
+    pts = np.flatnonzero(box.ravel())[::3]
+    e, n, z = cf.ge.ravel()[pts], cf.gn.ravel()[pts], cf.dtm.ravel()[pts]
+
+    def rms(de, dn):
+        r = Copernicus.at(cf_cop, e + de, n + dn) - z
+        return float(np.sqrt(np.mean((r - r.mean()) ** 2)))
+
+    cf_cop = Copernicus(mondo)
+    best = min(((rms(de, dn), de, dn) for de in range(-40, 41, 5) for dn in range(-40, 41, 5)))
+    fine = min(((rms(de, dn), de, dn) for de in np.arange(best[1] - 5, best[1] + 5.1, 1.0) for dn in np.arange(best[2] - 5, best[2] + 5.1, 1.0)))
+    out(f'- {pts.size} punti attorno alla gravina (entro 300 m dal torrente, est −400…500, nord −400…700).')
+    out(f'- senza spostamento: scarto tipico di Δ {rms(0, 0):.2f} m; con Copernicus spostato di est {fine[1]:+.0f} m, nord {fine[2]:+.0f} m: {fine[0]:.2f} m.')
+    out('- Copernicus ha pixel di circa 23 × 30 m e il DTM celle di 8 m: uno spostamento sotto i 5–8 m non è distinguibile da questo confronto.')
+    return cf
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for nome, fn in (('riepilogo', cmd_riepilogo),):
+    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto)):
         p = sub.add_parser(nome)
         p.add_argument('--zip', nargs='+', default=ZIP_PREDEFINITI, help='zip (o .asc) del DTM; di norma i due fogli nei Download')
         p.set_defaults(fn=fn)
