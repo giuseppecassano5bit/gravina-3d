@@ -388,6 +388,34 @@ Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande�
   Di fronte al Fondovito, sulla parete di Botromagno, le **Sette Camere** (OSM n6365472958): fino a
   36 bocche fitte entro 40 m, come nella foto del complesso (blocco D).
 
+### 3b. Il DTM della Regione Puglia (fase 4, blocco 5: analisi; bozza per il blocco 6)
+
+* **Fonte e licenza**: DTM della Regione Puglia, griglia ASCII a 8 m (fogli 454132 e 454143, voli 2006–2007, edizione 2008), solo
+  terreno. UTM 33N WGS84 (EPSG:32633, dalla scheda dei metadati), licenza IODL 2.0, attribuzione nel README. Gli `.asc` non stanno
+  nel repository. Copre il 68 % dell'area del diorama: nord da −2240 a +920, est tutto. I due fogli, nei 366 m di sovrapposizione,
+  differiscono di −0,1 m (scarto 1,1 m). Strumento: `tools/dtm_puglia.py` (`tutto` scrive `tools/test/shots/rapporto-dtm.md` e le
+  immagini `dtm-*.png`), più `tools/test/terreno-diorama.mjs` (quote del terreno disegnato, sola lettura).
+* **Tra DTM e Copernicus** (Δ = Copernicus − DTM, griglia 10 m): su terreno aperto −0,7 m di media (mediane per blocchi da −1,4 a
+  +0,6 m, nessuna inclinazione): un piccolo scarto verticale, non un errore di datum. Nella città moderna +5,4 m e nel centro storico +4,1 m
+  (tetti e alberi); sotto vegetazione 0,0. Spostamento planimetrico stimato +7 m est, −13 m nord, sotto la risoluzione di Copernicus: da non usare.
+* **`quota0` = 358 m è alta**: nella Cattedrale il DTM dà 351,7 m (−6,3 m), mentre il diorama sta a −1,1 m. Il 358 veniva dalla guida
+  Copernicus, che comprende i tetti. Su tutto l'altopiano della città il terreno disegnato è circa 5–6 m sopra il vero.
+* **Il canyon vero è molto più profondo**: fondo a −50…−59 m contro i −38 del diorama; `riverY` è in media 5,4 m sopra il DTM (fino a
+  +10 m tra nord −300 e 0). Il profilo è una V più larga delle pareti disegnate. Sul ciglio disegnato il DTM vale −19 m (est) e −19 m
+  (ovest) contro −8 e −3 del diorama. Il versante di Botromagno e tutto il sud-ovest sono oltre 20 m sopra il vero.
+* **Punti sensibili** (quote rispetto a `quota0`, DTM / diorama): Cattedrale −6,3 / −1,1; belvedere −8,3 / −0,4; testata est del ponte
+  −19,7 / −4,9; testata ovest −18,3 / −4,8; muraglioni (6 vertici) −32…−54 / −17…−32.
+* **I cigli non si ricavano dal DTM con una soglia**: l'inizio della parete (discesa > 50 %) sta a +6 m (est) e +8 m (ovest) dal ciglio
+  disegnato, ma con la soglia del 25 % la mediana va 32 m indietro e 34 profili su 124 non sono determinabili. I cigli, le falesie e i
+  muraglioni restano linee disegnate a mano.
+* **Decisione del committente per il blocco 6 (ibrida, 11/12/2026)**: dal DTM `quota0` ricalibrata (circa 352 m, così Cattedrale e
+  altopiano restano vicino allo zero), le quote dell'altopiano, il fondo del canyon (`riverY`), il profilo delle pareti, il versante
+  ovest e sud-ovest (Botromagno) e le quote delle testate del ponte (il ponte riprende il salto vero rispetto a Cattedrale e torrente).
+  Restano **vincoli geometrici**, adattati alle nuove quote: cigli, falesie e muraglioni come linee di taglio verticale (la maglia di 8 m
+  smusserebbe pareti e muri di contenimento). Oltre il bordo nord del DTM (nord +920) un raccordo morbido verso Copernicus, fino a
+  quando i fogli nord entreranno col blocco 8. Da preservare: vie entro il 18 %, appoggi del ponte, grotte rupestri, muraglioni
+  (`simula`, `difetti`, `rasoio` verdi), a passi piccoli con scatti prima e dopo.
+
 ---
 
 ## 4. Edifici e monumenti

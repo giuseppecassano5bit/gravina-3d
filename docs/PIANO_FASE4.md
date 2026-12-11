@@ -14,7 +14,7 @@ committente; il piano sta nella PR del blocco 1. Commit piccoli in italiano, nes
   case del centro storico comuni ai due livelli di dettaglio. Il blocco 1 ha trovato invece le facciate rilevate, piene fino a
   560 m (`docs/DESIGN.md`, sezione 8). La «partenza» del PC a 604 000 era un errore della misura (ereditava «accelerata»).
 - DTM della Regione Puglia (`~/Downloads/454132_asc.zip`, `454143_asc.zip`): griglia ASCII a 8 m, 2008, UTM 33N, solo
-  terreno (Copernicus GLO-30 è un DSM con case e alberi). Licenza da confermare prima del blocco 5.
+  terreno (Copernicus GLO-30 è un DSM con case e alberi). Licenza confermata l'11/12/2026: IODL 2.0 (Regione Puglia), EPSG:32633, attribuzione nel README.
 
 ## Blocchi
 
@@ -25,11 +25,11 @@ committente; il piano sta nella PR del blocco 1. Commit piccoli in italiano, nes
 | **3 · Dati a riquadri** (**rinviato al blocco 8**, decisione del committente dell'11/12/2026: vedi «Stato»): i dati pesanti (edifici, uso del suolo, alberi) divisi in `dati/riquadri/i_j.json` e caricati quando servono; la rete delle vie resta intera (guida e giro usano tutto il grafo) | `fase4-3-dati-riquadri` | `tools/riquadri_dati.mjs` (nuovo), `dati.js`, `riquadri.js`, `tools/precarica.mjs`, `tools/test/pages.mjs` | medio: struttura, mondo identico | `impronta` identica, `pages`, `simula`, `interazioni`, `prestazioni` (avvio, peso) | DESIGN 1b e 8, CLAUDE.md |
 | **4 · Scarico dei riquadri lontani** (fatto l'11/12/2026 come **copie delle geometrie liberate dopo l'invio alla scheda**, lo scarico vero resta di riserva: vedi «Stato»): oltre un raggio la geometria si libera e si ricostruisce al ritorno (memoria) | `fase4-4-scarico` | `riquadri.js`, `main.js` | medio: scatti alla ricostruzione, da tenere nel budget di ms | `prestazioni` (memoria, compiti lunghi), `simula`, `interazioni` (teletrasporto) | DESIGN 8 |
 | **5 · DTM, analisi** (sola lettura): i `.asc` nelle coordinate del diorama, confronto con Copernicus e coi cigli a mano, immagini e differenze. **Prima: licenza confermata** sul SIT Puglia | `fase4-5-dtm-analisi` | `tools/dtm_puglia.py` (nuovo), immagini in `shots/` | nessuno | — | DESIGN 3 (bozza), README (fonte, licenza) |
-| **6 · DTM nel diorama**: guida al posto di Copernicus su centro storico e gravina; cigli, ponte, muraglioni e limitatore delle pendenze restano | `fase4-6-dtm` | `tools/genera_dati.py` → `dati/geo.json`, `terreno.js` | alto: il terreno cambia apposta (vie entro il 18%, testate del ponte, rupestri) | `simula` verde, `difetti`, `rasoio`, `interazioni`, `prestazioni`, scatti prima/dopo da approvare | DESIGN 3, VINCOLI, README e attribuzione visibile se la licenza la chiede |
+| **6 · DTM nel diorama** (impostazione ibrida scelta l'11/12/2026 dopo il blocco 5): `quota0` ricalibrata (~352 m), altopiano, fondo del canyon, pareti, versante ovest e sud-ovest e testate del ponte dal DTM; cigli, falesie e muraglioni restano linee di taglio verticale adattate alle nuove quote; raccordo morbido verso Copernicus oltre nord +920; limitatore delle pendenze e vie entro il 18% restano | `fase4-6-dtm` | `tools/genera_dati.py` → `dati/geo.json`, `terreno.js` | alto: il terreno cambia apposta (vie entro il 18%, testate del ponte, rupestri) | `simula` verde, `difetti`, `rasoio`, `interazioni`, `prestazioni`, scatti prima/dopo da approvare | DESIGN 3, VINCOLI, README e attribuzione visibile se la licenza la chiede |
 | **7 · `InstancedMesh`**: lampioni, vasi, balconi ripetuti, arredo di `VIE_ARREDO`, alberi del centro storico. Criteri per scegliere i gruppi: triangoli, draw call **e memoria** (sul telefono le draw call hanno margine, 22–37 su 70, mentre la RAM è al doppio del tetto): si istanzia un gruppo solo se cala la memoria o i triangoli senza sforare le draw call | `fase4-7-istanze` | `details/index.js`, `edifici.js` (`Balconi`), `riquadri.js` | basso-medio: mondo identico, draw call in più per gruppo | `impronta` (pixel), `prestazioni` prima/dopo per gruppo (triangoli, draw call, memoria), `simula` | DESIGN 8 |
 | **8 · Predisposizione all'espansione**: zolle e riquadri descritti nei dati, livello «molto lontano» per il volo libero del V-22, posto pronto per i fogli CTR 454131 e 454144 (città moderna a nord, P.I.P.); solo struttura, nessuna area nuova senza l'ok del committente | `fase4-8-espansione` | `config.js`, `mondo.js`, `riquadri.js`, `mezzi/`, `genera_dati.py` | basso: mondo identico | `impronta`, `simula`, `interazioni`, `pages`, `prestazioni` (vista dal V-22) | DESIGN 2b e 9, DA_FARE |
 
-Il blocco 5 è in sola lettura: può andare in parallelo appena la licenza è confermata. Il promemoria della casa a e 0.8 n -30.9
+Il blocco 5 era in sola lettura (fatto, licenza confermata). Il promemoria della casa a e 0.8 n -30.9
 (abbassarla a ~8 m quando si attiva la sua zona CTR) resta in coda: nessun blocco della fase 4 attiva quella zona.
 
 ## Stato
@@ -67,6 +67,16 @@ Il blocco 5 è in sola lettura: può andare in parallelo appena la licenza è co
   nei 7 ms di `buildSome` (2,9 ms in media, 22 al massimo, in due metà su due fotogrammi); teletrasporto che ricostruisce entro
   560 m durante la dissolvenza; esclusi i riquadri con strati preparati (`builderAt`, `later`, luoghi) e le celle. Si attiva
   solo se sui telefoni veri la memoria non basta o con l'espansione della mappa nel blocco 8.
-- **Prossimo: blocco 5** (`fase4-5-dtm-analisi`, sola lettura), **prima la licenza** del DTM della Regione Puglia confermata sul
-  SIT Puglia. Decisione del committente (11/12/2026): le facciate vicine non si toccano ora; si prosegue coi blocchi 5, 6, 7 e 8
-  (col 3 dentro) e solo dopo si valuta se limare altro (per esempio le villette viste dall'alto) o ritarare il budget.
+- **Blocco 5 fatto** (11/12/2026, branch `fase4-5-dtm-analisi`, sola lettura: `dati/` e `src/` intatti). Licenza IODL 2.0 verificata
+  sulla scheda dei metadati (EPSG:32633, titolare Regione Puglia). `tools/dtm_puglia.py` porta i `.asc` nelle coordinate del
+  diorama e li confronta con Copernicus, con la quota di oggi del terreno disegnato (`tools/test/terreno-diorama.mjs`) e coi cigli;
+  rapporto e immagini in `tools/test/shots/` (`rapporto-dtm.md`, `dtm-*.png`, fuori da git). Risultati in `docs/DESIGN.md`, 3b: `quota0`
+  358 m alta di circa 6 m (DTM 351,7 m alla Cattedrale), canyon vero profondo 50–59 m contro 38, altopiano e versante ovest del diorama
+  troppo alti, testate del ponte −19 m contro −5 m, DTM più basso di Copernicus di 4–5 m sotto i tetti. Copertura 68 % (nord fino a +920).
+- **Decisione del committente per il blocco 6 (11/12/2026): ibrida.** Dal DTM `quota0` (circa 352 m), quote dell'altopiano, fondo del
+  canyon (`riverY`), profilo delle pareti, versante ovest e sud-ovest, quote delle testate del ponte. Cigli, falesie e muraglioni restano
+  vincoli geometrici (linee di taglio verticale) adattati alle nuove quote. Raccordo morbido verso Copernicus oltre nord +920 fino ai fogli
+  nord (blocco 8). Da preservare: vie entro il 18 %, appoggi del ponte, grotte rupestri, muraglioni; `simula`, `difetti`, `rasoio`
+  verdi; passi piccoli con scatti prima e dopo.
+- **Prossimo: blocco 6** (`fase4-6-dtm`), con questa impostazione. Decisione del committente (11/12/2026): le facciate vicine non si
+  toccano ora; si prosegue coi blocchi 6, 7 e 8 (col 3 dentro) e solo dopo si valuta se limare altro o ritarare il budget.
