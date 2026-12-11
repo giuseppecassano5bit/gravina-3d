@@ -2,8 +2,7 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 
 PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti), docs/PIANO_FASE3.md e le prime righe di docs/DA_FARE.md.
 
-Stato: fase 3, preliminari e blocchi A e B. A su main (PR #45); B sul branch `fase3-b-ctr` con la sua PR verso main:
-controlla con `gh pr list --state all` se è unita (se no, chiedimi prima di unirla), poi allinea main.
+Stato: fase 3, preliminari e blocchi A (PR #45) e B (PR #46) uniti su main; branch dei blocchi cancellati.
 B: altezze CTR attive in quattro isolati (`dati/ctr-zone.json`), correzioni in `dati/edifici.json`; le case da
 ricontrollare e il resto della CTR sono in testa a DA_FARE.md.
 
