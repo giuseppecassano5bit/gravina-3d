@@ -16,6 +16,12 @@
     clic su `index.html`: da `file://` la pagina lo dice;
   - restano validi Three.js da CDN, low-poly, `flatShading`, tutto procedurale, niente servizi a pagamento né backend.
 
+- **Landmark `.glb` (decisione del committente dell'11/12/2026; fase 3, blocco E, non ancora fatto)**: eccezione a «tutto
+  procedurale» solo per 10–15 monumenti iconici, con modelli `.glb` compressi con Draco. Solo **modelli originali low-poly
+  fatti in Blender**: niente estrazioni da Google Earth né modelli di terzi con licenze o crediti incompatibili (resta
+  l'unico credito). Serviti dal sito (`?v=`), decoder dal CDN di Three.js, nessuna dipendenza npm. Ogni `.glb` sostituisce il
+  pezzo procedurale, non lo supera in triangoli, e il procedurale resta finché non arriva o se non si carica.
+
 - **A piedi in libertà** (richiesta del committente del 09/12/2026): è un'eccezione a «solo vie reali» che vale solo per il
   visitatore a piedi (`Passeggiata`): va dove vuole, ma non attraversa le case né salta muraglioni e dirupo. Mezzi e giro invariati.
 

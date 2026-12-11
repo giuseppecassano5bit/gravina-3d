@@ -67,8 +67,9 @@ mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che rigu
 - **Moduli ES nativi + dati in JSON, senza build** (decisione del committente del 10/12/2026): `index.html` più `src/` e
   `dati/`, serviti così come sono da GitHub Pages; Three.js da CDN con l'import map; percorsi sempre relativi (il sito sta
   sotto `/gravina-3d/`); in locale si apre da un server, non da `file://`. Low-poly, `flatShading`, tutto procedurale; i soli
-  file caricati a runtime sono i nostri JSON di dati (niente modelli, texture o servizi esterni; i `.glb` dei landmark sono
-  una decisione della fase 3, non ancora presa).
+  file caricati a runtime sono i nostri JSON di dati (niente modelli, texture o servizi esterni). Eccezione approvata
+  l'11/12/2026 (blocco E della fase 3, da fare): `.glb` compressi con Draco per i soli landmark, **originali fatti in
+  Blender** (`docs/VINCOLI.md`).
 - Solo vie reali; non inventarne. `dati/geo.json` non si modifica a mano.
 - Niente sulla carreggiata: `npm run simula` verde (0 problemi, 0 case, 0 dettagli sulla strada); giro senza vicoli ciechi.
 - **Ogni casa coi suoi dettagli veri** (Earth 3D + Street View o foto del committente): colore, piani, finestre, balconi,
@@ -92,6 +93,8 @@ node prestazioni.mjs dopo        # triangoli, draw call, tempi e memoria con la 
 npm run pages                    # come su GitHub Pages: sotto /gravina-3d/, file 200, precaricamento, versioni dei dati
 npm run impronta -- base         # prima di un cambio di struttura; poi `npm run impronta -- dopo`: il mondo deve restare IDENTICO
 node difetti.mjs                 # difetti delle vie nei riquadri (GRAVINA_ROOT=cartella per un'altra copia del sito)
+node rasoio.mjs                  # case tagliate, sospese o con la gronda tutte a filo (shots/rasoio/foglio.png)
+node ../edificio.mjs mostra E N  # correzione per edificio in dati/edifici.json (imposta/rimuovi/controlla)
 npm run snap -- --place duomo    # viste rapide di un luogo (--facciata N per una riga di prospetti.json, --lista per gli id)
 
 # vedere il diorama (da file:// non parte: moduli e dati vogliono un server)

@@ -357,7 +357,7 @@ const Buildings = {
 
       for (const piece of pieces) {
         const pRise = piece.rise ?? rise, pWall = piece.wall ?? wall, pRoof = piece.roof ?? roof, pTiled = piece.tiled ?? tiled;
-        this.roofs.push({ pts: piece.poly, top: piece.top + Math.max(pRise, 1.5) + (kind === 1 ? 4 : 0), wall: piece.top });
+        this.roofs.push({ pts: piece.poly, top: piece.top + Math.max(pRise, 1.5) + (kind === 1 ? 4 : 0), wall: piece.top, base: piece.base });
         const pHoles = piece.holes ?? (strips ? [] : holes);
         this.prism(tb, piece.poly, pHoles, piece.base, piece.top, pWall, pTiled ? pWall : pRoof, seed, index, kind === 1 ? SURF.PLAIN : SURF.OLD, zoccolo);
         if (pTiled && !pHoles.length && earthEd?.tetto === 'padiglione') {

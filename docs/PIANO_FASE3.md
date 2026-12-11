@@ -3,6 +3,12 @@
 Ordine: C1–C2 (preliminari) → A → B → C → D → E. Un branch da `main` e una PR per ogni blocco, ognuno col via libera del
 committente. Commit piccoli, nessun push automatico.
 
+**Stato all'11/12/2026**: C1 fatta; C2 viste pronte in `riferimenti/c2-altezze/`, decisione al committente (le due sagome
+sono fuori dalle zone CTR: oggi il mondo non cambia, `impronta` identica; nel diorama sono alte 10,5 m, CTR vecchia
+5,6 e 7,2, nuova 7,5 e 10,9, Earth a spanne 7 e 8); blocco A fatto sul branch `fase3-a-edifici`. In A4 non esistono case
+tagliate o sospese (1076 corpi: muro emerso ≥ 2,5 m, base interrata ≥ 0,7 m); `rasoio.mjs` trova invece 55 file di 4 o
+più corpi con la gronda alla stessa quota (297 corpi): è il lavoro del blocco B.
+
 - **Preliminari**: C1 rifare la `.venv`; C2 decidere le due altezze CTR (e 5.5 n -35.3 e e 0.8 n -30.9) con le viste accanto a Earth.
 - **A · Correzioni per edificio** (`fase3-a-edifici`): A1 `EARTH_EDIFICI` in `dati/edifici.json` (impronta identica); A2 campi
   facoltativi `alto`/`gronda`, `tetto`, `falda`, `colore`, `offset_y`, `basamento` (precedenza: prospetto, edifici.json, CTR,

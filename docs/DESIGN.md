@@ -45,7 +45,8 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
   `VehicleFactory` per registrare mongolfiera e Osprey): tutto il lavoro parte da `main()`.
 - **Dati**: `dati/geo.json` (`GEO`, da `genera_dati.py`), `ctr.json` e `earth-tetti.json` (da `ctr_puglia.py` ed
   `earth_tetti.py`), `ctr-zone.json` (a mano) e `prospetti.json` (le facciate, dalla skill `rileva-facciata`, con le fonti
-  nei campi `fonte` e `nota`). `Dati.carica()` li scarica all'inizio di `main()`; le richieste partono già dal precaricamento.
+  nei campi `fonte` e `nota`), `edifici.json` (a mano o con `tools/edificio.mjs`: gronda, tetto, quota e zoccolo di singoli
+  edifici del centro; precedenza dell'altezza: facciata dalle foto, `edifici.json`, CTR, stima). `Dati.carica()` li scarica all'inizio di `main()`; le richieste partono già dal precaricamento.
 - **GitHub Pages**: nessuna build, percorsi relativi (il sito sta sotto `/gravina-3d/`). Pages tiene i file in cache per
   qualche minuto senza nomi con l'impronta, quindi gli URL dei dati portano `?v=<impronta del file>` (scritti da
   `tools/precarica.mjs`): il codice vecchio in cache chiede i dati vecchi, il nuovo i nuovi. Il resto del rischio (moduli
