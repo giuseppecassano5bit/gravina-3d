@@ -43,6 +43,16 @@ di costruzione fino a "Parti" e della città completa, memoria, triangoli per st
 i riquadri) e, in cinque viste (partenza, centro, Piazza Scacchi, pausa, panoramica sulla città),
 fps, tempo di CPU, triangoli e draw call del fotogramma più pesante.
 
+Da dove vengono i triangoli (fase 4, blocco 1): `fonti.mjs` apre il diorama con `?debug&fonti` (ogni triangolo dei
+riquadri ricorda il metodo che l'ha disegnato, `src/fonti.js`) e nelle stesse viste di `prestazioni` (in `viste.mjs`) conta
+i triangoli inquadrati per fonte (`Buildings.prism`, `Details.prospetti`, `Tiles._terrain`…), per categoria, per parte del
+riquadro (solo da vicino, comune ai due livelli, solo da lontano) e per riquadro. Senza `&fonti` il diorama non cambia.
+
+```bash
+node fonti.mjs fase4-1               # tabelle in console e shots/fonti-fase4-1.json
+node fonti.mjs prova --solo pc       # un profilo solo
+```
+
 Difetti delle vie nei riquadri (blocco M1; lo strumento viene dal piano dei blocchi M): vie sotto
 il terreno, vie sospese (dove sotto il bordo non c'è né terreno né un'altra via, il disco di un
 incrocio o un muretto), dischi degli incroci sfasati, curve spezzate, vie decorative sovrapposte.
