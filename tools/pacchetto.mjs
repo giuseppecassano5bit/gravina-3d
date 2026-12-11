@@ -2,6 +2,8 @@
 //   node tools/pacchetto.mjs crea NOME [--tratto E0,N0,E1,N1] [--tutti]   cartella in riferimenti/pacchetti/, un solo scatto
 //        per fronte o gruppo di fronti (solo quelli senza riga; --tutti anche i già rilevati) e LISTA.md
 //   node tools/pacchetto.mjs raddrizza DIR          solo gli scatti con `url`: un'immagine per fronte in tools/.cache/<pacchetto>/
+//   node tools/pacchetto.mjs edifici DIR [--prova]  altezze e tetti visti su Earth (campo `edifici`) in dati/edifici.json,
+//        con edificio.mjs: tutti o nessuno
 //   node tools/pacchetto.mjs controlla DIR          campi, file mancanti, fronti senza foto
 import fs from 'node:fs';
 import path from 'node:path';
@@ -130,6 +132,23 @@ function raddrizza(dir) {
   console.log(`${fatti} fronti raddrizzati in ${out}; gli scatti senza url si confrontano a occhio`);
 }
 
+/** Le correzioni del pacchetto, passate una per una a edificio.mjs; al primo errore si rimette il file com'era. */
+function edifici(dir, prova) {
+  const voci = leggiPacchetto(dir).edifici ?? [];
+  if (!voci.length) errore('nel pacchetto non c’è nessuna voce in `edifici`');
+  for (const v of voci) if (!pt(v.at) || !v.nota) errore(`${JSON.stringify(v)}: servono at = [e, n] e nota (fonte e cosa si vede)`);
+  const file = path.join(HERE, '../dati/edifici.json'), prima = fs.readFileSync(file);
+  const rimetti = () => { fs.writeFileSync(file, prima); execFileSync('node', [path.join(HERE, 'precarica.mjs')], { stdio: 'ignore' }); };
+  for (const v of voci) {
+    const { at, ...campi } = v;
+    const args = Object.entries(campi).flatMap(([k, x]) => (x === true ? [`--${k}`] : [`--${k}`, Array.isArray(x) ? x.join(',') : String(x)]));
+    try { execFileSync('node', [path.join(HERE, 'edificio.mjs'), 'imposta', ...at.map(String), ...args], { stdio: 'inherit' }); }
+    catch { rimetti(); errore(`voce ${at}: niente scritto`); }
+  }
+  if (prova) rimetti();
+  console.log(prova ? `prova riuscita: ${voci.length} correzioni valide, niente scritto` : `${voci.length} correzioni in dati/edifici.json`);
+}
+
 const [cmd, ...argv] = process.argv.slice(2);
 if (process.argv[1]?.endsWith('pacchetto.mjs')) {
   if (cmd === 'controlla') {
@@ -140,5 +159,6 @@ if (process.argv[1]?.endsWith('pacchetto.mjs')) {
     process.exit(errori.length ? 1 : 0);
   } else if (cmd === 'crea') await crea(argv);
   else if (cmd === 'raddrizza') raddrizza(argv[0]);
-  else console.log('comandi: crea | controlla | raddrizza (vedi docs/PACCHETTI.md)');
+  else if (cmd === 'edifici') edifici(argv[0], argv.includes('--prova'));
+  else console.log('comandi: crea | controlla | raddrizza | edifici (vedi docs/PACCHETTI.md)');
 }
