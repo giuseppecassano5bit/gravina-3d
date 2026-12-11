@@ -2,8 +2,10 @@
 "_nota": [
  "EDIFICI MISURATI UNO PER UNO (centro storico), curati a mano: Dati.carica li mette nella costante EDIFICI, che Buildings.build applica alle sagome di GEO.buildings.",
  "at = baricentro della sagoma OSM [e, n]; r = raggio di ricerca. nota = fonte e cosa si è visto.",
- "gronda = quota del cornicione nel diorama (quota Earth − 355); tetto 'coppi' o 'piano'; falda = salita della falda; colore = colore del tetto; senzaFinestre: true = niente aperture generate; cortile = anello [[e, n], …] da scavare nella sagoma.",
- "Con tetto, gronda o gli altri campi qui sopra l'edificio resta un corpo unico (niente unità coi tetti a caso)."
+ "Tutti i campi tranne at e r sono facoltativi. alto = altezza del cornicione sopra il lato alto della strada (m); gronda = quota del cornicione nel diorama (quota Earth − 355), vince su alto.",
+ "tetto = 'piano', 'coppi' o 'capanna' (sinonimi), 'padiglione' (sagome quasi rettangolari); falda = salita del colmo (m); colore = colore del tetto; senzaFinestre: true = niente aperture generate; cortile = anello [[e, n], …] da scavare nella sagoma.",
+ "offset_y = metri da aggiungere (o togliere) all'altezza che l'edificio avrebbe; basamento = [altezza sopra il punto più basso della strada, colore] dello zoccolo sul pendio.",
+ "Precedenza dell'altezza: facciata dalle foto (chiese), poi gronda/alto di qui, poi CTR, poi stima. Con un campo diverso da offset_y e basamento l'edificio resta un corpo unico (niente gradoni né unità coi tetti a caso). Non vale per Cattedrale, Purgatorio, chiese rupestri e ruderi."
 ],
 "edifici": [
  {"at": [59.4, 5], "r": 3, "tetto": "coppi", "colore": "#8f5d4c", "falda": 1.4, "nota": "Piazza Benedetto XIII, fronte nord (Curia Vescovile; Earth zenitale @40.817472,16.414232 e da sud): corpo centrale, unico tetto a coppi; le altezze vengono dalla CTR (gronde a 367–371 m, Earth 368–370)"},
