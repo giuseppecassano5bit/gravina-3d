@@ -1,17 +1,21 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch main. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti), docs/PIANO_FASE3.md e le prime righe di docs/DA_FARE.md.
+PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti e «Landmark .glb»), docs/PIANO_FASE3.md e le prime
+righe di docs/DA_FARE.md.
 
-Stato: fase 3, preliminari e blocchi A (PR #45) e B (PR #46) uniti su main; branch dei blocchi cancellati.
-B: altezze CTR attive in quattro isolati (`dati/ctr-zone.json`), correzioni in `dati/edifici.json`; le case da
-ricontrollare e il resto della CTR sono in testa a DA_FARE.md.
+Stato: fase 3, preliminari e blocchi A (PR #45) e B (PR #46) uniti su main. Blocco C (facciate a pacchetto, pilota Via
+Matteotti) nella PR del branch `fase3-c-facciate`: se non è ancora unita, chiedimi il via libera prima di partire.
 
-Ora il blocco C, sul branch nuovo `fase3-c-facciate` da main: `rileva-facciata` in blocco (vedi PIANO_FASE3.md).
-Pacchetti di screenshot in `riferimenti/pacchetti/<via>-<data>/`; gli URL di Street View in `pacchetto.json` sono
-facoltativi. Prima di cominciare proponimi le vie del primo pacchetto e aspetta il mio ok.
+Ora il blocco D, sul branch nuovo `fase3-d-materia` da main: materia procedurale (normal/roughness su canvas, PMREM e
+nebbia), **senza triangoli né draw call in più**; tutto generato dal codice, niente file di texture. Prima di toccare il codice
+proponimi il piano a passi e aspetta il mio ok. Alla fine: confronto prima/dopo con `snap`, `prestazioni` (PC e telefono),
+`simula`, `interazioni` e `pages`.
 
-Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9 (non ancora attiva), ricontrollare quella casa e abbassarla a
-~8 m in `dati/edifici.json` (CTR 10,9 m, Earth circa 8).
+Da sapere: le facce in ombra (verso nord) virano al bruno perché prendono solo la luce emisferica calda; nel blocco C si è
+aggiunto il campo `chiaro` ai prospetti come rimedio locale: con la luce del blocco D valuta se serve ancora.
+
+Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`.
+Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9, abbassare quella casa a ~8 m in `dati/edifici.json`.
 
 Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/,
 .graphifyignore. Commit piccoli in italiano.
