@@ -115,35 +115,6 @@ const vieMuro = (outer) => {
  * frontone e il campanile a vela nello strato degli edifici (si vedono anche da lontano).
  */
 /**
- * EDIFICI MISURATI SU GOOGLE EARTH 3D (lavoro-mappa, staffetta «mappa da Google Earth», 08/12/2026).
- * at = baricentro della sagoma OSM [e, n], r = raggio di ricerca; top = quota del cornicione nel diorama
- * (quota Earth − 355, letta sul tetto); tetto 'coppi' o 'piano'; colore del tetto; falda = salita della falda.
- * L'edificio resta un corpo unico (niente unità coi tetti a caso). Senza `top` resta l'altezza dei dati.
- */
-const EARTH_EDIFICI = [
-  // Piazza Benedetto XIII, fronte nord (Curia Vescovile; Earth zenitale @40.817472,16.414232 e da sud): facciata continua
-  // dal campanile della Cattedrale al palazzo col cortile; le altezze vengono dalla CTR (gronde a 367–371 m, Earth 368–370)
-  { at: [59.4, 5], r: 3, tetto: 'coppi', colore: '#8f5d4c', falda: 1.4 },   // corpo centrale: unico tetto a coppi
-  { at: [76.5, 1.8], r: 3, tetto: 'piano', colore: '#bdb3a0' },             // ala est della Curia: terrazzi
-  { at: [85.2, -0.7], r: 3, tetto: 'piano', colore: '#b8ae9b' },
-  { at: [87.9, 15], r: 3, tetto: 'piano', colore: '#b3a995' },              // corpo dietro, verso il giardino
-  { at: [49.1, 12.7], r: 3, tetto: 'piano' },                               // dietro l'abside: terrazzi a più quote
-  { at: [104.2, 12.3], r: 3, tetto: 'piano', colore: '#c2b8a5' },           // palazzo col cortile accanto al Purgatorio
-  // lato sud della piazza (Earth zenitale @40.817085,16.414589)
-  { at: [106, -24.8], r: 3, tetto: 'coppi', colore: '#9d9686', falda: 1.8 }, // Biblioteca Finia: padiglione in lastre di pietra grigia
-  { at: [93.4, -35.1], r: 3, tetto: 'piano', colore: '#d6d0c2' },           // palazzo bianco a terrazza (coi pannelli solari)
-  { at: [69.6, -38], r: 3, tetto: 'piano' },                                // isolato a terrazzi verso il Fondovito
-  { at: [110.6, -43], r: 3, tetto: 'piano' },                               // isolato a terrazzi dietro la Finia
-  { at: [155.3, -32.8], r: 3, tetto: 'coppi', colore: '#a8704f', falda: 2 }, // grande isolato a est di Piazza Notar Domenico: coppi
-  // convento di Sant'Agostino (Street View ott 2025 ed Earth 2024): tetti piani grigi sotto l'attico; cortile = il chiostro
-  { at: [56.7, -147.7], r: 1.5, top: 9.0, tetto: 'piano', colore: '#a7a297', senzaFinestre: true,
-    cortile: [[55.0, -139.0], [65.8, -143.1], [61.0, -155.8], [50.2, -151.7]] },
-  // palazzo bianco della farmacia in Piazza Pellicciari (OSM w170, agostino-resti): i dati lo davano di 7,8 m, in Street View è
-  // alto quanto il palazzo dei tre archi (~15 m sulla strada, quota assoluta 11,6); aperture solo quelle di PROSPETTI
-  { at: [129.8, -110.5], r: 1.5, top: 11.6, tetto: 'piano', colore: '#b9b1a2', senzaFinestre: true },
-];
-
-/**
  * FACCIATE CONTATE SU GOOGLE EARTH 3D (lavoro-mappa, 08/12/2026, richiesta del committente: «non mettere le finestre e le porte
  * a caso, devono essere precise»). Su questi lati le finestre procedurali si spengono e si posano solo le aperture viste:
  * edifici = baricentri (Plane.centroid) delle sagome OSM del fronte; verso = normale del fronte [est, nord];
@@ -731,4 +702,4 @@ const Details = {
   },
 };
 
-export { Details, EARTH_EDIFICI, EARTH_FACCIATE, EARTH_QUOTE_TETTI, VIE_ALBERI, VIE_ARREDO, vieMuro, villaPunto };
+export { Details, EARTH_FACCIATE, EARTH_QUOTE_TETTI, VIE_ALBERI, VIE_ARREDO, vieMuro, villaPunto };

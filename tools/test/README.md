@@ -100,6 +100,9 @@ npm run velocita
 Viste rapide (refactor v2, fase 2): un luogo o una facciata da più punti di vista, senza guidare il diorama, per
 confrontarli con Street View e le foto. Per ogni vista stampa la camera; tutte insieme finiscono in un foglio di contatto.
 
+`node rasoio.mjs` (sola lettura) elenca le case del centro tagliate, sospese o in fila con la gronda alla stessa quota, con
+il foglio di contatto in `shots/rasoio/`; si correggono con `node ../edificio.mjs imposta E N …` (`dati/edifici.json`).
+
 ```bash
 npm run snap -- --lista                     # id dei luoghi e facciate di dati/prospetti.json (con l'indice)
 npm run snap -- --place duomo               # nord, est, sud, ovest (oblique), alto (nord in alto), occhio (da una via che lo vede)

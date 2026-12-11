@@ -38,13 +38,14 @@ import { Plane } from './util.js';
  *   dati/ctr.json          CTR_ALTEZZE, CTR_UNITA    tools/ctr_puglia.py (Regione Puglia, CTR 1:5000)
  *   dati/earth-tetti.json  EARTH_TETTI               tools/earth_tetti.py (viste zenitali di Google Earth 3D)
  *   dati/ctr-zone.json     CTR_ZONE                  a mano (zone della staffetta Earth), letto anche da ctr_puglia.py
+ *   dati/edifici.json      EDIFICI                   a mano (edifici misurati uno per uno: gronda, tetto, quota)
  *   dati/prospetti.json    PROSPETTI                 fronti rilevati su Street View (passo 4; tools/facciata.mjs aggiungi)
  * Prima di Dati.carica() le costanti sono vuote: nessun codice le legge mentre il modulo si valuta.
  */
 const GEO = {};
-const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], PROSPETTI = [];
+const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=5d27c2eda3', ctr: 'dati/ctr.json?v=8bebfe68fc', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=c56b8ba158', prospetti: 'dati/prospetti.json?v=473316168d' },
+  file: { geo: 'dati/geo.json?v=5d27c2eda3', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=c56b8ba158', edifici: 'dati/edifici.json?v=c5affb2f42', prospetti: 'dati/prospetti.json?v=473316168d' },
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {
@@ -63,6 +64,7 @@ const Dati = {
     CTR_UNITA.push(...d.ctr.unita);
     EARTH_TETTI.push(...d.tetti.tetti);
     CTR_ZONE.push(...d.zone.zone.map((z) => z.zona));
+    EDIFICI.push(...d.edifici.edifici);
     PROSPETTI.push(...d.prospetti.prospetti);
   },
 };
@@ -494,4 +496,4 @@ const PRATO_STELLA = Plane.dbl([[-375, 520], [-361, 456], [-313, 336], [-277, 25
 let _setteCamere = null;
 const setteCamere = () => (_setteCamere ??= DATA.locate('Complesso rupestre delle Sette Camere') ?? [-190, -134]);
 
-export { CITY_LANDMARKS, CODEC, COVER, CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, Dati, EARTH_TETTI, GEO, LANDMARKS, PRATO_STELLA, PROSPETTI, START, setteCamere };
+export { CITY_LANDMARKS, CODEC, COVER, CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, Dati, EARTH_TETTI, EDIFICI, GEO, LANDMARKS, PRATO_STELLA, PROSPETTI, START, setteCamere };

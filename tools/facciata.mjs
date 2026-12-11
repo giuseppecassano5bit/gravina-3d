@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { sagome } from './sagome.mjs';
 import { aEN, aLL, dimensioni, leggiAncora, risolvi } from './proiezione.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -21,19 +22,6 @@ const [cmd, ...argv] = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(k); return i < 0 ? null : argv[i + 1].split(',').map(Number); };
 const ancoreArg = () => argv.flatMap((v, i) => (v === '--ancora' ? [leggiAncora(argv[i + 1])] : []));
 const S = 50, M = 40;   // pixel per metro, margine delle etichette
-
-async function sagome() {
-  const cache = path.join(HERE, '.cache/sagome.json');
-  const geo = path.join(HERE, '../dati/geo.json');   // refactor v2: le sagome vengono da dati/geo.json
-  if (fs.existsSync(cache) && fs.statSync(cache).mtimeMs > fs.statSync(geo).mtimeMs - 864e5 * 7) return JSON.parse(fs.readFileSync(cache));
-  const { open } = await import('./test/common.mjs');
-  const { browser, page } = await open();
-  const out = await page.evaluate(() => window.gravina.GEO.buildings.map((b) => { const r = b[3][0], o = []; for (let k = 0; k < r.length; k += 2) o.push([r[k], r[k + 1]]); return o; }));
-  await browser.close();
-  fs.mkdirSync(path.dirname(cache), { recursive: true });
-  fs.writeFileSync(cache, JSON.stringify(out));
-  return out;
-}
 
 async function canvas(fn, arg) {
   const { chromium } = require('playwright');

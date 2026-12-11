@@ -1,3 +1,7 @@
+**Fase 3, blocco A fatto sul branch `fase3-a-edifici` (11/12/2026), da unire su `main` con l'approvazione del committente**:
+correzioni per edificio in `dati/edifici.json` e `tools/edificio.mjs`, prova `tools/test/rasoio.mjs`, `.venv` rifatta (Python
+3.14). Piano e stato in `docs/PIANO_FASE3.md`; prossimo il blocco B (altezze CTR).
+
 **Refactor v2, fase 1 chiusa sul branch `refactor/v2-moduli` (10/12/2026, da unire su `main` con l'approvazione del committente)**:
 il file unico è diventato `index.html` (solo la pagina) più 52 moduli ES in `src/` e 5 file di dati in `dati/`, senza build
 (`docs/DESIGN.md`, sezione 1b). Il mondo è identico a prima (`npm run impronta`: rete, geometrie, materiali, stili e pixel
@@ -5,10 +9,8 @@ uguali dopo ogni passo); `simula`, `interazioni` e `pages` verdi, prestazioni co
 con le fonti nel campo `nota` (`node tools/facciata.mjs aggiungi` controlla campi e doppioni); `Details` diviso per luogo in
 `src/details/`; versioni `?v=` dei dati e precaricamento scritti da `tools/precarica.mjs`; chi tocca cosa in `AGENTS.md`.
 Da fare ora che la fase 1 è chiusa:
-- rifare la `.venv` di Python (i suoi collegamenti puntano a un python3.15 che non c'è più); fino ad allora gli script della
-  pipeline girano col Python 3.14 di sistema e `PYTHONPATH=.venv/lib/python3.14/site-packages`;
-- le due altezze CTR che `ctr_puglia.py --scrivi` cambierebbe (e 5.5 n -35.3: 5.6 → 7.5 m; e 0.8 n -30.9: 7.2 → 10.9 m)
-  sono rimaste come prima, perché durante il refactor non si cambiano dati: da decidere col committente;
+- **promemoria per il blocco B**: quando la zona CTR di e 0.8 n -30.9 si attiva, ricontrollare quella casa e abbassarla a ~8 m in
+  `dati/edifici.json` (CTR 10,9 m, Earth circa 8);
 - i branch rimasti sul vecchio file unico (`zona-finia`, `antigravity-museo-est`, `prova-antigravity`) per ora non si
   toccano; se il committente vorrà riprenderli: applicare le loro modifiche al monolite `2f95111` e rilanciare
   `node tools/spezza.mjs --da quel-file`, oppure riportarle a mano nei moduli; le righe nuove di `PROSPETTI` vanno in

@@ -3,11 +3,11 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, clamp, fract, hash2, lerp, rng, valueNoise } from './util.js';
-import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, GEO } from './dati.js';
+import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, EDIFICI, GEO } from './dati.js';
 import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { SURF, Tiles } from './riquadri.js';
-import { EARTH_EDIFICI, EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
+import { EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
 
@@ -107,7 +107,7 @@ const Buildings = {
    * tetto, metri lungo il muro + 100 × numero del muro]: lo shader della città ci disegna lo zoccolo in
    * conci, il marcapiano, il cornicione e i pluviali, a costo zero in triangoli.
    */
-  prism(tb, poly, holes, base, top, wall, roof, seed, index, surf = SURF.OLD) {
+  prism(tb, poly, holes, base, top, wall, roof, seed, index, surf = SURF.OLD, zoccolo = null) {
     const c = new THREE.Color(), rings = [poly, ...holes], all = rings.flat();
     let tris = [];
     try { tris = THREE.ShapeUtils.triangulateShape(poly.map(([e, n]) => new THREE.Vector2(e, n)), holes.map((h) => h.map(([e, n]) => new THREE.Vector2(e, n)))); } catch { /* sagoma degenere: solo i muri */ }
@@ -123,7 +123,13 @@ const Buildings = {
         if (ccw === (r > 0)) { ox = -ox; on = -on; }
         c.copy(wall).multiplyScalar(0.97 + hash2(index, i + r * 101) * 0.05);
         const u0 = (w++ % 900) * 100, u1 = u0 + Math.min(len, 99);
-        tb.quad([P[0], base, -P[1]], [Q[0], base, -Q[1]], [Q[0], top, -Q[1]], [P[0], top, -P[1]], c,
+        let y0 = base;
+        if (zoccolo && zoccolo[0] > base && zoccolo[0] < top) {   // fascia a tinta unita (SURF.PLAIN), senza triangoli sovrapposti
+          y0 = zoccolo[0];
+          tb.quad([P[0], base, -P[1]], [Q[0], base, -Q[1]], [Q[0], y0, -Q[1]], [P[0], y0, -P[1]], zoccolo[1],
+            [SURF.PLAIN, gp, top, u0, SURF.PLAIN, gq, top, u1, SURF.PLAIN, gq, top, u1, SURF.PLAIN, gp, top, u0], [ox, 0, -on]);
+        }
+        tb.quad([P[0], y0, -P[1]], [Q[0], y0, -Q[1]], [Q[0], top, -Q[1]], [P[0], top, -P[1]], c,
           [surf, gp, top, u0, surf, gq, top, u1, surf, gq, top, u1, surf, gp, top, u0], [ox, 0, -on]);
       }
     });
@@ -220,8 +226,9 @@ const Buildings = {
       const holes = rings.slice(1).map((r) => DATA.pairs(r)).filter((r) => r.length >= 3);
       const area = Math.abs(Plane.signedArea(outer));
       const [ce, cn] = Plane.centroid(outer);
-      const cortile = EARTH_EDIFICI.find((x) => x.cortile && Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r)?.cortile;   // chiostro
-      if (cortile) holes.push(cortile);
+      // dati/edifici.json: la correzione di questa sagoma (fase 3, blocco A), se c'è
+      const ritocco = EDIFICI.find((x) => Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r) ?? null;
+      if (ritocco?.cortile) holes.push(ritocco.cortile);   // chiostro
       // lavoro-mappa (08/12/2026, segnalazione committente + Google Earth 3D): la casetta OSM b44 davanti al Belvedere Sulla Gravina non esiste
       if (kind === 0 && Math.hypot(ce - 2.1, cn - 163.2) < 4) return;
       const seed = hash2(index, 1092);
@@ -234,7 +241,8 @@ const Buildings = {
       const facade = kind === 1 ? FACCIATE.of(outer, name) : null;
       // lavoro-mappa (08/12/2026, Google Earth 3D zenitale e da sud): quota del cornicione (quota Earth − 355) e tetto
       // degli edifici misurati su Earth; corpo unico, senza le unità coi tetti a caso
-      const earthEd = EARTH_EDIFICI.find((x) => Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r) ?? null;
+      // (con solo offset_y o basamento l'edificio resta com'è, a gradoni o diviso in unità)
+      const earthEd = ritocco && ['gronda', 'alto', 'tetto', 'falda', 'colore', 'senzaFinestre', 'cortile'].some((k) => k in ritocco) ? ritocco : null;
       // e nelle zone già rifatte l'altezza del cornicione dalla CTR della Regione Puglia (gronda − piede, tools/ctr_puglia.py)
       const ctr = kind !== 1 && CTR_ZONE.some(([e0, n0, e1, n1]) => ce > e0 && ce < e1 && cn > n0 && cn < n1)
         ? CTR_ALTEZZE.find((r) => Math.abs(r[0] - ce) < 0.15 && Math.abs(r[1] - cn) < 0.15) : null;
@@ -242,10 +250,11 @@ const Buildings = {
       const caseCTR = kind !== 1 && kind !== 7 && !earthEd && !facade
         ? CTR_UNITA.find((r) => Math.abs(r[0] - ce) < 0.15 && Math.abs(r[1] - cn) < 0.15) : null;
       const unita = caseCTR ? this.caseCTR(caseCTR, index, this.isOld(ce, cn) ? facadesOld : facadesNew, roofFlat, roofTiles, vieMuro(outer)) : null;
-      let top = facade ? FACCIATE.street(facade) + facade.alto : earthEd?.top ? Math.max(earthEd.top, gMax + 3) : ctr ? gMax + ctr[2] : gMax + height;
+      let top = facade ? FACCIATE.street(facade) + facade.alto : earthEd?.gronda ? Math.max(earthEd.gronda, gMax + 3) : earthEd?.alto ? gMax + earthEd.alto : ctr ? gMax + ctr[2] : gMax + height;
       if (unita) top = Math.max(...unita.map((u) => u.top));
       if (facade) facade.top = top;
-      tops.set(name ?? `#${index}`, { top, at: [ce, cn] });
+      const dy = facade ? 0 : ritocco?.offset_y ?? 0;   // alza o abbassa il corpo; la base non si stacca mai da terra
+      tops.set(name ?? `#${index}`, { top: top + dy, at: [ce, cn] });
 
       // Chiese rupestri: niente blocco estruso, ma il fronte scavato nella roccia.
       if (kind === 1 && rockSpots.some(([e, n]) => outer.some(([x, y]) => Math.hypot(x - e, y - n) < 8))) {
@@ -307,13 +316,13 @@ const Buildings = {
       const strips = earthRoof === 'falda' || earthEd || unita ? null
         : steep && gMax - gMin > 1.2 && this.inRioni(ce, cn) ? this.stepStrips(outer, ce, cn, height)
         : steep && gMax - gMin > 2.5 ? this.stepStrips(outer, ce, cn, height, this.downhill(outer, outer.map(([e, n]) => Terrain.heightAt(e, n))), gMax - gMin) : null;
-      const tiled = earthEd ? earthEd.tetto === 'coppi' && !holes.length
+      const tiled = earthEd?.tetto ? earthEd.tetto !== 'piano' && !holes.length
         : earthRoof === 'falda' ? !strips && !holes.length
         : !strips && ((kind === 1 && !holes.length && facade?.tetto !== 'piano') || (rural && !holes.length) || (SCUOLE[name]?.tetto === 'coppi') || (kind === 0 && !holes.length && rect.fill > 0.86 && area < 280 && seed < (old ? 0.3 : 0.15)));
       const roof = earthEd?.colore ? new THREE.Color(earthEd.colore) : earthRoof && earthRoof.startsWith('#') ? new THREE.Color(earthRoof) : hut ? new THREE.Color('#a39b8c') : tiled ? roofTiles[Math.floor(seed * 13) % 4] : roofFlat[Math.floor(seed * 11) % 4];
       const rise = tiled ? earthEd?.falda ?? facade?.falda ?? Math.min(rural ? 2.4 : 4.5, rect.hw * (kind === 1 ? 0.7 : rural ? 0.45 : 0.55)) : 0;
       /** Quota del tetto nel punto (e, n): con i gradoni dipende dalla striscia. */
-      const topAt = (e, n) => (strips ? strips.at(e, n) : top);
+      const topAt = (e, n) => (strips ? strips.at(e, n) : top) + dy;
 
       // Suddivisione degli isolati in unità indipendenti con intonaci e tetti differenziati
       const S = ([e, n]) => (e - rect.c[0]) * rect.u[0] + (n - rect.c[1]) * rect.u[1];
@@ -342,18 +351,25 @@ const Buildings = {
         if (!pieces || !pieces.length) pieces = [{ poly: outer, base, top, wall, tiled, roof, rise, cc: rect.c, hw: rect.hw }];
       }
 
+      if (dy) pieces = pieces.map((p) => ({ ...p, top: p.top + dy, base: p.base + Math.min(dy, 0) }));
+      // zoccolo sul pendio: [altezza sopra il punto più basso della strada, colore]
+      const zoccolo = ritocco?.basamento ? [gMin + ritocco.basamento[0], new THREE.Color(ritocco.basamento[1])] : null;
+
       for (const piece of pieces) {
         const pRise = piece.rise ?? rise, pWall = piece.wall ?? wall, pRoof = piece.roof ?? roof, pTiled = piece.tiled ?? tiled;
-        this.roofs.push({ pts: piece.poly, top: piece.top + Math.max(pRise, 1.5) + (kind === 1 ? 4 : 0), wall: piece.top });
+        this.roofs.push({ pts: piece.poly, top: piece.top + Math.max(pRise, 1.5) + (kind === 1 ? 4 : 0), wall: piece.top, base: piece.base });
         const pHoles = piece.holes ?? (strips ? [] : holes);
-        this.prism(tb, piece.poly, pHoles, piece.base, piece.top, pWall, pTiled ? pWall : pRoof, seed, index, kind === 1 ? SURF.PLAIN : SURF.OLD);
-        if (pTiled && !pHoles.length) {
+        this.prism(tb, piece.poly, pHoles, piece.base, piece.top, pWall, pTiled ? pWall : pRoof, seed, index, kind === 1 ? SURF.PLAIN : SURF.OLD, zoccolo);
+        if (pTiled && !pHoles.length && earthEd?.tetto === 'padiglione') {
+          this.hipOnFootprint(tb, piece.poly, Plane.orientedRect(piece.poly), piece.top, pRise, pRoof);
+        } else if (pTiled && !pHoles.length) {
           this.gableOnFootprint(tb, piece.poly, piece.gable ?? { c: piece.cc ?? rect.c, u: rect.v, v: rect.u, hl: 1, hw: piece.hw ?? rect.hw }, piece.top, pRise, pRoof, pWall);
         }
       }
       // Sui salti tra un gradone e l'altro: una porta sulla terrazza di sotto e una finestra.
       if (strips) {
-        for (const step of strips.steps) {
+        for (const s of strips.steps) {
+          const step = { ...s, y: s.y + dy };
           windows.push({ e: step.M[0] + step.d[0] * 0.05, n: step.M[1] + step.d[1] * 0.05, y: step.y + 1.15, yaw: Math.atan2(step.d[0], -step.d[1]), door: true, c: seed });
           if (step.len > 5) {
             const t = [-step.d[1], step.d[0]];
@@ -362,7 +378,7 @@ const Buildings = {
         }
       }
       if (name === 'Chiesa San Francesco') this.sanFrancescoTower(tb, outer);   // il campanile vero, niente vela
-      else if (kind === 1 && !facade) this.bellGable(tb, rect, top + rise, stone, outer);   // blocco N3: la vela vera la disegna Details.facciata
+      else if (kind === 1 && !facade) this.bellGable(tb, rect, top + dy + rise, stone, outer);   // blocco N3: la vela vera la disegna Details.facciata
 
       // Dettagli sui tetti piani: torrini delle scale, cisterne, comignoli.
       if (!tiled && kind !== 3 && area > 45 && !facade && !unita && !earthEd?.senzaFinestre) {   // lavoro-mappa: sulle case CTR niente torrini a caso
@@ -382,7 +398,7 @@ const Buildings = {
       // soglia del piano terra è più alta della strada ci sono i gradini, dove c'è posto fuori dalla
       // carreggiata (altrimenti è una finestra); sotto un piano terra molto rialzato, una porta a filo strada.
       // lavoro-mappa (richiesta del committente): sulle case CTR solo le aperture contate su Earth (EARTH_FACCIATE), mai a caso
-      if (kind === 3 || height < 3.5 || unita || facade?.senzaFinestre || earthEd?.senzaFinestre) return;   // Sant'Agostino: solo le aperture viste
+      if (kind === 3 || (earthEd?.alto ?? height) < 3.5 || unita || facade?.senzaFinestre || earthEd?.senzaFinestre) return;   // Sant'Agostino: solo le aperture viste
       const ccw = Plane.signedArea(outer) > 0, H = CONFIG.buildings.floorHeight;
       const earthFronti = EARTH_FACCIATE.filter((f) => f.edifici.some(([x, y]) => Math.hypot(ce - x, cn - y) < 0.3));
       for (let i = 0; i < outer.length; i++) {
@@ -529,6 +545,27 @@ const Buildings = {
         tb.quad(p0, q0, q1, p1, wallColor);
         tb.quad(p0, p1, q1, q0, wallColor);
       }
+    }
+  },
+
+  /**
+   * Tetto a padiglione (dati/edifici.json, tetto: 'padiglione'): le falde salgono da ogni lato della sagoma fino al colmo,
+   * lungo l'asse lungo e accorciato di mezza larghezza per capo. Pensato per sagome quasi rettangolari; i vertici di gronda
+   * stanno sul perimetro, quindi niente sporge sulla strada.
+   */
+  hipOnFootprint(tb, outer, rect, y0, rise, color) {
+    const { c, u, v, hl, hw } = rect;
+    const [axis, L, S] = hl >= hw ? [u, hl, hw] : [v, hw, hl];
+    const half = Math.max(0, L - S);
+    const ring = Plane.signedArea(outer) > 0 ? outer : [...outer].reverse();
+    const ridge = ([e, n]) => {
+      const t = clamp((e - c[0]) * axis[0] + (n - c[1]) * axis[1], -half, half);
+      return [c[0] + axis[0] * t, y0 + rise, -(c[1] + axis[1] * t)];
+    };
+    for (let i = 0; i < ring.length; i++) {
+      const P = ring[i], Q = ring[(i + 1) % ring.length], A = [P[0], y0, -P[1]], B = [Q[0], y0, -Q[1]], R = ridge(Q), T = ridge(P);
+      tb.tri(A, B, R, color);
+      if (Math.hypot(R[0] - T[0], R[2] - T[2]) > 0.01) tb.tri(A, R, T, color);
     }
   },
 
