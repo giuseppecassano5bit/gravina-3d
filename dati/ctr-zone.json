@@ -2,6 +2,7 @@
 "_nota": "Zone già rifatte nella staffetta Earth dove vale l'altezza CTR_ALTEZZE: zona = [e0, n0, e1, n1] e, col quinto elemento true, le sagome OSM si dividono nelle case della CTR (CTR_UNITA, tools/ctr_puglia.py), ognuna alta come la sua gronda. Tabella curata a mano (CTR_ZONE nel diorama), letta anche da tools/ctr_puglia.py.",
 "zone": [
  {"zona": [40, -75, 210, 20], "nota": "Piazza Benedetto XIII, Purgatorio, Piazza Notar Domenico (08/12/2026)"},
- {"zona": [95, 20, 215, 140, true], "nota": "Via D'Ales, Via Orsini e Via Museo fino al Museo Pomarici Santomasi (08/12/2026)"}
+ {"zona": [95, 20, 215, 140, true], "nota": "Via D'Ales, Via Orsini e Via Museo fino al Museo Pomarici Santomasi (08/12/2026)"},
+ {"zona": [202, 7, 249, 58], "nota": "Isolato fra Via Ingannamorte e Via Cassese: altezze CTR (fase 3, B2, 11/12/2026)"}
 ]
 }
