@@ -18,6 +18,13 @@ più corpi con la gronda alla stessa quota (297 corpi): è il lavoro del blocco 
   **B1 fatto** (branch `fase3-b-ctr`): `ctr_puglia.py --rapporto` scrive `tools/test/shots/rapporto-ctr.md`. 277 case, 231 con
   CTR, 166 da attivare (33 si abbassano e 84 si alzano di 2 m o più). La CTR da sola toglie poco il «rasoio»: da 55 a 53 file
   a filo (297 → 282 corpi) accendendola su tutto il centro senza dividere le sagome. Prossimo: zone scelte dal committente.
+  **B2** (11/12/2026): attivate le zone degli isolati 1, 3 e 4 del rapporto, senza dividere le sagome; `simula` verde. Da
+  decidere col committente: e 263.7 n -80.8 (corpo dietro la torre dell'orologio, la CTR misura la torre: 20,6 m invece di
+  7,2); e 142.0 n -101.4 (CTR 18,9, facciata 15,4: il corpo supera il cornicione); isolato 2 non attivato. I rettangoli 3 e 4
+  prendono due case ciascuno fuori isolato (e 166.6 n -100.6, e 173.4 n -84.5; e 192.9 n -78.8, e 205.7 n -77.6).
+  **B3**: i fogli 454132 e 454143 coprono e -3336…3752, n -2037…729 (metri del diorama). Fuori restano a nord 591 edifici
+  moderni della città e 131 del P.I.P.: servirebbero i fogli 454131 e 454144 (numerazione dedotta, da controllare sul
+  sito). La città moderna (`GEO.city`) oggi non usa la CTR: oltre ai fogli serve codice. Bosco compresso: la CTR non serve.
 - **C · `rileva-facciata` in blocco**: pacchetti di screenshot in `riferimenti/pacchetti/<via>-<data>/`; **gli URL di Street
   View in `pacchetto.json` sono facoltativi** (bastano screenshot con via/civico e data visibili; gli URL si usano per
   `raddrizza` solo se forniti, senza chiederli); `fronti --via`, un solo scatto per più fronti, altezze e tetti da Earth,
