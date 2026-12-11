@@ -8,6 +8,9 @@
  */
 import { open, report } from './common.mjs';
 
+// Fase 4, blocco 4: questa prova rilegge le geometrie dei riquadri e delle celle, che il diorama libera dopo l'invio alla
+// scheda video: con `&copie` le tiene.
+process.env.GRAVINA_PARAMETRI = `${process.env.GRAVINA_PARAMETRI ?? ''}&copie`;
 const { browser, page, logs } = await open();
 const r = await page.evaluate(() => {
   const g = window.gravina;

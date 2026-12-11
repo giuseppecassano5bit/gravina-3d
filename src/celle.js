@@ -1,7 +1,7 @@
 // Fase 4, blocco 2 (grado C): celle di 60 m per i dettagli che servono solo da vicino.
 import * as THREE from 'three';
 import { CONFIG } from './config.js';
-import { TileBuilder } from './riquadri.js';
+import { TileBuilder, rilasciaCopie } from './riquadri.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * CELLE DA 60 m
@@ -65,8 +65,7 @@ const Celle = {
         if (c.minori) tb.append(c.minori);
         if (tb.runs) c.fonti = tb.runs;                       // fase 4, blocco 1: fonti dei triangoli (solo con ?debug&fonti)
         const geo = tb.build();
-        geo.computeBoundingBox();
-        geo.computeBoundingSphere();
+        rilasciaCopie(geo);                                   // scatola e sfera, poi copia liberata dopo l'invio (blocco 4)
         const mesh = new THREE.Mesh(geo, material);
         mesh.name = `cella-${i}-${j}`;
         mesh.matrixAutoUpdate = false;

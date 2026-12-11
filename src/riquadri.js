@@ -465,6 +465,25 @@ class TileBuilder {
   }
 }
 
+/**
+ * Fase 4, blocco 4: Three.js tiene in memoria una copia di ogni geometria anche dopo averla mandata alla scheda video, e
+ * nel diorama nessuno la rilegge: per riquadri e celle erano circa 255 MB su 320 di memoria JavaScript. Qui la copia si
+ * libera appena la geometria è sulla scheda (`onUpload`, una volta per attributo). Prima si calcolano scatola e sfera: il
+ * frustum culling di Three.js usa la sfera e, se mancasse, la ricalcolerebbe dalle posizioni. Una geometria mai inquadrata
+ * (una cella lontana) tiene la copia finché non arriva alla scheda. Con `&copie` nell'indirizzo le copie restano: servono
+ * alle prove che rileggono le geometrie (impronta, simula, difetti, fonti). Dopo una perdita del contesto WebGL le geometrie
+ * non si possono rimandare alla scheda: la pagina si ricarica (main.js).
+ */
+const COPIE = typeof location !== 'undefined' && new URLSearchParams(location.search).has('copie');
+function liberaCopia() { this.array = null; }
+function rilasciaCopie(geo) {
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
+  if (COPIE) return;
+  for (const a of Object.values(geo.attributes)) a.onUpload(liberaCopia);
+  if (geo.index) geo.index.onUpload(liberaCopia);
+}
+
 const Tiles = {
   list: [],
   group: new THREE.Group(),
@@ -872,7 +891,9 @@ const Tiles = {
     };
     t.lod = { near: [0, s5], far: [s3, s9] };
     if (tb.runs) t.fonti = tb.runs;                    // fase 4, blocco 1: fonti dei triangoli (solo con ?debug&fonti)
-    const mesh = new THREE.Mesh(tb.build(), this.material);
+    const geo = tb.build();
+    rilasciaCopie(geo);                               // fase 4, blocco 4: copia liberata dopo l'invio alla scheda
+    const mesh = new THREE.Mesh(geo, this.material);
     mesh.name = `riquadro-${t.i}-${t.j}`;
     mesh.receiveShadow = true;
     mesh.matrixAutoUpdate = false;
@@ -1729,4 +1750,4 @@ const Stadio = {
   },
 };
 
-export { Botromagno, MeshFit, PAVING, ROUGH, SURF, Stadio, TileBuilder, Tiles };
+export { Botromagno, MeshFit, PAVING, ROUGH, SURF, Stadio, TileBuilder, Tiles, rilasciaCopie };

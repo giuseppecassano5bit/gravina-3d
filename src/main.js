@@ -66,6 +66,16 @@ async function main() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   document.getElementById('app').append(renderer.domElement);
+  // Fase 4, blocco 4: le geometrie di riquadri e celle non tengono una copia in memoria dopo l'invio alla scheda
+  // (rilasciaCopie in riquadri.js): se il contesto WebGL si perde (succede sui telefoni) non si possono rimandare. Lo si
+  // dice e la pagina si ricarica pulita, appena il contesto torna o comunque dopo 4 s.
+  let ricarica = null;
+  renderer.domElement.addEventListener('webglcontextlost', (ev) => {
+    ev.preventDefault();                 // permette al browser di restituire il contesto
+    ui.showToast(ui.lang === 'en' ? 'The graphics card was reset: reloading the diorama…' : 'La scheda grafica si è azzerata: ricarico il diorama…');
+    ricarica ??= setTimeout(() => location.reload(), 4000);
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => setTimeout(() => location.reload(), 1200));
 
   const { scene, sun } = createScene(renderer, { shadowSize: mobile ? 1024 : 2048 });
   initMateria(mobile);                   // fase 3, blocco D: l'atlante delle superfici

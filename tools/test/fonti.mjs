@@ -19,7 +19,9 @@ import path from 'path';
 import { open, report, SHOTS } from './common.mjs';
 import { VIEWS, mettiVista } from './viste.mjs';
 
-process.env.GRAVINA_PARAMETRI = '&fonti';
+// Fase 4, blocco 4: questa prova rilegge le geometrie dei riquadri e delle celle, che il diorama libera dopo l'invio alla
+// scheda video: con `&copie` le tiene.
+process.env.GRAVINA_PARAMETRI = '&fonti&copie';
 const args = process.argv.slice(2);
 const solo = args.includes('--solo') ? args[args.indexOf('--solo') + 1] : null;
 const label = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--solo') ?? 'misura';
