@@ -14,7 +14,7 @@ committente; il piano sta nella PR del blocco 1. Commit piccoli in italiano, nes
   case del centro storico comuni ai due livelli di dettaglio. Il blocco 1 ha trovato invece le facciate rilevate, piene fino a
   560 m (`docs/DESIGN.md`, sezione 8). La «partenza» del PC a 604 000 era un errore della misura (ereditava «accelerata»).
 - DTM della Regione Puglia (`~/Downloads/454132_asc.zip`, `454143_asc.zip`): griglia ASCII a 8 m, 2008, UTM 33N, solo
-  terreno (Copernicus GLO-30 è un DSM con case e alberi). Licenza da confermare prima del blocco 5.
+  terreno (Copernicus GLO-30 è un DSM con case e alberi). Licenza confermata l'11/12/2026: IODL 2.0 (Regione Puglia), EPSG:32633, attribuzione nel README.
 
 ## Blocchi
 
