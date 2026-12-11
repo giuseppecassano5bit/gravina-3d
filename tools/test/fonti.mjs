@@ -42,14 +42,30 @@ function conta() {
   cam.updateMatrixWorld();
   const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
   const perFonte = {}, perRiquadro = [], perDist = {}, DIST = [0, 100, 200, 350, 560];
-  const add = (f, parte, n) => { if (n <= 0) return; const r = (perFonte[f] ??= { vicino: 0, comune: 0, lontano: 0, altro: 0 }); r[parte] += n; };
+  const add = (f, parte, n) => { if (n <= 0) return; const r = (perFonte[f] ??= { vicino: 0, comune: 0, lontano: 0, altro: 0, cella: 0 }); r[parte] += n; };
   const tiles = new Map(T.list.filter((t) => t.mesh).map((t) => [t.mesh, t]));
+  const celle = new Map((g.Celle?.lista ?? []).map((c) => [c.mesh, c]));
   const visto = (o) => !o.frustumCulled || fr.intersectsObject(o);
   const p = cam.position, e = p.x, n = -p.z;
   g.scene.traverseVisible((o) => {
     if (!o.isMesh || !o.geometry || !visto(o)) return;
     const geo = o.geometry, tutti = (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
-    const t = tiles.get(o);
+    const t = tiles.get(o), cl = celle.get(o);
+    if (cl) {   // fase 4, blocco 2: celle da 60 m, l'intervallo disegnato diviso per fonte
+      const a = geo.drawRange.start / 3, b = a + Math.min(geo.drawRange.count / 3, tutti - a), runs = cl.fonti ?? [[0, '?']], P = geo.attributes.position;
+      for (let k = 0; k < runs.length; k++) {
+        const x0 = Math.max(runs[k][0], a), x1 = Math.min(k + 1 < runs.length ? runs[k + 1][0] : tutti, b);
+        if (x1 <= x0) continue;
+        add(runs[k][1], 'cella', x1 - x0);
+        const h = (perDist[runs[k][1]] ??= DIST.map(() => 0));
+        for (let q = x0; q < x1; q++) {
+          const d = Math.hypot(P.getX(q * 3) - p.x, P.getY(q * 3) - p.y, P.getZ(q * 3) - p.z);
+          let f = 0; while (f < DIST.length - 1 && d >= DIST[f + 1]) f++;
+          h[f]++;
+        }
+      }
+      return;
+    }
     if (!t) {
       let top = o; while (top.parent && top.parent !== g.scene) top = top.parent;
       const nome = top.name || top.type, tris = Math.round(Math.min(tutti, geo.drawRange.count / 3) * (o.isInstancedMesh ? o.count : 1));
@@ -94,19 +110,50 @@ function scena() {
       const cuts = [r0, s3, s5, r1].filter((x) => x >= r0 && x <= r1).sort((x, y) => x - y);
       for (let c = 0; c + 1 < cuts.length; c++) {
         const parte = cuts[c] < s3 ? 'vicino' : cuts[c] < s5 ? 'comune' : 'lontano';
-        const r = (perFonte[runs[k][1]] ??= { vicino: 0, comune: 0, lontano: 0, altro: 0 });
+        const r = (perFonte[runs[k][1]] ??= { vicino: 0, comune: 0, lontano: 0, altro: 0, cella: 0 });
         r[parte] += cuts[c + 1] - cuts[c];
       }
     }
   }
-  return { perFonte, riquadri: T.list.filter((t) => t.mesh).length };
+  for (const c of window.gravina.Celle?.lista ?? []) {   // fase 4, blocco 2: le celle da 60 m
+    const runs = c.fonti ?? [[0, '?']];
+    for (let k = 0; k < runs.length; k++) {
+      const r = (perFonte[runs[k][1]] ??= { vicino: 0, comune: 0, lontano: 0, altro: 0, cella: 0 });
+      r.cella += (k + 1 < runs.length ? runs[k + 1][0] : c.n) - runs[k][0];
+    }
+  }
+  return { perFonte, riquadri: T.list.filter((t) => t.mesh).length, celle: window.gravina.Celle?.lista.length ?? 0 };
 }
 
-const somma = (r) => r.vicino + r.comune + r.lontano + r.altro;
+/**
+ * Fase 4, blocco 2: controllo della skyline. Nelle celle (che si spengono a 150–200 m) non deve finire niente dei monumenti:
+ * nessuna fonte di chiese, campanili, cupole, Cattedrale, ponte, muraglioni, castello, torre dell'orologio, luoghi della
+ * cultura, scuole, casini, Sportland; e nessun triangolo dentro le zone protette (CONFIG.celle.protette).
+ */
+function skyline() {
+  const g = window.gravina, zone = g.CONFIG.celle?.protette ?? [], errori = [];
+  const VIETATE = /cattedral|duomo|chies|facciata|campanil|cupol|bell|tower|torre|orologio|sanMichele|botromagno|ponte|bridge|muragl|walls|castle|castello|cultura|mastrogiacomo|centrone|teatroVida|finia|scuol|meninni|^Scacchi\.|casinoScacchi|sportland|domenicane|agostino|landmark|procedural/i;
+  for (const c of g.Celle?.lista ?? []) {
+    for (const [, f] of c.fonti ?? []) if (VIETATE.test(f)) errori.push(`cella ${c.i},${c.j}: fonte vietata ${f}`);
+    const P = c.mesh.geometry.attributes.position;
+    for (let q = 0; q < P.count; q += 3) {
+      const e = P.getX(q), n = -P.getZ(q);
+      const z = zone.find(([ce, cn, r]) => Math.hypot(e - ce, n - cn) < r);
+      if (z) {
+        const t = q / 3, f = (c.fonti ?? []).filter(([s]) => s <= t).pop()?.[1] ?? '?';
+        errori.push(`cella ${c.i},${c.j}: triangolo di ${f} dentro la zona protetta ${z.join(',')} (${e.toFixed(0)}, ${n.toFixed(0)})`);
+        break;
+      }
+    }
+  }
+  return { celle: g.Celle?.lista.length ?? 0, fonti: g.Celle ? !!g.Celle.lista.some((c) => c.fonti) || !g.Celle.lista.length : false, errori: [...new Set(errori)] };
+}
+
+const somma = (r) => r.vicino + r.comune + r.lontano + r.altro + (r.cella ?? 0);
 function riassumi(perFonte) {
   const cat = {};
   for (const [f, r] of Object.entries(perFonte)) {
-    const c = (cat[categoria(f)] ??= { vicino: 0, comune: 0, lontano: 0, altro: 0 });
+    const c = (cat[categoria(f)] ??= { vicino: 0, comune: 0, lontano: 0, altro: 0, cella: 0 });
     for (const k of Object.keys(r)) c[k] += r[k];
   }
   const ord = (o) => Object.fromEntries(Object.entries(o).sort((x, y) => somma(y[1]) - somma(x[1])));
@@ -120,6 +167,7 @@ async function misura(profilo) {
   await page.click('#btn-start');
   await page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 120000 }).catch(() => {});
   const tutto = await page.evaluate(scena);
+  const sky = await page.evaluate(skyline);
   const viste = {};
   for (const [nome, view] of Object.entries(VIEWS)) {
     if (nome === 'accelerata' || nome === 'teletrasporto') continue;     // viste di movimento: qui contano quelle ferme
@@ -143,7 +191,7 @@ async function misura(profilo) {
   }
   const ok = report(logs);
   await browser.close();
-  return { profilo, scena: { ...riassumi(tutto.perFonte), riquadri: tutto.riquadri }, viste, ok };
+  return { profilo, scena: { ...riassumi(tutto.perFonte), riquadri: tutto.riquadri, celle: tutto.celle }, skyline: sky, viste, ok: ok && !sky.errori.length };
 }
 
 const k = (x) => `${Math.round(x / 1000)}k`.padStart(5);
@@ -151,11 +199,12 @@ const out = { label, date: new Date().toISOString(), profili: [] };
 for (const p of ['pc', 'telefono']) if (!solo || solo === p) out.profili.push(await misura(p));
 
 for (const p of out.profili) {
-  console.log(`\n[${p.profilo}] tutti i riquadri: ${k(p.scena.totale)} triangoli (${p.scena.riquadri} riquadri), colonne vicino/comune/lontano`);
-  for (const [c, r] of Object.entries(p.scena.categorie)) console.log(`  ${c.padEnd(26)} ${k(somma(r))}  (${k(r.vicino)} ${k(r.comune)} ${k(r.lontano)})`);
+  console.log(`\n[${p.profilo}] tutti i riquadri: ${k(p.scena.totale)} triangoli (${p.scena.riquadri} riquadri), colonne vicino/comune/lontano/celle`);
+  for (const [c, r] of Object.entries(p.scena.categorie)) console.log(`  ${c.padEnd(26)} ${k(somma(r))}  (${k(r.vicino)} ${k(r.comune)} ${k(r.lontano)} ${k(r.cella ?? 0)})`);
+  console.log(p.skyline.errori.length ? `  SKYLINE: ${p.skyline.errori.length} errori\n    ${p.skyline.errori.slice(0, 20).join('\n    ')}` : `  skyline: nelle ${p.skyline.celle} celle nessun monumento e nessuna zona protetta`);
   for (const [v, r] of Object.entries(p.viste)) {
     console.log(`\n  ${v}: ${k(r.totale)} inquadrati (renderer ${k(r.renderer).trim()})`);
-    for (const [c, x] of Object.entries(r.categorie)) console.log(`    ${c.padEnd(26)} ${k(somma(x))}  (${k(x.vicino)} ${k(x.comune)} ${k(x.lontano)} ${k(x.altro)})`);
+    for (const [c, x] of Object.entries(r.categorie)) console.log(`    ${c.padEnd(26)} ${k(somma(x))}  (${k(x.vicino)} ${k(x.comune)} ${k(x.lontano)} ${k(x.altro)} ${k(x.cella ?? 0)})`);
     console.log(`    fonti: ${Object.entries(r.fonti).slice(0, 10).map(([f, x]) => `${f} ${k(somma(x)).trim()}`).join(', ')}`);
     console.log(`    distanze (${r.fasce.join('/')} m): ${Object.entries(r.distanze).map(([c, h]) => `${c} ${h.map((x) => k(x).trim()).join('/')}`).join(' · ')}`);
     console.log(`    riquadri: ${r.riquadri.slice(0, 6).map((t) => `${t.riquadro} ${t.livello} ${t.distanza} m ${k(t.triangoli).trim()}`).join(' · ')}`);

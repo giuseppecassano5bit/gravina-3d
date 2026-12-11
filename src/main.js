@@ -37,6 +37,7 @@ import { EngineAudio } from './audio/motori.js';
 import { Quality, createScene, updateSunShadow } from './scena.js';
 import { initMateria } from './materia.js';
 import { Fonti } from './fonti.js';
+import { Celle } from './celle.js';
 import './mezzi/mongolfiera.js';
 import './mezzi/osprey.js';
 import './details/tutti.js';
@@ -90,6 +91,7 @@ async function main() {
     Fonti.attiva({ Tiles, World, Buildings, Details, Scenery, Sottopassi, ScalinataMarconi, Meninni, Scacchi, Sportland, Villette, Capotenda });
   }
   Tiles.init(network, { light: mobile });
+  Celle.init({ light: mobile });
   Terrain.conformer = new RoadConformer(World.conformerFeatures(network));
   network.conformerClearance = (e, n) => Terrain.conformer.clearance(e, n);
   MeshFit.fit(network);                  // blocco M1: la maglia larga non copre le vie né le lascia sospese
@@ -109,7 +111,7 @@ async function main() {
   // Mondo: prima il centro storico, la città arriva dopo (riquadri in sottofondo)
   ui.setStatus('Terreno, case e monumenti…');
   await nextFrame();
-  scene.add(Tiles.group, World.buildPlinth(), World.buildRiver(), World.buildBridge(network), World.buildWalls());
+  scene.add(Tiles.group, Celle.group, World.buildPlinth(), World.buildRiver(), World.buildBridge(network), World.buildWalls());
   const { tops } = Buildings.build(LANDMARKS.filter((lm) => lm.rock && lm.at).map((lm) => lm.at));
   scene.add(Buildings.arches(network));
   // Blocco N2: la rupe del portico di San Michele delle Grotte conta come un tetto (camera, alberi)
@@ -1199,7 +1201,7 @@ async function main() {
     debugEl = Object.assign(document.createElement('div'), { className: 'debug' });
     document.body.append(debugEl);
     window.gravina = {
-      THREE, CONFIG, scene, camera, renderer, network, driver, walk, toggleWalk, rig, Terrain, Ravine, Relief, Guida, Tiles, TileBuilder, MeshFit, Botromagno, Stadio, Sottopassi, Buildings, Details, Scenery, DATA, GEO, Plane, problems, landmarks,
+      THREE, CONFIG, scene, camera, renderer, network, driver, walk, toggleWalk, rig, Terrain, Ravine, Relief, Guida, Tiles, Celle, TileBuilder, MeshFit, Botromagno, Stadio, Sottopassi, Buildings, Details, Scenery, DATA, GEO, Plane, problems, landmarks,
       FACCIATE, SCUOLE, Landmark, Meninni, Corvi, Villette, Gola, GOLA, Capotenda, Scacchi, Sportland,
       takePostcard, TOUR_STOPS,
       startTour: (idx = 0) => driver.startTour(TOUR_STOPS, idx),
@@ -1235,6 +1237,7 @@ async function main() {
     step(dt);
     if (phase !== 'menu') ui.updateLabels(camera, innerWidth, innerHeight, (mode === 'balloon' || mode === 'osprey') ? 560 : 320, (mode === 'balloon' ? flight.position : mode === 'osprey' ? heli.position : null), CONFIG.balloon.minorLabels);
     Tiles.updateLod(camera);
+    Celle.update(camera, sun.target.position, sun.shadow.camera.right);
     Balconi.update(camera, dt);
     Cascata.update(dt);
     Corvi.update(dt, camera);

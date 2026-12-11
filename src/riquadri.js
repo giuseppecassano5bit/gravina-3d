@@ -15,6 +15,7 @@ import { Villette } from './details/villette.js';
 import { Details } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
+import { Celle } from './celle.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6e. LA CITTÀ A RIQUADRI
@@ -880,6 +881,7 @@ const Tiles = {
     this._setLod(t, false);
     t.tb = t.pre = t.farCells = null;
     this.group.add(mesh);
+    Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
   },
 
   /** Mostra il livello pieno o quello semplificato del riquadro (che da lontano non fa ombra). */

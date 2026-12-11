@@ -1,26 +1,28 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch main. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `main`. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md (sezione 8, con
-«Da dove vengono i triangoli», e 6e nel codice di `src/riquadri.js`) e le prime righe di docs/DA_FARE.md.
+PRIMA DI TUTTO: porta `main` locale in pari con GitHub (`git fetch --prune`, `git switch main`, `git merge --ff-only origin/main`)
+e controlla che la PR del blocco 2 (`fase4-2-lod-centro`) sia unita; se non lo è, fermati e chiedimelo. Se è unita, elimina il
+branch `fase4-2-lod-centro` (locale ed eventuale remoto) e verifica che GitHub Pages si sia aggiornato senza errori
+(`gh run list --limit 3`). Poi leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md
+(sezione 1b e sezione 8, con «Da dove vengono i triangoli» e «Celle da 60 m») e le prime righe di docs/DA_FARE.md.
 
-Stato: **fase 4 in corso**, piano approvato in otto blocchi (`docs/PIANO_FASE4.md`). **Blocco 1 fatto** sul branch
-`fase4-1-misure` (piano + misure, PR verso main): se non è ancora unita, chiedimi il via libera prima di partire.
-`node fonti.mjs` (in `tools/test`) conta i triangoli di ogni vista per fonte, parte del riquadro, fascia di distanza e
-riquadro; il peso sono le facciate rilevate (`Details.prospetti`, 150–200k per vista, quasi tutte oltre 100 m dalla camera),
-e il riquadro 4,10 da solo vale 170 000 triangoli e resta pieno fino a 560 m.
+Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocchi 1 e 2 su `main`. Il blocco 2 (grado C) ha messo nelle celle da 60 m
+(`src/celle.js`) le parti vicine delle facciate rilevate e i dettagli minori: PC centro/alta/mongolfiera 420/482/455k, telefono
+centro/alta/scacchi 354/332/255k, ancora sopra il tetto; draw call al massimo 63 / 41; memoria 345 / 323 MB. Decisione mia: le
+facciate vicine non si toccano ora, si prosegue col piano (blocchi 3, 4 e 7) e solo dopo si valuta se limare altro o ritarare
+il budget.
 
-Ora il **blocco 2, grado C** (scelto da me), sul branch nuovo `fase4-2-lod-centro` da main:
-(a) facciate rilevate in **celle di circa 60 m**, piene entro 150 m sul PC e 100 m sul telefono, oltre un muro col suo colore e le
-aperture disegnate dallo shader (come le finestre della città); (b) dettagli minori dei luoghi (ringhiere, arredo, giardini e
-balconi delle villette…) nelle stesse celle, spenti oltre 200 m sul PC e 120 m sul telefono; (c) versione lontana delle case del
-centro storico oltre 200 m (senza torrini, tetti semplici). **Cautela**: monumenti, chiese, cupole, campanili, Cattedrale e ponte
-non si spengono con i dettagli minori (la skyline da lontano resta intatta); le facciate vicine non si toccano. Stime: PC
-centro/alta/mongolfiera ~440/~445/~320k, telefono centro/alta/pausa ~300/~260/~250k. Prima di scrivere codice proponimi il
-taglio in passi (commit piccoli) e aspetta il mio ok; poi `fonti` e `prestazioni` prima e dopo, `impronta` (viste vicine),
-`simula`, `interazioni`, `pages`, scatti della skyline prima e dopo (alta, mongolfiera) da farmi vedere.
+Ora il **blocco 3, dati a riquadri**, sul branch nuovo `fase4-3-dati-riquadri` da `main`: i dati pesanti (edifici, uso del
+suolo, alberi) divisi in `dati/riquadri/i_j.json` (nuovo `tools/riquadri_dati.mjs`) e caricati quando servono; la rete delle vie
+resta intera (guida e giro usano tutto il grafo). File: `dati.js`, `riquadri.js`, `tools/precarica.mjs`, `tools/test/pages.mjs`.
+Il mondo deve restare **identico** (`impronta -- base` prima, `impronta -- dopo` identica), più `pages`, `simula`, `interazioni`,
+`prestazioni` (avvio e peso) e `fonti` (controllo della skyline verde). Prima di scrivere codice proponimi il taglio in passi
+(commit piccoli) e aspetta il mio ok; dimmi anche come gestisci le celle da 60 m e i dati preparati prima dei riquadri
+(`builderAt`, `Tiles.later`) quando i dati arrivano a pezzi, e cosa succede col teletrasporto e la mongolfiera.
 
-Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento (`docs/DA_FARE.md`).
-Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`.
+Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento.
+Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`; un dettaglio nuovo
+che serve solo da vicino va nelle celle (`Details.minore`), mai un monumento.
 Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9, abbassare quella casa a ~8 m in `dati/edifici.json`.
 
 Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/,

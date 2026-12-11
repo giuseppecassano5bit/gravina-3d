@@ -1,6 +1,7 @@
 // Details: i metodi di un luogo (refactor v2, passo 6, diviso con tools/spezza.mjs); li aggiunge all'oggetto Details details/tutti.js.
 import * as THREE from 'three';
 import { hash2 } from '../util.js';
+import { Tiles } from '../riquadri.js';
 import { Terrain } from '../terreno.js';
 import { wallFrame } from '../mondo.js';
 import { Buildings } from '../edifici.js';
@@ -50,7 +51,7 @@ const metodiVie = {
     for (const riga of VIE_ALBERI) {
       const tipo = riga.tipo, foglie = riga.colore === 'rosso' ? rossi : tipo === 'grande' ? scuri : verdi;
       punti(riga, riga.lato, riga.scosta ?? (tipo === 'cubo' ? 1.95 : 1.5)).forEach((q, k) => {
-        const tb = this.near([q.e, q.n]), y = Terrain.heightAt(q.e, q.n), jit = hash2(Math.round(q.e * 3), Math.round(q.n * 3));
+        const tb = Tiles.builderAt(q.e, q.n, 'dettagli'), y = Terrain.heightAt(q.e, q.n), jit = hash2(Math.round(q.e * 3), Math.round(q.n * 3));   // gli alberi restano nel riquadro
         const add = (g, c) => tb.addGeometry(g, c), rot = Math.atan2(q.tn, q.te);
         if (tipo === 'cubo') {
           // chioma a parallelepipedo: tocca le vicine, con la cima un po' più stretta; tronco scuro
@@ -134,7 +135,7 @@ const metodiVie = {
       }
     }
     this.isolaPellicciari();
-    this.piazzettaAgostino();
+    this.inRiquadro(this.piazzettaAgostino);   // fase 4, blocco 2: accanto a Sant'Agostino resta nel riquadro
   },
 };
 

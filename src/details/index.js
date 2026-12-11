@@ -1,12 +1,13 @@
 // Sezione 6d del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from '../config.js';
-import { Plane, clamp, lerp, rng } from '../util.js';
+import { Plane, clamp, hash2, lerp, rng } from '../util.js';
 import { DATA, GEO, PROSPETTI } from '../dati.js';
 import { Ravine, Terrain } from '../terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from '../mondo.js';
 import { Buildings } from '../edifici.js';
-import { Tiles } from '../riquadri.js';
+import { SURF, Tiles } from '../riquadri.js';
+import { Celle } from '../celle.js';
 import { Meninni } from './meninni.js';
 import { Capotenda } from './capotenda.js';
 import { Scacchi } from './casino-scacchi.js';
@@ -234,8 +235,8 @@ const Details = {
     this.villaAiuole();                   // zona-villa: aiuole e siepi basse della Villa (Earth 3D)
     this.robinson();                      // blocco M2: Pineta e Parco Robinson
     this.colaCola();                      // blocco M2: monumento alla Cola Cola, Via Bari
-    this.arredo();                        // blocco N1: fontanine, panchine, alberelli, statua, lampioni del centro storico
-    this.vieDalVero();                    // blocco 4.13: alberi, lampioni e arredi delle vie viste su Street View
+    this.inMinori(this.arredo);           // fase 4, blocco 2: nelle celle dei dettagli minori · blocco N1: fontanine, panchine, alberelli, statua, lampioni del centro storico
+    this.inMinori(this.vieDalVero);       // fase 4, blocco 2: l'arredo nelle celle, gli alberi no · blocco 4.13: alberi, lampioni e arredi delle vie viste su Street View
     this.sanMichele();                    // blocco N2: terrazza, portico, ossario e ponticello di San Michele delle Grotte
     this.fondovico();                     // blocco N2: Piazzetta Fondovico, orti e macchia del rione, Hortus
     this.dirupoCattedrale();              // lavoro-mappa: dirupo, sagrato col balconcino e giardino murato dietro la Cattedrale
@@ -270,7 +271,25 @@ const Details = {
       const alto = Number.isFinite(hh) ? Math.max(hh, 4) : 9, top = g0 + alto;
       // `chiaro` (0…1): i colori del fronte emettono quella parte di sé (cityKind 20 nello shader dei riquadri)
       const luce = (tb) => (F.chiaro ? { addGeometry: (g, c) => tb.addGeometry(g, c, [20, F.chiaro, 0, 0]) } : tb);
-      const far = wallFrame(luce(Tiles.builderAt(...M, 'edifici')), M, n), f = wallFrame(luce(this.near(M)), M, n), X = (x) => x - L / 2;
+      // fase 4, blocco 2: le parti vicine nella cella da 60 m (piene entro CONFIG.celle.facciate); nelle zone protette nel riquadro
+      const piene = Celle.at(...M, 'piene', L / 2);
+      const far = wallFrame(luce(Tiles.builderAt(...M, 'edifici')), M, n), f = wallFrame(luce(piene ?? this.near(M)), M, n), X = (x) => x - L / 2;
+      // fase 4, blocco 2: da lontano (fuori dalla cella, oltre CONFIG.celle.facciate) ogni apertura vera è un pannello sul muro,
+      // grande quanto l'apertura, disegnato dallo shader delle finestre del centro storico (SURF.WIN: cornice esclusa, persiane,
+      // vetri, portone, arco): numero, posti e forme restano. Da vicino sta dietro l'apertura piena (che parte da 0,075 m).
+      const tv = [-n[1], n[0]], wood = C('#5a3822');
+      const lontana = (o, u, y, w, h, fill) => {
+        if (!piene || o.t === 'oculo' || o.t === 'cieca') return;
+        const door = o.y === 0 || o.t === 'porta' || o.t === 'garage' || o.t === 'vetrina', arch = o.t === 'arco' || o.t === 'loggia';
+        const tall = !door && h > 1.6, open = !door && !fill;
+        const hw = door ? 0.6 : 0.475, hh = door || tall ? 1.2 : 0.675;           // il pannello nelle misure dello shader
+        const code = (door ? 1 : 0) + (arch ? 2 : 0) + (open && !tall ? 4 : 0) + (tall ? 8 : 0) + 16 * Math.floor(hash2(Math.round(u * 10), Math.round(y * 10)) * 63);
+        const sx = w / 2 / hw, sy = h / 2 / hh, yc = y + h / 2, z = 0.085;
+        const P = (a, b) => { const x = u + a * sx; return [M[0] + tv[0] * x + n[0] * z, yc + b * sy, -(M[1] + tv[1] * x + n[1] * z)]; };
+        const color = fill ?? (o.t === 'loggia' ? hole : door ? wood : glass);
+        Tiles.builderAt(...M, 'edifici').quad(P(-hw, -hh), P(hw, -hh), P(hw, hh), P(-hw, hh), color,
+          [SURF.WIN, -hw, -hh, code, SURF.WIN, hw, -hh, code, SURF.WIN, hw, hh, code, SURF.WIN, -hw, hh, code], [n[0], 0, -n[1]]);
+      };
       const hb = F.base ? g0 + F.base[0] : low;
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
@@ -286,6 +305,7 @@ const Details = {
           const u = X(x), w = o.w, h = o.h, y = o.y === 0 ? street(x) : g0 + o.y;
           if (o.y && o.y + h > alto - 0.15) continue;
           const frame = o.c ? C(o.c) : null, fill = o.p ? C(o.p) : null;
+          lontana(o, u, y, w, h, fill);
           const arch = (r, hh, color, z, d = 0.06) => {   // sagoma ad arco alta hh, larga 2r
             const sh = new THREE.Shape();
             sh.moveTo(-r, 0); sh.lineTo(r, 0); sh.lineTo(r, hh - r); sh.absarc(0, hh - r, r, 0, Math.PI, false); sh.closePath();
@@ -381,6 +401,26 @@ const Details = {
 
   /** Strato dei dettagli del riquadro che contiene il punto: si vede solo da vicino. */
   near([e, n]) { return Tiles.builderAt(e, n, 'dettagli'); },
+
+  /**
+   * Fase 4, blocco 2: strato dei dettagli minori della cella da 60 m che contiene il punto (spento oltre CONFIG.celle.minori).
+   * Nelle zone protette (la skyline) resta quello di prima: `tb`, o lo strato dei dettagli del riquadro.
+   */
+  minore([e, n], tb = null) { return Celle.at(e, n, 'minori') ?? tb ?? Tiles.builderAt(e, n, 'dettagli'); },
+
+  /** Fase 4, blocco 2: il contrario di inMinori, `fn` disegna nel riquadro come prima (i luoghi accanto ai monumenti). */
+  inRiquadro(fn) {
+    const near = this.near;
+    this.near = ([e, n]) => Tiles.builderAt(e, n, 'dettagli');
+    try { fn.call(this); } finally { this.near = near; }
+  },
+
+  /** Fase 4, blocco 2: esegue `fn` (un metodo dei luoghi) con `near` che porta nelle celle dei dettagli minori. */
+  inMinori(fn) {
+    const near = this.near;
+    this.near = (p) => this.minore(p);
+    try { fn.call(this); } finally { this.near = near; }
+  },
 
   /** Il lato di edificio più vicino al punto, entro `max` m: { P, Q, M, n (verso l'esterno), len, index }. */
   wallNear(pt, max = 3) {

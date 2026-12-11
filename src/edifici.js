@@ -7,6 +7,7 @@ import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, EDIFICI, GEO } fro
 import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { SURF, Tiles } from './riquadri.js';
+import { Celle } from './celle.js';
 import { EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
@@ -387,7 +388,7 @@ const Buildings = {
           const a = (rnd() - 0.5) * rect.hl * 1.2, b = (rnd() - 0.5) * rect.hw * 1.2;
           const e = rect.c[0] + rect.u[0] * a + rect.v[0] * b, n = rect.c[1] + rect.u[1] * a + rect.v[1] * b;
           if (!Plane.contains(outer, e, n)) continue;
-          const big = rnd() > 0.55, db = Tiles.builderAt(ce, cn, 'dettagli');   // solo da vicino
+          const big = rnd() > 0.55, db = Celle.at(e, n, 'minori', 2) ?? Tiles.builderAt(ce, cn, 'dettagli');   // solo da vicino: fase 4, blocco 2, nella cella
           if (big) db.box(e, n, topAt(e, n), 2.4, 2.3, 2.0, rect.u, wall);   // torrino delle scale
           else db.box(e, n, topAt(e, n), 0.8, 1.4, 0.8, rect.u, roof);      // cisterna o comignolo
         }
@@ -1312,7 +1313,7 @@ const Buildings = {
       const tb = Tiles.builderAt(w.e, w.n, 'dettagli');
       tb.quad(P(X0, Y0), P(X1, Y0), P(X1, Y1), P(X0, Y1), w.door ? woods[Math.floor(fract(w.c * 5.1) * woods.length)] : shutters[Math.floor(w.c * shutters.length)],
         [SURF.WIN, X0, Y0, code, SURF.WIN, X1, Y0, code, SURF.WIN, X1, Y1, code, SURF.WIN, X0, Y1, code], [ox, 0, -on]);
-      if (w.steps) this.doorSteps(tb, w, ox, on);
+      if (w.steps) this.doorSteps(Celle.at(w.e, w.n, 'minori') ?? tb, w, ox, on);   // fase 4, blocco 2: i gradini nella cella
     }
   },
 

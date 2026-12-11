@@ -38,4 +38,10 @@ Il blocco 5 è in sola lettura: può andare in parallelo appena la licenza è co
   `tools/test/fonti.mjs` (triangoli per fonte, parte del riquadro, fascia di distanza e riquadro, con `?debug&fonti`),
   `viste.mjs` in comune con `prestazioni.mjs`, vista «partenza» corretta; `impronta` identica. Numeri in `docs/DESIGN.md`,
   sezione 8. Il committente ha scelto per il blocco 2 il grado C.
-- **Prossimo: blocco 2** (`fase4-2-lod-centro`).
+- **Blocco 2 fatto** (11/12/2026, branch `fase4-2-lod-centro`): celle da 60 m (`src/celle.js`), aperture lontane dallo
+  shader, dettagli minori e torrini nelle celle, zone protette e controllo della skyline in `fonti.mjs`, scatti con
+  `skyline.mjs`. PC centro/alta/mongolfiera 420/482/455k (stime 440/445/320k), telefono centro/alta/pausa 354/332/224k (stime
+  300/260/250k); draw call al massimo 63 / 41. Numeri in `docs/DESIGN.md`, sezione 8.
+- **Prossimo: blocco 3** (`fase4-3-dati-riquadri`). Decisione del committente (11/12/2026): le facciate vicine non si toccano
+  ora; si prosegue coi blocchi 3, 4 e 7 e solo dopo si valuta se limare altro (per esempio le villette viste dall'alto) o
+  ritarare il budget.

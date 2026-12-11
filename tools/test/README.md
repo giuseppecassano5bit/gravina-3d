@@ -53,6 +53,16 @@ node fonti.mjs fase4-1               # tabelle in console e shots/fonti-fase4-1.
 node fonti.mjs prova --solo pc       # un profilo solo
 ```
 
+Dal blocco 2 della fase 4 `fonti.mjs` conta anche le celle da 60 m (colonna «celle», `src/celle.js`) e **controlla la
+skyline**: fallisce se in una cella c'è una fonte di monumenti o un triangolo dentro una zona protetta (`CONFIG.celle.protette`).
+Gli scatti della skyline e delle viste vicine, prima e dopo, con le differenze in rosso:
+
+```bash
+node skyline.mjs scatta prima        # shots/skyline/prima-<vista>.png (alta, mongolfiera, panoramica, ponte, ciglio, viste vicine)
+node skyline.mjs scatta dopo
+node skyline.mjs confronta prima dopo   # shots/skyline/diff-<vista>.png e la quota di pixel cambiati
+```
+
 Difetti delle vie nei riquadri (blocco M1; lo strumento viene dal piano dei blocchi M): vie sotto
 il terreno, vie sospese (dove sotto il bordo non c'è né terreno né un'altra via, il disco di un
 incrocio o un muretto), dischi degli incroci sfasati, curve spezzate, vie decorative sovrapposte.

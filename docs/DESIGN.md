@@ -868,6 +868,49 @@ con quello del renderer. Risultato (migliaia di triangoli, PC / telefono):
 - Corretto in `prestazioni.mjs`: sul PC la vista «partenza» ereditava la posizione di «accelerata» (604 000 triangoli invece di
   circa 300 000); ora la pagina si riapre prima di misurarla.
 
+**Celle da 60 m (fase 4, blocco 2, grado C, 11/12/2026).** `src/celle.js`: dentro i riquadri da 240 m le parti che servono
+solo da vicino stanno in celle da 60 m (allineate ai riquadri, 4 × 4 per riquadro, chiuse con il loro riquadro), una mesh per
+cella col materiale dei riquadri e due strati in fila: `piene` (le parti vicine delle facciate rilevate: cornici, lesene,
+aperture, balconi) e `minori` (balconi, giardinetti, cose sul tetto e piazzette delle villette; arredo del centro storico e delle
+vie viste dal vero, ma non gli alberi delle vie; gradini delle porte; steccato del Parco Robinson e recinzioni dell'area Quercus;
+torrini e cisterne delle case del centro storico). `Celle.update` (a ogni fotogramma, isteresi 10 m) disegna tutto entro
+`CONFIG.celle.facciate` (150 m sul PC, 100 sul telefono), solo i minori fino a `CONFIG.celle.minori` (200 / 120 m), oltre spegne
+la cella (nessuna draw call); le celle fanno ombra solo dentro il quadrato delle ombre (180 m attorno al mezzo), sul telefono solo
+nel centro storico. Da lontano ogni apertura vera delle facciate rilevate è un pannello sul muro grande quanto l'apertura
+(2 triangoli, `SURF.WIN`: portone, persiane, vetri, arco), nello strato comune del riquadro: da vicino resta dietro l'apertura
+piena. I tetti cambiano ancora col riquadro a 560 m (decisione del committente: passare a 200 m costava 30–60 draw call).
+- **Skyline protetta**: nelle celle va solo ciò che è in elenco (`Details.minore`, `Details.inMinori`, `Celle.at` nei punti
+  scelti); nelle zone protette di `CONFIG.celle.protette` (Cattedrale con campanile, Curia, Domenicane e belvedere; Sant'Agostino
+  con convento e chiostro), con 15 m di margine più la mezza lunghezza del fronte, `Celle.at` restituisce null e tutto resta nel
+  riquadro come prima; la piazzetta di Sant'Agostino resta nel riquadro (`Details.inRiquadro`). `fonti.mjs` fallisce se in una
+  cella c'è una fonte di monumenti (chiese, campanili, cupole, Cattedrale, ponte, muraglioni, castello, torre dell'orologio,
+  cultura, scuole, casini, Sportland, landmark) o un triangolo in una zona protetta. `skyline.mjs` fa gli scatti prima/dopo con
+  le differenze.
+- **Numeri** (`prestazioni-prima-4-2` → `prestazioni-dopo-4-2`, migliaia di triangoli e draw call):
+
+| Vista | PC triangoli | PC draw call | Telefono triangoli | Telefono draw call |
+|---|---|---|---|---|
+| partenza | 297 → 271 | 30 → 34 | 217 → 198 | 34 → 35 |
+| centro | 580 → 420 | 27 → 34 | 517 → 354 | 26 → 30 |
+| scacchi | 591 → 396 | 29 → 41 | 418 → 255 | 36 → 41 |
+| pausa | 546 → 321 | 26 → 36 | 416 → 224 | 22 → 26 |
+| panoramica | 364 → 278 | 58 → 58 | 221 → 188 | 36 → 36 |
+| alta | 691 → 482 | 58 → 62 | 502 → 332 | 35 → 35 |
+| villette | 171 → 123 | 19 → 31 | 172 → 91 | 24 → 29 |
+| salsa | 287 → 158 | 27 → 32 | 295 → 218 | 37 → 39 |
+| mongolfiera | 631 → 455 | 58 → 58 | 202 → 201 | 37 → 37 |
+| accelerata (solo PC) | 535 → 389 | 54 → 63 | — | — |
+
+  Draw call al massimo 63 sul PC e 41 sul telefono (tetti 90 e 70); 60 fps ovunque; memoria 338 → 345 MB sul PC, 311 → 323 sul
+  telefono (le celle sono 1 003). Restano sopra il tetto dei triangoli PC «centro» (420k), «alta» (482k) e «mongolfiera» (455k),
+  telefono «centro» (354k), «alta» (332k) e «scacchi» (255k). Le fonti più pesanti adesso: in «centro» le facciate rilevate vicine
+  (93k PC, 69k telefono, entro 150/100 m); in «alta» e «mongolfiera» le case delle villette (`Villette.building`, 63–68k sul PC),
+  il terreno, le case del centro storico (`Buildings.prism` circa 33k) e le loro finestre in rilievo (`Buildings.placeWindows`
+  24–31k, solo da vicino ma col cambio dei riquadri a 560 m).
+- Viste vicine identiche (`skyline.mjs`: «vicina-centro» 0,00 % di pixel cambiati; le altre cambiano solo oltre le soglie o per
+  il mezzo che si muove). Da lontano: facciate piatte con le aperture dello shader, niente torrini, e nella panoramica le villette
+  senza balconi e pannelli sul tetto.
+
 Nel blocco G il peso è sceso nonostante figurina, camera e radio: nodi, vie, vie decorative ed
 edifici del centro storico ora usano il `CODEC` (a 0,1 m, senza perdite), da 90 a 55 KB compressi.
 
