@@ -78,7 +78,9 @@ mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che rigu
   Per le facciate usa la skill `rileva-facciata` (`.claude/skills/rileva-facciata/SKILL.md`).
 - Musica e suoni solo generati dal codice. Nelle schede solo fatti verificati, con la fonte nel README.
 - Unico credito Giuseppe Cassano; attribuzioni ODbL e Copernicus sempre visibili; nessuna pubblicità.
-- Budget: 400 000 triangoli e 90 draw call su PC, 250 000 e 70 su telefono; 60 fps.
+- Budget: 400 000 triangoli e 90 draw call su PC, 250 000 e 70 su telefono; 60 fps; 150 MB di memoria JavaScript dopo la
+  pulizia. Le geometrie di riquadri e celle non tengono la copia in memoria dopo l'invio alla scheda: il codice non le
+  rilegge, le prove che lo fanno usano `&copie` (`docs/VINCOLI.md`).
 
 ## Comandi
 
@@ -91,6 +93,7 @@ npm run simula                   # un'ora di guida simulata + controlli sulla ca
 npm run interazioni              # come un visitatore: partenza, pausa, teletrasporto, cambio mezzo
 npm run foto                     # screenshot in tools/test/shots/ (poi: node foto.mjs mobile / orizzontale)
 node prestazioni.mjs dopo        # triangoli, draw call, tempi e memoria con la GPU vera (PC e telefono)
+node memoria.mjs dopo            # memoria JavaScript per voce (geometrie, celle, cache, dati), dopo la pulizia
 npm run pages                    # come su GitHub Pages: sotto /gravina-3d/, file 200, precaricamento, versioni dei dati
 npm run impronta -- base         # prima di un cambio di struttura; poi `npm run impronta -- dopo`: il mondo deve restare IDENTICO
 node difetti.mjs                 # difetti delle vie nei riquadri (GRAVINA_ROOT=cartella per un'altra copia del sito)

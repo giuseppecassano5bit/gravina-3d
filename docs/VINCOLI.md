@@ -226,5 +226,12 @@
   protetta (`CONFIG.celle.protette`): la skyline da lontano non cambia, e `node fonti.mjs` lo controlla. Draw call al massimo 63 / 41;
   triangoli ancora sopra il tetto in «centro», «alta», «mongolfiera» (PC) e «centro», «alta», «scacchi» (telefono):
   numeri in `docs/DESIGN.md`, sezione 8.
+- **Memoria** (fase 4, blocco 4, 11/12/2026): tetto di 150 MB di memoria JavaScript, misurata **dopo la pulizia** (garbage
+  collection) con `node prestazioni.mjs` (`memoria JS … dopo la pulizia`); il dettaglio per voce con `node memoria.mjs`. Le
+  geometrie di riquadri e celle tengono la copia in memoria solo finché non arrivano alla scheda video (`rilasciaCopie` in
+  `src/riquadri.js`; le celle spente ci vanno appena chiuse, `Celle._invia`): **nessun codice del sito deve rileggere
+  `geometry.attributes.*.array` di riquadri e celle** (niente raycast su di loro: quote e collisioni usano le griglie del
+  terreno); le prove che lo fanno aprono la pagina con `&copie`. Dopo una perdita del contesto WebGL la pagina si ricarica.
+  Sul telefono la memoria della scheda è la stessa della pagina: le geometrie sulla scheda (circa 200–235 MB) contano lì.
 - 60 fps su PC; comandi da tastiera e touch su telefono (verticale e orizzontale).
 
