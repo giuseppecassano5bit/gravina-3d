@@ -29,7 +29,8 @@
   Eccezione (approvata il 28/09/2026): `og-image.jpg` e `sitemap.xml` servono solo a social e
   motori di ricerca; il diorama funziona anche senza. Niente `robots.txt`: in `/gravina-3d/` i motori non lo leggono.
 - Stile a blocchi, low-poly, materiali con `flatShading: true`, tutto procedurale. Nessun
-  modello, texture o GeoJSON di terzi caricato a runtime: i dati reali stanno nei nostri `dati/*.json` (`GEO` in
+  modello, texture o GeoJSON di terzi caricato a runtime (la **materia** del blocco D, rilievo e ruvidezza delle superfici, è
+  un atlante generato dal codice all'avvio, `src/materia.js`: nessun file, nessun triangolo né draw call in più): i dati reali stanno nei nostri `dati/*.json` (`GEO` in
   `dati/geo.json`, generato da `tools/genera_dati.py`).
 - Con il mezzo si percorrono **solo vie reali** che si incrociano con altre vie reali. Non
   inventare vie. Eccezioni ammesse: il Ponte Acquedotto (pedonale nella realtà) e le
@@ -122,6 +123,15 @@
   - *Santa Cecilia*: rimossa la finta chiesa in Via Santa Cecilia (l'edificio OSM w411148976 è una normale casa residenziale).
 - **Cartolina e giro guidato dei monumenti (blocco N8)**:
   Cartolina ad alta risoluzione con cornice color tufo/oro e crediti (tasto C e pulsante `#btn-postcard`); giro guidato di 14 tappe con banner HUD dedicato e navigazione automatica agli incroci; schede descrittive scrollabili con classe `.card--bench` per non occludere la vista nelle soste in panchina; convergenza istantanea della camera post-teletrasporto.
+- **Luce d'ombra, nebbia e materia (fase 3, blocco D, 11/12/2026, approvati dal committente)**: sole e cielo visibile della golden
+  hour restano quelli del blocco 4.1. Cambiano le facce in ombra: luce emisferica `#c9d0e6`/`#7a6a58`, 0.75 (prima `#ffd5b2`/`#563e2f`,
+  0.58) e mappa d'ambiente (PMREM) da un canvas dedicato, azzurro-lavanda dalla parte opposta al sole. Nebbia direzionale in
+  `scena.js` (`nebbiaDirezionale`): ambrata (`scene.fog`) verso il sole, malva dalla parte opposta, velo in più sotto i −6 m a
+  nord di n = −600 (la gravina); distanze (420–1100 m) e foschia del Bosco invariate. Il campo `chiaro` dei prospetti resta.
+  Materia: sei strati (tufo, intonaco, pietra, asfalto e terra, coppi, roccia) letti nelle coordinate del mondo sul piano di
+  ogni faccia, rilievo che sfuma tra 70 e 240 m e si spegne ad angoli radenti; i giunti degli shader hanno un rilievo dalla loro
+  forma. Atlante 256 px (128 sul telefono). Sui monumenti (`vertexColorMaterial({ materia: true })`, mesh non istanziate) grana
+  leggera.
 - **Golden hour (blocco 4.1)**:
   Atmosfera serale murgiana: luce solare radente calda ambrata (`#ffa958`, 3.15, azimut 248°, elevazione 11.5°), cielo con gradiente crepuscolare profondo (cobalto, indaco, rosa, ambra, oro) e alone solare ad ampia diffusione; luce emisferica cielo/tufo (`#ffd5b2`/`#563e2f`, 0.58), nebbia volumetrica coordinata (`#e2a16d`); mappa d'ambiente riflessi mezzi arricchita; ACES Filmic Tone Mapping calibrato (esposizione 1.08) e ombre morbide senza acne (`normalBias: 0.45`).
 - **Ponte Acquedotto, stabilità mezzi, rumore motori e boost Shift (blocco 4.2, piano approvato dal committente il 15/10/2026)**:

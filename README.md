@@ -15,7 +15,7 @@ In mongolfiera si decolla da Botromagno per un giro di sette minuti sopra la nec
 Acquedotto e il centro storico, con la vista esterna o dalla cesta.
 Puoi fermarti quando vuoi: dal menu di pausa cambi mezzo oppure tocchi un luogo sulla mappa e
 ti teletrasporti lì.
-La geometria è tutta procedurale, senza modelli né texture: la pagina `index.html`, il codice in moduli JavaScript
+La geometria è tutta procedurale, senza modelli né texture (la materia delle superfici, rilievo e ruvidezza, è un atlante generato dal codice): la pagina `index.html`, il codice in moduli JavaScript
 (`src/`) e i dati geografici in file JSON (`dati/`), pubblicati così come sono, senza nessuna compilazione.
 
 ## Come si apre
@@ -147,7 +147,8 @@ diventate moduli ES in `src/` (ogni modulo dice in testa da quale sezione viene)
 | 11b | `audio/radio.js` | sei brani ambient generati con Web Audio, senza file audio |
 | 11c–11d | `audio/bosco.js`, `audio/bruciatore.js`, `audio/passi.js` | suoni del bosco (dal blocco 4.6 grilli, cicale, gufo comune, civetta e cinghiale) e soffio del bruciatore della mongolfiera, generati con Web Audio |
 | 11e | `audio/motori.js` | un motore per mezzo in un AudioWorklet: scoppi per cilindro con l'ordine di scoppio, tubi di scarico, silenziatore, aspirazione, turbo, cambio con le marce; nessun file audio |
-| 12–13 | `scena.js`, `main.js` | cielo al tramonto, luci, ombre agganciate ai texel, qualità adattiva, ciclo principale |
+| 12–13 | `scena.js`, `main.js` | cielo al tramonto, luci d'ombra neutre e mappa d'ambiente fredda, nebbia direzionale, ombre agganciate ai texel, qualità adattiva, ciclo principale |
+| 12b | `materia.js` | atlante procedurale di rilievo e ruvidezza (tufo, intonaco, pietra, asfalto, coppi, roccia) letto dagli shader nelle coordinate del mondo, senza UV né triangoli in più |
 
 Il documento di progetto completo è in [`docs/DESIGN.md`](docs/DESIGN.md); cosa resta da fare
 è in [`docs/DA_FARE.md`](docs/DA_FARE.md).

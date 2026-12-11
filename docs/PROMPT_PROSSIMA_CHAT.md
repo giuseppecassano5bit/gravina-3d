@@ -3,16 +3,23 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti e «Landmark .glb»), docs/PIANO_FASE3.md e le prime
 righe di docs/DA_FARE.md.
 
-Stato: fase 3, preliminari e blocchi A (PR #45) e B (PR #46) uniti su main. Blocco C (facciate a pacchetto, pilota Via
-Matteotti) nella PR del branch `fase3-c-facciate`: se non è ancora unita, chiedimi il via libera prima di partire.
+Stato: fase 3, preliminari e blocchi A (PR #45), B (PR #46) e C (PR #47) uniti su main. Blocco D (materia procedurale) nella PR del
+branch `fase3-d-materia`: se non è ancora unita, chiedimi il via libera prima di partire. Il blocco D ha cambiato luce d'ombra
+(emisferica e PMREM), nebbia direzionale e aggiunto `src/materia.js` (atlante procedurale letto dagli shader): vedi
+`docs/DESIGN.md` sezione 8b e i valori in `docs/VINCOLI.md`.
 
-Ora il blocco D, sul branch nuovo `fase3-d-materia` da main: materia procedurale (normal/roughness su canvas, PMREM e
-nebbia), **senza triangoli né draw call in più**; tutto generato dal codice, niente file di texture. Prima di toccare il codice
-proponimi il piano a passi e aspetta il mio ok. Alla fine: confronto prima/dopo con `snap`, `prestazioni` (PC e telefono),
-`simula`, `interazioni` e `pages`.
-
-Da sapere: le facce in ombra (verso nord) virano al bruno perché prendono solo la luce emisferica calda; nel blocco C si è
-aggiunto il campo `chiaro` ai prospetti come rimedio locale: con la luce del blocco D valuta se serve ancora.
+Ora il blocco E, sul branch nuovo `fase3-e-landmark` da main: landmark `.glb` compressi con Draco, **solo modelli originali
+low-poly fatti in Blender** (niente estrazioni da Google Earth né modelli di terzi), 10–15 monumenti iconici. Prima di toccare il
+codice proponimi il piano a passi e aspetta il mio ok. Punti da decidere nel piano:
+- loader (`GLTFLoader` + `DRACOLoader` dal CDN di Three.js, import map e `?v=` dei file, decoder senza dipendenze npm) e
+  il pilota: un solo monumento esportato dal procedurale, solo come prova tecnica del loader;
+- quali landmark e in che ordine; ogni `.glb` sostituisce il pezzo procedurale e non lo supera in triangoli; il procedurale resta
+  finché il file non arriva o se non si carica;
+- come i `.glb` prendono luce, nebbia e materia (i materiali di Three.js, ma non lo shader dei riquadri): `vertexColorMaterial({ materia: true })`
+  è il punto di partenza per la grana di pietra;
+- peso dei file (budget 400 000 triangoli e 90 draw call su PC, 250 000 e 70 su telefono; le misure di base già li superano in
+  alcune viste, vedi `tools/test/shots/prestazioni-d-dopo.json`), prove `prestazioni`, `simula`, `interazioni` e `pages`, e
+  aggiornamento di `docs/VINCOLI.md` (l'eccezione è approvata, il blocco E è «non ancora fatto»).
 
 Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`.
 Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9, abbassare quella casa a ~8 m in `dati/edifici.json`.

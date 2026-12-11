@@ -1,3 +1,11 @@
+**Fase 3, blocco D: materia procedurale (11/12/2026, branch `fase3-d-materia`)**: luce d'ombra, nebbia direzionale e atlante
+(`src/materia.js`), dettagli in `docs/DESIGN.md` 8b. Resta:
+- **valori da regolare a occhio** (`forza`, `ombra`, `scala` per strato in `LEGGI`): tufo e roccia sono tenui di proposito;
+- coppi riconosciuti da colore e pendenza (falde rosse tra 0,45 e 0,985 di normale verso l'alto): un tetto piano rosso o una falda
+  non rossa non li prende; se serve un codice esplicito, un `aInfo` nuovo sulle falde, senza triangoli in più;
+- niente rilievo sugli alberi istanziati, sui mezzi e sull'acqua (apposta); le chiome verdi hanno solo un velo (×0,35);
+- la roccia della gravina ha banchi orizzontali sulla quota ma non segue i banchi veri del tufo (colori e strati sono nel terreno).
+
 **Fase 3, blocco C: facciate a pacchetto (11/12/2026, branch `fase3-c-facciate`)**: strumenti in `docs/PACCHETTI.md`; pilota sul
 palazzo di Via Matteotti 28–44 (e 300–338,7) con tetti piani. Resta:
 - casa beige accanto (e 338,7–341,2 e oltre): **senza riga, non verificata** (finestre generate); serve uno scatto guardando a sud;
