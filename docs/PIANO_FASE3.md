@@ -28,6 +28,8 @@ più corpi con la gronda alla stessa quota (297 corpi): è il lavoro del blocco 
   View in `pacchetto.json` sono facoltativi** (bastano screenshot con via/civico e data visibili; gli URL si usano per
   `raddrizza` solo se forniti, senza chiederli); `fronti --via`, un solo scatto per più fronti, altezze e tetti da Earth,
   `aggiungi-blocco`, via pilota.
+  **C1–C5 fatti** (branch `fase3-c-facciate`, passi in `docs/PACCHETTI.md`): C1 formato e controllo, C2 `fronti --via`,
+  C3 `pacchetto.mjs crea`/`raddrizza`, C4 `pacchetto.mjs edifici`, C5 `aggiungi-blocco`. Resta C6, la via pilota.
 - **D · Materia procedurale**: normal/roughness su canvas, PMREM e nebbia, senza triangoli né draw call in più.
 - **E · Landmark `.glb` Draco** (per ultimo): approvato di aggiornare `VINCOLI.md`; **solo modelli originali low-poly fatti in
   Blender** (niente estrazioni da Google Earth né modelli di terzi); il pilota esportato dal procedurale è solo la prova
