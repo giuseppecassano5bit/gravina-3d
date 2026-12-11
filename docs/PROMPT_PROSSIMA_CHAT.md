@@ -1,11 +1,22 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch fase3-a-edifici. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch main. Rispondi sempre in italiano.
 
 PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti), docs/PIANO_FASE3.md e le prime righe di docs/DA_FARE.md.
 
-Stato: fase 3, preliminari e blocco A fatti, branch pushato con la PR verso main. Da fare: se la PR non è ancora unita
-chiedimi se unirla, poi allinea main e controlla il sito. Poi blocco B su un branch nuovo da main: rapporto
-`ctr_puglia.py` per isolato (sola lettura) e zone scelte da me. Niente push automatici, non toccare i branch del 9 dicembre,
-non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit piccoli in italiano.
+Stato: fase 3, preliminari e blocco A su main (PR #45). `dati/edifici.json` + `tools/edificio.mjs` per le correzioni per
+edificio; `tools/test/rasoio.mjs` trova 55 file di 4 o più corpi con la gronda alla stessa quota (297 corpi). La CTR è
+usata solo nelle zone di `dati/ctr-zone.json` (68 sagome su 252 di `dati/ctr.json`).
+
+Ora il blocco B, sul branch nuovo `fase3-b-ctr` da main:
+- B1: aggiungi a `tools/ctr_puglia.py` l'opzione `--rapporto` (non esiste ancora), in sola lettura: per isolato le sagome
+  con gronda CTR, la differenza dall'altezza di oggi nel diorama e i valori anomali (sotto 3 m, sopra 20 m, edifici cambiati
+  dopo il 2006), incrociati se possibile con le file di `rasoio.mjs`. Gli zip CTR sono nei Download (454132_ctr.zip,
+  454143_ctr.zip). Fermati e mostrami il rapporto.
+- B2: allargo io la scelta delle zone; poi una zona per commit, con `snap`/`zenit` prima e dopo e `npm run simula` verde.
+- Promemoria: quando si attiva la zona di e 0.8 n -30.9, ricontrollare quella casa e abbassarla a ~8 m in
+  `dati/edifici.json` (CTR 10,9 m, Earth circa 8).
+
+Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/,
+.graphifyignore. Commit piccoli in italiano.
 
 ---
 

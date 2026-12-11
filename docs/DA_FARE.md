@@ -1,4 +1,4 @@
-**Fase 3, blocco A fatto sul branch `fase3-a-edifici` (11/12/2026), da unire su `main` con l'approvazione del committente**:
+**Fase 3, blocco A su `main` (11/12/2026, PR #45)**:
 correzioni per edificio in `dati/edifici.json` e `tools/edificio.mjs`, prova `tools/test/rasoio.mjs`, `.venv` rifatta (Python
 3.14). Piano e stato in `docs/PIANO_FASE3.md`; prossimo il blocco B (altezze CTR).
 
