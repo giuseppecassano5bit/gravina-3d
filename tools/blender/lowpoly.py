@@ -3,7 +3,7 @@ Pezzi low-poly per i landmark .glb (fase 3, blocco E): si lancia solo dentro Ble
 
 Le misure si scrivono come nel diorama (Three.js, `wallFrame`): x lungo il muro, y in alto, z verso l'esterno, metri,
 base del monumento a y = 0 (la quota del terreno la mette il diorama). `Modello` raccoglie facce con un colore ciascuna;
-`esporta` le porta in Blender (x, -z, y), gira le facce verso l'esterno, triangola, salva i colori per vertice (lineari,
+ogni pezzo gira le sue facce verso l'esterno; `esporta` le porta in Blender (x, -z, y), triangola, salva i colori per vertice (lineari,
 come THREE.Color) e scrive il .glb compresso con Draco. Superfici piatte: il diorama usa flatShading.
 
 Uso tipico (vedi quattro_fontane.py):
@@ -68,16 +68,31 @@ class Modello:
     def _poli(self, punti, colore, m):
         self.facce.append(([self.cornice @ m @ Vector(p) for p in punti], colore))
 
+    def _orienta(self, da):
+        """Gira verso l'esterno le facce di un pezzo convesso (o stellato attorno al suo centro), dalla faccia `da` in poi."""
+        pezzo = self.facce[da:]
+        punti = [p for f, _ in pezzo for p in f]
+        centro = sum(punti, Vector()) / len(punti)
+        for k, (f, c) in enumerate(pezzo):
+            n = Vector()
+            for a, b in zip(f, f[1:] + f[:1]):                  # normale di Newell
+                n += Vector(((a.y - b.y) * (a.z + b.z), (a.z - b.z) * (a.x + b.x), (a.x - b.x) * (a.y + b.y)))
+            if n.dot(sum(f, Vector()) / len(f) - centro) < 0:
+                self.facce[da + k] = (f[::-1], c)
+
     def box(self, w, h, d, colore, x=0.0, y=0.0, z=0.0, rz=0.0):
         """Parallelepipedo con la base alla quota y, centrato in (x, z), girato di rz attorno a z (come wallFrame.box)."""
+        da = len(self.facce)
         m = sposta(x, y + h / 2, z) @ rot_z(rz)
         a, b, c = w / 2, h / 2, d / 2
         P = [(-a, -b, -c), (a, -b, -c), (a, b, -c), (-a, b, -c), (-a, -b, c), (a, -b, c), (a, b, c), (-a, b, c)]
         for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 3, 7, 4)):
             self._poli([P[i] for i in f], colore, m)
+        self._orienta(da)
 
     def tornio(self, profilo, lati, colore, x=0.0, y=0.0, z=0.0):
         """Solido di rotazione attorno a y (come LatheGeometry): profilo [(raggio, quota)], raggio 0 alle punte."""
+        da = len(self.facce)
         m = sposta(x, y, z)
         anelli = []
         for r, q in profilo:
@@ -96,9 +111,11 @@ class Modello:
                     self._poli([A[k], A[k1], B[0]], colore, m)
                 else:
                     self._poli([A[k], A[k1], B[k1], B[k]], colore, m)
+        self._orienta(da)
 
     def estrudi(self, contorno, spessore, colore, x=0.0, y=0.0, z=0.0):
         """Contorno 2D convesso [(x, y)] estruso lungo z da 0 a `spessore` (come ExtrudeGeometry senza smusso)."""
+        da = len(self.facce)
         m = sposta(x, y, z)
         dietro = [(px, py, 0.0) for px, py in contorno]
         davanti = [(px, py, spessore) for px, py in contorno]
@@ -108,9 +125,11 @@ class Modello:
         for k in range(n):
             k1 = (k + 1) % n
             self._poli([dietro[k], dietro[k1], davanti[k1], davanti[k]], colore, m)
+        self._orienta(da)
 
     def icosaedro(self, r, colore, x=0.0, y=0.0, z=0.0):
         """Icosaedro di raggio r (come IcosahedronGeometry(r, 0)): 20 triangoli."""
+        da = len(self.facce)
         t = (1 + 5 ** 0.5) / 2
         V = [(-1, t, 0), (1, t, 0), (-1, -t, 0), (1, -t, 0), (0, -1, t), (0, 1, t), (0, -1, -t), (0, 1, -t),
              (t, 0, -1), (t, 0, 1), (-t, 0, -1), (-t, 0, 1)]
@@ -120,6 +139,7 @@ class Modello:
              (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
         for f in F:
             self._poli([V[i] for i in f], colore, sposta(x, y, z))
+        self._orienta(da)
 
 
 def quadratica(a, c, b, divisioni):
@@ -144,7 +164,6 @@ def esporta(modello, file_rel, massimo, nome='landmark'):
     idx = bm.faces.layers.int.new('colore')
     for i, f in enumerate(bm.faces):
         f[idx] = i
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)                # ogni pezzo chiuso: facce verso l'esterno
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     triangoli = len(bm.faces)
     me = bpy.data.meshes.new(nome)

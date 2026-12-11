@@ -60,7 +60,8 @@ if (scatti) {
       if (variante === 'glb') await p.waitForFunction(() => window.gravina.Landmark.stato[Object.keys(window.gravina.Landmark.REGISTRO)[0]] !== 'attesa', null, { timeout: 60000 });
       if (giorno) await luceGiorno(p);
       for (const v of viste) {
-        await inquadra(p, { pos: v.pos, guarda: [e, n, y + 2.2], fov: 50 });
+        await inquadra(p, { e: v.pos[0], n: v.pos[1], y: v.pos[2], guarda: [e, n, y + 1.8], fov: 50 });
+        await p.waitForTimeout(400);
         const f = path.join(SHOTS, `landmark-${r.id}-${variante}-${v.nome}.png`);
         await p.screenshot({ path: f });
         (file[v.nome] ??= {})[variante] = f;
