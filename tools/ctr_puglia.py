@@ -16,6 +16,7 @@ Plane.centroid) e `unita` (CTR_UNITA). Legge le sagome da dati/geo.json e le zon
 Uso (solo libreria standard):
     python3 tools/ctr_puglia.py ~/Downloads/454132_ctr.zip ~/Downloads/454143_ctr.zip            # riepilogo
     python3 tools/ctr_puglia.py ~/Downloads/454132_ctr.zip ~/Downloads/454143_ctr.zip --scrivi   # aggiorna dati/ctr.json
+    python3 tools/ctr_puglia.py … --rapporto    # per isolato contro le altezze di oggi (serve tools/test); non cambia i dati
 """
 import io
 import json
@@ -422,10 +423,8 @@ def aggiorna_versioni(root):
 
 
 
-def main():
-    zips = [a for a in sys.argv[1:] if a.endswith('.zip')]
-    gronda, piede = ctr_points(zips)
-    rows = []
+def altezze_ctr(gronda, piede):
+    """Per ogni sagoma del centro storico: (riga di `altezze` o None, anello). Con None la CTR non dà un'altezza usabile."""
     for kind, h, rings in geo_buildings():
         outer = rings[0]
         ce, cn = centroid(outer)
@@ -436,12 +435,128 @@ def main():
         g = sorted(z for x, y, z in gronda if bb[0] < x < bb[1] and bb[2] < y < bb[3] and inside(outer, x, y))
         f = [z for x, y, z in piede if bb[0] < x < bb[1] and bb[2] < y < bb[3] and (inside(outer, x, y) or edge_dist(outer, x, y) < 1.5)]
         if not g or not f:
+            yield None, outer
             continue
         g75 = g[len(g) // 2]                                   # mediana: le altane e i torrini non contano
         alto = round(g75 - max(f), 1)
-        if alto < 2.5:
+        yield ((round(ce, 1), round(cn, 1), alto, round(g75 - QUOTA0, 1)) if alto >= 2.5 else None), outer
+
+
+# ── rapporto per isolato (fase 3, B1): sola lettura ──────────────────────────────────────────────────────
+def isolati(anelli):
+    """Gruppi di sagome che si toccano (un vertice a meno di 0,6 m dal contorno dell'altra): il numero del gruppo di ognuna."""
+    capo = list(range(len(anelli)))
+
+    def radice(i):
+        while capo[i] != i:
+            capo[i] = capo[capo[i]]
+            i = capo[i]
+        return i
+
+    bb = [(min(x for x, _ in p), max(x for x, _ in p), min(y for _, y in p), max(y for _, y in p)) for p in anelli]
+    for i, a in enumerate(anelli):
+        for j in range(i + 1, len(anelli)):
+            A, B = bb[i], bb[j]
+            if A[0] > B[1] + .6 or B[0] > A[1] + .6 or A[2] > B[3] + .6 or B[2] > A[3] + .6:
+                continue
+            b = anelli[j]
+            if any(edge_dist(b, x, y) < .6 for x, y in a) or any(edge_dist(a, x, y) < .6 for x, y in b):
+                capo[radice(i)] = radice(j)
+    return [radice(i) for i in range(len(anelli))]
+
+
+def rapporto(gronda, piede):
+    """Scrive tools/test/shots/rapporto-ctr.md (fuori da git): non tocca dati/."""
+    import collections
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / 'altezze.json'
+        print('misuro il diorama (due aperture in Chromium)…', file=sys.stderr)
+        subprocess.run(['node', 'altezze.mjs', str(out)], cwd=ROOT / 'tools' / 'test', check=True)
+        d = json.loads(out.read_text())
+    coppie = list(altezze_ctr(gronda, piede))
+    anelli = [o for _, o in coppie]
+    oggi = {(round(s['e'], 1), round(s['n'], 1)): s for s in d['oggi']['sagome']}
+    con = {s['i']: s['alto'] for s in d['ctr']['sagome']}
+    zone = json.loads(ZONE_JSON.read_text(encoding='utf-8'))['zone']
+    misurati = json.loads((DATI / 'edifici.json').read_text(encoding='utf-8'))['edifici']
+    fronti = [p for p in json.loads((DATI / 'prospetti.json').read_text(encoding='utf-8'))['prospetti'] if p.get('alto') and not p.get('da')]
+    filo = collections.Counter(i for g in d['oggi']['filo']['gruppi'] for i in g['sagome'])
+    dopo = collections.Counter(i for g in d['ctr']['filo']['gruppi'] for i in g['sagome'])
+    sag = []
+    for (riga, p), iso in zip(coppie, isolati(anelli)):
+        c = centroid(p)
+        k = (round(c[0], 1), round(c[1], 1))
+        s = oggi.get(k)
+        if not s or s['chiesa']:
+            continue                                            # alle chiese il diorama non applica la CTR
+        # altezza vista davvero: un prospetto rilevato col suo punto di mezzo sul contorno
+        vista = [f['alto'] for f in fronti if edge_dist(p, (f['a'][0] + f['b'][0]) / 2, (f['a'][1] + f['b'][1]) / 2) < 1]
+        sag.append({'iso': iso, 'e': k[0], 'n': k[1], 'via': s['via'], 'oggi': s['alto'], 'ctr': riga[2] if riga else None,
+                    'dopo': con.get(s['i'], s['alto']), 'zona': any(z['zona'][0] < c[0] < z['zona'][2] and z['zona'][1] < c[1] < z['zona'][3] for z in zone),
+                    'vista': max(vista) if vista else None, 'filo': filo[s['i']], 'filo_dopo': dopo[s['i']],
+                    'fisso': any(math.hypot(c[0] - m['at'][0], c[1] - m['at'][1]) < m['r'] and ('gronda' in m or 'alto' in m) for m in misurati)})
+
+    def da_attivare(x):
+        return x['ctr'] is not None and not x['zona'] and not x['fisso']
+
+    def anomala(x):
+        return x['ctr'] is not None and (x['ctr'] < 3 or x['ctr'] > 20)
+
+    def contrasto(x):
+        return x['ctr'] is not None and x['vista'] is not None and abs(x['ctr'] - x['vista']) > 3
+
+    gruppi = collections.defaultdict(list)
+    for x in sag:
+        gruppi[x['iso']].append(x)
+    righe = []
+    for g in gruppi.values():
+        if not any(da_attivare(x) for x in g):
             continue
-        rows.append((round(ce, 1), round(cn, 1), alto, round(g75 - QUOTA0, 1)))
+        diff = [x['ctr'] - x['oggi'] for x in g if da_attivare(x)]
+        vie = [v for v, _ in collections.Counter(x['via'] for x in g if x['via']).most_common(2)]
+        righe.append({'e': sum(x['e'] for x in g) / len(g), 'n': sum(x['n'] for x in g) / len(g), 'vie': ' / '.join(vie) or '—',
+                      'box': [math.floor(min(x['e'] for x in g)) - 1, math.floor(min(x['n'] for x in g)) - 1,
+                              math.ceil(max(x['e'] for x in g)) + 1, math.ceil(max(x['n'] for x in g)) + 1],
+                      'sagome': len(g), 'fuori': len(diff), 'grandi': sum(abs(v) >= 2 for v in diff), 'media': sum(diff) / len(diff),
+                      'filo': sum(x['filo'] > 0 for x in g), 'filo_dopo': sum(x['filo_dopo'] > 0 for x in g),
+                      'anomali': sum(map(anomala, g)), 'contrasti': sum(map(contrasto, g))})
+    righe.sort(key=lambda r: (-r['grandi'], -r['filo'], -r['fuori']))
+    tab = ['| # | isolato (vie) | riquadro [e0, n0, e1, n1] | sagome | da attivare | diff ≥ 2 m | diff media | a filo oggi → CTR | anomali | contrasti |',
+           '|---|---|---|---|---|---|---|---|---|---|']
+    tab += [f"| {k} | {r['vie']} | {r['box']} | {r['sagome']} | {r['fuori']} | {r['grandi']} | {r['media']:+.1f} | "
+            f"{r['filo']} → {r['filo_dopo']} | {r['anomali'] or ''} | {r['contrasti'] or ''} |" for k, r in enumerate(righe, 1)]
+    att = [x for x in sag if da_attivare(x)]
+    fo, fc = d['oggi']['filo']['gruppi'], d['ctr']['filo']['gruppi']
+    tot = [f"- {len(sag)} case (senza le chiese), {sum(x['ctr'] is not None for x in sag)} con altezza CTR, {len(att)} da attivare (fuori zona e senza altezza misurata a mano).",
+           f"- Fra quelle da attivare: {sum(x['ctr'] - x['oggi'] <= -2 for x in att)} si abbassano di 2 m o più, {sum(x['ctr'] - x['oggi'] >= 2 for x in att)} si alzano di 2 m o più, {sum(abs(x['ctr'] - x['oggi']) < 2 for x in att)} cambiano di meno.",
+           f"- File a filo: oggi {len(fo)} ({sum(g['n'] for g in fo)} corpi); con la CTR su tutto il centro, senza dividere le sagome, {len(fc)} ({sum(g['n'] for g in fc)} corpi)."]
+
+    def punto(x):
+        return f"e {x['e']}, n {x['n']} ({x['via'] or '—'})"
+
+    anom = ['', '## Valori anomali', '', '### CTR sotto 3 m o sopra 20 m', '']
+    anom += [f"- {punto(x)}: CTR {x['ctr']} m, oggi {x['oggi']:.1f} m{' · in zona' if x['zona'] else ''}" for x in sag if anomala(x)]
+    anom += ['', '### CTR contro facciata rilevata (oltre 3 m): lavori dopo il 2006, o dato da controllare', '']
+    anom += [f"- {punto(x)}: CTR {x['ctr']} m, facciata {x['vista']} m{' · in zona, la CTR è già in uso' if x['zona'] else ''}" for x in sag if contrasto(x)]
+    senza = [x for x in sag if x['ctr'] is None]
+    anom += ['', f'### Senza altezza CTR: {len(senza)} sagome', '',
+             'Nessun punto di gronda o al piede, o meno di 2,5 m: la CTR non permette di dire se sono edifici nuovi o non misurati.', '']
+    anom += [f"- {punto(x)}: oggi {x['oggi']:.1f} m" for x in senza]
+    md = ROOT / 'tools' / 'test' / 'shots' / 'rapporto-ctr.md'
+    md.write_text('\n'.join(['# Rapporto CTR per isolato (fase 3, B1)', ''] + tot + [''] + tab + anom) + '\n', encoding='utf-8')
+    print('\n'.join(tot + [''] + tab[:22] + anom[:60]))
+    print(f'\n{len(righe)} isolati; rapporto intero in {md.relative_to(ROOT)}')
+
+
+def main():
+    zips = [a for a in sys.argv[1:] if a.endswith('.zip')]
+    gronda, piede = ctr_points(zips)
+    if '--rapporto' in sys.argv:
+        rapporto(gronda, piede)
+        return
+    rows = [r for r, _ in altezze_ctr(gronda, piede) if r]
     print(f'{len(gronda)} punti di gronda, {len(piede)} al piede; {len(rows)} sagome del centro storico con l\'altezza CTR')
     urows = unita(zips, gronda, piede)
     print(f'{len(urows)} sagome divise nelle case della CTR ({sum(len(u) for _, _, u, _ in urows)} case)')

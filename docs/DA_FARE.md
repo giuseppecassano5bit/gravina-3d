@@ -1,6 +1,17 @@
+**Fase 3, blocco B: altezze CTR di quattro isolati (11/12/2026, branch `fase3-b-ctr`)**: attive in `dati/ctr-zone.json` le
+zone fra Via Ingannamorte e Via Cassese, Via Marconi e Piazza Pellicciari, Viale Orsini e Via Borgo, Viale Orsini e Via
+Matteotti; tre correzioni in `dati/edifici.json`. Resta:
+- **da ricontrollare a vista** (Earth 3D / Street View). Case fuori isolato pescate dai rettangoli: e 166.6 n -100.6
+  (7,2 → 12,9 m), e 173.4 n -84.5 (10,5 → 12,6), e 192.9 n -78.8 (7,2 → 14,2, la più evidente), e 205.7 n -77.6 (7,2 → 9,7).
+  Nell'isolato fra Viale Orsini e Via Matteotti: e 318.7 n -54.5 (7,2 → 16,2, ma una delle sue facciate, la casa gialla, è 11 m);
+- **città moderna e P.I.P. senza CTR (rimandato a dopo la fase 3)**: i fogli 454132 e 454143 coprono e -3336…3752,
+  n -2037…729; a nord restano fuori 591 edifici della città moderna e 131 del P.I.P. Servirebbero i fogli probabili
+  **454131** e **454144** (codici dedotti dalla numerazione, da verificare su `sit.puglia.it`) e codice nuovo, perché
+  `GEO.city` oggi non usa la CTR. Il Bosco è in scala compressa: la CTR non serve.
+
 **Fase 3, blocco A su `main` (11/12/2026, PR #45)**:
 correzioni per edificio in `dati/edifici.json` e `tools/edificio.mjs`, prova `tools/test/rasoio.mjs`, `.venv` rifatta (Python
-3.14). Piano e stato in `docs/PIANO_FASE3.md`; prossimo il blocco B (altezze CTR).
+3.14). Piano e stato in `docs/PIANO_FASE3.md`.
 
 **Refactor v2, fase 1 chiusa sul branch `refactor/v2-moduli` (10/12/2026, da unire su `main` con l'approvazione del committente)**:
 il file unico è diventato `index.html` (solo la pagina) più 52 moduli ES in `src/` e 5 file di dati in `dati/`, senza build
