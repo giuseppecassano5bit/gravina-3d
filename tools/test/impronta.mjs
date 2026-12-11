@@ -19,6 +19,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { open, report, SHOTS } from './common.mjs';
 
+// Fase 4, blocco 4: questa prova rilegge le geometrie dei riquadri e delle celle, che il diorama libera dopo l'invio alla
+// scheda video: con `&copie` le tiene.
+process.env.GRAVINA_PARAMETRI = `${process.env.GRAVINA_PARAMETRI ?? ''}&copie`;
 const label = process.argv[2] ?? 'misura';
 const ref = process.argv.includes('--con') ? process.argv[process.argv.indexOf('--con') + 1] : 'base';
 

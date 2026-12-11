@@ -62,10 +62,15 @@ for (let k = 0; k < 20; k++) {
 check('in pausa le etichette sono cliccabili', !!label, label?.name);
 if (label) {
   await page.mouse.click(label.x, label.y);
-  await page.waitForTimeout(900);
-  await advance(1);
-  s = await state();
-  check('il clic su un’etichetta teletrasporta e si riparte', s.phase === 'drive' && s.speed > 0, s.street);
+  // Fase 4, blocco 4: senza GPU (SwiftShader) un fotogramma dura 0,3–0,9 s, e dopo il teletrasporto i riquadri e le celle
+  // nuove vanno alla scheda: dopo 900 ms fissi il mezzo a volte non era ancora ripartito (0,0 m/s). Si aspetta fino a 5 s.
+  for (let k = 0; k < 10; k++) {
+    await page.waitForTimeout(500);
+    await advance(1);
+    s = await state();
+    if (s.phase === 'drive' && s.speed > 0) break;
+  }
+  check('il clic su un’etichetta teletrasporta e si riparte', s.phase === 'drive' && s.speed > 0, `${s.street} (${s.phase}, ${s.speed.toFixed(1)} m/s)`);
 }
 
 await page.keyboard.press('p');
@@ -456,7 +461,9 @@ check('completa l’anello nel giardino e risale sul mezzo su Via San Vito Vecch
 
 // Blocco N2b: dalla ringhiera della Cattedrale (belvedere OSM n3348673132) il ponte si vede. Prima del blocco una casa a
 // tre piani (in OSM un rudere) lo nascondeva a 16 m: tre raggi dall'occhio (1,6 m) all'impalcato, nessun ostacolo.
-const vistaPonte = await page.evaluate(() => {
+// Fase 4, blocco 4: il raggio rilegge le geometrie dei riquadri, che il diorama libera dopo l'invio alla scheda video;
+// questa sola verifica si fa su una seconda pagina con `&copie` (il resto della prova gira come un visitatore, senza copie).
+const vistaPonteFn = () => {
   const g = window.gravina, T = g.THREE, meshes = [];
   g.scene.traverse((o) => { if (o.isMesh && o.name.startsWith('riquadro')) meshes.push(o); });
   const deck = new T.Box3().setFromObject(g.scene.getObjectByName('ponte-acquedotto')).max.y - 0.3, eye = new T.Vector3(-26.9, g.Terrain.heightAt(-26.9, 19) + 1.6, -19);
@@ -466,7 +473,17 @@ const vistaPonte = await page.evaluate(() => {
     hits += new T.Raycaster(eye, dir.normalize(), 0.1, dist - 4).intersectObjects(meshes, false).length;
   }
   return { hits, deck: +deck.toFixed(1), tiles: meshes.length };
-});
+};
+const vistaPonte = await (async () => {
+  const prima = process.env.GRAVINA_PARAMETRI;
+  process.env.GRAVINA_PARAMETRI = `${prima ?? ''}&copie`;
+  const c = await open();
+  if (prima === undefined) delete process.env.GRAVINA_PARAMETRI; else process.env.GRAVINA_PARAMETRI = prima;
+  await c.page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 300000 });   // senza GPU la città completa può superare i 2 minuti
+  const r = await c.page.evaluate(vistaPonteFn);
+  await c.browser.close();
+  return r;
+})();
 check('dalla ringhiera della Cattedrale il ponte si vede (nessuna casa sulla linea d’occhio)', vistaPonte.tiles > 20 && vistaPonte.hits === 0, `${vistaPonte.hits} ostacoli, impalcato a ${vistaPonte.deck} m, ${vistaPonte.tiles} riquadri`);
 
 // Blocco N4b: le villette del triangolo Via Montale – Via Quasimodo – Via Bertocchi (tipo 13 della città) coi livelli da Street

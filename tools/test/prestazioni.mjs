@@ -1,7 +1,7 @@
 /**
  * Misure di prestazioni, da lanciare prima e dopo ogni modifica pesante (piano della fase 3.4,
  * sezione 3): peso dei file (pagina, codice, stile e dati, anche compressi), tempo di costruzione, memoria JavaScript, triangoli e draw
- * call della scena e di ogni fotogramma, fps. Usa la GPU vera del computer (Chromium headless).
+ * call della scena e di ogni fotogramma, fps. La memoria si legge dopo la pulizia (fase 4, blocco 4; dettaglio per voce: memoria.mjs). Usa la GPU vera del computer (Chromium headless).
  *
  * Profili: "pc" (1280×720 a 2×) e "telefono" (390×844 a 3×, touch: profilo leggero).
  * Viste: partenza (vetrina sul ponte), centro (inseguimento in Piazza Benedetto XIII),
@@ -119,11 +119,16 @@ async function measure(profile) {
     });
     views[name] = r;
   }
+  // Fase 4, blocco 4: la memoria si legge prima e dopo la pulizia (garbage collection via CDP). Prima del blocco 4 si leggeva
+  // solo senza pulizia: 345 MB sul PC erano 321 dopo; il numero confrontabile col tetto di 150 è quello dopo (`memoryMb`).
+  const memoryNoGc = await page.evaluate(() => Math.round((performance.memory?.usedJSHeapSize ?? 0) / 1048576));
+  await (await page.context().newCDPSession(page)).send('HeapProfiler.collectGarbage');
+  await page.waitForTimeout(300);
   const memory = await page.evaluate(() => Math.round((performance.memory?.usedJSHeapSize ?? 0) / 1048576));
   const longTasks = await page.evaluate(() => (window.__lunghi ?? []).map(([s, d]) => [Math.round(s), Math.round(d)]));
   const ok = report(logs);
   await browser.close();
-  return { profile, gpu: gpuName, openMs, build: Object.fromEntries(Object.entries(build).map(([k, v]) => [k, v === null ? null : Math.round(v)])), memoryMb: memory, scene, views, longTasks: longTasks.filter(([s]) => s > build.pronto).sort((a, b) => b[1] - a[1]).slice(0, 5), ok };
+  return { profile, gpu: gpuName, openMs, build: Object.fromEntries(Object.entries(build).map(([k, v]) => [k, v === null ? null : Math.round(v)])), memoryMb: memory, memoryNoGcMb: memoryNoGc, scene, views, longTasks: longTasks.filter(([s]) => s > build.pronto).sort((a, b) => b[1] - a[1]).slice(0, 5), ok };
 }
 
 const out = { label, date: new Date().toISOString(), file, profiles: [] };
@@ -132,7 +137,7 @@ for (const p of ['pc', 'telefono']) out.profiles.push(await measure(p));
 console.log(`\nPrestazioni · ${label} · ${file.file} file, ${file.kb} KB (${file.gzipKb} KB compressi): ${Object.entries(file.gruppi).map(([k, g]) => `${k} ${g.kb} KB (${g.gzipKb})`).join(', ')}`);
 for (const p of out.profiles) {
   console.log(`\n[${p.profile}] ${p.gpu}`);
-  console.log(`  pronto (Parti) ${p.build.pronto} ms dall'apertura (${p.build.pronto - p.build.inizio} ms di costruzione) · completo ${p.build.completo} ms · memoria JS ${p.memoryMb} MB · triangoli nella scena ${p.scene.total} (${p.scene.meshes} mesh)`);
+  console.log(`  pronto (Parti) ${p.build.pronto} ms dall'apertura (${p.build.pronto - p.build.inizio} ms di costruzione) · completo ${p.build.completo} ms · memoria JS ${p.memoryMb} MB dopo la pulizia (${p.memoryNoGcMb ?? '?'} senza) · triangoli nella scena ${p.scene.total} (${p.scene.meshes} mesh)`);
   console.log(`  strati: ${Object.entries(p.scene.layers).map(([k, v]) => `${k} ${Math.round(v / 1000)}k`).join(', ')}`);
   if (p.scene.tiles) console.log(`  nei riquadri: ${Object.entries(p.scene.tiles).map(([k, v]) => `${k} ${Math.round(v / 1000)}k`).join(', ')}`);
   for (const [v, r] of Object.entries(p.views)) console.log(`  ${v.padEnd(11)} ${String(r.fps).padStart(3)} fps (fotogramma peggiore ${r.peggiore} ms, CPU ${r.cpuMs} ms) · ${String(r.triangoli).padStart(7)} triangoli · ${r.draw} draw call`);

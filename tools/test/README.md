@@ -63,6 +63,22 @@ node skyline.mjs scatta dopo
 node skyline.mjs confronta prima dopo   # shots/skyline/diff-<vista>.png e la quota di pixel cambiati
 ```
 
+Dove sta la memoria (fase 4, blocco 4): `memoria.mjs` apre il diorama con la GPU vera, passa per le viste di `prestazioni` e,
+dopo la pulizia della memoria (garbage collection via CDP), divide la memoria JavaScript per voce: geometrie di riquadri (per
+attributo) e celle, con la copia ancora in memoria o «solo sulla scheda», altre mesh per strato, cache e dati per oggetto.
+`prestazioni.mjs` legge la memoria dopo la pulizia (il numero da confrontare col tetto di 150 MB) e anche senza.
+
+```bash
+node memoria.mjs dopo-4-4              # tabelle in console e shots/memoria-dopo-4-4.json
+node memoria.mjs prova --solo pc --subito   # un profilo, a città completa, senza le viste
+```
+
+Dal blocco 4 il diorama libera le copie in memoria delle geometrie di riquadri e celle dopo l'invio alla scheda video: le
+prove che le rileggono (`impronta`, `simula`, `difetti`, `fonti`, e in `interazioni` il solo raggio verso il ponte) aprono la
+pagina con `&copie`, che le tiene. Una prova nuova che legge `geometry.attributes.*.array` dei riquadri o delle celle deve fare
+lo stesso (`GRAVINA_PARAMETRI`). In `impronta` il contatore `scena.memoria.geometries` (geometrie sulla scheda) è cresciuto
+col blocco 4 da 74 a circa 1 050 (le celle mandate alla scheda appena chiuse): è atteso, il mondo è lo stesso.
+
 Difetti delle vie nei riquadri (blocco M1; lo strumento viene dal piano dei blocchi M): vie sotto
 il terreno, vie sospese (dove sotto il bordo non c'è né terreno né un'altra via, il disco di un
 incrocio o un muretto), dischi degli incroci sfasati, curve spezzate, vie decorative sovrapposte.
