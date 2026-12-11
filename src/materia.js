@@ -49,7 +49,7 @@ const STRATI = [
   { forza: 3.4, f: (u, v) => {
     const storto = v + (fbmT(u, v, 4, 3, 81) - 0.5) * 0.07, banco = Math.abs(((storto * 7) % 1 + 1) % 1 - 0.5) * 2;
     const crepa = 1 - Math.min(1, Math.abs(fbmT(u, v, 6, 4, 85) - 0.5) * 14);
-    return [fbmT(u, v, 9, 5, 83) * 0.8 + Math.min(1, banco * 3) * 0.3 - crepa * 0.3, 0.6];
+    return [fbmT(u, v, 9, 5, 83) * 0.9 + Math.min(1, banco * 3) * 0.12 - crepa * 0.12, 0.6];
   } },
 ];
 
@@ -111,8 +111,8 @@ const LEGGI = /* glsl */ `
     // metri per riquadro, rilievo e chiaroscuro di ogni strato
     float s = mStrato;
     float scala = s < 0.5 ? 2.2 : s < 1.5 ? 3.2 : s < 2.5 ? 2.0 : s < 3.5 ? 1.8 : s < 4.5 ? 1.7 : 8.0;
-    float forza = s < 0.5 ? 0.42 : s < 1.5 ? 0.24 : s < 2.5 ? 0.4 : s < 3.5 ? 0.28 : s < 4.5 ? 0.85 : 0.6;
-    float ombra = s < 0.5 ? 0.13 : s < 1.5 ? 0.06 : s < 2.5 ? 0.12 : s < 3.5 ? 0.12 : s < 4.5 ? 0.42 : 0.18;
+    float forza = s < 0.5 ? 0.3 : s < 1.5 ? 0.24 : s < 2.5 ? 0.34 : s < 3.5 ? 0.28 : s < 4.5 ? 0.85 : 0.3;
+    float ombra = s < 0.5 ? 0.09 : s < 1.5 ? 0.06 : s < 2.5 ? 0.1 : s < 3.5 ? 0.12 : s < 4.5 ? 0.42 : 0.1;
     vec3 T = abs(N.y) > 0.985 ? vec3(1.0, 0.0, 0.0) : normalize(cross(vec3(0.0, 1.0, 0.0), N));
     vec3 B = cross(N, T);
     // la roccia ha i banchi orizzontali: in verticale si legge la quota, non la distanza lungo il pendio
@@ -123,7 +123,8 @@ const LEGGI = /* glsl */ `
     mDelta = mat3(viewMatrix) * (normalize(N + T * n.x + B * n.y) - N);
     mRuvido = (m.b - 0.5) * 0.45 * mRilievo;
     diffuseColor.rgb *= 1.0 + (m.a - 0.5) * 2.0 * ombra * k;
-    mAlt *= vicino;
+    // i giunti in rilievo si spengono ad angoli radenti, dove la derivata a schermo salta e fa i puntini
+    mAlt *= vicino * smoothstep(0.35, 0.75, abs(dot(N, normalize(cameraPosition - vWPos))));
   }
 `;
 const NORMALE = /* glsl */ `
