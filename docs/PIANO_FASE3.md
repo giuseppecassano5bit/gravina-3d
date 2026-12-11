@@ -32,6 +32,9 @@ più corpi con la gronda alla stessa quota (297 corpi): è il lavoro del blocco 
   C3 `pacchetto.mjs crea`/`raddrizza`, C4 `pacchetto.mjs edifici`, C5 `aggiungi-blocco`. **C6 fatto**
   (11/12/2026): pilota Via Matteotti fra e 300 e 341 (lato sud), due righe nuove (palazzo 28–44, col campo `chiaro`), quattro tetti piani, `snap -- --via`.
 - **D · Materia procedurale**: normal/roughness su canvas, PMREM e nebbia, senza triangoli né draw call in più.
+  **Fatto** (11/12/2026, branch `fase3-d-materia`): D1 luce d'ombra e PMREM (`chiaro` si tiene), D2 nebbia direzionale, D3 `src/materia.js`
+  con l'atlante di sei strati e i giunti in rilievo, D4 grana sui monumenti, ritocco finale (tufo, roccia, giunti radenti). Triangoli
+  e draw call identici; dettagli in `docs/DESIGN.md`, sezione 8b.
 - **E · Landmark `.glb` Draco** (per ultimo): approvato di aggiornare `VINCOLI.md`; **solo modelli originali low-poly fatti in
   Blender** (niente estrazioni da Google Earth né modelli di terzi); il pilota esportato dal procedurale è solo la prova
   tecnica del loader. Il `.glb` sostituisce il procedurale e non lo supera in triangoli.

@@ -34,6 +34,7 @@ import { Burner, OspreyAudio } from './audio/bruciatore.js';
 import { Passi } from './audio/passi.js';
 import { EngineAudio } from './audio/motori.js';
 import { Quality, createScene, updateSunShadow } from './scena.js';
+import { initMateria } from './materia.js';
 import './mezzi/mongolfiera.js';
 import './mezzi/osprey.js';
 import './details/tutti.js';
@@ -64,6 +65,7 @@ async function main() {
   document.getElementById('app').append(renderer.domElement);
 
   const { scene, sun } = createScene(renderer, { shadowSize: mobile ? 1024 : 2048 });
+  initMateria(mobile);                   // fase 3, blocco D: l'atlante delle superfici
   VehicleFactory.setEnv(renderer);       // blocco M3: riflessi del tramonto solo sui mezzi
   const camera = new THREE.PerspectiveCamera(CONFIG.camera.fov, innerWidth / innerHeight, 0.5, CONFIG.city.far);
 

@@ -6,6 +6,7 @@ import { COVER, DATA, GEO, setteCamere } from './dati.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
 import { World } from './mondo.js';
+import { MATERIA, conMateria } from './materia.js';
 import { Buildings } from './edifici.js';
 import { Meninni } from './details/meninni.js';
 import { Scacchi } from './details/casino-scacchi.js';
@@ -81,6 +82,13 @@ function cityMaterial() {
     if (cityKind > 0.5) {
       vec3 c = diffuseColor.rgb;
       vec3 glow = vec3(0.0);
+      // materia (fase 3, blocco D): strato dell'atlante per tipo di superficie
+      mStrato = cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
+        : cityKind < 7.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 8.5 ? ${MATERIA.TUFO}.0 : cityKind < 9.5 ? ${MATERIA.PIETRA}.0
+        : cityKind < 10.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 11.5 ? ${MATERIA.PIETRA}.0 : cityKind < 12.5 ? ${MATERIA.ASFALTO}.0
+        : cityKind < 13.5 ? ${MATERIA.PIETRA}.0 : cityKind < 15.5 ? ${MATERIA.TUFO}.0 : ${MATERIA.INTONACO}.0;
+      if (cityKind > 13.5 && cityKind < 14.5) mRilievo = 0.0;                    // finestre e portoni: lisci
+      if (cityKind > 17.5 && cityKind < 19.5) mRilievo = 0.0;                    // ringhiere
       if (cityKind < 3.5) {
         // Vie: asfalto (o terra battuta), marciapiedi con il cordolo, linee bianche.
         float dash = step(90.0, vInfo.z), hw = vInfo.z - dash * 100.0, lat = abs(vInfo.y), along = vInfo.w;
@@ -116,6 +124,7 @@ function cityMaterial() {
             float lit = step(r, 0.1);
             vec3 w = lit > 0.5 ? ${v3('#f6c47e')} : r < 0.55 ? cityShutter(fract(r * 13.7)) : ${v3('#34343a')};
             c = mix(c, w, win * lod);
+            mRilievo = 1.0 - win * lod;
             c = mix(c, c * 1.1, slab * lod);
             glow = ${v3('#ff9d4a')} * 0.45 * win * lit * lod;
           }
@@ -145,6 +154,7 @@ function cityMaterial() {
           float joint = 1.0 - step(0.05, bx) * step(bx, 0.95) * step(0.07, by) * step(by, 0.93);
           vec3 block = stone * (0.88 + 0.14 * cityHash(vec2(floor(x / 0.95 + off) + wid * 13.0, row)));
           c = mix(stone * 0.9, mix(block, block * 0.72, joint), lod);
+          mAlt = -0.018 * joint * lod;
           if (h > plinth - 0.09) c = stone * 1.07;                               // cimasa dello zoccolo
         } else if (below < 0.26 + 0.1 * r) {
           c = stone * 1.1;                                                       // cornicione
@@ -167,6 +177,7 @@ function cityMaterial() {
           float joint = 1.0 - step(0.045, fv) * step(fv, 0.955) * step(0.035, fu) * step(fu, 0.965);
           vec3 st = ${v3('#d8cbaf')} * (0.88 + 0.15 * cityHash(vec2(col, row)));
           c = mix(${v3('#d2c5a8')}, mix(st, st * 0.72, joint), fade);
+          mAlt = -0.007 * joint * fade;
         } else if (cityKind < 10.5) {
           c = ${v3('#77726b')} * (0.94 + 0.08 * cityHash(floor(vWPos.xz * 0.5)));                 // asfalto
         } else if (cityKind < 11.5) {
@@ -174,6 +185,7 @@ function cityMaterial() {
           vec2 q = p / 0.22; q.x += 0.5 * mod(floor(q.y), 2.0);
           float d = length(fract(q) - 0.5), r = cityHash(floor(q));
           c = mix(${v3('#bdb197')}, mix(${v3('#9d917a')}, ${v3('#d4c9b0')} * (0.88 + 0.16 * r), 1.0 - smoothstep(0.34, 0.46, d)), fade);
+          mAlt = 0.022 * (1.0 - smoothstep(0.15, 0.48, d)) * fade;
         } else if (cityKind < 12.5) {
           c = ${v3('#b49a72')} * (0.93 + 0.09 * cityHash(floor(vWPos.xz * 0.7)));                 // terra battuta
         } else {
@@ -183,6 +195,7 @@ function cityMaterial() {
           float band = step(mod(k.x, 7.0), 0.5) + step(mod(k.y, 7.0), 0.5);
           vec3 st = mix(${v3('#e3d8bf')}, ${v3('#c2b398')}, min(band, 1.0)) * (0.92 + 0.1 * cityHash(k));
           c = mix(${v3('#dacfb5')}, mix(st, st * 0.78, joint), fade);
+          mAlt = -0.006 * joint * fade;
         }
         if (hw > 1.6 && cityKind < 10.5) {
           float k = floor(along / 70.0), a0 = k * 70.0 + 18.0 + 34.0 * cityHash(vec2(k, floor(hw * 10.0)));
@@ -246,6 +259,7 @@ function cityMaterial() {
           vec3 w = c;
           if (bands > 0.5 && lh < 0.16) w = wallc * 1.06;                        // fascia della soletta a ogni piano
           if (pluv > 0.5 && bay < 0.045) w = ${v3('#a6a39c')};                   // pluviale tra le unità
+          if (inW > 0.5) mRilievo = 1.0 - lod;
           if (gar > 0.5) {
             w = ${v3('#cfccc4')} * (1.0 - 0.1 * step(0.5, fract(h / 0.3)));          // portone sezionale del garage
           } else if (inW > 0.5) {
@@ -295,6 +309,7 @@ function cityMaterial() {
         float lod = 1.0 - smoothstep(0.2, 0.5, max(fwidth(u), fwidth(vWPos.y / bh)));
         vec3 block = c * (0.93 + 0.1 * cityHash(vec2(floor(u), row)));
         c = mix(c, mix(block, c * (0.85 - 0.17 * rus), joint), lod);
+        mAlt = -(0.015 + 0.03 * rus) * joint * lod;
       } else if (cityKind > 13.5) {
         // Finestre e porte del centro storico (blocco N1): cornice di pietra, davanzale, persiane o portone.
         float x = vInfo.y, y = vInfo.z, code = vInfo.w, seed = floor(code / 16.0) / 64.0;
@@ -339,9 +354,7 @@ function cityMaterial() {
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nattribute vec4 aInfo;\nvarying vec4 vInfo;\nvarying vec3 vWPos;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvInfo = aInfo;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', `#include <common>\n${helpers}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>\n${body}`);
+    conMateria(sh, { dichiara: helpers, colore: body });
   };
   mat.customProgramCacheKey = () => 'gravina-citta';
   return mat;

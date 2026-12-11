@@ -244,7 +244,7 @@ const Details = {
     this.placeLanterns(landmarks.filter((l) => l.card !== false));
     Buildings.clearWindows(this.keepOut);
 
-    const mesh = new THREE.Mesh(this.tb.build(), vertexColorMaterial({ roughness: 0.85 }));
+    const mesh = new THREE.Mesh(this.tb.build(), vertexColorMaterial({ roughness: 0.85, materia: true }));
     mesh.castShadow = mesh.receiveShadow = true;
     const group = new THREE.Group();
     group.name = 'dettagli';

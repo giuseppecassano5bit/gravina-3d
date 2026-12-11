@@ -854,6 +854,29 @@ edifici del centro storico ora usano il `CODEC` (a 0,1 m, senza perdite), da 90 
 
 ---
 
+### 8b. Materia procedurale (fase 3, blocco D, 11/12/2026)
+
+Tre cose, tutte generate dal codice e senza un triangolo né una draw call in più:
+
+1. **Luce d'ombra** (`scena.js`): le facce a nord prendevano solo la luce emisferica calda e la mappa d'ambiente del cielo al
+   tramonto, e viravano al bruno. Ora l'emisferica è `#c9d0e6`/`#7a6a58` (0.75) e la PMREM viene da un canvas dedicato, con un velo
+   azzurro-lavanda dalla parte opposta al sole e il suolo meno bruno; sole e sfondo non cambiano. Il campo `chiaro` dei
+   prospetti resta (senza, il palazzo bianco di Via Matteotti diventa grigio-rosato e scuro).
+2. **Nebbia direzionale**: i chunk `fog_*` di Three.js sono sostituiti prima della compilazione. Il colore sfuma da quello di
+   `scene.fog` (ambra, verso il sole) a un malva `#b999a6` dalla parte opposta; sotto i −6 m e a nord di n = −600 (la gravina, non il
+   Bosco) un velo fino al 28% con la distanza. Le distanze restano 420–1100 m, la foschia del Bosco è quella di prima.
+3. **Materia** (`src/materia.js`): un `DataArrayTexture` di sei strati (256 px, 128 sul telefono) con rilievo (RG), ruvidezza (B) e
+   chiaroscuro (A): tufo, intonaco, pietra, asfalto e terra, coppi, roccia. Gli shader lo leggono nelle coordinate del mondo sul
+   piano della faccia (tangente = orizzontale, bitangente = in su o lungo la falda; la roccia usa la quota per avere banchi
+   orizzontali), quindi niente UV. Lo strato dipende dal tipo di superficie (`cityKind`); le falde rosse e inclinate sono coppi, gli
+   altri pendii roccia. I giunti già disegnati (zoccolo, chianche, ciottoli, conci) danno una quota in metri da cui si ricava
+   il rilievo (bump dalle derivate a schermo). Il rilievo sfuma da 70 a 240 m dalla camera e si spegne ad angoli radenti.
+   `vertexColorMaterial({ materia: true })` dà ai monumenti non istanziati la stessa grana (ponte, muri, `Details`).
+   Prestazioni (Mac M4, due misure di base e due dopo): triangoli e draw call identici in tutte le viste, PC e telefono; «completo»
+   4,3/4,1 s prima e 4,7/4,1 s dopo sul PC, 4,1/4,0 s e 4,5/4,0 s sul telefono (una prima misura a 6,4 s era rumore); memoria JS
+   invariata. L'atlante si genera in `initMateria`, prima del primo fotogramma.
+   Valori da ritoccare, in testa a `LEGGI` di `materia.js`: `scala`, `forza` (rilievo) e `ombra` (chiaroscuro) per strato.
+
 ## 9. Stato e prossimi passi
 
 | Fase | Contenuto | Stato |
@@ -874,6 +897,7 @@ edifici del centro storico ora usano il `CODEC` (a 0,1 m, senza perdite), da 90 
 | 3.4 M3 | **Mezzi realistici e mongolfiera**, con il resto di M2 | ✅ (PR #18) |
 | 3.4 N1–N8 | **Centro storico vero, Fondovito, facciate, Meninni, villette, Capotenda, uliveti, Hortus, mezzi nuovi, luoghi cultura, cartolina e giro guidato** | ✅ (PR #19–#30) |
 | 4.1 | **Golden hour**: luci radenti calde, cielo crepuscolare murgiano, nebbia coordinata e ombre | ✅ (PR #31) |
+| 3-D | **Materia procedurale** (fase 3, blocco D): luce d'ombra neutra, nebbia direzionale, atlante di rilievo e ruvidezza generato dal codice | ⏳ PR aperta |
 | 4.6 | **Città e bosco**: piani delle vie principali da Street View, sponda ovest del ponte dalla foto da drone, suoni del bosco (grilli, cicale, gufo, civetta, cinghiale), corsa a piedi coi passi | ✅ (PR #36) |
 | 4.10 | **Cinema, teatri e scuole**: Mastrogiacomo e Centrone rifatti da foto e Street View (il Centrone al posto giusto), Teatro Vida in Via Giardini, Santomasi scuola media, nuova scuola Scacchi col cortile, tolto un campetto inventato | ⏳ (in attesa del sì) |
 | 4.2 | Licenza open source (`LICENSE`), note ODbL e Copernicus | ⏳ |
