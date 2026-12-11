@@ -1,3 +1,8 @@
+**Fase 4, blocco 3: rinviato al blocco 8 (11/12/2026, decisione del committente)**: con i dati di oggi dividere `geo.json` in
+riquadri non conviene (157 KB compressi, 63 di edifici della città; a 240 m 136 file da 331 B; tutta la città serve già
+all'avvio a `Raddrizza`, minimappa, `Tiles.init` e luoghi; avvio limitato dal processore). Misure e disegno per il blocco 8 in
+`docs/PIANO_FASE4.md` («Stato»). Prossimo: **blocco 4** (`fase4-4-scarico`, memoria), prima la misura di dove sta la memoria.
+
 **Fase 4, blocco 2: LOD del centro storico, grado C (11/12/2026, branch `fase4-2-lod-centro`)**: celle da 60 m
 (`src/celle.js`) con le parti vicine delle facciate rilevate (piene entro 150 m sul PC, 100 sul telefono; oltre il muro e le aperture
 dello shader) e i dettagli minori elencati (villette, arredo, gradini, recinzioni minori, torrini: spenti oltre 200 / 120 m).

@@ -1,7 +1,7 @@
 # Piano della fase 4 (approvato dal committente l'11/12/2026)
 
 Mappa a riquadri caricati a pezzi, DTM più fine, istanze e predisposizione all'espansione. Ordine: 1 → 2 → 3 → 4 (budget e
-memoria) → 5 → 6 (DTM) → 7 (istanze) → 8 (espansione). Un branch da `main` e una PR per ogni blocco, ognuno col via libera del
+memoria) → 5 → 6 (DTM) → 7 (istanze) → 8 (espansione); dall'11/12/2026 il 3 è rinviato dentro l'8 (vedi «Stato»). Un branch da `main` e una PR per ogni blocco, ognuno col via libera del
 committente; il piano sta nella PR del blocco 1. Commit piccoli in italiano, nessun push automatico.
 
 ## Punto di partenza (misure prima del blocco 1) (`tools/test/shots/prestazioni-e-dopo.json`, dopo il blocco E della fase 3)
@@ -22,7 +22,7 @@ committente; il piano sta nella PR del blocco 1. Commit piccoli in italiano, nes
 |---|---|---|---|---|---|
 | **1 · Misure di dettaglio** (sola lettura): triangoli per vista divisi per sorgente (terreno, vie, muri, tetti, aperture, prospetti, dettagli, alberi…) e per riquadro | `fase4-1-misure` (con questo piano) | `tools/test/prestazioni.mjs`, contatori di `src/riquadri.js` leggibili con `?debug` | nessuno | `impronta` identica, `prestazioni` | DESIGN 8, DA_FARE |
 | **2 · LOD del centro storico, grado C** (scelto dal committente sui numeri del blocco 1): (a) le facciate rilevate (`Details.prospetti`) escono dal riquadro di 240 m e vanno in **celle di circa 60 m**, piene entro 150 m sul PC e 100 m sul telefono, oltre un muro col suo colore e le aperture disegnate dallo shader (come le finestre della città); (b) i dettagli minori dei luoghi (ringhiere, arredo, giardini e balconi delle villette…) nelle stesse celle, spenti oltre 200 m sul PC e 120 m sul telefono; (c) versione lontana delle case del centro storico oltre 200 m (senza torrini, tetti semplici). **Cautela**: monumenti, chiese, cupole, campanili, Cattedrale e ponte **non** si spengono con i dettagli minori: la skyline da lontano resta intatta. Le facciate vicine non si toccano | `fase4-2-lod-centro` | `riquadri.js` (celle e distanze), `details/index.js` (prospetti), `details/*.js` dei dettagli minori, `edifici.js`, `config.js` | medio: da lontano facciate piatte e meno arredo, possibile «salto» di livello; da vicino identico | `fonti` e `prestazioni` prima/dopo (stime: PC centro/alta/mongolfiera ~440/~445/~320k; telefono centro/alta/pausa ~300/~260/~250k), `impronta` (viste vicine), `simula`, `interazioni`, `foto` alta e mongolfiera, scatti della skyline prima/dopo | DESIGN 8, VINCOLI (budget), DA_FARE |
-| **3 · Dati a riquadri**: i dati pesanti (edifici, uso del suolo, alberi) divisi in `dati/riquadri/i_j.json` e caricati quando servono; la rete delle vie resta intera (guida e giro usano tutto il grafo) | `fase4-3-dati-riquadri` | `tools/riquadri_dati.mjs` (nuovo), `dati.js`, `riquadri.js`, `tools/precarica.mjs`, `tools/test/pages.mjs` | medio: struttura, mondo identico | `impronta` identica, `pages`, `simula`, `interazioni`, `prestazioni` (avvio, peso) | DESIGN 1b e 8, CLAUDE.md |
+| **3 · Dati a riquadri** (**rinviato al blocco 8**, decisione del committente dell'11/12/2026: vedi «Stato»): i dati pesanti (edifici, uso del suolo, alberi) divisi in `dati/riquadri/i_j.json` e caricati quando servono; la rete delle vie resta intera (guida e giro usano tutto il grafo) | `fase4-3-dati-riquadri` | `tools/riquadri_dati.mjs` (nuovo), `dati.js`, `riquadri.js`, `tools/precarica.mjs`, `tools/test/pages.mjs` | medio: struttura, mondo identico | `impronta` identica, `pages`, `simula`, `interazioni`, `prestazioni` (avvio, peso) | DESIGN 1b e 8, CLAUDE.md |
 | **4 · Scarico dei riquadri lontani**: oltre un raggio la geometria si libera e si ricostruisce al ritorno (memoria) | `fase4-4-scarico` | `riquadri.js`, `main.js` | medio: scatti alla ricostruzione, da tenere nel budget di ms | `prestazioni` (memoria, compiti lunghi), `simula`, `interazioni` (teletrasporto) | DESIGN 8 |
 | **5 · DTM, analisi** (sola lettura): i `.asc` nelle coordinate del diorama, confronto con Copernicus e coi cigli a mano, immagini e differenze. **Prima: licenza confermata** sul SIT Puglia | `fase4-5-dtm-analisi` | `tools/dtm_puglia.py` (nuovo), immagini in `shots/` | nessuno | — | DESIGN 3 (bozza), README (fonte, licenza) |
 | **6 · DTM nel diorama**: guida al posto di Copernicus su centro storico e gravina; cigli, ponte, muraglioni e limitatore delle pendenze restano | `fase4-6-dtm` | `tools/genera_dati.py` → `dati/geo.json`, `terreno.js` | alto: il terreno cambia apposta (vie entro il 18%, testate del ponte, rupestri) | `simula` verde, `difetti`, `rasoio`, `interazioni`, `prestazioni`, scatti prima/dopo da approvare | DESIGN 3, VINCOLI, README e attribuzione visibile se la licenza la chiede |
@@ -42,6 +42,19 @@ Il blocco 5 è in sola lettura: può andare in parallelo appena la licenza è co
   shader, dettagli minori e torrini nelle celle, zone protette e controllo della skyline in `fonti.mjs`, scatti con
   `skyline.mjs`. PC centro/alta/mongolfiera 420/482/455k (stime 440/445/320k), telefono centro/alta/pausa 354/332/224k (stime
   300/260/250k); draw call al massimo 63 / 41. Numeri in `docs/DESIGN.md`, sezione 8.
-- **Prossimo: blocco 3** (`fase4-3-dati-riquadri`). Decisione del committente (11/12/2026): le facciate vicine non si toccano
-  ora; si prosegue coi blocchi 3, 4 e 7 e solo dopo si valuta se limare altro (per esempio le villette viste dall'alto) o
-  ritarare il budget.
+- **Blocco 3 rinviato al blocco 8** (decisione del committente, 11/12/2026, sulle misure di quel giorno). Con i dati di oggi
+  non conviene: `dati/geo.json` pesa 157 KB compressi, di cui 63 gli edifici della città moderna (`GEO.city`, 2 040 edifici);
+  il centro storico (`GEO.buildings`, 24 KB) si costruisce tutto alla partenza, l'uso del suolo (4 KB) serve a `Tiles.init`
+  ovunque, gli alberi non hanno dati (nascono dal codice e dall'uso del suolo). A 240 m sarebbero 136 file da 331 byte
+  compressi in media (a 480 m 47 file da 765 B, a 720 m 24 da 1,3 KB, il più grosso 12 KB): più intestazioni che dati. E
+  tutta la città serve subito: `Raddrizza` (`rete.js`, prima dei riquadri), la minimappa, `Tiles.init` (castello e
+  distribuzione nei riquadri), villette, Meninni, fiera, scuole e chiese della città, i monumenti della città in `main.js`.
+  L'avvio è limitato dal processore (PC: «pronto» 2,9 s, città completa 4,3 s), non dalla rete: il guadagno massimo sarebbe
+  circa 60 KB su 663 scaricati. Torna utile col blocco 8, quando i fogli CTR nuovi porteranno dati in zone proprie da
+  caricare a richiesta: pacchi di 3 × 3 riquadri con un indice (`dati/riquadri/indice.json`, impronta di ogni pacco) versionato
+  da `precarica.mjs`, numero d'ordine originale di ogni edificio (è il seme), riquadri costruiti solo a pacco arrivato,
+  `later` che aspetta i pacchi del suo rettangolo, teletrasporto che attende i pacchi entro 420 m, mongolfiera che chiede
+  quelli del giro appena scelta.
+- **Prossimo: blocco 4** (`fase4-4-scarico`), prima con la misura di dove sta la memoria. Decisione del committente
+  (11/12/2026): le facciate vicine non si toccano ora; si prosegue coi blocchi 4 e 7 (poi 5, 6, 8 col 3 dentro) e solo dopo
+  si valuta se limare altro (per esempio le villette viste dall'alto) o ritarare il budget.
