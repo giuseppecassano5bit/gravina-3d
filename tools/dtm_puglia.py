@@ -123,15 +123,16 @@ class DTM:
         self.fogli = fogli
 
     def at_utm(self, x, y):
-        """Quota nel punto UTM; dove i fogli si sovrappongono vince quello con più margine."""
+        """Quota nel punto UTM; dove i fogli si sovrappongono è la media pesata sulla distanza dal bordo (niente cucitura)."""
         x, y = np.asarray(x, float), np.asarray(y, float)
-        out = np.full(np.broadcast(x, y).shape, np.nan)
-        best = np.full(out.shape, -np.inf)
+        somma = np.zeros(np.broadcast(x, y).shape)
+        peso = np.zeros(somma.shape)
         for f in self.fogli:
-            v, m = f.at(x, y), f.margine(x, y)
-            usa = ~np.isnan(v) & (m > best)
-            out, best = np.where(usa, v, out), np.where(usa, m, best)
-        return out
+            v, m = f.at(x, y), np.maximum(f.margine(x, y), 0) + 1.0
+            ok = ~np.isnan(v)
+            somma += np.where(ok, v * m, 0)
+            peso += np.where(ok, m, 0)
+        return np.where(peso > 0, somma / np.where(peso > 0, peso, 1), np.nan)
 
 
 def leggi_fogli(percorsi):
@@ -577,6 +578,8 @@ def rapporto_punti(geo, mondo, dtm, cop, lotto):
     out('')
 
 
+GRIGLIA_E = np.arange(-420.0, 520.1, 10.0)        # il centro storico e la gravina, per la mappa delle differenze col diorama
+GRIGLIA_N = np.arange(-450.0, 700.1, 10.0)
 PROFILI = [('Ponte Acquedotto', 297.0), ('Sotto la Cattedrale e il belvedere', 5.0), ('Muraglioni del Fondovico', -190.0), ('Piaggio', 120.0)]
 PROFILO_E = np.arange(-320.0, 160.1, 2.0)
 
@@ -634,6 +637,8 @@ def cmd_cigli(args):
     cg = Cigli(geo, mondo, dtm, cop, lotto)
     pr = Profili(geo, mondo, dtm, cop, lotto)
     lotto.aggiungi('punti', [e for _, e, _ in punti_sensibili(geo)], [n for _, _, n in punti_sensibili(geo)])
+    gE, gN = np.meshgrid(GRIGLIA_E, GRIGLIA_N)
+    lotto.aggiungi('griglia', gE, gN)
     lotto.esegui(args.rifai)
     cg.calcola(lotto, mondo.quota0)
     pr.calcola(lotto, geo)
@@ -643,11 +648,235 @@ def cmd_cigli(args):
     pr.rapporto()
     return cg, pr, lotto
 
+# ── Immagini (numpy + Pillow) ─────────────────────────────────────────────────────────────────────
+
+class Vista:
+    """Finestra sul diorama: est/nord → pixel (nord in alto), `ppm` pixel per metro."""
+
+    def __init__(self, e0, e1, n0, n1, ppm):
+        self.e0, self.e1, self.n0, self.n1, self.ppm = e0, e1, n0, n1, ppm
+        self.w, self.h = int(round((e1 - e0) * ppm)), int(round((n1 - n0) * ppm))
+
+    def px(self, e, n):
+        return (np.asarray(e) - self.e0) * self.ppm, (self.n1 - np.asarray(n)) * self.ppm
+
+    def griglia(self):
+        ge = self.e0 + (np.arange(self.w) + 0.5) / self.ppm
+        gn = self.n1 - (np.arange(self.h) + 0.5) / self.ppm
+        return np.meshgrid(ge, gn)
+
+
+FONT_TTF = ['/System/Library/Fonts/Supplemental/Arial.ttf', '/Library/Fonts/Arial Unicode.ttf',
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']
+
+
+def font(dim=14):
+    from PIL import ImageFont
+    for f in FONT_TTF:
+        if Path(f).is_file():
+            return ImageFont.truetype(f, dim)
+    return ImageFont.load_default(size=dim)
+
+
+TINTE = [(-65, (28, 52, 66)), (-45, (52, 94, 92)), (-25, (118, 150, 110)), (-8, (205, 196, 148)), (8, (240, 228, 200)), (30, (250, 244, 232))]
+
+
+def tinta(z):
+    zz = np.clip(z, TINTE[0][0], TINTE[-1][0])
+    xs = [t[0] for t in TINTE]
+    return np.stack([np.interp(zz, xs, [t[1][c] for t in TINTE]) for c in range(3)], axis=-1)
+
+
+def ombreggiatura(z, passo):
+    gy, gx = np.gradient(z, passo)
+    az, alt = math.radians(315), math.radians(42)
+    pend = np.arctan(1.8 * np.hypot(gx, gy))
+    asp = np.arctan2(-gx, gy)
+    return np.clip(math.sin(alt) * np.cos(pend) + math.cos(alt) * np.sin(pend) * np.cos(az - asp), 0, 1)
+
+
+def divergente(d, lim):
+    t = np.clip(np.nan_to_num(d) / lim, -1, 1)
+    blu, bia, ros = np.array([40, 90, 200.]), np.array([250, 250, 250.]), np.array([205, 50, 40.])
+    rgb = np.where((t < 0)[..., None], bia + (blu - bia) * (-t)[..., None], bia + (ros - bia) * t[..., None])
+    rgb[np.isnan(d)] = (190, 190, 190)
+    return rgb
+
+
+def disegna_assi(draw, v, passo=100, colore=(255, 255, 255, 120)):
+    f = font(13)
+    for e in np.arange(math.ceil(v.e0 / passo) * passo, v.e1 + 1, passo):
+        x, _ = v.px(e, 0)
+        draw.line([(x, 0), (x, v.h)], fill=colore, width=1)
+        draw.text((x + 3, 3), f'e {e:+.0f}', fill=(0, 0, 0, 255), font=f)
+    for n in np.arange(math.ceil(v.n0 / passo) * passo, v.n1 + 1, passo):
+        _, y = v.px(0, n)
+        draw.line([(0, y), (v.w, y)], fill=colore, width=1)
+        draw.text((3, y + 2), f'n {n:+.0f}', fill=(0, 0, 0, 255), font=f)
+
+
+def disegna_linee(draw, v, geo, larghezza=2, ponte=True):
+    def linea(flat, colore, w=larghezza):
+        p = np.array(flat, float).reshape(-1, 2)
+        x, y = v.px(p[:, 0], p[:, 1])
+        draw.line(list(zip(x.tolist(), y.tolist())), fill=colore, width=w)
+    linea(geo['rims']['east'], (255, 215, 0, 255))              # ciglio città: giallo
+    linea(geo['rims']['west'], (0, 215, 255, 255))              # ciglio Botromagno: azzurro
+    for c in geo['cliffs']:
+        linea(c, (230, 30, 30, 255))                            # falesie disegnate: rosso
+    linea(geo['river'], (40, 90, 255, 255))                     # torrente: blu
+    for w in geo['walls']:
+        linea(w, (230, 0, 230, 255), larghezza + 1)             # muraglioni: magenta
+    if ponte:
+        b = geo['bridges'][0]
+        linea(b, (255, 255, 255, 255), larghezza + 2)           # Ponte Acquedotto: bianco
+    x, y = v.px(0, 0)
+    draw.ellipse([x - 5, y - 5, x + 5, y + 5], outline=(0, 0, 0, 255), width=2)
+
+
+def legenda(draw, x, y, voci):
+    f = font(14)
+    h = 20 * len(voci) + 10
+    draw.rectangle([x, y, x + 330, y + h], fill=(255, 255, 255, 215))
+    for i, (col, txt) in enumerate(voci):
+        draw.line([(x + 8, y + 16 + i * 20), (x + 38, y + 16 + i * 20)], fill=col, width=4)
+        draw.text((x + 46, y + 8 + i * 20), txt, fill=(0, 0, 0, 255), font=f)
+
+
+VOCI_LINEE = [((255, 215, 0), 'ciglio disegnato, città (GEO.rims.east)'), ((0, 215, 255), 'ciglio disegnato, Botromagno (west)'),
+              ((230, 30, 30), 'falesie disegnate (GEO.cliffs)'), ((40, 90, 255), 'torrente (GEO.river)'),
+              ((230, 0, 230), 'muraglioni (GEO.walls)'), ((255, 255, 255), 'Ponte Acquedotto (GEO.bridges)')]
+
+
+def immagine_ombreggiata(geo, mondo, dtm, v, nome, titolo):
+    from PIL import Image, ImageDraw
+    ge, gn = v.griglia()
+    z = dtm_locale(mondo, dtm, ge, gn) - mondo.quota0
+    sh = ombreggiatura(np.nan_to_num(z, nan=-30), 1.0 / v.ppm)
+    rgb = tinta(np.nan_to_num(z, nan=-30)) * (0.45 + 0.55 * sh)[..., None]
+    rgb[np.isnan(z)] = (170, 170, 170)
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert('RGBA')
+    ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    disegna_assi(d, v, 100 if v.ppm < 3 else 50)
+    disegna_linee(d, v, geo, 2 if v.ppm < 3 else 3)
+    legenda(d, 10, v.h - 20 * len(VOCI_LINEE) - 52, VOCI_LINEE)
+    d.text((10, v.h - 28), titolo, fill=(0, 0, 0, 255), font=font(15))
+    im = Image.alpha_composite(im, ov).convert('RGB')
+    im.save(SHOTS / nome)
+    return SHOTS / nome
+
+
+def immagine_differenza(geo, e, n, delta, lim, nome, titolo, v):
+    """`delta` su una griglia regolare (E × N); la mappa è ingrandita a v.ppm."""
+    from PIL import Image, ImageDraw
+    im = Image.fromarray(divergente(delta, lim)[::-1].astype(np.uint8)).resize((v.w, v.h), Image.NEAREST).convert('RGBA')
+    ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    disegna_assi(d, v, 200 if v.ppm < 2 else 100, (0, 0, 0, 70))
+    disegna_linee(d, v, geo, 2)
+    barra_x, barra_y = 10, 10
+    for i in range(200):
+        c = divergente(np.array([(i / 199 * 2 - 1) * lim]), lim)[0]
+        d.line([(barra_x + i, barra_y), (barra_x + i, barra_y + 14)], fill=tuple(int(x) for x in c) + (255,))
+    f = font(13)
+    d.text((barra_x, barra_y + 16), f'−{lim:g} m', fill=(0, 0, 0, 255), font=f)
+    d.text((barra_x + 90, barra_y + 16), '0', fill=(0, 0, 0, 255), font=f)
+    d.text((barra_x + 165, barra_y + 16), f'+{lim:g} m', fill=(0, 0, 0, 255), font=f)
+    d.text((10, v.h - 28), titolo, fill=(0, 0, 0, 255), font=font(15))
+    Image.alpha_composite(im, ov).convert('RGB').save(SHOTS / nome)
+    return SHOTS / nome
+
+
+def immagine_profili(pr, geo, nome):
+    from PIL import Image, ImageDraw
+    W, H, M = 1300, 330, 60
+    im = Image.new('RGB', (W, H * len(pr.dati)), (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    f, fb = font(13), font(15)
+    e0, e1, z0, z1 = float(PROFILO_E[0]), float(PROFILO_E[-1]), -62.0, 16.0
+    X = lambda e: M + (e - e0) / (e1 - e0) * (W - M - 15)
+    for k, (nome_p, dd) in enumerate(pr.dati.items()):
+        Y = lambda z, k=k: k * H + 30 + (z1 - z) / (z1 - z0) * (H - 55)
+        d.text((M, k * H + 6), f'{nome_p} — nord {dd["n"]:+.0f}', fill=(0, 0, 0), font=fb)
+        for z in range(-60, 20, 20):
+            d.line([(M, Y(z)), (W - 15, Y(z))], fill=(225, 225, 225))
+            d.text((8, Y(z) - 7), f'{z:+d} m', fill=(90, 90, 90), font=f)
+        for e in range(-300, 160, 50):
+            d.line([(X(e), k * H + 30), (X(e), k * H + H - 25)], fill=(238, 238, 238))
+            d.text((X(e) - 14, k * H + H - 22), f'{e:+d}', fill=(90, 90, 90), font=f)
+        for lato, col in (('east', (230, 180, 0)), ('west', (0, 170, 210))):
+            for x in dd['rims'][lato]:
+                d.line([(X(x), k * H + 30), (X(x), k * H + H - 25)], fill=col, width=2)
+        for x in dd['torrente']:
+            d.line([(X(x), k * H + 30), (X(x), k * H + H - 25)], fill=(40, 90, 255), width=1)
+        for serie, col, w in (('cop', (235, 120, 20), 2), ('di', (30, 100, 220), 2), ('dtm', (0, 0, 0), 3)):
+            pts = [(X(e), Y(z)) for e, z in zip(dd['e'], dd[serie]) if not np.isnan(z)]
+            if len(pts) > 1:
+                d.line(pts, fill=col, width=w)
+        if k == 0:
+            for i, (col, t) in enumerate([((0, 0, 0), 'DTM Puglia'), ((30, 100, 220), 'diorama (oggi)'), ((235, 120, 20), 'Copernicus GLO-30'),
+                                          ((230, 180, 0), 'ciglio est disegnato'), ((0, 170, 210), 'ciglio ovest disegnato'), ((40, 90, 255), 'torrente')]):
+                d.line([(W - 250, H - 125 + i * 17), (W - 220, H - 125 + i * 17)], fill=col, width=3)
+                d.text((W - 212, H - 132 + i * 17), t, fill=(0, 0, 0), font=f)
+    im.save(SHOTS / nome)
+    return SHOTS / nome
+
+
+def cmd_immagini(args, bundle=None):
+    from PIL import Image  # noqa: F401  (se manca Pillow, l'errore arriva qui)
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    geo = carica_geo()
+    mondo = Mondo(geo)
+    dtm = leggi_fogli(args.zip)
+    cop = Copernicus(mondo)
+    cg, pr, lotto = bundle or cmd_cigli(args)
+    scritti = []
+    scritti.append(immagine_ombreggiata(geo, mondo, dtm, Vista(-420, 520, -450, 700, 1.4), 'dtm-ombreggiato.png',
+                                        'DTM Puglia (8 m) ombreggiato, quote da −65 (scuro) a +30 m; linee del diorama sopra, 1 px = 0,7 m'))
+    scritti.append(immagine_ombreggiata(geo, mondo, dtm, Vista(-170, 130, 230, 370, 4.0), 'dtm-ponte.png',
+                                        'Ponte Acquedotto: DTM ombreggiato (celle di 8 m = 32 px), linee del diorama sopra'))
+    scritti.append(immagine_ombreggiata(geo, mondo, dtm, Vista(-200, 100, -80, 90, 4.0), 'dtm-cattedrale.png',
+                                        'Cattedrale e belvedere: DTM ombreggiato (celle di 8 m = 32 px), linee del diorama sopra'))
+    scritti.append(immagine_ombreggiata(geo, mondo, dtm, Vista(-190, 40, -260, -130, 4.0), 'dtm-muraglioni.png',
+                                        'Muraglioni del Fondovico: DTM ombreggiato, linee del diorama sopra'))
+    cf = Confronto(mondo, dtm, cop, geo)
+    sel = (cf.E >= -840) & (cf.E <= 2760)
+    scritti.append(immagine_differenza(geo, cf.E, cf.N, cf.delta, 15, 'dtm-differenza-copernicus.png',
+                                       'Copernicus − DTM (m): rosso = il DSM è più alto (case, alberi, canyon smussato), blu = più basso; grigio = senza DTM',
+                                       Vista(cf.E[0] - 5, cf.E[-1] + 5, cf.N[0] - 5, cf.N[-1] + 5, 0.5)))
+    gE, gN = np.meshgrid(GRIGLIA_E, GRIGLIA_N)
+    z_dtm = dtm_locale(mondo, dtm, gE, gN) - mondo.quota0
+    z_di = lotto.y_di('griglia').reshape(gE.shape)
+    scritti.append(immagine_differenza(geo, GRIGLIA_E, GRIGLIA_N, z_di - z_dtm, 20, 'dtm-differenza-diorama.png',
+                                       'terreno disegnato oggi − DTM (m): rosso = il diorama è più alto del terreno vero, blu = più basso',
+                                       Vista(GRIGLIA_E[0] - 5, GRIGLIA_E[-1] + 5, GRIGLIA_N[0] - 5, GRIGLIA_N[-1] + 5, 1.4)))
+    scritti.append(immagine_profili(pr, geo, 'dtm-profili.png'))
+    out('\n## Immagini\n')
+    for p in scritti:
+        out(f'- `{p.relative_to(ROOT)}`')
+    return scritti
+
+
+def cmd_tutto(args):
+    out('# Analisi del DTM Puglia (blocco 5, sola lettura)\n')
+    out(f'Fogli: {", ".join(str(Path(z).name) for z in args.zip)} · generato da `tools/dtm_puglia.py tutto`.\n')
+    cmd_riepilogo(args)
+    out('')
+    cmd_confronto(args)
+    out('')
+    bundle = cmd_cigli(args)
+    cmd_immagini(args, bundle)
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    md = SHOTS / 'rapporto-dtm.md'
+    md.write_text('\n'.join(RIGHE) + '\n', encoding='utf-8')
+    print(f'\nrapporto scritto in {md.relative_to(ROOT)}', file=sys.stderr)
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto), ('cigli', cmd_cigli)):
+    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto), ('cigli', cmd_cigli), ('immagini', cmd_immagini), ('tutto', cmd_tutto)):
         p = sub.add_parser(nome)
         p.add_argument('--zip', nargs='+', default=ZIP_PREDEFINITI, help='zip (o .asc) del DTM; di norma i due fogli nei Download')
         p.add_argument('--rifai', action='store_true', help='rimisura il terreno del diorama invece di usare la cache in tools/.cache')
