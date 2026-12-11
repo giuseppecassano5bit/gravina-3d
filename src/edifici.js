@@ -1434,7 +1434,7 @@ const Buildings = {
         place(w, shutter);
       }
     }
-    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.9 }));
+    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.9, materia: true }));
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.name = 'archi';
     return mesh;

@@ -8,6 +8,7 @@ import { DirupoCattedrale, GOLA, Gola, PENDIO, Ravine, Relief, SpondaOvest, Terr
 import { Sottopassi } from './rete.js';
 import { Buildings } from './edifici.js';
 import { PAVING, SURF, Stadio, Tiles } from './riquadri.js';
+import { conMateria } from './materia.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6. COSTRUZIONE DEL MONDO
@@ -15,7 +16,19 @@ import { PAVING, SURF, Stadio, Tiles } from './riquadri.js';
  * ═══════════════════════════════════════════════════════════════════════ */
 
 /** Materiale standard flat-shaded con colori per vertice. */
-const vertexColorMaterial = (o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0, ...o });
+/** `materia`: grana leggera di pietra sui monumenti (fase 3, blocco D; solo per mesh non istanziate). */
+const vertexColorMaterial = ({ materia = false, ...o } = {}) => {
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0, ...o });
+  if (!materia) return mat;
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    conMateria(sh, { dichiara: 'varying vec3 vWPos;', colore: 'mRilievo = 0.7;' });
+  };
+  mat.customProgramCacheKey = () => 'gravina-pietra';
+  return mat;
+};
 
 /** Raccoglie triangoli con colore per faccia e li trasforma in una BufferGeometry. */
 class TriBuilder {
@@ -568,7 +581,7 @@ const World = {
     // Blocco 4.6: la tagliata, lo slargo, i muretti a secco e la torre (SpondaOvest)
     SpondaOvest.build(tb, network);
 
-    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.85 }));
+    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.85, materia: true }));
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.name = 'ponte-acquedotto';
     return mesh;
@@ -627,7 +640,7 @@ const World = {
         }
       }
     }
-    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial());
+    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ materia: true }));
     mesh.castShadow = mesh.receiveShadow = true;
     return mesh;
   },
