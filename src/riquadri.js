@@ -189,6 +189,8 @@ function cityMaterial() {
           float rr = length(vec2(along - a0, lat));
           if (rr < 0.34) c = mix(c, rr > 0.29 ? ${v3('#3b3835')} : ${v3('#5a5651')} * (0.9 + 0.2 * step(0.5, fract((along - a0) * 6.0))), fade);   // tombino
         }
+      } else if (cityKind > 19.5) {
+        glow = c * vInfo.y;   // prospetti con il campo chiaro: intonaco o pietra chiara che resta chiara anche in ombra
       } else if (cityKind > 17.5) {
         // Ringhiere delle villette (blocco N4b): sbarre ogni 11 cm col corrimano, vetro coi montanti, o muratura con la
         // copertina; tra le sbarre si vede il muro dietro, in ombra.
@@ -391,9 +393,9 @@ class TileBuilder {
     } else { this.tri(a, b, c, color, info, out); this.tri(a, c, d, color, info, out); }
   }
   /** Aggiunge una geometria di Three.js (anche indicizzata) con un colore unico. */
-  addGeometry(geo, color) {
+  addGeometry(geo, color, info = null) {
     const g = geo.index ? geo.toNonIndexed() : geo, P = g.attributes.position;
-    for (let i = 0; i < P.count; i += 3) this.tri([P.getX(i), P.getY(i), P.getZ(i)], [P.getX(i + 1), P.getY(i + 1), P.getZ(i + 1)], [P.getX(i + 2), P.getY(i + 2), P.getZ(i + 2)], color);
+    for (let i = 0; i < P.count; i += 3) this.tri([P.getX(i), P.getY(i), P.getZ(i)], [P.getX(i + 1), P.getY(i + 1), P.getZ(i + 1)], [P.getX(i + 2), P.getY(i + 2), P.getZ(i + 2)], color, info);
   }
   /** Accoda i triangoli di un altro raccoglitore (gli strati del centro storico preparati prima del riquadro). */
   append(o) {
