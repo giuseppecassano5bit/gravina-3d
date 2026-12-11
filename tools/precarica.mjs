@@ -1,4 +1,5 @@
-// Versioni dei dati e precaricamento (refactor v2, passo 7). Da rilanciare dopo ogni modifica a dati/*.json o agli import di src/.
+// Versioni dei dati e precaricamento (refactor v2, passo 7). Da rilanciare dopo ogni modifica a dati/*.json, a modelli/*.glb
+// o agli import di src/.
 //
 //   node tools/precarica.mjs              aggiorna src/dati.js e index.html
 //   node tools/precarica.mjs --controlla  non scrive: esce con 1 se qualcosa è da aggiornare
@@ -22,6 +23,8 @@ const ROOT_PREDEFINITA = path.resolve(path.dirname(fileURLToPath(import.meta.url
 const INIZIO = '<!-- @@PRECARICA-INIZIO@@ generato da tools/precarica.mjs: non modificare a mano -->';
 const FINE = '<!-- @@PRECARICA-FINE@@ -->';
 const URL_DATI = /'(dati\/[\w-]+\.json)(?:\?v=[0-9a-f]*)?'/g;
+// Blocco E: i modelli dei landmark (src/landmark.js, REGISTRO) portano anche loro `?v=`; non si precaricano (arrivano dopo).
+const URL_MODELLI = /'(modelli\/[\w-]+\.glb)(?:\?v=[0-9a-f]*)?'/g;
 
 /** Impronta breve del contenuto di un file. */
 const impronta = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 10);
@@ -42,7 +45,9 @@ function moduli(root) {
 
 /** Il contenuto che src/dati.js e index.html dovrebbero avere. */
 export function stato(root = ROOT_PREDEFINITA) {
-  const datiJs = path.join(root, 'src/dati.js'), html = path.join(root, 'index.html');
+  const datiJs = path.join(root, 'src/dati.js'), html = path.join(root, 'index.html'), landmarkJs = path.join(root, 'src/landmark.js');
+  const vecchioLandmark = fs.existsSync(landmarkJs) ? fs.readFileSync(landmarkJs, 'utf8') : null;
+  const nuovoLandmark = vecchioLandmark?.replace(URL_MODELLI, (_, f) => `'${f}?v=${impronta(path.join(root, f))}'`);
   const vecchioDati = fs.readFileSync(datiJs, 'utf8'), vecchioHtml = fs.readFileSync(html, 'utf8');
   const dati = [];
   const nuovoDati = vecchioDati.replace(URL_DATI, (_, f) => { const v = impronta(path.join(root, f)); dati.push(`${f}?v=${v}`); return `'${f}?v=${v}'`; });
@@ -67,8 +72,11 @@ export function stato(root = ROOT_PREDEFINITA) {
     nuovoHtml = nuovoHtml.replace(INIZIO, `${mappa[0]}${INIZIO}`);
   }
   return {
-    aggiornato: nuovoDati === vecchioDati && nuovoHtml === vecchioHtml,
-    scrivi() { fs.writeFileSync(datiJs, nuovoDati); fs.writeFileSync(html, nuovoHtml); },
+    aggiornato: nuovoDati === vecchioDati && nuovoHtml === vecchioHtml && nuovoLandmark === vecchioLandmark,
+    scrivi() {
+      fs.writeFileSync(datiJs, nuovoDati); fs.writeFileSync(html, nuovoHtml);
+      if (nuovoLandmark !== vecchioLandmark) fs.writeFileSync(landmarkJs, nuovoLandmark);
+    },
     dati, moduli: moduli(root),
   };
 }

@@ -1,3 +1,14 @@
+**Fase 3, blocco E: landmark `.glb` (11/12/2026, branch `fase3-e-landmark`)**: loader `src/landmark.js` col registro e pilota
+Quattro Fontane fatto da script in Blender senza interfaccia (`tools/blender/`, `npm run modelli` in `tools/test`); dettagli in
+`docs/DESIGN.md` 8c. Con questo blocco la **fase 3 è chiusa**. Resta:
+- **gli altri landmark** (10–15, da scegliere col committente: Cattedrale, Ponte Acquedotto, chiese maggiori…): uno script per
+  monumento, che usa `lowpoly.py`; il pilota copia il procedurale, i prossimi dovrebbero essere modelli più fedeli ma sempre
+  sotto i triangoli del procedurale (oggi molti monumenti sono fusi nei riquadri: vanno prima separati in una mesh loro come
+  `quattroFontane`, e ognuno costa una draw call quando è in vista);
+- `lowpoly.py` sa fare parallelepipedi, solidi di rotazione, estrusi convessi e icosaedri: archi, volte e cupole andranno aggiunti;
+- il pelo dell'acqua delle vasche nel procedurale è alla stessa quota del bordo e sfarfalla (nel .glb, per la quantizzazione,
+  no): da alzare di qualche centimetro quando si rifanno le vasche.
+
 **Fase 3, blocco D: materia procedurale (11/12/2026, branch `fase3-d-materia`)**: luce d'ombra, nebbia direzionale e atlante
 (`src/materia.js`), dettagli in `docs/DESIGN.md` 8b. Resta:
 - **valori da regolare a occhio** (`forza`, `ombra`, `scala` per strato in `LEGGI`): tufo e roccia sono tenui di proposito;
@@ -56,7 +67,7 @@ aspetta l'approvazione esplicita del committente.
 - **Fase 3: facciate e materia.**
   - aggiornare la skill `rileva-facciata` per lavorare **in blocco** da screenshot ampi (più fronti per scatto, una via per volta);
   - modelli `.glb` compressi con Draco **solo per i landmark principali** (10–15: Cattedrale, Ponte Acquedotto, chiese
-    maggiori…), il resto procedurale;
+    maggiori…), il resto procedurale: **loader e pilota fatti nel blocco E**, i modelli restano da fare;
   - resa materica procedurale (texture disegnate su canvas, PMREM, nebbia);
   - campi facoltativi nei JSON per correggere altezza e quota d'appoggio dei singoli edifici sui pendii (`offset_y` e
     correzioni locali), senza toccare la pipeline.

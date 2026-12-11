@@ -1,6 +1,6 @@
 # Piano della fase 3 (approvato dal committente l'11/12/2026)
 
-Ordine: C1–C2 (preliminari) → A → B → C → D → E. Un branch da `main` e una PR per ogni blocco, ognuno col via libera del
+Ordine: C1–C2 (preliminari) → A → B → C → D → E (tutti fatti all'11/12/2026). Un branch da `main` e una PR per ogni blocco, ognuno col via libera del
 committente. Commit piccoli, nessun push automatico.
 
 **Stato all'11/12/2026**: C1 e C2 chiuse. Il committente ha scelto le altezze CTR nuove (`ctr_puglia.py --scrivi`: e 5.5
@@ -38,3 +38,10 @@ più corpi con la gronda alla stessa quota (297 corpi): è il lavoro del blocco 
 - **E · Landmark `.glb` Draco** (per ultimo): approvato di aggiornare `VINCOLI.md`; **solo modelli originali low-poly fatti in
   Blender** (niente estrazioni da Google Earth né modelli di terzi); il pilota esportato dal procedurale è solo la prova
   tecnica del loader. Il `.glb` sostituisce il procedurale e non lo supera in triangoli.
+  **Fatto** (11/12/2026, branch `fase3-e-landmark`, taglio leggero scelto dal committente: solo loader e un pilota, i monumenti
+  procedurali restano tutti): E1 `tools/blender/lowpoly.py` e `quattro_fontane.py` (Blender 5.3 senza interfaccia, `npm run
+  modelli`), `modelli/quattro-fontane.glb` 5 KB, 584 triangoli contro 632; E2 Quattro Fontane in una mesh sua coi triangoli
+  contati; E3 `src/landmark.js` (GLTFLoader e DRACOLoader dal CDN, registro, `?v=` da `precarica.mjs`, `?senza-glb`); E4
+  sostituzione col procedurale tolto dalla scena e liberato (`dispose`); E5 prove: `landmark.mjs` (stessi 6 colori, scatti
+  affiancati), `prestazioni` (60 fps, al più +1 draw call), `simula`, `interazioni` 87/87, `pages` (controlla anche .glb e decoder).
+  **La fase 3 è chiusa**: gli altri 10–15 landmark si fanno quando il committente li sceglie, uno script per monumento.
