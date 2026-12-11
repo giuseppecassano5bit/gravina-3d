@@ -32,9 +32,10 @@ export const SITO = process.env.GRAVINA_ROOT ? path.resolve(ROOT, process.env.GR
  * Il percorso della pagina è GRAVINA_HTML, altrimenti index.html.
  */
 export async function vaiAlDiorama(page, proto = 'http') {
-  if (process.env.GRAVINA_URL) return page.goto(`${process.env.GRAVINA_URL.replace(/\/?$/, '/')}${process.env.GRAVINA_HTML ?? ''}?debug`);
+  const extra = process.env.GRAVINA_PARAMETRI ?? '';   // fase 4, blocco 1: parametri in più dopo ?debug (per esempio «&fonti»)
+  if (process.env.GRAVINA_URL) return page.goto(`${process.env.GRAVINA_URL.replace(/\/?$/, '/')}${process.env.GRAVINA_HTML ?? ''}?debug${extra}`);
   await page.route(`${proto}://local/**`, (r) => r.fulfill({ path: path.join(SITO, decodeURIComponent(new URL(r.request().url()).pathname)) }));
-  return page.goto(`${proto}://local/${process.env.GRAVINA_HTML ?? 'index.html'}?debug`);
+  return page.goto(`${proto}://local/${process.env.GRAVINA_HTML ?? 'index.html'}?debug${extra}`);
 }
 
 // Se dati/ o gli import sono cambiati senza tools/precarica.mjs, il diorama funziona ma su Pages i visitatori potrebbero avere

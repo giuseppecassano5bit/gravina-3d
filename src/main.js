@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { CONFIG } from './config.js';
 import { Emitter, Plane, clamp, damp, lerp, nextFrame, smoothstep } from './util.js';
 import { CITY_LANDMARKS, DATA, Dati, GEO, LANDMARKS, START } from './dati.js';
-import { GOLA, Gola, Guida, Ravine, Relief, RoadConformer, SpondaOvest, Terrain, districtAt } from './terreno.js';
+import { GOLA, Gola, Guida, Ravine, Relief, RoadConformer, ScalinataMarconi, SpondaOvest, Terrain, districtAt } from './terreno.js';
 import { Raddrizza, Sottopassi, TrackNetwork } from './rete.js';
 import { World } from './mondo.js';
 import { Balconi, Buildings } from './edifici.js';
@@ -36,6 +36,7 @@ import { Passi } from './audio/passi.js';
 import { EngineAudio } from './audio/motori.js';
 import { Quality, createScene, updateSunShadow } from './scena.js';
 import { initMateria } from './materia.js';
+import { Fonti } from './fonti.js';
 import './mezzi/mongolfiera.js';
 import './mezzi/osprey.js';
 import './details/tutti.js';
@@ -84,6 +85,10 @@ async function main() {
   const network = new TrackNetwork();
   const problems = network.validate();
   problems.forEach((p) => console.warn('[Rete stradale]', p));
+  // Fase 4, blocco 1: con ?debug&fonti ogni triangolo dei riquadri ricorda il metodo che l'ha disegnato (tools/test/fonti.mjs)
+  if (CONFIG.debug && new URLSearchParams(location.search).has('fonti')) {
+    Fonti.attiva({ Tiles, World, Buildings, Details, Scenery, Sottopassi, ScalinataMarconi, Meninni, Scacchi, Sportland, Villette, Capotenda });
+  }
   Tiles.init(network, { light: mobile });
   Terrain.conformer = new RoadConformer(World.conformerFeatures(network));
   network.conformerClearance = (e, n) => Terrain.conformer.clearance(e, n);

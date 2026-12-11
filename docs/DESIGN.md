@@ -843,6 +843,31 @@ disegnano solo nelle celle dentro l'inquadratura: PC al massimo 444 600 («alta�
 276 000 in centro, scacchi, alta e salsa. Le opzioni che restano cambiano quello che si vede e le sceglie il committente
 (`docs/DA_FARE.md`, blocco 4.11).
 
+**Da dove vengono i triangoli (fase 4, blocco 1, 11/12/2026).** `tools/test/fonti.mjs` apre il diorama con `?debug&fonti`:
+`src/fonti.js` avvolge i metodi di `Tiles`, `World`, `Buildings`, `Details`, `Scenery` e dei luoghi, e ogni triangolo dei
+riquadri ricorda il metodo che l'ha disegnato (`TileBuilder.runs`, `t.fonti`); senza `&fonti` nulla cambia (`impronta`
+identica). Nelle viste di `prestazioni` (in comune, `viste.mjs`), al fotogramma più pesante, conta i triangoli per fonte, per
+parte del riquadro (solo vicino, comune ai due livelli, solo lontano), per fascia di distanza e per riquadro; il totale coincide
+con quello del renderer. Risultato (migliaia di triangoli, PC / telefono):
+
+| Vista | Totale | Facciate rilevate (`Details.prospetti`) | Altri luoghi | Case del centro storico (di cui comuni) | Città moderna | Terreno e vie | Mesh fuori dai riquadri |
+|---|---|---|---|---|---|---|---|
+| centro | 580 / 517 | 199 / 199 | 92 / 77 | 108 (63) / 95 (60) | 47 / 40 | 74 / 59 | 55 / 45 |
+| alta | 691 / 503 | 199 / 184 | 96 / 69 | 125 (68) / 103 (66) | 92 / 43 | 96 / 62 | 56 / 36 |
+| mongolfiera | 632 / 203 | 185 / 4 | 94 / 20 | 113 (67) / 53 (42) | 72 / 41 | 94 / 42 | 36 / 35 |
+| pausa | 547 / 417 | 153 / 153 | 62 / 51 | 76 (37) / 63 (32) | 133 / 58 | 71 / 56 | 51 / 36 |
+
+- Il peso sono le **facciate rilevate**, tutte nella parte «solo da vicino» e quasi tutte oltre 100 m dalla camera (telefono,
+  «centro»: 35 / 96 / 67k nelle fasce 0–100 / 100–200 / 200–350 m; PC, «mongolfiera»: tutte oltre 350 m). Il riquadro 4,10 (il
+  cuore del centro) vale da solo 170 000 triangoli e resta al livello pieno da 67 a 491 m: con riquadri di 240 m e il cambio a
+  560 m (420 sul telefono) non passa quasi mai a quello lontano.
+- Le case del centro storico comuni ai due livelli (`pre.edifici`) pesano solo 25–68k per vista: l'ipotesi di partenza della
+  fase 4 era sbagliata.
+- Sul telefono, in «centro», i primi 200 m valgono già circa 240k: il tetto di 250 000 si raggiunge solo semplificando anche le
+  facciate vicine o accorciando l'orizzonte (decisione rimandata a dopo il blocco 2).
+- Corretto in `prestazioni.mjs`: sul PC la vista «partenza» ereditava la posizione di «accelerata» (604 000 triangoli invece di
+  circa 300 000); ora la pagina si riapre prima di misurarla.
+
 Nel blocco G il peso è sceso nonostante figurina, camera e radio: nodi, vie, vie decorative ed
 edifici del centro storico ora usano il `CODEC` (a 0,1 m, senza perdite), da 90 a 55 KB compressi.
 

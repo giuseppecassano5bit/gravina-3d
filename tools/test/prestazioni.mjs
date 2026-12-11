@@ -18,6 +18,7 @@ import fs from 'fs';
 import zlib from 'zlib';
 import path from 'path';
 import { open, report, SITO, SHOTS } from './common.mjs';
+import { VIEWS, mettiVista } from './viste.mjs';
 
 const label = process.argv[2] ?? 'misura';
 // Peso di ciò che scarica il visitatore (refactor v2, passo 7): la pagina, i moduli di src/, lo stile e i dati; «compresso» come
@@ -42,33 +43,6 @@ const file = { ...arrot(peso(Object.values(gruppi).flat())), gruppi: Object.from
 const init = () => {
   window.__lunghi = [];
   try { new PerformanceObserver((l) => window.__lunghi.push(...l.getEntries().map((e) => [e.startTime, e.duration]))).observe({ type: 'longtask', buffered: true }); } catch { /* non supportato */ }
-};
-
-const VIEWS = {
-  // Blocco E: acceleratore (Shift, solo su PC) subito dopo «Parti», mentre la città si costruisce, e dopo un teletrasporto.
-  accelerata: { boost: true },
-  partenza: null,
-  centro: { at: [40, -12], heading: [1, 0] },
-  scacchi: { at: [415, 0], heading: [1, 0] },
-  pausa: { at: [415, 0], heading: [1, 0], pause: true },
-  panoramica: { camera: [950, -750, 320], look: [350, 150, 0] },
-  alta: { camera: [-60, -120, 120], look: [400, 300, 0], above: true },   // quota sopra il suolo
-  teletrasporto: { goTo: 'stadio', boost: true },
-  // Blocco L: a piedi sui sentieri dell'area Quercus, nel bosco fitto (la vista più pesante del bosco).
-  'bosco a piedi': { foot: true },
-  // Blocco N4: camera di guida sullo sterrato del Casino di Meninni, verso il rudere, i pini, il muro di cinta e i corvi.
-  meninni: { at: [1437, -468], heading: [1, 0.1] },
-  // Blocco N4b: camera di guida su Via Ungaretti verso Piazza Digiesi, tra le villette (balconi, giardinetti, piazzette).
-  villette: { at: [688, -458], heading: [-0.35, 1] },
-  // Blocco N5: camera di guida su Via Madonna della Stella verso la goccia, con la vigna, la gola e la passerella di Capotenda.
-  capotenda: { at: [-705, 830], heading: [-0.69, 0.73] },
-  // Blocco N5b: camera di guida sulla SP201 verso Sportland (campi, reti, torri faro, uliveto di Meninni est) e su Contrada
-  // Salsa tra gli uliveti 3 e 4 (i più grandi), col Casino Scacchi e i terrazzamenti sullo sfondo.
-  sportland: { at: [1546, -655], heading: [0.62, -0.78] },
-  salsa: { at: [960, -865], heading: [0.81, -0.59] },
-  // Blocco M3: la mongolfiera nel punto più pesante del giro (2 250 m, sopra il ciglio ovest verso la città),
-  // vista esterna (cercato ogni 150 m con quattro angoli della camera). Resta l'ultima: dopo si è in volo.
-  mongolfiera: { balloon: 2250, spin: 4.71 },
 };
 
 async function measure(profile) {
@@ -112,38 +86,14 @@ async function measure(profile) {
   for (const [name, view] of Object.entries(VIEWS)) {
     if (profile === 'telefono' && name === 'accelerata') continue;              // sul telefono niente acceleratore
     const v = profile === 'telefono' && view?.boost ? { ...view, boost: false } : view;
-    await page.evaluate(async (v) => {
-      const g = window.gravina;
-      g.driver.boosting = false;
-      if (v?.goTo) { g.pause(); await new Promise((r) => setTimeout(r, 400)); await g.goTo(v.goTo); g.rig.mode = 'drive'; }
-      if (g.phase === 'pause') g.resume();
-      if (!v) return;
-      if (v.boost) { g.driver.boosting = true; g.rig.follow?.(); return; }
-      if (v.balloon) { g.useVehicle('balloon'); g.flight.place(v.balloon, true); g.rig.balloon(); g.rig.spin = v.spin; g.rig.pending = true; g.advance(0.5); return; }
-      if (v.foot) {
-        const d = g.driver, walks = g.network.edges.filter((e) => e.walk && e.dirt);
-        const node = walks.flatMap((w) => [w.a, w.b]).find((x) => x.edges.some((e) => !e.walk && !e.turn));
-        const car = node.edges.find((e) => !e.walk && !e.turn), dir = car.b === node ? 1 : -1;
-        d.place(car, dir, Math.max(0, car.length - 30)); d.start(); g.rig.mode = 'drive'; g.rig.snap(d);
-        for (let t = 0; t < 30 && !d.onFoot; t += 0.2) {
-          const k = d.decision?.options.findIndex((o) => o.edge.walk) ?? -1;
-          if (k >= 0 && d.decision.selected !== k) d.choose(k);
-          g.advance(0.2);
-        }
-        g.advance(8);
-        g.rig.snap(d);
-        return;
-      }
-      if (v.at) { g.placeAt(v.at[0], v.at[1], v.heading); g.driver.start(); g.rig.snap(g.driver); g.advance(1.5); }
-      if (v.pause) g.pause();
-      if (v.camera) {
-        g.rig.mode = 'free';
-        const y = v.camera[2] + (v.above ? g.Terrain.heightAt(v.camera[0], v.camera[1]) : 0);
-        const ly = v.look[2] + (v.above ? g.Terrain.heightAt(v.look[0], v.look[1]) : 0);
-        g.camera.position.set(v.camera[0], y, -v.camera[1]);
-        g.camera.lookAt(v.look[0], ly, -v.look[1]);
-      }
-    }, v);
+    // Fase 4, blocco 1: «partenza» è la vetrina subito dopo «Parti». Dopo «accelerata» (solo PC) il mezzo era già lontano e la
+    // camera la seguiva: la misura ereditava quella posizione (604 000 triangoli invece di circa 300 000). Si riapre la pagina.
+    if (name === 'partenza' && views.accelerata) {
+      await page.reload();
+      await page.waitForFunction(() => !document.getElementById('btn-start').disabled, null, { timeout: 120000 });
+      await page.click('#btn-start');
+    }
+    await mettiVista(page, v);
     // fps reali (la pagina disegna da sola con la GPU), poi triangoli e draw call del fotogramma più pesante.
     const r = await page.evaluate(async () => {
       const g = window.gravina, info = g.renderer.info.render, R = g.renderer;

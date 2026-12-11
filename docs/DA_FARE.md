@@ -1,3 +1,16 @@
+**Fase 4, blocco 1: misure di dettaglio (11/12/2026, branch `fase4-1-misure`, con il piano `docs/PIANO_FASE4.md`)**:
+`node fonti.mjs` (in `tools/test`, con `?debug&fonti`) dice da dove vengono i triangoli di ogni vista: per fonte, parte del
+riquadro, fascia di distanza e riquadro (`docs/DESIGN.md`, sezione 8). Il peso sono le **facciate rilevate** (150–200k per vista,
+quasi tutte oltre 100 m), non le case comuni ai due livelli; la «partenza» del PC a 604 000 era un errore della misura, corretto.
+Resta:
+- **blocco 2** (`fase4-2-lod-centro`, grado C scelto dal committente): facciate rilevate in celle di circa 60 m, piene entro
+  150 m (PC) / 100 m (telefono) e poi piatte con le aperture dello shader; dettagli minori dei luoghi spenti oltre 200 / 120 m;
+  versione lontana delle case del centro storico oltre 200 m. Monumenti, chiese, cupole, campanili e ponte restano: la skyline
+  da lontano non cambia. Le facciate vicine non si toccano;
+- dopo il blocco 2, con i numeri veri: decidere se semplificare anche le facciate vicine o accorciare l'orizzonte del telefono
+  (in «centro» i primi 200 m valgono già circa 240k su 250k);
+- `fonti.mjs` conta solo i triangoli; la memoria per gruppo (criterio del blocco 7) va aggiunta lì.
+
 **Fase 3, blocco E: landmark `.glb` (11/12/2026, branch `fase3-e-landmark`)**: loader `src/landmark.js` col registro e pilota
 Quattro Fontane fatto da script in Blender senza interfaccia (`tools/blender/`, `npm run modelli` in `tools/test`); dettagli in
 `docs/DESIGN.md` 8c. Con questo blocco la **fase 3 è chiusa**. Resta:
@@ -5,6 +18,9 @@ Quattro Fontane fatto da script in Blender senza interfaccia (`tools/blender/`, 
   monumento, che usa `lowpoly.py`; il pilota copia il procedurale, i prossimi dovrebbero essere modelli più fedeli ma sempre
   sotto i triangoli del procedurale (oggi molti monumenti sono fusi nei riquadri: vanno prima separati in una mesh loro come
   `quattroFontane`, e ognuno costa una draw call quando è in vista);
+- **Draco da verificare**: su GitHub Pages `quattro-fontane.glb` si carica senza scaricare il decoder Draco (11/12/2026); per
+  i monumenti più grandi controllare che la compressione Draco nell'esportazione di Blender sia davvero attiva (il `.glb` del
+  pilota per ora non si tocca);
 - `lowpoly.py` sa fare parallelepipedi, solidi di rotazione, estrusi convessi e icosaedri: archi, volte e cupole andranno aggiunti;
 - il pelo dell'acqua delle vasche nel procedurale è alla stessa quota del bordo e sfarfalla (nel .glb, per la quantizzazione,
   no): da alzare di qualche centimetro quando si rifanno le vasche.
