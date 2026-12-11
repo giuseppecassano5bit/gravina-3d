@@ -168,6 +168,7 @@ const Details = {
       door: C('#4a2e1c'), bone: C('#f3ecdb'), bear: C('#5a3d27'), water: C('#7fb2ad'), iron: C('#2b2723'),
     };
     this.lanterns = [];
+    this.procedurali = [];               // blocco E: monumenti in una mesh loro, che un landmark .glb può sostituire
     this.keepOut = [];                   // zone senza finestre: davanti a portali e rilievi
     this.senzaGiardini = [];             // blocco 4.10: zone senza i giardinetti delle unità (Villette._gardens), { c, r }
 
@@ -248,7 +249,7 @@ const Details = {
     mesh.castShadow = mesh.receiveShadow = true;
     const group = new THREE.Group();
     group.name = 'dettagli';
-    group.add(mesh, ...this.lanternMeshes());
+    group.add(mesh, ...this.lanternMeshes(), ...this.procedurali.map((p) => p.mesh));
     return group;
   },
 

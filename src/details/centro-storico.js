@@ -4,6 +4,7 @@ import { TAU, clamp, rng } from '../util.js';
 import { Ravine, Terrain } from '../terreno.js';
 import { wallFrame } from '../mondo.js';
 import { Buildings } from '../edifici.js';
+import { TileBuilder, Tiles } from '../riquadri.js';
 
 /** Metodi di Details per questo luogo: li aggiunge details/tutti.js. */
 const metodiCentroStorico = {
@@ -76,7 +77,8 @@ const metodiCentroStorico = {
       }
     }
     if (!best) return;
-    const tb = this.near(best), y = Terrain.heightAt(...best), { light, stone, water, dark } = this.col;
+    // Blocco E: una mesh sua (non fusa nel riquadro), così il landmark .glb la può sostituire; stesso materiale dei riquadri
+    const tb = new TileBuilder(256), y = Terrain.heightAt(...best), { light, stone, water, dark } = this.col;
     const marble = new THREE.Color('#f2ede2'), serpent = new THREE.Color('#d8ccb0');
     const core = wallFrame(tb, best, v);
     core.box(2.2, 3.1, 1.7, stone, 0, y, 0);                                  // corpo
@@ -102,6 +104,11 @@ const metodiCentroStorico = {
         f.box(0.2, 0.2, 0.3, dark, 0, y + 1.0, 0.15);                          // cannella
       }
     }
+    const mesh = new THREE.Mesh(tb.build(), Tiles.material);
+    mesh.name = 'quattrofontane';
+    mesh.castShadow = mesh.receiveShadow = true;
+    // riferimento del modello .glb: quello del corpo (wallFrame), con la base alla quota del terreno
+    this.procedurali.push({ id: 'quattrofontane', mesh, triangoli: tb.n, matrice: core.m.clone().multiply(new THREE.Matrix4().makeTranslation(0, y, 0)) });
   },
 
   /** FONTANA DELLA STELLA: monumento settecentesco in tufo con nicchia archivoltata, cannelle gemelle, vasca e muretti d'ala di raccordo al belvedere. */
