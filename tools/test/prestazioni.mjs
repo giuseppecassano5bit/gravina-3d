@@ -86,6 +86,13 @@ async function measure(profile) {
   for (const [name, view] of Object.entries(VIEWS)) {
     if (profile === 'telefono' && name === 'accelerata') continue;              // sul telefono niente acceleratore
     const v = profile === 'telefono' && view?.boost ? { ...view, boost: false } : view;
+    // Fase 4, blocco 1: «partenza» è la vetrina subito dopo «Parti». Dopo «accelerata» (solo PC) il mezzo era già lontano e la
+    // camera la seguiva: la misura ereditava quella posizione (604 000 triangoli invece di circa 300 000). Si riapre la pagina.
+    if (name === 'partenza' && views.accelerata) {
+      await page.reload();
+      await page.waitForFunction(() => !document.getElementById('btn-start').disabled, null, { timeout: 120000 });
+      await page.click('#btn-start');
+    }
     await mettiVista(page, v);
     // fps reali (la pagina disegna da sola con la GPU), poi triangoli e draw call del fotogramma più pesante.
     const r = await page.evaluate(async () => {
