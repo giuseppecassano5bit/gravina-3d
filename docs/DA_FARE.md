@@ -9,7 +9,8 @@ uguali dopo ogni passo); `simula`, `interazioni` e `pages` verdi, prestazioni co
 con le fonti nel campo `nota` (`node tools/facciata.mjs aggiungi` controlla campi e doppioni); `Details` diviso per luogo in
 `src/details/`; versioni `?v=` dei dati e precaricamento scritti da `tools/precarica.mjs`; chi tocca cosa in `AGENTS.md`.
 Da fare ora che la fase 1 è chiusa:
-- le due altezze CTR di e 5.5 n -35.3 e e 0.8 n -30.9: in attesa della decisione del committente (`docs/PIANO_FASE3.md`);
+- **promemoria per il blocco B**: quando la zona CTR di e 0.8 n -30.9 si attiva, ricontrollare quella casa e abbassarla a ~8 m in
+  `dati/edifici.json` (CTR 10,9 m, Earth circa 8);
 - i branch rimasti sul vecchio file unico (`zona-finia`, `antigravity-museo-est`, `prova-antigravity`) per ora non si
   toccano; se il committente vorrà riprenderli: applicare le loro modifiche al monolite `2f95111` e rilanciare
   `node tools/spezza.mjs --da quel-file`, oppure riportarle a mano nei moduli; le righe nuove di `PROSPETTI` vanno in

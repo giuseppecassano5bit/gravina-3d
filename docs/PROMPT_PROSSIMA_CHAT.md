@@ -2,8 +2,8 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 
 PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti), docs/PIANO_FASE3.md e le prime righe di docs/DA_FARE.md.
 
-Stato: fase 3, preliminari e blocco A fatti sul branch (non pushato). Da fare: chiedimi se pushare, aprire la PR verso main e
-unirla; decidere le due altezze CTR (viste in riferimenti/c2-altezze/). Poi blocco B su un branch nuovo da main: rapporto
+Stato: fase 3, preliminari e blocco A fatti, branch pushato con la PR verso main. Da fare: se la PR non è ancora unita
+chiedimi se unirla, poi allinea main e controlla il sito. Poi blocco B su un branch nuovo da main: rapporto
 `ctr_puglia.py` per isolato (sola lettura) e zone scelte da me. Niente push automatici, non toccare i branch del 9 dicembre,
 non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit piccoli in italiano.
 
