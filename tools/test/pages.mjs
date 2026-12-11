@@ -9,6 +9,7 @@
  * Uso: node pages.mjs [--porta 3107]
  */
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { ROOT } from './common.mjs';
@@ -62,7 +63,14 @@ try {
   esito(!nonPrecaricati.length && caricati.length === precaricati.length + 1, `${caricati.length} moduli caricati, ${precaricati.length} precaricati più main.js${nonPrecaricati.length ? `; non precaricati: ${nonPrecaricati.join(', ')}` : ''}`);
   const dati = nostre.map((q) => q.url.slice(BASE.length)).filter((u) => u.startsWith('dati/'));
   esito(dati.length === st.dati.length && dati.every((u) => st.dati.includes(u)), `dati scaricati con la versione giusta: ${dati.join(', ')}`);
-  const err = logs.filter((l) => /error|pageerror/i.test(l));
+  // blocco E: i landmark .glb del registro, con la versione giusta, e il decoder Draco dal CDN di Three.js
+  const registro = [...fs.readFileSync(path.join(ROOT, 'src/landmark.js'), 'utf8').matchAll(/'(modelli\/[\w-]+\.glb\?v=[0-9a-f]+)'/g)].map((m) => m[1]);
+  await page.waitForFunction((n) => performance.getEntriesByType('resource').filter((e) => /\/modelli\/.+\.glb/.test(e.name)).length >= n, registro.length, { timeout: 30000 }).catch(() => {});
+  const modelli = richieste.filter((q) => q.url.startsWith(BASE) && /modelli\/.+\.glb/.test(q.url));
+  const decoder = richieste.some((q) => /three@0\.170\.0\/examples\/jsm\/libs\/draco\/gltf\/draco_(decoder\.wasm|wasm_wrapper\.js)/.test(q.url) && q.status === 200);
+  esito(modelli.length === registro.length && modelli.every((q) => q.status === 200 && registro.includes(q.url.slice(BASE.length))) && decoder,
+    `landmark .glb scaricati con la versione giusta (${modelli.map((q) => q.url.slice(BASE.length)).join(', ') || 'nessuno'}) e decoder Draco dal CDN${decoder ? '' : ': decoder NON scaricato'}`);
+  const err = logs.filter((l) => /error|pageerror|\[Landmark\]/i.test(l));
   esito(!err.length, `console pulita${err.length ? `:\n${err.join('\n')}` : ''}`);
 
   // da file:// moduli e dati non si caricano: la riga di stato deve dire come avviarlo
