@@ -44,6 +44,7 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `dati/geo.json` | `GEO`, **generato** da `tools/genera_dati.py`: non modificarlo a mano. Il diorama è fatto di tre zolle (città, P.I.P., Bosco) in `GEO.meta.zolle` |
 | `dati/ctr.json`, `earth-tetti.json` | altezze CTR e colori dei tetti, generati da `tools/ctr_puglia.py` e `tools/earth_tetti.py` |
 | `dati/ctr-zone.json` | zone dove vale l'altezza CTR, curate a mano |
+| `dati/edifici.json` | edifici del centro storico misurati uno per uno (gronda, tetto, quota), curati a mano |
 | `dati/prospetti.json` | le facciate rilevate su Street View (`PROSPETTI`), una riga per fronte con `fonte` e `nota`: si aggiungono con la skill `rileva-facciata` |
 | `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote Copernicus → `dati/geo.json`) |
 | `tools/precarica.mjs` | versioni `?v=` dei dati e precaricamento in `index.html`: da rilanciare dopo ogni cambio di dati o di import (gli strumenti che scrivono `dati/` lo fanno da sé) |

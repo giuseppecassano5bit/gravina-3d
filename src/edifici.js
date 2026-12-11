@@ -3,11 +3,11 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, clamp, fract, hash2, lerp, rng, valueNoise } from './util.js';
-import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, GEO } from './dati.js';
+import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, EDIFICI, GEO } from './dati.js';
 import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { SURF, Tiles } from './riquadri.js';
-import { EARTH_EDIFICI, EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
+import { EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
 
@@ -220,7 +220,7 @@ const Buildings = {
       const holes = rings.slice(1).map((r) => DATA.pairs(r)).filter((r) => r.length >= 3);
       const area = Math.abs(Plane.signedArea(outer));
       const [ce, cn] = Plane.centroid(outer);
-      const cortile = EARTH_EDIFICI.find((x) => x.cortile && Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r)?.cortile;   // chiostro
+      const cortile = EDIFICI.find((x) => x.cortile && Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r)?.cortile;   // chiostro
       if (cortile) holes.push(cortile);
       // lavoro-mappa (08/12/2026, segnalazione committente + Google Earth 3D): la casetta OSM b44 davanti al Belvedere Sulla Gravina non esiste
       if (kind === 0 && Math.hypot(ce - 2.1, cn - 163.2) < 4) return;
@@ -234,7 +234,7 @@ const Buildings = {
       const facade = kind === 1 ? FACCIATE.of(outer, name) : null;
       // lavoro-mappa (08/12/2026, Google Earth 3D zenitale e da sud): quota del cornicione (quota Earth − 355) e tetto
       // degli edifici misurati su Earth; corpo unico, senza le unità coi tetti a caso
-      const earthEd = EARTH_EDIFICI.find((x) => Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r) ?? null;
+      const earthEd = EDIFICI.find((x) => Math.hypot(ce - x.at[0], cn - x.at[1]) < x.r) ?? null;
       // e nelle zone già rifatte l'altezza del cornicione dalla CTR della Regione Puglia (gronda − piede, tools/ctr_puglia.py)
       const ctr = kind !== 1 && CTR_ZONE.some(([e0, n0, e1, n1]) => ce > e0 && ce < e1 && cn > n0 && cn < n1)
         ? CTR_ALTEZZE.find((r) => Math.abs(r[0] - ce) < 0.15 && Math.abs(r[1] - cn) < 0.15) : null;
@@ -242,7 +242,7 @@ const Buildings = {
       const caseCTR = kind !== 1 && kind !== 7 && !earthEd && !facade
         ? CTR_UNITA.find((r) => Math.abs(r[0] - ce) < 0.15 && Math.abs(r[1] - cn) < 0.15) : null;
       const unita = caseCTR ? this.caseCTR(caseCTR, index, this.isOld(ce, cn) ? facadesOld : facadesNew, roofFlat, roofTiles, vieMuro(outer)) : null;
-      let top = facade ? FACCIATE.street(facade) + facade.alto : earthEd?.top ? Math.max(earthEd.top, gMax + 3) : ctr ? gMax + ctr[2] : gMax + height;
+      let top = facade ? FACCIATE.street(facade) + facade.alto : earthEd?.gronda ? Math.max(earthEd.gronda, gMax + 3) : ctr ? gMax + ctr[2] : gMax + height;
       if (unita) top = Math.max(...unita.map((u) => u.top));
       if (facade) facade.top = top;
       tops.set(name ?? `#${index}`, { top, at: [ce, cn] });

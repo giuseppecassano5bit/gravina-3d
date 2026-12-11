@@ -1,0 +1,23 @@
+{
+"_nota": [
+ "EDIFICI MISURATI UNO PER UNO (centro storico), curati a mano: Dati.carica li mette nella costante EDIFICI, che Buildings.build applica alle sagome di GEO.buildings.",
+ "at = baricentro della sagoma OSM [e, n]; r = raggio di ricerca. nota = fonte e cosa si è visto.",
+ "gronda = quota del cornicione nel diorama (quota Earth − 355); tetto 'coppi' o 'piano'; falda = salita della falda; colore = colore del tetto; senzaFinestre: true = niente aperture generate; cortile = anello [[e, n], …] da scavare nella sagoma.",
+ "Con tetto, gronda o gli altri campi qui sopra l'edificio resta un corpo unico (niente unità coi tetti a caso)."
+],
+"edifici": [
+ {"at": [59.4, 5], "r": 3, "tetto": "coppi", "colore": "#8f5d4c", "falda": 1.4, "nota": "Piazza Benedetto XIII, fronte nord (Curia Vescovile; Earth zenitale @40.817472,16.414232 e da sud): corpo centrale, unico tetto a coppi; le altezze vengono dalla CTR (gronde a 367–371 m, Earth 368–370)"},
+ {"at": [76.5, 1.8], "r": 3, "tetto": "piano", "colore": "#bdb3a0", "nota": "Ala est della Curia: terrazzi"},
+ {"at": [85.2, -0.7], "r": 3, "tetto": "piano", "colore": "#b8ae9b", "nota": "Curia, fronte nord della piazza (Earth)"},
+ {"at": [87.9, 15], "r": 3, "tetto": "piano", "colore": "#b3a995", "nota": "Corpo dietro la Curia, verso il giardino"},
+ {"at": [49.1, 12.7], "r": 3, "tetto": "piano", "nota": "Dietro l'abside: terrazzi a più quote"},
+ {"at": [104.2, 12.3], "r": 3, "tetto": "piano", "colore": "#c2b8a5", "nota": "Palazzo col cortile accanto al Purgatorio"},
+ {"at": [106, -24.8], "r": 3, "tetto": "coppi", "colore": "#9d9686", "falda": 1.8, "nota": "Lato sud della piazza (Earth zenitale @40.817085,16.414589): Biblioteca Finia, padiglione in lastre di pietra grigia"},
+ {"at": [93.4, -35.1], "r": 3, "tetto": "piano", "colore": "#d6d0c2", "nota": "Palazzo bianco a terrazza (coi pannelli solari)"},
+ {"at": [69.6, -38], "r": 3, "tetto": "piano", "nota": "Isolato a terrazzi verso il Fondovito"},
+ {"at": [110.6, -43], "r": 3, "tetto": "piano", "nota": "Isolato a terrazzi dietro la Finia"},
+ {"at": [155.3, -32.8], "r": 3, "tetto": "coppi", "colore": "#a8704f", "falda": 2, "nota": "Grande isolato a est di Piazza Notar Domenico: coppi"},
+ {"at": [56.7, -147.7], "r": 1.5, "gronda": 9.0, "tetto": "piano", "colore": "#a7a297", "senzaFinestre": true, "cortile": [[55.0, -139.0], [65.8, -143.1], [61.0, -155.8], [50.2, -151.7]], "nota": "Convento di Sant'Agostino (Street View ott 2025 ed Earth 2024): tetti piani grigi sotto l'attico; cortile = il chiostro"},
+ {"at": [129.8, -110.5], "r": 1.5, "gronda": 11.6, "tetto": "piano", "colore": "#b9b1a2", "senzaFinestre": true, "nota": "Palazzo bianco della farmacia in Piazza Pellicciari (OSM w170): i dati lo davano di 7,8 m, in Street View è alto quanto il palazzo dei tre archi (~15 m sulla strada, quota assoluta 11,6); aperture solo quelle di dati/prospetti.json"}
+]
+}
