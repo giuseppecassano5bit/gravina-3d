@@ -17,16 +17,17 @@ import { conMateria } from './materia.js';
 
 /** Materiale standard flat-shaded con colori per vertice. */
 /** `materia`: grana leggera di pietra sui monumenti (fase 3, blocco D; solo per mesh non istanziate). */
-const vertexColorMaterial = ({ materia = false, ...o } = {}) => {
+/** `rilievo`: forza della grana (0,7 sui dettagli; 1 come nei riquadri, per i landmark .glb del blocco E). */
+const vertexColorMaterial = ({ materia = false, rilievo = 0.7, ...o } = {}) => {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0, ...o });
   if (!materia) return mat;
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    conMateria(sh, { dichiara: 'varying vec3 vWPos;', colore: 'mRilievo = 0.7;' });
+    conMateria(sh, { dichiara: 'varying vec3 vWPos;', colore: rilievo === 1 ? '' : `mRilievo = ${rilievo.toFixed(2)};` });
   };
-  mat.customProgramCacheKey = () => 'gravina-pietra';
+  mat.customProgramCacheKey = () => `gravina-pietra-${rilievo}`;
   return mat;
 };
 
