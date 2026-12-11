@@ -62,10 +62,15 @@ for (let k = 0; k < 20; k++) {
 check('in pausa le etichette sono cliccabili', !!label, label?.name);
 if (label) {
   await page.mouse.click(label.x, label.y);
-  await page.waitForTimeout(900);
-  await advance(1);
-  s = await state();
-  check('il clic su un’etichetta teletrasporta e si riparte', s.phase === 'drive' && s.speed > 0, s.street);
+  // Fase 4, blocco 4: senza GPU (SwiftShader) un fotogramma dura 0,3–0,9 s, e dopo il teletrasporto i riquadri e le celle
+  // nuove vanno alla scheda: dopo 900 ms fissi il mezzo a volte non era ancora ripartito (0,0 m/s). Si aspetta fino a 5 s.
+  for (let k = 0; k < 10; k++) {
+    await page.waitForTimeout(500);
+    await advance(1);
+    s = await state();
+    if (s.phase === 'drive' && s.speed > 0) break;
+  }
+  check('il clic su un’etichetta teletrasporta e si riparte', s.phase === 'drive' && s.speed > 0, `${s.street} (${s.phase}, ${s.speed.toFixed(1)} m/s)`);
 }
 
 await page.keyboard.press('p');
@@ -474,7 +479,7 @@ const vistaPonte = await (async () => {
   process.env.GRAVINA_PARAMETRI = `${prima ?? ''}&copie`;
   const c = await open();
   if (prima === undefined) delete process.env.GRAVINA_PARAMETRI; else process.env.GRAVINA_PARAMETRI = prima;
-  await c.page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 120000 });
+  await c.page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 300000 });   // senza GPU la città completa può superare i 2 minuti
   const r = await c.page.evaluate(vistaPonteFn);
   await c.browser.close();
   return r;
