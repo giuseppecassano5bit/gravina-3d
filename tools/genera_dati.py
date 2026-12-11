@@ -100,6 +100,12 @@ ROAD_MARGIN = 10                          # le vie restano ad almeno 10 m dal bo
 # Zona Z0, il centro storico: edifici, vie e terreno con il dettaglio pieno (fasi 2–3).
 Z0 = (-340, 450, -320, 540)
 ALT0 = 358                                # quota (m s.l.m.) dello zero del diorama: l'altopiano della Cattedrale
+# Fase 4, blocco 6: con il DTM della Regione Puglia lo zero scende a 352 m (il DTM dà 351,7 m alla Cattedrale; il 358 veniva
+# dalla guida Copernicus, che comprende i tetti). `main` sceglie quale vale: ALT0 è sempre la quota0 di GEO.
+ALT0_DTM = 352
+USA_DTM = False                           # blocco 6, passo 1: lettura pronta ma spenta (geo.json identico)
+DTM_ZIP = [Path.home() / 'Downloads' / '454132_asc.zip', Path.home() / 'Downloads' / '454143_asc.zip']
+DTM_EPSG = 32633                          # UTM 33N WGS84, dalla scheda dei metadati (blocco 5)
 
 # Il Castello Svevo si raggiunge da una strada di servizio e da una sterrata reali, che con la
 # strada vicinale a nord-est chiudono un anello: qui dentro diventano percorribili.
@@ -1788,6 +1794,72 @@ def load_dem():
     return at
 
 
+def load_dtm():
+    """
+    DTM della Regione Puglia (fogli 454132 e 454143, griglia a 8 m, solo terreno; licenza IODL 2.0, attribuzione nel README e
+    nel diorama). Gli zip restano nei Download del committente, fuori dal repository. Restituisce la quota (m s.l.m.) nei
+    punti (e, n) del diorama, NaN fuori dai fogli; None se mancano gli zip (allora restano le quote Copernicus).
+    """
+    zips = [p for p in DTM_ZIP if p.is_file()]
+    if len(zips) < len(DTM_ZIP):
+        print(f'  DTM Regione Puglia: mancano {[str(p) for p in DTM_ZIP if not p.is_file()]}; restano le quote Copernicus')
+        return None
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from dtm_puglia import leggi_fogli                  # stessa lettura dello strumento del blocco 5
+    from pyproj import Transformer
+    dtm, tr = leggi_fogli(zips), Transformer.from_crs(4326, DTM_EPSG, always_xy=True)
+
+    def at(e, n):
+        e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
+        x, y = tr.transform(ORIGIN[1] + e / M_LON, ORIGIN[0] + n / M_LAT)
+        return dtm.at_utm(x, y)
+    return at
+
+
+def dtm_raccordo(Z, G, A, step):
+    """
+    Blocco 6: il terreno dal DTM (`Z`, NaN fuori dai fogli) cucito alle quote Copernicus già lavorate (`G`, e la versione
+    leggera `A`, griglie a `step` m). Copernicus è un DSM: lungo il bordo del DTM se ne misura lo scarto Δ = G − DTM nei
+    150 m dentro i fogli (mediana per colonna, smussata su 150 m lungo l'est) e fuori dal DTM si usa G − Δ, con lo stesso Δ
+    lungo tutta la colonna (i bordi dei fogli corrono da est a ovest: oltre nord +920 e a sud del Bosco). Dentro il DTM, nei
+    primi 100–120 m dal bordo, il terreno passa gradualmente da G − Δ al DTM: niente gradini. Restituisce (terreno, leggera,
+    peso del DTM).
+    """
+    known = np.isfinite(Z)
+    if not known.any():
+        return G, A, np.zeros_like(G)
+    ny, nx = G.shape
+    D, k = G - Z, int(round(150 / step))
+    dN, dS, mid = np.full(nx, np.nan), np.full(nx, np.nan), np.full(nx, ny)
+    for i in range(nx):
+        idx = np.flatnonzero(known[:, i])
+        if not len(idx):
+            continue
+        lo, hi = idx.min(), idx.max()
+        mid[i] = (lo + hi) // 2
+        if hi < ny - 1:
+            dN[i] = np.median(D[max(lo, hi - k):hi + 1, i])
+        if lo > 0:
+            dS[i] = np.median(D[lo:min(hi, lo + k) + 1, i])
+
+    def liscia(v):
+        ok = np.isfinite(v)
+        if not ok.any():
+            return np.zeros_like(v)
+        F, w = _masked_blur(v[None, :], ok[None, :], k)
+        return np.where(w[0] > 1e-6, F[0], np.median(v[ok]))
+    dN, dS = liscia(dN), liscia(dS)
+    J = np.arange(ny)[:, None]
+    near = np.where(J > mid[None, :], dN[None, :], dS[None, :])
+    Gc, Ac = G - near, A - near
+    w = np.clip((blur(known.astype(float), 40 / step) - 0.5) / 0.48, 0, 1) * known
+    w = w * w * (3 - 2 * w)
+    Zf = blur(np.where(known, Z, Gc), 0.7)
+    print(f'  DTM: copre il {100 * known.mean():.0f}% della griglia; scarto Copernicus − DTM al bordo nord {np.median(dN):+.1f} m '
+          f'({np.min(dN):+.1f}…{np.max(dN):+.1f}), a sud {np.median(dS):+.1f} m')
+    return Zf * w + Gc * (1 - w), Zf * w + Ac * (1 - w), w
+
+
 def blur(a, sigma):
     """Sfocatura gaussiana separabile (sigma in celle), bordi replicati."""
     r = max(1, int(3 * sigma + 0.5))
@@ -1820,7 +1892,7 @@ def building_density(buildings, E, N, sigma):
     return blur(acc / (step * step), sigma / step)
 
 
-def ground_model(dem_at, buildings):
+def ground_model(dem_at, buildings, dtm_at=None):
     """
     Quote del terreno dal DSM Copernicus. Il DSM comprende tetti e alberi: in città si
     prende un percentile basso su 90 m e si smussa molto (35 m), in campagna e nel canyon
@@ -1836,6 +1908,9 @@ def ground_model(dem_at, buildings):
     A = blur(Z, 1.5)
     B = blur(low_percentile(Z, 9, 20), 3.5)
     G = A * (1 - U) + B * U
+    Gcop = G.copy()                     # blocco 6: le quote Copernicus restano per i cigli prolungati e la discesa dei rioni
+    if dtm_at is not None:              # blocco 6: dove c'è il DTM della Regione Puglia vale lui, cucito a Copernicus ai bordi
+        G, A, _ = dtm_raccordo(dtm_at(EE, NN), G, A, f)
     # Zolle del bosco (blocco L): il paesaggio è compresso e le quote reali lì sotto sono di un altro posto
     # (la valle a sud della città). Colline dolci: quote molto smussate, rilievo dimezzato attorno alla media.
     Wb = np.zeros_like(G)
@@ -1853,13 +1928,15 @@ def ground_model(dem_at, buildings):
     active = zone_mask(ge, gn, DEM_STEP)
     fill_masked(grid, active)
 
-    def at(e, n):
-        x, y = (np.asarray(e) - E[0]) / f, (np.asarray(n) - N[0]) / f
-        i, j = np.clip(np.floor(x).astype(int), 0, len(E) - 2), np.clip(np.floor(y).astype(int), 0, len(N) - 2)
-        fx, fy = x - i, y - j
-        return (G[j, i] * (1 - fx) * (1 - fy) + G[j, i + 1] * fx * (1 - fy) + G[j + 1, i] * (1 - fx) * fy + G[j + 1, i + 1] * fx * fy)
+    def campiona(G):
+        def at(e, n):
+            x, y = (np.asarray(e) - E[0]) / f, (np.asarray(n) - N[0]) / f
+            i, j = np.clip(np.floor(x).astype(int), 0, len(E) - 2), np.clip(np.floor(y).astype(int), 0, len(N) - 2)
+            fx, fy = x - i, y - j
+            return (G[j, i] * (1 - fx) * (1 - fy) + G[j, i + 1] * fx * (1 - fy) + G[j + 1, i] * (1 - fx) * fy + G[j + 1, i + 1] * fx * fy)
+        return at
     print(f'  quote: griglia {grid.shape[1]} × {grid.shape[0]} ogni {DEM_STEP} m, da {grid.min():.0f} a {grid.max():.0f} m s.l.m.')
-    return at, grid, A, E, N
+    return campiona(G), grid, A, E, N, campiona(Gcop)
 
 
 def river_bed(river, dem_light):
@@ -3816,7 +3893,7 @@ def _rim_frame(rim, E, N):
     return S, out
 
 
-def centro_guide(dem_at, east_rim):
+def centro_guide(dem_at, east_rim, terreno=False):
     """
     Guida delle quote del centro storico (blocco N1): la quota vera del suolo dal DSM Copernicus grezzo,
     senza tetti, sulla zona del terreno disegnato a mano. Il diorama la usa per l'altopiano lato città;
@@ -3834,7 +3911,8 @@ def centro_guide(dem_at, east_rim):
     EE, NN = np.meshgrid(E, N)
     Z = dem_at(EE, NN) - ALT0
     S, R = _rim_frame(east_rim, EE, NN)
-    P = _masked_percentile(Z, S > CENTRO_LONTANO, 4, 20)
+    # blocco 6: il DTM è già solo terreno, niente percentile basso (sui pendii abbasserebbe l'altopiano)
+    P = np.where(S > CENTRO_LONTANO, Z, np.nan) if terreno else _masked_percentile(Z, S > CENTRO_LONTANO, 4, 20)
     B, _ = _masked_blur(P, np.isfinite(P) & (S > CENTRO_NOTO), 3.5)
     known = (S > CENTRO_NOTO) & np.isfinite(P)
     # prolungamento piatto: il valore a 160 m dal ciglio, lungo la normale verso la città
@@ -4112,6 +4190,11 @@ def main():
     data = {name: download(name, tt, args.forza) for name, tt in THEMES.items()}
     osm = overpass()
     dem_at = load_dem()
+    global ALT0
+    dtm_at = load_dtm() if USA_DTM else None
+    if dtm_at is not None:
+        ALT0 = ALT0_DTM
+    print(f'  quota0 = {ALT0} m s.l.m. ({"DTM Regione Puglia" if dtm_at else "Copernicus"})')
     print('2. Edifici')
     buildings = build_buildings(data['building'])
     castle = castle_outline(osm)
@@ -4130,8 +4213,8 @@ def main():
     deco = deco_off_roads(edges, deco)
     print('4. Morfologia, quote reali, uso del suolo')
     feats = build_features(data)
-    at, ground, light, _, _ = ground_model(dem_at, buildings)
-    rims = extend_rims(feats['river'], at)
+    at, ground, light, _, _, at_cop = ground_model(dem_at, buildings, dtm_at)
+    rims = extend_rims(feats['river'], at_cop)          # blocco 6: i cigli restano quelli di prima (vincoli geometrici)
     rovine = overpass_cached('rovine', ROVINE_OVERPASS)
     buildings, bot = botromagno(rovine, feats['river'], rims[1], buildings)
     vigna = vigna_botromagno(data['segment'])
@@ -4152,7 +4235,7 @@ def main():
     extra = {
         'ground': ground, 'cover': cover, 'rails': build_rails(data), 'pois': city_pois(osm),
         'riverY': river_bed(feats['river'], lambda e, n: at(e, n)), 'rims': rims,
-        'rioni': rioni_profile(at), 'centro': centro_guide(dem_at, rims[0]), 'bosco': bosco_features(bosco_osm),
+        'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
         'sport': sport, 'm2': luoghi_m2(osm_m2()),
         'meninni': {'muro': [flat(m) for m in MURO_MENINNI], 'cancello': list(CANCELLO_MENINNI)},
         'villette': villette_dati(city),
