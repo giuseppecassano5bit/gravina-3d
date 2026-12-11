@@ -4,6 +4,7 @@
  {"zona": [40, -75, 210, 20], "nota": "Piazza Benedetto XIII, Purgatorio, Piazza Notar Domenico (08/12/2026)"},
  {"zona": [95, 20, 215, 140, true], "nota": "Via D'Ales, Via Orsini e Via Museo fino al Museo Pomarici Santomasi (08/12/2026)"},
  {"zona": [202, 7, 249, 58], "nota": "Isolato fra Via Ingannamorte e Via Cassese: altezze CTR (fase 3, B2, 11/12/2026)"},
- {"zona": [101, -112, 177, -60], "nota": "Isolato di Via Marconi e Piazza Pellicciari: altezze CTR (fase 3, B2, 11/12/2026)"}
+ {"zona": [101, -112, 177, -60], "nota": "Isolato di Via Marconi e Piazza Pellicciari: altezze CTR (fase 3, B2, 11/12/2026)"},
+ {"zona": [189, -91, 278, -26], "nota": "Isolato fra Viale Orsini e Via Borgo: altezze CTR (fase 3, B2, 11/12/2026)"}
 ]
 }
