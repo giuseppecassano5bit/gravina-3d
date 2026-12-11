@@ -388,7 +388,7 @@ const Buildings = {
           const a = (rnd() - 0.5) * rect.hl * 1.2, b = (rnd() - 0.5) * rect.hw * 1.2;
           const e = rect.c[0] + rect.u[0] * a + rect.v[0] * b, n = rect.c[1] + rect.u[1] * a + rect.v[1] * b;
           if (!Plane.contains(outer, e, n)) continue;
-          const big = rnd() > 0.55, db = Tiles.builderAt(ce, cn, 'dettagli');   // solo da vicino
+          const big = rnd() > 0.55, db = Celle.at(ce, cn, 'minori') ?? Tiles.builderAt(ce, cn, 'dettagli');   // solo da vicino: fase 4, blocco 2, nella cella
           if (big) db.box(e, n, topAt(e, n), 2.4, 2.3, 2.0, rect.u, wall);   // torrino delle scale
           else db.box(e, n, topAt(e, n), 0.8, 1.4, 0.8, rect.u, roof);      // cisterna o comignolo
         }
