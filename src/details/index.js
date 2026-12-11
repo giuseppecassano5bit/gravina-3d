@@ -14,6 +14,7 @@ import { Sportland } from './sportland.js';
 import { Villette } from './villette.js';
 import { FACCIATE } from './chiese.js';
 import { SCUOLE } from './scuole.js';
+import { Landmark } from '../landmark.js';
 
 /**
  * zona-villa · LE FILE DELLA VILLA COMUNALE contate su Google Earth 3D (vista zenitale ruotata con l'asse orizzontale, giu 2024,
@@ -250,6 +251,7 @@ const Details = {
     const group = new THREE.Group();
     group.name = 'dettagli';
     group.add(mesh, ...this.lanternMeshes(), ...this.procedurali.map((p) => p.mesh));
+    Landmark.carica(this.procedurali);   // blocco E: i .glb sostituiscono i procedurali quando arrivano
     return group;
   },
 

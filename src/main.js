@@ -18,6 +18,7 @@ import { Villette } from './details/villette.js';
 import { Details } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
+import { Landmark } from './landmark.js';
 import { Forest, forestAmount } from './bosco.js';
 import { VEHICLES, VehicleFactory } from './mezzi/mezzi.js';
 import { Soste, Walker } from './mezzi/pedone.js';
@@ -1194,7 +1195,7 @@ async function main() {
     document.body.append(debugEl);
     window.gravina = {
       THREE, CONFIG, scene, camera, renderer, network, driver, walk, toggleWalk, rig, Terrain, Ravine, Relief, Guida, Tiles, TileBuilder, MeshFit, Botromagno, Stadio, Sottopassi, Buildings, Details, Scenery, DATA, GEO, Plane, problems, landmarks,
-      FACCIATE, SCUOLE, Meninni, Corvi, Villette, Gola, GOLA, Capotenda, Scacchi, Sportland,
+      FACCIATE, SCUOLE, Landmark, Meninni, Corvi, Villette, Gola, GOLA, Capotenda, Scacchi, Sportland,
       takePostcard, TOUR_STOPS,
       startTour: (idx = 0) => driver.startTour(TOUR_STOPS, idx),
       stopTour: () => driver.stopTour(),
