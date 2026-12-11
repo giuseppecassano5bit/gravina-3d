@@ -265,7 +265,9 @@ const Details = {
       const gronda = (k) => Buildings.roofs.find((r) => Plane.contains(r.pts, a[0] + t[0] * L * k - n[0] * 0.7, a[1] + t[1] * L * k - n[1] * 0.7))?.wall;
       const hh = F.alto ?? [0.2, 0.5, 0.8].map(gronda).filter((v) => v !== undefined).sort((p, q) => p - q)[0] - g0;
       const alto = Number.isFinite(hh) ? Math.max(hh, 4) : 9, top = g0 + alto;
-      const far = wallFrame(Tiles.builderAt(...M, 'edifici'), M, n), f = wallFrame(this.near(M), M, n), X = (x) => x - L / 2;
+      // `chiaro` (0…1): i colori del fronte emettono quella parte di sé (cityKind 20 nello shader dei riquadri)
+      const luce = (tb) => (F.chiaro ? { addGeometry: (g, c) => tb.addGeometry(g, c, [20, F.chiaro, 0, 0]) } : tb);
+      const far = wallFrame(luce(Tiles.builderAt(...M, 'edifici')), M, n), f = wallFrame(luce(this.near(M)), M, n), X = (x) => x - L / 2;
       const hb = F.base ? g0 + F.base[0] : low;
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);

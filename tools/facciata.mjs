@@ -1,5 +1,6 @@
 // Annotatore di facciate (lavoro-mappa). Una sola immagine raddrizzata e in metri al posto di tante misure a pixel.
 //   node tools/facciata.mjs lati E N                      lati delle sagome entro 12 m: a (sinistra) e b (destra) dalla strada
+//   node tools/facciata.mjs fronti --via NOME [--tratto E0,N0,E1,N1]   tutti i fronti che guardano la via, in ordine
 //   node tools/facciata.mjs raddrizza FOTO out.png --sv LAT,LON,H,P --a E,N --b E,N [--alto 15]     screenshot di Street View (fov 90)
 //        con --ancora px,py=E,N (ripetibile, almeno 2; facoltativa la quota: px,py=E,N,Z) la camera non è la posizione del pano ma quella
 //        ricavata dai punti noti: stampa posizione vera, distanza dal muro e scarto in pixel di ogni ancora (--stima-f e --stima-occhio
@@ -9,6 +10,8 @@
 //        alto-sx, alto-dx, basso-dx, basso-sx della facciata, larghezza e altezza in metri
 //   node tools/facciata.mjs aggiungi riga.js [out.png] [--sostituisci]   aggiunge la riga a dati/prospetti.json (i commenti // in testa
 //        diventano `nota`); i colori '@x,y' si leggono dall'immagine; se il fronte c'è già si ferma, salvo --sostituisci
+//   node tools/facciata.mjs aggiungi-blocco CARTELLA [--sostituisci] [--prova]   tutte le righe .js della cartella (colori dalla
+//        .png di pari nome): si scrive solo se sono tutte valide
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,6 +49,11 @@ if (cmd === 'lati') {
     });
   }
   out.sort((x, y) => x[0] - y[0]).slice(0, 14).forEach(([d, s]) => console.log(`${d.toFixed(1).padStart(5)} m  ${s}`));
+} else if (cmd === 'fronti') {
+  const { fronti, stampa } = await import('./fronti.mjs');
+  const via = argv[argv.indexOf('--via') + 1];
+  if (argv.indexOf('--via') < 0 || !via) { console.error('uso: node tools/facciata.mjs fronti --via NOME [--tratto E0,N0,E1,N1]'); process.exit(1); }
+  stampa(await fronti(via, opt('--tratto')));
 } else if (cmd === 'raddrizza') {
   const [foto, uscita] = argv;
   const sv = opt('--sv'), a = opt('--a'), b = opt('--b'), angoli = opt('--angoli'), misure = opt('--misure');
@@ -120,47 +128,62 @@ if (cmd === 'lati') {
     const fuori = (await sagome()).flat().filter(([e, n]) => { const s = (e - a[0]) * t[0] + (n - a[1]) * t[1], d = (e - a[0]) * t[1] - (n - a[1]) * t[0]; return s > 0.5 && s < L - 0.5 && Math.abs(d) > 0.25 && Math.abs(d) < 1; });
     if (fuori.length) console.log(`ATTENZIONE: spezza il fronte sui vertici ${fuori.map((p) => `[${p}]`).join(' ')}`);
   }
-} else if (cmd === 'aggiungi') {
+} else if (cmd === 'aggiungi' || cmd === 'aggiungi-blocco') {
   // refactor v2 (passo 4): la riga va in dati/prospetti.json. Le righe di commento `//` in testa al file diventano `nota`
   // (se la riga non ne ha già una); i colori '@x,y' (apici semplici o doppi) si leggono dall'immagine.
+  // `aggiungi-blocco DIR` (fase 3, C5): tutti i file .js della cartella, ognuno con la sua immagine di pari nome; tutti o nessuno.
   const { leggi, scrivi, controlla } = await import('./prospetti.mjs');
-  const testo = fs.readFileSync(argv[0], 'utf8');
-  const commento = testo.match(/^(\s*\/\/.*\n)+/)?.[0].split('\n').map((l) => l.replace(/^\s*\/\/\s?/, '').trim()).filter(Boolean).join(' ');
-  let riga = testo.replace(/^(\s*\/\/.*\n)+/, '').trim().replace(/,$/, '');
-  const punti = [...new Set(riga.match(/(['"])@[\d.]+,[\d.]+\1/g) ?? [])];
-  if (punti.length) {
-    const colori = await canvas(async ({ src, pts, S, M }) => {
-      const img = new Image(); img.src = src; await img.decode();
-      const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0);
-      return pts.map(([x, y]) => {
-        const d = g.getImageData(M + x * S - 4, img.height - M - y * S - 4, 9, 9).data;
-        return `#${[0, 1, 2].map((k) => { const v = []; for (let i = k; i < d.length; i += 4) v.push(d[i]); v.sort((p, q) => p - q); return v[v.length >> 1].toString(16).padStart(2, '0'); }).join('')}`;
-      });
-    }, { src: dataUrl(argv[1]), pts: punti.map((p) => p.slice(2, -1).split(',').map(Number)), S, M });
-    punti.forEach((p, i) => { riga = riga.split(p).join(`'${colori[i]}'`); });
-  }
-  let nuove;
-  try { nuove = new Function(`return [${riga}]`)(); } catch (e) { console.error(`riga non valida, non scrivo niente: ${e.message}`); process.exit(1); }
-  const doc = leggi(), sostituisci = argv.includes('--sostituisci');
+  const blocco = cmd === 'aggiungi-blocco';
+  const file = blocco ? fs.readdirSync(argv[0]).filter((f) => f.endsWith('.js')).sort().map((f) => path.join(argv[0], f)) : [argv[0]];
+  if (!file.length) { console.error(`nessun file .js in ${argv[0]}`); process.exit(1); }
+  const doc = leggi(), sostituisci = argv.includes('--sostituisci'), prova = argv.includes('--prova');
   const vicino = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.3;
-  let errori = 0;
-  for (const r0 of nuove) {
-    const { fonte, nota = commento, ...resto } = r0;
-    const r = nota ? { fonte, nota, ...resto } : { fonte, ...resto };
-    const problemi = controlla(r);
-    if (problemi.length) { console.error(`riga «${fonte}»: ${problemi.join('; ')}`); errori++; continue; }
-    // doppione: una riga con gli stessi spigoli a e b (entro 30 cm)
-    const k = doc.prospetti.findIndex((x) => vicino(x.a, r.a) && vicino(x.b, r.b));
-    if (k >= 0 && !sostituisci) {
-      console.error(`c'è già una riga per questo fronte (n. ${k}, «${doc.prospetti[k].fonte}»): rilancia con --sostituisci per rimpiazzarla`);
-      errori++; continue;
+  const toccate = new Set();
+  let errori = 0, colorati = 0;
+  for (const f of file) {
+    const immagine = blocco ? f.replace(/\.js$/, '.png') : argv[1];
+    const testo = fs.readFileSync(f, 'utf8');
+    const commento = testo.match(/^(\s*\/\/.*\n)+/)?.[0].split('\n').map((l) => l.replace(/^\s*\/\/\s?/, '').trim()).filter(Boolean).join(' ');
+    let riga = testo.replace(/^(\s*\/\/.*\n)+/, '').trim().replace(/,$/, '');
+    const punti = [...new Set(riga.match(/(['"])@[\d.]+,[\d.]+\1/g) ?? [])];
+    if (punti.length) {
+      if (!immagine || !fs.existsSync(immagine)) { console.error(`${f}: ci sono colori «@x,y» ma manca l'immagine ${immagine ?? ''}`); errori++; continue; }
+      const colori = await canvas(async ({ src, pts, S, M }) => {
+        const img = new Image(); img.src = src; await img.decode();
+        const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0);
+        return pts.map(([x, y]) => {
+          const d = g.getImageData(M + x * S - 4, img.height - M - y * S - 4, 9, 9).data;
+          return `#${[0, 1, 2].map((k) => { const v = []; for (let i = k; i < d.length; i += 4) v.push(d[i]); v.sort((p, q) => p - q); return v[v.length >> 1].toString(16).padStart(2, '0'); }).join('')}`;
+        });
+      }, { src: dataUrl(immagine), pts: punti.map((p) => p.slice(2, -1).split(',').map(Number)), S, M });
+      punti.forEach((p, i) => { riga = riga.split(p).join(`'${colori[i]}'`); });
+      colorati += punti.length;
     }
-    if (k >= 0) doc.prospetti[k] = r; else doc.prospetti.push(r);
-    console.log(`${k >= 0 ? 'sostituita la riga' : 'aggiunta la riga'} n. ${k >= 0 ? k : doc.prospetti.length - 1} · ${r.fonte}`);
+    let nuove;
+    try { nuove = new Function(`return [${riga}]`)(); } catch (e) { console.error(`${f}: riga non valida: ${e.message}`); errori++; continue; }
+    for (const r0 of nuove) {
+      const { fonte, nota = commento, ...resto } = r0;
+      const r = nota ? { fonte, nota, ...resto } : { fonte, ...resto };
+      const problemi = controlla(r);
+      if (problemi.length) { console.error(`riga «${fonte}»: ${problemi.join('; ')}`); errori++; continue; }
+      // doppione: una riga con gli stessi spigoli a e b (entro 30 cm)
+      const k = doc.prospetti.findIndex((x) => vicino(x.a, r.a) && vicino(x.b, r.b));
+      if (k >= 0 && (!sostituisci || toccate.has(k))) {
+        console.error(toccate.has(k) ? `${f}: due righe del blocco hanno lo stesso fronte («${r.fonte}»)`
+          : `c'è già una riga per questo fronte (n. ${k}, «${doc.prospetti[k].fonte}»): rilancia con --sostituisci per rimpiazzarla`);
+        errori++; continue;
+      }
+      if (k >= 0) doc.prospetti[k] = r; else doc.prospetti.push(r);
+      toccate.add(k >= 0 ? k : doc.prospetti.length - 1);
+      console.log(`${k >= 0 ? 'sostituita la riga' : 'aggiunta la riga'} n. ${k >= 0 ? k : doc.prospetti.length - 1} · ${r.fonte}`);
+    }
   }
   if (errori) { console.error('niente scritto: correggi e rilancia'); process.exit(1); }
-  scrivi(doc);
-  const st = (await import('./precarica.mjs')).stato();   // nuova versione ?v= dei dati (passo 7)
-  if (!st.aggiornato) st.scrivi();
-  console.log(`dati/prospetti.json aggiornato; colori letti dall'immagine: ${punti.length}; versione dei dati aggiornata`);
-} else console.log('comandi: lati | raddrizza | aggiungi (vedi l’inizio del file)');
+  if (prova) console.log(`prova riuscita: ${toccate.size} righe valide, niente scritto`);
+  else {
+    scrivi(doc);
+    const st = (await import('./precarica.mjs')).stato();   // nuova versione ?v= dei dati (passo 7)
+    if (!st.aggiornato) st.scrivi();
+    console.log(`dati/prospetti.json aggiornato: ${toccate.size} righe; colori letti dalle immagini: ${colorati}; versione dei dati aggiornata`);
+  }
+} else console.log('comandi: lati | fronti | raddrizza | aggiungi | aggiungi-blocco (vedi l’inizio del file)');

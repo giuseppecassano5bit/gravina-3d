@@ -5,7 +5,8 @@
   "a, b = spigoli sinistro e destro visti dalla strada [e, n]; alto = sommità del muro sopra la strada (senza: gronda CTR); muro = intonaco; da = quota del piede se è un corpo sopra i tetti (torretta); base = zoccolo/piano terra [altezza, colore]; corpo = [profondità, colore del tetto] se il fronte supera la sagoma.",
   "cornici = [quota del piede, altezza, sporgenza, colore]; lesene = [x, quota piede, quota cima, larghezza].",
   "apri = aperture { t, x: [assi in m da a], y: piede sopra la strada (0 = soglia a filo strada), w, h, c: cornice di pietra, p: colore di ante o persiane, tim: 'lunetta' | 'triangolo' | 'cappello' } con t = 'f' finestra, 'pf' porta-finestra, 'porta', 'arco' (portone o vetrina ad arco; cieca: true = arco murato), 'garage' (serranda), 'vetrina', 'loggia' (arco aperto), 'oculo', 'cieca' (finestra murata); fr = spessore della cornice (0,16).",
-  "balconi = [x0, x1, quota del piano, sporgenza, colore del solaio, colore della ringhiera, assi delle mensole] (gli ultimi tre facoltativi). Su questi fronti le finestre generate si spengono."
+  "balconi = [x0, x1, quota del piano, sporgenza, colore del solaio, colore della ringhiera, assi delle mensole] (gli ultimi tre facoltativi). Su questi fronti le finestre generate si spengono.",
+  "chiaro = 0…1, facoltativo: i colori del fronte emettono quella parte di sé, per le facciate chiare che in ombra virano al bruno."
 ],
 "prospetti": [
   {
@@ -4336,6 +4337,106 @@
     "balconi": [
       [0,3.9,5,0.9,"#d8cfbc","#2b2723",[]],
       [4,5.7,5,0.6,"#d8cfbc","#2b2723",[4.3,5.4]]
+    ]
+  },
+  {
+    "fonte": "SV 28 e 30 Via Matteotti, ott 2025",
+    "nota": "Palazzo di Via Matteotti 28–30, parte ovest (pilota C6, pacchetto S01–S03, Street View ott 2025). Intonaco chiaro su un bugnato di pietra; cinque assi: finestre del piano nobile e del secondo piano con timpani (nella realtà spezzati, qui triangolari), persiane marroni (verde-grigie in alto a ovest); piano terra: serranda, porta del 28 con l'interno dipinto d'azzurro, portale ad arco fra colonne, due serrande del 30; due lapidi e due pluviali. Altezze riportate sulla gronda CTR (15,4 m). Non modellati: bugne, volute del portale, bandiere, insegne, lampioni, cavi.",
+    "a": [331.6,-19.9],
+    "b": [300.2,-15.4],
+    "alto": 15.6,
+    "muro": "#ece6d6",
+    "chiaro": 0.3,
+    "base": [4.4,"#d3c4a0"],
+    "cornici": [
+      [1.15,0.05,0.02,"#a8946e"],
+      [2.25,0.05,0.02,"#a8946e"],
+      [3.35,0.05,0.02,"#a8946e"],
+      [4.4,0.22,0.14,"#d6cab0"],
+      [15,0.6,0.4,"#d6cab0"]
+    ],
+    "lesene": [
+      [2.2,7.45,7.67,2.1,"#c3ae86"],
+      [2.2,4.83,5.05,1.9500000000000002,"#c3ae86"],
+      [8.6,7.45,7.67,2.1,"#c3ae86"],
+      [8.6,4.83,5.05,1.9500000000000002,"#c3ae86"],
+      [15,7.45,7.67,2.1,"#c3ae86"],
+      [15,4.83,5.05,1.9500000000000002,"#c3ae86"],
+      [21.5,7.45,7.67,2.1,"#c3ae86"],
+      [21.5,4.83,5.05,1.9500000000000002,"#c3ae86"],
+      [28.1,7.45,7.67,2.1,"#c3ae86"],
+      [28.1,4.83,5.05,1.9500000000000002,"#c3ae86"],
+      [2.2,12.7,12.92,2.05,"#c3ae86"],
+      [2.2,9.98,10.2,1.9,"#c3ae86"],
+      [8.6,12.7,12.92,2.05,"#c3ae86"],
+      [8.6,9.98,10.2,1.9,"#c3ae86"],
+      [15,12.7,12.92,2.05,"#c3ae86"],
+      [15,9.98,10.2,1.9,"#c3ae86"],
+      [21.5,12.7,12.92,2.05,"#c3ae86"],
+      [21.5,9.98,10.2,1.9,"#c3ae86"],
+      [28.1,12.55,12.77,2.05,"#c3ae86"],
+      [28.1,9.98,10.2,1.9,"#c3ae86"],
+      [13.3,0,0.42,0.95,"#c3ae86"],
+      [13.3,0.55,0.97,0.7,"#c3ae86"],
+      [13.3,1.1,1.52,0.95,"#c3ae86"],
+      [13.3,1.65,2.07,0.7,"#c3ae86"],
+      [13.3,2.2,2.62,0.95,"#c3ae86"],
+      [13.3,2.75,3.17,0.7,"#c3ae86"],
+      [13.3,3.3,3.72,0.95,"#c3ae86"],
+      [13.3,3.85,4.27,0.7,"#c3ae86"],
+      [17,0,0.42,0.95,"#c3ae86"],
+      [17,0.55,0.97,0.7,"#c3ae86"],
+      [17,1.1,1.52,0.95,"#c3ae86"],
+      [17,1.65,2.07,0.7,"#c3ae86"],
+      [17,2.2,2.62,0.95,"#c3ae86"],
+      [17,2.75,3.17,0.7,"#c3ae86"],
+      [17,3.3,3.72,0.95,"#c3ae86"],
+      [17,3.85,4.27,0.7,"#c3ae86"],
+      [15,3.7,4.35,0.42,"#d9c9a4"],
+      [13.3,0,4.4,0.6,"#cdbd9c"],
+      [17,0,4.4,0.6,"#cdbd9c"],
+      [15.15,4.35,4.8,4.8,"#cdbd9c"],
+      [4.2,4.6,15,0.14,"#b9b4a8"],
+      [18,0,15,0.14,"#b9b4a8"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.2,8.6,15,21.5],"y":10.3,"w":1.3,"h":2.3,"c":"#cdbb97","fr":0.24,"p":"#6e4030","tim":"triangolo"},
+      {"t":"f","x":[28.1],"y":10.3,"w":1.3,"h":2.15,"c":"#cdbb97","fr":0.24,"p":"#7f8a76","tim":"triangolo"},
+      {"t":"f","x":[2.2,8.6,15,21.5,28.1],"y":5.15,"w":1.35,"h":2.2,"c":"#cdbb97","fr":0.24,"p":"#7a432c","tim":"triangolo"},
+      {"t":"garage","x":[2.2],"y":0,"w":1.9,"h":3,"c":"#cdbd9c","p":"#77736a"},
+      {"t":"porta","x":[8.65],"y":0,"w":1.5,"h":3.1,"c":"#cdbb97","fr":0.24,"p":"#3d6f9e"},
+      {"t":"arco","x":[15],"y":0,"w":2.5,"h":3.9,"c":"#cdbd9c","p":"#2a241f"},
+      {"t":"garage","x":[21.4,28.1],"y":0,"w":1.8,"h":3.3,"c":"#cdbd9c","p":"#77736a"},
+      {"t":"cieca","x":[11.2,19.4],"y":4.2,"w":1,"h":1.2,"p":"#efece4"}
+    ]
+  },
+  {
+    "fonte": "SV 44 Via Matteotti, ott 2025",
+    "nota": "Stesso palazzo, estremità est (F14 e metà di F15), visto di sbieco in S01 (ott 2025): un asse con due finestre col timpano e il portone del 44. Altezze come la parte ovest.",
+    "a": [338.7,-20.9],
+    "b": [331.6,-19.9],
+    "alto": 15.6,
+    "muro": "#ece6d6",
+    "chiaro": 0.3,
+    "base": [4.4,"#d3c4a0"],
+    "corpo": [4,"#8f8a80"],
+    "cornici": [
+      [1.15,0.05,0.02,"#a8946e"],
+      [2.25,0.05,0.02,"#a8946e"],
+      [3.35,0.05,0.02,"#a8946e"],
+      [4.4,0.22,0.14,"#d6cab0"],
+      [15,0.6,0.4,"#d6cab0"]
+    ],
+    "lesene": [
+      [3.4,7.3,7.52,2.1,"#c3ae86"],
+      [3.4,4.68,4.9,1.9500000000000002,"#c3ae86"],
+      [3.4,12.55,12.77,2.05,"#c3ae86"],
+      [3.4,9.78,10,1.9,"#c3ae86"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.4],"y":10.1,"w":1.3,"h":2.35,"c":"#cdbb97","fr":0.24,"p":"#6e4030","tim":"triangolo"},
+      {"t":"f","x":[3.4],"y":5,"w":1.35,"h":2.2,"c":"#cdbb97","fr":0.24,"p":"#7a432c","tim":"triangolo"},
+      {"t":"porta","x":[3.5],"y":0,"w":1.4,"h":3,"c":"#cdbb97","fr":0.24,"p":"#6f7466"}
     ]
   }
 ]
