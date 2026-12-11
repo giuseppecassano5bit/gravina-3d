@@ -20,10 +20,16 @@ import { TileBuilder, rilasciaCopie } from './riquadri.js';
  *     Le celle sono allineate ai riquadri (4 × 4 per riquadro) e si chiudono con il
  *     loro riquadro (Tiles._finish).
  * ═══════════════════════════════════════════════════════════════════════ */
+/** Celle spente mandate alla scheda per fotogramma (fase 4, blocco 4): 1 003 celle da circa 80 KB in poco più di 30 fotogrammi. */
+const INVIO = 32;
+
 const Celle = {
   C: 60,
   mappa: new Map(),
   lista: [],
+  /** Fase 4, blocco 4: celle chiuse non ancora mandate alla scheda video (vedi `invia`). */
+  daInviare: [],
+  inviate: [],
   group: new THREE.Group(),
 
   init({ light = false } = {}) {
@@ -75,6 +81,7 @@ const Celle = {
         Object.assign(c, { mesh, s, centro: t.fine, n: tb.n, e0: i * this.C, e1: (i + 1) * this.C, n0: j * this.C, n1: (j + 1) * this.C, y0: bb.min.y, y1: bb.max.y });
         c.piene = c.minori = null;
         this.lista.push(c);
+        this.daInviare.push(c);
         this.group.add(mesh);
       }
     }
@@ -87,6 +94,7 @@ const Celle = {
    */
   update(camera, fuoco = null, raggio = 90) {
     const { facciate, minori, isteresi } = CONFIG.celle, k = this.light ? 'light' : 'pc', Rf = facciate[k], Rm = minori[k];
+    this._dopoInvio();
     const p = camera.position, e = p.x, n = -p.z, y = p.y;
     for (const c of this.lista) {
       const de = Math.max(c.e0 - e, 0, e - c.e1), dn = Math.max(c.n0 - n, 0, n - c.n1), dy = Math.max(c.y0 - y, 0, y - c.y1);
@@ -105,6 +113,37 @@ const Celle = {
         c.mesh.castShadow = se <= raggio && sn <= raggio && (!this.light || c.centro);
       }
     }
+    this._invia();
+  },
+
+  /**
+   * Fase 4, blocco 4: una geometria va alla scheda video solo quando Three.js la disegna, e solo allora la sua copia in
+   * memoria si libera (rilasciaCopie). Le celle spente (quasi tutte: si accendono entro 200 m) la tenevano per sempre,
+   * 60–66 MB. Qui, dopo il calcolo dei livelli e prima di renderer.render, fino a `INVIO` celle spente per
+   * fotogramma si mostrano con zero triangoli da disegnare (drawRange vuoto, niente frustum culling): Three.js le manda alla
+   * scheda senza disegnare nulla (nessuna draw call, nessun pixel); al fotogramma dopo `_dopoInvio` le rispegne. Sui telefoni la
+   * memoria della scheda e quella della pagina sono la stessa: cala la memoria JavaScript, non quella della pagina.
+   */
+  _invia() {
+    const max = INVIO;
+    while (this.inviate.length < max && this.daInviare.length) {
+      const c = this.daInviare.pop();
+      if (c.livello > 0) continue;                           // accesa: ci va da sé
+      c.mesh.geometry.setDrawRange(0, 0);
+      c.mesh.frustumCulled = false;
+      c.mesh.castShadow = false;
+      c.mesh.visible = true;
+      this.inviate.push(c);
+    }
+  },
+  _dopoInvio() {
+    for (const c of this.inviate) {
+      c.mesh.frustumCulled = true;
+      c.mesh.geometry.setDrawRange(0, Infinity);           // come prima dell'invio
+      c.mesh.visible = false;
+      c.livello = -1;                                        // il livello si ricalcola subito (visibilità e drawRange)
+    }
+    this.inviate.length = 0;
   },
 };
 
