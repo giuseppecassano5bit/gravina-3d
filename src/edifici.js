@@ -236,7 +236,14 @@ const Buildings = {
       const tb = Tiles.builderAt(ce, cn, 'edifici');
       let gMin = Infinity, gMax = -Infinity;
       for (const [e, n] of outer) { const g = Terrain.heightAt(e, n); gMin = Math.min(gMin, g); gMax = Math.max(gMax, g); }
-      const base = gMin - 0.8;
+      // blocco 6: la base scende anche dove il terreno, fra due vertici, va sotto il vertice più basso (col DTM, sul dirupo dietro
+      // l'abside della Cattedrale restava 0,1 m di vuoto sotto il muro); gMin e gMax, che fanno le altezze, restano ai vertici
+      let gLow = gMin;
+      for (let i = 0; i < outer.length; i++) {
+        const [pe, pn] = outer[i], [qe, qn] = outer[(i + 1) % outer.length], L = Math.hypot(qe - pe, qn - pn);
+        for (let k = 1; k < L; k += 1) gLow = Math.min(gLow, Terrain.heightAt(pe + (qe - pe) * k / L, pn + (qn - pn) * k / L));
+      }
+      const base = gLow - 0.8;
       const height = this.height(kind, h, area, ce, cn, seed, name);
       // blocco N3: le chiese con la facciata rifatta dalle foto hanno i muri alti come nella foto, sopra la strada
       const facade = kind === 1 ? FACCIATE.of(outer, name) : null;

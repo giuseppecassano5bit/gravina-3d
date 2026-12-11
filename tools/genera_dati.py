@@ -103,7 +103,7 @@ ALT0 = 358                                # quota (m s.l.m.) dello zero del dior
 # Fase 4, blocco 6: con il DTM della Regione Puglia lo zero scende a 352 m (il DTM dà 351,7 m alla Cattedrale; il 358 veniva
 # dalla guida Copernicus, che comprende i tetti). `main` sceglie quale vale: ALT0 è sempre la quota0 di GEO.
 ALT0_DTM = 352
-USA_DTM = False                           # blocco 6, passo 1: lettura pronta ma spenta (geo.json identico)
+USA_DTM = True                            # blocco 6, passo 2: il DTM fa il terreno dove c'è (senza gli zip resta Copernicus)
 DTM_ZIP = [Path.home() / 'Downloads' / '454132_asc.zip', Path.home() / 'Downloads' / '454143_asc.zip']
 DTM_EPSG = 32633                          # UTM 33N WGS84, dalla scheda dei metadati (blocco 5)
 
@@ -1854,7 +1854,7 @@ def dtm_raccordo(Z, G, A, step):
     Gc, Ac = G - near, A - near
     w = np.clip((blur(known.astype(float), 40 / step) - 0.5) / 0.48, 0, 1) * known
     w = w * w * (3 - 2 * w)
-    Zf = blur(np.where(known, Z, Gc), 0.7)
+    Zf = blur(np.where(known, Z, Gc), 1.5)            # come la versione leggera di Copernicus: GEO.dem è a 30 m, niente aliasing
     print(f'  DTM: copre il {100 * known.mean():.0f}% della griglia; scarto Copernicus − DTM al bordo nord {np.median(dN):+.1f} m '
           f'({np.min(dN):+.1f}…{np.max(dN):+.1f}), a sud {np.median(dS):+.1f} m')
     return Zf * w + Gc * (1 - w), Zf * w + Ac * (1 - w), w
@@ -1939,8 +1939,11 @@ def ground_model(dem_at, buildings, dtm_at=None):
     return campiona(G), grid, A, E, N, campiona(Gcop)
 
 
-def river_bed(river, dem_light):
-    """Quota del letto del torrente in ogni vertice (m s.l.m.): minimo del DSM di traverso, smussato, sempre in discesa."""
+def river_bed(river, dem_light, smooth=60):
+    """
+    Quota del letto del torrente in ogni vertice (m s.l.m.): minimo del DSM di traverso, smussato, sempre in discesa.
+    Blocco 6: col DTM (solo terreno, 8 m) il minimo è quello del DTM grezzo e la smussatura più corta (30 m).
+    """
     pts = list(river.coords)
     ys = []
     for i, (e, n) in enumerate(pts):
@@ -1951,7 +1954,7 @@ def river_bed(river, dem_light):
         ys.append(float(np.min(dem_light(e - ty / l * offs, n + tx / l * offs))))
     s = np.concatenate([[0], np.cumsum([math.dist(p, q) for p, q in zip(pts, pts[1:])])])
     ys = np.array(ys)
-    sm = np.array([np.sum(ys * np.exp(-((s - x) / 60) ** 2)) / np.sum(np.exp(-((s - x) / 60) ** 2)) for x in s])
+    sm = np.array([np.sum(ys * np.exp(-((s - x) / smooth) ** 2)) / np.sum(np.exp(-((s - x) / smooth) ** 2)) for x in s])
     return np.minimum.accumulate(sm)                  # il torrente scorre da nord verso sud
 
 
@@ -3970,6 +3973,7 @@ CLASS_CODE = {'secondary': 0, 'tertiary': 1, 'residential': 2, 'unclassified': 2
 
 COPERNICUS = ('produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 '
               'provided under COPERNICUS by the European Union and ESA; all rights reserved')
+DTM_PUGLIA = 'DTM © Regione Puglia, SIT Puglia (fogli 454132 e 454143, 2008), licenza IODL 2.0'
 ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 
 
@@ -4075,6 +4079,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'meta': {
             'fonte': f'Overture Maps Foundation {RELEASE.split("/")[-1]} · © OpenStreetMap contributors (ODbL)',
             'quote': COPERNICUS,
+            **({'dtm': DTM_PUGLIA} if ALT0 == ALT0_DTM else {}),
             'origine': list(ORIGIN), 'area': list(BOUND), 'zolle': [list(z) for z in ZOLLE], 'z0': list(Z0), 'riquadro': TILE, 'quota0': ALT0,
         },
         'names': names,
