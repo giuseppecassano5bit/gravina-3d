@@ -3,13 +3,14 @@
 dello shader) e i dettagli minori elencati (villette, arredo, gradini, recinzioni minori, torrini: spenti oltre 200 / 120 m).
 Skyline protetta e controllata da `fonti.mjs`; scatti con `skyline.mjs` (`docs/DESIGN.md`, sezione 8). Resta:
 - **triangoli ancora sopra il tetto**: PC «centro» 420k, «alta» 482k, «mongolfiera» 455k; telefono «centro» 354k, «alta» 332k,
-  «scacchi» 255k. Da decidere col committente fra: semplificare anche le facciate vicine (in «centro» 93k PC, 69k telefono), una
+  «scacchi» 255k. Decisione del committente (11/12/2026): per ora non si tocca niente, si prosegue coi blocchi 3, 4 e 7 e poi si
+  valuta se ritarare il budget o scegliere fra: semplificare anche le facciate vicine (in «centro» 93k PC, 69k telefono), una
   versione lontana delle case delle villette (`Villette.building`, 63–68k in «alta» e «mongolfiera»), le finestre in rilievo del
   centro storico nelle celle con le aperture dello shader da lontano (`Buildings.placeWindows`, 24–31k), accorciare l'orizzonte
   del telefono;
 - **memoria**: 345 MB sul PC e 323 sul telefono (prima 338 e 311), sempre oltre il tetto di 150: è il blocco 4;
-- nella panoramica (oltre 200 m) le villette perdono balconi e pannelli sul tetto: se al committente non piace, quei due strati
-  tornano nel riquadro (`Details.minore` → `tb` in `villette.js`);
+- nella panoramica (oltre 200 m) le villette perdono balconi e pannelli sul tetto: approvato dal committente (11/12/2026) come
+  compromesso;
 - `inMinori` cambia `Details.near` mentre gira il metodo: un luogo chiamato da dentro `arredo` o `vieDalVero` finisce nelle celle
   (la piazzetta di Sant'Agostino ne è esclusa con `inRiquadro`); un luogo nuovo chiamato lì va controllato con `fonti.mjs`.
 

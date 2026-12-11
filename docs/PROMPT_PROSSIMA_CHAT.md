@@ -1,20 +1,26 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-2-lod-centro`. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `main`. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md (sezione 8, con
-«Da dove vengono i triangoli» e «Celle da 60 m») e le prime righe di docs/DA_FARE.md.
+PRIMA DI TUTTO: porta `main` locale in pari con GitHub (`git fetch --prune`, `git switch main`, `git merge --ff-only origin/main`)
+e controlla che la PR del blocco 2 (`fase4-2-lod-centro`) sia unita; se non lo è, fermati e chiedimelo. Se è unita, elimina il
+branch `fase4-2-lod-centro` (locale ed eventuale remoto) e verifica che GitHub Pages si sia aggiornato senza errori
+(`gh run list --limit 3`). Poi leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md
+(sezione 1b e sezione 8, con «Da dove vengono i triangoli» e «Celle da 60 m») e le prime righe di docs/DA_FARE.md.
 
-Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocco 1 su `main` (PR #50). **Blocco 2 (grado C) fatto** sul branch
-`fase4-2-lod-centro`, non ancora spinto su GitHub: celle da 60 m (`src/celle.js`) con le parti vicine delle facciate rilevate e
-i dettagli minori elencati, aperture lontane dallo shader, zone protette e controllo della skyline in `fonti.mjs`, scatti con
-`skyline.mjs` (in `tools/test/shots/skyline/`, `diff-*.png`). Numeri: PC centro/alta/mongolfiera 420/482/455k (prima
-580/691/631k), telefono centro/alta/pausa 354/332/224k (prima 517/502/416k); draw call al massimo 63 / 41.
+Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocchi 1 e 2 su `main`. Il blocco 2 (grado C) ha messo nelle celle da 60 m
+(`src/celle.js`) le parti vicine delle facciate rilevate e i dettagli minori: PC centro/alta/mongolfiera 420/482/455k, telefono
+centro/alta/scacchi 354/332/255k, ancora sopra il tetto; draw call al massimo 63 / 41; memoria 345 / 323 MB. Decisione mia: le
+facciate vicine non si toccano ora, si prosegue col piano (blocchi 3, 4 e 7) e solo dopo si valuta se limare altro o ritarare
+il budget.
 
-Ora: se il committente ha dato l'ok visivo sugli scatti della skyline, `git push -u origin fase4-2-lod-centro` e PR verso
-`main` (titolo «Fase 4, blocco 2: LOD del centro storico, grado C», con la tabella prima/dopo di DESIGN 8); non unirla tu. Se
-non l'ha dato, chiedi cosa cambiare. Poi, col committente, decidere cosa fare dei triangoli che restano sopra il tetto
-(`docs/DA_FARE.md`, prime righe) prima del blocco 3 (`fase4-3-dati-riquadri`).
+Ora il **blocco 3, dati a riquadri**, sul branch nuovo `fase4-3-dati-riquadri` da `main`: i dati pesanti (edifici, uso del
+suolo, alberi) divisi in `dati/riquadri/i_j.json` (nuovo `tools/riquadri_dati.mjs`) e caricati quando servono; la rete delle vie
+resta intera (guida e giro usano tutto il grafo). File: `dati.js`, `riquadri.js`, `tools/precarica.mjs`, `tools/test/pages.mjs`.
+Il mondo deve restare **identico** (`impronta -- base` prima, `impronta -- dopo` identica), più `pages`, `simula`, `interazioni`,
+`prestazioni` (avvio e peso) e `fonti` (controllo della skyline verde). Prima di scrivere codice proponimi il taglio in passi
+(commit piccoli) e aspetta il mio ok; dimmi anche come gestisci le celle da 60 m e i dati preparati prima dei riquadri
+(`builderAt`, `Tiles.later`) quando i dati arrivano a pezzi, e cosa succede col teletrasporto e la mongolfiera.
 
-Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li sceglie il committente, uno script per monumento.
+Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento.
 Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`; un dettaglio nuovo
 che serve solo da vicino va nelle celle (`Details.minore`), mai un monumento.
 Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9, abbassare quella casa a ~8 m in `dati/edifici.json`.
