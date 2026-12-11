@@ -220,5 +220,11 @@
   aggiunge ai riquadri va anche nella versione lontana, semplificato, o solo in quella piena.
   Dal blocco 4.11 il tetto è ancora superato in alcune viste (numeri in `docs/DA_FARE.md`, blocco 4.11): balconi e vasi si
   disegnano solo nelle celle dentro l'inquadratura (`Balconi.update`); il resto aspetta una decisione del committente.
+  **Fase 4, blocco 2 (grado C, 11/12/2026)**: le parti solo da vicino delle facciate rilevate e i dettagli minori elencati stanno
+  nelle **celle da 60 m** (`src/celle.js`, `CONFIG.celle`: facciate piene entro 150/100 m, minori entro 200/120 m, PC/telefono).
+  Un dettaglio nuovo che serve solo da vicino va in una cella (`Details.minore`), mai se è un monumento o sta in una zona
+  protetta (`CONFIG.celle.protette`): la skyline da lontano non cambia, e `node fonti.mjs` lo controlla. Draw call al massimo 63 / 41;
+  triangoli ancora sopra il tetto in «centro», «alta», «mongolfiera» (PC) e «centro», «alta», «scacchi» (telefono):
+  numeri in `docs/DESIGN.md`, sezione 8.
 - 60 fps su PC; comandi da tastiera e touch su telefono (verticale e orizzontale).
 

@@ -1,26 +1,22 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch main. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-2-lod-centro`. Rispondi sempre in italiano.
 
 PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md (sezione 8, con
-«Da dove vengono i triangoli», e 6e nel codice di `src/riquadri.js`) e le prime righe di docs/DA_FARE.md.
+«Da dove vengono i triangoli» e «Celle da 60 m») e le prime righe di docs/DA_FARE.md.
 
-Stato: **fase 4 in corso**, piano approvato in otto blocchi (`docs/PIANO_FASE4.md`). **Blocco 1 fatto** sul branch
-`fase4-1-misure` (piano + misure, PR verso main): se non è ancora unita, chiedimi il via libera prima di partire.
-`node fonti.mjs` (in `tools/test`) conta i triangoli di ogni vista per fonte, parte del riquadro, fascia di distanza e
-riquadro; il peso sono le facciate rilevate (`Details.prospetti`, 150–200k per vista, quasi tutte oltre 100 m dalla camera),
-e il riquadro 4,10 da solo vale 170 000 triangoli e resta pieno fino a 560 m.
+Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocco 1 su `main` (PR #50). **Blocco 2 (grado C) fatto** sul branch
+`fase4-2-lod-centro`, non ancora spinto su GitHub: celle da 60 m (`src/celle.js`) con le parti vicine delle facciate rilevate e
+i dettagli minori elencati, aperture lontane dallo shader, zone protette e controllo della skyline in `fonti.mjs`, scatti con
+`skyline.mjs` (in `tools/test/shots/skyline/`, `diff-*.png`). Numeri: PC centro/alta/mongolfiera 420/482/455k (prima
+580/691/631k), telefono centro/alta/pausa 354/332/224k (prima 517/502/416k); draw call al massimo 63 / 41.
 
-Ora il **blocco 2, grado C** (scelto da me), sul branch nuovo `fase4-2-lod-centro` da main:
-(a) facciate rilevate in **celle di circa 60 m**, piene entro 150 m sul PC e 100 m sul telefono, oltre un muro col suo colore e le
-aperture disegnate dallo shader (come le finestre della città); (b) dettagli minori dei luoghi (ringhiere, arredo, giardini e
-balconi delle villette…) nelle stesse celle, spenti oltre 200 m sul PC e 120 m sul telefono; (c) versione lontana delle case del
-centro storico oltre 200 m (senza torrini, tetti semplici). **Cautela**: monumenti, chiese, cupole, campanili, Cattedrale e ponte
-non si spengono con i dettagli minori (la skyline da lontano resta intatta); le facciate vicine non si toccano. Stime: PC
-centro/alta/mongolfiera ~440/~445/~320k, telefono centro/alta/pausa ~300/~260/~250k. Prima di scrivere codice proponimi il
-taglio in passi (commit piccoli) e aspetta il mio ok; poi `fonti` e `prestazioni` prima e dopo, `impronta` (viste vicine),
-`simula`, `interazioni`, `pages`, scatti della skyline prima e dopo (alta, mongolfiera) da farmi vedere.
+Ora: se il committente ha dato l'ok visivo sugli scatti della skyline, `git push -u origin fase4-2-lod-centro` e PR verso
+`main` (titolo «Fase 4, blocco 2: LOD del centro storico, grado C», con la tabella prima/dopo di DESIGN 8); non unirla tu. Se
+non l'ha dato, chiedi cosa cambiare. Poi, col committente, decidere cosa fare dei triangoli che restano sopra il tetto
+(`docs/DA_FARE.md`, prime righe) prima del blocco 3 (`fase4-3-dati-riquadri`).
 
-Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento (`docs/DA_FARE.md`).
-Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`.
+Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li sceglie il committente, uno script per monumento.
+Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`; un dettaglio nuovo
+che serve solo da vicino va nelle celle (`Details.minore`), mai un monumento.
 Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9, abbassare quella casa a ~8 m in `dati/edifici.json`.
 
 Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/,
