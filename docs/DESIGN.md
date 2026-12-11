@@ -911,6 +911,35 @@ piena. I tetti cambiano ancora col riquadro a 560 m (decisione del committente: 
   il mezzo che si muove). Da lontano: facciate piatte con le aperture dello shader, niente torrini, e nella panoramica le villette
   senza balconi e pannelli sul tetto.
 
+**Memoria (fase 4, blocco 4, 11/12/2026).** `tools/test/memoria.mjs` divide la memoria JavaScript per voce, come `fonti.mjs`
+i triangoli; `prestazioni.mjs` la legge dopo la pulizia (garbage collection via CDP: i 345 MB del blocco 2 erano 321 dopo).
+Prima del blocco, PC 324 MB e telefono 303 dopo le viste: **l'85 % erano le copie in memoria delle geometrie** che Three.js
+tiene dopo averle mandate alla scheda e che nel diorama nessuno rilegge (riquadri 175 / 157 MB, di cui `aInfo` 76, posizioni 57,
+colori 28, normali 14; celle 81 MB); il resto circa 46 MB (cache dei riquadri 14, terreno 5, mappa della pausa 5, edifici 4,
+dettagli 2, `GEO` meno di 1). Le texture (6, PMREM compresa) stanno sulla scheda.
+- **Passo 2**: `rilasciaCopie` (`src/riquadri.js`) calcola scatola e sfera e poi, con `onUpload`, libera la copia di ogni
+  attributo appena la geometria è sulla scheda. Con `&copie` le copie restano (prove che rileggono le geometrie). Dopo una perdita
+  del contesto WebGL le geometrie non si possono rimandare: messaggio e ricarica della pagina (`main.js`).
+- **Passo 3**: una geometria va alla scheda solo quando è disegnata, e le celle spente (quasi tutte) tenevano la copia: 60–66 MB.
+  `Celle._invia` ne mostra fino a 32 per fotogramma con il drawRange vuoto e senza frustum culling (Three.js le carica senza
+  disegnare: nessuna draw call, nessun pixel), `_dopoInvio` le rispegne al fotogramma dopo; in poco più di 30 fotogrammi sono tutte
+  sulla scheda.
+
+| Memoria JavaScript dopo la pulizia (`prestazioni`) | prima | passo 2 | passo 3 |
+|---|---|---|---|
+| PC | 324 MB | 143 MB | **87 MB** |
+| telefono | 303 MB | 149 MB | **85 MB** |
+
+  `memoria.mjs` (dopo le viste): PC 92 MB, telefono 100 (V8 senza buffer 48; cache dei riquadri 14; copie dei riquadri mai
+  inquadrati 17 / 27 MB). Sulla scheda: riquadri circa 153 / 123 MB e celle 80 MB. Triangoli, draw call e fps invariati; «pronto»
+  2,85 / 2,77 s e «completo» 4,30 / 4,18 s (prima 2,81 / 2,75 e 4,19 / 4,08: entro le oscillazioni); `impronta` identica salvo il
+  contatore delle geometrie sulla scheda (74 → 1 054, l'effetto voluto).
+- **Piano di riserva, non fatto** (decisione del committente, 11/12/2026): lo scarico dalla scheda delle parti solo da vicino dei
+  riquadri lontani fuori dal centro storico (60–80 MB in una vista tipica, fino a 93): geometria con le sole parti lontane rifatta
+  dai dati oltre 900 / 700 m, ricostruzione intera sotto gli 800 m nei 7 ms di `buildSome` (2,9 ms in media, 22 al massimo, in due
+  metà), teletrasporto che ricostruisce entro 560 m nella dissolvenza; esclusi i riquadri con strati preparati (`builderAt`,
+  `later`, luoghi) e le celle. Si attiva solo se sui telefoni veri la memoria non basta o con l'espansione del blocco 8.
+
 Nel blocco G il peso è sceso nonostante figurina, camera e radio: nodi, vie, vie decorative ed
 edifici del centro storico ora usano il `CODEC` (a 0,1 m, senza perdite), da 90 a 55 KB compressi.
 

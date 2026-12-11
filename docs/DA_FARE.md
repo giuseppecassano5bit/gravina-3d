@@ -1,3 +1,16 @@
+**Fase 4, blocco 4: memoria (11/12/2026, branch `fase4-4-scarico`)**: la memoria JavaScript (dopo la pulizia) scende da 324 a
+**87 MB** sul PC e da 303 a **85** sul telefono, sotto il tetto di 150, col mondo identico. L'85 % erano le copie in memoria delle
+geometrie di riquadri e celle: si liberano dopo l'invio alla scheda (`rilasciaCopie`), e le celle spente ci vanno appena chiuse
+(`Celle._invia`). Prova nuova `tools/test/memoria.mjs` (memoria per voce); dettagli in `docs/DESIGN.md`, sezione 8. Resta:
+- **piano di riserva pronto, non attivato** (decisione del committente): lo scarico dalla scheda video delle parti solo da vicino
+  dei riquadri lontani fuori dal centro storico, 60–80 MB in una vista tipica; si fa solo se sui telefoni veri la memoria non
+  basta o quando si espande la mappa (blocco 8). Disegno in `docs/DESIGN.md` 8 e `docs/PIANO_FASE4.md`;
+- sul telefono la memoria della scheda è la stessa della pagina: le geometrie sulla scheda valgono circa 200 MB (riquadri 123,
+  celle 80); da provare su un telefono vero;
+- nessun codice deve rileggere le geometrie di riquadri e celle; le prove che lo fanno usano `&copie` (`tools/test/README.md`);
+- dopo una perdita del contesto WebGL la pagina si ricarica (non più il ripristino di Three.js): da vedere su un telefono vero;
+- ancora sopra il tetto dei triangoli: PC «centro», «alta», «mongolfiera»; telefono «centro», «alta», «scacchi» (blocco 2).
+
 **Fase 4, blocco 3: rinviato al blocco 8 (11/12/2026, decisione del committente)**: con i dati di oggi dividere `geo.json` in
 riquadri non conviene (157 KB compressi, 63 di edifici della città; a 240 m 136 file da 331 B; tutta la città serve già
 all'avvio a `Raddrizza`, minimappa, `Tiles.init` e luoghi; avvio limitato dal processore). Misure e disegno per il blocco 8 in
