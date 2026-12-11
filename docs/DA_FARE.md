@@ -5,6 +5,9 @@ Quattro Fontane fatto da script in Blender senza interfaccia (`tools/blender/`, 
   monumento, che usa `lowpoly.py`; il pilota copia il procedurale, i prossimi dovrebbero essere modelli più fedeli ma sempre
   sotto i triangoli del procedurale (oggi molti monumenti sono fusi nei riquadri: vanno prima separati in una mesh loro come
   `quattroFontane`, e ognuno costa una draw call quando è in vista);
+- **Draco da verificare**: su GitHub Pages `quattro-fontane.glb` si carica senza scaricare il decoder Draco (11/12/2026); per
+  i monumenti più grandi controllare che la compressione Draco nell'esportazione di Blender sia davvero attiva (il `.glb` del
+  pilota per ora non si tocca);
 - `lowpoly.py` sa fare parallelepipedi, solidi di rotazione, estrusi convessi e icosaedri: archi, volte e cupole andranno aggiunti;
 - il pelo dell'acqua delle vasche nel procedurale è alla stessa quota del bordo e sfarfalla (nel .glb, per la quantizzazione,
   no): da alzare di qualche centimetro quando si rifanno le vasche.
