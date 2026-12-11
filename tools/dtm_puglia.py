@@ -375,13 +375,282 @@ def cmd_confronto(args):
     out('- Copernicus ha pixel di circa 23 × 30 m e il DTM celle di 8 m: uno spostamento sotto i 5–8 m non è distinguibile da questo confronto.')
     return cf
 
+# ── Il terreno disegnato oggi nel diorama (Terrain.heightAt, via Chromium) ────────────────────────
+
+class Lotto:
+    """Raccoglie punti (est, nord) con un nome e li misura nel diorama in un'unica apertura di Chromium (~30 s).
+    Il risultato sta in tools/.cache (fuori da git), chiave = i punti: con `--rifai` si rimisura, per esempio dopo aver
+    cambiato il terreno."""
+
+    def __init__(self):
+        self.parti, self.fette, self.tot = [], {}, 0
+        self.y = None
+
+    def aggiungi(self, nome, e, n):
+        e, n = np.ravel(e).astype(float), np.ravel(n).astype(float)
+        self.fette[nome] = slice(self.tot, self.tot + e.size)
+        self.parti.append(np.column_stack([e, n]))
+        self.tot += e.size
+
+    def esegui(self, rifai=False):
+        import hashlib
+        import subprocess
+        import tempfile
+        pts = np.round(np.concatenate(self.parti), 2)
+        chiave = hashlib.sha1(pts.tobytes()).hexdigest()[:12]
+        cache = ROOT / 'tools' / '.cache' / f'dtm-diorama-{chiave}.json'
+        if cache.is_file() and not rifai:
+            self.y = np.array(json.loads(cache.read_text()))
+            return
+        out(f'misuro {len(pts)} punti nel diorama (Chromium, circa 30 s)…', file=sys.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / 'punti.json', Path(tmp) / 'quote.json'
+            a.write_text(json.dumps(pts.tolist()))
+            subprocess.run(['node', 'terreno-diorama.mjs', str(a), str(b)], cwd=ROOT / 'tools' / 'test', check=True, stdout=subprocess.DEVNULL)
+            self.y = np.array(json.loads(b.read_text()))
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(self.y.tolist()))
+
+    def y_di(self, nome):
+        return self.y[self.fette[nome]]
+
+
+def ricampiona(flat, passo):
+    """Punti ogni `passo` m lungo la polilinea piatta, con la tangente (versore) in ogni punto."""
+    p = np.array(flat, float).reshape(-1, 2)
+    seg = np.diff(p, axis=0)
+    lun = np.hypot(seg[:, 0], seg[:, 1])
+    cum = np.concatenate([[0], np.cumsum(lun)])
+    t = np.arange(0, cum[-1], passo)
+    k = np.clip(np.searchsorted(cum, t, side='right') - 1, 0, len(seg) - 1)
+    f = (t - cum[k]) / np.maximum(lun[k], 1e-9)
+    pts = p[k] + seg[k] * f[:, None]
+    tang = seg[k] / np.maximum(lun[k], 1e-9)[:, None]
+    return pts, tang
+
+
+S_PROFILO = np.arange(-80.0, 80.1, 4.0)           # m dal ciglio disegnato lungo la normale; > 0 verso il torrente
+PENDENZA_CIGLIO = 0.25                            # il ciglio vero è il primo punto, dall'altopiano, che scende più del 25%
+
+
+class Cigli:
+    """Profili trasversali ai due cigli disegnati (`GEO.rims`) e posizione del ciglio nel DTM e in Copernicus."""
+
+    def __init__(self, geo, mondo, dtm, cop, lotto):
+        self.lati = {}
+        for lato in ('east', 'west'):
+            pts, tang = ricampiona(geo['rims'][lato], 15)
+            nor = np.column_stack([-tang[:, 1], tang[:, 0]])
+            piu = dist_polilinea(pts[:, 0] + 3 * nor[:, 0], pts[:, 1] + 3 * nor[:, 1], geo['river'])
+            meno = dist_polilinea(pts[:, 0] - 3 * nor[:, 0], pts[:, 1] - 3 * nor[:, 1], geo['river'])
+            nor = np.where((piu < meno)[:, None], nor, -nor)                   # la normale guarda il torrente
+            ge = pts[:, [0]] + S_PROFILO[None, :] * nor[:, [0]]
+            gn = pts[:, [1]] + S_PROFILO[None, :] * nor[:, [1]]
+            d = dtm_locale(mondo, dtm, ge, gn)
+            c = cop.at(ge, gn)
+            lotto.aggiungi(lato, ge, gn)
+            self.lati[lato] = dict(pts=pts, ge=ge, gn=gn, dtm=d, cop=c)
+
+    @staticmethod
+    def ciglio(z, soglia=PENDENZA_CIGLIO):
+        """Per ogni riga di quote (dall'altopiano al torrente) la distanza `s` dove la discesa supera `soglia`; NaN se non c'è
+        o se il profilo è già ripido al primo passo (il ciglio vero è più indietro di quanto il profilo arrivi)."""
+        pen = np.diff(z, axis=1) / (S_PROFILO[1] - S_PROFILO[0])
+        out_ = np.full(len(z), np.nan)
+        for i, r in enumerate(pen):
+            k = np.flatnonzero(r < -soglia)
+            if k.size and k[0] > 0 and not np.isnan(z[i]).any():
+                out_[i] = S_PROFILO[k[0]]
+        return out_
+
+    def calcola(self, lotto, quota0):
+        for lato, d in self.lati.items():
+            d['y_di'] = lotto.y_di(lato).reshape(d['ge'].shape)
+            d['s_dtm'] = self.ciglio(d['dtm'])
+            d['s_cop'] = self.ciglio(d['cop'])
+            d['s_par'] = self.ciglio(d['dtm'], 0.5)
+            k0 = int(np.argmin(np.abs(S_PROFILO)))
+            k_in = int(np.argmin(np.abs(S_PROFILO + 40)))
+            d['dtm_rim'] = d['dtm'][:, k0] - quota0                           # il DTM dove sta il ciglio disegnato
+            d['dtm_in'] = d['dtm'][:, k_in] - quota0                          # il DTM 40 m dentro l'altopiano
+            d['di_rim'] = d['y_di'][:, k0]
+            d['di_in'] = d['y_di'][:, k_in]
+
+
+def riga_dist(nome, v, fmt='{:+.1f}'):
+    v = np.asarray(v, float)
+    v = v[~np.isnan(v)]
+    if v.size < 3:
+        return f'| {nome} | {v.size} | | | | |'
+    p = np.percentile(v, [10, 50, 90])
+    return f'| {nome} | {v.size} | ' + ' | '.join(fmt.format(x) for x in (v.mean(), p[1], p[0], p[2])) + ' |'
+
+
+FASCE_NORD = [(-2300, -300, 'a sud di nord −300 (Fondovico e oltre)'), (-300, 0, 'nord −300…0'), (0, 300, 'nord 0…300 (Cattedrale, ponte)'),
+              (300, 650, 'nord 300…650'), (650, 1000, 'nord 650…1000')]
+
+
+def rapporto_cigli(cg, quota0):
+    out('## Cigli disegnati a mano (`GEO.rims`) contro il DTM\n')
+    out('Profili ogni 15 m lungo il ciglio, ortogonali, da 80 m dentro l\'altopiano a 80 m verso il torrente. Il «ciglio nel DTM» è il primo '
+        f'punto, dall\'altopiano, dove il terreno scende più del {PENDENZA_CIGLIO * 100:.0f}% (passo 4 m). Distanze `s` in metri, positive verso il torrente: '
+        's > 0 vuol dire che il ciglio vero sta più verso il canyon di quello disegnato.\n')
+    for lato, nome in (('east', 'Sponda della città (ciglio est)'), ('west', 'Sponda di Botromagno (ciglio ovest)')):
+        d = cg.lati[lato]
+        n = d['pts'][:, 1]
+        out(f'### {nome}\n')
+        out('| tratto | profili | media | mediana | p10 | p90 |')
+        out('|---|---|---|---|---|---|')
+        for a, b, tit in FASCE_NORD:
+            m = (n >= a) & (n < b)
+            if m.sum():
+                out(riga_dist(f'{tit}: ciglio DTM, s (m)', d['s_dtm'][m]))
+        out(riga_dist('tutto: ciglio DTM (discesa > 25%), s (m)', d['s_dtm']))
+        out(riga_dist('tutto: inizio parete DTM (discesa > 50%), s (m)', d['s_par']))
+        out(riga_dist('tutto: ciglio Copernicus (discesa > 25%), s (m)', d['s_cop']))
+        out(f'| profili senza ciglio determinabile (già ripidi a 80 m dentro, o senza discesa) | {int(np.isnan(d["s_dtm"]).sum())} di {len(d["s_dtm"])} | | | | |')
+        out('')
+        out('| quote (m rispetto a quota0) | profili | media | mediana | p10 | p90 |')
+        out('|---|---|---|---|---|---|')
+        out(riga_dist('DTM sul ciglio disegnato', d['dtm_rim']))
+        out(riga_dist('diorama sul ciglio disegnato', d['di_rim']))
+        out(riga_dist('diorama − DTM sul ciglio', d['di_rim'] - d['dtm_rim']))
+        out(riga_dist('DTM 40 m dentro l\'altopiano', d['dtm_in']))
+        out(riga_dist('diorama 40 m dentro l\'altopiano', d['di_in']))
+        out(riga_dist('diorama − DTM a 40 m dentro', d['di_in'] - d['dtm_in']))
+        out('')
+
+
+def rapporto_torrente(geo, mondo, dtm, cop, quota0):
+    p = np.array(geo['river'], float).reshape(-1, 2)
+    ry = np.array(geo['riverY'], float)
+    ang = np.linspace(0, 2 * math.pi, 9)[:-1]
+    ge = p[:, [0]] + 12 * np.r_[0, np.cos(ang)][None, :]
+    gn = p[:, [1]] + 12 * np.r_[0, np.sin(ang)][None, :]
+    d = dtm_locale(mondo, dtm, ge, gn)
+    c = cop.at(ge, gn)
+    fondo_d = np.where(np.isnan(d).all(axis=1), np.nan, np.nanmin(np.where(np.isnan(d), np.inf, d), axis=1)) - quota0
+    fondo_c = c.min(axis=1) - quota0
+    out('## Letto del torrente: `GEO.riverY` contro il DTM\n')
+    out('Per ogni vertice del torrente, il punto più basso entro 12 m. `riverY` è il letto che il diorama usa (dal DSM Copernicus, sempre in discesa '
+        'verso sud). Differenze = disegnato − DTM.\n')
+    out('| tratto | vertici | media | mediana | p10 | p90 |')
+    out('|---|---|---|---|---|---|')
+    n = p[:, 1]
+    for a, b, tit in FASCE_NORD + [(1000, 1700, 'nord 1000…1700 (Capotenda)')]:
+        m = (n >= a) & (n < b)
+        if m.sum():
+            out(riga_dist(f'{tit}: riverY − DTM', (ry - fondo_d)[m]))
+    out(riga_dist('tutto: riverY − DTM', ry - fondo_d))
+    out(riga_dist('tutto: Copernicus − DTM (fondo)', fondo_c - fondo_d))
+    out('')
+
+
+def punti_sensibili(geo):
+    ponte = geo['bridges'][0]
+    pts = [('Cattedrale (origine)', 0.0, 0.0), ('Belvedere della Cattedrale', -27.0, 19.0),
+           ('Ponte: testata est', ponte[0], ponte[1]), ('Ponte: testata ovest', ponte[2], ponte[3]),
+           ('Ponte: metà campata', (ponte[0] + ponte[2]) / 2, (ponte[1] + ponte[3]) / 2)]
+    w = np.array(geo['walls'][0], float).reshape(-1, 2)
+    for i, (e, n) in enumerate(w, 1):
+        pts.append((f'Muraglione, vertice {i}', float(e), float(n)))
+    return pts
+
+
+def rapporto_punti(geo, mondo, dtm, cop, lotto):
+    out('## Punti sensibili: DTM, Copernicus e terreno disegnato\n')
+    out('Quote in metri rispetto a `quota0`. «Intorno» = minimo e massimo del DTM entro 20 m; pendenza = massima del DTM entro 12 m.\n')
+    out('| punto | est, nord | DTM | Copernicus | diorama | diorama − DTM | intorno DTM (min…max) | pendenza max | dal ciglio disegnato |')
+    out('|---|---|---|---|---|---|---|---|---|')
+    ang = np.linspace(0, 2 * math.pi, 17)[:-1]
+    for k, (nome, e, n) in enumerate(punti_sensibili(geo)):
+        q = float(dtm_locale(mondo, dtm, e, n)) - mondo.quota0
+        c = float(cop.at(e, n)) - mondo.quota0
+        di = float(lotto.y_di('punti')[k])
+        raggi = [(r * np.cos(ang), r * np.sin(ang)) for r in (6, 12, 20)]
+        z20 = np.concatenate([dtm_locale(mondo, dtm, e + dx, n + dy) for dx, dy in raggi]) - mondo.quota0
+        z12 = dtm_locale(mondo, dtm, e + 12 * np.cos(ang), n + 12 * np.sin(ang))
+        pend = np.nanmax(np.abs(z12 - float(dtm_locale(mondo, dtm, e, n)))) / 12 if not np.isnan(z12).all() else float('nan')
+        dr = min(float(dist_polilinea(np.array([e]), np.array([n]), geo['rims'][l])[0]) for l in ('east', 'west'))
+        out(f'| {nome} | {e:+.0f}, {n:+.0f} | {q:+.1f} | {c:+.1f} | {di:+.1f} | {di - q:+.1f} | {np.nanmin(z20):+.1f}…{np.nanmax(z20):+.1f} | '
+            f'{pend * 100:.0f}% | {dr:.0f} m |')
+    out('')
+
+
+PROFILI = [('Ponte Acquedotto', 297.0), ('Sotto la Cattedrale e il belvedere', 5.0), ('Muraglioni del Fondovico', -190.0), ('Piaggio', 120.0)]
+PROFILO_E = np.arange(-320.0, 160.1, 2.0)
+
+
+class Profili:
+    def __init__(self, geo, mondo, dtm, cop, lotto):
+        self.dati = {}
+        for nome, n in PROFILI:
+            ge, gn = PROFILO_E, np.full(PROFILO_E.shape, n)
+            lotto.aggiungi('prof:' + nome, ge, gn)
+            self.dati[nome] = dict(n=n, e=ge, dtm=dtm_locale(mondo, dtm, ge, gn) - mondo.quota0, cop=cop.at(ge, gn) - mondo.quota0)
+
+    def calcola(self, lotto, geo):
+        for nome, d in self.dati.items():
+            d['di'] = lotto.y_di('prof:' + nome)
+            d['rims'] = {}
+            for lato in ('east', 'west'):
+                p = np.array(geo['rims'][lato], float).reshape(-1, 2)
+                x = []
+                for (a, b), (c, e) in zip(p[:-1], p[1:]):
+                    if (b - d['n']) * (e - d['n']) <= 0 and b != e:
+                        x.append(a + (c - a) * (d['n'] - b) / (e - b))
+                d['rims'][lato] = x
+            r = np.array(geo['river'], float).reshape(-1, 2)
+            xs = [a + (c - a) * (d['n'] - b) / (e - b) for (a, b), (c, e) in zip(r[:-1], r[1:]) if (b - d['n']) * (e - d['n']) <= 0 and b != e]
+            d['torrente'] = xs
+
+    def rapporto(self):
+        out('## Profili trasversali (est → ovest-est a nord fisso)\n')
+        out('Quote in metri rispetto a `quota0`; differenze «diorama − DTM» e «Copernicus − DTM» sul tratto con DTM.\n')
+        out('| profilo | nord | DTM min…max | diorama min…max | Copernicus min…max | diorama − DTM: media, max | Copernicus − DTM: media, max | ciglio est / ovest disegnati (est) | torrente (est) |')
+        out('|---|---|---|---|---|---|---|---|---|')
+        for nome, d in self.dati.items():
+            ok = ~np.isnan(d['dtm'])
+            dd, cc = (d['di'] - d['dtm'])[ok], (d['cop'] - d['dtm'])[ok]
+            f = lambda a: f'{np.nanmin(a):+.1f}…{np.nanmax(a):+.1f}'
+            re_, rw = d['rims']['east'], d['rims']['west']
+            out(f'| {nome} | {d["n"]:+.0f} | {f(d["dtm"])} | {f(d["di"][ok])} | {f(d["cop"][ok])} | {dd.mean():+.1f}, {dd[np.argmax(np.abs(dd))]:+.1f} | '
+                f'{cc.mean():+.1f}, {cc[np.argmax(np.abs(cc))]:+.1f} | {", ".join(f"{x:+.0f}" for x in re_) or "—"} / {", ".join(f"{x:+.0f}" for x in rw) or "—"} | '
+                f'{", ".join(f"{x:+.0f}" for x in d["torrente"]) or "—"} |')
+        out('')
+        for nome, d in self.dati.items():
+            out(f'**{nome}** (nord {d["n"]:+.0f}), ogni 20 m, da ovest a est — est: DTM / diorama / Copernicus')
+            ok = np.arange(0, len(d['e']), 10)
+            out('`' + ' '.join(f'{d["e"][i]:+.0f}:{d["dtm"][i]:+.0f}/{d["di"][i]:+.0f}/{d["cop"][i]:+.0f}' for i in ok if not np.isnan(d['dtm'][i])) + '`')
+            out('')
+
+
+def cmd_cigli(args):
+    geo = carica_geo()
+    mondo = Mondo(geo)
+    dtm = leggi_fogli(args.zip)
+    cop = Copernicus(mondo)
+    lotto = Lotto()
+    cg = Cigli(geo, mondo, dtm, cop, lotto)
+    pr = Profili(geo, mondo, dtm, cop, lotto)
+    lotto.aggiungi('punti', [e for _, e, _ in punti_sensibili(geo)], [n for _, _, n in punti_sensibili(geo)])
+    lotto.esegui(args.rifai)
+    cg.calcola(lotto, mondo.quota0)
+    pr.calcola(lotto, geo)
+    rapporto_cigli(cg, mondo.quota0)
+    rapporto_torrente(geo, mondo, dtm, cop, mondo.quota0)
+    rapporto_punti(geo, mondo, dtm, cop, lotto)
+    pr.rapporto()
+    return cg, pr, lotto
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto)):
+    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto), ('cigli', cmd_cigli)):
         p = sub.add_parser(nome)
         p.add_argument('--zip', nargs='+', default=ZIP_PREDEFINITI, help='zip (o .asc) del DTM; di norma i due fogli nei Download')
+        p.add_argument('--rifai', action='store_true', help='rimisura il terreno del diorama invece di usare la cache in tools/.cache')
         p.set_defaults(fn=fn)
     args = ap.parse_args()
     args.fn(args)
