@@ -18,3 +18,21 @@ export async function sagome() {
   fs.writeFileSync(cache, JSON.stringify(out));
   return out;
 }
+
+/** Le vie di dati/geo.json: [{ nome, punti: [[e, n], …] }], un pezzo per arco della rete. Stessa cache delle sagome. */
+export async function vie() {
+  const cache = path.join(HERE, '.cache/vie.json');
+  const geo = path.join(HERE, '../dati/geo.json');
+  if (fs.existsSync(cache) && fs.statSync(cache).mtimeMs > fs.statSync(geo).mtimeMs) return JSON.parse(fs.readFileSync(cache));
+  const { open } = await import('./test/common.mjs');
+  const { browser, page } = await open();
+  const out = await page.evaluate(() => window.gravina.GEO.edges.map((r) => {
+    const punti = [];
+    for (let k = 0; k < r[5].length; k += 2) punti.push([r[5][k], r[5][k + 1]]);
+    return { nome: window.gravina.GEO.names[r[3]] ?? '', punti };
+  }));
+  await browser.close();
+  fs.mkdirSync(path.dirname(cache), { recursive: true });
+  fs.writeFileSync(cache, JSON.stringify(out));
+  return out;
+}

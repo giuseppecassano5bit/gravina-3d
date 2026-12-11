@@ -1,5 +1,6 @@
 // Annotatore di facciate (lavoro-mappa). Una sola immagine raddrizzata e in metri al posto di tante misure a pixel.
 //   node tools/facciata.mjs lati E N                      lati delle sagome entro 12 m: a (sinistra) e b (destra) dalla strada
+//   node tools/facciata.mjs fronti --via NOME [--tratto E0,N0,E1,N1]   tutti i fronti che guardano la via, in ordine
 //   node tools/facciata.mjs raddrizza FOTO out.png --sv LAT,LON,H,P --a E,N --b E,N [--alto 15]     screenshot di Street View (fov 90)
 //        con --ancora px,py=E,N (ripetibile, almeno 2; facoltativa la quota: px,py=E,N,Z) la camera non è la posizione del pano ma quella
 //        ricavata dai punti noti: stampa posizione vera, distanza dal muro e scarto in pixel di ogni ancora (--stima-f e --stima-occhio
@@ -46,6 +47,11 @@ if (cmd === 'lati') {
     });
   }
   out.sort((x, y) => x[0] - y[0]).slice(0, 14).forEach(([d, s]) => console.log(`${d.toFixed(1).padStart(5)} m  ${s}`));
+} else if (cmd === 'fronti') {
+  const { fronti, stampa } = await import('./fronti.mjs');
+  const via = argv[argv.indexOf('--via') + 1];
+  if (argv.indexOf('--via') < 0 || !via) { console.error('uso: node tools/facciata.mjs fronti --via NOME [--tratto E0,N0,E1,N1]'); process.exit(1); }
+  stampa(await fronti(via, opt('--tratto')));
 } else if (cmd === 'raddrizza') {
   const [foto, uscita] = argv;
   const sv = opt('--sv'), a = opt('--a'), b = opt('--b'), angoli = opt('--angoli'), misure = opt('--misure');
@@ -163,4 +169,4 @@ if (cmd === 'lati') {
   const st = (await import('./precarica.mjs')).stato();   // nuova versione ?v= dei dati (passo 7)
   if (!st.aggiornato) st.scrivi();
   console.log(`dati/prospetti.json aggiornato; colori letti dall'immagine: ${punti.length}; versione dei dati aggiornata`);
-} else console.log('comandi: lati | raddrizza | aggiungi (vedi l’inizio del file)');
+} else console.log('comandi: lati | fronti | raddrizza | aggiungi (vedi l’inizio del file)');
