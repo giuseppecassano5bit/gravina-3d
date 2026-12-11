@@ -14,10 +14,11 @@ const SUN_DIR = (() => {
 })();
 
 /**
- * Cielo al tramonto (Golden hour) disegnato su canvas e usato come mappa equirettangolare:
- * sfondo della scena e luce ambientale (riflessi sulla carrozzeria e sugli edifici).
+ * Cielo al tramonto (Golden hour) disegnato su canvas e usato come mappa equirettangolare. Due versioni: lo sfondo della
+ * scena (quello che si vede) e, con `ambiente`, la luce d'ambiente di edifici e strade (fase 3, blocco D): dalla parte
+ * opposta al sole è azzurro-lavanda e il suolo è meno bruno, così le facce in ombra non virano al marrone.
  */
-function createSkyTexture() {
+function createSkyTexture({ ambiente = false } = {}) {
   const W = 1024, H = 512;
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
@@ -35,6 +36,19 @@ function createSkyTexture() {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   const u = Math.atan2(SUN_DIR.z, SUN_DIR.x) / TAU + 0.5;
+  if (ambiente) {
+    // velo freddo, nullo verso il sole (u) e pieno dalla parte opposta
+    for (let x = 0; x < W; x += 8) {
+      const lontano = (1 - Math.cos((x / W - u) * TAU)) / 2;
+      const velo = ctx.createLinearGradient(0, 0, 0, H);
+      velo.addColorStop(0.00, `rgba(120, 150, 215, ${0.35 * lontano})`);
+      velo.addColorStop(0.50, `rgba(165, 175, 225, ${0.80 * lontano})`);
+      velo.addColorStop(0.60, `rgba(150, 145, 160, ${0.25 + 0.45 * lontano})`);
+      velo.addColorStop(1.00, 'rgba(120, 112, 110, 0.45)');
+      ctx.fillStyle = velo;
+      ctx.fillRect(x, 0, 8, H);
+    }
+  }
   const v = Math.asin(SUN_DIR.y) / Math.PI + 0.5;
   const sx = u * W, sy = (1 - v) * H;
   for (const ox of [-W, 0, W]) {
@@ -65,12 +79,14 @@ function createScene(renderer, { shadowSize = 2048 } = {}) {
   const sky = createSkyTexture();
   scene.background = sky;
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromEquirectangular(sky).texture;
+  const ambiente = createSkyTexture({ ambiente: true });
+  scene.environment = pmrem.fromEquirectangular(ambiente).texture;
   scene.environmentIntensity = 0.58;
+  ambiente.dispose();
   pmrem.dispose();
   scene.fog = new THREE.Fog('#e2a16d', CONFIG.city.fogNear, CONFIG.city.fogFar);
 
-  const hemi = new THREE.HemisphereLight('#ffd5b2', '#563e2f', 0.58);
+  const hemi = new THREE.HemisphereLight('#c9d0e6', '#7a6a58', 0.75);
   const sun = new THREE.DirectionalLight('#ffa958', 3.15);
   sun.castShadow = true;
   sun.shadow.mapSize.set(shadowSize, shadowSize);
