@@ -45,7 +45,7 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=5d27c2eda3', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=2eef294d45', edifici: 'dati/edifici.json?v=790dfe91a4', prospetti: 'dati/prospetti.json?v=473316168d' },
+  file: { geo: 'dati/geo.json?v=5d27c2eda3', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=3bacfc0379', prospetti: 'dati/prospetti.json?v=473316168d' },
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {

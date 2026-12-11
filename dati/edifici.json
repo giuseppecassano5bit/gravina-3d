@@ -22,6 +22,7 @@
  {"at": [56.7, -147.7], "r": 1.5, "gronda": 9, "tetto": "piano", "colore": "#a7a297", "senzaFinestre": true, "cortile": [[55, -139], [65.8, -143.1], [61, -155.8], [50.2, -151.7]], "nota": "Convento di Sant'Agostino (Street View ott 2025 ed Earth 2024): tetti piani grigi sotto l'attico; cortile = il chiostro"},
  {"at": [129.8, -110.5], "r": 1.5, "gronda": 11.6, "tetto": "piano", "colore": "#b9b1a2", "senzaFinestre": true, "nota": "Palazzo bianco della farmacia in Piazza Pellicciari (OSM w170): i dati lo davano di 7,8 m, in Street View è alto quanto il palazzo dei tre archi (~15 m sulla strada, quota assoluta 11,6); aperture solo quelle di dati/prospetti.json"},
  {"at": [263.7, -80.8], "r": 1.2, "alto": 7.2, "nota": "Corpo dietro la torre dell'orologio: la CTR 2006 vi misura la torre (20,6 m). Google Earth 3D (giugno 2024): intorno circa tre piani; resta l'altezza di prima (fase 3, B2)"},
- {"at": [142, -101.4], "r": 1.2, "alto": 15.4, "nota": "Piazza Pellicciari 30: facciata rilevata su Street View (mag 2025) alta 15,4 m; la CTR 2006 dà 18,9 m, che da Google Earth 3D sembra la parte arretrata (fase 3, B2)"}
+ {"at": [142, -101.4], "r": 1.2, "alto": 15.4, "nota": "Piazza Pellicciari 30: facciata rilevata su Street View (mag 2025) alta 15,4 m; la CTR 2006 dà 18,9 m, che da Google Earth 3D sembra la parte arretrata (fase 3, B2)"},
+ {"at": [295.6, -65.3], "r": 1.2, "alto": 23.7, "nota": "Condominio d'angolo, Viale Orsini 71: facciata rilevata su Street View (ott 2025) alta 24,4 m; la CTR 2006 dà 21,1 m. Resta l'altezza di prima (fase 3, B2)"}
 ]
 }
