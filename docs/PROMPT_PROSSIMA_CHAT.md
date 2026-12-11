@@ -1,24 +1,27 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `main`. Rispondi sempre in italiano.
 
 PRIMA DI TUTTO: porta `main` locale in pari con GitHub (`git fetch --prune`, `git switch main`, `git merge --ff-only origin/main`)
-e controlla che la PR del blocco 2 (`fase4-2-lod-centro`) sia unita; se non lo è, fermati e chiedimelo. Se è unita, elimina il
-branch `fase4-2-lod-centro` (locale ed eventuale remoto) e verifica che GitHub Pages si sia aggiornato senza errori
+e controlla che la PR del blocco 4 (`fase4-4-scarico`) sia unita; se non lo è, fermati e chiedimelo. Se è unita, elimina il
+branch `fase4-4-scarico` (locale ed eventuale remoto) e verifica che GitHub Pages si sia aggiornato senza errori
 (`gh run list --limit 3`). Poi leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md
-(sezione 1b e sezione 8, con «Da dove vengono i triangoli» e «Celle da 60 m») e le prime righe di docs/DA_FARE.md.
+(sezione 3 «Il canyon» e sezione 8, con «Memoria») e le prime righe di docs/DA_FARE.md.
 
-Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocchi 1 e 2 su `main`. Il blocco 2 (grado C) ha messo nelle celle da 60 m
-(`src/celle.js`) le parti vicine delle facciate rilevate e i dettagli minori: PC centro/alta/mongolfiera 420/482/455k, telefono
-centro/alta/scacchi 354/332/255k, ancora sopra il tetto; draw call al massimo 63 / 41; memoria 345 / 323 MB. Decisione mia: le
-facciate vicine non si toccano ora, si prosegue col piano (blocchi 3, 4 e 7) e solo dopo si valuta se limare altro o ritarare
-il budget.
+Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocchi 1, 2 e 4 su `main`; il blocco 3 (dati a riquadri) è rinviato dentro
+il blocco 8, con le misure. Il blocco 4 ha portato la memoria JavaScript (dopo la pulizia) da 324 a 87 MB sul PC e da 303 a 85
+sul telefono: le copie in memoria delle geometrie di riquadri e celle si liberano dopo l'invio alla scheda (`rilasciaCopie`,
+`Celle._invia`), `&copie` per le prove che le rileggono, prova `tools/test/memoria.mjs`. Lo scarico dalla scheda dei riquadri
+lontani (60–80 MB) è un piano di riserva pronto, da attivare solo se i telefoni veri non bastano o col blocco 8. Triangoli ancora
+sopra il tetto in alcune viste (PC centro/alta/mongolfiera 420/482/455k, telefono centro/alta/scacchi 354/332/255k): decisione
+mia, si prosegue col piano e solo dopo si valuta se limare altro o ritarare il budget.
 
-Ora il **blocco 3, dati a riquadri**, sul branch nuovo `fase4-3-dati-riquadri` da `main`: i dati pesanti (edifici, uso del
-suolo, alberi) divisi in `dati/riquadri/i_j.json` (nuovo `tools/riquadri_dati.mjs`) e caricati quando servono; la rete delle vie
-resta intera (guida e giro usano tutto il grafo). File: `dati.js`, `riquadri.js`, `tools/precarica.mjs`, `tools/test/pages.mjs`.
-Il mondo deve restare **identico** (`impronta -- base` prima, `impronta -- dopo` identica), più `pages`, `simula`, `interazioni`,
-`prestazioni` (avvio e peso) e `fonti` (controllo della skyline verde). Prima di scrivere codice proponimi il taglio in passi
-(commit piccoli) e aspetta il mio ok; dimmi anche come gestisci le celle da 60 m e i dati preparati prima dei riquadri
-(`builderAt`, `Tiles.later`) quando i dati arrivano a pezzi, e cosa succede col teletrasporto e la mongolfiera.
+Ora il **blocco 5, analisi del DTM** (sola lettura), sul branch nuovo `fase4-5-dtm-analisi` da `main`. **Prima di tutto la
+licenza**: verifica sul SIT Puglia (sit.puglia.it) con quale licenza è distribuito il DTM della Regione Puglia
+(`~/Downloads/454132_asc.zip`, `454143_asc.zip`: griglia ASCII a 8 m, 2008, UTM 33N, solo terreno) e quale attribuzione chiede;
+se non è chiara, fermati e dimmelo prima di usare i file. Poi: nuovo `tools/dtm_puglia.py` che porta i `.asc` nelle coordinate
+del diorama (origine `GEO.meta.origine`, quote rispetto a `quota0`), confronto con Copernicus GLO-30 (che è un DSM con case e
+alberi) e coi cigli disegnati a mano (`GEO.rims`, `cliffs`), immagini e mappe delle differenze in `tools/test/shots/`. Nessun
+cambio al diorama: `dati/` e `src/` non si toccano (il DTM entra nel blocco 6). Prima di scrivere codice proponimi il taglio in
+passi (commit piccoli) e aspetta il mio ok. Documenti: bozza in DESIGN 3, README (fonte e licenza).
 
 Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento.
 Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`; un dettaglio nuovo
