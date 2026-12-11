@@ -7,6 +7,7 @@ import { Ravine, Terrain } from '../terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from '../mondo.js';
 import { Buildings } from '../edifici.js';
 import { Tiles } from '../riquadri.js';
+import { Celle } from '../celle.js';
 import { Meninni } from './meninni.js';
 import { Capotenda } from './capotenda.js';
 import { Scacchi } from './casino-scacchi.js';
@@ -270,7 +271,9 @@ const Details = {
       const alto = Number.isFinite(hh) ? Math.max(hh, 4) : 9, top = g0 + alto;
       // `chiaro` (0…1): i colori del fronte emettono quella parte di sé (cityKind 20 nello shader dei riquadri)
       const luce = (tb) => (F.chiaro ? { addGeometry: (g, c) => tb.addGeometry(g, c, [20, F.chiaro, 0, 0]) } : tb);
-      const far = wallFrame(luce(Tiles.builderAt(...M, 'edifici')), M, n), f = wallFrame(luce(this.near(M)), M, n), X = (x) => x - L / 2;
+      // fase 4, blocco 2: le parti vicine nella cella da 60 m (piene entro CONFIG.celle.facciate); nelle zone protette nel riquadro
+      const piene = Celle.at(...M, 'piene');
+      const far = wallFrame(luce(Tiles.builderAt(...M, 'edifici')), M, n), f = wallFrame(luce(piene ?? this.near(M)), M, n), X = (x) => x - L / 2;
       const hb = F.base ? g0 + F.base[0] : low;
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
@@ -381,6 +384,19 @@ const Details = {
 
   /** Strato dei dettagli del riquadro che contiene il punto: si vede solo da vicino. */
   near([e, n]) { return Tiles.builderAt(e, n, 'dettagli'); },
+
+  /**
+   * Fase 4, blocco 2: strato dei dettagli minori della cella da 60 m che contiene il punto (spento oltre CONFIG.celle.minori).
+   * Nelle zone protette (la skyline) resta quello di prima: `tb`, o lo strato dei dettagli del riquadro.
+   */
+  minore([e, n], tb = null) { return Celle.at(e, n, 'minori') ?? tb ?? this.near([e, n]); },
+
+  /** Fase 4, blocco 2: esegue `fn` (un metodo dei luoghi) con `near` che porta nelle celle dei dettagli minori. */
+  inMinori(fn) {
+    const near = this.near;
+    this.near = (p) => this.minore(p);
+    try { fn.call(this); } finally { this.near = near; }
+  },
 
   /** Il lato di edificio più vicino al punto, entro `max` m: { P, Q, M, n (verso l'esterno), len, index }. */
   wallNear(pt, max = 3) {
