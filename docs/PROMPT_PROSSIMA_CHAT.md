@@ -2,18 +2,17 @@ Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), bra
 
 PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti), docs/PIANO_FASE3.md e le prime righe di docs/DA_FARE.md.
 
-Stato: fase 3, preliminari e blocco A su main (PR #45). `dati/edifici.json` + `tools/edificio.mjs` per le correzioni per
-edificio; `tools/test/rasoio.mjs` trova 55 file di 4 o più corpi con la gronda alla stessa quota (297 corpi). La CTR è
-usata solo nelle zone di `dati/ctr-zone.json` (68 sagome su 252 di `dati/ctr.json`).
+Stato: fase 3, preliminari e blocchi A e B. A su main (PR #45); B sul branch `fase3-b-ctr` con la sua PR verso main:
+controlla con `gh pr list --state all` se è unita (se no, chiedimi prima di unirla), poi allinea main.
+B: altezze CTR attive in quattro isolati (`dati/ctr-zone.json`), correzioni in `dati/edifici.json`; le case da
+ricontrollare e il resto della CTR sono in testa a DA_FARE.md.
 
-Ora il blocco B, sul branch nuovo `fase3-b-ctr` da main:
-- B1: aggiungi a `tools/ctr_puglia.py` l'opzione `--rapporto` (non esiste ancora), in sola lettura: per isolato le sagome
-  con gronda CTR, la differenza dall'altezza di oggi nel diorama e i valori anomali (sotto 3 m, sopra 20 m, edifici cambiati
-  dopo il 2006), incrociati se possibile con le file di `rasoio.mjs`. Gli zip CTR sono nei Download (454132_ctr.zip,
-  454143_ctr.zip). Fermati e mostrami il rapporto.
-- B2: allargo io la scelta delle zone; poi una zona per commit, con `snap`/`zenit` prima e dopo e `npm run simula` verde.
-- Promemoria: quando si attiva la zona di e 0.8 n -30.9, ricontrollare quella casa e abbassarla a ~8 m in
-  `dati/edifici.json` (CTR 10,9 m, Earth circa 8).
+Ora il blocco C, sul branch nuovo `fase3-c-facciate` da main: `rileva-facciata` in blocco (vedi PIANO_FASE3.md).
+Pacchetti di screenshot in `riferimenti/pacchetti/<via>-<data>/`; gli URL di Street View in `pacchetto.json` sono
+facoltativi. Prima di cominciare proponimi le vie del primo pacchetto e aspetta il mio ok.
+
+Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9 (non ancora attiva), ricontrollare quella casa e abbassarla a
+~8 m in `dati/edifici.json` (CTR 10,9 m, Earth circa 8).
 
 Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/,
 .graphifyignore. Commit piccoli in italiano.
