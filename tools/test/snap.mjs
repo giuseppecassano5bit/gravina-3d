@@ -6,6 +6,8 @@
  *   npm run snap -- --place duomo                     un luogo (id di LANDMARKS, vedi --lista)
  *   npm run snap -- --punto 66.7,-177.8 --raggio 20   un punto qualunque (e, n in metri del diorama)
  *   npm run snap -- --facciata 37                     una riga di dati/prospetti.json: indice, oppure testo cercato in fonte e nota
+ *   npm run snap -- --via Matteotti [--tratto E0,N0,E1,N1]   il foglio unico di un tratto di via: un prospetto raddrizzato per
+ *                                                     ogni pezzo di lato (fino a 45 m), lo scorcio lungo la via e la vista dall'alto
  *   npm run snap -- --lista                           elenca gli id dei luoghi e le facciate (indice e fonte)
  * Opzioni:
  *   --viste nord,alto…   solo alcune viste (nomi come negli scatti)
@@ -60,6 +62,28 @@ else if (val('--facciata')) {
   }
   const F = PROSPETTI[trovate[0]];
   soggetto = { tipo: 'facciata', i: trovate[0], a: F.a, b: F.b, alto: F.alto ?? null, da: F.da ?? null, fonte: F.fonte };
+}
+else if (val('--via')) {
+  const { fronti } = await import('../fronti.mjs');
+  const { via, fronti: F } = await fronti(val('--via'), val('--tratto')?.split(',').map(Number) ?? null);
+  if (!F.length) { console.log(`Nessun fronte di ${via} nel tratto.`); process.exit(1); }
+  // pezzi: fronti dello stesso lato e orientati allo stesso modo, in ordine lungo la via, fino a 45 m
+  const pezzi = [];
+  for (const f of F) {
+    const g = pezzi.find((q) => q.lato === f.lato && q.n[0] * f.fuori[0] + q.n[1] * f.fuori[1] > 0.94 && Math.max(q.s1, f.s) - Math.min(q.s0, f.s) <= 45);
+    const alto = Math.max(parseFloat(f.altezza) || 9, f.riga >= 0 ? PROSPETTI[f.riga].alto ?? 0 : 0);
+    if (g) { g.punti.push(f.a, f.b); g.s0 = Math.min(g.s0, f.s); g.s1 = Math.max(g.s1, f.s); g.alto = Math.max(g.alto, alto); g.ids.push(f.id); g.senza += f.riga < 0; }
+    else pezzi.push({ lato: f.lato, n: f.fuori, punti: [f.a, f.b], s0: f.s, s1: f.s, alto, ids: [f.id], senza: +(f.riga < 0) });
+  }
+  for (const g of pezzi) {   // da pezzo di lato a «facciata» unica: capi lungo il muro, alla profondità media
+    const t = [-g.n[1], g.n[0]], u = g.punti.map((q) => q[0] * t[0] + q[1] * t[1]), d = g.punti.reduce((s, q) => s + q[0] * g.n[0] + q[1] * g.n[1], 0) / g.punti.length;
+    const capo = (v) => [t[0] * v + g.n[0] * d, t[1] * v + g.n[1] * d];
+    g.a = capo(Math.min(...u)); g.b = capo(Math.max(...u));
+    const verso = Math.abs(g.n[1]) > Math.abs(g.n[0]) ? (g.n[1] > 0 ? 'sud' : 'nord') : (g.n[0] > 0 ? 'ovest' : 'est');
+    g.nome = `lato-${verso}`;
+  }
+  pezzi.forEach((g, i) => { if (pezzi.filter((q) => q.nome === g.nome).length > 1) g.nome += `-${i + 1}`; });
+  soggetto = { tipo: 'via', id: `via-${via.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, via, pezzi };
 }
 else if (val('--punto')) soggetto = { tipo: 'punto', at: val('--punto').split(',').map(Number), r: Number(val('--raggio') ?? 20) };
 else { console.log(testa()); process.exit(1); }
@@ -142,6 +166,21 @@ const piano = await page.evaluate(({ s, aspetto, px }) => {
     return hit ? hit.distance : Infinity;
   };
   if (s.tipo === 'facciata') return facciata(s);
+  if (s.tipo === 'via') {
+    const parti = s.pezzi.map((p) => facciata({ a: p.a, b: p.b, alto: p.alto, da: null, i: p.nome, fonte: p.nome }));
+    const viste = parti.map((q, i) => ({ ...q.viste.find((v) => v.vista === 'prospetto'), vista: s.pezzi[i].nome }));
+    const capi = s.pezzi.flatMap((p) => [p.a, p.b]), media = (k) => capi.reduce((v, q) => v + q[k], 0) / capi.length;
+    const M = [media(0), media(1)], R = Math.max(...capi.map((q) => Math.hypot(q[0] - M[0], q[1] - M[1])));
+    // scorcio: dalla via, all'inizio del tratto, guardando verso il fondo
+    const lungo = g.network.closestSample(...M), sm = lungo.edge.samples, k = lungo.i * 3;
+    const qui = [sm[k], -sm[k + 2]], j = Math.min(sm.length / 3 - 1, lungo.i + 1) * 3, j0 = Math.max(0, lungo.i - 1) * 3;
+    const dv = [sm[j] - sm[j0], sm[j0 + 2] - sm[j + 2]], lv = Math.hypot(...dv) || 1;
+    const e = qui[0] - (dv[0] / lv) * (R + 4), n = qui[1] - (dv[1] / lv) * (R + 4);
+    viste.push({ vista: 'scorcio-via', e, n, y: hT(e, n) + 2.5, guarda: [M[0], M[1], hT(...M) + 5], fov: 60 });
+    viste.push({ vista: 'dall-alto', e: M[0], n: M[1], y: hT(...M) + 20 + R * 2.2, guarda: [M[0], M[1], hT(...M)], fov: 50, up: [0, 0, -1] });
+    return { titolo: `${s.via}: ${s.pezzi.map((p) => `${p.nome} (${p.ids.length} fronti, ${p.senza} senza riga)`).join(' · ')}`,
+      centro: M, raggio: R, altezza: Math.max(...parti.map((q) => q.altezza)), viste };
+  }
   const g0 = hT(...c), viste = [];
   // altezza vera: il punto più alto colpito da 9 raggi verticali attorno al centro (ponte, campanile, tetti), se supera la stima
   for (const u of [-1, 0, 1]) for (const v of [-1, 0, 1]) {
@@ -204,7 +243,7 @@ for (const v of piano.viste) {
 // Foglio di contatto: le viste in griglia (3 colonne, metà risoluzione) con il nome e la camera, in un'immagine sola.
 // Composto con una pagina HTML nello stesso Chromium, come confronto.mjs: nessuna dipendenza in più.
 if (fatti.length) {
-  const col = Math.min(3, fatti.length), tw = W / 2, th = H / 2, gap = 10, testaH = 54, etH = 26;
+  const intero = soggetto.tipo === 'via', col = intero ? 1 : Math.min(3, fatti.length), tw = intero ? W : W / 2, th = intero ? H : H / 2, gap = 10, testaH = 54, etH = 26;
   const larg = col * tw + (col + 1) * gap, alt = testaH + Math.ceil(fatti.length / col) * (th + etH + gap) + gap;
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const quando = new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
