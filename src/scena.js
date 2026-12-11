@@ -14,6 +14,33 @@ const SUN_DIR = (() => {
 })();
 
 /**
+ * Nebbia direzionale (fase 3, blocco D): ambrata verso il sole (il colore di `scene.fog`), malva dalla parte opposta, e un
+ * velo in più sul fondo della gravina. Vale per tutti i materiali (si cambiano i chunk di Three.js prima che si compilino);
+ * distanze e foschia del Bosco restano quelle di `scene.fog`. I colori qui sono in sRGB: la nebbia si mescola a colore finito.
+ */
+function nebbiaDirezionale() {
+  const sole = new THREE.Vector2(SUN_DIR.x, SUN_DIR.z).normalize();
+  THREE.ShaderChunk.fog_pars_vertex = '#ifdef USE_FOG\n  varying float vFogDepth;\n  varying vec3 vFogDir;\n#endif';
+  THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n  vFogDepth = - mvPosition.z;\n  vFogDir = ( vec4( mvPosition.xyz, 0.0 ) * viewMatrix ).xyz;\n#endif';
+  THREE.ShaderChunk.fog_pars_fragment = THREE.ShaderChunk.fog_pars_fragment.replace('varying float vFogDepth;', 'varying float vFogDepth;\n  varying vec3 vFogDir;');
+  THREE.ShaderChunk.fog_fragment = /* glsl */ `
+#ifdef USE_FOG
+  #ifdef FOG_EXP2
+    float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+  #else
+    float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
+  #endif
+  float versoSole = dot( normalize( vFogDir.xz + vec2( 1e-5 ) ), vec2( ${sole.x.toFixed(4)}, ${sole.y.toFixed(4)} ) );
+  vec3 nebbia = mix( vec3( 0.722, 0.600, 0.651 ), fogColor, smoothstep( -0.7, 0.8, versoSole ) );
+  // gravina: sotto quota -6 m (solo a nord di n = -600, il Bosco no) la foschia sale con la distanza
+  float gola = clamp( ( -6.0 - cameraPosition.y - vFogDir.y ) / 30.0, 0.0, 1.0 ) * ( 1.0 - smoothstep( 500.0, 700.0, cameraPosition.z + vFogDir.z ) );
+  fogFactor = max( fogFactor, 0.28 * gola * smoothstep( 60.0, 420.0, vFogDepth ) );
+  gl_FragColor.rgb = mix( gl_FragColor.rgb, nebbia, fogFactor );
+#endif
+`;
+}
+
+/**
  * Cielo al tramonto (Golden hour) disegnato su canvas e usato come mappa equirettangolare. Due versioni: lo sfondo della
  * scena (quello che si vede) e, con `ambiente`, la luce d'ambiente di edifici e strade (fase 3, blocco D): dalla parte
  * opposta al sole è azzurro-lavanda e il suolo è meno bruno, così le facce in ombra non virano al marrone.
@@ -75,6 +102,7 @@ function createSkyTexture({ ambiente = false } = {}) {
 }
 
 function createScene(renderer, { shadowSize = 2048 } = {}) {
+  nebbiaDirezionale();
   const scene = new THREE.Scene();
   const sky = createSkyTexture();
   scene.background = sky;
