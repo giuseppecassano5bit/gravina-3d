@@ -230,7 +230,7 @@ const Villette = {
           const w = this._wc(un, this._onCut(V, un, P), false);
           const info = [kx, gp, top, w, kx, gq, top, w + nbays, kx, gq, top, w + nbays, kx, gp, top, w];
           tb.quad(P3(P, base), P3(Q, base), P3(Q, top), P3(P, top), col, info, [ox, 0, -on]);
-          if (!far && withBalc) this._balconies(tb, b, un, P, Q, L, [ox, on], roofY, nBalc, col);
+          if (!far && withBalc) this._balconies(Details.minore(b.c, tb), b, un, P, Q, L, [ox, on], roofY, nBalc, col);   // fase 4, blocco 2: nella cella
         }
         if (!far && !un.coppi) {
           // parapetto: la faccia interna (verso la terrazza), anche sui tagli: tra due terrazze alla stessa quota fa il muretto
@@ -269,7 +269,7 @@ const Villette = {
       const allPts = [poly, ...(un.holes || [])].flat();
       col.set(this.terraces[Math.floor(un.seed * 7) % this.terraces.length]).multiplyScalar(0.97 + un.seed * 0.05);
       for (const [x, y, z] of tris) tb.tri(P3(allPts[x], roofY + 0.02), P3(allPts[y], roofY + 0.02), P3(allPts[z], roofY + 0.02), col, null, [0, 1, 0]);
-      if (!far) this._roofThings(tb, b, un, roofY);
+      if (!far) this._roofThings(Details.minore(b.c, tb), b, un, roofY);
     }
   },
 
@@ -415,7 +415,7 @@ const Villette = {
     const col = this.col, at = (s, d) => [P[0] + t[0] * s + o[0] * d, P[1] + t[1] * s + o[1] * d];
     // un pezzo da sa a sb lungo il muro, da da a db verso la via: libero agli spigoli e al centro (fuori dalle vie e dalle case)
     const clear = (sa, sb, da, db, gap = 0.3) => [[sa, da], [sb, da], [sb, db], [sa, db], [(sa + sb) / 2, (da + db) / 2]].every(([x, z]) => Details.free(...at(x, z), gap));
-    const s0 = 0.15, s1 = L - 0.15, tb = Details.near(at(L / 2, depth / 2)), h = (k) => hash2(b.index * 101 + un.k * 13 + i, k);
+    const s0 = 0.15, s1 = L - 0.15, tb = Details.minore(at(L / 2, depth / 2)), h = (k) => hash2(b.index * 101 + un.k * 13 + i, k);
     // prato: strisce di 2 m che seguono il terreno, 3 cm sopra
     const lawn = col.lawn[Math.floor(h(1) * 3)], segs = Math.max(1, Math.round((s1 - s0) / 2));
     const d0 = 0.35, d1 = depth - 0.35, y = (p) => Terrain.heightAt(...p) + 0.04, v3 = (p) => [p[0], y(p), -p[1]];
@@ -495,7 +495,7 @@ const Villette = {
    */
   _piazza(p) {
     const ring = Plane.signedArea(p.pts) > 0 ? p.pts : [...p.pts].reverse(), n = ring.length, col = this.col, c = Plane.centroid(ring);
-    const tb = Details.near(c);
+    const tb = Details.minore(c);
     // siepe lungo i lati, 0,7 m dentro; un'entrata al centro dei lati lunghi
     ring.forEach((P, i) => {
       const Q = ring[(i + 1) % n], L = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
