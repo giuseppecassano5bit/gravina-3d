@@ -4,15 +4,15 @@ Mappa a riquadri caricati a pezzi, DTM più fine, istanze e predisposizione all'
 memoria) → 5 → 6 (DTM) → 7 (istanze) → 8 (espansione). Un branch da `main` e una PR per ogni blocco, ognuno col via libera del
 committente; il piano sta nella PR del blocco 1. Commit piccoli in italiano, nessun push automatico.
 
-## Punto di partenza (`tools/test/shots/prestazioni-e-dopo.json`, dopo il blocco E della fase 3)
+## Punto di partenza (misure prima del blocco 1) (`tools/test/shots/prestazioni-e-dopo.json`, dopo il blocco E della fase 3)
 
 - **PC** (tetto 400 000 triangoli, 90 draw call): «alta» 691 000, «mongolfiera» 632 000, ma anche «partenza» 604 000,
   «centro» 580 000 e «scacchi» 592 000; draw call 26–58.
 - **Telefono** (tetto 250 000 e 70): «centro» 517 000, «alta» 503 000, «scacchi» 418 000, «pausa» 417 000; draw call 22–37.
 - **Memoria JavaScript**: 337 MB sul PC e 306 sul telefono, contro un tetto di 150.
-- Nei riquadri lo strato `edifici` vale 1 358 000 triangoli. Ipotesi da verificare nel blocco 1: le case del centro storico
-  (`pre.edifici`) stanno nella parte **comune** ai due livelli di dettaglio (`s3–s4` in `Tiles._finish`), quindi si disegnano
-  piene fino al cambio di livello (560 m sul PC, 420 sul telefono, `CONFIG.city.lod`) e anche oltre.
+- Nei riquadri lo strato `edifici` vale 1 358 000 triangoli. Ipotesi di partenza (smentita dal blocco 1): il peso stava nelle
+  case del centro storico comuni ai due livelli di dettaglio. Il blocco 1 ha trovato invece le facciate rilevate, piene fino a
+  560 m (`docs/DESIGN.md`, sezione 8). La «partenza» del PC a 604 000 era un errore della misura (ereditava «accelerata»).
 - DTM della Regione Puglia (`~/Downloads/454132_asc.zip`, `454143_asc.zip`): griglia ASCII a 8 m, 2008, UTM 33N, solo
   terreno (Copernicus GLO-30 è un DSM con case e alberi). Licenza da confermare prima del blocco 5.
 
@@ -21,7 +21,7 @@ committente; il piano sta nella PR del blocco 1. Commit piccoli in italiano, nes
 | Blocco | Branch | File toccati | Rischio per il mondo | Prove | Documenti |
 |---|---|---|---|---|---|
 | **1 · Misure di dettaglio** (sola lettura): triangoli per vista divisi per sorgente (terreno, vie, muri, tetti, aperture, prospetti, dettagli, alberi…) e per riquadro | `fase4-1-misure` (con questo piano) | `tools/test/prestazioni.mjs`, contatori di `src/riquadri.js` leggibili con `?debug` | nessuno | `impronta` identica, `prestazioni` | DESIGN 8, DA_FARE |
-| **2 · LOD delle case del centro storico**: versione lontana di `pre.edifici` (senza aperture in rilievo né torrini, tetti semplificati) e distanze di cambio regolate con le misure; **quanto tagliare lo decide il committente sui numeri del blocco 1** | `fase4-2-lod-centro` | `riquadri.js`, `edifici.js`, `details/index.js`, `config.js` | medio: meno dettaglio da lontano, possibile «salto» di livello; da vicino identico | `impronta` (viste vicine), `prestazioni` prima/dopo, `simula`, `interazioni`, `foto` alta e mongolfiera | DESIGN 8, VINCOLI (budget), DA_FARE |
+| **2 · LOD del centro storico, grado C** (scelto dal committente sui numeri del blocco 1): (a) le facciate rilevate (`Details.prospetti`) escono dal riquadro di 240 m e vanno in **celle di circa 60 m**, piene entro 150 m sul PC e 100 m sul telefono, oltre un muro col suo colore e le aperture disegnate dallo shader (come le finestre della città); (b) i dettagli minori dei luoghi (ringhiere, arredo, giardini e balconi delle villette…) nelle stesse celle, spenti oltre 200 m sul PC e 120 m sul telefono; (c) versione lontana delle case del centro storico oltre 200 m (senza torrini, tetti semplici). **Cautela**: monumenti, chiese, cupole, campanili, Cattedrale e ponte **non** si spengono con i dettagli minori: la skyline da lontano resta intatta. Le facciate vicine non si toccano | `fase4-2-lod-centro` | `riquadri.js` (celle e distanze), `details/index.js` (prospetti), `details/*.js` dei dettagli minori, `edifici.js`, `config.js` | medio: da lontano facciate piatte e meno arredo, possibile «salto» di livello; da vicino identico | `fonti` e `prestazioni` prima/dopo (stime: PC centro/alta/mongolfiera ~440/~445/~320k; telefono centro/alta/pausa ~300/~260/~250k), `impronta` (viste vicine), `simula`, `interazioni`, `foto` alta e mongolfiera, scatti della skyline prima/dopo | DESIGN 8, VINCOLI (budget), DA_FARE |
 | **3 · Dati a riquadri**: i dati pesanti (edifici, uso del suolo, alberi) divisi in `dati/riquadri/i_j.json` e caricati quando servono; la rete delle vie resta intera (guida e giro usano tutto il grafo) | `fase4-3-dati-riquadri` | `tools/riquadri_dati.mjs` (nuovo), `dati.js`, `riquadri.js`, `tools/precarica.mjs`, `tools/test/pages.mjs` | medio: struttura, mondo identico | `impronta` identica, `pages`, `simula`, `interazioni`, `prestazioni` (avvio, peso) | DESIGN 1b e 8, CLAUDE.md |
 | **4 · Scarico dei riquadri lontani**: oltre un raggio la geometria si libera e si ricostruisce al ritorno (memoria) | `fase4-4-scarico` | `riquadri.js`, `main.js` | medio: scatti alla ricostruzione, da tenere nel budget di ms | `prestazioni` (memoria, compiti lunghi), `simula`, `interazioni` (teletrasporto) | DESIGN 8 |
 | **5 · DTM, analisi** (sola lettura): i `.asc` nelle coordinate del diorama, confronto con Copernicus e coi cigli a mano, immagini e differenze. **Prima: licenza confermata** sul SIT Puglia | `fase4-5-dtm-analisi` | `tools/dtm_puglia.py` (nuovo), immagini in `shots/` | nessuno | — | DESIGN 3 (bozza), README (fonte, licenza) |
@@ -34,4 +34,8 @@ Il blocco 5 è in sola lettura: può andare in parallelo appena la licenza è co
 
 ## Stato
 
-- **Blocco 1**: in corso (branch `fase4-1-misure`).
+- **Blocco 1 fatto** (11/12/2026, branch `fase4-1-misure`, nella stessa PR di questo piano): `src/fonti.js` e
+  `tools/test/fonti.mjs` (triangoli per fonte, parte del riquadro, fascia di distanza e riquadro, con `?debug&fonti`),
+  `viste.mjs` in comune con `prestazioni.mjs`, vista «partenza» corretta; `impronta` identica. Numeri in `docs/DESIGN.md`,
+  sezione 8. Il committente ha scelto per il blocco 2 il grado C.
+- **Prossimo: blocco 2** (`fase4-2-lod-centro`).

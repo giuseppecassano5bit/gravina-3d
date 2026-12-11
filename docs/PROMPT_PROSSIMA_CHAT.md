@@ -1,29 +1,23 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch main. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/DESIGN.md (sezioni 1b, 3, 8, 8b, 8c), docs/PIANO_FASE3.md
-e le prime righe di docs/DA_FARE.md (compresa la riga «Fase 4: mappa a riquadri caricati a pezzi»).
+PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md (sezione 8, con
+«Da dove vengono i triangoli», e 6e nel codice di `src/riquadri.js`) e le prime righe di docs/DA_FARE.md.
 
-Stato: **fase 3 chiusa**. Blocchi A–D uniti su main (PR #45–#48); blocco E (landmark `.glb`: `src/landmark.js` col registro,
-pilota Quattro Fontane fatto da script in Blender senza interfaccia, `tools/blender/`, `npm run modelli`) nella PR del branch
-`fase3-e-landmark`: se non è ancora unita, chiedimi il via libera prima di partire. Il committente non usa Blender a mano:
-ogni modello lo fa uno script lanciato da te (`blender --background --python …`, Blender 5.3 installato).
+Stato: **fase 4 in corso**, piano approvato in otto blocchi (`docs/PIANO_FASE4.md`). **Blocco 1 fatto** sul branch
+`fase4-1-misure` (piano + misure, PR verso main): se non è ancora unita, chiedimi il via libera prima di partire.
+`node fonti.mjs` (in `tools/test`) conta i triangoli di ogni vista per fonte, parte del riquadro, fascia di distanza e
+riquadro; il peso sono le facciate rilevate (`Details.prospetti`, 150–200k per vista, quasi tutte oltre 100 m dalla camera),
+e il riquadro 4,10 da solo vale 170 000 triangoli e resta pieno fino a 560 m.
 
-Ora la **fase 4**, sul branch nuovo `fase4-piano` da main. Prima di toccare il codice proponimi il piano diviso in blocchi
-(ognuno col suo branch e la sua PR, come nella fase 3) e aspetta il mio ok. Da coprire, in quest'ordine di partenza:
-1. **Tiling e budget sul telefono**: oggi siamo sopra budget (`tools/test/shots/prestazioni-e-dopo.json`): telefono «centro»
-   517 000 triangoli, «alta» 503 000, «pausa» 417 000 su 250 000 (draw call a posto, 22–37 su 70); PC «alta» 691 000 e
-   «mongolfiera» 632 000 su 400 000 (draw call 55–58 su 90). Proposte da valutare con le misure: tiling dei dati e non solo
-   della scena (riquadri caricati a pezzi), livelli di dettaglio per distanza nei riquadri del centro storico, cosa costa di più
-   nello strato `edifici` (1 358 000 triangoli nei riquadri). Il mondo deve restare identico da vicino (`npm run impronta`).
-2. **DTM ad alta risoluzione sul canyon**: oggi quote Copernicus GLO-30 più cigli disegnati a mano (`docs/DESIGN.md` sezione 3).
-   Valuta i DTM della Regione Puglia già scaricati (zip CTR/DTM nei Download, `tools/ctr_puglia.py`, licenza da confermare) per
-   la gravina e il centro storico, senza rompere vie, ponte e muraglioni (`simula` verde).
-3. **`InstancedMesh`**: dove i pezzi ripetuti (finestre, balconi, lampioni, alberi, arredo) oggi sono fusi o duplicati;
-   triangoli e draw call prima e dopo con `node prestazioni.mjs`.
-4. **Predisposizione all'espansione della mappa**: zolle e riquadri pensati per aggiungere aree (fogli CTR 454131 e 454144 per
-   la città moderna a nord, P.I.P.), il volo libero del V-22 con un LOD lontano; solo struttura, niente aree nuove senza il mio ok.
-Per ogni blocco indica: file toccati, rischio per il mondo esistente, prove (`prestazioni` prima e dopo, `simula`, `interazioni`,
-`pages`, `impronta` dove la struttura cambia) e cosa aggiornare in `docs/`.
+Ora il **blocco 2, grado C** (scelto da me), sul branch nuovo `fase4-2-lod-centro` da main:
+(a) facciate rilevate in **celle di circa 60 m**, piene entro 150 m sul PC e 100 m sul telefono, oltre un muro col suo colore e le
+aperture disegnate dallo shader (come le finestre della città); (b) dettagli minori dei luoghi (ringhiere, arredo, giardini e
+balconi delle villette…) nelle stesse celle, spenti oltre 200 m sul PC e 120 m sul telefono; (c) versione lontana delle case del
+centro storico oltre 200 m (senza torrini, tetti semplici). **Cautela**: monumenti, chiese, cupole, campanili, Cattedrale e ponte
+non si spengono con i dettagli minori (la skyline da lontano resta intatta); le facciate vicine non si toccano. Stime: PC
+centro/alta/mongolfiera ~440/~445/~320k, telefono centro/alta/pausa ~300/~260/~250k. Prima di scrivere codice proponimi il
+taglio in passi (commit piccoli) e aspetta il mio ok; poi `fonti` e `prestazioni` prima e dopo, `impronta` (viste vicine),
+`simula`, `interazioni`, `pages`, scatti della skyline prima e dopo (alta, mongolfiera) da farmi vedere.
 
 Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento (`docs/DA_FARE.md`).
 Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`.

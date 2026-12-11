@@ -1,3 +1,16 @@
+**Fase 4, blocco 1: misure di dettaglio (11/12/2026, branch `fase4-1-misure`, con il piano `docs/PIANO_FASE4.md`)**:
+`node fonti.mjs` (in `tools/test`, con `?debug&fonti`) dice da dove vengono i triangoli di ogni vista: per fonte, parte del
+riquadro, fascia di distanza e riquadro (`docs/DESIGN.md`, sezione 8). Il peso sono le **facciate rilevate** (150–200k per vista,
+quasi tutte oltre 100 m), non le case comuni ai due livelli; la «partenza» del PC a 604 000 era un errore della misura, corretto.
+Resta:
+- **blocco 2** (`fase4-2-lod-centro`, grado C scelto dal committente): facciate rilevate in celle di circa 60 m, piene entro
+  150 m (PC) / 100 m (telefono) e poi piatte con le aperture dello shader; dettagli minori dei luoghi spenti oltre 200 / 120 m;
+  versione lontana delle case del centro storico oltre 200 m. Monumenti, chiese, cupole, campanili e ponte restano: la skyline
+  da lontano non cambia. Le facciate vicine non si toccano;
+- dopo il blocco 2, con i numeri veri: decidere se semplificare anche le facciate vicine o accorciare l'orizzonte del telefono
+  (in «centro» i primi 200 m valgono già circa 240k su 250k);
+- `fonti.mjs` conta solo i triangoli; la memoria per gruppo (criterio del blocco 7) va aggiunta lì.
+
 **Fase 3, blocco E: landmark `.glb` (11/12/2026, branch `fase3-e-landmark`)**: loader `src/landmark.js` col registro e pilota
 Quattro Fontane fatto da script in Blender senza interfaccia (`tools/blender/`, `npm run modelli` in `tools/test`); dettagli in
 `docs/DESIGN.md` 8c. Con questo blocco la **fase 3 è chiusa**. Resta:
