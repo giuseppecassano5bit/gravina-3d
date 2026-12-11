@@ -71,6 +71,20 @@ const CONFIG = {
     lod: { pc: [560, 520], light: [420, 380] },
   },
 
+  /**
+   * Fase 4, blocco 2 (grado C, scelto dal committente): celle da 60 m per le parti solo da vicino (src/celle.js).
+   * `facciate`: m dalla camera entro cui le facciate rilevate sono piene (oltre: muro col colore e aperture dello shader);
+   * `minori`: entro cui si vedono i dettagli minori (arredo, ringhiere, giardini e balconi delle villette, torrini);
+   * `isteresi`: m in più per spegnere (niente sfarfallii); `protette`: [est, nord, raggio] dove nulla va nelle celle
+   * (la skyline: Cattedrale con campanile, Curia, Domenicane e belvedere; Sant'Agostino con convento e chiostro).
+   */
+  celle: {
+    facciate: { pc: 150, light: 100 },
+    minori: { pc: 200, light: 120 },
+    isteresi: 10,
+    protette: [[5, -2, 58], [62, -148, 48]],
+  },
+
   buildings: {
     floorHeight: 3.3,        // altezza di un piano (m)
     maxWindows: 32000,       // tetto alle finestre del centro storico
