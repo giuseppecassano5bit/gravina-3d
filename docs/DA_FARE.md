@@ -1,3 +1,17 @@
+**Fase 4, blocco 5: analisi del DTM Puglia (11/12/2026, branch `fase4-5-dtm-analisi`)**: sola lettura, nessun cambio al diorama. Licenza
+IODL 2.0 verificata (EPSG:32633). `tools/dtm_puglia.py tutto` (con `tools/test/terreno-diorama.mjs`) scrive `tools/test/shots/rapporto-dtm.md`
+e le immagini `dtm-*.png`. Risultati in `docs/DESIGN.md`, 3b. Resta, per il **blocco 6** (`fase4-6-dtm`, impostazione ibrida scelta dal committente):
+- `quota0` da 358 a circa 352 m (il DTM dà 351,7 m alla Cattedrale): cambia ogni quota assoluta; ricontrollare `riverY`, `GEO.dem`,
+  `GEO.centro`, le costanti con quote in `src/` e le altezze CTR (`dati/ctr.json` ha «quota della gronda − 355»);
+- dal DTM: altopiano, fondo del canyon (`riverY`, ora circa 5 m troppo alto), profilo delle pareti (il fondo vero è a −50…−59 m,
+  non −38), versante di Botromagno e sud-ovest (oltre +20 m sopra il vero), quote delle testate del ponte (−19 m, non −5 m);
+- tenere come linee di taglio verticale i cigli, le falesie e i muraglioni, adattati alle nuove quote; la maglia di 8 m li smusserebbe;
+- bordo nord (nord +920): raccordo morbido verso Copernicus fino ai fogli nord (blocco 8); il DTM copre il 68 % dell'area;
+- da preservare: vie entro il 18 %, appoggi del ponte, grotte rupestri, muraglioni; `simula`, `difetti`, `rasoio` verdi, scatti prima/dopo;
+- il DTM è più basso di Copernicus di 4–5 m sotto i tetti: le case del centro (guida N1, percentile 20%) restano al loro posto solo se la guida cambia di pari passo;
+- i `.asc` non entrano nel repository: la pipeline li legge dai Download del committente (`~/Downloads/454132_asc.zip`, `454143_asc.zip`);
+  l'attribuzione IODL 2.0 va resa visibile nel diorama quando il DTM entra (README già scritto).
+
 **Fase 4, blocco 4: memoria (11/12/2026, branch `fase4-4-scarico`)**: la memoria JavaScript (dopo la pulizia) scende da 324 a
 **87 MB** sul PC e da 303 a **85** sul telefono, sotto il tetto di 150, col mondo identico. L'85 % erano le copie in memoria delle
 geometrie di riquadri e celle: si liberano dopo l'invio alla scheda (`rilasciaCopie`), e le celle spente ci vanno appena chiuse

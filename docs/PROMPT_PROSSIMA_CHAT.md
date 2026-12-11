@@ -1,27 +1,32 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `main`. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO: porta `main` locale in pari con GitHub (`git fetch --prune`, `git switch main`, `git merge --ff-only origin/main`)
-e controlla che la PR del blocco 4 (`fase4-4-scarico`) sia unita; se non lo è, fermati e chiedimelo. Se è unita, elimina il
-branch `fase4-4-scarico` (locale ed eventuale remoto) e verifica che GitHub Pages si sia aggiornato senza errori
-(`gh run list --limit 3`). Poi leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md
-(sezione 3 «Il canyon» e sezione 8, con «Memoria») e le prime righe di docs/DA_FARE.md.
+PRIMA DI TUTTO: `git fetch --prune`, `git switch main`, `git merge --ff-only origin/main`; controlla che la PR del blocco 5
+(`fase4-5-dtm-analisi`) sia unita; se non lo è, fermati e chiedimelo. Se è unita, elimina il branch `fase4-5-dtm-analisi` (locale ed
+eventuale remoto) e verifica che GitHub Pages si sia aggiornato (`gh run list --limit 3`). Poi leggi: CLAUDE.md, AGENTS.md,
+docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md (sezione 3 «Il canyon», in particolare 3b «Il DTM della Regione
+Puglia», e sezione 8) e le prime righe di docs/DA_FARE.md. Python: `python3` di sistema con numpy, pyproj, tifffile, imagecodecs e
+Pillow (le immagini e il rapporto del blocco 5 si rigenerano con `python3 tools/dtm_puglia.py tutto`, ~35 s; la tessera Copernicus
+sta in `tools/.cache/dem/`; i DTM in `~/Downloads/454132_asc.zip` e `454143_asc.zip`).
 
-Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocchi 1, 2 e 4 su `main`; il blocco 3 (dati a riquadri) è rinviato dentro
-il blocco 8, con le misure. Il blocco 4 ha portato la memoria JavaScript (dopo la pulizia) da 324 a 87 MB sul PC e da 303 a 85
-sul telefono: le copie in memoria delle geometrie di riquadri e celle si liberano dopo l'invio alla scheda (`rilasciaCopie`,
-`Celle._invia`), `&copie` per le prove che le rileggono, prova `tools/test/memoria.mjs`. Lo scarico dalla scheda dei riquadri
-lontani (60–80 MB) è un piano di riserva pronto, da attivare solo se i telefoni veri non bastano o col blocco 8. Triangoli ancora
-sopra il tetto in alcune viste (PC centro/alta/mongolfiera 420/482/455k, telefono centro/alta/scacchi 354/332/255k): decisione
-mia, si prosegue col piano e solo dopo si valuta se limare altro o ritarare il budget.
+Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocchi 1, 2, 4 e 5 su `main`; il blocco 3 è rinviato dentro il blocco 8. Il
+blocco 5 (11/12/2026, sola lettura) ha confermato la licenza (IODL 2.0, EPSG:32633, attribuzione nel README) e misurato: `quota0` 358 m
+è alta di circa 6 m (DTM 351,7 m alla Cattedrale), il canyon vero è profondo 50–59 m (il diorama 38), `riverY` circa 5 m troppo alto,
+altopiano e versante ovest/sud-ovest del diorama troppo alti (oltre +20 m a sud-ovest), testate del ponte a −19 m contro −5 m; il DTM
+copre il 68 % dell'area (nord fino a +920). Triangoli ancora sopra il tetto in alcune viste: decisione mia, si prosegue col piano.
 
-Ora il **blocco 5, analisi del DTM** (sola lettura), sul branch nuovo `fase4-5-dtm-analisi` da `main`. **Prima di tutto la
-licenza**: verifica sul SIT Puglia (sit.puglia.it) con quale licenza è distribuito il DTM della Regione Puglia
-(`~/Downloads/454132_asc.zip`, `454143_asc.zip`: griglia ASCII a 8 m, 2008, UTM 33N, solo terreno) e quale attribuzione chiede;
-se non è chiara, fermati e dimmelo prima di usare i file. Poi: nuovo `tools/dtm_puglia.py` che porta i `.asc` nelle coordinate
-del diorama (origine `GEO.meta.origine`, quote rispetto a `quota0`), confronto con Copernicus GLO-30 (che è un DSM con case e
-alberi) e coi cigli disegnati a mano (`GEO.rims`, `cliffs`), immagini e mappe delle differenze in `tools/test/shots/`. Nessun
-cambio al diorama: `dati/` e `src/` non si toccano (il DTM entra nel blocco 6). Prima di scrivere codice proponimi il taglio in
-passi (commit piccoli) e aspetta il mio ok. Documenti: bozza in DESIGN 3, README (fonte e licenza).
+Ora il **blocco 6, DTM nel diorama**, sul branch nuovo `fase4-6-dtm` da `main`, con l'**impostazione ibrida** che ho scelto:
+- dal DTM: `quota0` ricalibrata (circa 352 m, così Cattedrale e altopiano restano vicino allo zero), quote dell'altopiano, fondo del
+  canyon (`riverY`), profilo delle pareti, versante ovest e sud-ovest (Botromagno), quote delle testate del ponte (il ponte riprende
+  il salto vero rispetto a Cattedrale e torrente);
+- cigli (`GEO.rims`), falesie (`GEO.cliffs`) e muraglioni (`GEO.walls`) restano **vincoli geometrici**, linee di taglio verticale,
+  adattati alle nuove quote: la maglia di 8 m da sola smusserebbe pareti e muri;
+- oltre il bordo nord del DTM (nord +920) un raccordo morbido verso Copernicus, fino ai fogli nord del blocco 8;
+- da preservare: vie entro il 18 %, appoggi del ponte, grotte rupestri, muraglioni; `simula`, `difetti`, `rasoio`, `interazioni` e
+  `prestazioni` verdi; scatti prima e dopo da farmi approvare; `dati/geo.json` si rigenera solo con `tools/genera_dati.py`.
+Il cambio di `quota0` tocca ogni quota assoluta (`riverY`, `GEO.dem`, `GEO.centro`, `ctr.json`, costanti con quote in `src/`): prima
+di scrivere codice proponimi il taglio in passi piccoli (commit piccoli) e aspetta il mio ok. Il mondo cambia apposta: `impronta`
+non sarà identica, quindi per ogni passo dimmi cosa deve cambiare e cosa no. Documenti: DESIGN 3, VINCOLI, README (attribuzione visibile nel
+diorama quando il DTM entra), DA_FARE.
 
 Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento.
 Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`; un dettaglio nuovo
