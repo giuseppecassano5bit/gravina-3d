@@ -139,7 +139,11 @@ function skyline() {
     for (let q = 0; q < P.count; q += 3) {
       const e = P.getX(q), n = -P.getZ(q);
       const z = zone.find(([ce, cn, r]) => Math.hypot(e - ce, n - cn) < r);
-      if (z) { errori.push(`cella ${c.i},${c.j}: triangolo dentro la zona protetta ${z.join(',')}`); break; }
+      if (z) {
+        const t = q / 3, f = (c.fonti ?? []).filter(([s]) => s <= t).pop()?.[1] ?? '?';
+        errori.push(`cella ${c.i},${c.j}: triangolo di ${f} dentro la zona protetta ${z.join(',')} (${e.toFixed(0)}, ${n.toFixed(0)})`);
+        break;
+      }
     }
   }
   return { celle: g.Celle?.lista.length ?? 0, fonti: g.Celle ? !!g.Celle.lista.some((c) => c.fonti) || !g.Celle.lista.length : false, errori: [...new Set(errori)] };

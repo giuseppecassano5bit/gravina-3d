@@ -82,6 +82,7 @@ const CONFIG = {
     facciate: { pc: 150, light: 100 },
     minori: { pc: 200, light: 120 },
     isteresi: 10,
+    margine: 15,
     protette: [[5, -2, 58], [62, -148, 48]],
   },
 

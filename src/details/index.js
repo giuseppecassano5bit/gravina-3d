@@ -272,7 +272,7 @@ const Details = {
       // `chiaro` (0…1): i colori del fronte emettono quella parte di sé (cityKind 20 nello shader dei riquadri)
       const luce = (tb) => (F.chiaro ? { addGeometry: (g, c) => tb.addGeometry(g, c, [20, F.chiaro, 0, 0]) } : tb);
       // fase 4, blocco 2: le parti vicine nella cella da 60 m (piene entro CONFIG.celle.facciate); nelle zone protette nel riquadro
-      const piene = Celle.at(...M, 'piene');
+      const piene = Celle.at(...M, 'piene', L / 2);
       const far = wallFrame(luce(Tiles.builderAt(...M, 'edifici')), M, n), f = wallFrame(luce(piene ?? this.near(M)), M, n), X = (x) => x - L / 2;
       // fase 4, blocco 2: da lontano (fuori dalla cella, oltre CONFIG.celle.facciate) ogni apertura vera è un pannello sul muro,
       // grande quanto l'apertura, disegnato dallo shader delle finestre del centro storico (SURF.WIN: cornice esclusa, persiane,
@@ -407,6 +407,13 @@ const Details = {
    * Nelle zone protette (la skyline) resta quello di prima: `tb`, o lo strato dei dettagli del riquadro.
    */
   minore([e, n], tb = null) { return Celle.at(e, n, 'minori') ?? tb ?? Tiles.builderAt(e, n, 'dettagli'); },
+
+  /** Fase 4, blocco 2: il contrario di inMinori, `fn` disegna nel riquadro come prima (i luoghi accanto ai monumenti). */
+  inRiquadro(fn) {
+    const near = this.near;
+    this.near = ([e, n]) => Tiles.builderAt(e, n, 'dettagli');
+    try { fn.call(this); } finally { this.near = near; }
+  },
 
   /** Fase 4, blocco 2: esegue `fn` (un metodo dei luoghi) con `near` che porta nelle celle dei dettagli minori. */
   inMinori(fn) {

@@ -31,15 +31,21 @@ const Celle = {
     this.group.name = 'celle';
   },
 
-  /** Il punto (e, n) è in una zona protetta (monumenti della skyline)? */
-  protetta(e, n) { return CONFIG.celle.protette.some(([ce, cn, r]) => Math.hypot(e - ce, n - cn) < r); },
+  /**
+   * Il punto (e, n) è in una zona protetta (monumenti della skyline)? Con un margine di CONFIG.celle.margine m più
+   * `raggio` (quanto si allarga attorno al punto ciò che si disegna): niente che parte da fuori entra nella zona.
+   */
+  protetta(e, n, raggio = 0) {
+    const m = CONFIG.celle.margine + raggio;
+    return CONFIG.celle.protette.some(([ce, cn, r]) => Math.hypot(e - ce, n - cn) < r + m);
+  },
 
   /**
    * Raccoglitore dello strato `parte` ('piene' o 'minori') della cella che contiene (e, n), oppure null nelle zone
    * protette: allora il chiamante disegna dove disegnava prima.
    */
-  at(e, n, parte) {
-    if (this.protetta(e, n)) return null;
+  at(e, n, parte, raggio = 0) {
+    if (this.protetta(e, n, raggio)) return null;
     const i = Math.floor(e / this.C), j = Math.floor(n / this.C), k = `${i},${j}`;
     let c = this.mappa.get(k);
     if (!c) this.mappa.set(k, (c = { i, j, piene: null, minori: null, mesh: null, livello: -1 }));

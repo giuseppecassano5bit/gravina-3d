@@ -135,7 +135,7 @@ const metodiVie = {
       }
     }
     this.isolaPellicciari();
-    this.piazzettaAgostino();
+    this.inRiquadro(this.piazzettaAgostino);   // fase 4, blocco 2: accanto a Sant'Agostino resta nel riquadro
   },
 };
 
