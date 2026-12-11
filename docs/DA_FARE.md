@@ -1,3 +1,10 @@
+**Fase 3, blocco C: pilota a pacchetto fatto (11/12/2026, branch `fase3-c-facciate`)**: palazzo di Via Matteotti 28–44
+(e 300–338,7) e i primi 2,5 m della casa beige accanto, quattro tetti piani. Metodo in `docs/PACCHETTI.md`. Da sapere:
+- casa beige (e 338,7–341,2): visti solo di sbieco i primi metri, piani alti **non verificati**; il resto è fuori dal tratto;
+- palazzo: bugne, volute del portale, insegne e bandiere non modellate; timpani spezzati resi come triangoli; altezze delle
+  aperture riportate sulla gronda CTR, non misurate;
+- dei sei scatti, S04–S06 guardavano il lato opposto: il tratto è stato rilevato da S01–S03.
+
 **Fase 3, blocco B: altezze CTR di quattro isolati (11/12/2026, branch `fase3-b-ctr`)**: attive in `dati/ctr-zone.json` le
 zone fra Via Ingannamorte e Via Cassese, Via Marconi e Piazza Pellicciari, Viale Orsini e Via Borgo, Viale Orsini e Via
 Matteotti; tre correzioni in `dati/edifici.json`. Resta:
