@@ -61,7 +61,8 @@ GRAVINA_ROOT=tools/test/shots/prima node difetti.mjs shots/difetti-prima.json
 Come su GitHub Pages (refactor v2, passo 7): `npm run pages` serve il progetto sotto `/gravina-3d/` e lo apre da lì. Controlla
 che ogni file risponda 200 e stia sotto `/gravina-3d/`, che ogni modulo e ogni file di dati si scarichi una volta sola (il
 precaricamento viene usato), che ogni modulo caricato sia precaricato, che le versioni `?v=` dei dati corrispondano ai file
-(`node tools/precarica.mjs --controlla`) e che da `file://` il diorama dica come avviarlo. Va lanciata dopo ogni cambio di
+(`node tools/precarica.mjs --controlla`), che i landmark `.glb` arrivino con la loro versione e il decoder Draco dal CDN, e che
+da `file://` il diorama dica come avviarlo. Va lanciata dopo ogni cambio di
 import o di dati, prima di unire su `main`.
 
 Impronta del diorama (refactor/v2-moduli): un riassunto numerico di ciò che il codice costruisce (GEO e CONFIG,
@@ -136,3 +137,8 @@ oppure indica un eseguibile con `CHROMIUM_PATH=/percorso/chrome`.
 
 Le prove aprono `index.html?debug` in Chromium senza finestra (WebGL via SwiftShader):
 gli fps misurati lì sono molto più bassi di quelli di un vero dispositivo.
+
+Landmark `.glb` (fase 3, blocco E): `node landmark.mjs` controlla, per ogni monumento di `REGISTRO` in `src/landmark.js`, che il
+`.glb` sia montato, non superi i triangoli del procedurale, abbia gli stessi colori per vertice e che il procedurale sia uscito
+dalla scena. `--scatti` (con `--giorno`) fa tre viste col procedurale (`?senza-glb`) e col `.glb` e le affianca in
+`shots/landmark-<id>.png`. `npm run modelli` rifà i modelli con Blender senza interfaccia.

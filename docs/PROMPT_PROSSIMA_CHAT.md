@@ -1,31 +1,36 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch main. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md (primi punti e «Landmark .glb»), docs/PIANO_FASE3.md e le prime
-righe di docs/DA_FARE.md.
+PRIMA DI TUTTO leggi: CLAUDE.md, AGENTS.md, docs/VINCOLI.md, docs/DESIGN.md (sezioni 1b, 3, 8, 8b, 8c), docs/PIANO_FASE3.md
+e le prime righe di docs/DA_FARE.md (compresa la riga «Fase 4: mappa a riquadri caricati a pezzi»).
 
-Stato: fase 3, preliminari e blocchi A (PR #45), B (PR #46) e C (PR #47) uniti su main. Blocco D (materia procedurale) nella PR del
-branch `fase3-d-materia`: se non è ancora unita, chiedimi il via libera prima di partire. Il blocco D ha cambiato luce d'ombra
-(emisferica e PMREM), nebbia direzionale e aggiunto `src/materia.js` (atlante procedurale letto dagli shader): vedi
-`docs/DESIGN.md` sezione 8b e i valori in `docs/VINCOLI.md`.
+Stato: **fase 3 chiusa**. Blocchi A–D uniti su main (PR #45–#48); blocco E (landmark `.glb`: `src/landmark.js` col registro,
+pilota Quattro Fontane fatto da script in Blender senza interfaccia, `tools/blender/`, `npm run modelli`) nella PR del branch
+`fase3-e-landmark`: se non è ancora unita, chiedimi il via libera prima di partire. Il committente non usa Blender a mano:
+ogni modello lo fa uno script lanciato da te (`blender --background --python …`, Blender 5.3 installato).
 
-Ora il blocco E, sul branch nuovo `fase3-e-landmark` da main: landmark `.glb` compressi con Draco, **solo modelli originali
-low-poly fatti in Blender** (niente estrazioni da Google Earth né modelli di terzi), 10–15 monumenti iconici. Prima di toccare il
-codice proponimi il piano a passi e aspetta il mio ok. Punti da decidere nel piano:
-- loader (`GLTFLoader` + `DRACOLoader` dal CDN di Three.js, import map e `?v=` dei file, decoder senza dipendenze npm) e
-  il pilota: un solo monumento esportato dal procedurale, solo come prova tecnica del loader;
-- quali landmark e in che ordine; ogni `.glb` sostituisce il pezzo procedurale e non lo supera in triangoli; il procedurale resta
-  finché il file non arriva o se non si carica;
-- come i `.glb` prendono luce, nebbia e materia (i materiali di Three.js, ma non lo shader dei riquadri): `vertexColorMaterial({ materia: true })`
-  è il punto di partenza per la grana di pietra;
-- peso dei file (budget 400 000 triangoli e 90 draw call su PC, 250 000 e 70 su telefono; le misure di base già li superano in
-  alcune viste, vedi `tools/test/shots/prestazioni-d-dopo.json`), prove `prestazioni`, `simula`, `interazioni` e `pages`, e
-  aggiornamento di `docs/VINCOLI.md` (l'eccezione è approvata, il blocco E è «non ancora fatto»).
+Ora la **fase 4**, sul branch nuovo `fase4-piano` da main. Prima di toccare il codice proponimi il piano diviso in blocchi
+(ognuno col suo branch e la sua PR, come nella fase 3) e aspetta il mio ok. Da coprire, in quest'ordine di partenza:
+1. **Tiling e budget sul telefono**: oggi siamo sopra budget (`tools/test/shots/prestazioni-e-dopo.json`): telefono «centro»
+   517 000 triangoli, «alta» 503 000, «pausa» 417 000 su 250 000 (draw call a posto, 22–37 su 70); PC «alta» 691 000 e
+   «mongolfiera» 632 000 su 400 000 (draw call 55–58 su 90). Proposte da valutare con le misure: tiling dei dati e non solo
+   della scena (riquadri caricati a pezzi), livelli di dettaglio per distanza nei riquadri del centro storico, cosa costa di più
+   nello strato `edifici` (1 358 000 triangoli nei riquadri). Il mondo deve restare identico da vicino (`npm run impronta`).
+2. **DTM ad alta risoluzione sul canyon**: oggi quote Copernicus GLO-30 più cigli disegnati a mano (`docs/DESIGN.md` sezione 3).
+   Valuta i DTM della Regione Puglia già scaricati (zip CTR/DTM nei Download, `tools/ctr_puglia.py`, licenza da confermare) per
+   la gravina e il centro storico, senza rompere vie, ponte e muraglioni (`simula` verde).
+3. **`InstancedMesh`**: dove i pezzi ripetuti (finestre, balconi, lampioni, alberi, arredo) oggi sono fusi o duplicati;
+   triangoli e draw call prima e dopo con `node prestazioni.mjs`.
+4. **Predisposizione all'espansione della mappa**: zolle e riquadri pensati per aggiungere aree (fogli CTR 454131 e 454144 per
+   la città moderna a nord, P.I.P.), il volo libero del V-22 con un LOD lontano; solo struttura, niente aree nuove senza il mio ok.
+Per ogni blocco indica: file toccati, rischio per il mondo esistente, prove (`prestazioni` prima e dopo, `simula`, `interazioni`,
+`pages`, `impronta` dove la struttura cambia) e cosa aggiornare in `docs/`.
 
+Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento (`docs/DA_FARE.md`).
 Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`.
 Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9, abbassare quella casa a ~8 m in `dati/edifici.json`.
 
 Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/,
-.graphifyignore. Commit piccoli in italiano.
+.graphifyignore. Commit piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
 
 ---
 

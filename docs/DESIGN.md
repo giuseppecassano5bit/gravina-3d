@@ -877,6 +877,30 @@ Tre cose, tutte generate dal codice e senza un triangolo né una draw call in pi
    invariata. L'atlante si genera in `initMateria`, prima del primo fotogramma.
    Valori da ritoccare, in testa a `LEGGI` di `materia.js`: `scala`, `forza` (rilievo) e `ombra` (chiaroscuro) per strato.
 
+### 8c. Landmark `.glb` (fase 3, blocco E, 11/12/2026)
+
+L'eccezione a «tutto procedurale» approvata dal committente: pochi monumenti iconici come modelli `.glb` originali, fatti in
+Blender **da script** (il committente non usa Blender a mano). Il blocco ha fatto solo la pipeline e un pilota.
+
+1. **Costruzione** (`tools/blender/`): `lowpoly.py` raccoglie facce colorate nel riferimento del diorama (x lungo il muro, y in
+   alto, z verso l'esterno, base a y = 0), gira ogni pezzo verso l'esterno, passa a Blender (x, −z, y), triangola, scrive i colori
+   per vertice lineari (come `THREE.Color`) ed esporta con Draco (posizioni a 14 bit, colori a 10, niente normali né UV: il
+   diorama usa `flatShading`). Si ferma se i triangoli superano `MASSIMO`, quelli del procedurale. Un file per monumento
+   (`quattro_fontane.py`), lanciato con `blender --background --factory-startup --python …` (`npm run modelli` in `tools/test`,
+   che poi aggiorna i `?v=`).
+2. **Caricamento** (`src/landmark.js`): `GLTFLoader` e `DRACOLoader` da `three/addons/` (import map), decoder da
+   `cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/`. `REGISTRO` lega l'id del procedurale al file. `Details`
+   mette in `procedurali` { id, mesh, triangoli, matrice }; `Landmark.carica` scarica i modelli dopo la costruzione.
+3. **Sostituzione**: se il modello non ha più triangoli, va nella stessa posizione (`matrice` = `wallFrame` del corpo più la
+   quota del terreno), prende `vertexColorMaterial({ materia: true, rilievo: 1 })` (la grana piena, come i riquadri) e il
+   procedurale esce dalla scena con `geometry.dispose()`. Se il file manca, non si carica o è troppo pesante resta il procedurale,
+   con un avviso `[Landmark]` in console. `?senza-glb` nell'indirizzo forza il procedurale; `Landmark.stato` (con `?debug`) dice
+   cosa è montato.
+4. **Pilota, Quattro Fontane**: stesse misure del procedurale, 584 triangoli contro 632 (cappucci dei pinnacoli senza triangoli
+   degeneri), 5 KB. Stessi sei colori (±2/255) e stessa grana negli scatti affiancati di `landmark.mjs --scatti`. Prestazioni
+   (Mac M4): 60 fps ovunque, una draw call in più nelle viste dove la fontana è inquadrata (era fusa nel riquadro), triangoli
+   ±600 a seconda della vista; peso del sito +5 KB, più il decoder Draco dal CDN (in cache del browser).
+
 ## 9. Stato e prossimi passi
 
 | Fase | Contenuto | Stato |
@@ -897,7 +921,8 @@ Tre cose, tutte generate dal codice e senza un triangolo né una draw call in pi
 | 3.4 M3 | **Mezzi realistici e mongolfiera**, con il resto di M2 | ✅ (PR #18) |
 | 3.4 N1–N8 | **Centro storico vero, Fondovito, facciate, Meninni, villette, Capotenda, uliveti, Hortus, mezzi nuovi, luoghi cultura, cartolina e giro guidato** | ✅ (PR #19–#30) |
 | 4.1 | **Golden hour**: luci radenti calde, cielo crepuscolare murgiano, nebbia coordinata e ombre | ✅ (PR #31) |
-| 3-D | **Materia procedurale** (fase 3, blocco D): luce d'ombra neutra, nebbia direzionale, atlante di rilievo e ruvidezza generato dal codice | ⏳ PR aperta |
+| 3-D | **Materia procedurale** (fase 3, blocco D): luce d'ombra neutra, nebbia direzionale, atlante di rilievo e ruvidezza generato dal codice | ✅ (PR #48) |
+| 3-E | **Landmark `.glb`** (fase 3, blocco E): loader con registro e decoder Draco dal CDN, pilota Quattro Fontane fatto da script in Blender | ⏳ PR aperta |
 | 4.6 | **Città e bosco**: piani delle vie principali da Street View, sponda ovest del ponte dalla foto da drone, suoni del bosco (grilli, cicale, gufo, civetta, cinghiale), corsa a piedi coi passi | ✅ (PR #36) |
 | 4.10 | **Cinema, teatri e scuole**: Mastrogiacomo e Centrone rifatti da foto e Street View (il Centrone al posto giusto), Teatro Vida in Via Giardini, Santomasi scuola media, nuova scuola Scacchi col cortile, tolto un campetto inventato | ⏳ (in attesa del sì) |
 | 4.2 | Licenza open source (`LICENSE`), note ODbL e Copernicus | ⏳ |

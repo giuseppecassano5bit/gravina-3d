@@ -69,8 +69,8 @@ mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che rigu
   `dati/`, serviti così come sono da GitHub Pages; Three.js da CDN con l'import map; percorsi sempre relativi (il sito sta
   sotto `/gravina-3d/`); in locale si apre da un server, non da `file://`. Low-poly, `flatShading`, tutto procedurale; i soli
   file caricati a runtime sono i nostri JSON di dati (niente modelli, texture o servizi esterni). Eccezione approvata
-  l'11/12/2026 (blocco E della fase 3, da fare): `.glb` compressi con Draco per i soli landmark, **originali fatti in
-  Blender** (`docs/VINCOLI.md`).
+  l'11/12/2026 (blocco E della fase 3: loader e pilota Quattro Fontane fatti): `.glb` compressi con Draco per i soli landmark,
+  **originali fatti in Blender** da script senza interfaccia (`tools/blender/`, `src/landmark.js`, `docs/VINCOLI.md`).
 - Solo vie reali; non inventarne. `dati/geo.json` non si modifica a mano.
 - Niente sulla carreggiata: `npm run simula` verde (0 problemi, 0 case, 0 dettagli sulla strada); giro senza vicoli ciechi.
 - **Ogni casa coi suoi dettagli veri** (Earth 3D + Street View o foto del committente): colore, piani, finestre, balconi,

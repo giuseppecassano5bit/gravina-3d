@@ -16,11 +16,18 @@
     clic su `index.html`: da `file://` la pagina lo dice;
   - restano validi Three.js da CDN, low-poly, `flatShading`, tutto procedurale, niente servizi a pagamento né backend.
 
-- **Landmark `.glb` (decisione del committente dell'11/12/2026; fase 3, blocco E, non ancora fatto)**: eccezione a «tutto
+- **Landmark `.glb` (decisione del committente dell'11/12/2026; fase 3, blocco E: loader e pilota fatti, gli altri monumenti da fare)**: eccezione a «tutto
   procedurale» solo per 10–15 monumenti iconici, con modelli `.glb` compressi con Draco. Solo **modelli originali low-poly
   fatti in Blender**: niente estrazioni da Google Earth né modelli di terzi con licenze o crediti incompatibili (resta
   l'unico credito). Serviti dal sito (`?v=`), decoder dal CDN di Three.js, nessuna dipendenza npm. Ogni `.glb` sostituisce il
   pezzo procedurale, non lo supera in triangoli, e il procedurale resta finché non arriva o se non si carica.
+  Come si fa (blocco E, 11/12/2026): il modello si costruisce con uno script Python lanciato senza interfaccia
+  (`blender --background --python tools/blender/<monumento>.py`, pezzi comuni in `tools/blender/lowpoly.py`; niente lavoro a
+  mano in Blender), colori per vertice presi da `PALETTE`, superfici piatte, Draco; il file va in `modelli/` e una riga in
+  `REGISTRO` di `src/landmark.js`, con `?v=` scritto da `tools/precarica.mjs`. Il metodo di `Details` disegna il procedurale in
+  una mesh sua (non fusa nei riquadri) e lo mette in `Details.procedurali`: costa una draw call in più quando il monumento è in
+  vista. Il materiale è `vertexColorMaterial({ materia: true, rilievo: 1 })` (luce, nebbia e grana come il resto, non lo shader
+  dei riquadri). Prima di unire: `node landmark.mjs --scatti` (triangoli, colori, scatti procedurale/.glb) e `npm run pages`.
 
 - **A piedi in libertà** (richiesta del committente del 09/12/2026): è un'eccezione a «solo vie reali» che vale solo per il
   visitatore a piedi (`Passeggiata`): va dove vuole, ma non attraversa le case né salta muraglioni e dirupo. Mezzi e giro invariati.

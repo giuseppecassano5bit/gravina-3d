@@ -296,6 +296,16 @@ prestazioni (triangoli, draw call, tempi di costruzione, memoria) si prendono co
 `node prestazioni.mjs` in `tools/test`, con la GPU vera; i difetti delle vie nei riquadri (vie
 sotto il terreno o sospese, dischi sfasati, decorative sovrapposte) con `node difetti.mjs`.
 
+Landmark `.glb` (fase 3, blocco E): i modelli si costruiscono da script, senza aprire Blender. Serve Blender installato
+(sul Mac: `brew install --cask blender`); poi in `tools/test`:
+
+```bash
+npm run modelli          # rifà modelli/quattro-fontane.glb (Blender senza interfaccia) e aggiorna le versioni ?v=
+node landmark.mjs        # triangoli e colori del .glb contro il procedurale (--scatti: viste affiancate in shots/)
+```
+
+Con `?senza-glb` nell'indirizzo il diorama usa solo i monumenti procedurali.
+
 ## Stato del progetto
 
 | Fase | Contenuto | Stato |
@@ -306,6 +316,7 @@ sotto il terreno o sospese, dischi sfasati, decorative sovrapposte) con `node di
 | 2c | Vie libere dagli edifici e archi reali; quattro mezzi a scelta; partenza dal ponte; pausa con cambio mezzo, mappa e teletrasporto; camera che scavalca i tetti; dettagli dei monumenti; versione mobile | ✅ |
 | 3 | Architettura e fedeltà: Cattedrale e Purgatorio sulle fonti, chiese rupestri scavate, rioni a gradoni con scalinate e abitazioni rupestri, altezze per zona, schede di altre cinque chiese, vetrina sulle arcate | ✅ in revisione |
 | 3.4 | Gravina oltre il centro storico: città intera (C), strade per il Bosco e il P.I.P. (F), percorsi a piedi, quote reali del centro storico, camera attorno al mezzo e radio ambient (G), spazio sul telefono (I), centro storico (D), luoghi della città, scuole e chiese (E), il Bosco da vicino (L) e acceleratore su PC; Botromagno, strade, stadio e Fiera (M1); percorsi a piedi, zone pedonali, sottopassi, parchi, Monumento ai Caduti, Cola Cola e suoni del bosco (M2); auto realistiche nello stile e mongolfiera (M3); centro storico vero, Fondovito, ruderi e piani, facciate di chiese e scuole, Casino di Meninni e villette del Liceo Tarantino (N1–N4b); Capotenda a piedi fino al guado, la gola e la vigna di Botromagno (N5) | ⏳ |
+| 3-D, 3-E | Materia procedurale (luce, nebbia, grana) e landmark `.glb` Draco con il pilota delle Quattro Fontane | ✅ / in revisione |
 | 4 | Rifinitura: luci (4.1), ponte, motori e guida (4.2–4.5), piani delle vie principali, sponda ovest del ponte e suoni del bosco con animali verificati (4.6), prove su telefoni reali, restyling | ⏳ |
 
 ## Crediti, licenze e marchi
@@ -332,7 +343,11 @@ sotto il terreno o sospese, dischi sfasati, decorative sovrapposte) con `node di
 * **Codice**: licenza [MIT](LICENSE), © 2026 Giuseppe Cassano. Vale per il codice (CSS, HTML e
   JavaScript di `index.html` e `src/`, `tools/`); i dati in `GEO` restano sotto le loro licenze (ODbL per
   quelli derivati da OSM, licenza del Copernicus DEM per le quote), come scritto qui sopra.
-* **Librerie e caratteri**: [Three.js](https://threejs.org) (MIT) da CDN; Marcellus SC, Barlow e
+* **Modelli 3D dei landmark** (`modelli/*.glb`): modelli originali low-poly di Giuseppe Cassano, costruiti da script in
+  Blender (`tools/blender/`), senza estrazioni da Google Earth né modelli di terzi; stessa licenza del codice. Oggi uno solo,
+  le Quattro Fontane, con le misure del modello procedurale.
+* **Librerie e caratteri**: [Three.js](https://threejs.org) (MIT) da CDN, con i suoi caricatori glTF e il decoder
+  [Draco](https://github.com/google/draco) (Apache 2.0) dallo stesso CDN; Marcellus SC, Barlow e
   Barlow Semi Condensed (SIL Open Font License) da Google Fonts.
 * **Fiat** e **Panda**, **Audi** e **RS Q8**, **Ferrari** e **Monza SP2**, **John Deere** (e i
   suoi colori verde e giallo) sono marchi dei rispettivi proprietari. I mezzi del diorama sono
