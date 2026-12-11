@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileAFilo } from './a-filo.mjs';
 import { apriPerScatti, inquadra, luceGiorno, report, SHOTS } from './common.mjs';
 
 const SOGLIA = 2.2;
@@ -47,28 +48,6 @@ const trovate = await page.evaluate((soglia) => {
     const c = P.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n], [0, 0]);
     fuori.push({ c, tagliata, sospesa, peso: Math.max(tagliata ? soglia - tagliata.v : 0, sospesa ? sospesa.v * 2 : 0) });
   }
-  // «a filo»: corpi che si toccano con la gronda alla stessa quota (entro 0,3 m dal primo del gruppo)
-  const case_ = g.Buildings.roofs.filter((r) => r.base !== undefined).map((r) => {
-    const xs = r.pts.map((p) => p[0]), ys = r.pts.map((p) => p[1]);
-    return { r, bb: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] };
-  });
-  const toccano = (a, b) => a.bb[0] < b.bb[1] + 0.6 && b.bb[0] < a.bb[1] + 0.6 && a.bb[2] < b.bb[3] + 0.6 && b.bb[2] < a.bb[3] + 0.6
-    && (a.r.pts.some(([e, n]) => b.r.pts.some(([x, y]) => Math.hypot(e - x, n - y) < 0.6)));
-  const preso = new Set(), filo = [];
-  for (const seme of case_) {
-    if (preso.has(seme)) continue;
-    const gruppo = [seme];
-    preso.add(seme);
-    for (let i = 0; i < gruppo.length; i++) {
-      for (const altro of case_) {
-        if (!preso.has(altro) && Math.abs(altro.r.wall - seme.r.wall) < 0.3 && toccano(gruppo[i], altro)) { preso.add(altro); gruppo.push(altro); }
-      }
-    }
-    if (gruppo.length < 4) continue;
-    const c = gruppo.reduce((s, x) => [s[0] + (x.bb[0] + x.bb[1]) / 2 / gruppo.length, s[1] + (x.bb[2] + x.bb[3]) / 2 / gruppo.length], [0, 0]);
-    filo.push({ c, n: gruppo.length, quota: seme.r.wall, largo: Math.max(...gruppo.map((x) => x.bb[1])) - Math.min(...gruppo.map((x) => x.bb[0])) });
-  }
-  window.__filo = { corpi: case_.length, gruppi: filo.sort((a, b) => b.n - a.n) };
   return fuori.sort((a, b) => b.peso - a.peso);
   function dentro(P, e, n) {
     let c = false;
@@ -82,7 +61,7 @@ const trovate = await page.evaluate((soglia) => {
 
 const f = (x) => x.toFixed(1);
 const testo = (x) => [x.tagliata && `tagliata: ${f(x.tagliata.v)} m di muro`, x.sospesa && `sospesa: ${f(x.sospesa.v)} m di vuoto`].filter(Boolean).join(' · ');
-const filo = await page.evaluate(() => window.__filo);
+const filo = await fileAFilo(page);
 console.log(`${filo.corpi} corpi di fabbrica esaminati`);
 console.log(`${trovate.length} case da guardare (${trovate.filter((x) => x.tagliata).length} tagliate, ${trovate.filter((x) => x.sospesa).length} sospese)`);
 trovate.forEach((x, i) => console.log(`${String(i + 1).padStart(3)}  e ${f(x.c[0])}  n ${f(x.c[1])}  ${testo(x)}`));

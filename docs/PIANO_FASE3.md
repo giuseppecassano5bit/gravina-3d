@@ -15,6 +15,9 @@ più corpi con la gronda alla stessa quota (297 corpi): è il lavoro del blocco 
   stima); A3 `tools/edificio.mjs`; A4 `tools/test/rasoio.mjs` (case sui pendii, sola lettura).
 - **B · Altezze CTR estese** (**promemoria**: quando si attiva la zona di e 0.8 n -30.9, ricontrollare la casa e
   abbassarla a ~8 m in `dati/edifici.json`: CTR nuova 10,9 m, Earth circa 8): rapporto per isolato, poi zone scelte dal committente (oggi 68 sagome usate su 252).
+  **B1 fatto** (branch `fase3-b-ctr`): `ctr_puglia.py --rapporto` scrive `tools/test/shots/rapporto-ctr.md`. 277 case, 231 con
+  CTR, 166 da attivare (33 si abbassano e 84 si alzano di 2 m o più). La CTR da sola toglie poco il «rasoio»: da 55 a 53 file
+  a filo (297 → 282 corpi) accendendola su tutto il centro senza dividere le sagome. Prossimo: zone scelte dal committente.
 - **C · `rileva-facciata` in blocco**: pacchetti di screenshot in `riferimenti/pacchetti/<via>-<data>/`; **gli URL di Street
   View in `pacchetto.json` sono facoltativi** (bastano screenshot con via/civico e data visibili; gli URL si usano per
   `raddrizza` solo se forniti, senza chiederli); `fronti --via`, un solo scatto per più fronti, altezze e tetti da Earth,
