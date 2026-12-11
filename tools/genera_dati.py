@@ -4219,6 +4219,7 @@ def main():
     print('4. Morfologia, quote reali, uso del suolo')
     feats = build_features(data)
     at, ground, light, _, _, at_cop = ground_model(dem_at, buildings, dtm_at)
+    letto = at if dtm_at is None else (lambda e, n: np.where(np.isfinite(z := dtm_at(e, n)), z, at(e, n)))   # blocco 6
     rims = extend_rims(feats['river'], at_cop)          # blocco 6: i cigli restano quelli di prima (vincoli geometrici)
     rovine = overpass_cached('rovine', ROVINE_OVERPASS)
     buildings, bot = botromagno(rovine, feats['river'], rims[1], buildings)
@@ -4239,7 +4240,7 @@ def main():
     sport_n5b = sportland(city)
     extra = {
         'ground': ground, 'cover': cover, 'rails': build_rails(data), 'pois': city_pois(osm),
-        'riverY': river_bed(feats['river'], lambda e, n: at(e, n)), 'rims': rims,
+        'riverY': river_bed(feats['river'], letto, 30 if dtm_at else 60), 'rims': rims,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
         'sport': sport, 'm2': luoghi_m2(osm_m2()),
         'meninni': {'muro': [flat(m) for m in MURO_MENINNI], 'cancello': list(CANCELLO_MENINNI)},

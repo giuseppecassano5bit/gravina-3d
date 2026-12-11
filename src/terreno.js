@@ -177,14 +177,16 @@ const Ravine = (() => {
     side(e, n) { const q = river.query(e, n); return { d: q.d, side: q.cross < 0 ? 1 : -1, e: q.e, n: q.n }; },
     /**
      * Posizione rispetto al ciglio: `s` > 0 oltre il ciglio (altopiano),
-     * altrimenti `t` in [0, 1] dal torrente (0) al ciglio (1).
+     * altrimenti `t` in [0, 1] dal torrente (0) al ciglio (1). `fy`: quota del letto nel punto del torrente più vicino
+     * (blocco 6: il fondo del canyon disegnato segue il letto vero del DTM, non più una quota fissa).
      */
     locate(e, n) {
       const q = river.query(e, n);
+      const k = Math.min(Math.floor(q.i), bedY.length - 2), fy = lerp(bedY[k], bedY[k + 1], q.i - k);
       const dR = q.d, side = q.cross < 0 ? 1 : -1;
       const rim = side > 0 ? eastRim.query(e, n) : westRim.query(e, n);
       const beyond = side > 0 ? rim.cross < 0 : rim.cross > 0;
-      return beyond ? { side, s: rim.d, t: 1, dR } : { side, s: -rim.d, t: dR / (dR + rim.d || 1), dR };
+      return beyond ? { side, s: rim.d, t: 1, dR, fy } : { side, s: -rim.d, t: dR / (dR + rim.d || 1), dR, fy };
     },
   };
 })();
@@ -632,7 +634,7 @@ const DirupoCattedrale = {
     if (w <= 0.001) return null;
     const base = -21.5 - smoothstep(42, 66, n) * 9.5 + smoothstep(74, 110, n) * 5.5;
     const westSlope = Math.max(0, -56 - e) * 0.45;
-    const target = Math.max(CONFIG.terrain.floorY + 1, base - westSlope);
+    const target = Math.max(Ravine.locate(e, n).fy + 1, base - westSlope);
     return { y: target, w };
   },
   /** Corregge un campione del terreno disegnato a mano (lato città). */
@@ -929,8 +931,7 @@ const Terrain = {
 
   /** Il canyon e i rioni disegnati a mano (fasi 2–3). */
   sampleProc0(e, n) {
-    const F = CONFIG.terrain.floorY;
-    const L = Ravine.locate(e, n);
+    const L = Ravine.locate(e, n), F = L.fy;
     if (L.side > 0) {
       if (L.t >= 1 || (n > 130 && n < 305 && L.s > -4.5)) return { y: Guida.plateau(e, n, Math.max(0, L.s)), zone: ZONE.BANK, rough: 0.3, side: 1 };
       if (L.dR < 7) return { y: F, zone: ZONE.FLOOR, rough: 0.5, side: 1 };
