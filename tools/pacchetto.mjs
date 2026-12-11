@@ -9,11 +9,26 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { aEN } from './proiezione.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const errore = (m) => { console.error(`ERRORE: ${m}`); process.exit(1); };
 const pt = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite);
+const PUNTI = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'];
+const versoCardinale = (h) => PUNTI[Math.round(h / 45) % 8];
+
+/** Se lo scatto non può aver visto il fronte (camera dietro il muro, sguardo dalla parte opposta, troppo lontano), lo dice. */
+export function vedeIlFronte(u, f) {
+  const d = [f.b[0] - f.a[0], f.b[1] - f.a[1]], L = Math.hypot(...d), fuori = [d[1] / L, -d[0] / L];
+  const cam = aEN(u.lat, u.lon), M = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2], v = [cam[0] - M[0], cam[1] - M[1]];
+  const sguardo = [Math.sin(u.h * Math.PI / 180), Math.cos(u.h * Math.PI / 180)];
+  if (Math.hypot(...v) > 40) return `camera a ${Math.round(Math.hypot(...v))} m dal fronte`;
+  if (v[0] * fuori[0] + v[1] * fuori[1] <= 0) return 'camera dietro il muro';
+  if (-(sguardo[0] * fuori[0] + sguardo[1] * fuori[1]) < -0.2) return `guarda verso ${versoCardinale(u.h)}, dalla parte opposta`;
+  return null;
+}
 
 export function leggiPacchetto(dir) {
   const f = path.join(dir ?? '', 'pacchetto.json');
@@ -23,7 +38,7 @@ export function leggiPacchetto(dir) {
 
 /** Posizione e direzione da un indirizzo di Street View («@lat,lon,3a,90y,123h,108t»); null se non c'è. */
 export function leggiUrl(url) {
-  const m = /@(-?[\d.]+),(-?[\d.]+),3a(?:,([\d.]+)y)?(?:,([\d.]+)h)?,([\d.]+)t/.exec(url ?? '');
+  const m = /@(-?[\d.]+),(-?[\d.]+),[\d.]+a(?:,([\d.]+)y)?(?:,([\d.]+)h)?,([\d.]+)t/.exec(url ?? '');
   if (!m) return null;
   return { lat: +m[1], lon: +m[2], fov: +(m[3] ?? 90), h: +(m[4] ?? 0), p: +m[5] - 90 };
 }
@@ -44,6 +59,10 @@ export function controllaPacchetto(dir, p) {
       const u = leggiUrl(s.url);
       if (!u) avvisi.push(`${s.file}: url non riconosciuto, non si raddrizza`);
       else if (Math.abs(u.fov - 90) > 1) avvisi.push(`${s.file}: fov ${u.fov} diverso da 90, non si raddrizza`);
+      else for (const f of p.fronti ?? []) {
+        const no = (s.fronti ?? []).includes(f.id) && vedeIlFronte(u, f);
+        if (no) avvisi.push(`${s.file}: non può mostrare ${f.id} (${no})`);
+      }
     }
   }
   for (const id of ids) if (!visti.has(id)) avvisi.push(`${id}: nessuna foto → resta «non verificato», niente riga`);
@@ -102,8 +121,11 @@ async function crea(argv) {
   const per = new Map(scelti.map((f) => [f.id, f]));
   const lista = [`# ${via}: ${scatti.length} scatti per ${scelti.length} fronti (${oggi})`, '',
     'Salva ogni scatto col nome indicato in questa cartella: solo la finestra di Street View, fov 90, mese e anno visibili o annotati.',
-    'Incollare l\'indirizzo della scheda in `pacchetto.json` è facoltativo. Un solo scatto per riga: niente doppi scatti verticali.', '',
-    ...scatti.map((s) => `- [ ] **${s.file}** · ${s.fronti.join(', ')} · [Street View](${linkStreetView(s.cam, s.h).replace('pitch=18', `pitch=${s.pitch}`)})`
+    'Incollare l\'indirizzo della scheda in `pacchetto.json` è facoltativo. Un solo scatto per riga: niente doppi scatti verticali.',
+    'Vanno bene anche gli screenshot a tutto schermo (se la barra dell\'indirizzo si legge, meglio) e le posizioni aggiustate a mano.',
+    '**Se il link apre l\'interno di un bar o di un negozio** (foto 360° di un utente): esci, trascina l\'omino su una linea blu della',
+    'via (le linee sono Street View di Google, i pallini foto degli utenti) e scatta da lì.', '',
+    ...scatti.map((s) => `- [ ] **${s.file}** · ${s.fronti.join(', ')} · guarda verso ${versoCardinale(s.h)} · [Street View](${linkStreetView(s.cam, s.h).replace('pitch=18', `pitch=${s.pitch}`)})`
       + `${s.troppoAlto ? ' · cima forse fuori: inquadra di sbieco dallo stesso punto; secondo scatto solo per chiese e palazzi alti' : ''}`),
     '', '## Earth 3D (altezze e tetti; basta una vista per gruppo di case)', '',
     ...scelti.filter((f, k) => k % 4 === 0).map((f) => `- [vicino a ${f.id}](${linkEarth(...f.centro)})`),
@@ -112,7 +134,22 @@ async function crea(argv) {
   console.log(`${dir}\n${scatti.length} scatti per ${scelti.length} fronti; la lista è in LISTA.md`);
 }
 
-function raddrizza(dir) {
+/** Screenshot a tutto schermo: si tiene solo il riquadro `ritaglio` = [x, y, larghezza, altezza] in pixel (la vista di Street View). */
+async function ritaglia(foto, [x, y, w, h], uscita) {
+  const { chromium } = createRequire(path.join(HERE, 'test/package.json'))('playwright');
+  const browser = await chromium.launch(), page = await browser.newPage();
+  const png = await page.evaluate(async ({ src, x, y, w, h }) => {
+    const img = new Image(); img.src = src; await img.decode();
+    const k = Math.min(1, 1600 / w), c = new OffscreenCanvas(Math.round(w * k), Math.round(h * k));
+    c.getContext('2d').drawImage(img, x, y, w, h, 0, 0, c.width, c.height);
+    const blob = await c.convertToBlob({ type: 'image/png' });
+    return await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(blob); });
+  }, { src: `data:image/${/\.png$/i.test(foto) ? 'png' : 'jpeg'};base64,${fs.readFileSync(foto).toString('base64')}`, x, y, w, h });
+  await browser.close();
+  fs.writeFileSync(uscita, Buffer.from(png, 'base64'));
+}
+
+async function raddrizza(dir) {
   const p = leggiPacchetto(dir), { errori } = controllaPacchetto(dir, p);
   if (errori.length) errore(errori.join('; '));
   const out = path.join(HERE, '.cache', path.basename(path.resolve(dir)));
@@ -122,9 +159,13 @@ function raddrizza(dir) {
   for (const s of p.scatti) {
     const foto = path.join(dir, s.file), u = leggiUrl(s.url);
     if (!fs.existsSync(foto) || !u || Math.abs(u.fov - 90) > 1) continue;
+    const ritaglio = s.ritaglio ?? p.ritaglio;
+    const vista = ritaglio ? path.join(out, `vista-${s.file.replace(/\.\w+$/, '')}.png`) : foto;
+    if (ritaglio) await ritaglia(foto, ritaglio, vista);
     for (const id of s.fronti) {
       const f = per.get(id);
-      execFileSync('node', [path.join(HERE, 'facciata.mjs'), 'raddrizza', foto, path.join(out, `${id}-${s.file.replace(/\.\w+$/, '')}.png`),
+      if (vedeIlFronte(u, f)) continue;
+      execFileSync('node', [path.join(HERE, 'facciata.mjs'), 'raddrizza', vista, path.join(out, `${id}-${s.file.replace(/\.\w+$/, '')}.png`),
         '--sv', `${u.lat},${u.lon},${u.h},${u.p}`, '--a', f.a.join(','), '--b', f.b.join(','), '--alto', '15'], { stdio: 'inherit' });
       fatti++;
     }
@@ -158,7 +199,7 @@ if (process.argv[1]?.endsWith('pacchetto.mjs')) {
     console.log(`${errori.length} errori, ${avvisi.length} avvisi`);
     process.exit(errori.length ? 1 : 0);
   } else if (cmd === 'crea') await crea(argv);
-  else if (cmd === 'raddrizza') raddrizza(argv[0]);
+  else if (cmd === 'raddrizza') await raddrizza(argv[0]);
   else if (cmd === 'edifici') edifici(argv[0], argv.includes('--prova'));
   else console.log('comandi: crea | controlla | raddrizza | edifici (vedi docs/PACCHETTI.md)');
 }

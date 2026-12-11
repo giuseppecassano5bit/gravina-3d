@@ -20,7 +20,11 @@ Dentro: gli screenshot e `pacchetto.json`.
   se manca si confronta a occhio. Non si chiede.
 - **Un solo scatto per fronte o gruppo di fronti.** Niente doppi scatti verticali sugli edifici comuni (piano terra e piani
   alti separati): un secondo scatto solo per chiese e palazzi alti che non stanno in un quadro, dichiarato nella `nota`.
-- Per `raddrizza` lo screenshot dev'essere la sola finestra di Street View (senza barre del browser), fov 90.
+- Vanno bene gli screenshot a tutto schermo: `ritaglio: [x, y, larghezza, altezza]` (in pixel, nel pacchetto o nello scatto)
+  dice qual è la vista di Street View. Se nella barra si legge l'indirizzo, l'agente lo trascrive in `url` con il fov 90.
+- Posizioni aggiustate a mano e senza indirizzo: le coordinate di `LISTA.md` **non** valgono, si confronta a occhio.
+- `controlla` avvisa se, dall'indirizzo, uno scatto guarda dalla parte opposta o non può vedere il suo fronte.
+- Un link può aprire il 360° interno di un locale: si esce e si trascina l'omino su una linea blu (Street View di Google).
 - `earth`: viste di Earth 3D del tratto, per altezze e tetti. `edifici`: le correzioni che ne escono, con gli stessi campi di
   `dati/edifici.json` (`at`, `alto` o `gronda`, `tetto`, `falda`, `colore`, `nota`).
 

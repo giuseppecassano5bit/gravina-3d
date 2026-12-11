@@ -7,6 +7,24 @@ Le righe stanno in `dati/prospetti.json` (campi spiegati in `_nota` in testa al 
 che rimette in ordine anche l'impaginazione; una correzione puntuale si può fare a mano nel JSON, poi `node tools/precarica.mjs` (nuova versione `?v=` dei dati, altrimenti
 GitHub Pages può servire per qualche minuto le facciate vecchie; `aggiungi` lo fa da sé).
 
+## Modalità prioritaria: a pacchetto (un tratto di via; formato in `docs/PACCHETTI.md`)
+
+1. `node tools/pacchetto.mjs crea "Via …" --tratto E0,N0,E1,N1` → cartella, `pacchetto.json` e `LISTA.md` degli scatti.
+2. Il committente carica gli screenshot. **Gli URL sono facoltativi** e non si chiedono; **un solo scatto per fronte**, niente
+   doppi scatti verticali sugli edifici comuni (secondo scatto solo per chiese e palazzi alti).
+3. **Guarda ogni foto prima di tutto**: da che lato guarda, quali fronti mostra davvero (anche di sbieco, dallo scatto vicino),
+   se è l'interno di un locale. Non fidarti dei nomi dei file.
+4. Screenshot a tutto schermo: campo `ritaglio`; se l'indirizzo si legge nella barra trascrivilo in `url`, poi `controlla`
+   (segnala gli scatti dalla parte sbagliata) e `raddrizza`. Senza indirizzo si confronta a occhio.
+5. Altezze e tetti da Earth: campo `edifici` → `pacchetto.mjs edifici DIR`. Senza tetto indicato il diorama mette falde a caso,
+   che spuntano sopra il cornicione. Le quote lette dalle foto si riportano sulla gronda CTR.
+6. Una riga per palazzo vero in `DIR/righe/*.js`, sul filo dei vertici delle sagome → `facciata.mjs aggiungi-blocco DIR/righe`.
+   Fronte senza foto: nessuna riga, «non verificato».
+7. `npm run snap -- --via "…" --tratto … --giorno` (foglio unico del tratto, `shots/snap-via-…/foglio.png`), un `confronto.mjs`
+   per palazzo, `simula`, commit una volta per tratto. Mostra il foglio al committente prima della PR.
+
+## Un fronte alla volta (scatti presi dall'agente)
+
 1. Lati: `node tools/facciata.mjs lati E N` (punto sulla via) → a e b di ogni fronte vicino.
 2. Street View nel Chrome vero, **di fronte** al muro:
    `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT,LON&heading=H&pitch=18&fov=90`
@@ -26,12 +44,3 @@ GitHub Pages può servire per qualche minuto le facciate vecchie; `aggiungi` lo 
    `shots/snap-<nome>/foglio.png`; per un'inquadratura a mano `node vista.mjs nome e n t+2.7 e2 n2 t+4`),
    `perl -e 'alarm 1500; exec @ARGV' npm run simula | grep -A3 'problemi\|sullastrada'`. `interazioni` e `prestazioni` solo a fine zona.
 
-## In blocco (un tratto di via, formato in `docs/PACCHETTI.md`)
-
-1. `node tools/pacchetto.mjs crea "Via …" --tratto E0,N0,E1,N1` → cartella, `pacchetto.json` e `LISTA.md` degli scatti.
-2. Il committente carica gli screenshot (gli URL sono facoltativi); `controlla`, poi `raddrizza` per quelli con url.
-3. Altezze e tetti dalle viste di Earth: campo `edifici` del pacchetto → `pacchetto.mjs edifici DIR`.
-4. Una riga per fronte in `DIR/righe/F01.js` (con `F01.png` se usa colori `@x,y`) → `facciata.mjs aggiungi-blocco DIR/righe --prova`,
-   poi senza `--prova`. Un solo scatto per fronte; niente doppi scatti verticali sugli edifici comuni. Fronte senza foto:
-   nessuna riga, «non verificato».
-5. Confronto, `snap`, `simula` e commit una volta per tratto.
