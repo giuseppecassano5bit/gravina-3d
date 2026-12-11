@@ -53,6 +53,7 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `og-image.jpg`, `sitemap.xml` | anteprima per i social (1200×630) e mappa del sito per Google: file separati, il diorama non li usa |
 | `docs/DESIGN.md` | documento di progetto aggiornato, con le decisioni aperte |
 | `docs/DA_FARE.md` | **resoconto di cosa resta da fare**: leggilo a inizio lavoro |
+| `docs/PACCHETTI.md` | facciate in blocco: pacchetti di screenshot per tratto di via (`tools/pacchetto.mjs`, `facciata.mjs fronti` e `aggiungi-blocco`) |
 | `docs/LAVORARE_IN_LOCALE.md` | installazione sul PC e flusso di lavoro |
 | `README.md` | panoramica, comandi, dati, licenze e **fonti** delle schede |
 

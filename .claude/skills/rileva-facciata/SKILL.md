@@ -25,3 +25,13 @@ GitHub Pages può servire per qualche minuto le facciate vecchie; `aggiungi` lo 
    (prospetto raddrizzato da mettere accanto alla foto raddrizzata, più fronte, scorci e vista dall'alto, tutto in
    `shots/snap-<nome>/foglio.png`; per un'inquadratura a mano `node vista.mjs nome e n t+2.7 e2 n2 t+4`),
    `perl -e 'alarm 1500; exec @ARGV' npm run simula | grep -A3 'problemi\|sullastrada'`. `interazioni` e `prestazioni` solo a fine zona.
+
+## In blocco (un tratto di via, formato in `docs/PACCHETTI.md`)
+
+1. `node tools/pacchetto.mjs crea "Via …" --tratto E0,N0,E1,N1` → cartella, `pacchetto.json` e `LISTA.md` degli scatti.
+2. Il committente carica gli screenshot (gli URL sono facoltativi); `controlla`, poi `raddrizza` per quelli con url.
+3. Altezze e tetti dalle viste di Earth: campo `edifici` del pacchetto → `pacchetto.mjs edifici DIR`.
+4. Una riga per fronte in `DIR/righe/F01.js` (con `F01.png` se usa colori `@x,y`) → `facciata.mjs aggiungi-blocco DIR/righe --prova`,
+   poi senza `--prova`. Un solo scatto per fronte; niente doppi scatti verticali sugli edifici comuni. Fronte senza foto:
+   nessuna riga, «non verificato».
+5. Confronto, `snap`, `simula` e commit una volta per tratto.
