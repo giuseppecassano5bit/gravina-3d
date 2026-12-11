@@ -1,12 +1,12 @@
 // Sezione 6d del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from '../config.js';
-import { Plane, clamp, lerp, rng } from '../util.js';
+import { Plane, clamp, hash2, lerp, rng } from '../util.js';
 import { DATA, GEO, PROSPETTI } from '../dati.js';
 import { Ravine, Terrain } from '../terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from '../mondo.js';
 import { Buildings } from '../edifici.js';
-import { Tiles } from '../riquadri.js';
+import { SURF, Tiles } from '../riquadri.js';
 import { Celle } from '../celle.js';
 import { Meninni } from './meninni.js';
 import { Capotenda } from './capotenda.js';
@@ -274,6 +274,22 @@ const Details = {
       // fase 4, blocco 2: le parti vicine nella cella da 60 m (piene entro CONFIG.celle.facciate); nelle zone protette nel riquadro
       const piene = Celle.at(...M, 'piene');
       const far = wallFrame(luce(Tiles.builderAt(...M, 'edifici')), M, n), f = wallFrame(luce(piene ?? this.near(M)), M, n), X = (x) => x - L / 2;
+      // fase 4, blocco 2: da lontano (fuori dalla cella, oltre CONFIG.celle.facciate) ogni apertura vera è un pannello sul muro,
+      // grande quanto l'apertura, disegnato dallo shader delle finestre del centro storico (SURF.WIN: cornice esclusa, persiane,
+      // vetri, portone, arco): numero, posti e forme restano. Da vicino sta dietro l'apertura piena (che parte da 0,075 m).
+      const tv = [-n[1], n[0]], wood = C('#5a3822');
+      const lontana = (o, u, y, w, h, fill) => {
+        if (!piene || o.t === 'oculo' || o.t === 'cieca') return;
+        const door = o.y === 0 || o.t === 'porta' || o.t === 'garage' || o.t === 'vetrina', arch = o.t === 'arco' || o.t === 'loggia';
+        const tall = !door && h > 1.6, open = !door && !fill;
+        const hw = door ? 0.6 : 0.475, hh = door || tall ? 1.2 : 0.675;           // il pannello nelle misure dello shader
+        const code = (door ? 1 : 0) + (arch ? 2 : 0) + (open && !tall ? 4 : 0) + (tall ? 8 : 0) + 16 * Math.floor(hash2(Math.round(u * 10), Math.round(y * 10)) * 63);
+        const sx = w / 2 / hw, sy = h / 2 / hh, yc = y + h / 2, z = 0.085;
+        const P = (a, b) => { const x = u + a * sx; return [M[0] + tv[0] * x + n[0] * z, yc + b * sy, -(M[1] + tv[1] * x + n[1] * z)]; };
+        const color = fill ?? (o.t === 'loggia' ? hole : door ? wood : glass);
+        Tiles.builderAt(...M, 'edifici').quad(P(-hw, -hh), P(hw, -hh), P(hw, hh), P(-hw, hh), color,
+          [SURF.WIN, -hw, -hh, code, SURF.WIN, hw, -hh, code, SURF.WIN, hw, hh, code, SURF.WIN, -hw, hh, code], [n[0], 0, -n[1]]);
+      };
       const hb = F.base ? g0 + F.base[0] : low;
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
@@ -289,6 +305,7 @@ const Details = {
           const u = X(x), w = o.w, h = o.h, y = o.y === 0 ? street(x) : g0 + o.y;
           if (o.y && o.y + h > alto - 0.15) continue;
           const frame = o.c ? C(o.c) : null, fill = o.p ? C(o.p) : null;
+          lontana(o, u, y, w, h, fill);
           const arch = (r, hh, color, z, d = 0.06) => {   // sagoma ad arco alta hh, larga 2r
             const sh = new THREE.Shape();
             sh.moveTo(-r, 0); sh.lineTo(r, 0); sh.lineTo(r, hh - r); sh.absarc(0, hh - r, r, 0, Math.PI, false); sh.closePath();
