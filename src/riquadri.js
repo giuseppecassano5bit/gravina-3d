@@ -366,6 +366,13 @@ function cityMaterial() {
  * `tri` accetta come TriBuilder [x, y, z], THREE.Color; `out` orienta la faccia.
  */
 class TileBuilder {
+  /** Fase 4, blocco 1: con `?debug&fonti` il tracciatore di `src/fonti.js`; altrimenti null e nessun costo. */
+  static fonti = null;
+  /** Nuova sequenza di triangoli della stessa fonte, se la fonte cambia (solo col tracciatore acceso). */
+  #segna(et) {
+    const r = (this.runs ??= []);
+    if (!r.length || r[r.length - 1][1] !== et) r.push([this.n, et]);
+  }
   constructor(cap = 2048) {
     this.n = 0;
     this.pos = new Float32Array(cap * 9);
@@ -381,6 +388,7 @@ class TileBuilder {
    * `info`: null, 4 valori per tutti i vertici o 12 (uno per vertice).
    */
   tri(a, b, c, color, info = null, out = null) {
+    if (TileBuilder.fonti) this.#segna(TileBuilder.fonti.corrente);
     let ib = 4, ic = 8;
     if (out) {
       const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2];
@@ -412,6 +420,10 @@ class TileBuilder {
   }
   /** Accoda i triangoli di un altro raccoglitore (gli strati del centro storico preparati prima del riquadro). */
   append(o) {
+    if (TileBuilder.fonti && o.n) {
+      const r = (this.runs ??= []);
+      for (const [s, et] of o.runs ?? [[0, '?']]) if (s < o.n) r.push([this.n + s, et]);
+    }
     while ((this.n + o.n) * 9 > this.pos.length) this.#grow();
     this.pos.set(o.pos.subarray(0, o.n * 9), this.n * 9);
     this.col.set(o.col.subarray(0, o.n * 9), this.n * 9);
@@ -858,6 +870,7 @@ const Tiles = {
       controllo: [[s1, s3], [s3, s4], [s7, s9]],
     };
     t.lod = { near: [0, s5], far: [s3, s9] };
+    if (tb.runs) t.fonti = tb.runs;                    // fase 4, blocco 1: fonti dei triangoli (solo con ?debug&fonti)
     const mesh = new THREE.Mesh(tb.build(), this.material);
     mesh.name = `riquadro-${t.i}-${t.j}`;
     mesh.receiveShadow = true;
