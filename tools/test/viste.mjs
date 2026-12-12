@@ -27,6 +27,11 @@ export const VIEWS = {
   // Blocco M3: la mongolfiera nel punto più pesante del giro (2 250 m, sopra il ciglio ovest verso la città),
   // vista esterna (cercato ogni 150 m con quattro angoli della camera). Resta l'ultima: dopo si è in volo.
   mongolfiera: { balloon: 2250, spin: 4.71 },
+  // Fase 4, blocco 8: il V-22 in volo libero, con la sua camera d'inseguimento (quasi orizzontale, guarda lontano).
+  // `osprey`: [est, nord, quota sopra il suolo], `yaw` del velivolo. «osprey-alto»: 300 m sopra il bordo sud-ovest del centro
+  // storico, verso la città; «osprey-fuori»: 250 m sopra la campagna a ovest, fuori dalle zolle, verso est (tutta la città).
+  'osprey-alto': { osprey: [-250, -250, 300], yaw: 2.27 },
+  'osprey-fuori': { osprey: [-1300, 400, 250], yaw: Math.PI / 2 },
 };
 
 /** Porta il diorama nella vista `v` (una voce di VIEWS, null per la partenza): mezzo, camera, pausa. */
@@ -38,6 +43,14 @@ await page.evaluate(async (v) => {
     if (g.phase === 'pause') g.resume();
     if (!v) return;
     if (v.boost) { g.driver.boosting = true; g.rig.follow?.(); return; }
+    if (v.osprey) {
+      const [e, n, q] = v.osprey, h = g.heli;
+      if (g.mode !== 'osprey') g.useVehicle('osprey');
+      h.position.set(e, g.Terrain.heightAt(e, n) + q, -n);
+      h.yaw = v.yaw; h.speed = 0; h.vy = 0; h.grounded = false;
+      g.rig.heli(); g.rig.pending = true; g.advance(3);
+      return;
+    }
     if (v.balloon) { g.useVehicle('balloon'); g.flight.place(v.balloon, true); g.rig.balloon(); g.rig.spin = v.spin; g.rig.pending = true; g.advance(0.5); return; }
     if (v.foot) {
       const d = g.driver, walks = g.network.edges.filter((e) => e.walk && e.dirt);
