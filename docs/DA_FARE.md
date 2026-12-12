@@ -5,13 +5,31 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   WebGL; conferma o correggi il tetto provvisorio di 360 000 triangoli. Se la memoria non basta: piano di riserva del blocco 4
   (scarico dalla scheda dei riquadri lontani, `docs/PIANO_FASE4.md`);
 - **ritocchi estetici** (non urgenti), nell'ordine approvato il 12/12/2026: ~~pareti chiare e lisce dei cigli~~ (estetica 1, branch
-  `estetica-1-cigli`), ~~campagna e uliveti~~ (estetica 2b, branch `estetica-2-campagna`, qui sotto), poi dettagli stradali;
+  `estetica-1-cigli`), ~~campagna e uliveti~~ (estetica 2b, branch `estetica-2-campagna`), ~~dettagli stradali~~ (estetica 2c, branch
+  `estetica-3-strade`, qui sotto);
 - **altri landmark `.glb`** dopo il pilota Quattro Fontane (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
 - **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
   costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
 - **fogli nord** 454131 e 454144 (città moderna a nord, P.I.P.): solo con l'ok del committente; posto pronto in
   `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
   Copernicus vale fino ad allora.
+
+**Estetica 2c: dettagli stradali (12/12/2026, branch `estetica-3-strade`)**: solo nello shader delle vie moderne (tipi 1 e 2),
+senza triangoli né dati nuovi (`docs/DESIGN.md`, 8b punto 6): tracce più scure delle ruote, sporco lungo il cordolo, rappezzi col
+bordo e crepe sottili, tutto sfumato con la distanza; cordolo smussato col rilievo finto (`mAlt`) e una caditoia per lato ogni
+~25 m a filo del cordolo. Il centro storico (tipi 9–13, anche l'asfalto del tipo 10) e la vista alta sono identici al pixel
+(`tools/test/strade.mjs`, dieci viste fisse; foglio `tools/test/shots/strade-prima-dopo.png`). Prestazioni (`prestazioni-strade`
+contro `prestazioni-campagna`): triangoli e draw call identici in tutte le viste (telefono «centro» 352 316, PC «alta» 458 429),
+60 fps, memoria JS 84 / 86 MB. `difetti` come prima (sotto 29, galleggia 12), `rasoio` 0 case, `interazioni` 87/87, `pages`
+verde, `simula` 0/0/0 (dettagli sulla strada vuoto). Non fatti, e perché:
+- **strisce pedonali, linee d'arresto, frecce, paletti**: OSM a Gravina ne ha pochissimi (cache di Overture e `m2`: 6 passaggi
+  con le strisce, 10 senza, 5 non specificati, 1 semaforo, 1 stop, 1 dare precedenza, 1 paletto); metterli a ogni incrocio
+  sarebbe inventarli. Overpass il 12/12/2026 non era raggiungibile (`overpass-api.de` rifiuta le richieste da questa rete).
+  Se un giorno servono, le 6 strisce vere sono già nella cache di Overture (`tools/.cache/infrastructure.json`);
+- **marciapiedi rialzati veri e tombini in rilievo**: 6–14k triangoli in vista contro un margine di ~8k sul telefono, e i
+  tombini starebbero sulla carreggiata;
+- in Via Trieste, a metà carreggiata prima dell'incrocio con Via Milano (circa e 510, n −200), una macchia rettangolare
+  puntinata che c'era già su `main` (vista «cordolo» di `strade.mjs`): da capire cos'è (forse due superfici sovrapposte).
 
 **Estetica 2b: campagna e uliveti vicini (12/12/2026, branch `estetica-2-campagna`)**: campi e filari disegnati dallo shader (tipo
 `CAMPO`, 22: appezzamenti arati, a stoppie, a maggese o seminati coi solchi, terra lavorata fra le file degli uliveti), ulivi

@@ -1,37 +1,30 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-**Estetica 2b (campagna e uliveti vicini) approvata dal committente (12/12/2026)**: campi e filari nello shader (tipo `CAMPO`, 22),
-ulivi verde-argento a due toni con tronco storto, muretti a secco istanziati lungo `GEO.uliveti` (`docs/DESIGN.md` 8b punto 5,
-`docs/DA_FARE.md`). La sua PR da `estetica-2-campagna` verso `main` la unisce il committente da GitHub. Tetto del telefono a 360k
-ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
-Ordine approvato: 2a pareti dei cigli (fatta) → 2b campagna e uliveti (fatta) → **2c dettagli stradali** → landmark `.glb` →
-nuove facciate → fogli nord (solo con l'ok).
+**Estetica 2c (dettagli stradali) consegnata il 12/12/2026** sul branch `estetica-3-strade`: usura sobria dell'asfalto moderno,
+cordolo smussato e caditoie, solo nello shader (`docs/DESIGN.md` 8b punto 6, `docs/DA_FARE.md`). Strisce, linee d'arresto e
+paletti non fatti: OSM a Gravina ne ha pochissimi. La sua PR verso `main` la unisce il committente da GitHub. Tetto del telefono a
+360k ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
+Ordine approvato: 2a pareti dei cigli (fatta) → 2b campagna e uliveti (fatta) → 2c dettagli stradali (fatta) → **landmark `.glb`**
+→ nuove facciate → fogli nord (solo con l'ok).
 
 Prima di tutto:
 1. `git fetch origin --prune` e `git switch main && git pull --ff-only`: controlla che l'unione ci sia (`git log --oneline -5`,
-   deve comparire «Estetica 2b» o il merge della PR di `estetica-2-campagna`). Se manca, fermati e dimmelo.
-2. Elimina il branch, solo se è unito: `git branch -d estetica-2-campagna` (con `-d`) e, se esiste ancora sul remoto,
-   `git push origin --delete estetica-2-campagna` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i
+   deve comparire «Estetica 2c» o il merge della PR di `estetica-3-strade`). Se manca, fermati e dimmelo.
+2. Elimina il branch, solo se è unito: `git branch -d estetica-3-strade` e, se esiste ancora sul remoto,
+   `git push origin --delete estetica-3-strade` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i
    file non tracciati (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
 3. GitHub Pages (https://giuseppecassano5bit.github.io/gravina-3d/): ultima esecuzione del deploy riuscita (`gh run list --limit 3`)
    e `cd tools/test && npm run pages` verde.
-4. Crea un branch nuovo da `main` (per esempio `estetica-3-strade`) e, **prima di toccare `src/` o `dati/`**, proponimi un piano
-   a passi piccoli (un commit per passo) per il punto **2c (dettagli stradali)**, e aspetta l'ok. Il piano deve:
-   - partire da ciò che si fa **a costo quasi zero nello shader** delle vie (`cityKind < 3.5` in `src/riquadri.js`, dati per
-     vertice in `aInfo`: y = distanza laterale, z = mezza larghezza + 100 se la via ha la mezzeria tratteggiata, w = metri lungo
-     la via; nastri costruiti in `Tiles._roads`): oggi ci sono già asfalto, marciapiedi disegnati col cordolo chiaro, linea di
-     margine, mezzeria tratteggiata ogni 6 m e un tombino ogni ~70 m. Valuta: usura dell'asfalto (rappezzi, crepe, sporco sul
-     bordo, traccia più scura delle ruote), strisce pedonali vicino agli incroci (servono la distanza dall'incrocio o un dato in
-     più per vertice: verifica lo spazio in `aInfo`), linee d'arresto, frecce, caditoie lungo il cordolo, chiusini; tutto sfumato
-     con `fwidth` e niente cicli per pixel;
-   - stimare il peso degli **elementi 3D** (marciapiedi rialzati con cordolo vero, tombini in rilievo, paletti, segnali,
-     strisce rialzate) in triangoli, draw call e VRAM, e confrontarlo col tetto mobile di 360k (oggi «centro» 352 316 sul
-     telefono: margine di ~8k) e coi 70 draw call; preferire istanze (`src/istanze.js`) e celle da vicino (`src/celle.js`);
-     guarda anche `World.roadWalls` e i muretti delle vie (`src/mondo.js`);
-   - rispettare i vincoli: niente sulla carreggiata (`simula` 0/0/0), solo vie reali, `docs/VINCOLI.md`;
-   - prevedere gli scatti «prima» (una via del centro, un incrocio con le strisce, una via di periferia larga, la vista alta)
-     con uno script di viste fisse come `tools/test/campagna.mjs`, e alla fine `prestazioni` contro
-     `tools/test/shots/prestazioni-campagna.json`, poi `difetti`, `rasoio`, `simula`, `interazioni`, `pages`.
+4. Crea un branch nuovo da `main` (per esempio `landmark-2`) e, **prima di toccare `src/`, `modelli/` o `tools/blender/`**,
+   proponimi un piano a passi piccoli (un commit per passo) per i **prossimi landmark `.glb`** dopo il pilota Quattro Fontane, e
+   aspetta l'ok. Il piano deve:
+   - scegliere i 2–3 monumenti dove un modello originale fatto in Blender da script (`tools/blender/`, regole in
+     `docs/VINCOLI.md` e `docs/DESIGN.md` 8c) migliora di più la resa rispetto al procedurale, a parità o con meno triangoli;
+   - stimare triangoli, draw call e peso dei file (Draco) contro il tetto mobile di 360k (oggi «centro» 352 316: margine ~8k);
+   - prevedere scatti prima/dopo a viste fisse (come `tools/test/strade.mjs` e `campagna.mjs`) e alla fine `prestazioni` contro
+     `tools/test/shots/prestazioni-strade.json`, poi `difetti`, `rasoio`, `simula`, `interazioni`, `pages`.
+   Aperto da 2c, da guardare quando capita: una macchia rettangolare puntinata a metà di Via Trieste (circa e 510, n −200), già
+   su `main` prima di 2c (vista «cordolo» di `strade.mjs`).
 
 Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
 nelle prove; fermati per mostrare gli scatti prima di push e PR.
