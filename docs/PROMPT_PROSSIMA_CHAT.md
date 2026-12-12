@@ -1,26 +1,23 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`fase4-8-espansione`**. Rispondi sempre in italiano.
 
-**Il blocco 7 (istanze) è chiuso**: approvato dal committente il 12/12/2026, PR da `fase4-7-istanze` verso `main` aperta e, quando
-leggi questo, già unita su GitHub. Per partire:
-1. Riallinea `main` (`git switch main && git pull`), cancella il branch locale `fase4-7-istanze` e, col mio ok, quello remoto;
-   controlla che GitHub Pages sia aggiornato (`quota0` 352, «© Regione Puglia», nessun errore in console).
-2. Leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (riga del **blocco 8** e, in «Stato», il **rinvio del blocco 3** con le
-   misure dell'11/12/2026), docs/DESIGN.md sezioni 1b e 8 (paragrafi «Memoria» e «Istanze») e le prime righe di docs/DA_FARE.md.
-3. Crea il branch **`fase4-8-espansione`** da `main`.
+**Blocco 8 in corso (12/12/2026), piano P0–P7 approvato dal committente.** Fatti e committati: P0 (viste `osprey-alto` e
+`osprey-fuori` in `tools/test/viste.mjs`), P1 (`GEO.meta.elenco_zolle`), P2 (`DATA.zolla`/`tipoZolla` al posto dei numeri
+cablati), P3 (`tools/fogli_puglia.py`, `GEO.meta.fogli`), P4 (gancio `Dati.pronta`/`chiediZolla`), P5 (livello «molto
+lontano», 900/700 m, `tools/test/osprey.mjs`). Misure di partenza in `tools/test/shots/` (`prestazioni-prima-b8`,
+`memoria-prima-b8`, `impronta-base-b8`), dopo P5 (`prestazioni-dopo-p5`, `memoria-dopo-p5`, `skyline/diff-*.png`).
+Numeri: PC osprey-alto 410k → 368k (72 draw call), alta 492k → 454k, mongolfiera 447k → 398k; telefono osprey-alto 257k → 230k,
+alta 329k → 295k; scheda video +2–3 MB; viste vicine identiche.
 
-**Blocco 8, predisposizione all'espansione** (solo struttura, mondo identico, nessuna area nuova senza il mio ok): zolle e riquadri
-descritti nei dati, livello «molto lontano» per il volo libero del V-22, posto pronto per i fogli CTR 454131 e 454144 (città moderna a
-nord, P.I.P.). **Dentro c'è la valutazione dei dati a riquadri rimandata dal blocco 3**: rifai le misure (peso di `dati/geo.json` per
-voce, file per riquadro a 240/480/720 m, chi usa subito tutta la città, tempi di «pronto» e «completo») e dimmi se con l'espansione
-conviene dividere i dati pesanti in `dati/riquadri/i_j.json`, o se resta meglio il file unico.
+**P6 NON attivato**: provato (nebbia e fine camera ×1,5 e ×1,25 col V-22 sopra 120 m) ma le draw call salgono a 103 e 88
+(tetto 90) per un guadagno visivo minimo: codice tolto, da riferire al committente.
 
-Prima di toccare `src/` fammi un'analisi quantitativa e un piano a passi piccoli (P0…), con per ogni passo file, rischio e prove
-(`impronta` identica, `simula`, `interazioni`, `pages`, `prestazioni`, `memoria`), e aspetta il mio ok. Misure di partenza da prendere
-su `main` prima di cambiare (`prestazioni`, `memoria`, `impronta`); i riferimenti del blocco 7 sono in `tools/test/shots/`
-(`prestazioni-dopo-b7`, `memoria-dopo-b7`, `impronta-dopo-b7`).
-
-Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit
-piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
+Resta **P7**: `simula` completo (in background, ~10 min), `interazioni`, `pages`, `prestazioni` e `memoria` finali; budget in
+docs/VINCOLI.md e CLAUDE.md a 500k PC / 360k telefono (provvisorio, da confermare su telefono vero; finestre del centro ferme);
+documenti (DESIGN 1b, 2b, 8, 9; PIANO_FASE4 con la Fase 4 conclusa; DA_FARE con la coda post-Fase 4: prova su telefono reale,
+ritocchi estetici su campagna/uliveti/dettagli stradali/pareti chiare dei cigli, altri landmark `.glb`, nuove facciate, eventuali
+fogli nord). Poi fermati e mostra al committente tabelle prima/dopo (anche osprey e memoria GPU), scatti dal V-22
+(`tools/test/shots/osprey-*.png`) ed esito delle prove, PRIMA di push e PR. Niente push automatici, non toccare i branch del 9
+dicembre né i file non tracciati.
 
 ---
 
