@@ -1,21 +1,14 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-6-dtm`. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (blocco 6), docs/DESIGN.md 3 e 3b, le prime righe di
-docs/DA_FARE.md. Python: `.venv/bin/python` (ora con pyproj) per `tools/genera_dati.py`; `python3` di sistema per `tools/dtm_puglia.py`.
+PRIMA DI TUTTO leggi: CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md, docs/DESIGN.md 3 e 3b, le prime righe di docs/DA_FARE.md.
 
-Stato: **blocco 6 (DTM nel diorama, impostazione ibrida) in corso**, piano P0–P8 approvato dal committente il 12/12/2026.
-Fatti e committati su `fase4-6-dtm` (niente push): P0 `tools/test/dtm6.mjs` (scatti e misure negli stessi punti veri, quote s.l.m.;
-scatti «prima» in `tools/test/shots/dtm6/prima/`), P1 lettura del DTM in `genera_dati.py`, P2 `quota0` 352 e terreno dal DTM con
-raccordo a Copernicus (tetto del V-22 386, le due case con gronda assoluta, balconcino del sagrato, base delle case), P3 fondo del
-canyon dal letto del DTM, P4+P5 insieme (pareti e gradoni dal DTM con `GEO.canyon`, Botromagno dal DTM, cigli come tagli verticali).
-`simula` verde e `rasoio` 0 a ogni passo; `difetti`: 7 «galleggia» nuovi fra 0,7 e 0,9 m fuori dal centro.
+Stato: **blocco 6 (DTM nel diorama, impostazione ibrida) finito in locale, passi P0–P8 committati su `fase4-6-dtm`, niente push.**
+Prove finali verdi (simula, interazioni, pages, rasoio 0; difetti sotto 29 / galleggia 12; prestazioni come `main`). Foglio prima/dopo
+in `tools/test/shots/dtm6/foglio-prima-dopo.jpg` (fuori da git; si rifà con `node dtm6.mjs foglio prima dopo` in `tools/test`).
 
-Resta: **P6** ponte e punti sensibili (testate dal DTM: est circa −14 m, ovest circa −12 rispetto a 352; `Guida.plateau` rMontea,
-`SpondaOvest` DECK/TOP/LANDING, `DirupoCattedrale` TOP/GIARDINO_Y; impalcato e rampe senza scalini; pile; vie entro il 18 %);
-**P7** attribuzione IODL 2.0 in `index.html` (crediti, schermata iniziale, riga sotto la minimappa senza andare a capo sul telefono in
-orizzontale, mappa della pausa) e `src/ui/i18n.js`, testo in `GEO.meta.dtm`; **P8** `node dtm6.mjs scatti dopo`, `misure dopo`,
-`foglio prima dopo`, prove complete (simula, difetti, rasoio, interazioni, prestazioni, pages), documenti (DESIGN 3/3b, VINCOLI,
-README, DA_FARE, PIANO_FASE4) e questo prompt. Poi fermati: niente push né PR prima che il committente veda il foglio prima/dopo.
+Prossimo passo: se il committente ha approvato gli scatti, push di `fase4-6-dtm`, PR verso `main` (titolo «Fase 4, blocco 6: DTM della
+Regione Puglia nel diorama») e unione solo col suo ok; poi verifica di GitHub Pages. Punti aperti da DA_FARE: altezza del ponte nella
+scheda (37 m con fonte, 32 m nel diorama), pareti lisce dei cigli tagliati, viste sopra il tetto di triangoli (già su `main`, blocco 7).
 
 Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore.
 Commit piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).

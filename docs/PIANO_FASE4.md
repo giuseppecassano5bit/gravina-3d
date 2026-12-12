@@ -78,5 +78,7 @@ Il blocco 5 era in sola lettura (fatto, licenza confermata). Il promemoria della
   vincoli geometrici (linee di taglio verticale) adattati alle nuove quote. Raccordo morbido verso Copernicus oltre nord +920 fino ai fogli
   nord (blocco 8). Da preservare: vie entro il 18 %, appoggi del ponte, grotte rupestri, muraglioni; `simula`, `difetti`, `rasoio`
   verdi; passi piccoli con scatti prima e dopo.
-- **Prossimo: blocco 6** (`fase4-6-dtm`), con questa impostazione. Decisione del committente (11/12/2026): le facciate vicine non si
+- **Blocco 6 fatto** (12/12/2026, branch `fase4-6-dtm`, passi P0–P8, in attesa dell'approvazione degli scatti prima/dopo): dettagli
+  in `docs/DESIGN.md`, 3b. Prossimo: blocco 7 (istanze).
+- Prima del blocco 6 (11/12/2026): Decisione del committente (11/12/2026): le facciate vicine non si
   toccano ora; si prosegue coi blocchi 6, 7 e 8 (col 3 dentro) e solo dopo si valuta se limare altro o ritarare il budget.

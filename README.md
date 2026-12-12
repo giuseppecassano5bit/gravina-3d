@@ -341,7 +341,7 @@ Con `?senza-glb` nell'indirizzo il diorama usa solo i monumenti procedurali.
   Come chiede l'art. 6(c): "The organisations in charge of the Copernicus programme by law or
   by delegation do not incur any liability for any use of the Copernicus WorldDEM-30".
 * **DTM della Regione Puglia** (analisi nel blocco 5 della fase 4, nel diorama dal blocco 6: `quota0` 352, terreno dentro i fogli,
-  canyon in `GEO.canyon`, raccordo a Copernicus oltre il bordo nord):
+  canyon in `GEO.canyon` (pareti, gradoni e fondo), Botromagno, testate del ponte, raccordo a Copernicus oltre il bordo nord):
   Modello Digitale del Terreno, griglia ASCII a 8 m, voli 2006–2007, edizione 2008, UTM 33N WGS84 (EPSG:32633), titolare
   Regione Puglia (metadati curati da InnovaPuglia Spa), scaricato dal SIT Puglia (fogli 454132 e 454143). Licenza
   [Italian Open Data License (IODL 2.0)](https://www.dati.gov.it/content/italian-open-data-license-v20), verificata sulla
