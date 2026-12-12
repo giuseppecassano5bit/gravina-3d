@@ -1,23 +1,33 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`estetica-1-cigli`**. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-Stato (12/12/2026): PR #56 (blocco 8) unita, branch `fase4-8-espansione` eliminato, Pages verde. Tetto del telefono a 360k ancora
-**provvisorio**: il committente riferisce i numeri della prova sul telefono vero con `?debug` (fps in «centro» e «alta», calore,
-ricarica, colori degli alberi). Ordine approvato dei ritocchi: 2a pareti dei cigli → 2b campagna e uliveti → 2c dettagli stradali →
-landmark `.glb` → nuove facciate → fogli nord (solo con l'ok).
-
-**2a fatto sul branch `estetica-1-cigli`** (2 commit, non pushato): tipo `PARETE` (21) nello shader della città per le facce di
-roccia ripide (banchi, giunti, patina, colature, ombra alla base); triangoli e memoria identici, `difetti`, `rasoio`, `simula`
-verdi. Foglio prima/dopo: `tools/test/shots/dtm6/foglio-cigli-prima-dopo.jpg`. Dettagli in docs/DA_FARE.md e docs/DESIGN.md (8b, 4).
+**Estetica 1 (pareti dei cigli) approvata dal committente (12/12/2026)**, senza gradoni geometrici: tipo `PARETE` (21) nello shader
+della città, solo colore (triangoli e memoria identici). La sua PR da `estetica-1-cigli` verso `main` la unisce il committente da
+GitHub. Tetto del telefono a 360k ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
+Ordine approvato: 2a pareti dei cigli (fatta) → **2b campagna e uliveti vicini** → 2c dettagli stradali → landmark `.glb` → nuove
+facciate → fogli nord (solo con l'ok).
 
 Prima di tutto:
-1. Chiedi l'esito della revisione degli scatti. Se il committente approva: `npm run interazioni` e `npm run pages` (non ancora
-   rieseguiti), poi push del branch e PR verso `main` solo col suo ok. Se chiede ritocchi: valori nel ramo `cityKind > 20.5` di
-   `cityMaterial` in `src/riquadri.js`, riscatti con `node dtm6.mjs scatti NOME fondovico-pendio,gravina-da-nord,…` e
-   `node dtm6.mjs foglio cigli-prima NOME viste`.
-2. Poi 2b (campagna e uliveti) su un branch nuovo da `main`, con bozza breve prima di toccare la geometria.
+1. `git fetch origin --prune` e `git switch main && git pull --ff-only`: controlla che l'unione ci sia (`git log --oneline -5`,
+   deve comparire «Estetica 1»). Se manca, fermati e dimmelo.
+2. Elimina il branch, solo se è unito: `git branch -d estetica-1-cigli` (con `-d`) e, se esiste ancora sul remoto,
+   `git push origin --delete estetica-1-cigli`. Non toccare gli altri branch (né quelli del 9 dicembre) né i file non tracciati
+   (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
+3. GitHub Pages (https://giuseppecassano5bit.github.io/gravina-3d/): ultima esecuzione del deploy riuscita (`gh run list --limit 3`)
+   e `cd tools/test && npm run pages` verde.
+4. Proponimi il piano del punto **2b** (campagna e uliveti vicini) su un branch nuovo da `main` (per esempio `estetica-2-campagna`),
+   con una bozza di 5–6 righe prima di toccare la geometria. Spunti già visti nel codice:
+   - ulivi: oggi chioma tonda unica `#8a9a5b` (sparsi in `Tiles._trees`, a filari ogni 7 m in `Tiles._olives`, quelli del canyon in
+     `src/paesaggio.js`), tutti istanze (`src/istanze.js`): chioma verde-argento a due toni, tronco più basso e storto, età e
+     dimensioni diverse, sempre con la stessa forma istanziata (niente draw call in più);
+   - campi: oggi colore per faccia a grandi macchie (`fieldGold`, `fieldOlive`, `fieldOchre` in `_groundColor`): appezzamenti con
+     solchi orientati, stoppie, terra arata e maggese disegnati dallo shader (un tipo di superficie nuovo, come `PARETE`), terra
+     lavorata a strisce fra i filari (`COVER.FILARI`);
+   - eventuali muretti a secco o siepi ai confini: geometria, solo da vicino (celle) e solo se il peso resta trascurabile;
+   - prove: scatti prima/dopo da 4–5 viste della campagna (Botromagno, sponda ovest, Capotenda, strada per Matera), `prestazioni`
+     contro `tools/test/shots/prestazioni-cigli.json`, poi `difetti`, `rasoio`, `simula`, `interazioni`, `pages`.
 
 Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
-nelle prove; non toccare i branch del 9 dicembre né i file non tracciati.
+nelle prove; fermati per mostrare gli scatti prima di push e PR.
 
 ---
 

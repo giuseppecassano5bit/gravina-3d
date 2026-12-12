@@ -18,9 +18,10 @@ pareti del canyon fuori dal disegno a mano, gola di Capotenda) hanno il tipo `PA
 calcarenite di spessore diverso coi giunti più scuri, patina ocra a chiazze, colature scure dalla cima, base più scura e verdastra
 dove la parete finisce davvero sul terreno. Solo colore: triangoli e memoria identici in tutte le viste (`prestazioni`), `difetti`
 come `main` (sotto 29, galleggia 12), `rasoio` 0 case, `simula` 0/0/0. Scatti in `tools/test/shots/dtm6/cigli-prima` e `cigli-p2`,
-foglio `foglio-cigli-prima-dopo.jpg`. Resta:
+foglio `foglio-cigli-prima-dopo.jpg`; anche `interazioni` e `pages` verdi. Approvata dal committente il 12/12/2026 senza gradoni
+geometrici. Resta:
 - l'ombra alla base si vede poco negli scatti (il piede delle pareti è spesso nascosto o su un'altra faccia): da guardare dal vivo;
-- gradoni bassi veri non aggiunti (geometria): solo se il committente li vuole dopo aver visto il colore.
+- gradoni bassi veri non aggiunti: il committente non li vuole (12/12/2026).
 
 **Fase 4, blocco 8: predisposizione all'espansione (12/12/2026, branch `fase4-8-espansione`)**: zolle descritte nei dati
 (`GEO.meta.elenco_zolle`, `DATA.zolla`/`tipoZolla` al posto dei confini cablati), fogli della Regione Puglia in
