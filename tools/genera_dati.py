@@ -3896,6 +3896,32 @@ def _rim_frame(rim, E, N):
     return S, out
 
 
+CANYON = (-360, 460, -380, 600)    # m: CONFIG.terrain.proc del diorama, dove canyon e rioni sono disegnati a mano
+CANYON_PASSO = 8                   # m: il passo dei fogli del DTM
+
+
+def canyon_grid(dtm_at):
+    """
+    Blocco 6, passo 4: il DTM della Regione Puglia a 8 m sul terreno disegnato a mano (GEO.canyon, quote rispetto a quota0 a
+    0,1 m). Il diorama ne prende la forma delle pareti e dei gradoni tra il fondo (riverY) e i cigli, che restano linee
+    di taglio verticale disegnate a mano: qui il DTM a 8 m smussa il salto del ciglio, e la sua quota vicino al ciglio si usa
+    solo come profilo sotto il taglio.
+    """
+    E = np.arange(CANYON[0], CANYON[1] + 1, CANYON_PASSO, dtype=float)
+    N = np.arange(CANYON[2], CANYON[3] + 1, CANYON_PASSO, dtype=float)
+    EE, NN = np.meshgrid(E, N)
+    Z = dtm_at(EE, NN) - ALT0
+    if np.isnan(Z).any():
+        F, _ = _masked_blur(Z, np.isfinite(Z), 3.0)
+        Z = np.where(np.isfinite(Z), Z, F)
+    q = np.round(Z * 10).astype(int)
+    dati = []
+    for row in q:
+        dati += [int(row[0])] + [int(v) for v in np.diff(row)]
+    print(f'  canyon dal DTM: griglia {len(E)} × {len(N)} ogni {CANYON_PASSO} m, da {Z.min():.1f} a {Z.max():.1f} m')
+    return {'e0': CANYON[0], 'n0': CANYON[2], 'passo': CANYON_PASSO, 'nx': len(E), 'ny': len(N), 'q': 0.1, 'dati': varint(dati)}
+
+
 def centro_guide(dem_at, east_rim, terreno=False):
     """
     Guida delle quote del centro storico (blocco N1): la quota vera del suolo dal DSM Copernicus grezzo,
@@ -4105,6 +4131,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'rims': {'east': flat(extra['rims'][0]), 'west': flat(extra['rims'][1])},
         'rioni': extra['rioni'],
         'centro': extra['centro'],
+        **({'canyon': extra['canyon']} if extra.get('canyon') else {}),
         'bosco': extra['bosco'],
         'botromagno': extra['botromagno'],
         'sport': extra['sport'],
@@ -4241,6 +4268,7 @@ def main():
     extra = {
         'ground': ground, 'cover': cover, 'rails': build_rails(data), 'pois': city_pois(osm),
         'riverY': river_bed(feats['river'], letto, 30 if dtm_at else 60), 'rims': rims,
+        'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
         'sport': sport, 'm2': luoghi_m2(osm_m2()),
         'meninni': {'muro': [flat(m) for m in MURO_MENINNI], 'cancello': list(CANCELLO_MENINNI)},
