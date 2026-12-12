@@ -9,6 +9,7 @@ import { Sottopassi } from './rete.js';
 import { Buildings } from './edifici.js';
 import { PAVING, SURF, Stadio, Tiles } from './riquadri.js';
 import { conMateria } from './materia.js';
+import { Landmark } from './landmark.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6. COSTRUZIONE DEL MONDO
@@ -386,6 +387,9 @@ const World = {
     const geo = new THREE.ExtrudeGeometry(shape, { depth: width, bevelEnabled: false, curveSegments: 5 });
     // Colori: impalcato chiaro, pareti in tufo con leggera variazione per faccia.
     const tb = new TriBuilder();
+    // landmark-2: la struttura (arcate, impalcato, cornici, lesene dei piloni) in `tb`, che il .glb può sostituire; parapetti,
+    // pilastrini e ventagli delle testate (seguono le vie), rocce, ruderi e sponda ovest in `tbS`, una mesh a parte
+    const tbS = new TriBuilder();
     const stone = new THREE.Color(PALETTE.stone), deck = new THREE.Color(PALETTE.paving), tmp = new THREE.Color();
     const g = geo.index ? geo.toNonIndexed() : geo, P = g.attributes.position, N = g.attributes.normal;
     const m = new THREE.Matrix4().makeBasis(along, new THREE.Vector3(0, 1, 0), across).setPosition(p0.clone().setY(0).addScaledVector(across, -width / 2));
@@ -399,6 +403,7 @@ const World = {
     // Colori di dettaglio architettonico e naturale
     const light = new THREE.Color('#ecdcb2');
     const local = (geo, color) => { geo.applyMatrix4(m); tb.addGeometry(geo, color); };
+    const localS = (geo, color) => { geo.applyMatrix4(m); tbS.addGeometry(geo, color); };
     const slope = Math.atan2(p1.y - p0.y, L);
     // Blocco 4.4: muretti e pilastrini delle testate solo fuori dalla carreggiata delle vie che arrivano al
     // ponte (prima il raccordo ovest e i ventagli est chiudevano la via e il mezzo ci passava in mezzo).
@@ -429,16 +434,16 @@ const World = {
       if (!free(px, pz, 0.45)) return;                       // blocco 4.4: mai sulla via
       const b = new THREE.BoxGeometry(0.82, 0.22, 0.82);
       b.translate(px, py + 0.11, pz);
-      local(b, light);
+      localS(b, light);
       const f = new THREE.BoxGeometry(0.72, h, 0.72);
       f.translate(px, py + 0.22 + h / 2, pz);
-      local(f, stone);
+      localS(f, stone);
       const c = new THREE.BoxGeometry(0.88, 0.18, 0.88);
       c.translate(px, py + 0.22 + h + 0.09, pz);
-      local(c, light);
+      localS(c, light);
       const top = new THREE.ConeGeometry(0.52, 0.22, 4).rotateY(Math.PI / 4);
       top.translate(px, py + 0.22 + h + 0.18 + 0.11, pz);
-      local(top, light);
+      localS(top, light);
     };
 
     // Parapetti del ponte: da x = 0.9 a x = L - 0.9 (lasciano spazio ai pilastrini di testata)
@@ -450,10 +455,10 @@ const World = {
       const xa = lerp(0.9, L - 0.9, span[0]), xb = lerp(0.9, L - 0.9, span[1]), xm = (xa + xb) / 2, len = xb - xa;
       const pWall = new THREE.BoxGeometry(len, 1.0, 0.45).rotateZ(slope);
       pWall.translate(xm, deckAt(xm) + 0.5, zSide);
-      local(pWall, stone);
+      localS(pWall, stone);
       const pCap = new THREE.BoxGeometry(len + 0.05, 0.10, 0.52).rotateZ(slope);
       pCap.translate(xm, deckAt(xm) + 1.05, zSide);
-      local(pCap, light);
+      localS(pCap, light);
       // pilastrino dove il parapetto si ferma prima della testata
       if (xa > 1.2) pillar(xa - 0.2, deckAt(xa), zSide);
       if (xb < L - 1.2) pillar(xb + 0.2, deckAt(xb), zSide);
@@ -475,10 +480,10 @@ const World = {
       const vx = lerp(x0, x1, (ta + tz) / 2), vz = lerp(z0, z1, (ta + tz) / 2);
       const vWall = new THREE.BoxGeometry(len, 1.0, 0.45).rotateY(angle);
       vWall.translate(vx, deckAt(0) + 0.5, vz);
-      local(vWall, stone);
+      localS(vWall, stone);
       const vCap = new THREE.BoxGeometry(len + 0.05, 0.10, 0.52).rotateY(angle);
       vCap.translate(vx, deckAt(0) + 1.05, vz);
-      local(vCap, light);
+      localS(vCap, light);
       pillar(lerp(x0, x1, tz), deckAt(0), lerp(z0, z1, tz), 1.15);
     }
 
@@ -524,7 +529,7 @@ const World = {
         const slab = new THREE.BoxGeometry(w, h, d);
         slab.rotateY(ang + Math.PI / 2);                     // lato lungo lungo la curva di livello
         slab.translate(e, g + h * 0.12, -n);
-        tb.addGeometry(slab, rockCols[Math.floor(rr() * rockCols.length)]);
+        tbS.addGeometry(slab, rockCols[Math.floor(rr() * rockCols.length)]);
         if (slope > 0.8 && rr() < 0.16) {
           // la grotta: un arco scuro sul fronte che guarda a valle
           const de = -ge / slope, dn = -gn / slope, cw = 0.8 + rr() * 0.5, ch = 0.55;
@@ -533,12 +538,12 @@ const World = {
           for (const geo of [cave, arch]) {
             geo.rotateY(Math.atan2(de, -dn));                    // il fronte (asse z) guarda a valle
             geo.translate(e + de * 0.9, g + 0.1 + ch / 2, -(n + dn * 0.9));
-            tb.addGeometry(geo, caveCol);
+            tbS.addGeometry(geo, caveCol);
           }
         } else if (rr() < 0.2) {
           const bush = new THREE.DodecahedronGeometry(0.45 + rr() * 0.35, 0).scale(1, 0.65, 1);
           bush.translate(e, g + h * 0.12 + h / 2 + 0.1, -n);
-          tb.addGeometry(bush, rr() < 0.5 ? bushA : bushB);
+          tbS.addGeometry(bush, rr() < 0.5 ? bushA : bushB);
         }
       }
     }
@@ -552,10 +557,10 @@ const World = {
       const vx = lerp(x0, x1, (ta + tz) / 2), vz = lerp(z0, z1, (ta + tz) / 2);
       const vWall = new THREE.BoxGeometry(len, 1.0, 0.45).rotateY(angle);
       vWall.translate(vx, deckAt(L) + 0.5, vz);
-      local(vWall, stone);
+      localS(vWall, stone);
       const vCap = new THREE.BoxGeometry(len + 0.05, 0.10, 0.52).rotateY(angle);
       vCap.translate(vx, deckAt(L) + 1.05, vz);
-      local(vCap, light);
+      localS(vCap, light);
       pillar(lerp(x0, x1, tz), deckAt(L), lerp(z0, z1, tz), 1.15);
     }
 
@@ -581,18 +586,26 @@ const World = {
         const g = new THREE.BoxGeometry(k === 0 ? len : 0.45, h + hi - base, k === 0 ? 0.45 : len);
         g.translate(mx, base + (h + hi - base) / 2, mz).rotateY(rot);
         g.translate(e, 0, -n);
-        tb.addGeometry(g, col);
+        tbS.addGeometry(g, col);
       }
       ruins++;
     }
 
     // Blocco 4.6: la tagliata, lo slargo, i muretti a secco e la torre (SpondaOvest)
-    SpondaOvest.build(tb, network);
+    SpondaOvest.build(tbS, network);
 
-    const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.85, materia: true }));
-    mesh.castShadow = mesh.receiveShadow = true;
+    const mat = vertexColorMaterial({ roughness: 0.85, materia: true });
+    const mesh = new THREE.Mesh(tb.build(), mat), sponda = new THREE.Mesh(tbS.build(), mat);
+    mesh.castShadow = mesh.receiveShadow = sponda.castShadow = sponda.receiveShadow = true;
     mesh.name = 'ponte-acquedotto';
-    return mesh;
+    sponda.name = 'ponte-sponda';
+    // landmark-2: il .glb del ponte (tools/blender/ponte_acquedotto.py) sostituisce la struttura; stesso materiale.
+    // Riferimento del modello: x lungo il ponte dalla testata est, y quota assoluta, z di traverso (0..width).
+    Landmark.esterni.push({ id: 'ponte', mesh, triangoli: tb.pos.length / 9, matrice: m.clone(), materiale: mat });
+    const group = new THREE.Group();
+    group.name = 'ponte';
+    group.add(mesh, sponda);
+    return group;
   },
 
   /** Letto del torrente: nastro sottile sul fondo della gravina, che scende verso sud con le quote reali. */

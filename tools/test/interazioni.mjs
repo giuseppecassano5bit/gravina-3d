@@ -466,7 +466,7 @@ check('completa l’anello nel giardino e risale sul mezzo su Via San Vito Vecch
 const vistaPonteFn = () => {
   const g = window.gravina, T = g.THREE, meshes = [];
   g.scene.traverse((o) => { if (o.isMesh && o.name.startsWith('riquadro')) meshes.push(o); });
-  const deck = new T.Box3().setFromObject(g.scene.getObjectByName('ponte-acquedotto')).max.y - 0.3, eye = new T.Vector3(-26.9, g.Terrain.heightAt(-26.9, 19) + 1.6, -19);
+  const deck = new T.Box3().setFromObject(g.scene.getObjectByName('ponte-acquedotto') ?? g.scene.getObjectByName('ponte-glb')).max.y - 0.3, eye = new T.Vector3(-26.9, g.Terrain.heightAt(-26.9, 19) + 1.6, -19);
   let hits = 0;
   for (const dx of [-12, 0, 12]) {
     const to = new T.Vector3(-24 + dx, deck, -297), dir = to.clone().sub(eye), dist = dir.length();

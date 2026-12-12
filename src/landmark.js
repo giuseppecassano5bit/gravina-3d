@@ -20,6 +20,8 @@ const Landmark = {
   REGISTRO,
   /** id → 'attesa' | 'glb' | 'procedurale: motivo' (per le prove e per ?debug). */
   stato: {},
+  /** landmark-2: procedurali costruiti fuori da Details (ponte, Cattedrale), che Details.build aggiunge ai suoi. */
+  esterni: [],
   _loader: null,
   _materiale: null,
 
@@ -49,7 +51,7 @@ const Landmark = {
     }));
   },
 
-  async _uno({ id, mesh, triangoli, matrice }) {
+  async _uno({ id, mesh, triangoli, matrice, materiale, montato }) {
     const gltf = await this.loader().loadAsync(REGISTRO[id].file);
     const radice = gltf.scene, vecchi = new Set();
     let tri = 0;
@@ -57,7 +59,7 @@ const Landmark = {
       if (!o.isMesh) return;
       tri += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
       vecchi.add(o.material);
-      o.material = this.materiale();
+      o.material = materiale ?? this.materiale();   // landmark-2: il ponte tiene il materiale del procedurale
       o.castShadow = mesh.castShadow;
       o.receiveShadow = mesh.receiveShadow;
     });
@@ -74,6 +76,7 @@ const Landmark = {
     mesh.parent.add(radice);
     mesh.removeFromParent();
     mesh.geometry.dispose();
+    montato?.(radice);   // landmark-2: chi ha costruito il procedurale segue il .glb (ombre, livelli dei riquadri)
     this.stato[id] = 'glb';
     return radice;
   },
