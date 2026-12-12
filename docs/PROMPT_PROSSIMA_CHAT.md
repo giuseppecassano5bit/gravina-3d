@@ -1,14 +1,22 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-6-dtm`. Rispondi sempre in italiano.
+La PR del Blocco 6 (`fase4-6-dtm`, DTM della Regione Puglia nel diorama) è già stata unita su GitHub. Riprendiamo il progetto Gravina 3D
+(cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
 
-PRIMA DI TUTTO leggi: CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md, docs/DESIGN.md 3 e 3b, le prime righe di docs/DA_FARE.md.
+Prima di tutto:
+1. riallinea `main` (`git switch main && git pull`), cancella in locale il branch `fase4-6-dtm` se è unito
+   (`git branch -d fase4-6-dtm`; il remoto solo se ancora presente e col mio ok) e verifica che GitHub Pages
+   (https://giuseppecassano5bit.github.io/gravina-3d/) mostri la versione nuova (`quota0` 352, attribuzione «© Regione Puglia»);
+2. leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (riga e stato del **blocco 7, istanze**), docs/DESIGN.md sezione 8
+   (prestazioni) e le prime righe di docs/DA_FARE.md;
+3. crea il branch `fase4-7-istanze` da `main`.
 
-Stato: **blocco 6 (DTM nel diorama, impostazione ibrida) finito in locale, passi P0–P8 committati su `fase4-6-dtm`, niente push.**
-Prove finali verdi (simula, interazioni, pages, rasoio 0; difetti sotto 29 / galleggia 12; prestazioni come `main`). Foglio prima/dopo
-in `tools/test/shots/dtm6/foglio-prima-dopo.jpg` (fuori da git; si rifà con `node dtm6.mjs foglio prima dopo` in `tools/test`).
-
-Prossimo passo: se il committente ha approvato gli scatti, push di `fase4-6-dtm`, PR verso `main` (titolo «Fase 4, blocco 6: DTM della
-Regione Puglia nel diorama») e unione solo col suo ok; poi verifica di GitHub Pages. Punti aperti da DA_FARE: altezza del ponte nella
-scheda (37 m con fonte, 32 m nel diorama), pareti lisce dei cigli tagliati, viste sopra il tetto di triangoli (già su `main`, blocco 7).
+**Blocco 7: istanze (`InstancedMesh`).** Gruppi e criteri come nella riga del blocco 7 di docs/PIANO_FASE4.md: lampioni, vasi, balconi
+ripetuti, arredo di `VIE_ARREDO`, alberi del centro storico; si istanzia un gruppo solo se cala la memoria o i triangoli senza sforare le
+draw call (sul telefono 70), col mondo identico. Viste già sopra il tetto anche su `main`: sul PC alta 497k, mongolfiera 458k,
+centro 424k triangoli; sul telefono centro 352k, alta 331k (`tools/test/shots/prestazioni-main-b6.json` e `prestazioni-dopo.json` sono la
+base). Prima di modificare `src/`, proponimi un piano dettagliato a passi piccoli (un commit per passo) e aspetta il mio ok; nel piano
+dimmi quali oggetti diventano istanze, cosa si guadagna per vista (stima), come resta il mondo identico (`npm run impronta -- base/dopo`
+dove si può, scatti prima/dopo altrimenti), e come si conciliano istanze e riquadri caricati a pezzi (`rilasciaCopie`, `Tiles`).
+Prove: `simula`, `interazioni`, `pages`, `difetti`, `rasoio`, `node prestazioni.mjs dopo`, `node memoria.mjs dopo`.
 
 Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore.
 Commit piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).

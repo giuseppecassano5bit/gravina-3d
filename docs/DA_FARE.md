@@ -2,10 +2,11 @@
 fogli con raccordo a Copernicus, fondo, pareti e gradoni del canyon dal DTM (`GEO.canyon`), Botromagno dal DTM, ponte a 340 m,
 attribuzione IODL 2.0 visibile. Prove verdi: `simula`, `interazioni`, `pages`, `rasoio` 0; `difetti` sotto 29 / galleggia 12 (`main`
 31 / 14); vie del centro oltre il 18 %: 2 (`main` 3); prestazioni come `main` (±3 %). Dettagli in `docs/DESIGN.md`, 3b. Resta:
-- **da approvare dal committente**: gli scatti prima/dopo (`tools/test/shots/dtm6/foglio-prima-dopo.jpg`, `node dtm6.mjs differenze prima dopo`);
-- la scheda del Ponte Acquedotto dice «37 m d'altezza» (con fonte): nel diorama, col DTM, il ponte sta 32 m sopra il torrente. Da
-  decidere se la scheda resta (altezza delle pile dalle fondazioni?) o si cerca una fonte più precisa;
-- le pareti dei cigli tagliati in verticale (Fondovico, ciglio ovest a nord) sono lisce e chiare: valutare un po' di gradoni o di colore;
+- scatti prima/dopo approvati dal committente il 12/12/2026 (`tools/test/shots/dtm6/foglio-prima-dopo.jpg`);
+- la scheda del Ponte Acquedotto resta «37 m d'altezza» (decisione del committente, 12/12/2026): è il dato vero del monumento; i
+  32 m del diorama sono l'approssimazione del DTM a 8 m sul fondo stretto;
+- ritocco estetico eventuale, non urgente (il committente le accetta così, 12/12/2026): le pareti dei cigli tagliati in verticale
+  sono lisce e chiare, viste `fondovico-pendio` e `gravina-da-nord` di `tools/test/dtm6.mjs`; si potrebbero dare gradoni o colore;
 - viste già sopra il tetto di triangoli anche su `main` (PC: alta 497k, mongolfiera 458k, centro 424k; telefono: centro 352k, alta 331k):
   da riprendere col blocco 7 (istanze);
 - il raccordo nord vale fino ai fogli nord del DTM (blocco 8).
