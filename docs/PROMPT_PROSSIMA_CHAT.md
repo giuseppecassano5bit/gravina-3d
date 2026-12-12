@@ -1,6 +1,6 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-**Estetica 2c (dettagli stradali) consegnata il 12/12/2026** sul branch `estetica-3-strade`: usura sobria dell'asfalto moderno,
+**Estetica 2c (dettagli stradali) approvata dal committente (12/12/2026)**, branch `estetica-3-strade`: usura sobria dell'asfalto moderno,
 cordolo smussato e caditoie, solo nello shader (`docs/DESIGN.md` 8b punto 6, `docs/DA_FARE.md`). Strisce, linee d'arresto e
 paletti non fatti: OSM a Gravina ne ha pochissimi. La sua PR verso `main` la unisce il committente da GitHub. Tetto del telefono a
 360k ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
