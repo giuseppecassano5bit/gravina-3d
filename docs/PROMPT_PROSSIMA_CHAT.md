@@ -1,23 +1,21 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`fase4-8-espansione`**. Rispondi sempre in italiano.
 
-**Blocco 8 in corso (12/12/2026), piano P0–P7 approvato dal committente.** Fatti e committati: P0 (viste `osprey-alto` e
-`osprey-fuori` in `tools/test/viste.mjs`), P1 (`GEO.meta.elenco_zolle`), P2 (`DATA.zolla`/`tipoZolla` al posto dei numeri
-cablati), P3 (`tools/fogli_puglia.py`, `GEO.meta.fogli`), P4 (gancio `Dati.pronta`/`chiediZolla`), P5 (livello «molto
-lontano», 900/700 m, `tools/test/osprey.mjs`). Misure di partenza in `tools/test/shots/` (`prestazioni-prima-b8`,
-`memoria-prima-b8`, `impronta-base-b8`), dopo P5 (`prestazioni-dopo-p5`, `memoria-dopo-p5`, `skyline/diff-*.png`).
-Numeri: PC osprey-alto 410k → 368k (72 draw call), alta 492k → 454k, mongolfiera 447k → 398k; telefono osprey-alto 257k → 230k,
-alta 329k → 295k; scheda video +2–3 MB; viste vicine identiche.
+**Fase 4 conclusa (12/12/2026).** Il blocco 8 è completo sul branch (P0–P5 e P7 committati, P6 scartato: nebbia e camera più larghe
+sul V-22 portavano le draw call a 88–103 sul PC) e **aspetta l'ok del committente per push e PR** verso `main`. Prove finali verdi:
+`simula` (0 problemi, 0 case e 0 dettagli sulla strada), `interazioni`, `pages`, `prestazioni` e `memoria` (`tools/test/shots/*-finale-b8.json`;
+scatti dal V-22 in `shots/osprey-prima-*.png` e `osprey-finale-*.png`). Numeri: PC osprey-alto 410k → 368k, alta 492k → 458k,
+mongolfiera 447k → 404k; telefono osprey-alto 257k → 234k, alta 329k → 300k; draw call al massimo 72 / 47; memoria JS 83 / 83 MB;
+scheda +2–3 MB. Budget ritarato in docs/VINCOLI.md e CLAUDE.md: **500k PC, 360k telefono (provvisorio)**.
 
-**P6 NON attivato**: provato (nebbia e fine camera ×1,5 e ×1,25 col V-22 sopra 120 m) ma le draw call salgono a 103 e 88
-(tetto 90) per un guadagno visivo minimo: codice tolto, da riferire al committente.
+1. Se il committente ha dato l'ok: `git push -u origin fase4-8-espansione` e PR verso `main` (titolo «Fase 4, blocco 8:
+   predisposizione all'espansione», corpo con le tabelle di docs/DESIGN.md, sezione 8, e P6 scartato). Niente unione senza il suo sì.
+2. Poi la **coda dopo la Fase 4** (in cima a docs/DA_FARE.md), nell'ordine: prova su un telefono vero (fps, calore, memoria della
+   scheda, colori degli alberi istanziati; conferma o correggi il tetto di 360k); ritocchi estetici (campagna e uliveti, dettagli
+   stradali, pareti chiare dei cigli); altri landmark `.glb`; nuove facciate (programma sospeso qui sotto); fogli nord 454131 e
+   454144 solo con l'ok del committente. Chiedi al committente da quale punto partire.
 
-Resta **P7**: `simula` completo (in background, ~10 min), `interazioni`, `pages`, `prestazioni` e `memoria` finali; budget in
-docs/VINCOLI.md e CLAUDE.md a 500k PC / 360k telefono (provvisorio, da confermare su telefono vero; finestre del centro ferme);
-documenti (DESIGN 1b, 2b, 8, 9; PIANO_FASE4 con la Fase 4 conclusa; DA_FARE con la coda post-Fase 4: prova su telefono reale,
-ritocchi estetici su campagna/uliveti/dettagli stradali/pareti chiare dei cigli, altri landmark `.glb`, nuove facciate, eventuali
-fogli nord). Poi fermati e mostra al committente tabelle prima/dopo (anche osprey e memoria GPU), scatti dal V-22
-(`tools/test/shots/osprey-*.png`) ed esito delle prove, PRIMA di push e PR. Niente push automatici, non toccare i branch del 9
-dicembre né i file non tracciati.
+Niente push automatici; non toccare i branch del 9 dicembre né i file non tracciati (`.claude/worktrees/`, `.codegraph/`,
+`.graphifyignore`). Una sessione di Chromium alla volta nelle prove.
 
 ---
 
