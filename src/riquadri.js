@@ -33,7 +33,7 @@ import { Istanze, forma } from './istanze.js';
  * ═══════════════════════════════════════════════════════════════════════ */
 
 /** Tipi di superficie disegnati dallo shader della città (attributo aInfo.x). */
-const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21 };
+const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21, CAMPO: 22 };
 /** Blocco N1: tipo di superficie dello shader per il codice OSM delle vie del centro storico (edge.surface). */
 const PAVING = [SURF.PAVE, SURF.PAVE, SURF.ASPH, SURF.COBBLE, SURF.EARTH, SURF.ROMBI];
 /** Blocco 4.5: quanto sballotta il mezzo su ogni superficie del centro storico (l'asfalto niente). */
@@ -121,7 +121,7 @@ function cityMaterial() {
       vec3 c = diffuseColor.rgb;
       vec3 glow = vec3(0.0);
       // materia (fase 3, blocco D): strato dell'atlante per tipo di superficie
-      mStrato = cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
+      mStrato = cityKind > 21.5 ? -1.0 : cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 7.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 8.5 ? ${MATERIA.TUFO}.0 : cityKind < 9.5 ? ${MATERIA.PIETRA}.0
         : cityKind < 10.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 11.5 ? ${MATERIA.PIETRA}.0 : cityKind < 12.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 13.5 ? ${MATERIA.PIETRA}.0 : cityKind < 15.5 ? ${MATERIA.TUFO}.0 : ${MATERIA.INTONACO}.0;
@@ -239,6 +239,50 @@ function cityMaterial() {
           float k = floor(along / 70.0), a0 = k * 70.0 + 18.0 + 34.0 * cityHash(vec2(k, floor(hw * 10.0)));
           float rr = length(vec2(along - a0, lat));
           if (rr < 0.34) c = mix(c, rr > 0.29 ? ${v3('#3b3835')} : ${v3('#5a5651')} * (0.9 + 0.2 * step(0.5, fract((along - a0) * 6.0))), fade);   // tombino
+        }
+      } else if (cityKind > 21.5) {
+        // Campi e uliveti a filari (estetica 2b): a = peso (0 ai margini con città, cigli e boschi, sfuma fra i vertici),
+        // b = 1 nei filari degli uliveti (c = angolo dei filari in radianti). Appezzamenti: una griglia ruotata e sfalsata a
+        // file, deformata dal rumore (una cella sola per pixel, niente cicli); ogni appezzamento ha un tipo (arato, stoppie,
+        // maggese, seminato) e i solchi nel verso di uno dei suoi lati. Toni vicini al colore della faccia (niente scacchiera
+        // dall'alto); solchi e bordi d'erba si spengono con la distanza (fwidth), le tinte degli appezzamenti restano a metà.
+        vec2 en = vec2(vWPos.x, -vWPos.z);
+        float w = clamp(vInfo.y, 0.0, 1.0), px = length(fwidth(en));
+        float lod = 1.0 - smoothstep(0.12, 0.45, px), tinta = w * (0.3 + 0.4 * (1.0 - smoothstep(0.5, 3.0, px)));
+        if (vInfo.z > 0.5) {
+          // filari: strisce di terra lavorata fra le file (ogni 7 m), erba sotto gli ulivi
+          float a = vInfo.w, sv = dot(en, vec2(-sin(a), cos(a))) / 7.0, d = (0.5 - abs(fract(sv) - 0.5)) * 7.0;   // metri dal filare
+          float terra = smoothstep(1.2, 1.9, d);
+          vec3 lavorata = c * ${v3('#e9d2b4')} * 1.08, erba = c * ${v3('#c9d3a0')} * 0.95;
+          vec3 f = mix(erba, lavorata, terra);
+          float solco = abs(fract(sv * 7.0 / 0.8) - 0.5);                          // solchi paralleli ai filari, ogni 0,8 m
+          f *= 1.0 - 0.1 * terra * (1.0 - smoothstep(0.1, 0.3, solco)) * (1.0 - smoothstep(0.15, 0.6, fwidth(sv * 7.0 / 0.8)));
+          c = mix(c, f, w * mix(0.35, 0.8, lod));
+        } else {
+          vec2 q = mat2(0.921, 0.391, -0.391, 0.921) * en / vec2(130.0, 90.0);
+          q.x += cityHash(vec2(floor(q.y), 3.7)) * 0.9;                                 // file sfalsate: niente griglia
+          q += (vec2(cityNoise(en * 0.006), cityNoise(en * 0.006 + 17.3)) - 0.5) * 0.55;
+          vec2 id = floor(q), f = fract(q);
+          float h = cityHash(id + 7.3), h2 = cityHash(id + 31.1), h3 = cityHash(id + 53.9);
+          // verso dei solchi: lungo uno dei lati dell'appezzamento (ruotato di 23°), con qualche grado di scarto
+          float ang = 0.402 + (h2 < 0.5 ? 0.0 : 1.5708) + (h3 - 0.5) * 0.12;
+          float s = dot(en, vec2(cos(ang), sin(ang)));
+          vec3 t;
+          float per, forza;
+          if (h < 0.3) { t = mix(c, c * ${v3('#e6c7a6')}, 0.6); per = 0.9; forza = 0.18; }         // terra arata, bruna, solchi fitti
+          else if (h < 0.55) { t = mix(c, ${v3('#d8c28a')}, 0.4); per = 0.3; forza = 0.12; }  // stoppie di grano, paglia
+          else if (h < 0.78) { t = mix(c, ${v3('#a39f68')}, 0.3); per = 0.0; forza = 0.0; }   // maggese: erba secca a chiazze
+          else { t = mix(c, ${v3('#97a25c')}, 0.32); per = 0.22; forza = 0.08; }            // seminato
+          t *= 0.95 + 0.1 * h3;
+          if (per > 0.0) {
+            float r = abs(fract(s / per) - 0.5) * 2.0, aa = 1.0 - smoothstep(0.15, 0.6, fwidth(s / per));
+            t *= 1.0 - forza * (1.0 - smoothstep(0.25, 0.55, r)) * aa;
+          } else t *= 0.94 + 0.12 * cityNoise(en * 0.21) * lod;
+          // bordo d'erba fra gli appezzamenti (circa 1,5 m)
+          vec2 m = min(f, 1.0 - f) * vec2(130.0, 90.0);
+          float bordo = (1.0 - smoothstep(0.8, 1.8, min(m.x, m.y))) * lod;
+          t = mix(t, mix(c, ${v3('#8e9356')}, 0.35), bordo * 0.7);
+          c = mix(c, t, mix(tinta, w, lod));
         }
       } else if (cityKind > 20.5) {
         // Pareti di roccia dei cigli, della falesia e della gola (estetica 1): banchi di calcarenite di spessore diverso,
@@ -1091,9 +1135,17 @@ const Tiles = {
     const piazza = this._piazza ??= GEO.centro?.piazza?.length ? DATA.pairs(GEO.centro.piazza) : [];
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
     let faceInfo = null;
+    const campo = { campo: null, campi: false }, fi12 = new Array(12);
     const put = (A, B, D) => {
       const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts) : null;
-      if (!pieces) { tb.tri(A, B, D, col, faceInfo, [0, 1, 0]); return; }
+      if (!pieces) {
+        // estetica 2b: nei campi il peso è per vertice (sfuma ai margini senza salti fra le facce)
+        if (faceInfo && faceInfo[0] === SURF.CAMPO) {
+          [A, B, D].forEach((V, k) => { fi12[k * 4] = SURF.CAMPO; fi12[k * 4 + 1] = this._pesoCampo(V[0], -V[2]); fi12[k * 4 + 2] = faceInfo[2]; fi12[k * 4 + 3] = faceInfo[3]; });
+          tb.tri(A, B, D, col, fi12, [0, 1, 0]);
+        } else tb.tri(A, B, D, col, faceInfo, [0, 1, 0]);
+        return;
+      }
       for (const P of pieces) for (let k = 1; k + 1 < P.length; k++) tb.tri(P[0], P[k], P[k + 1], col, null, [0, 1, 0]);
     };
     const pushTri = (a, b, d) => {
@@ -1107,12 +1159,21 @@ const Tiles = {
       faceInfo = ce > pbb[0] && ce < pbb[1] && cn > pbb[2] && cn < pbb[3] && Plane.contains(piazza, ce, cn) ? rombi : null;
       let roccia;
       if (Terrain.procWeight(ce, cn) >= 0.5) {
-        roccia = World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas });
+        campo.campi = false;
+        roccia = World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas }, campo);
+        if (campo.campi && !faceInfo) {                  // estetica 2b: i campi verso Botromagno, come fuori dal centro storico
+          const k = Relief.coverAt(ce, cn);
+          faceInfo = k === COVER.FILARI || k === COVER.ULIVETO ? this._filari(ce, cn, k === COVER.ULIVETO) : k === COVER.CAMPO || k === COVER.CAMPAGNA ? [SURF.CAMPO, 1, 0, 0] : null;
+        }
         if (coarse) { /* niente punti per grotte e abitazioni */ }
         else if (zone === ZONE.WALL && slope < 0.55 && vSide[a] > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
         else if (zone === ZONE.WALL && slope < 0.6 && vSide[a] < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
         else if (zone === ZONE.SLOPE && slope < 0.62 && vSide[a] > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
-      } else roccia = this._groundColor(col, pal, { cy, slope, zone, ce, cn });
+      } else {
+        campo.campo = null;
+        roccia = this._groundColor(col, pal, { cy, slope, zone, ce, cn }, campo);
+        if (campo.campo && !faceInfo) faceInfo = campo.campo;
+      }
       // Estetica 1: le pareti ripide di roccia (cigli tagliati, falesia, gola) prendono il tipo PARETE: strati, colature e
       // ombra alla base dallo shader, anche da lontano, senza triangoli in più. a = quota del piede, b = quota della cima,
       // solo se lì la parete finisce davvero (3 m più in fuori il terreno non scende ancora / 3 m più in dentro non sale).
@@ -1185,8 +1246,39 @@ const Tiles = {
     return v;
   },
 
+  /**
+   * Estetica 2b: peso del disegno dei campi nel vertice (e, n), da 0 a 1: la parte di campagna (campi, uliveti, vigne, filari)
+   * nei dintorni (centro e 4 punti a 22 m), zero vicino al torrente e ai cigli (Ravine.bed < 25 m). In cache a passo di 0,5 m:
+   * un vertice condiviso da due facce ha lo stesso peso.
+   */
+  _pesoCampo(e, n) {
+    const k = Math.round(e * 2) * 131071 + Math.round(n * 2), cache = (this._pesoCache ??= new Map());
+    let w = cache.get(k);
+    if (w !== undefined) return w;
+    const ok = (x, y) => { const c = Relief.coverAt(x, y); return c === COVER.CAMPAGNA || c === COVER.CAMPO || c === COVER.FILARI || c === COVER.ULIVETO || c === COVER.VIGNA ? 1 : 0; };
+    w = (2 * ok(e, n) + ok(e + 22, n) + ok(e - 22, n) + ok(e, n + 22) + ok(e, n - 22)) / 6;
+    w = Math.max(0, (w - 0.35) / 0.65);
+    if (w > 0) w *= Math.min(1, Math.max(0, (Ravine.bed(e, n).d - 25) / 30));
+    if (cache.size > 400000) cache.clear();
+    cache.set(k, (w = Math.round(w * 100) / 100));
+    return w;
+  },
+
+  /** Estetica 2b: info dei filari nella faccia di (e, n): angolo dell'uliveto di GEO.uliveti che la contiene, o un campo semplice (null con `solo`). */
+  _filari(e, n, solo = false) {
+    const L = this._olv ??= (GEO.uliveti ?? []).map(([a, ...flat]) => {
+      const ring = DATA.pairs(flat), r = (a * Math.PI) / 180;
+      return { ring, bb: Plane.bbox(ring), r, u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
+    });
+    for (const U of L) {
+      const [a, b, c, d] = U.bb;
+      if (e >= a && e <= b && n >= c && n <= d && Plane.contains(U.ring, e, n)) return [SURF.CAMPO, 1, 1, U.r];
+    }
+    return solo ? null : [SURF.CAMPO, 1, 0, 0];
+  },
+
   /** Colore del suolo fuori dal centro storico: pareti di roccia, letto del torrente, uso del suolo reale. */
-  _groundColor(c, pal, { cy, slope, zone, ce, cn }) {
+  _groundColor(c, pal, { cy, slope, zone, ce, cn }, out = null) {
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
     const fields = () => { const f = fbm(ce * 0.012, cn * 0.012, 2); return f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold; };
     const gola = Gola.rock(ce, cn);                    // blocco N5: nella gola di Capotenda calcare chiaro a strati
@@ -1214,6 +1306,7 @@ const Tiles = {
       c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, r > 0.8 ? 0.4 : 0);
       if (fbm(ce * 0.035, cn * 0.035, 2) > 0.12) c.lerp(pal.scrubDark, 0.6);
     } else {
+      let campo = 0;
       switch (Relief.coverAt(ce, cn)) {
         case COVER.CITTA: c.copy(pal.townGround).lerp(pal.paving, 0.35 + r * 0.3); break;
         case COVER.PIAZZA: c.copy(pal.plaza); break;
@@ -1224,16 +1317,18 @@ const Tiles = {
         case COVER.FITTO: c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.35 + r * 0.25).multiplyScalar(0.9); break;   // foglie nel bosco fitto (blocco L)
         case COVER.BRUCIATO: c.copy(pal.scrub).lerp(c.set('#8f8676'), 0.55 + r * 0.2); break;   // dopo gli incendi del 2017 e 2021
         case COVER.MACCHIA: c.copy(pal.scrub).lerp(pal.fieldGold, r * 0.3); break;
-        case COVER.ULIVETO: c.copy(pal.fieldOlive).lerp(pal.scrub, 0.3); break;
+        case COVER.ULIVETO: c.copy(pal.fieldOlive).lerp(pal.scrub, 0.3); campo = 3; break;   // estetica 2b: filari se dentro GEO.uliveti
         case COVER.INDUSTRIA: c.set('#cdbfa6'); break;
         case COVER.CIMITERO: c.set('#d8cdb6'); break;
         case COVER.CAVA: c.set('#dccfb2'); break;
         case COVER.ROCCIA: World.rockColor(c, ce, cn); break;
         case COVER.VIGNA: c.copy(pal.townGround).lerp(pal.fieldOlive, 0.3 + r * 0.15); break;   // blocco N5: terra chiara tra i filari
-        case COVER.FILARI: c.copy(pal.fieldOlive).lerp(pal.townGround, 0.35 + r * 0.15); break;   // blocco N5b: terra lavorata tra gli ulivi
-        case COVER.CAMPO: c.copy(fields()); break;
-        default: c.copy(fields()).lerp(pal.scrub, 0.18);
+        case COVER.FILARI: c.copy(pal.fieldOlive).lerp(pal.townGround, 0.35 + r * 0.15); campo = 2; break;   // blocco N5b: terra lavorata tra gli ulivi
+        case COVER.CAMPO: c.copy(fields()); campo = 1; break;
+        default: c.copy(fields()).lerp(pal.scrub, 0.18); campo = 1;
       }
+      // estetica 2b: appezzamenti e filari disegnati dallo shader (tipo CAMPO), solo in piano
+      if (out && campo) out.campo = campo === 1 ? [SURF.CAMPO, 1, 0, 0] : this._filari(ce, cn, campo === 3);
       if (slope < 0.9) c.lerp(pal.slope, 0.4);
     }
     c.multiplyScalar(0.95 + r * 0.1);
@@ -1619,7 +1714,7 @@ const Tiles = {
   _olives(t, near, far, shapes, bark, c, gruppi) {
     const L = this._olv ??= (GEO.uliveti ?? []).map(([a, ...flat]) => {
       const ring = DATA.pairs(flat), r = (a * Math.PI) / 180;
-      return { ring, bb: Plane.bbox(ring), u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
+      return { ring, bb: Plane.bbox(ring), r, u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
     });
     const p = 7, e1 = t.e0 + this.size, n1 = t.n0 + this.size, dens = this.light ? 0.75 : 1;
     for (const U of L) {

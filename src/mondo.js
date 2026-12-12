@@ -137,7 +137,7 @@ const World = {
    * Colore di una faccia del terreno: roccia, gradoni, macchia, piazze, campi… Restituisce true se la faccia è una parete di
    * roccia a strati (estetica 1: lo shader ci disegna strati, colature e ombra alla base, `Tiles` le dà il tipo PARETE).
    */
-  faceColor(c, pal, { cy, slope, zone, side, ce, cn, areas }) {
+  faceColor(c, pal, { cy, slope, zone, side, ce, cn, areas }, out = null) {
     const T = CONFIG.terrain;
     let roccia = false;
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
@@ -172,6 +172,7 @@ const World = {
     } else {
       const f = fbm(ce * 0.012, cn * 0.012, 2);                 // campi a macchie verso Botromagno
       c.copy(f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold);
+      if (out) out.campi = true;                                // estetica 2b: appezzamenti e filari dallo shader (Tiles)
     }
     c.multiplyScalar(0.95 + r * 0.1);                           // piccola variazione "pietra viva"
     return roccia;
