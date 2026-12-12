@@ -16,6 +16,7 @@ const REGISTRO = {
   quattrofontane: { file: 'modelli/quattro-fontane.glb?v=e6f217643d' },
   ponte: { file: 'modelli/ponte-acquedotto.glb?v=d6391222d8' },
   cattedrale: { file: 'modelli/cattedrale.glb?v=861d9f51c7' },
+  purgatorio: { file: 'modelli/purgatorio.glb?v=24cbd61be0' },
 };
 
 const Landmark = {
