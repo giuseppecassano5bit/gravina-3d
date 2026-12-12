@@ -33,7 +33,9 @@ def palette(nome):
 
 
 def lineare(hex_):
-    """Da #rrggbb (sRGB) ai valori lineari che THREE.Color usa nei colori per vertice."""
+    """Da #rrggbb (sRGB) ai valori lineari che THREE.Color usa nei colori per vertice (una tupla lineare passa così com'è)."""
+    if isinstance(hex_, tuple):
+        return tuple(hex_[:3]) + (1.0,)
     def c(v):
         v /= 255
         return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
@@ -169,6 +171,36 @@ class Modello:
             if abs(ax - bx) + abs(ay - by) < 1e-6:
                 continue
             self._poli([(ax, ay, 0.0), (bx, by, 0.0), (bx, by, spessore), (ax, ay, spessore)], colore, m)
+
+    def lastra_con_fori(self, contorno, fori, spessore, colore, colore_fianchi=None):
+        """Contorno 2D semplice [(x, y)] con fori (archi passanti), estruso lungo z da 0 a `spessore`. Le facce davanti e
+        dietro si triangolano con i fori (mathutils.geometry.tessellate_polygon); i fianchi dei fori guardano il vuoto.
+        `colore` e `colore_fianchi` possono essere funzioni (indice della faccia → colore), per la variazione per faccia."""
+        from mathutils.geometry import tessellate_polygon
+        col = colore if callable(colore) else (lambda k: colore)
+        cf = colore_fianchi or col
+        cf = cf if callable(cf) else (lambda k, c=cf: c)
+        area = lambda c: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(c, c[1:] + c[:1]))
+        fuori = contorno if area(contorno) > 0 else contorno[::-1]                   # antiorario
+        buchi = [f if area(f) < 0 else f[::-1] for f in fori]                         # orari
+        anelli = [fuori] + buchi
+        punti = [p for an in anelli for p in an]
+        k = 0
+        for z, verso in ((spessore, 1), (0.0, -1)):
+            for t in tessellate_polygon([[Vector((x, y, 0)) for x, y in an] for an in anelli]):
+                a, b, c = (punti[i] for i in t)
+                giro = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+                tri = [a, b, c] if (giro > 0) == (verso > 0) else [a, c, b]
+                self._poli([(x, y, z) for x, y in tri], col(k), Matrix.Identity(4))
+                k += 1
+        for an in anelli:
+            n = len(an)
+            for i in range(n):
+                (ax, ay), (bx, by) = an[i], an[(i + 1) % n]
+                if abs(ax - bx) + abs(ay - by) < 1e-6:
+                    continue
+                self._poli([(ax, ay, 0.0), (bx, by, 0.0), (bx, by, spessore), (ax, ay, spessore)], cf(k), Matrix.Identity(4))
+                k += 1
 
     def prisma(self, pianta, y0, y1, colore, tetto=True, fondo=False):
         """Pianta [(x, z)] semplice, anche concava, alzata in verticale da y0 a y1 (muri, basamenti, tamburi)."""

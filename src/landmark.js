@@ -14,6 +14,7 @@ const DECODER = 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/dr
 /** id del procedurale → file del modello; `?v=` è l'impronta del file, la aggiorna tools/precarica.mjs. */
 const REGISTRO = {
   quattrofontane: { file: 'modelli/quattro-fontane.glb?v=e6f217643d' },
+  ponte: { file: 'modelli/ponte-acquedotto.glb?v=6807bc24c4' },
 };
 
 const Landmark = {
