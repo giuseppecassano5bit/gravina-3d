@@ -16,6 +16,7 @@ import { Details } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
 import { Celle } from './celle.js';
+import { Istanze, forma } from './istanze.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6e. LA CITTÀ A RIQUADRI
@@ -1445,15 +1446,50 @@ const Tiles = {
     }
   },
 
-  /** Con `near` la versione piena; con `far` quella lontana: metà degli alberi, senza tronco. */
+  /**
+   * Fase 4, blocco 7: alberi e ulivi dei riquadri come istanze (src/istanze.js), un gruppo per cella da 60 m del riquadro, con
+   * tre forme (tronco, chioma tonda, cono): da vicino tutti, da lontano (riquadro al livello semplificato) solo le chiome
+   * segnate `lontano`, come prima nella mesh del riquadro. Fanno ombra se la farebbe il riquadro (pieno; sul telefono solo
+   * nel centro storico), dentro il quadrato delle ombre (più 8 m per le chiome).
+   */
+  _alberiIstanze() {
+    if (this._ist) return this._ist;
+    const S = this.treeShapes(), C = Celle.C;
+    const stato = (g, ctx) => {
+      const { t, e0, n0 } = g.dati;
+      if (!t.mesh) return 0;
+      if (t.far) return 1;
+      const se = Math.max(e0 - 8 - ctx.fe, 0, ctx.fe - e0 - C - 8), sn = Math.max(n0 - 8 - ctx.fn, 0, ctx.fn - n0 - C - 8);
+      return 2 + ((!ctx.light || t.fine) && se <= ctx.raggio && sn <= ctx.raggio ? 4 : 0);
+    };
+    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round)], ['coni', forma(S.cone)]], this.material, stato));
+  },
+
+  /**
+   * Fase 4, blocco 7: come `put`, ma un'istanza nel gruppo della cella da 60 m di (e, n) del riquadro (`gruppi`: Map aperta
+   * finché il riquadro non li chiude). Stessa matrice di `put`, stesso colore e stesso seme della variazione per faccia.
+   */
+  _istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, lontano) {
+    const S = this.treeShapes(), p = geo === S.trunk ? 0 : geo === S.round ? 1 : 2, I = this._alberiIstanze(), C = Celle.C;
+    const i = Math.floor(e / C), j = Math.floor(n / C), k = `${i},${j}`;
+    const g = gruppi.get(k) ?? gruppi.set(k, I.apri({ t, e0: i * C, n0: j * C })).get(k);
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    I.metti(g, p, [sx * cr, 0, sx * sr, 0, 0, sy, 0, 0, -sz * sr, 0, sz * cr, 0, e, y, -n, 1], color,
+      { seme: Math.imul(Math.round(e) | 0, 668265263) >>> 0, lontano });
+  },
+
+  /**
+   * Con `near` la versione piena; con `far` quella lontana: metà degli alberi, senza tronco. Fase 4, blocco 7: gli alberi
+   * sono istanze (fatte una volta sola, col passaggio `near`, segnando quelli che restano da lontano).
+   */
   _trees(t, near, far) {
     const shapes = this.treeShapes();
+    const gruppi = new Map();
     const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CIMITERO]: 0.14, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
     const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let keepFar = false;
     const put = (geo, color, e, y, n, sx, sy, sz, rot) => {
-      if (near) this.put(near, geo, color, e, y, n, sx, sy, sz, rot);
-      if (far && keepFar && geo !== shapes.trunk) this.put(far, geo, color, e, y, n, sx, sy, sz, rot);
+      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk);
     };
     const step = 8, k = this.size / step, dens = CONFIG.city.trees * (this.light ? 0.5 : 1);
     for (let gj = 0; gj < k; gj++) {
@@ -1463,7 +1499,7 @@ const Tiles = {
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
         if (hash2(gi * 13 + t.i, gj * 11 + t.j) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.j, gj * 5 + t.i) < 0.5;
-        if (!near && !keepFar) continue;
+        if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
         const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
@@ -1493,6 +1529,7 @@ const Tiles = {
         }
       }
     }
+    for (const g of gruppi.values()) this._alberiIstanze().chiudi(g);
     this._olives(t, near, far, shapes, bark, c);
   },
 
