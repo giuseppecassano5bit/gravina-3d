@@ -390,10 +390,12 @@ const Guida = {
     // dal Belvedere Sulla Gravina (n = 150) fino alla testata est del Ponte Acquedotto (n = 287) è una discesa continua e netta,
     // senza il vecchio buco a n = 150 (wMontea partiva tardi a 130..160 creando una salita artificiale verso nord).
     if (n > 124 && (e === null || e > -10)) {
-      const wMontea = smoothstep(124, 146, n);
+      const wMontea = smoothstep(124, 146, n) * (1 - smoothstep(300, 345, n));   // blocco 6: oltre il ponte torna la guida del DTM
       const t = clamp((n - 150) / (287 - 150), 0, 1);
-      // discesa più decisa nel primo tratto (150 -> 225, da +1.8 a -3.6 m), poi dolce fino alla testata est del ponte (-4.6 m)
-      const rMontea = lerp(1.8, -4.6, Math.pow(t, 0.72));
+      // discesa più decisa nel primo tratto, poi dolce fino alla testata est del ponte. Blocco 6: con quota0 352 le quote di
+      // Earth (351 al Belvedere, 341 al ponte) danno da −1 a −11 m, il DTM −13,7 alla testata est: l'impalcato sta a −12
+      // (SpondaOvest.DECK), il belvedere a −1
+      const rMontea = lerp(-1, SpondaOvest.DECK, Math.pow(t, 0.72));
       R = lerp(R, rMontea, wMontea);
       W = lerp(W, 95, wMontea);
     }
@@ -700,7 +702,9 @@ const DirupoCattedrale = {
  * muretti e torre li costruisce World.buildBridge.
  */
 const SpondaOvest = {
-  END: [-74.6, 306.7], DECK: -4.6, TOP: -0.2,
+  // blocco 6: impalcato a −12 (DTM −13,7 / −12,3 alle testate, Earth −11); in cima alla tagliata −7 (DTM −8,4 al tornante):
+  // la rampa a piedi sale del 12 % come prima; il pianoro, più alto, resta quello del DTM (TOP alza solo i punti più bassi)
+  END: [-74.6, 306.7], DECK: -12, TOP: -7,
   /** Il pianoro (contorno indicativo dalla foto, attorno al tracciato OSM). */
   PLAT: [[-69, 314], [-66, 352], [-100, 364], [-116, 332], [-110, 296], [-98, 291], [-88, 296], [-86, 299]],
   /** Lo slargo lastricato alla quota del ponte, oltre la testata. */
@@ -994,7 +998,7 @@ const Terrain = {
       return { y: y1, zone: ZONE.BANK, rough: y1 !== y0 ? 0.12 : 0.45, side: -1 };
     }
     if (L.dR < 7) return { y: F, zone: ZONE.FLOOR, rough: 0.5, side: -1 };
-    if (n > 295 && n < 320 && L.s > -11) { const y1 = SpondaOvest.ground(e, n, -4.6); return { y: y1, zone: ZONE.SLOPE, rough: 0.12, side: -1 }; } // testata ovest Ponte Acquedotto
+    if (n > 295 && n < 320 && L.s > -11) { const y1 = SpondaOvest.ground(e, n, SpondaOvest.DECK); return { y: y1, zone: ZONE.SLOPE, rough: 0.12, side: -1 }; } // testata ovest Ponte Acquedotto
     const R = W ?? -3, Uw = Canyon.u(e, n, F, R, null), uW = Uw === null ? 0.8 : (R - 5 - F) / (R - F);
     if ((Uw ?? L.t) < uW) {                                // parete ripida a tre salti
       const u = Uw === null ? (L.t - 0.1) / 0.7 : Uw / uW;
