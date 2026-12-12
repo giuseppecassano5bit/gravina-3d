@@ -1736,7 +1736,70 @@ const Tiles = {
       }
     }
     this._olives(t, near, far, shapes, bark, c, gruppi);
+    if (near) this._muretti(t);
     for (const g of gruppi.values()) this._alberiIstanze().chiudi(g);
+  },
+
+  /**
+   * Estetica 2b: muretti a secco lungo i bordi degli uliveti (GEO.uliveti), istanze di un blocco di pietre da circa 2,5 m
+   * (scatola senza il fondo: 10 triangoli), solo da vicino (gruppi per cella da 60 m del riquadro, entro 120 m dalla camera,
+   * 70 m sul telefono). Il blocco segue la pendenza fra i due capi (matrice inclinata) e la base affonda di 35 cm: nessun
+   * tratto sospeso dal lato in discesa. Mai su vie e sentieri (3 punti per tratto a più di 1,6 m dalla rete), case e torrente;
+   * qualche breccia. Un tratto sta nel riquadro che contiene il suo centro.
+   */
+  _muretti(t) {
+    const L = this._olv;
+    if (!L?.length) return;
+    const I = this._murettiIstanze(), C = Celle.C, gruppi = new Map(), e1 = t.e0 + this.size, n1 = t.n0 + this.size;
+    const toni = this._murT ??= ['#c0b196', '#a6977d', '#cdbfa3', '#b3a487'].map((x) => new THREE.Color(x));
+    const libero = (e, n) => Terrain.conformer.clearance(e, n) > 1.6 && !Buildings.occupied(e, n) && Ravine.bed(e, n).d > 6;
+    L.forEach((U, u) => {
+      const [a, b, c0, d] = U.bb;
+      if (a > e1 + 3 || b < t.e0 - 3 || c0 > n1 + 3 || d < t.n0 - 3) return;
+      const R = U.ring;
+      for (let k = 0; k < R.length; k++) {
+        const A = R[k], B = R[(k + 1) % R.length], lung = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        const m = Math.max(1, Math.round(lung / 2.5)), ue = (B[0] - A[0]) / lung, un = (B[1] - A[1]) / lung, l = lung / m;
+        for (let j = 0; j < m; j++) {
+          const e = A[0] + ue * l * (j + 0.5), n = A[1] + un * l * (j + 0.5);
+          if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1) continue;
+          const h = hash2(u * 977 + k * 31 + j, 4111);
+          if (h < 0.08) continue;                                                   // breccia
+          const p0 = [e - ue * l / 2, n - un * l / 2], p1 = [e + ue * l / 2, n + un * l / 2];
+          if (!libero(e, n) || !libero(...p0) || !libero(...p1)) continue;
+          const y0 = Terrain.heightAt(...p0), y1 = Terrain.heightAt(...p1), ym = Terrain.heightAt(e, n);
+          const sink = 0.35 + Math.max(0, (y0 + y1) / 2 - ym), alto = 0.62 + 0.4 * hash2(j * 13 + u, k * 7 + 3), th = 0.55 + 0.15 * h;
+          const ci = Math.floor(e / C), cj = Math.floor(n / C), key = `${ci},${cj}`;
+          const g = gruppi.get(key) ?? gruppi.set(key, I.apri({ t, e0: ci * C, n0: cj * C })).get(key);
+          const lx = l + 0.08, dy = y1 - y0;
+          I.metti(g, 0, [lx * ue, dy, -lx * un, 0, 0, alto + sink, 0, 0, th * un, 0, th * ue, 0, e, (y0 + y1) / 2 - sink, -n, 1],
+            toni[Math.floor(h * 3.999)], { seme: Math.imul(Math.round(e * 4) | 0, 668265263) >>> 0 });
+          this.muretti = (this.muretti ?? 0) + 1;
+        }
+      }
+    });
+    for (const g of gruppi.values()) I.chiudi(g);
+  },
+
+  /** Estetica 2b: l'insieme di istanze dei muretti (vedi `_muretti`): blocco unitario, x e z in −0,5…0,5, y in 0…1, senza fondo. */
+  _murettiIstanze() {
+    if (this._mur) return this._mur;
+    const box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0).toNonIndexed(), P = box.attributes.position;
+    const tieni = [];
+    for (let i = 0; i < P.count; i += 3) if (!(P.getY(i) === 0 && P.getY(i + 1) === 0 && P.getY(i + 2) === 0)) tieni.push(i);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(tieni.flatMap((i) => [0, 1, 2].flatMap((q) => [P.getX(i + q), P.getY(i + q), P.getZ(i + q)])), 3));
+    const C = Celle.C;
+    const stato = (g, ctx) => {
+      const { t, e0, n0 } = g.dati;
+      if (!t.mesh || t.far) return 0;
+      const R = ctx.light ? 70 : 120;
+      const se = Math.max(e0 - ctx.e, 0, ctx.e - e0 - C), sn = Math.max(n0 - ctx.n, 0, ctx.n - n0 - C);
+      if (se * se + sn * sn > R * R) return 0;
+      const fe = Math.max(e0 - ctx.fe, 0, ctx.fe - e0 - C), fn = Math.max(n0 - ctx.fn, 0, ctx.fn - n0 - C);
+      return 2 + (!ctx.light && fe <= ctx.raggio && fn <= ctx.raggio ? 4 : 0);
+    };
+    return (this._mur = Istanze.crea('muretti', [['muretti', forma(geo)]], this.material, stato));
   },
 
   /**
