@@ -1,25 +1,28 @@
-La PR del Blocco 6 (`fase4-6-dtm`, DTM della Regione Puglia nel diorama) è già stata unita su GitHub. Riprendiamo il progetto Gravina 3D
-(cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-7-istanze` (da `main` dopo la PR #54
+del blocco 6). Rispondi sempre in italiano. Leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (riga del blocco 7),
+docs/DESIGN.md sezione 8 e le prime righe di docs/DA_FARE.md.
 
-Prima di tutto:
-1. riallinea `main` (`git switch main && git pull`), cancella in locale il branch `fase4-6-dtm` se è unito
-   (`git branch -d fase4-6-dtm`; il remoto solo se ancora presente e col mio ok) e verifica che GitHub Pages
-   (https://giuseppecassano5bit.github.io/gravina-3d/) mostri la versione nuova (`quota0` 352, attribuzione «© Regione Puglia»);
-2. leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (riga e stato del **blocco 7, istanze**), docs/DESIGN.md sezione 8
-   (prestazioni) e le prime righe di docs/DA_FARE.md;
-3. crea il branch `fase4-7-istanze` da `main`.
-
-**Blocco 7: istanze (`InstancedMesh`).** Gruppi e criteri come nella riga del blocco 7 di docs/PIANO_FASE4.md: lampioni, vasi, balconi
-ripetuti, arredo di `VIE_ARREDO`, alberi del centro storico; si istanzia un gruppo solo se cala la memoria o i triangoli senza sforare le
-draw call (sul telefono 70), col mondo identico. Viste già sopra il tetto anche su `main`: sul PC alta 497k, mongolfiera 458k,
-centro 424k triangoli; sul telefono centro 352k, alta 331k (`tools/test/shots/prestazioni-main-b6.json` e `prestazioni-dopo.json` sono la
-base). Prima di modificare `src/`, proponimi un piano dettagliato a passi piccoli (un commit per passo) e aspetta il mio ok; nel piano
-dimmi quali oggetti diventano istanze, cosa si guadagna per vista (stima), come resta il mondo identico (`npm run impronta -- base/dopo`
-dove si può, scatti prima/dopo altrimenti), e come si conciliano istanze e riquadri caricati a pezzi (`rilasciaCopie`, `Tiles`).
+**Blocco 7: istanze (`InstancedMesh`), analisi fatta il 12/12/2026, piano in attesa dell'ok del committente.** Base misurata su
+`main`: `tools/test/shots/fonti-main-b7.json` (fonti per vista e scena) e `prestazioni-main-b6.json`. Esito dell'analisi:
+- già istanziati (blocchi N1 e 4.11): balconi e vasi del centro storico (`Balconi`: 7 581 lastre, 4 859 ringhiere, 7 344 vasi,
+  3 draw call) e lanterne (339, 4 draw call): nulla da fare;
+- da lasciare fusi (guadagno sotto 2 MB e 1–4 draw call in più): fusti dei lampioni (79 pezzi, circa 5k triangoli), arredo e alberi
+  di `VIE_ARREDO`/`VIE_ALBERI` (`Details.vieDalVero`, 19k triangoli, al massimo 14k per vista), alberi delle piazze (`Details.tree`,
+  3k), balconi dei prospetti (tutti diversi), giardini delle villette (forme irregolari);
+- da istanziare: **balconi delle villette** (`Villette._balconies`, 15 968 balconi, 255k triangoli, circa 28 MB sulla scheda) e
+  **alberi e ulivi dei riquadri** (`Tiles._trees` + `_olives`, 358k triangoli sul PC, 202k sul telefono, 40 / 22 MB);
+- guadagno atteso: scheda video circa −65 MB sul PC e −49 sul telefono; memoria JavaScript circa +5 MB; draw call +4 (PC al
+  massimo 67/90, telefono 45/70); triangoli per vista quasi invariati: il blocco 7 **non** porta sotto il tetto «centro», «alta»
+  e «mongolfiera» (lì pesano `Details.prospetti`, `Villette.building`, terreno, `Buildings.prism`).
+Piano proposto (un commit per passo): P0 base (`impronta`, `prestazioni`, `memoria`, scatti) e prova `istanze.mjs`; P1 modulo
+`src/istanze.js` (istanze ordinate per cella da 60 m, compattazione come `Balconi`, frustum per cella più quadrato delle ombre,
+materiale dei riquadri con l'instancing) senza spostare nulla; P2 balconi delle villette; P3 alberi dei riquadri (vicino/lontano
+dal riquadro, colore per faccia con lo stesso `hash2` nello shader); P4 ulivi; P5 prove complete e documenti.
 Prove: `simula`, `interazioni`, `pages`, `difetti`, `rasoio`, `node prestazioni.mjs dopo`, `node memoria.mjs dopo`.
 
-Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore.
-Commit piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
+Il branch remoto `fase4-6-dtm` è ancora su GitHub: si cancella solo con l'ok del committente. Niente push automatici, non toccare
+i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit piccoli in italiano. A ogni stop
+dammi tu il prompt per la nuova chat (aggiorna questo file).
 
 ---
 
