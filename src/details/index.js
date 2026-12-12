@@ -138,7 +138,8 @@ const EARTH_FACCIATE = [
     colonne: [127.5, 146.8, 150.5, 155.4], aperture: [[134.1, 366, 'alta'], [139.5, 366.3, 'finestra'], [142.3, 366.3, 'finestra'],
       [144.9, 365.6, 'alta'], [150.7, 361, 'finestra'], [155.6, 361, 'finestra']] },
   // Chiesa del Purgatorio (Earth da sud, 62°): sopra il portale (Details.purgatorio) il finestrone centinato; finestre nei fianchi
-  { edifici: [[131.5, 8.7]], verso: [0, -1], c: 0.62, aperture: [[126.8, 9.9, 'alta'], [119.6, 4.6, 'finestra'], [133.5, 4.6, 'finestra']] },
+  // (landmark-3: le aperture vanno nel gruppo del landmark, che il .glb sostituisce col suo finestrone)
+  { edifici: [[131.5, 8.7]], verso: [0, -1], c: 0.62, landmark: 'purgatorio', aperture: [[126.8, 9.9, 'alta'], [119.6, 4.6, 'finestra'], [133.5, 4.6, 'finestra']] },
 ];
 
 /**
