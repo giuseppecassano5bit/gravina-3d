@@ -394,6 +394,9 @@ kbd {
 /* Attribuzione dei dati cartografici (licenza ODbL) e delle quote (Copernicus WorldDEM-30, art. 6(b)) */
 .attribution { margin: 0; font: 400 0.72rem/1.4 var(--font-ui); color: #BFB29A; }
 .attribution a { color: inherit; }
+/* Blocco 6: la parte del DTM della Regione Puglia (IODL 2.0) nella riga breve; sui telefoni in verticale la riga andrebbe a
+   capo e si toglie (l'attribuzione completa resta nella schermata iniziale, nella mappa della pausa e nei crediti) */
+@media (max-width: 480px) and (orientation: portrait) { .attribution__dtm { display: none; } }
 .attribution--hud {
   position: absolute; right: calc(var(--gutter) + var(--safe-right)); top: calc(var(--gutter) + 176px + 6px + var(--safe-top));
   font-size: 0.66rem; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); pointer-events: none;

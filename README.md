@@ -340,16 +340,19 @@ Con `?senza-glb` nell'indirizzo il diorama usa solo i monumenti procedurali.
   GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved".
   Come chiede l'art. 6(c): "The organisations in charge of the Copernicus programme by law or
   by delegation do not incur any liability for any use of the Copernicus WorldDEM-30".
-* **DTM della Regione Puglia** (blocco 5 della fase 4, per ora solo analisi: nessun dato derivato è nel diorama):
+* **DTM della Regione Puglia** (analisi nel blocco 5 della fase 4, nel diorama dal blocco 6: `quota0` 352, terreno dentro i fogli,
+  canyon in `GEO.canyon`, raccordo a Copernicus oltre il bordo nord):
   Modello Digitale del Terreno, griglia ASCII a 8 m, voli 2006–2007, edizione 2008, UTM 33N WGS84 (EPSG:32633), titolare
   Regione Puglia (metadati curati da InnovaPuglia Spa), scaricato dal SIT Puglia (fogli 454132 e 454143). Licenza
   [Italian Open Data License (IODL 2.0)](https://www.dati.gov.it/content/italian-open-data-license-v20), verificata sulla
   [scheda dei metadati](https://geodati.gov.it/resource/id/r_puglia:85898eba-d4b0-4c3b-a2c7-6ea666522591) l'11/12/2026:
   chiede di citare fonte e titolare e la licenza e di non suggerire un avallo. I file `.asc` non stanno nel repository.
-  Quando il DTM entrerà nel diorama (blocco 6) l'attribuzione sarà visibile come quella di Copernicus.
+  Attribuzione (blocco 6, testo in `GEO.meta.dtm`): «DTM © Regione Puglia, SIT Puglia, licenza IODL 2.0» nella schermata
+  iniziale, nella mappa della pausa e nei crediti; in breve («© Regione Puglia») sotto la minimappa, tolta solo sui telefoni
+  in verticale dove la riga andrebbe a capo.
 * **Codice**: licenza [MIT](LICENSE), © 2026 Giuseppe Cassano. Vale per il codice (CSS, HTML e
   JavaScript di `index.html` e `src/`, `tools/`); i dati in `GEO` restano sotto le loro licenze (ODbL per
-  quelli derivati da OSM, licenza del Copernicus DEM per le quote), come scritto qui sopra.
+  quelli derivati da OSM, licenza del Copernicus DEM per le quote, IODL 2.0 per il DTM della Regione Puglia), come scritto qui sopra.
 * **Modelli 3D dei landmark** (`modelli/*.glb`): modelli originali low-poly di Giuseppe Cassano, costruiti da script in
   Blender (`tools/blender/`), senza estrazioni da Google Earth né modelli di terzi; stessa licenza del codice. Oggi uno solo,
   le Quattro Fontane, con le misure del modello procedurale.

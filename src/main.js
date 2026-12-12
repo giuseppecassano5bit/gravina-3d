@@ -931,7 +931,7 @@ async function main() {
     const attrSize = Math.max(8, Math.round(credSize * 0.9));
     ctx.font = `400 ${attrSize}px system-ui, -apple-system, sans-serif`;
     ctx.fillStyle = '#aba092';
-    ctx.fillText('Dati geografici © OpenStreetMap (ODbL) · Elevazione Copernicus DEM', tw / 2, textTop + titleSize + subSize + credSize + 16);
+    ctx.fillText('Dati geografici © OpenStreetMap (ODbL) · Elevazione Copernicus DEM e DTM © Regione Puglia (IODL 2.0)', tw / 2, textTop + titleSize + subSize + credSize + 16);
 
     return new Promise((resolve) => {
       cardCanvas.toBlob(async (blob) => {

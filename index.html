@@ -103,6 +103,7 @@
   ║  Geometria procedurale su dati reali (vie, edifici, torrente)          ║
   ║  da © OpenStreetMap contributors (ODbL) via Overture Maps.             ║
   ║  Quote: Copernicus WorldDEM-30 © DLR e.V., © Airbus DS (Copernicus).   ║
+  ║  Canyon e centro: DTM © Regione Puglia, SIT Puglia (IODL 2.0).         ║
   ║  Nessun modello né texture: low-poly, flatShading, tutto procedurale.  ║
   ║  Documento di progetto: docs/DESIGN.md (architettura: sezione 1b)      ║
   ╚══════════════════════════════════════════════════════════════════════╝
@@ -232,7 +233,7 @@
         </button>
       </div>
     </div>
-    <p class="attribution">Mappa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), via <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.<br>Quote del terreno: <span lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span></p>
+    <p class="attribution">Mappa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), via <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.<br>Quote del terreno: <span lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span>.<br>Canyon e centro storico: DTM © Regione Puglia, SIT Puglia, licenza <a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>.</p>
   </div>
 </section>
 
@@ -283,6 +284,7 @@
       <p>Un progetto di <a href="https://github.com/giuseppecassano5bit" target="_blank" rel="author noopener">Giuseppe Cassano</a>. Il codice è pubblico su <a href="https://github.com/giuseppecassano5bit/gravina-3d" target="_blank" rel="noopener">GitHub</a>.</p>
       <ul>
         <li>Dati cartografici © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, con licenza <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL 1.0</a>, tramite <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</li>
+        <li>Quote del terreno: Copernicus WorldDEM-30 © DLR e.V. e © Airbus Defence and Space (programma Copernicus dell’Unione europea e dell’ESA); canyon e centro storico dal DTM a 8 m © Regione Puglia, SIT Puglia (fogli 454132 e 454143), licenza <a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>.</li>
         <li>Grafica 3D con <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a> (licenza MIT). Caratteri Marcellus SC e Barlow (SIL Open Font License), da Google Fonts.</li>
         <li>Fiat, Panda, Audi, RS Q8, Ferrari, Monza SP2, John Deere e Bell Boeing V-22 Osprey sono marchi dei rispettivi proprietari. I mezzi del diorama sono interpretazioni stilizzate e non ufficiali, senza loghi.</li>
       </ul>
@@ -319,7 +321,7 @@
     <canvas id="minimap" width="352" height="352"></canvas>
   </button>
 
-  <p class="attribution attribution--hud">© OpenStreetMap contributors · Copernicus WorldDEM-30 © DLR, Airbus</p>
+  <p class="attribution attribution--hud">© OpenStreetMap contributors · Copernicus WorldDEM-30 © DLR, Airbus<span class="attribution__dtm"> · © Regione Puglia</span></p>
 
   <button class="pause-btn" id="btn-pause" type="button" aria-label="Metti in pausa" aria-keyshortcuts="P" title="Pausa (tasto P)">
     <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>
@@ -495,9 +497,9 @@
           <button class="map-tool" id="map-out" type="button" aria-label="Allontana la mappa">−</button>
         </div>
         <button class="map-home" id="map-home" type="button">Centro storico</button>
-        <p class="attribution attribution--overlay" aria-hidden="true">© OpenStreetMap contributors · Copernicus WorldDEM-30 © DLR, Airbus</p>
+        <p class="attribution attribution--overlay" aria-hidden="true">© OpenStreetMap contributors · Copernicus WorldDEM-30 © DLR, Airbus<span class="attribution__dtm"> · © Regione Puglia</span></p>
       </div>
-      <p class="attribution attribution--map">Mappa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), via <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>. Quote del terreno: <span lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span></p>
+      <p class="attribution attribution--map">Mappa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), via <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>. Quote del terreno: <span lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span>. Canyon e centro storico: DTM © Regione Puglia, SIT Puglia, licenza <a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>.</p>
       <div class="map-pick" id="map-pick">
         <span class="map-pick__name" id="map-pick-name">Nessun luogo selezionato</span>
         <button class="btn-go" id="map-go" type="button" disabled>Vai qui</button>
