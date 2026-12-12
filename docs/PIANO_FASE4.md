@@ -80,5 +80,9 @@ Il blocco 5 era in sola lettura (fatto, licenza confermata). Il promemoria della
   verdi; passi piccoli con scatti prima e dopo.
 - **Blocco 6 fatto** (12/12/2026, branch `fase4-6-dtm`, passi P0–P8): dettagli
   in `docs/DESIGN.md`, 3b. Scatti approvati dal committente il 12/12/2026. Prossimo: blocco 7 (istanze, `fase4-7-istanze`).
+- **Blocco 7 fatto** (12/12/2026, branch `fase4-7-istanze`, passi P0–P5, in attesa dell'ok del committente per la PR): istanze per
+  i balconi delle villette e per alberi e ulivi dei riquadri (`src/istanze.js`); gli altri gruppi restano fusi (guadagno sotto
+  2 MB) o erano già istanze. Scheda video −52 MB sul PC e −36 sul telefono, copie in memoria −13 / −12 MB, draw call al massimo
+  67 / 44, mondo identico (impronta: 1 pixel di 1/255). Dettagli in `docs/DESIGN.md`, sezione 8. Prossimo: blocco 8.
 - Prima del blocco 6 (11/12/2026): Decisione del committente (11/12/2026): le facciate vicine non si
   toccano ora; si prosegue coi blocchi 6, 7 e 8 (col 3 dentro) e solo dopo si valuta se limare altro o ritarare il budget.

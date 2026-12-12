@@ -1,3 +1,16 @@
+**Fase 4, blocco 7: istanze (12/12/2026, branch `fase4-7-istanze`)**: balconi delle villette (15 968) e alberi e ulivi dei riquadri
+sono `InstancedMesh` (`src/istanze.js`), accesi come prima (cella dei dettagli minori, livello del riquadro), ricopiati sulla scheda
+solo quando cambia l'elenco dei gruppi in vista. Scheda video −52 MB sul PC e −36 sul telefono, copie in memoria −13 / −12 MB, memoria
+JavaScript 82 / 82 MB, draw call al massimo 67 / 44; `simula`, `interazioni`, `pages` verdi, `difetti` come `main` (sotto 29,
+galleggia 12), `rasoio` senza errori; impronta: 1 pixel di 1/255. Prova nuova `tools/test/istanze.mjs`. Resta:
+- viste ancora sopra il tetto dei triangoli (PC centro 423k, alta 491k, mongolfiera 446k; telefono centro 352k, alta 329k): il blocco 7
+  non le cambia, pesano facciate rilevate, `Villette.building`, terreno e case del centro storico (decisione del committente su cosa
+  limare, dopo il blocco 8);
+- da provare su un telefono vero: memoria della scheda (circa 170 MB di geometrie) e colori degli alberi (lo shader usa interi a 32 bit,
+  obbligatori in WebGL 2);
+- restano fusi, perché non conviene istanziarli: fusti dei lampioni, arredo e alberi di `VIE_ARREDO`/`VIE_ALBERI`, alberi delle piazze,
+  balconi dei prospetti, giardini delle villette.
+
 **Fase 4, blocco 6: DTM nel diorama (12/12/2026, branch `fase4-6-dtm`, impostazione ibrida)**: `quota0` 352, terreno dal DTM dentro i
 fogli con raccordo a Copernicus, fondo, pareti e gradoni del canyon dal DTM (`GEO.canyon`), Botromagno dal DTM, ponte a 340 m,
 attribuzione IODL 2.0 visibile. Prove verdi: `simula`, `interazioni`, `pages`, `rasoio` 0; `difetti` sotto 29 / galleggia 12 (`main`

@@ -1,28 +1,20 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-7-istanze` (da `main` dopo la PR #54
-del blocco 6). Rispondi sempre in italiano. Leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (riga del blocco 7),
-docs/DESIGN.md sezione 8 e le prime righe di docs/DA_FARE.md.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-7-istanze`. Rispondi sempre in
+italiano. Leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (righe dei blocchi 7 e 8), docs/DESIGN.md sezione 8 (paragrafo
+«Istanze») e le prime righe di docs/DA_FARE.md.
 
-**Blocco 7: istanze (`InstancedMesh`), analisi fatta il 12/12/2026, piano in attesa dell'ok del committente.** Base misurata su
-`main`: `tools/test/shots/fonti-main-b7.json` (fonti per vista e scena) e `prestazioni-main-b6.json`. Esito dell'analisi:
-- già istanziati (blocchi N1 e 4.11): balconi e vasi del centro storico (`Balconi`: 7 581 lastre, 4 859 ringhiere, 7 344 vasi,
-  3 draw call) e lanterne (339, 4 draw call): nulla da fare;
-- da lasciare fusi (guadagno sotto 2 MB e 1–4 draw call in più): fusti dei lampioni (79 pezzi, circa 5k triangoli), arredo e alberi
-  di `VIE_ARREDO`/`VIE_ALBERI` (`Details.vieDalVero`, 19k triangoli, al massimo 14k per vista), alberi delle piazze (`Details.tree`,
-  3k), balconi dei prospetti (tutti diversi), giardini delle villette (forme irregolari);
-- da istanziare: **balconi delle villette** (`Villette._balconies`, 15 968 balconi, 255k triangoli, circa 28 MB sulla scheda) e
-  **alberi e ulivi dei riquadri** (`Tiles._trees` + `_olives`, 358k triangoli sul PC, 202k sul telefono, 40 / 22 MB);
-- guadagno atteso: scheda video circa −65 MB sul PC e −49 sul telefono; memoria JavaScript circa +5 MB; draw call +4 (PC al
-  massimo 67/90, telefono 45/70); triangoli per vista quasi invariati: il blocco 7 **non** porta sotto il tetto «centro», «alta»
-  e «mongolfiera» (lì pesano `Details.prospetti`, `Villette.building`, terreno, `Buildings.prism`).
-Piano proposto (un commit per passo): P0 base (`impronta`, `prestazioni`, `memoria`, scatti) e prova `istanze.mjs`; P1 modulo
-`src/istanze.js` (istanze ordinate per cella da 60 m, compattazione come `Balconi`, frustum per cella più quadrato delle ombre,
-materiale dei riquadri con l'instancing) senza spostare nulla; P2 balconi delle villette; P3 alberi dei riquadri (vicino/lontano
-dal riquadro, colore per faccia con lo stesso `hash2` nello shader); P4 ulivi; P5 prove complete e documenti.
-Prove: `simula`, `interazioni`, `pages`, `difetti`, `rasoio`, `node prestazioni.mjs dopo`, `node memoria.mjs dopo`.
+**Blocco 7 (istanze) fatto il 12/12/2026, passi P0–P5 committati, NON ancora pushato.** Balconi delle villette, alberi e ulivi dei
+riquadri sono `InstancedMesh` (`src/istanze.js`); gli altri gruppi restano fusi. Scheda video −52 MB sul PC e −36 sul telefono, copie
+in memoria −13 / −12 MB, draw call al massimo 67 / 44, impronta con 1 pixel di 1/255; `simula`, `interazioni`, `pages` verdi,
+`difetti` e `rasoio` come `main`. Misure in `tools/test/shots/`: `prestazioni-main-b6` → `prestazioni-dopo-b7`, `memoria-prima-b7` →
+`memoria-dopo-b7`, `istanze-prima` → `istanze-dopo`, scatti in `shots/istanze/` (`diff-*.png`, `foglio-prima-dopo.jpg`, rumore delle
+viste di guida in `prima2-*`).
+1. Se il committente ha approvato: `git push -u origin fase4-7-istanze` e PR verso `main` (`gh pr create`), poi unione solo col suo
+   ok; dopo l'unione riallinea `main`, cancella il branch (locale e, col suo ok, remoto) e controlla GitHub Pages.
+2. Poi il **blocco 8** (predisposizione all'espansione, `fase4-8-espansione` da `main`, col blocco 3 dentro): prima di toccare `src/`
+   proponi un piano a passi piccoli e aspetta l'ok.
 
-Il branch remoto `fase4-6-dtm` è ancora su GitHub: si cancella solo con l'ok del committente. Niente push automatici, non toccare
-i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit piccoli in italiano. A ogni stop
-dammi tu il prompt per la nuova chat (aggiorna questo file).
+Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit
+piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
 
 ---
 

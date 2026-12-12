@@ -1043,6 +1043,50 @@ Blender **da script** (il committente non usa Blender a mano). Il blocco ha fatt
    (Mac M4): 60 fps ovunque, una draw call in più nelle viste dove la fontana è inquadrata (era fusa nel riquadro), triangoli
    ±600 a seconda della vista; peso del sito +5 KB, più il decoder Draco dal CDN (in cache del browser).
 
+
+**Istanze (fase 4, blocco 7, 12/12/2026, branch `fase4-7-istanze`).** Analisi sui numeri di `fonti.mjs` (`fonti-main-b7`): un
+triangolo fuso nei riquadri o nelle celle pesa 111 byte sulla scheda (posizione 36, colore 18, normale 9, `aInfo` 48), e dopo il
+blocco 4 quasi nulla in memoria JavaScript. Erano già istanze balconi e vasi del centro storico (`Balconi`) e lanterne; restano
+fusi, perché valgono meno di 2 MB e costerebbero 1–4 draw call, fusti dei lampioni (79 pezzi, 5k triangoli), arredo e alberi di
+`VIE_ARREDO`/`VIE_ALBERI` (19k), alberi delle piazze (3k), balconi dei prospetti e giardini delle villette (forme tutte diverse).
+Diventano istanze (`src/istanze.js`) i **balconi delle villette** (15 968, 255k triangoli nelle celle) e **alberi e ulivi dei
+riquadri** (358k triangoli sul PC, 202k sul telefono).
+- **Come**: un `Insieme` per gruppo di pezzi (balconi: una forma; alberi: tronco, chioma, cono), istanze in gruppi da cella di
+  60 m. Chi le crea dice a ogni fotogramma il livello del gruppo: i balconi come i dettagli minori della loro cella
+  (`CONFIG.celle.minori`, stessa scatola e isteresi), gli alberi come il loro riquadro (pieno: tutti; lontano: le chiome che
+  c'erano nella versione lontana). Si tengono i gruppi accesi nell'inquadratura (sfera del gruppo contro il tronco di vista) più
+  quelli fuori vista che fanno ombra nel quadrato delle ombre: questi ultimi solo nel passaggio delle ombre (`onBeforeShadow`
+  allarga `count`), e il materiale di profondità toglie le istanze dei gruppi che non farebbero ombra (`aOmbra`: riquadri
+  lontani, sul telefono fuori dal centro storico). Matrici e colori si ricopiano e si rimandano alla scheda **solo quando
+  cambia l'elenco dei gruppi o il loro livello**, e solo per la parte usata (`addUpdateRange`).
+- **Lo stesso materiale dei riquadri**: con `USE_INSTANCING` (solo le `InstancedMesh`; riquadri e celle compilano lo shader di
+  prima) il colore viene dall'istanza, con la variazione per faccia di `Tiles.put` calcolata con lo stesso `hash2` in interi
+  senza segno a 32 bit nel vertex shader (highp obbligatorio in GLSL ES 3.00: niente errori di precisione sui telefoni) e la
+  quantizzazione a 16 bit dei colori dei riquadri; le ringhiere misurano in metri lungo l'asse dell'istanza. Attributi
+  impacchettati in `aForma` e `aColoreB`: 12 dei 16 attributi disponibili (con uno per voce erano 17 e il programma non si
+  collegava).
+- **Mondo identico**: `impronta` (che ora aggiorna le istanze per le sue inquadrature) cambia solo nelle voci di struttura
+  (vertici −1,84 milioni, 18 mesh in meno) e in **1 pixel di 1/255** nella panoramica. `istanze.mjs confronta prima dopo`: camera
+  libera 0–29 pixel (villette-basso 261: bordi delle sbarre delle ringhiere, al più 44/765); viste di guida villette 5,8 %,
+  meninni 1,3 %, mongolfiera 0,25 %, quando due esecuzioni dello stesso `main` differiscono già di 3,4 %, 3,8 % e 0,11 %.
+- **Numeri** (`prestazioni-main-b6` → `prestazioni-dopo-b7`, `memoria-prima-b7` → `memoria-dopo-b7`):
+
+| Voce | PC prima → dopo | Telefono prima → dopo |
+|---|---|---|
+| Geometrie sulla scheda (riquadri e celle) | 230,6 → 178,8 MB | 207,5 → 171,1 MB |
+| Copie dei riquadri non ancora inviati | 22,2 → 9,0 MB | 27,7 → 15,5 MB |
+| Istanze sulla scheda (tutte, anche bosco e `Balconi`) | 1,74 → 2,13 MB | 0,91 → 1,30 MB |
+| Memoria JavaScript dopo la pulizia (`prestazioni`) | 88 → 82 MB | 86 → 82 MB |
+| A città completa, senza pulizia | 217 → 184 MB | 211 → 107 MB |
+| Draw call, massimo fra le viste | 63 → 67 (tetto 90) | 41 → 44 (tetto 70) |
+| Triangoli: centro / alta / mongolfiera | 420 / 482 / 455k → 423 / 491 / 446k | 354 / 332 / 201k → 352 / 329 / 201k |
+| Triangoli: villette / salsa / bosco a piedi | 123 / 158 / 84k → 92 / 138 / 72k | 99 / 218 / 46k → 87 / 205 / 42k |
+
+  60 fps ovunque; «pronto» 2,90 → 3,24 s sul PC (lo stesso codice di `main` dava 2,90 e 3,27 in due misure) e 2,80 → 2,86 sul
+  telefono. Le viste sopra il tetto dei triangoli restano sopra: lì pesano facciate rilevate, `Villette.building`, terreno e
+  case del centro storico, non i pezzi istanziati. Dove gli alberi pesavano, i triangoli calano perché lo scarto è per cella da
+  60 m invece che per riquadro da 240 m (in «meninni» e «salsa» sul telefono nessun albero era davvero inquadrato).
+
 ## 9. Stato e prossimi passi
 
 | Fase | Contenuto | Stato |
