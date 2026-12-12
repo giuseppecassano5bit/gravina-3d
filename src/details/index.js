@@ -189,7 +189,8 @@ const Details = {
       if (!front) return;
       const f = this.frame(front);
       const big = Math.abs(Plane.signedArea(outer)) > 250;
-      if (purgatorio) this.purgatorio(f);
+      // landmark-3: la facciata del Purgatorio in un raccoglitore suo, che va nel gruppo del landmark (Buildings.build)
+      if (purgatorio) this.purgatorio(this.frame(front, (this.tbPurgatorio = new TriBuilder())));
       else this.churchPortal(f, big, !sanFrancesco);
       if (sanFrancesco) this.sanFrancescoFront(f, front.len);
       this.keepOut.push({ M: f.M, n: f.n, half: purgatorio ? 3.4 : big ? 2.6 : 2.2, top: f.ground + (purgatorio ? 9.6 : big ? 10.5 : 8.5) });
@@ -248,8 +249,19 @@ const Details = {
     this.placeLanterns(landmarks.filter((l) => l.card !== false));
     Buildings.clearWindows(this.keepOut);
 
-    const mesh = new THREE.Mesh(this.tb.build(), vertexColorMaterial({ roughness: 0.85, materia: true }));
+    const materiale = vertexColorMaterial({ roughness: 0.85, materia: true });
+    const mesh = new THREE.Mesh(this.tb.build(), materiale);
     mesh.castShadow = mesh.receiveShadow = true;
+    const purg = this.procedurali.find((p) => p.id === 'purgatorio');
+    if (purg && this.tbPurgatorio) {      // landmark-3: facciata nel gruppo del Purgatorio, che segue il riquadro come il volume
+      const facciata = new THREE.Mesh(this.tbPurgatorio.build(), materiale);
+      facciata.name = 'purgatorio-facciata';
+      facciata.receiveShadow = true;
+      facciata.castShadow = purg.mesh.children[0].castShadow;
+      purg.mesh.add(facciata);
+      purg.triangoli += this.tbPurgatorio.pos.length / 9;
+    }
+    this.tbPurgatorio = null;
     const group = new THREE.Group();
     group.name = 'dettagli';
     group.add(mesh, ...this.lanternMeshes(), ...this.procedurali.filter((p) => !p.mesh.parent).map((p) => p.mesh));

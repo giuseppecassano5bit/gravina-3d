@@ -277,7 +277,21 @@ const Buildings = {
       }
 
       if (name === 'Santa Maria del Suffragio') {   // lavoro-mappa: il Purgatorio con navata, transetto e cupola (Earth 3D)
-        tops.set(name, { top: this.purgatorioVolume(tb, outer, base, gMax, stone, index), at: [ce, cn] });
+        // landmark-3: come la Cattedrale, un gruppo suo che segue il riquadro (prima il volume era nelle parti comuni, uguale a
+        // tutti i livelli): qui il volume col materiale dei riquadri, Details.build ci aggiunge la facciata col materiale dei
+        // dettagli; il .glb sostituisce tutti e due. Riferimento del modello: assi del mondo con l'origine nel baricentro.
+        const tbP = new TileBuilder(2048);
+        tops.set(name, { top: this.purgatorioVolume(tbP, outer, base, gMax, stone, index), at: [ce, cn] });
+        const volume = new THREE.Mesh(tbP.build(), Tiles.material);
+        volume.name = 'purgatorio-volume';
+        volume.receiveShadow = true;
+        const gruppo = new THREE.Group();
+        gruppo.name = 'purgatorio';
+        gruppo.add(volume);
+        Tiles.segui(ce, cn, gruppo);
+        Tiles.group.add(gruppo);
+        Landmark.esterni.push({ id: 'purgatorio', mesh: gruppo, triangoli: tbP.n, matrice: new THREE.Matrix4().makeTranslation(ce, 0, -cn),
+          montato: (radice) => Tiles.segui(ce, cn, radice, gruppo) });
         return;
       }
 
