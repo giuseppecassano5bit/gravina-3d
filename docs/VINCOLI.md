@@ -214,6 +214,9 @@
 - Attribuzione delle quote Copernicus sempre visibile, con il testo esatto dell'art. 6(b)
   della licenza WorldDEM-30 (`GEO.meta.quote`): schermata iniziale, mappa della pausa e, in
   breve, sotto la minimappa.
+- Attribuzione del DTM della Regione Puglia (licenza IODL 2.0, blocco 6; `GEO.meta.dtm`): fonte, titolare e licenza nella
+  schermata iniziale, nella mappa della pausa e nei crediti; in breve «© Regione Puglia» sotto la minimappa (tolta solo
+  sui telefoni in verticale, dove la riga andrebbe a capo). Mai suggerire un avallo della Regione.
 - Budget (piano della fase 3.4, sezione 3): per fotogramma al massimo 400 000 triangoli su PC e
   250 000 sul telefono, 90 e 70 draw call. Si misura con `node prestazioni.mjs`. I riquadri hanno
   due livelli di dettaglio nella stessa mesh (sezione 6e, `Tiles.updateLod`): quello che si

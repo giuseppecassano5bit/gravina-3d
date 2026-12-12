@@ -22,6 +22,8 @@ const Scenery = {
     const picks = [], sette = [];
     const r = rng(314);
     for (const s of spots) {
+      // blocco 6: niente bocche sopra le vie e i sentieri (col profilo del DTM una parete scende fino al Sentiero degli scavi)
+      if (Terrain.conformer && Terrain.conformer.clearance(s.e, s.n) < 2.5) continue;
       if (!s.sette) { if (r() < 0.12 && picks.length < 220) picks.push(s); continue; }
       // Sette Camere: una fila fitta di grotte sulla parete di fronte (foto su Wikimedia Commons)
       if (sette.length < 36 && !sette.some((q) => Math.hypot(q.e - s.e, q.n - s.n, q.y - s.y) < 3.6)) sette.push(s);

@@ -1,3 +1,16 @@
+**Fase 4, blocco 6: DTM nel diorama (12/12/2026, branch `fase4-6-dtm`, impostazione ibrida)**: `quota0` 352, terreno dal DTM dentro i
+fogli con raccordo a Copernicus, fondo, pareti e gradoni del canyon dal DTM (`GEO.canyon`), Botromagno dal DTM, ponte a 340 m,
+attribuzione IODL 2.0 visibile. Prove verdi: `simula`, `interazioni`, `pages`, `rasoio` 0; `difetti` sotto 29 / galleggia 12 (`main`
+31 / 14); vie del centro oltre il 18 %: 2 (`main` 3); prestazioni come `main` (±3 %). Dettagli in `docs/DESIGN.md`, 3b. Resta:
+- scatti prima/dopo approvati dal committente il 12/12/2026 (`tools/test/shots/dtm6/foglio-prima-dopo.jpg`);
+- la scheda del Ponte Acquedotto resta «37 m d'altezza» (decisione del committente, 12/12/2026): è il dato vero del monumento; i
+  32 m del diorama sono l'approssimazione del DTM a 8 m sul fondo stretto;
+- ritocco estetico eventuale, non urgente (il committente le accetta così, 12/12/2026): le pareti dei cigli tagliati in verticale
+  sono lisce e chiare, viste `fondovico-pendio` e `gravina-da-nord` di `tools/test/dtm6.mjs`; si potrebbero dare gradoni o colore;
+- viste già sopra il tetto di triangoli anche su `main` (PC: alta 497k, mongolfiera 458k, centro 424k; telefono: centro 352k, alta 331k):
+  da riprendere col blocco 7 (istanze);
+- il raccordo nord vale fino ai fogli nord del DTM (blocco 8).
+
 **Fase 4, blocco 5: analisi del DTM Puglia (11/12/2026, branch `fase4-5-dtm-analisi`)**: sola lettura, nessun cambio al diorama. Licenza
 IODL 2.0 verificata (EPSG:32633). `tools/dtm_puglia.py tutto` (con `tools/test/terreno-diorama.mjs`) scrive `tools/test/shots/rapporto-dtm.md`
 e le immagini `dtm-*.png`. Risultati in `docs/DESIGN.md`, 3b. Resta, per il **blocco 6** (`fase4-6-dtm`, impostazione ibrida scelta dal committente):

@@ -82,19 +82,25 @@ const metodiCattedrale = {
           sEnd = s;
           if (D.floor(e, n)) break;
         }
-        const sBal = sEnd + 2.2;
+        // blocco 6: il balconcino non va sul vicolo del belvedere (v1329): col terreno del DTM il sagrato è più alto e il suo
+        // parapetto, prima nascosto sotto il piano stradale, sbucava sulla carreggiata; si accorcia finché i due angoli sono liberi
+        const lontano = (e, n) => Terrain.conformer.clearance(e, n) > 0.5;
+        let sBal = sEnd + 2.2;
+        const libero = (s) => [wid, wid / 2, 0.3].every((k) => lontano(P[0] + t[0] * s + ow[0] * k, P[1] + t[1] * s + ow[1] * k));
+        while (sBal > sEnd + 0.4 && !libero(sBal)) sBal -= 0.2;
         for (let s = 0.4; s < sBal; s += 2) {
           const s1 = Math.min(sBal, s + 2), sm = (s + s1) / 2, e = P[0] + t[0] * sm + ow[0] * wid / 2, n = P[1] + t[1] * sm + ow[1] * wid / 2;
           const over = sm > sEnd;
           if (!over && !this.free(e, n, 0.3) && !Buildings.occupied(e - ow[0] * wid / 2, n - ow[1] * wid / 2)) continue;
+          if (!lontano(e + ow[0] * wid / 2, n + ow[1] * wid / 2) || !lontano(e - ow[0] * wid / 2, n - ow[1] * wid / 2)) continue;   // blocco 6
           const g = Terrain.heightAt(e, n);
           this.near([e, n]).box(e, n, over ? top - 0.45 : Math.min(g, y0) - 0.3, s1 - s + 0.03, over ? 0.45 : top - Math.min(g, y0) + 0.3, wid, t, conci);
           // parapetto sul lato esterno (con il varco dei gradini davanti al portale centrale), e in testa al balconcino
           const portal = Math.abs(sm - L / 2) < 2.2;
           const pe = e + ow[0] * (wid / 2 - 0.2), pn = n + ow[1] * (wid / 2 - 0.2);
-          if (!portal) this.near([e, n]).box(pe, pn, top, s1 - s + 0.03, 1.0, 0.35, t, cornice);
+          if (!portal && lontano(pe, pn)) this.near([e, n]).box(pe, pn, top, s1 - s + 0.03, 1.0, 0.35, t, cornice);
           else this.near([e, n]).box(e + ow[0] * (wid / 2 + 0.6), n + ow[1] * (wid / 2 + 0.6), y0 - 0.3, s1 - s, 0.75, 1.2, t, conci);   // gradini
-          if (over) this.near([e, n]).box(e - ow[0] * (wid / 2 - 0.2), n - ow[1] * (wid / 2 - 0.2), top, s1 - s + 0.03, 1.0, 0.35, t, cornice);
+          if (over && lontano(e - ow[0] * (wid / 2 - 0.2), n - ow[1] * (wid / 2 - 0.2))) this.near([e, n]).box(e - ow[0] * (wid / 2 - 0.2), n - ow[1] * (wid / 2 - 0.2), top, s1 - s + 0.03, 1.0, 0.35, t, cornice);
         }
         // testata del balconcino, mensole e pilastro di conci fino in fondo al dirupo
         const be = P[0] + t[0] * sBal + ow[0] * wid / 2, bn = P[1] + t[1] * sBal + ow[1] * wid / 2;

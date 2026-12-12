@@ -388,7 +388,7 @@ Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande�
   Di fronte al Fondovito, sulla parete di Botromagno, le **Sette Camere** (OSM n6365472958): fino a
   36 bocche fitte entro 40 m, come nella foto del complesso (blocco D).
 
-### 3b. Il DTM della Regione Puglia (fase 4, blocco 5: analisi; bozza per il blocco 6)
+### 3b. Il DTM della Regione Puglia (fase 4, blocco 5: analisi; blocco 6: nel diorama)
 
 * **Fonte e licenza**: DTM della Regione Puglia, griglia ASCII a 8 m (fogli 454132 e 454143, voli 2006–2007, edizione 2008), solo
   terreno. UTM 33N WGS84 (EPSG:32633, dalla scheda dei metadati), licenza IODL 2.0, attribuzione nel README. Gli `.asc` non stanno
@@ -415,6 +415,23 @@ Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande�
   smusserebbe pareti e muri di contenimento). Oltre il bordo nord del DTM (nord +920) un raccordo morbido verso Copernicus, fino a
   quando i fogli nord entreranno col blocco 8. Da preservare: vie entro il 18 %, appoggi del ponte, grotte rupestri, muraglioni
   (`simula`, `difetti`, `rasoio` verdi), a passi piccoli con scatti prima e dopo.
+* **Come è fatto (blocco 6, 12/12/2026, branch `fase4-6-dtm`)**:
+  - `genera_dati.py` legge i due zip dai Download (`load_dtm`, con `tools/dtm_puglia.py` e `pyproj`); senza zip la pipeline torna da
+    sola a Copernicus e a `quota0` 358. Con il DTM `quota0` = 352 (`ALT0_DTM`) e `GEO.meta.dtm` porta l'attribuzione.
+  - `GEO.dem` (30 m) dentro i fogli è il DTM; il **raccordo** (`dtm_raccordo`) toglie a Copernicus lo scarto mediano misurato nei
+    150 m dentro il bordo (nord −0,1 m, sud −0,7) e sfuma su circa 40 m: niente gradini al bordo nord +920.
+  - `GEO.centro` (guida dei rioni) dal DTM senza percentile; `riverY` dal letto del DTM (da 315,8 m a nord a 298 a sud; 307,9 sotto
+    il ponte); `Ravine.locate` dà il fondo vero nel punto (`fy`), `CONFIG.terrain.floorY` (−46) resta solo per gli strati del tufo.
+  - `GEO.canyon`: il DTM a 8 m dentro il riquadro disegnato a mano (103 × 123 celle, 0,1 m, circa 7 KB compressi). In
+    `Terrain.sampleProc0` la falesia e i gradoni (lato città) e la parete a tre salti (Botromagno) seguono la quota del DTM normalizzata
+    fra fondo e ciglio (`Canyon.u`), al posto della distanza dal torrente; i gradini disegnati restano. L'altopiano di Botromagno è il
+    DTM, preso 10 m oltre il ciglio fin sul ciglio (`westTop`): così il ciglio resta un taglio verticale invece del pendio smussato a 8 m.
+  - Ponte Acquedotto: impalcato a −12 (340 m s.l.m.; DTM 338,3 e 339,7 alle testate, Earth 341); Via giudice Montea scende dal
+    Belvedere (−1) alla testata est; la rampa a piedi ovest sale da −12 a −7 al 12 %. Altezza sul torrente 32 m (la scheda dice 37 m,
+    con fonte: non toccata).
+  - Ritocchi per tenere i vincoli: tetto di volo del V-22 386 (stessa quota vera), due case con gronda assoluta in `dati/edifici.json`,
+    balconcino e parapetti del sagrato della Cattedrale solo lontano dalla via, base delle case al punto più basso dei lati, grotte mai
+    sopra vie e sentieri, conci delle rovine di Botromagno a 0,6 m dal sentiero.
 
 ---
 

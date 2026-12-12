@@ -129,8 +129,9 @@ class OspreyFlight {
       } else {
         this.grounded = false;
       }
-      if (this.position.y > 380) {
-        this.position.y = 380;
+      // tetto di volo: 738 m s.l.m. (era 380 con quota0 358; blocco 6, quota0 352: stessa quota vera)
+      if (this.position.y > 386) {
+        this.position.y = 386;
         this.vy = Math.min(0, this.vy);
       }
     }

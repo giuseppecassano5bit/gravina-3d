@@ -177,14 +177,17 @@ const Ravine = (() => {
     side(e, n) { const q = river.query(e, n); return { d: q.d, side: q.cross < 0 ? 1 : -1, e: q.e, n: q.n }; },
     /**
      * Posizione rispetto al ciglio: `s` > 0 oltre il ciglio (altopiano),
-     * altrimenti `t` in [0, 1] dal torrente (0) al ciglio (1).
+     * altrimenti `t` in [0, 1] dal torrente (0) al ciglio (1). `fy`: quota del letto nel punto del torrente più vicino
+     * (blocco 6: il fondo del canyon disegnato segue il letto vero del DTM, non più una quota fissa).
      */
     locate(e, n) {
       const q = river.query(e, n);
+      const k = Math.min(Math.floor(q.i), bedY.length - 2), fy = lerp(bedY[k], bedY[k + 1], q.i - k);
       const dR = q.d, side = q.cross < 0 ? 1 : -1;
       const rim = side > 0 ? eastRim.query(e, n) : westRim.query(e, n);
       const beyond = side > 0 ? rim.cross < 0 : rim.cross > 0;
-      return beyond ? { side, s: rim.d, t: 1, dR } : { side, s: -rim.d, t: dR / (dR + rim.d || 1), dR };
+      const o = { side, dR, fy, re: rim.e, rn: rim.n, qe: q.e, qn: q.n };   // blocco 6: punti del ciglio e del torrente
+      return beyond ? { ...o, s: rim.d, t: 1 } : { ...o, s: -rim.d, t: dR / (dR + rim.d || 1) };
     },
   };
 })();
@@ -357,6 +360,7 @@ const Relief = {
 const Guida = {
   ok: false,
   init() {
+    Canyon.init();
     const C = GEO.centro;
     if (!C) return;
     const r = CODEC.reader(C.dati), h = new Float32Array(C.nx * C.ny);
@@ -386,14 +390,48 @@ const Guida = {
     // dal Belvedere Sulla Gravina (n = 150) fino alla testata est del Ponte Acquedotto (n = 287) è una discesa continua e netta,
     // senza il vecchio buco a n = 150 (wMontea partiva tardi a 130..160 creando una salita artificiale verso nord).
     if (n > 124 && (e === null || e > -10)) {
-      const wMontea = smoothstep(124, 146, n);
+      const wMontea = smoothstep(124, 146, n) * (1 - smoothstep(300, 345, n));   // blocco 6: oltre il ponte torna la guida del DTM
       const t = clamp((n - 150) / (287 - 150), 0, 1);
-      // discesa più decisa nel primo tratto (150 -> 225, da +1.8 a -3.6 m), poi dolce fino alla testata est del ponte (-4.6 m)
-      const rMontea = lerp(1.8, -4.6, Math.pow(t, 0.72));
+      // discesa più decisa nel primo tratto, poi dolce fino alla testata est del ponte. Blocco 6: con quota0 352 le quote di
+      // Earth (351 al Belvedere, 341 al ponte) danno da −1 a −11 m, il DTM −13,7 alla testata est: l'impalcato sta a −12
+      // (SpondaOvest.DECK), il belvedere a −1
+      const rMontea = lerp(-1, SpondaOvest.DECK, Math.pow(t, 0.72));
       R = lerp(R, rMontea, wMontea);
       W = lerp(W, 95, wMontea);
     }
     return pendioFondovico(n, s, this.at(e, n) + (R - Tr) * (1 - smoothstep(0, W, Math.max(0, s))), e);
+  },
+};
+
+/**
+ * IL CANYON DAL DTM (fase 4, blocco 6, passo 4; `GEO.canyon`): il DTM della Regione Puglia a 8 m sul terreno disegnato a
+ * mano. Tra il fondo (il letto del torrente) e il ciglio la forma delle pareti e dei gradoni segue la quota vera: si usa la
+ * quota del DTM normalizzata fra fondo e ciglio al posto della distanza dal torrente. I cigli restano linee di taglio
+ * verticale disegnate a mano (sopra l'altopiano della guida, sotto subito il profilo del DTM, che a 8 m smussa il salto),
+ * e i gradini dei gradoni e della falesia restano quelli disegnati.
+ */
+const Canyon = {
+  ok: false,
+  init() {
+    const C = GEO.canyon;
+    if (!C) return;
+    const r = CODEC.reader(C.dati), h = new Float32Array(C.nx * C.ny);
+    for (let j = 0; j < C.ny; j++) {
+      let v = 0;
+      for (let i = 0; i < C.nx; i++) { v += r.int(); h[j * C.nx + i] = v * C.q; }
+    }
+    Object.assign(this, { ok: true, h, e0: C.e0, n0: C.n0, step: C.passo, nx: C.nx, ny: C.ny });
+  },
+  /** Quota del DTM nel punto (m, rispetto a quota0). */
+  at(e, n) {
+    const x = clamp((e - this.e0) / this.step, 0, this.nx - 1.001), y = clamp((n - this.n0) / this.step, 0, this.ny - 1.001);
+    const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * this.nx + i, h = this.h;
+    return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + this.nx], h[k + this.nx + 1], fx), fy);
+  },
+  /** Posizione 0–1 fra il fondo `F` e il ciglio `R` secondo il DTM, oppure `t` di riserva (senza DTM o ciglio sotto il fondo). */
+  u(e, n, F, R, t) {
+    if (!this.ok || R - F < 4) return t;
+    return clamp((this.at(e, n) - F) / (R - F), 0, 1);
   },
 };
 
@@ -632,7 +670,7 @@ const DirupoCattedrale = {
     if (w <= 0.001) return null;
     const base = -21.5 - smoothstep(42, 66, n) * 9.5 + smoothstep(74, 110, n) * 5.5;
     const westSlope = Math.max(0, -56 - e) * 0.45;
-    const target = Math.max(CONFIG.terrain.floorY + 1, base - westSlope);
+    const target = Math.max(Ravine.locate(e, n).fy + 1, base - westSlope);
     return { y: target, w };
   },
   /** Corregge un campione del terreno disegnato a mano (lato città). */
@@ -664,7 +702,9 @@ const DirupoCattedrale = {
  * muretti e torre li costruisce World.buildBridge.
  */
 const SpondaOvest = {
-  END: [-74.6, 306.7], DECK: -4.6, TOP: -0.2,
+  // blocco 6: impalcato a −12 (DTM −13,7 / −12,3 alle testate, Earth −11); in cima alla tagliata −7 (DTM −8,4 al tornante):
+  // la rampa a piedi sale del 12 % come prima; il pianoro, più alto, resta quello del DTM (TOP alza solo i punti più bassi)
+  END: [-74.6, 306.7], DECK: -12, TOP: -7,
   /** Il pianoro (contorno indicativo dalla foto, attorno al tracciato OSM). */
   PLAT: [[-69, 314], [-66, 352], [-100, 364], [-116, 332], [-110, 296], [-98, 291], [-88, 296], [-86, 299]],
   /** Lo slargo lastricato alla quota del ponte, oltre la testata. */
@@ -929,8 +969,7 @@ const Terrain = {
 
   /** Il canyon e i rioni disegnati a mano (fasi 2–3). */
   sampleProc0(e, n) {
-    const F = CONFIG.terrain.floorY;
-    const L = Ravine.locate(e, n);
+    const L = Ravine.locate(e, n), F = L.fy;
     if (L.side > 0) {
       if (L.t >= 1 || (n > 130 && n < 305 && L.s > -4.5)) return { y: Guida.plateau(e, n, Math.max(0, L.s)), zone: ZONE.BANK, rough: 0.3, side: 1 };
       if (L.dR < 7) return { y: F, zone: ZONE.FLOOR, rough: 0.5, side: 1 };
@@ -939,25 +978,43 @@ const Terrain = {
       // scende con lui, e la falesia si accorcia: i salti dei gradoni restano quelli di prima.
       const rim0 = -rioneDrop(n, 0).drop, rim = Guida.plateau(e, n, 0);
       const top = Math.max(F + 6, Math.min(F + 18, rim0 - 6) - Math.max(0, rim0 - rim));
-      if (L.t < 0.32) {                                    // falesia sul torrente
-        const u = (L.t - 0.07) / 0.25;
+      // blocco 6: la posizione fra fondo e ciglio la dà il DTM (U, 0–1); senza DTM la distanza dal torrente come prima
+      const U = Canyon.u(e, n, F, rim, null), uT = U === null ? 0.32 : (top - F) / (rim - F);
+      const tt = U ?? L.t, u0 = U === null ? 0.07 : 0;
+      if (tt < uT) {                                       // falesia sul torrente
+        const u = (tt - u0) / (uT - u0);
         return { y: F + (top - F) * terrace(u, 2), zone: ZONE.WALL, rough: 1.3, side: 1 };
       }
-      const u = (L.t - 0.32) / 0.68;                       // gradoni dei rioni, fino alla quota del ciglio
+      const u = (tt - uT) / (1 - uT);                      // gradoni dei rioni, fino alla quota del ciglio
       return { y: top + (rim - top) * terrace(u, 5), zone: ZONE.SLOPE, rough: 0.55, side: 1 };
     }
+    // Sponda di Botromagno. Blocco 6 (passi 4 e 5): con il DTM l'altopiano è la quota vera, prolungata piatta per 10 m oltre
+    // il ciglio (il DTM a 8 m vicino al ciglio prende dentro il canyon: così il ciglio resta un taglio verticale); la parete
+    // sale a tre salti fino a 5 m sotto il ciglio, poi il ripiano. Senza DTM il profilo disegnato di prima.
+    const W = Canyon.ok ? this.westTop(e, n, L) : null;
     if (L.t >= 1) {                                        // altopiano verso Botromagno
       const hill = 14 * Math.exp(-((e + 380) ** 2 + (n + 200) ** 2) / 200 ** 2);
-      const y0 = -3 + 10 * smoothstep(0, 280, L.s) + hill, y1 = SpondaOvest.ground(e, n, y0);   // blocco 4.6
+      const y0 = W ?? -3 + 10 * smoothstep(0, 280, L.s) + hill, y1 = SpondaOvest.ground(e, n, y0);   // blocco 4.6
       return { y: y1, zone: ZONE.BANK, rough: y1 !== y0 ? 0.12 : 0.45, side: -1 };
     }
     if (L.dR < 7) return { y: F, zone: ZONE.FLOOR, rough: 0.5, side: -1 };
-    if (L.t < 0.8) {                                       // parete ripida a tre salti
-      const u = (L.t - 0.1) / 0.7;
-      return { y: F + (F * -1 - 8) * terrace(u, 3), zone: ZONE.WALL, rough: 1.4, side: -1 };
+    if (n > 295 && n < 320 && L.s > -11) { const y1 = SpondaOvest.ground(e, n, SpondaOvest.DECK); return { y: y1, zone: ZONE.SLOPE, rough: 0.12, side: -1 }; } // testata ovest Ponte Acquedotto
+    const R = W ?? -3, Uw = Canyon.u(e, n, F, R, null), uW = Uw === null ? 0.8 : (R - 5 - F) / (R - F);
+    if ((Uw ?? L.t) < uW) {                                // parete ripida a tre salti
+      const u = Uw === null ? (L.t - 0.1) / 0.7 : Uw / uW;
+      return { y: F + (R - 5 - F) * terrace(u, 3), zone: ZONE.WALL, rough: 1.4, side: -1 };
     }
-    if (n > 295 && n < 320 && L.s > -11) { const y1 = SpondaOvest.ground(e, n, -4.6); return { y: y1, zone: ZONE.SLOPE, rough: 0.12, side: -1 }; } // testata ovest Ponte Acquedotto
-    { const y0 = -8 + 5 * smoothstep(0.8, 1, L.t), y1 = SpondaOvest.ground(e, n, y0); return { y: y1, zone: ZONE.SLOPE, rough: y1 !== y0 ? 0.15 : 0.5, side: -1 }; }
+    { const y0 = R - 5 + 5 * (Uw === null ? smoothstep(0.8, 1, L.t) : smoothstep(uW, 1, Uw)), y1 = SpondaOvest.ground(e, n, y0); return { y: y1, zone: ZONE.SLOPE, rough: y1 !== y0 ? 0.15 : 0.5, side: -1 }; }
+  },
+
+  /**
+   * Blocco 6: quota dell'altopiano di Botromagno dal DTM nel punto, o (entro 10 m dal ciglio, e dentro il canyon) quella del
+   * DTM 10 m oltre il ciglio lungo la direzione torrente → ciglio: è la quota a cui sta il ciglio ovest.
+   */
+  westTop(e, n, L) {
+    if (L.t >= 1 && L.s >= 10) return Canyon.at(e, n);
+    const de = L.re - L.qe, dn = L.rn - L.qn, l = Math.hypot(de, dn) || 1;
+    return Canyon.at(L.re + de / l * 10, L.rn + dn / l * 10);
   },
 
   /** Quota liscia usata per le strade. */

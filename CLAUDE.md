@@ -77,7 +77,7 @@ mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che rigu
   piano terra com'è; niente a caso, niente muri ciechi per comodità; fonte annotata, altrimenti «non verificato».
   Per le facciate usa la skill `rileva-facciata` (`.claude/skills/rileva-facciata/SKILL.md`).
 - Musica e suoni solo generati dal codice. Nelle schede solo fatti verificati, con la fonte nel README.
-- Unico credito Giuseppe Cassano; attribuzioni ODbL e Copernicus sempre visibili; nessuna pubblicità.
+- Unico credito Giuseppe Cassano; attribuzioni ODbL, Copernicus e DTM Regione Puglia (IODL 2.0) sempre visibili; nessuna pubblicità.
 - Budget: 400 000 triangoli e 90 draw call su PC, 250 000 e 70 su telefono; 60 fps; 150 MB di memoria JavaScript dopo la
   pulizia. Le geometrie di riquadri e celle non tengono la copia in memoria dopo l'invio alla scheda: il codice non le
   rilegge, le prove che lo fanno usano `&copie` (`docs/VINCOLI.md`).

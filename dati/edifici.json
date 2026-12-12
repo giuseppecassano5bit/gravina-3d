@@ -2,7 +2,7 @@
 "_nota": [
  "EDIFICI MISURATI UNO PER UNO (centro storico), curati a mano: Dati.carica li mette nella costante EDIFICI, che Buildings.build applica alle sagome di GEO.buildings.",
  "at = baricentro della sagoma OSM [e, n]; r = raggio di ricerca. nota = fonte e cosa si è visto.",
- "Tutti i campi tranne at e r sono facoltativi. alto = altezza del cornicione sopra il lato alto della strada (m); gronda = quota del cornicione nel diorama (quota Earth − 355), vince su alto.",
+ "Tutti i campi tranne at e r sono facoltativi. alto = altezza del cornicione sopra il lato alto della strada (m); gronda = quota del cornicione nel diorama (y rispetto a GEO.meta.quota0: 352 dal blocco 6, prima 358; le quote Earth sono «− 355»), vince su alto.",
  "tetto = 'piano', 'coppi' o 'capanna' (sinonimi), 'padiglione' (sagome quasi rettangolari); falda = salita del colmo (m); colore = colore del tetto; senzaFinestre: true = niente aperture generate; cortile = anello [[e, n], …] da scavare nella sagoma.",
  "offset_y = metri da aggiungere (o togliere) all'altezza che l'edificio avrebbe; basamento = [altezza sopra il punto più basso della strada, colore] dello zoccolo sul pendio.",
  "Precedenza dell'altezza: facciata dalle foto (chiese), poi gronda/alto di qui, poi CTR, poi stima. Con un campo diverso da offset_y e basamento l'edificio resta un corpo unico (niente gradoni né unità coi tetti a caso). Non vale per Cattedrale, Purgatorio, chiese rupestri e ruderi."
@@ -19,8 +19,8 @@
  {"at": [69.6, -38], "r": 3, "tetto": "piano", "nota": "Isolato a terrazzi verso il Fondovito"},
  {"at": [110.6, -43], "r": 3, "tetto": "piano", "nota": "Isolato a terrazzi dietro la Finia"},
  {"at": [155.3, -32.8], "r": 3, "tetto": "coppi", "falda": 2, "colore": "#a8704f", "nota": "Grande isolato a est di Piazza Notar Domenico: coppi"},
- {"at": [56.7, -147.7], "r": 1.5, "gronda": 9, "tetto": "piano", "colore": "#a7a297", "senzaFinestre": true, "cortile": [[55, -139], [65.8, -143.1], [61, -155.8], [50.2, -151.7]], "nota": "Convento di Sant'Agostino (Street View ott 2025 ed Earth 2024): tetti piani grigi sotto l'attico; cortile = il chiostro"},
- {"at": [129.8, -110.5], "r": 1.5, "gronda": 11.6, "tetto": "piano", "colore": "#b9b1a2", "senzaFinestre": true, "nota": "Palazzo bianco della farmacia in Piazza Pellicciari (OSM w170): i dati lo davano di 7,8 m, in Street View è alto quanto il palazzo dei tre archi (~15 m sulla strada, quota assoluta 11,6); aperture solo quelle di dati/prospetti.json"},
+ {"at": [56.7, -147.7], "r": 1.5, "gronda": 10.9, "tetto": "piano", "colore": "#a7a297", "senzaFinestre": true, "cortile": [[55, -139], [65.8, -143.1], [61, -155.8], [50.2, -151.7]], "nota": "Convento di Sant'Agostino (Street View ott 2025 ed Earth 2024): tetti piani grigi sotto l'attico; cortile = il chiostro"},
+ {"at": [129.8, -110.5], "r": 1.5, "gronda": 13.8, "tetto": "piano", "colore": "#b9b1a2", "senzaFinestre": true, "nota": "Palazzo bianco della farmacia in Piazza Pellicciari (OSM w170): i dati lo davano di 7,8 m, in Street View è alto quanto il palazzo dei tre archi (~15 m sulla strada, quota assoluta 11,6 con quota0 358, 13,8 dal blocco 6 con quota0 352: stessa altezza sulla strada); aperture solo quelle di dati/prospetti.json"},
  {"at": [263.7, -80.8], "r": 1.2, "alto": 7.2, "nota": "Corpo dietro la torre dell'orologio: la CTR 2006 vi misura la torre (20,6 m). Google Earth 3D (giugno 2024): intorno circa tre piani; resta l'altezza di prima (fase 3, B2)"},
  {"at": [142, -101.4], "r": 1.2, "alto": 15.4, "nota": "Piazza Pellicciari 30: facciata rilevata su Street View (mag 2025) alta 15,4 m; la CTR 2006 dà 18,9 m, che da Google Earth 3D sembra la parte arretrata (fase 3, B2)"},
  {"at": [295.6, -65.3], "r": 1.2, "alto": 23.7, "nota": "Condominio d'angolo, Viale Orsini 71: facciata rilevata su Street View (ott 2025) alta 24,4 m; la CTR 2006 dà 21,1 m. Resta l'altezza di prima (fase 3, B2)"},

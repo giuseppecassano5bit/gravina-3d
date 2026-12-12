@@ -47,7 +47,9 @@ const CONFIG = {
   terrain: {
     cell: 5,                 // lato della griglia (m) nel centro storico: basso = più faccette
     jitter: 1.2,             // sfalsamento dei vertici per un look scolpito
-    floorY: -38,             // fondo della gravina: il ponte è alto 37 m sul torrente
+    // fondo della gravina: dal blocco 6 il fondo disegnato segue il letto del torrente (GEO.riverY, dal DTM: da −40 a nord
+    // a −52 m a sud); questa è la quota di riferimento delle fasce di tufo e quella di riserva senza riverY
+    floorY: -46,
     baseY: -130,             // fondo della zolla (la valle a sud della città scende a −100 m)
     /**
      * Terreno disegnato a mano (canyon, rioni) in questo riquadro [est min, est max, nord min,
