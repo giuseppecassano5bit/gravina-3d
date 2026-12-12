@@ -142,6 +142,24 @@ const DATA = {
     }
     return (this._city = out);
   },
+  /**
+   * Fase 4, blocco 8: le zolle descritte nei dati (`GEO.meta.elenco_zolle`, da tools/genera_dati.py): { id, nome, tipo
+   * ('citta', 'pip', 'bosco'), scala ('reale', 'compressa'), box [est min, est max, nord min, nord max], dati }. Con dati vecchi
+   * senza elenco: una zolla per rettangolo di `GEO.meta.zolle`, la prima è la città.
+   */
+  zolle() {
+    return (this._zolle ??= GEO.meta.elenco_zolle ?? (GEO.meta.zolle ?? [GEO.meta.area]).map((box, k) => ({ id: `z${k}`, nome: '', tipo: k ? 'altro' : 'citta', scala: 'reale', box, dati: 'geo' })));
+  },
+  /** La zolla che contiene il punto (e, n), allargata di `pad` m (bordi compresi; la prima dell'elenco vince), o null fuori. */
+  zolla(e, n, pad = 0) {
+    for (const z of this.zolle()) {
+      const [a, b, c, d] = z.box;
+      if (e >= a - pad && e <= b + pad && n >= c - pad && n <= d + pad) return z;
+    }
+    return null;
+  },
+  /** Il tipo della zolla che contiene il punto ('citta', 'pip', 'bosco'), o null fuori dalle zolle. */
+  tipoZolla(e, n) { return this.zolla(e, n)?.tipo ?? null; },
   /** Coppie [est, nord] da un array piatto. */
   pairs(flat) {
     const out = [];

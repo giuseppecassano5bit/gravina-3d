@@ -1,7 +1,7 @@
 // Sezione 6f del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
 import * as THREE from 'three';
 import { TAU, clamp, damp, hash2 } from './util.js';
-import { COVER } from './dati.js';
+import { COVER, DATA } from './dati.js';
 import { Relief, Terrain } from './terreno.js';
 import { vertexColorMaterial } from './mondo.js';
 import { Buildings } from './edifici.js';
@@ -39,7 +39,7 @@ const Forest = {
   build(network, light) {
     this.group.name = 'bosco-fitto';
     // solo i sentieri del bosco (blocco M2: ora ci sono sentieri sterrati anche in città)
-    const walks = network.edges.filter((e) => e.walk && e.dirt && e.a.n < -1140 && e.b.n < -1140);
+    const walks = network.edges.filter((e) => e.walk && e.dirt && DATA.tipoZolla(e.a.e, e.a.n) === 'bosco' && DATA.tipoZolla(e.b.e, e.b.n) === 'bosco');
     if (!walks.length) return this.group;
     const lobe = (r, x, y, z, sy = 0.8) => new THREE.IcosahedronGeometry(r, 0).scale(1, sy, 1).translate(x, y, z);
     const shapes = {
@@ -144,7 +144,7 @@ const Forest = {
  * raggio di 25 m, e solo nelle zolle del bosco. Serve a suoni e foschia: partono al margine vero.
  */
 function forestAmount(e, n) {
-  if (n > -1140) return 0;
+  if (DATA.tipoZolla(e, n) !== 'bosco') return 0;   // fase 4, blocco 8: le zolle del bosco dai dati
   let k = 0;
   for (const [de, dn] of [[0, 0], [20, 0], [-20, 0], [0, 20], [0, -20], [14, 14], [-14, 14], [14, -14], [-14, -14]]) {
     const c = Relief.coverAt(e + de, n + dn);

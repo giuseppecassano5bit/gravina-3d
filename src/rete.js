@@ -324,7 +324,7 @@ class TrackNetwork {
       samples.set([p.x, p.y, p.z], i * 3);
       if (i > 0) length += p.distanceTo(pts[i - 1]);
     });
-    const name = DATA.name(nameIdx) ?? (walk ? (dirt ? 'Sentiero nel bosco' : 'Passaggio pedonale') : foot ? 'Sentiero' : dirt ? 'Strada sterrata' : Terrain.procWeight(...mid) > 0.5 ? 'Vicolo' : mid[1] < -1140 && mid[0] < 2040 ? 'Strada nel bosco' : 'Via senza nome');
+    const name = DATA.name(nameIdx) ?? (walk ? (dirt ? 'Sentiero nel bosco' : 'Passaggio pedonale') : foot ? 'Sentiero' : dirt ? 'Strada sterrata' : Terrain.procWeight(...mid) > 0.5 ? 'Vicolo' : DATA.tipoZolla(...mid) === 'bosco' ? 'Strada nel bosco' : 'Via senza nome');
     return {
       index, id: typeof index === 'number' ? `v${index}` : index, a: A, b: B, cls, name, named: nameIdx >= 0, bridge, turn, foot, dirt, urban, walk, span, wet,
       tunnel: !!(flags & FLAG.TUNNEL), under, depth,
