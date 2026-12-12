@@ -1602,7 +1602,22 @@ const Tiles = {
     return this._shapes ??= {
       round: new THREE.IcosahedronGeometry(1, 0).toNonIndexed(), cone: new THREE.ConeGeometry(1, 1, 5, 1, true).toNonIndexed(),
       trunk: new THREE.CylinderGeometry(0.1, 0.16, 1, 4, 1, true).translate(0, 0.5, 0).toNonIndexed(),
+      trunkOlivo: this._troncoOlivo(),
     };
+  },
+
+  /**
+   * Estetica 2b: tronco d'ulivo, basso, tozzo e storto: 4 lati e due tratti (16 triangoli, contro gli 8 del tronco comune),
+   * largo al piede, piegato a metà e girato in cima. Alto 1 come `trunk`, piede in 0.
+   */
+  _troncoOlivo() {
+    const g = new THREE.CylinderGeometry(0.11, 0.2, 1, 4, 2, true).translate(0, 0.5, 0), P = g.attributes.position;
+    for (let i = 0; i < P.count; i++) {
+      const y = P.getY(i), x = P.getX(i), z = P.getZ(i);
+      const piega = Math.sin(y * Math.PI) * 0.13, giro = y * 0.9, cg = Math.cos(giro), sg = Math.sin(giro);
+      P.setXYZ(i, x * cg - z * sg + piega - y * 0.05, y, x * sg + z * cg + y * y * 0.08);
+    }
+    return g.toNonIndexed();
   },
 
   /** Copia una forma (non indicizzata) nel raccoglitore: scalata, ruotata di `rot` attorno alla verticale, in (e, y, n). */
@@ -1640,7 +1655,7 @@ const Tiles = {
     // estetica 2b: la chioma ha la tinta per vertice (0 sotto, 1 sopra): col secondo colore dell'istanza la parte alta degli
     // ulivi è verde-argento e sfuma nel verde scuro di sotto (gli altri alberi hanno i due colori uguali)
     const Y = S.round.attributes.position, tinta = Float32Array.from({ length: Y.count }, (_, i) => Math.min(1, Math.max(0, (Y.getY(i) + 0.45) / 1.2)));
-    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round, { tinta })], ['coni', forma(S.cone)]], this.material, stato));
+    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round, { tinta })], ['coni', forma(S.cone)], ['tronchi-ulivo', forma(S.trunkOlivo)]], this.material, stato));
   },
 
   /**
@@ -1648,7 +1663,7 @@ const Tiles = {
    * finché il riquadro non li chiude). Stessa matrice di `put`, stesso colore e stesso seme della variazione per faccia.
    */
   _istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, lontano, colore2 = null) {
-    const S = this.treeShapes(), p = geo === S.trunk ? 0 : geo === S.round ? 1 : 2, I = this._alberiIstanze(), C = Celle.C;
+    const S = this.treeShapes(), p = geo === S.trunk ? 0 : geo === S.round ? 1 : geo === S.trunkOlivo ? 3 : 2, I = this._alberiIstanze(), C = Celle.C;
     const i = Math.floor(e / C), j = Math.floor(n / C), k = `${i},${j}`;
     const g = gruppi.get(k) ?? gruppi.set(k, I.apri({ t, e0: i * C, n0: j * C })).get(k);
     const cr = Math.cos(rot), sr = Math.sin(rot);
@@ -1657,7 +1672,7 @@ const Tiles = {
   },
 
   /**
-   * Estetica 2b: un ulivo con `put(forma, colore, e, y, n, sx, sy, sz, rot, colore2)`. Chioma verde scuro sotto e verde-argento
+   * Estetica 2b: un ulivo con `put(forma, colore, e, y, n, sx, sy, sz, rot, colore2)`: tronco storto (`trunkOlivo`); chioma verde scuro sotto e verde-argento
    * sopra (i due colori dell'istanza, sfumati per vertice), un po' schiacciata e asimmetrica; età diverse (`s`: gli ulivi
    * vecchi più larghi e scuri). Raggio della chioma entro 2,2 · s (come il controllo della carreggiata).
    */
@@ -1666,7 +1681,7 @@ const Tiles = {
     const sotto = this._olS ??= [new THREE.Color('#4f5d32'), new THREE.Color('#5a6a3b'), new THREE.Color('#495530')];
     const sopra = this._olA ??= [new THREE.Color('#8e9c7a'), new THREE.Color('#88977a'), new THREE.Color('#97a283')];
     const k = Math.floor(h2 * 2.999);
-    put(shapes.trunk, bark, e, g - 0.2, n, 1.4 + vecchio * 0.5, 1.4, 1.4 + vecchio * 0.5, rot);
+    put(shapes.trunkOlivo, this._olT ??= new THREE.Color('#6b5f4f'), e, g - 0.2, n, 1.4 + vecchio * 0.5, 1.25 + 0.3 * h1, 1.4 + vecchio * 0.5, rot + h2 * 3);
     put(shapes.round, c.copy(sotto[(k + vecchio) % 3]), e, g + 2 * s, n, 1.9 * s * a, 1.15 * s * (0.9 + 0.2 * h2), 1.9 * s * (2 - a), rot, sopra[k]);
   },
 
@@ -1681,7 +1696,7 @@ const Tiles = {
     const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let keepFar = false;
     const put = (geo, color, e, y, n, sx, sy, sz, rot, colore2 = null) => {
-      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk, colore2);
+      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk && geo !== shapes.trunkOlivo, colore2);
     };
     const step = 8, k = this.size / step, dens = CONFIG.city.trees * (this.light ? 0.5 : 1);
     for (let gj = 0; gj < k; gj++) {
@@ -1744,13 +1759,13 @@ const Tiles = {
       for (let i = Math.floor(Math.min(...pu) / p); i <= Math.ceil(Math.max(...pu) / p); i++) {
         for (let j = Math.floor(Math.min(...pv) / p); j <= Math.ceil(Math.max(...pv) / p); j++) {
           const h1 = hash2(i * 13 + 7, j * 17 + 3), h2 = hash2(i * 5 + 11, j * 7 + 19);
-          const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.8, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.8;
+          const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.25, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.25;   // estetica 2b: filari regolari
           if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1 || !Plane.contains(U.ring, e, n) || hash2(i + 3, j + 29) > dens) continue;
           const s = 0.8 + hash2(i * 7 + 2, j * 11 + 5) * 0.45, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
           // fase 4, blocco 7: istanze, fatte col passaggio `near` (la chioma resta da lontano se `keep`)
           if (!near || Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n)) continue;
           const g = Terrain.heightAt(e, n);
-          this._ulivo((geo, col, ...q) => this._istanza(gruppi, t, geo, col, ...q.slice(0, 7), geo === shapes.trunk ? false : keep, q[7]), shapes, bark, c, e, g, n, s, rot, h1, h2);
+          this._ulivo((geo, col, ...q) => this._istanza(gruppi, t, geo, col, ...q.slice(0, 7), geo === shapes.trunkOlivo ? false : keep, q[7]), shapes, bark, c, e, g, n, s, rot, h1, h2);
           this.olives = (this.olives ?? 0) + 1;
         }
       }

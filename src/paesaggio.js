@@ -139,7 +139,7 @@ const Scenery = {
       const g = Terrain.heightAt(t.e, t.n), rot = hash2(i, 5) * TAU, tb = Tiles.builderAt(t.e, t.n, 'alberi');
       // il pino a ombrello: tronco alto e chioma larga e schiacciata in cima (sopra i 5 m: fuori dalla carreggiata)
       const [th, cy, cw, ch] = t.pine ? [t.s * 2.1, t.s * 2.4, t.s * 1.25, t.s * 0.45] : [t.s * 0.7, t.s * 0.95, t.s, t.s * 0.8];
-      Tiles.put(tb, shapes.trunk, bark, t.e, g - 0.2, t.n, t.pine ? 1.3 : 1.15, th, t.pine ? 1.3 : 1.15, rot);
+      Tiles.put(tb, t.olive ? shapes.trunkOlivo : shapes.trunk, t.olive ? (this._olT ??= new THREE.Color('#6b5f4f')) : bark, t.e, g - 0.2, t.n, t.pine ? 1.3 : 1.15, th, t.pine ? 1.3 : 1.15, rot);   // estetica 2b: tronco storto
       // estetica 2b: ulivi verde scuro sotto e verde-argento sopra, chioma un po' asimmetrica
       const argento = t.olive ? (this._argento ??= new THREE.Color('#8e9c7a')) : null, a = t.olive ? 0.88 + 0.24 * hash2(i, 13) : 1;
       Tiles.put(tb, shapes.round, c.set(t.tone).multiplyScalar(0.9 + hash2(i, 9) * 0.2), t.e, g + cy, t.n, cw * a, ch, cw * (2 - a), rot, argento);
