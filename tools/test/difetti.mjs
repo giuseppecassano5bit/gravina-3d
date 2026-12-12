@@ -48,6 +48,8 @@ const out = await page.evaluate(() => {
     }
     return out;
   };
+  // terreno: tipo 0, o i campi disegnati dallo shader (CAMPO = 22, estetica 2b)
+  const terra = (k) => k === 0 || k === 22;
   const lift = g.CONFIG.city.roadLift;
   const R = { sotto: [], galleggia: [], dischi: [], spezzate: [], sovrapposte: [], scarpate: [] };
   const all = [...net.edges.map((e) => [e, false]), ...net.deco.map((e) => [e, true])];
@@ -62,15 +64,15 @@ const out = await page.evaluate(() => {
       let te = S[i1] - S[i0], tn = -(S[i1 + 2] - S[i0 + 2]); const l = Math.hypot(te, tn) || 1; te /= l; tn /= l;
       const occ = g.Buildings.occupied?.(e, n);
       // 1. terreno sopra la via (al centro)
-      const ground = hits(e, n).filter((h) => h.type === 0 && h.up > 0.3);
+      const ground = hits(e, n).filter((h) => terra(h.type) && h.up > 0.3);
       const top = Math.max(-1e9, ...ground.map((h) => h.y));
       if (!occ && top > yr + 0.12) R.sotto.push({ e: +e.toFixed(1), n: +n.toFixed(1), d: +(top - yr).toFixed(2), via: edge.name, deco });
       // 2. ai lati: galleggia (terreno sotto il bordo) o scarpata (terreno sopra)
       for (const sg of [1, -1]) {
         const se = e + tn * (half + 0.4) * sg, sn = n - te * (half + 0.4) * sg;
-        const gs = hits(se, sn).filter((h) => h.type <= 3 && h.up > 0.3);
+        const gs = hits(se, sn).filter((h) => (h.type <= 3 || terra(h.type)) && h.up > 0.3);
         if (!gs.length) continue;
-        const ys = Math.max(...gs.filter((h) => h.type === 0 || h.y < yr + 0.3).map((h) => h.y));
+        const ys = Math.max(...gs.filter((h) => terra(h.type) || h.y < yr + 0.3).map((h) => h.y));
         // un muretto di contenimento sotto il bordo (Tiles._wall, blocco M1) chiude il vuoto
         const wall = (T.at(se, sn)?.walls ?? []).concat(T.at(e, n)?.walls ?? []).some(([a0, b0, a1, b1, bottom]) => {
           const dx = a1 - a0, dy = b1 - b0, u = Math.max(0, Math.min(1, ((se - a0) * dx + (sn - b0) * dy) / (dx * dx + dy * dy || 1)));
@@ -79,7 +81,7 @@ const out = await page.evaluate(() => {
         if (yr - ys > 0.7 && !wall) R.galleggia.push({ e: +e.toFixed(1), n: +n.toFixed(1), d: +(yr - ys).toFixed(2), via: edge.name, deco });
         // scarpata: terreno a 6 m dal bordo molto più alto o basso (pendenza > 100%)
         const fe = e + tn * (half + 5) * sg, fn = n - te * (half + 5) * sg;
-        const gf = hits(fe, fn).filter((h) => h.type === 0 && h.up > 0.2);
+        const gf = hits(fe, fn).filter((h) => terra(h.type) && h.up > 0.2);
         if (gf.length) { const yf = Math.max(...gf.map((h) => h.y)); if (Math.abs(yf - yr) > 5) R.scarpate.push({ e: +e.toFixed(1), n: +n.toFixed(1), d: +(yf - yr).toFixed(1), via: edge.name, deco }); }
       }
       // 3. curve spezzate
