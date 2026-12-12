@@ -1,21 +1,29 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`fase4-8-espansione`**. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-**Fase 4 conclusa (12/12/2026).** Il blocco 8 è completo sul branch (P0–P5 e P7 committati, P6 scartato: nebbia e camera più larghe
-sul V-22 portavano le draw call a 88–103 sul PC) e **aspetta l'ok del committente per push e PR** verso `main`. Prove finali verdi:
-`simula` (0 problemi, 0 case e 0 dettagli sulla strada), `interazioni`, `pages`, `prestazioni` e `memoria` (`tools/test/shots/*-finale-b8.json`;
-scatti dal V-22 in `shots/osprey-prima-*.png` e `osprey-finale-*.png`). Numeri: PC osprey-alto 410k → 368k, alta 492k → 458k,
-mongolfiera 447k → 404k; telefono osprey-alto 257k → 234k, alta 329k → 300k; draw call al massimo 72 / 47; memoria JS 83 / 83 MB;
-scheda +2–3 MB. Budget ritarato in docs/VINCOLI.md e CLAUDE.md: **500k PC, 360k telefono (provvisorio)**.
+**Fase 4 conclusa e approvata dal committente (12/12/2026).** Il blocco 8 (`fase4-8-espansione`: zolle e fogli nei dati, gancio
+per i dati per zolla, livello «molto lontano» per il V-22; P6 scartato per le draw call) è nella sua PR verso `main`, che il
+committente unisce da GitHub. Budget ritarato: **500k triangoli PC, 360k telefono (provvisorio)**, draw call 90 / 70. Numeri finali
+in docs/DESIGN.md, sezione 8, e in `tools/test/shots/*-finale-b8.json`.
 
-1. Se il committente ha dato l'ok: `git push -u origin fase4-8-espansione` e PR verso `main` (titolo «Fase 4, blocco 8:
-   predisposizione all'espansione», corpo con le tabelle di docs/DESIGN.md, sezione 8, e P6 scartato). Niente unione senza il suo sì.
-2. Poi la **coda dopo la Fase 4** (in cima a docs/DA_FARE.md), nell'ordine: prova su un telefono vero (fps, calore, memoria della
-   scheda, colori degli alberi istanziati; conferma o correggi il tetto di 360k); ritocchi estetici (campagna e uliveti, dettagli
-   stradali, pareti chiare dei cigli); altri landmark `.glb`; nuove facciate (programma sospeso qui sotto); fogli nord 454131 e
-   454144 solo con l'ok del committente. Chiedi al committente da quale punto partire.
+Prima di tutto:
+1. `git fetch origin` e `git switch main && git pull`: controlla che il merge del blocco 8 ci sia (`git log --oneline -5`, deve
+   comparire «Fase 4, blocco 8» o i commit «Blocco 8, P…»). Se manca, fermati e dimmelo.
+2. Elimina il branch del blocco 8, solo se è unito: `git branch -d fase4-8-espansione` (con `-d`, non `-D`) e, se esiste ancora
+   sul remoto, `git push origin --delete fase4-8-espansione`. Non toccare gli altri branch (né quelli del 9 dicembre) né i file
+   non tracciati (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
+3. Verifica GitHub Pages (https://giuseppecassano5bit.github.io/gravina-3d/): l'ultima esecuzione del deploy va a buon fine
+   (`gh run list --limit 3`), la pagina si apre e arriva a «Pronto», e i dati scaricati hanno le versioni `?v=` di `main`
+   (`dati/geo.json?v=3ea0761c8d`). In locale basta `cd tools/test && npm run pages`.
+4. Leggi la **coda dopo la Fase 4** in cima a docs/DA_FARE.md e proponimi da dove partire, con un piano breve per il primo punto.
+   La mia proposta di partenza è la **prova su un telefono vero**, perché conferma o corregge il tetto provvisorio di 360k che
+   vale per tutto il resto: fps in «centro» (352k) e «alta» (300k), calore, memoria della scheda (circa 173 MB di geometrie),
+   colori degli alberi istanziati, ricarica dopo la perdita del contesto WebGL. Il committente apre il sito dal telefono e
+   riferisce; tu prepari cosa guardare (con `?debug` la riga in basso dà fps, triangoli e draw call). Poi, nell'ordine:
+   ritocchi estetici (campagna e uliveti, dettagli stradali, pareti chiare dei cigli), altri landmark `.glb`, nuove facciate
+   (programma sospeso qui sotto), fogli nord 454131 e 454144 solo con l'ok del committente.
 
-Niente push automatici; non toccare i branch del 9 dicembre né i file non tracciati (`.claude/worktrees/`, `.codegraph/`,
-`.graphifyignore`). Una sessione di Chromium alla volta nelle prove.
+Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
+nelle prove.
 
 ---
 
