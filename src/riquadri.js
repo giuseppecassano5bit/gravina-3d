@@ -1606,7 +1606,7 @@ const Tiles = {
   },
 
   /** Copia una forma (non indicizzata) nel raccoglitore: scalata, ruotata di `rot` attorno alla verticale, in (e, y, n). */
-  put(tb, geo, color, e, y, n, sx, sy, sz, rot) {
+  put(tb, geo, color, e, y, n, sx, sy, sz, rot, colore2 = null) {
     const P = geo.attributes.position, cr = Math.cos(rot), sr = Math.sin(rot), v = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
     const c = this._c ??= new THREE.Color();
     for (let i = 0; i < P.count; i += 3) {
@@ -1614,7 +1614,10 @@ const Tiles = {
         const x = P.getX(i + k) * sx, z = P.getZ(i + k) * sz;
         v[k][0] = e + x * cr - z * sr; v[k][1] = y + P.getY(i + k) * sy; v[k][2] = -n + x * sr + z * cr;
       }
-      tb.tri(v[0], v[1], v[2], c.copy(color).multiplyScalar(0.9 + hash2(i, Math.round(e)) * 0.18));
+      c.copy(color);
+      // estetica 2b: con `colore2` le facce alte prendono il secondo colore (come la tinta delle chiome istanziate)
+      if (colore2) c.lerp(colore2, Math.min(1, Math.max(0, ((P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3 + 0.45) / 1.2)));
+      tb.tri(v[0], v[1], v[2], c.multiplyScalar(0.9 + hash2(i, Math.round(e)) * 0.18));
     }
   },
 
@@ -1634,20 +1637,37 @@ const Tiles = {
       const se = Math.max(e0 - 8 - ctx.fe, 0, ctx.fe - e0 - C - 8), sn = Math.max(n0 - 8 - ctx.fn, 0, ctx.fn - n0 - C - 8);
       return 2 + ((!ctx.light || t.fine) && se <= ctx.raggio && sn <= ctx.raggio ? 4 : 0);
     };
-    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round)], ['coni', forma(S.cone)]], this.material, stato));
+    // estetica 2b: la chioma ha la tinta per vertice (0 sotto, 1 sopra): col secondo colore dell'istanza la parte alta degli
+    // ulivi è verde-argento e sfuma nel verde scuro di sotto (gli altri alberi hanno i due colori uguali)
+    const Y = S.round.attributes.position, tinta = Float32Array.from({ length: Y.count }, (_, i) => Math.min(1, Math.max(0, (Y.getY(i) + 0.45) / 1.2)));
+    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round, { tinta })], ['coni', forma(S.cone)]], this.material, stato));
   },
 
   /**
    * Fase 4, blocco 7: come `put`, ma un'istanza nel gruppo della cella da 60 m di (e, n) del riquadro (`gruppi`: Map aperta
    * finché il riquadro non li chiude). Stessa matrice di `put`, stesso colore e stesso seme della variazione per faccia.
    */
-  _istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, lontano) {
+  _istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, lontano, colore2 = null) {
     const S = this.treeShapes(), p = geo === S.trunk ? 0 : geo === S.round ? 1 : 2, I = this._alberiIstanze(), C = Celle.C;
     const i = Math.floor(e / C), j = Math.floor(n / C), k = `${i},${j}`;
     const g = gruppi.get(k) ?? gruppi.set(k, I.apri({ t, e0: i * C, n0: j * C })).get(k);
     const cr = Math.cos(rot), sr = Math.sin(rot);
     I.metti(g, p, [sx * cr, 0, sx * sr, 0, 0, sy, 0, 0, -sz * sr, 0, sz * cr, 0, e, y, -n, 1], color,
-      { seme: Math.imul(Math.round(e) | 0, 668265263) >>> 0, lontano });
+      { b: colore2 ?? color, seme: Math.imul(Math.round(e) | 0, 668265263) >>> 0, lontano });
+  },
+
+  /**
+   * Estetica 2b: un ulivo con `put(forma, colore, e, y, n, sx, sy, sz, rot, colore2)`. Chioma verde scuro sotto e verde-argento
+   * sopra (i due colori dell'istanza, sfumati per vertice), un po' schiacciata e asimmetrica; età diverse (`s`: gli ulivi
+   * vecchi più larghi e scuri). Raggio della chioma entro 2,2 · s (come il controllo della carreggiata).
+   */
+  _ulivo(put, shapes, bark, c, e, g, n, s, rot, h1, h2) {
+    const a = 0.88 + 0.24 * h1, vecchio = s > 1.15 ? 1 : 0;
+    const sotto = this._olS ??= [new THREE.Color('#4f5d32'), new THREE.Color('#5a6a3b'), new THREE.Color('#495530')];
+    const sopra = this._olA ??= [new THREE.Color('#8e9c7a'), new THREE.Color('#88977a'), new THREE.Color('#97a283')];
+    const k = Math.floor(h2 * 2.999);
+    put(shapes.trunk, bark, e, g - 0.2, n, 1.4 + vecchio * 0.5, 1.4, 1.4 + vecchio * 0.5, rot);
+    put(shapes.round, c.copy(sotto[(k + vecchio) % 3]), e, g + 2 * s, n, 1.9 * s * a, 1.15 * s * (0.9 + 0.2 * h2), 1.9 * s * (2 - a), rot, sopra[k]);
   },
 
   /**
@@ -1660,8 +1680,8 @@ const Tiles = {
     const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CIMITERO]: 0.14, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
     const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let keepFar = false;
-    const put = (geo, color, e, y, n, sx, sy, sz, rot) => {
-      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk);
+    const put = (geo, color, e, y, n, sx, sy, sz, rot, colore2 = null) => {
+      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk, colore2);
     };
     const step = 8, k = this.size / step, dens = CONFIG.city.trees * (this.light ? 0.5 : 1);
     for (let gj = 0; gj < k; gj++) {
@@ -1675,7 +1695,7 @@ const Tiles = {
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
         const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
-          : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 1.9 * s : 2.4 * s;
+          : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 2.3 * s : 2.4 * s;
         if (Terrain.conformer.clearance(e, n) < reach + 0.6 || Buildings.occupied(e, n) || Ravine.bed(e, n).d < 5) continue;
         const g = Terrain.heightAt(e, n);
         if (code === COVER.CIMITERO) {                                            // cipresso
@@ -1691,8 +1711,7 @@ const Tiles = {
           put(shapes.trunk, bark, e, g - 0.2, n, 1.6, 4.2 * s, 1.6, rot);
           put(shapes.round, c.set(h2 < 0.33 ? '#56682f' : h2 < 0.66 ? '#6a7a36' : '#4a5e2c'), e, g + 5.4 * s, n, 3.6 * s, 2.6 * s, 3.2 * s, rot);
         } else if (code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO) {   // ulivo
-          put(shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot);
-          put(shapes.round, c.set('#8a9a5b'), e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
+          this._ulivo(put, shapes, bark, c, e, g, n, s, rot, h1, h2);
         } else if (code === COVER.MACCHIA) {                                      // cespuglio della macchia
           put(shapes.round, c.set(h2 < 0.5 ? '#6d7c3f' : '#7f8a4a'), e, g + 0.4, n, 1.4 * s, 0.9 * s, 1.4 * s, rot);
         } else {                                                                 // leccio o platano nei giardini
@@ -1727,13 +1746,11 @@ const Tiles = {
           const h1 = hash2(i * 13 + 7, j * 17 + 3), h2 = hash2(i * 5 + 11, j * 7 + 19);
           const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.8, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.8;
           if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1 || !Plane.contains(U.ring, e, n) || hash2(i + 3, j + 29) > dens) continue;
-          const s = 0.85 + h2 * 0.4, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
+          const s = 0.8 + hash2(i * 7 + 2, j * 11 + 5) * 0.45, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
           // fase 4, blocco 7: istanze, fatte col passaggio `near` (la chioma resta da lontano se `keep`)
-          if (!near || Terrain.conformer.clearance(e, n) < 1.9 * s + 0.6 || Buildings.occupied(e, n)) continue;
+          if (!near || Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n)) continue;
           const g = Terrain.heightAt(e, n);
-          c.set(h1 < 0.5 ? '#8a9a5b' : '#7f9152');
-          this._istanza(gruppi, t, shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot, false);
-          this._istanza(gruppi, t, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot, keep);
+          this._ulivo((geo, col, ...q) => this._istanza(gruppi, t, geo, col, ...q.slice(0, 7), geo === shapes.trunk ? false : keep, q[7]), shapes, bark, c, e, g, n, s, rot, h1, h2);
           this.olives = (this.olives ?? 0) + 1;
         }
       }
