@@ -1,25 +1,26 @@
-La PR del Blocco 6 (`fase4-6-dtm`, DTM della Regione Puglia nel diorama) è già stata unita su GitHub. Riprendiamo il progetto Gravina 3D
-(cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
 
-Prima di tutto:
-1. riallinea `main` (`git switch main && git pull`), cancella in locale il branch `fase4-6-dtm` se è unito
-   (`git branch -d fase4-6-dtm`; il remoto solo se ancora presente e col mio ok) e verifica che GitHub Pages
-   (https://giuseppecassano5bit.github.io/gravina-3d/) mostri la versione nuova (`quota0` 352, attribuzione «© Regione Puglia»);
-2. leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (riga e stato del **blocco 7, istanze**), docs/DESIGN.md sezione 8
-   (prestazioni) e le prime righe di docs/DA_FARE.md;
-3. crea il branch `fase4-7-istanze` da `main`.
+**Il blocco 7 (istanze) è chiuso**: approvato dal committente il 12/12/2026, PR da `fase4-7-istanze` verso `main` aperta e, quando
+leggi questo, già unita su GitHub. Per partire:
+1. Riallinea `main` (`git switch main && git pull`), cancella il branch locale `fase4-7-istanze` e, col mio ok, quello remoto;
+   controlla che GitHub Pages sia aggiornato (`quota0` 352, «© Regione Puglia», nessun errore in console).
+2. Leggi CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (riga del **blocco 8** e, in «Stato», il **rinvio del blocco 3** con le
+   misure dell'11/12/2026), docs/DESIGN.md sezioni 1b e 8 (paragrafi «Memoria» e «Istanze») e le prime righe di docs/DA_FARE.md.
+3. Crea il branch **`fase4-8-espansione`** da `main`.
 
-**Blocco 7: istanze (`InstancedMesh`).** Gruppi e criteri come nella riga del blocco 7 di docs/PIANO_FASE4.md: lampioni, vasi, balconi
-ripetuti, arredo di `VIE_ARREDO`, alberi del centro storico; si istanzia un gruppo solo se cala la memoria o i triangoli senza sforare le
-draw call (sul telefono 70), col mondo identico. Viste già sopra il tetto anche su `main`: sul PC alta 497k, mongolfiera 458k,
-centro 424k triangoli; sul telefono centro 352k, alta 331k (`tools/test/shots/prestazioni-main-b6.json` e `prestazioni-dopo.json` sono la
-base). Prima di modificare `src/`, proponimi un piano dettagliato a passi piccoli (un commit per passo) e aspetta il mio ok; nel piano
-dimmi quali oggetti diventano istanze, cosa si guadagna per vista (stima), come resta il mondo identico (`npm run impronta -- base/dopo`
-dove si può, scatti prima/dopo altrimenti), e come si conciliano istanze e riquadri caricati a pezzi (`rilasciaCopie`, `Tiles`).
-Prove: `simula`, `interazioni`, `pages`, `difetti`, `rasoio`, `node prestazioni.mjs dopo`, `node memoria.mjs dopo`.
+**Blocco 8, predisposizione all'espansione** (solo struttura, mondo identico, nessuna area nuova senza il mio ok): zolle e riquadri
+descritti nei dati, livello «molto lontano» per il volo libero del V-22, posto pronto per i fogli CTR 454131 e 454144 (città moderna a
+nord, P.I.P.). **Dentro c'è la valutazione dei dati a riquadri rimandata dal blocco 3**: rifai le misure (peso di `dati/geo.json` per
+voce, file per riquadro a 240/480/720 m, chi usa subito tutta la città, tempi di «pronto» e «completo») e dimmi se con l'espansione
+conviene dividere i dati pesanti in `dati/riquadri/i_j.json`, o se resta meglio il file unico.
 
-Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore.
-Commit piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
+Prima di toccare `src/` fammi un'analisi quantitativa e un piano a passi piccoli (P0…), con per ogni passo file, rischio e prove
+(`impronta` identica, `simula`, `interazioni`, `pages`, `prestazioni`, `memoria`), e aspetta il mio ok. Misure di partenza da prendere
+su `main` prima di cambiare (`prestazioni`, `memoria`, `impronta`); i riferimenti del blocco 7 sono in `tools/test/shots/`
+(`prestazioni-dopo-b7`, `memoria-dopo-b7`, `impronta-dopo-b7`).
+
+Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore. Commit
+piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
 
 ---
 

@@ -105,6 +105,7 @@ const imp = await page.evaluate(() => {
     cam.position.set(e, g.Terrain.heightAt(e, n) + y, -n);
     cam.lookAt(te, g.Terrain.heightAt(te, tn) + ty, -tn);
     cam.updateMatrixWorld();
+    g.Istanze?.update(cam);           // fase 4, blocco 7: le istanze per questa inquadratura (il ciclo del diorama non gira qui)
     r.render(g.scene, cam);
     gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
     return hex(fnvBytes(px));

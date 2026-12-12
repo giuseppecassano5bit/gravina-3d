@@ -16,6 +16,7 @@ import { Details } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
 import { Celle } from './celle.js';
+import { Istanze, forma } from './istanze.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6e. LA CITTÀ A RIQUADRI
@@ -69,6 +70,38 @@ const ROUGH = { [SURF.PAVE]: 1, [SURF.ASPH]: 0, [SURF.COBBLE]: 1, [SURF.EARTH]: 
  *    (da 10 a 14 le recinzioni dei giardini: tra le sbarre il colore della faccia così com'è, il verde dietro).
  * Oltre una certa distanza i motivi si sfumano nel colore medio (niente sfarfallio).
  */
+/*
+ * Fase 4, blocco 7: lo stesso materiale disegna anche le istanze (src/istanze.js). Con USE_INSTANCING (solo le InstancedMesh:
+ * i riquadri e le celle compilano lo shader di sempre) il colore viene dall'istanza: `aForma` (per vertice: faccia, asse, spostamento
+ * z, tinta) e `aColoreB` (per istanza: secondo colore e ringhiera; un attributo solo per restare sotto i 16 dei telefoni):
+ * la tinta sceglie fra i due colori, e con la faccia ≥ 0 c'è la variazione per faccia di Tiles.put (0,9 + hash2(i, round(e)) · 0,18), con hash2 di util.js in interi
+ * senza segno a 32 bit (`aSeme` = imul(round(e), 668265263) già calcolato in JavaScript); poi la quantizzazione a 16 bit dei
+ * colori dei riquadri. `aInfo.y` si scala con l'istanza lungo l'asse (le ringhiere misurano in metri), `aInfo.w` viene
+ * dalla ringhiera dell'istanza, e lo spostamento z è in metri dopo la scala.
+ */
+const ISTANZE_VS = `#ifdef USE_INSTANCING
+attribute vec4 aForma;      // per vertice: faccia, asse, spostamento z, tinta
+attribute vec4 aColoreB;    // per istanza: secondo colore e codice della ringhiera
+attribute uint aSeme;
+#endif`;
+const ISTANZE_COLORE = `#if defined(USE_INSTANCING) && defined(USE_INSTANCING_COLOR)
+{
+  vec3 ist = mix(instanceColor.rgb, aColoreB.rgb, aForma.w);
+  if (aForma.x >= 0.0) {
+    uint h = (uint(aForma.x) * 374761393u) ^ aSeme;
+    h = (h ^ (h >> 13u)) * 1274126177u;
+    h = h ^ (h >> 16u);
+    ist *= 0.9 + float(h) / 4294967296.0 * 0.18;
+  }
+  vColor.rgb = floor(clamp(ist, 0.0, 1.0) * 65535.0 + 0.5) / 65535.0;
+}
+#endif`;
+const ISTANZE_INFO = `#ifdef USE_INSTANCING
+vInfo.y *= aForma.y > 1.5 ? length(instanceMatrix[2].xyz) : aForma.y > 0.5 ? length(instanceMatrix[0].xyz) : 1.0;
+if (aInfo.x > 0.5) vInfo.w = aColoreB.w;
+vWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
+#endif`;
+
 function cityMaterial() {
   const v3 = (hex) => { const c = new THREE.Color(hex); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
   const shutters = PALETTE.shutters.map(v3);
@@ -353,8 +386,10 @@ function cityMaterial() {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0 });
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec4 aInfo;\nvarying vec4 vInfo;\nvarying vec3 vWPos;')
-      .replace('#include <project_vertex>', '#include <project_vertex>\nvInfo = aInfo;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      .replace('#include <common>', `#include <common>\nattribute vec4 aInfo;\nvarying vec4 vInfo;\nvarying vec3 vWPos;\n${ISTANZE_VS}`)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.z += aForma.z / length(instanceMatrix[2].xyz);\n#endif')
+      .replace('#include <color_vertex>', `#include <color_vertex>\n${ISTANZE_COLORE}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvInfo = aInfo;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ISTANZE_INFO}`);
     conMateria(sh, { dichiara: helpers, colore: body });
   };
   mat.customProgramCacheKey = () => 'gravina-citta';
@@ -1411,15 +1446,50 @@ const Tiles = {
     }
   },
 
-  /** Con `near` la versione piena; con `far` quella lontana: metà degli alberi, senza tronco. */
+  /**
+   * Fase 4, blocco 7: alberi e ulivi dei riquadri come istanze (src/istanze.js), un gruppo per cella da 60 m del riquadro, con
+   * tre forme (tronco, chioma tonda, cono): da vicino tutti, da lontano (riquadro al livello semplificato) solo le chiome
+   * segnate `lontano`, come prima nella mesh del riquadro. Fanno ombra se la farebbe il riquadro (pieno; sul telefono solo
+   * nel centro storico), dentro il quadrato delle ombre (più 8 m per le chiome).
+   */
+  _alberiIstanze() {
+    if (this._ist) return this._ist;
+    const S = this.treeShapes(), C = Celle.C;
+    const stato = (g, ctx) => {
+      const { t, e0, n0 } = g.dati;
+      if (!t.mesh) return 0;
+      if (t.far) return 1;
+      const se = Math.max(e0 - 8 - ctx.fe, 0, ctx.fe - e0 - C - 8), sn = Math.max(n0 - 8 - ctx.fn, 0, ctx.fn - n0 - C - 8);
+      return 2 + ((!ctx.light || t.fine) && se <= ctx.raggio && sn <= ctx.raggio ? 4 : 0);
+    };
+    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round)], ['coni', forma(S.cone)]], this.material, stato));
+  },
+
+  /**
+   * Fase 4, blocco 7: come `put`, ma un'istanza nel gruppo della cella da 60 m di (e, n) del riquadro (`gruppi`: Map aperta
+   * finché il riquadro non li chiude). Stessa matrice di `put`, stesso colore e stesso seme della variazione per faccia.
+   */
+  _istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, lontano) {
+    const S = this.treeShapes(), p = geo === S.trunk ? 0 : geo === S.round ? 1 : 2, I = this._alberiIstanze(), C = Celle.C;
+    const i = Math.floor(e / C), j = Math.floor(n / C), k = `${i},${j}`;
+    const g = gruppi.get(k) ?? gruppi.set(k, I.apri({ t, e0: i * C, n0: j * C })).get(k);
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    I.metti(g, p, [sx * cr, 0, sx * sr, 0, 0, sy, 0, 0, -sz * sr, 0, sz * cr, 0, e, y, -n, 1], color,
+      { seme: Math.imul(Math.round(e) | 0, 668265263) >>> 0, lontano });
+  },
+
+  /**
+   * Con `near` la versione piena; con `far` quella lontana: metà degli alberi, senza tronco. Fase 4, blocco 7: gli alberi
+   * sono istanze (fatte una volta sola, col passaggio `near`, segnando quelli che restano da lontano).
+   */
   _trees(t, near, far) {
     const shapes = this.treeShapes();
+    const gruppi = new Map();
     const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CIMITERO]: 0.14, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
     const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let keepFar = false;
     const put = (geo, color, e, y, n, sx, sy, sz, rot) => {
-      if (near) this.put(near, geo, color, e, y, n, sx, sy, sz, rot);
-      if (far && keepFar && geo !== shapes.trunk) this.put(far, geo, color, e, y, n, sx, sy, sz, rot);
+      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk);
     };
     const step = 8, k = this.size / step, dens = CONFIG.city.trees * (this.light ? 0.5 : 1);
     for (let gj = 0; gj < k; gj++) {
@@ -1429,7 +1499,7 @@ const Tiles = {
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
         if (hash2(gi * 13 + t.i, gj * 11 + t.j) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.j, gj * 5 + t.i) < 0.5;
-        if (!near && !keepFar) continue;
+        if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
         const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
@@ -1459,15 +1529,17 @@ const Tiles = {
         }
       }
     }
-    this._olives(t, near, far, shapes, bark, c);
+    this._olives(t, near, far, shapes, bark, c, gruppi);
+    for (const g of gruppi.values()) this._alberiIstanze().chiudi(g);
   },
 
   /**
    * Blocco N5b: gli uliveti a filari (GEO.uliveti: angolo dei filari e anello; tools/genera_dati.py, ULIVETI). Un ulivo ogni
    * 7 m sulla stessa griglia in tutta la zolla (così i riquadri vicini combaciano), col tronco e la chioma come gli ulivi sparsi;
-   * da lontano metà degli ulivi, senza tronco. Fuori dalle carreggiate e dalle case.
+   * da lontano metà degli ulivi, senza tronco. Fuori dalle carreggiate e dalle case. Fase 4, blocco 7: istanze negli stessi
+   * gruppi degli alberi del riquadro (`gruppi`).
    */
-  _olives(t, near, far, shapes, bark, c) {
+  _olives(t, near, far, shapes, bark, c, gruppi) {
     const L = this._olv ??= (GEO.uliveti ?? []).map(([a, ...flat]) => {
       const ring = DATA.pairs(flat), r = (a * Math.PI) / 180;
       return { ring, bb: Plane.bbox(ring), u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
@@ -1484,15 +1556,13 @@ const Tiles = {
           const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.8, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.8;
           if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1 || !Plane.contains(U.ring, e, n) || hash2(i + 3, j + 29) > dens) continue;
           const s = 0.85 + h2 * 0.4, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
-          if ((!near && !keep) || Terrain.conformer.clearance(e, n) < 1.9 * s + 0.6 || Buildings.occupied(e, n)) continue;
+          // fase 4, blocco 7: istanze, fatte col passaggio `near` (la chioma resta da lontano se `keep`)
+          if (!near || Terrain.conformer.clearance(e, n) < 1.9 * s + 0.6 || Buildings.occupied(e, n)) continue;
           const g = Terrain.heightAt(e, n);
           c.set(h1 < 0.5 ? '#8a9a5b' : '#7f9152');
-          if (near) {
-            this.put(near, shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot);
-            this.put(near, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
-          }
-          if (far && keep) this.put(far, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
-          this.olives = (this.olives ?? 0) + (near ? 1 : 0);
+          this._istanza(gruppi, t, shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot, false);
+          this._istanza(gruppi, t, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot, keep);
+          this.olives = (this.olives ?? 0) + 1;
         }
       }
     }

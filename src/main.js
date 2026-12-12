@@ -38,6 +38,7 @@ import { Quality, createScene, updateSunShadow } from './scena.js';
 import { initMateria } from './materia.js';
 import { Fonti } from './fonti.js';
 import { Celle } from './celle.js';
+import { Istanze } from './istanze.js';
 import './mezzi/mongolfiera.js';
 import './mezzi/osprey.js';
 import './details/tutti.js';
@@ -102,6 +103,7 @@ async function main() {
   }
   Tiles.init(network, { light: mobile });
   Celle.init({ light: mobile });
+  Istanze.init({ light: mobile });          // fase 4, blocco 7: balconi delle villette, alberi e ulivi dei riquadri
   Terrain.conformer = new RoadConformer(World.conformerFeatures(network));
   network.conformerClearance = (e, n) => Terrain.conformer.clearance(e, n);
   MeshFit.fit(network);                  // blocco M1: la maglia larga non copre le vie né le lascia sospese
@@ -121,7 +123,7 @@ async function main() {
   // Mondo: prima il centro storico, la città arriva dopo (riquadri in sottofondo)
   ui.setStatus('Terreno, case e monumenti…');
   await nextFrame();
-  scene.add(Tiles.group, Celle.group, World.buildPlinth(), World.buildRiver(), World.buildBridge(network), World.buildWalls());
+  scene.add(Tiles.group, Celle.group, Istanze.group, World.buildPlinth(), World.buildRiver(), World.buildBridge(network), World.buildWalls());
   const { tops } = Buildings.build(LANDMARKS.filter((lm) => lm.rock && lm.at).map((lm) => lm.at));
   scene.add(Buildings.arches(network));
   // Blocco N2: la rupe del portico di San Michele delle Grotte conta come un tetto (camera, alberi)
@@ -1228,7 +1230,7 @@ async function main() {
         driver.place(r.edge, r.dir, Math.max(0, r.s - back));
         return r.edge.name;
       },
-      roadWalls, Balconi, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
+      roadWalls, Balconi, Istanze, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
       get mode() { return mode; },
       /** Il mezzo disegnato (root, body, animate): per le prove sul tremolio (blocco 4.5). */
       get vehicle() { return car; },
@@ -1248,6 +1250,7 @@ async function main() {
     if (phase !== 'menu') ui.updateLabels(camera, innerWidth, innerHeight, (mode === 'balloon' || mode === 'osprey') ? 560 : 320, (mode === 'balloon' ? flight.position : mode === 'osprey' ? heli.position : null), CONFIG.balloon.minorLabels);
     Tiles.updateLod(camera);
     Celle.update(camera, sun.target.position, sun.shadow.camera.right);
+    Istanze.update(camera, sun.target.position, sun.shadow.camera.right);
     Balconi.update(camera, dt);
     Cascata.update(dt);
     Corvi.update(dt, camera);

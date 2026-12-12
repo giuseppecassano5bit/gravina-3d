@@ -79,6 +79,21 @@ pagina con `&copie`, che le tiene. Una prova nuova che legge `geometry.attribute
 lo stesso (`GRAVINA_PARAMETRI`). In `impronta` il contatore `scena.memoria.geometries` (geometrie sulla scheda) è cresciuto
 col blocco 4 da 74 a circa 1 050 (le celle mandate alla scheda appena chiuse): è atteso, il mondo è lo stesso.
 
+Istanze (fase 4, blocco 7): balconi delle villette, alberi e ulivi dei riquadri sono `InstancedMesh` (`src/istanze.js`), che
+il ciclo del diorama ricompatta a ogni fotogramma per la camera: le prove che disegnano o leggono le istanze fuori dal ciclo
+lo chiedono da sé (`impronta` chiama `Istanze.update(cam)` prima di ogni inquadratura, `simula` `Istanze.tutte()` prima del
+controllo sulla carreggiata). `istanze.mjs` conta istanze, draw call e triangoli per vista e fa gli scatti prima/dopo:
+
+```bash
+node istanze.mjs conta dopo            # GPU vera, PC e telefono: shots/istanze-dopo.json
+node istanze.mjs scatta prima          # shots/istanze/prima-<vista>.png (villette, ulivi, parco, viste lontane…)
+node istanze.mjs confronta prima dopo  # shots/istanze/diff-<vista>.png e i pixel cambiati per vista
+```
+
+Le viste di guida (villette, meninni, centro, mongolfiera) cambiano di qualche punto percentuale anche fra due esecuzioni
+dello stesso codice (il mezzo si sposta di un soffio): il riferimento è uno scatto «prima2» dalla copia di `main`
+(`GRAVINA_ROOT`); quelle a camera libera sono ripetibili al pixel.
+
 Difetti delle vie nei riquadri (blocco M1; lo strumento viene dal piano dei blocchi M): vie sotto
 il terreno, vie sospese (dove sotto il bordo non c'è né terreno né un'altra via, il disco di un
 incrocio o un muretto), dischi degli incroci sfasati, curve spezzate, vie decorative sovrapposte.
