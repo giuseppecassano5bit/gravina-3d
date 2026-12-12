@@ -16,7 +16,7 @@
     "pages": "node pages.mjs",
     "memoria": "node memoria.mjs",
     "snap": "node snap.mjs",
-    "modelli": "blender --background --factory-startup --python ../blender/quattro_fontane.py && node ../precarica.mjs"
+    "modelli": "blender --background --factory-startup --python ../blender/quattro_fontane.py && blender --background --factory-startup --python ../blender/ponte_acquedotto.py && blender --background --factory-startup --python ../blender/cattedrale.py && node ../precarica.mjs"
   },
   "devDependencies": {
     "playwright": "1.56.1",

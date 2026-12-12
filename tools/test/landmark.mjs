@@ -39,9 +39,16 @@ const { browser, page, logs } = await apriPerScatti({ w: 1100, h: 800 });
 const righe = await misura(page);
 let ok = true;
 for (const r of righe) {
-  const coloriUguali = r.coloriGlb.length > 0 && r.coloriProcedurale?.every((c) => r.coloriGlb.some((g) => g.split(',').every((v, i) => Math.abs(v - c.split(',')[i]) <= 2)));
+  // pochi colori (la fontana): gli stessi nei due (±2/255); molti (il ponte, con la variazione per faccia): ogni colore del .glb
+  // vicino (±3/255) a uno del procedurale
+  const vicino = (a, b, t) => a.split(',').every((v, i) => Math.abs(v - b.split(',')[i]) <= t);
+  const coloriUguali = r.coloriGlb.length > 0 && (r.coloriProcedurale?.length > 16
+    ? r.coloriGlb.every((g) => r.coloriProcedurale.some((c) => vicino(g, c, 3)))
+    : r.coloriProcedurale?.every((c) => r.coloriGlb.some((g) => vicino(g, c, 2))));
   console.log(`${r.id}: ${r.stato} · triangoli procedurale ${r.procedurale}, .glb ${r.glb ?? '—'} · procedurale in scena: ${r.inScena ? 'sì' : 'no'}`);
-  if (r.coloriProcedurale) console.log(`  colori procedurale ${r.coloriProcedurale.length}: ${r.coloriProcedurale.join(' ')}\n  colori .glb ${r.coloriGlb.length}: ${r.coloriGlb.join(' ')}\n  colori: ${coloriUguali ? 'gli stessi (±2/255)' : 'DIVERSI'}`);
+  const elenco = (c) => (c.length > 16 ? `${c.slice(0, 8).join(' ')} …` : c.join(' '));
+  if (r.coloriProcedurale) console.log(`  colori procedurale ${r.coloriProcedurale.length}: ${elenco(r.coloriProcedurale)}\n  colori .glb ${r.coloriGlb.length}: ${elenco(r.coloriGlb)}\n  colori: ${coloriUguali ? 'come il procedurale' : 'DIVERSI'}`);
+  if (!coloriUguali && r.coloriProcedurale?.length > 16) console.log(`  colori del .glb senza un vicino nel procedurale: ${r.coloriGlb.filter((g) => !r.coloriProcedurale.some((c) => vicino(g, c, 3))).join(' ')}`);
   if (r.stato !== 'glb' || r.glb > r.procedurale || r.inScena || !coloriUguali) ok = false;
 }
 const sano = report(logs);

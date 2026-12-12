@@ -1098,6 +1098,28 @@ Blender **da script** (il committente non usa Blender a mano). Il blocco ha fatt
    degeneri), 5 KB. Stessi sei colori (±2/255) e stessa grana negli scatti affiancati di `landmark.mjs --scatti`. Prestazioni
    (Mac M4): 60 fps ovunque, una draw call in più nelle viste dove la fontana è inquadrata (era fusa nel riquadro), triangoli
    ±600 a seconda della vista; peso del sito +5 KB, più il decoder Draco dal CDN (in cache del browser).
+5. **Landmark 2: Ponte Acquedotto e Cattedrale** (12/12/2026, branch `landmark-2`). Scelti perché sono i due simboli dello
+   skyline (Belvedere, gravina, vista dal ponte). Il Purgatorio resta per `landmark-3`.
+   - **Ponte**: `World.buildBridge` ora fa due mesh, la struttura (`ponte-acquedotto`: arcate a due ordini, impalcato, cornici,
+     lesene dei piloni, 1 442 triangoli) e `ponte-sponda` (parapetti, pilastrini e ventagli che seguono le vie, rocce, ruderi,
+     sponda ovest: 7 117). Il .glb (`tools/blender/ponte_acquedotto.py`) sostituisce solo la struttura: 1 180 triangoli,
+     13,5 KB, stesso materiale e colori; il terreno sotto l'asse ogni metro e le quote della via vengono da
+     `tools/test/profilo-ponte.mjs` (`tools/blender/dati/ponte.json`). La sommità dell'impalcato sta 7,7 cm sotto la via
+     (misurato), le fondazioni 1,5 m sotto il DTM come prima. Numero e luci delle arcate non sono documentati (Wikipedia dà
+     solo due ordini, 90 × 37 m, 5,5 m): restano quelli del procedurale. Il .glb risulta più chiaro del procedurale nelle viste
+     da sud: senza ombre i due sono identici (stessi valori di colore), con le ombre il procedurale si faceva ombra da solo sul
+     prospetto in luce.
+   - **Cattedrale**: non più nelle parti comuni del riquadro ma in una mesh sua col materiale dei riquadri (`Buildings.build`),
+     che segue il riquadro con `Tiles.segui` (visibile quando il riquadro è costruito, ombra solo al livello pieno, come prima).
+     Le parti comuni sono uguali a tutti i livelli: nessun salto di sagoma, quota o colore fra lontano e vicino. Il .glb
+     (`tools/blender/cattedrale.py`, 6 225 triangoli contro 8 910, 41,7 KB) porta lo stesso disegno con le quote del diorama
+     (`tools/test/profilo-cattedrale.mjs`: sagoma, assi, piede, gronda, piede del cappellone e terreno a 0,5 m) e risparmia le
+     facce nascoste; in più la cella del campanile è aperta (quattro arcate passanti, balaustra, campana) e la cipolla ha 12
+     spicchi. Il materiale è quello dei landmark (`rilievo: 1`, come le Quattro Fontane).
+   - `Landmark.esterni` raccoglie i procedurali costruiti fuori da `Details`; ogni voce può avere `materiale` e `montato`.
+   - Prestazioni (`prestazioni-landmark2` contro `prestazioni-strade`): telefono «centro» 352 316 → 349 631 triangoli (31 draw
+     call, +1), «partenza» −9 172, PC «alta» 458 429 → 455 482 (+2 draw call); 60 fps ovunque; memoria JS 86 / 87 MB. Peso
+     dei modelli: 60 KB in tutto, scaricati dopo la costruzione.
 
 
 **Istanze (fase 4, blocco 7, 12/12/2026, branch `fase4-7-istanze`).** Analisi sui numeri di `fonti.mjs` (`fonti-main-b7`): un

@@ -962,6 +962,23 @@ const Tiles = {
   },
 
   /**
+   * Landmark 2: `obj` (una mesh fuori dal riquadro, come la Cattedrale) segue il riquadro che contiene (e, n): resta nascosto
+   * finché il riquadro non è costruito e fa ombra solo quando il riquadro la fa (livello pieno). `vecchio`, se c'è, smette di
+   * seguirlo (il procedurale sostituito dal .glb).
+   */
+  segui(e, n, obj, vecchio = null) {
+    const i = clamp(Math.floor((e - this.e0) / this.size), 0, this.nx - 1), j = clamp(Math.floor((n - this.n0) / this.size), 0, this.ny - 1);
+    const t = this.grid[j * this.nx + i], s = (t.seguaci ??= []);
+    if (vecchio && s.includes(vecchio)) s.splice(s.indexOf(vecchio), 1);
+    s.push(obj);
+    if (t.mesh) this._segui(t, obj); else obj.visible = false;
+  },
+  _segui(t, obj) {
+    obj.visible = true;
+    obj.traverse((o) => { if (o.isMesh) o.castShadow = t.mesh.castShadow; });
+  },
+
+  /**
    * Blocco N4b: strati dei dettagli preparati solo quando servono, dopo «Parti» (il Casino di Meninni, le villette):
    * `fn` si esegue prima di chiudere il primo riquadro che tocca il rettangolo `bb` [e0, e1, n0, n1], che deve contenere
    * tutto quello che `fn` disegna (così nessun riquadro toccato è già costruito).
@@ -1091,6 +1108,7 @@ const Tiles = {
     const [a, b] = far === 2 ? t.lod.molto : far ? t.lod.far : t.lod.near;
     t.mesh.geometry.setDrawRange(a * 3, (b - a) * 3);
     t.mesh.castShadow = !far && (!this.light || t.fine);
+    for (const o of t.seguaci ?? []) this._segui(t, o);   // landmark-2: la Cattedrale e il suo .glb
   },
 
   /**

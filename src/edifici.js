@@ -6,7 +6,8 @@ import { Plane, TAU, clamp, fract, hash2, lerp, rng, valueNoise } from './util.j
 import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, EDIFICI, GEO } from './dati.js';
 import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
-import { SURF, Tiles } from './riquadri.js';
+import { SURF, TileBuilder, Tiles } from './riquadri.js';
+import { Landmark } from './landmark.js';
 import { Celle } from './celle.js';
 import { EARTH_FACCIATE, EARTH_QUOTE_TETTI, vieMuro } from './details/index.js';
 import { FACCIATE } from './details/chiese.js';
@@ -282,7 +283,18 @@ const Buildings = {
 
       if (kind === 2) {
         this.roofs.push({ pts: outer, top: gMax + 24 });
-        this.cathedral(tb, outer, base, gMax, stone, stoneDark, roofTiles[0]);
+        // landmark-2: una mesh sua col materiale dei riquadri (prima era nelle parti comuni del riquadro, uguale a tutti i
+        // livelli), che segue il riquadro (visibile quando è costruito, ombra solo al livello pieno) e che il .glb sostituisce.
+        // Riferimento del modello: assi del mondo (x est, y quota assoluta, z sud) con l'origine nel baricentro della sagoma.
+        const tbC = new TileBuilder(4096);
+        this.cathedral(tbC, outer, base, gMax, stone, stoneDark, roofTiles[0]);
+        const mesh = new THREE.Mesh(tbC.build(), Tiles.material);
+        mesh.name = 'cattedrale';
+        mesh.receiveShadow = true;
+        Tiles.segui(ce, cn, mesh);
+        Tiles.group.add(mesh);
+        Landmark.esterni.push({ id: 'cattedrale', mesh, triangoli: tbC.n, matrice: new THREE.Matrix4().makeTranslation(ce, 0, -cn),
+          montato: (radice) => Tiles.segui(ce, cn, radice, mesh) });
         return;
       }
 
@@ -1074,7 +1086,7 @@ const Buildings = {
       const faces = Array.from({ length: 8 }, (_, k) => [Math.cos(yaw + (k * Math.PI) / 4), Math.sin(yaw + (k * Math.PI) / 4)]);
       const fl = DirupoCattedrale.floor(ce + v[0] * (A + 5), cn + v[1] * (A + 5));
       const low = Math.min(...oct(A).map(([e, n]) => Terrain.heightAt(e, n)), fl ? fl.y : Infinity) - 0.6;
-      Buildings.cappellone = { c: [ce, cn], A };
+      Buildings.cappellone = { c: [ce, cn], A, low };   // low: piede sul dirupo (landmark-2, per il .glb)
       const yC = G + 12.4, yD0 = G + 13.1, yD1 = G + 16.9;                     // cornicione, tamburo
       extrude(oct(A), Math.min(base, low), yC, light);
       extrude(oct(A + 0.25), Math.min(base, low), G + 0.2, stone);            // zoccolo di roccia squadrata sul dirupo

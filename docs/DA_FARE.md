@@ -7,12 +7,25 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
 - **ritocchi estetici** (non urgenti), nell'ordine approvato il 12/12/2026: ~~pareti chiare e lisce dei cigli~~ (estetica 1, branch
   `estetica-1-cigli`), ~~campagna e uliveti~~ (estetica 2b, branch `estetica-2-campagna`), ~~dettagli stradali~~ (estetica 2c, branch
   `estetica-3-strade`, qui sotto);
-- **altri landmark `.glb`** dopo il pilota Quattro Fontane (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
+- **altri landmark `.glb`**: ~~Ponte Acquedotto e Cattedrale~~ (branch `landmark-2`, qui sotto); prossimo il Purgatorio (branch
+  `landmark-3`), poi gli altri da scegliere col committente (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
 - **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
   costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
 - **fogli nord** 454131 e 454144 (città moderna a nord, P.I.P.): solo con l'ok del committente; posto pronto in
   `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
   Copernicus vale fino ad allora.
+
+**Landmark 2: Ponte Acquedotto e Cattedrale in `.glb` (12/12/2026, branch `landmark-2`)**: dettagli in `docs/DESIGN.md` 8c,
+punto 5. Ponte: struttura in `.glb` (1 180 triangoli contro 1 442; parapetti, rocce e sponda restano procedurali in
+`ponte-sponda`), impalcato 7,7 cm sotto la via, fondazioni 1,5 m sotto il DTM. Cattedrale: mesh sua che segue il riquadro, `.glb`
+di 6 225 triangoli contro 8 910 con la cella del campanile aperta e la cipolla a 12 spicchi. Viste fisse in
+`tools/test/landmark-viste.mjs` (11 viste, tramonto e giorno; foglio `shots/landmark-prima-dopo.png`). Prestazioni
+(`prestazioni-landmark2` contro `prestazioni-strade`): telefono «centro» 349 631 (prima 352 316), +1/+2 draw call dove i monumenti
+sono in vista, 60 fps. `difetti` come prima (sotto 29, galleggia 12), `rasoio` 0 case, `interazioni` 87/87, `pages` verde,
+`simula` 0/0/0 (dettagli sulla strada vuoto). Resta:
+- numero e luci delle arcate del ponte non verificati sulle foto (Wikipedia dà solo i due ordini): da confrontare con una foto
+  frontale prima di ritoccarli;
+- il Purgatorio (volume nel riquadro, facciata nei dettagli: 2 237 triangoli) in `landmark-3`.
 
 **Estetica 2c: dettagli stradali (12/12/2026, branch `estetica-3-strade`)**: solo nello shader delle vie moderne (tipi 1 e 2),
 senza triangoli né dati nuovi (`docs/DESIGN.md`, 8b punto 6): tracce più scure delle ruote, sporco lungo il cordolo, rappezzi col

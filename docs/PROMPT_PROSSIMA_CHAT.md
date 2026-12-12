@@ -1,30 +1,28 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-**Estetica 2c (dettagli stradali) approvata dal committente (12/12/2026)**, branch `estetica-3-strade`: usura sobria dell'asfalto moderno,
-cordolo smussato e caditoie, solo nello shader (`docs/DESIGN.md` 8b punto 6, `docs/DA_FARE.md`). Strisce, linee d'arresto e
-paletti non fatti: OSM a Gravina ne ha pochissimi. La sua PR verso `main` la unisce il committente da GitHub. Tetto del telefono a
-360k ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
-Ordine approvato: 2a pareti dei cigli (fatta) → 2b campagna e uliveti (fatta) → 2c dettagli stradali (fatta) → **landmark `.glb`**
-→ nuove facciate → fogli nord (solo con l'ok).
+**Landmark 2 (Ponte Acquedotto e Cattedrale in `.glb`) fatto il 12/12/2026** sul branch `landmark-2`: struttura del ponte
+(1 180 triangoli contro 1 442) e Cattedrale (6 225 contro 8 910, cella del campanile aperta, cipolla a 12 spicchi), dettagli in
+`docs/DESIGN.md` 8c punto 5 e `docs/DA_FARE.md`. La PR verso `main` la unisce il committente da GitHub. Tetto del telefono a 360k
+ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
+Ordine approvato: estetica 2a–2c (fatte) → landmark `.glb` (Quattro Fontane, ponte, Cattedrale fatti; **Purgatorio** in
+`landmark-3`) → nuove facciate → fogli nord (solo con l'ok).
 
 Prima di tutto:
 1. `git fetch origin --prune` e `git switch main && git pull --ff-only`: controlla che l'unione ci sia (`git log --oneline -5`,
-   deve comparire «Estetica 2c» o il merge della PR di `estetica-3-strade`). Se manca, fermati e dimmelo.
-2. Elimina il branch, solo se è unito: `git branch -d estetica-3-strade` e, se esiste ancora sul remoto,
-   `git push origin --delete estetica-3-strade` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i
-   file non tracciati (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
-3. GitHub Pages (https://giuseppecassano5bit.github.io/gravina-3d/): ultima esecuzione del deploy riuscita (`gh run list --limit 3`)
-   e `cd tools/test && npm run pages` verde.
-4. Crea un branch nuovo da `main` (per esempio `landmark-2`) e, **prima di toccare `src/`, `modelli/` o `tools/blender/`**,
-   proponimi un piano a passi piccoli (un commit per passo) per i **prossimi landmark `.glb`** dopo il pilota Quattro Fontane, e
-   aspetta l'ok. Il piano deve:
-   - scegliere i 2–3 monumenti dove un modello originale fatto in Blender da script (`tools/blender/`, regole in
-     `docs/VINCOLI.md` e `docs/DESIGN.md` 8c) migliora di più la resa rispetto al procedurale, a parità o con meno triangoli;
-   - stimare triangoli, draw call e peso dei file (Draco) contro il tetto mobile di 360k (oggi «centro» 352 316: margine ~8k);
-   - prevedere scatti prima/dopo a viste fisse (come `tools/test/strade.mjs` e `campagna.mjs`) e alla fine `prestazioni` contro
-     `tools/test/shots/prestazioni-strade.json`, poi `difetti`, `rasoio`, `simula`, `interazioni`, `pages`.
-   Aperto da 2c, da guardare quando capita: una macchia rettangolare puntinata a metà di Via Trieste (circa e 510, n −200), già
-   su `main` prima di 2c (vista «cordolo» di `strade.mjs`).
+   deve comparire il merge della PR di `landmark-2`). Se manca, fermati e dimmelo.
+2. Elimina il branch, solo se è unito: `git branch -d landmark-2` e, se esiste ancora sul remoto, `git push origin --delete
+   landmark-2` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i file non tracciati
+   (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
+3. GitHub Pages: ultima esecuzione del deploy riuscita (`gh run list --limit 3`) e `cd tools/test && npm run pages` verde.
+4. Crea `landmark-3` da `main` e, **prima di toccare `src/`, `modelli/` o `tools/blender/`**, proponimi un piano a passi piccoli
+   per il **Purgatorio** (Santa Maria del Suffragio: volume `Buildings.purgatorioVolume` nel riquadro, 1 133 triangoli, e facciata
+   `Details.purgatorio` nei dettagli, 1 104): come per la Cattedrale, prima una mesh sua che segue il riquadro (`Tiles.segui`,
+   `Landmark.esterni`, scatti identici), poi `profilo-purgatorio.mjs` per le quote e `tools/blender/purgatorio.py` con
+   `lowpoly.py`; saldo di triangoli e draw call contro il tetto di 360k (telefono «centro» oggi 349 631); viste fisse in
+   `landmark-viste.mjs`, alla fine `prestazioni` contro `prestazioni-landmark2.json`, `difetti`, `rasoio`, `simula`,
+   `interazioni`, `pages`. Aspetta l'ok.
+   Da guardare quando capita: numero e luci delle arcate del ponte contro una foto frontale (Wikipedia dà solo i due ordini);
+   la macchia rettangolare puntinata a metà di Via Trieste (circa e 510, n −200), su `main` da prima di 2c.
 
 Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
 nelle prove; fermati per mostrare gli scatti prima di push e PR.

@@ -33,7 +33,9 @@ def palette(nome):
 
 
 def lineare(hex_):
-    """Da #rrggbb (sRGB) ai valori lineari che THREE.Color usa nei colori per vertice."""
+    """Da #rrggbb (sRGB) ai valori lineari che THREE.Color usa nei colori per vertice (una tupla lineare passa così com'è)."""
+    if isinstance(hex_, tuple):
+        return tuple(hex_[:3]) + (1.0,)
     def c(v):
         v /= 255
         return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
@@ -68,11 +70,16 @@ class Modello:
     def _poli(self, punti, colore, m):
         self.facce.append(([self.cornice @ m @ Vector(p) for p in punti], colore))
 
-    def _orienta(self, da):
+    def _orienta(self, da, centro=None):
         """Gira verso l'esterno le facce di un pezzo convesso (o stellato attorno al suo centro), dalla faccia `da` in poi."""
         pezzo = self.facce[da:]
-        punti = [p for f, _ in pezzo for p in f]
-        centro = sum(punti, Vector()) / len(punti)
+        if not pezzo:
+            return
+        if centro is None:
+            punti = [p for f, _ in pezzo for p in f]
+            centro = sum(punti, Vector()) / len(punti)
+        else:
+            centro = self.cornice @ centro
         for k, (f, c) in enumerate(pezzo):
             n = Vector()
             for a, b in zip(f, f[1:] + f[:1]):                  # normale di Newell
@@ -80,18 +87,21 @@ class Modello:
             if n.dot(sum(f, Vector()) / len(f) - centro) < 0:
                 self.facce[da + k] = (f[::-1], c)
 
-    def box(self, w, h, d, colore, x=0.0, y=0.0, z=0.0, rz=0.0):
-        """Parallelepipedo con la base alla quota y, centrato in (x, z), girato di rz attorno a z (come wallFrame.box)."""
+    def box(self, w, h, d, colore, x=0.0, y=0.0, z=0.0, rz=0.0, senza=()):
+        """Parallelepipedo con la base alla quota y, centrato in (x, z), girato di rz attorno a z (come wallFrame.box).
+        `senza`: facce nascoste da non fare, 'dietro' (z−, contro il muro), 'sotto' (y−), 'sopra' (y+)."""
         da = len(self.facce)
         m = sposta(x, y + h / 2, z) @ rot_z(rz)
         a, b, c = w / 2, h / 2, d / 2
         P = [(-a, -b, -c), (a, -b, -c), (a, b, -c), (-a, b, -c), (-a, -b, c), (a, -b, c), (a, b, c), (-a, b, c)]
-        for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 3, 7, 4)):
-            self._poli([P[i] for i in f], colore, m)
-        self._orienta(da)
+        nomi = ('dietro', 'davanti', 'sotto', 'sopra', 'destra', 'sinistra')
+        for nome, f in zip(nomi, ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 3, 7, 4))):
+            if nome not in senza:
+                self._poli([P[i] for i in f], colore, m)
+        self._orienta(da, centro=m @ Vector((0, 0, 0)))
 
-    def tornio(self, profilo, lati, colore, x=0.0, y=0.0, z=0.0):
-        """Solido di rotazione attorno a y (come LatheGeometry): profilo [(raggio, quota)], raggio 0 alle punte."""
+    def tornio(self, profilo, lati, colore, x=0.0, y=0.0, z=0.0, fase=0.0):
+        """Solido di rotazione attorno a y (come LatheGeometry, `fase` = phiStart): profilo [(raggio, quota)], raggio 0 alle punte."""
         da = len(self.facce)
         m = sposta(x, y, z)
         anelli = []
@@ -99,7 +109,7 @@ class Modello:
             if r == 0:
                 anelli.append([(0.0, q, 0.0)])
             else:
-                anelli.append([(r * math.sin(2 * math.pi * k / lati), q, r * math.cos(2 * math.pi * k / lati)) for k in range(lati)])
+                anelli.append([(r * math.sin(fase + 2 * math.pi * k / lati), q, r * math.cos(fase + 2 * math.pi * k / lati)) for k in range(lati)])
         for A, B in zip(anelli, anelli[1:]):
             for k in range(lati):
                 k1 = (k + 1) % lati
@@ -140,6 +150,104 @@ class Modello:
         for f in F:
             self._poli([V[i] for i in f], colore, sposta(x, y, z))
         self._orienta(da)
+
+
+    # ── landmark-2: pezzi per archi, volte e cupole (Ponte Acquedotto, Cattedrale) ────────────────────────────────────
+
+    def faccia(self, punti, colore):
+        """Una faccia piana già girata dal chiamante (punti in senso antiorario visti da fuori); anche concava."""
+        self._poli([tuple(p) for p in punti], colore, Matrix.Identity(4))
+
+    def lastra(self, contorno, spessore, colore, x=0.0, y=0.0, z=0.0, retro=True):
+        """Contorno 2D semplice [(x, y)], anche concavo (archi, timpani), estruso lungo z da 0 a `spessore`.
+
+        L'orientamento viene dall'area con segno del contorno, non dal centro: vale anche per le sagome concave.
+        Con retro=False manca la faccia dietro (z = 0), quando sta contro un muro.
+        """
+        m = sposta(x, y, z)
+        area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(contorno, contorno[1:] + contorno[:1]))
+        c = contorno if area > 0 else contorno[::-1]                 # antiorario visto da +z
+        davanti = [(px, py, spessore) for px, py in c]
+        dietro = [(px, py, 0.0) for px, py in c[::-1]]
+        self._poli(davanti, colore, m)
+        if retro:
+            self._poli(dietro, colore, m)
+        n = len(c)
+        for k in range(n):
+            k1 = (k + 1) % n
+            (ax, ay), (bx, by) = c[k], c[k1]
+            if abs(ax - bx) + abs(ay - by) < 1e-6:
+                continue
+            self._poli([(ax, ay, 0.0), (bx, by, 0.0), (bx, by, spessore), (ax, ay, spessore)], colore, m)
+
+    def lastra_con_fori(self, contorno, fori, spessore, colore, colore_fianchi=None, retro=True):
+        """Contorno 2D semplice [(x, y)] con fori (archi passanti), estruso lungo z da 0 a `spessore`. Le facce davanti e
+        dietro si triangolano con i fori (mathutils.geometry.tessellate_polygon); i fianchi dei fori guardano il vuoto.
+        `colore` e `colore_fianchi` possono essere funzioni (indice della faccia → colore), per la variazione per faccia."""
+        from mathutils.geometry import tessellate_polygon
+        col = colore if callable(colore) else (lambda k: colore)
+        cf = colore_fianchi or col
+        cf = cf if callable(cf) else (lambda k, c=cf: c)
+        area = lambda c: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(c, c[1:] + c[:1]))
+        fuori = contorno if area(contorno) > 0 else contorno[::-1]                   # antiorario
+        buchi = [f if area(f) < 0 else f[::-1] for f in fori]                         # orari
+        anelli = [fuori] + buchi
+        punti = [p for an in anelli for p in an]
+        k = 0
+        for z, verso in ((spessore, 1), (0.0, -1))[:2 if retro else 1]:
+            for t in tessellate_polygon([[Vector((x, y, 0)) for x, y in an] for an in anelli]):
+                a, b, c = (punti[i] for i in t)
+                giro = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+                tri = [a, b, c] if (giro > 0) == (verso > 0) else [a, c, b]
+                self._poli([(x, y, z) for x, y in tri], col(k), Matrix.Identity(4))
+                k += 1
+        for an in anelli:
+            n = len(an)
+            for i in range(n):
+                (ax, ay), (bx, by) = an[i], an[(i + 1) % n]
+                if abs(ax - bx) + abs(ay - by) < 1e-6:
+                    continue
+                self._poli([(ax, ay, 0.0), (bx, by, 0.0), (bx, by, spessore), (ax, ay, spessore)], cf(k), Matrix.Identity(4))
+                k += 1
+
+    def prisma(self, pianta, y0, y1, colore, tetto=True, fondo=False):
+        """Pianta [(x, z)] semplice, anche concava, alzata in verticale da y0 a y1 (muri, basamenti, tamburi)."""
+        area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pianta, pianta[1:] + pianta[:1]))
+        p = pianta if area < 0 else pianta[::-1]                     # orario nel piano (x, z): antiorario visto dall'alto
+        n = len(p)
+        for k in range(n):
+            (ax, az), (bx, bz) = p[k], p[(k + 1) % n]
+            self._poli([(ax, y0, az), (bx, y0, bz), (bx, y1, bz), (ax, y1, az)], colore, Matrix.Identity(4))
+        if tetto:
+            self._poli([(x, y1, z) for x, z in p], colore, Matrix.Identity(4))
+        if fondo:
+            self._poli([(x, y0, z) for x, z in p[::-1]], colore, Matrix.Identity(4))
+
+    def volta(self, x0, x1, cx, cy, r, z0, z1, colore, segmenti=8):
+        """Intradosso di un arco a tutto sesto (da x0 a x1, centro (cx, cy), raggio r) per lo spessore da z0 a z1:
+        la superficie curva sotto l'arco, girata verso il vuoto. x0 e x1 sono le imposte (cx ± r)."""
+        pts = arco(cx, cy, r, math.pi, 0.0, segmenti)
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            self._poli([(ax, ay, z0), (bx, by, z0), (bx, by, z1), (ax, ay, z1)], colore, Matrix.Identity(4))
+
+
+def arco(cx, cy, r, da, a, segmenti):
+    """Punti di un arco di circonferenza da angolo `da` ad `a` (radianti, 0 = +x, π/2 = +y), estremi compresi."""
+    return [(cx + r * math.cos(da + (a - da) * k / segmenti), cy + r * math.sin(da + (a - da) * k / segmenti)) for k in range(segmenti + 1)]
+
+
+def cerchio(r, lati, fase=0.0):
+    """Poligono regolare di raggio r (punti [(x, y)] in senso antiorario), il primo vertice all'angolo `fase`."""
+    return [(r * math.cos(fase + 2 * math.pi * k / lati), r * math.sin(fase + 2 * math.pi * k / lati)) for k in range(lati)]
+
+
+def rot_x(a):
+    return Matrix.Rotation(a, 4, 'X')
+
+
+def cupola(r, h, anelli=4):
+    """Profilo per `tornio` di una calotta (quarto d'ellisse) di raggio r e altezza h, con la punta in cima."""
+    return [(r * math.cos(k / anelli * math.pi / 2), h * math.sin(k / anelli * math.pi / 2)) for k in range(anelli)] + [(0, h)]
 
 
 def quadratica(a, c, b, divisioni):

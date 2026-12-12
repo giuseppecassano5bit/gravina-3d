@@ -16,7 +16,7 @@
     clic su `index.html`: da `file://` la pagina lo dice;
   - restano validi Three.js da CDN, low-poly, `flatShading`, tutto procedurale, niente servizi a pagamento né backend.
 
-- **Landmark `.glb` (decisione del committente dell'11/12/2026; fase 3, blocco E: loader e pilota fatti, gli altri monumenti da fare)**: eccezione a «tutto
+- **Landmark `.glb` (decisione del committente dell'11/12/2026; fase 3, blocco E: loader e pilota fatti; landmark-2, 12/12/2026: Ponte Acquedotto e Cattedrale)**: eccezione a «tutto
   procedurale» solo per 10–15 monumenti iconici, con modelli `.glb` compressi con Draco. Solo **modelli originali low-poly
   fatti in Blender**: niente estrazioni da Google Earth né modelli di terzi con licenze o crediti incompatibili (resta
   l'unico credito). Serviti dal sito (`?v=`), decoder dal CDN di Three.js, nessuna dipendenza npm. Ogni `.glb` sostituisce il
@@ -28,6 +28,10 @@
   una mesh sua (non fusa nei riquadri) e lo mette in `Details.procedurali`: costa una draw call in più quando il monumento è in
   vista. Il materiale è `vertexColorMaterial({ materia: true, rilievo: 1 })` (luce, nebbia e grana come il resto, non lo shader
   dei riquadri). Prima di unire: `node landmark.mjs --scatti` (triangoli, colori, scatti procedurale/.glb) e `npm run pages`.
+  Un procedurale costruito fuori da `Details` (ponte in `World.buildBridge`, Cattedrale in `Buildings.build`) va in
+  `Landmark.esterni`; se stava nelle parti comuni di un riquadro segue il riquadro con `Tiles.segui` (visibile a riquadro
+  costruito, ombra solo al livello pieno). Le quote del terreno il modello le prende dal diorama (`tools/test/profilo-*.mjs` →
+  `tools/blender/dati/`); niente sulla carreggiata (l'impalcato del ponte sta 8 cm sotto la via).
 
 - **A piedi in libertà** (richiesta del committente del 09/12/2026): è un'eccezione a «solo vie reali» che vale solo per il
   visitatore a piedi (`Passeggiata`): va dove vuole, ma non attraversa le case né salta muraglioni e dirupo. Mezzi e giro invariati.
