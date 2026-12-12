@@ -1,29 +1,23 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`estetica-1-cigli`**. Rispondi sempre in italiano.
 
-**Fase 4 conclusa e approvata dal committente (12/12/2026).** Il blocco 8 (`fase4-8-espansione`: zolle e fogli nei dati, gancio
-per i dati per zolla, livello «molto lontano» per il V-22; P6 scartato per le draw call) è nella sua PR verso `main`, che il
-committente unisce da GitHub. Budget ritarato: **500k triangoli PC, 360k telefono (provvisorio)**, draw call 90 / 70. Numeri finali
-in docs/DESIGN.md, sezione 8, e in `tools/test/shots/*-finale-b8.json`.
+Stato (12/12/2026): PR #56 (blocco 8) unita, branch `fase4-8-espansione` eliminato, Pages verde. Tetto del telefono a 360k ancora
+**provvisorio**: il committente riferisce i numeri della prova sul telefono vero con `?debug` (fps in «centro» e «alta», calore,
+ricarica, colori degli alberi). Ordine approvato dei ritocchi: 2a pareti dei cigli → 2b campagna e uliveti → 2c dettagli stradali →
+landmark `.glb` → nuove facciate → fogli nord (solo con l'ok).
+
+**2a fatto sul branch `estetica-1-cigli`** (2 commit, non pushato): tipo `PARETE` (21) nello shader della città per le facce di
+roccia ripide (banchi, giunti, patina, colature, ombra alla base); triangoli e memoria identici, `difetti`, `rasoio`, `simula`
+verdi. Foglio prima/dopo: `tools/test/shots/dtm6/foglio-cigli-prima-dopo.jpg`. Dettagli in docs/DA_FARE.md e docs/DESIGN.md (8b, 4).
 
 Prima di tutto:
-1. `git fetch origin` e `git switch main && git pull`: controlla che il merge del blocco 8 ci sia (`git log --oneline -5`, deve
-   comparire «Fase 4, blocco 8» o i commit «Blocco 8, P…»). Se manca, fermati e dimmelo.
-2. Elimina il branch del blocco 8, solo se è unito: `git branch -d fase4-8-espansione` (con `-d`, non `-D`) e, se esiste ancora
-   sul remoto, `git push origin --delete fase4-8-espansione`. Non toccare gli altri branch (né quelli del 9 dicembre) né i file
-   non tracciati (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
-3. Verifica GitHub Pages (https://giuseppecassano5bit.github.io/gravina-3d/): l'ultima esecuzione del deploy va a buon fine
-   (`gh run list --limit 3`), la pagina si apre e arriva a «Pronto», e i dati scaricati hanno le versioni `?v=` di `main`
-   (`dati/geo.json?v=3ea0761c8d`). In locale basta `cd tools/test && npm run pages`.
-4. Leggi la **coda dopo la Fase 4** in cima a docs/DA_FARE.md e proponimi da dove partire, con un piano breve per il primo punto.
-   La mia proposta di partenza è la **prova su un telefono vero**, perché conferma o corregge il tetto provvisorio di 360k che
-   vale per tutto il resto: fps in «centro» (352k) e «alta» (300k), calore, memoria della scheda (circa 173 MB di geometrie),
-   colori degli alberi istanziati, ricarica dopo la perdita del contesto WebGL. Il committente apre il sito dal telefono e
-   riferisce; tu prepari cosa guardare (con `?debug` la riga in basso dà fps, triangoli e draw call). Poi, nell'ordine:
-   ritocchi estetici (campagna e uliveti, dettagli stradali, pareti chiare dei cigli), altri landmark `.glb`, nuove facciate
-   (programma sospeso qui sotto), fogli nord 454131 e 454144 solo con l'ok del committente.
+1. Chiedi l'esito della revisione degli scatti. Se il committente approva: `npm run interazioni` e `npm run pages` (non ancora
+   rieseguiti), poi push del branch e PR verso `main` solo col suo ok. Se chiede ritocchi: valori nel ramo `cityKind > 20.5` di
+   `cityMaterial` in `src/riquadri.js`, riscatti con `node dtm6.mjs scatti NOME fondovico-pendio,gravina-da-nord,…` e
+   `node dtm6.mjs foglio cigli-prima NOME viste`.
+2. Poi 2b (campagna e uliveti) su un branch nuovo da `main`, con bozza breve prima di toccare la geometria.
 
 Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
-nelle prove.
+nelle prove; non toccare i branch del 9 dicembre né i file non tracciati.
 
 ---
 
