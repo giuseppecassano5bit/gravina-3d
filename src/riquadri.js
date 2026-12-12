@@ -171,6 +171,21 @@ function cityMaterial() {
           else if (sw > 0.0 && lat > hw - sw - 0.2) c = ${v3('#e4dccb')};
           else if (cityKind > 1.5 && hw > 2.4 && abs(lat - (hw - 0.35)) < 0.09) c = mix(c, ${v3('#e8e2d2')}, fade);
           else if (dash > 0.5 && lat < 0.09 && fract(along / 6.0) < 0.5) c = mix(c, ${v3('#eee8da')}, fade);
+          if (sw > 0.0 && hw < 40.0) {
+            // Estetica 2c, passo 5: il cordolo smussato (rilievo finto con mAlt: lo spigolo sale di 12 cm verso il marciapiede)
+            // e le caditoie a filo del cordolo, una ogni ~25 m per lato, disegnate e lievemente incassate: niente geometria.
+            float kb = cw + 0.2;
+            mAlt = 0.12 * smoothstep(cw + 0.02, kb - 0.03, lat) - 0.025 * (1.0 - smoothstep(0.0, 0.06, cw - lat)) * step(lat, cw);
+            float side = step(0.0, sy), k = floor(along / 25.0), a0 = k * 25.0 + 4.0 + 17.0 * cityHash(vec2(k, side + floor(hw * 10.0)));
+            vec2 g = vec2(along - a0, cw - 0.05 - lat);                    // metri dal bordo della caditoia lungo la via e verso il centro
+            if (vic > 0.0 && abs(g.x) < 0.42 && g.y > 0.0 && g.y < 0.42) {
+              float telaio = 1.0 - step(0.05, min(0.42 - abs(g.x), min(g.y, 0.42 - g.y)));
+              float sbarre = step(0.45, fract(g.x / 0.07));
+              float fn = 1.0 - smoothstep(0.02, 0.05, fwidth(along));
+              c = mix(c, telaio > 0.5 ? ${v3('#56524c')} : mix(${v3('#2c2a28')}, ${v3('#4a4743')}, sbarre * fn), vic);
+              mAlt = -0.02 * (1.0 - telaio) * (1.0 - sbarre) * fn * vic;
+            }
+          }
         }
       } else if (cityKind < 5.5) {
         // Facciate: finestre con le persiane per piano e campata, negozi al piano terra.

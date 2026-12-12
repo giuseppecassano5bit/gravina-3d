@@ -22,8 +22,10 @@ const VISTE = [
   { vista: 'centro-storico', e: 147, n: -8, y: 't+1.8', guarda: [190, -17, 't+0.8'], fov: 60 },
   // asfalto del centro storico (tipo 10, Via Fornaci verso Piazza Pellicciari): deve restare com'è
   { vista: 'centro-asfalto', e: 122, n: -202, y: 't+1.8', guarda: [136, -165, 't+0.5'], fov: 60 },
-  // asfalto moderno vicino al centro (Via Giuseppe Lopriore)
-  { vista: 'via-moderna', e: 331, n: -255, y: 't+1.8', guarda: [331, -295, 't+0.5'], fov: 60 },
+  // altro asfalto del centro storico (tipo 10, Via Giuseppe Lopriore)
+  { vista: 'centro-asfalto-2', e: 331, n: -255, y: 't+1.8', guarda: [331, -295, 't+0.5'], fov: 60 },
+  // caditoie e cordolo da vicino, su Via Trieste prima dell'incrocio con Via Milano
+  { vista: 'cordolo', e: 512, n: -195, y: 't+1.3', guarda: [506, -210, 't'], fov: 60 },
   // via larga di periferia (Via Alcide De Gasperi verso la provinciale per Matera)
   { vista: 'periferia', e: 300, n: -620, y: 't+1.6', guarda: [233, -735, 't+0.5'], fov: 60 },
   // vista alta come dal V-22 sulla città moderna: la lettura da lontano non deve sporcarsi
