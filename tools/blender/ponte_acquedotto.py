@@ -123,4 +123,4 @@ for z in (-0.18, W + 0.18):
         if y1 - y0 >= 2:
             M.box(2.2, y1 - y0, 0.5, STONE, xp, y0, z)
 
-lp.esporta(M, 'modelli/ponte-acquedotto.glb', MASSIMO, nome='ponte')
+lp.esporta(M, 'modelli/ponte-acquedotto.glb', MASSIMO, nome='ponte-acquedotto-modello')

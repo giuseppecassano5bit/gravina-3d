@@ -28,6 +28,7 @@ const VISTE = [
   { vista: 'cattedrale-facciata', e: -29, n: -2, y: 't+1.7', guarda: [-11, 0, 't+10'], fov: 72 },
   { vista: 'cattedrale-gravina', e: -70, n: 95, y: 't+3', guarda: [0, 8, 't+12'], fov: 45 },
   { vista: 'cattedrale-ponte', e: -24, n: 297, y: -10.3, guarda: [0, 0, 't+14'], fov: 30 },
+  { vista: 'cattedrale-campanile', e: 22, n: -30, y: 't+22', guarda: [37, -2, 28], fov: 40 },
   { vista: 'cattedrale-alto', e: 70, n: -70, y: 't+65', guarda: [0, 0, 't+5'], fov: 50 },
 ];
 const LUCI = ['tramonto', 'giorno'];
