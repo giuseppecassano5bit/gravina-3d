@@ -18,6 +18,8 @@ const VISTE = [
   { vista: 'uliveto-alto', e: -500, n: 70, y: 't+28', guarda: [-433, 131, 't'], fov: 55 },
   // uliveto grande a sud-est (angolo 50°)
   { vista: 'uliveto-sud-est', e: 930, n: -720, y: 't+14', guarda: [1004, -796, 't'], fov: 55 },
+  // muretti a secco sul bordo nord dell'uliveto sud-est, da vicino (estetica 2b, passo 4)
+  { vista: 'muretti', e: 980, n: -615, y: 't+2', guarda: [1010, -645, 't+0.5'], fov: 60 },
   // Botromagno e la campagna attorno, dal versante sud
   { vista: 'botromagno', e: -330, n: -60, y: 't+45', guarda: [-232, 80, 't'], fov: 55 },
   // Capotenda, verso la gola
