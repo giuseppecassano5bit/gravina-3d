@@ -1,29 +1,33 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-**Fase 4 conclusa e approvata dal committente (12/12/2026).** Il blocco 8 (`fase4-8-espansione`: zolle e fogli nei dati, gancio
-per i dati per zolla, livello «molto lontano» per il V-22; P6 scartato per le draw call) è nella sua PR verso `main`, che il
-committente unisce da GitHub. Budget ritarato: **500k triangoli PC, 360k telefono (provvisorio)**, draw call 90 / 70. Numeri finali
-in docs/DESIGN.md, sezione 8, e in `tools/test/shots/*-finale-b8.json`.
+**Estetica 1 (pareti dei cigli) approvata dal committente (12/12/2026)**, senza gradoni geometrici: tipo `PARETE` (21) nello shader
+della città, solo colore (triangoli e memoria identici). La sua PR da `estetica-1-cigli` verso `main` la unisce il committente da
+GitHub. Tetto del telefono a 360k ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
+Ordine approvato: 2a pareti dei cigli (fatta) → **2b campagna e uliveti vicini** → 2c dettagli stradali → landmark `.glb` → nuove
+facciate → fogli nord (solo con l'ok).
 
 Prima di tutto:
-1. `git fetch origin` e `git switch main && git pull`: controlla che il merge del blocco 8 ci sia (`git log --oneline -5`, deve
-   comparire «Fase 4, blocco 8» o i commit «Blocco 8, P…»). Se manca, fermati e dimmelo.
-2. Elimina il branch del blocco 8, solo se è unito: `git branch -d fase4-8-espansione` (con `-d`, non `-D`) e, se esiste ancora
-   sul remoto, `git push origin --delete fase4-8-espansione`. Non toccare gli altri branch (né quelli del 9 dicembre) né i file
-   non tracciati (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
-3. Verifica GitHub Pages (https://giuseppecassano5bit.github.io/gravina-3d/): l'ultima esecuzione del deploy va a buon fine
-   (`gh run list --limit 3`), la pagina si apre e arriva a «Pronto», e i dati scaricati hanno le versioni `?v=` di `main`
-   (`dati/geo.json?v=3ea0761c8d`). In locale basta `cd tools/test && npm run pages`.
-4. Leggi la **coda dopo la Fase 4** in cima a docs/DA_FARE.md e proponimi da dove partire, con un piano breve per il primo punto.
-   La mia proposta di partenza è la **prova su un telefono vero**, perché conferma o corregge il tetto provvisorio di 360k che
-   vale per tutto il resto: fps in «centro» (352k) e «alta» (300k), calore, memoria della scheda (circa 173 MB di geometrie),
-   colori degli alberi istanziati, ricarica dopo la perdita del contesto WebGL. Il committente apre il sito dal telefono e
-   riferisce; tu prepari cosa guardare (con `?debug` la riga in basso dà fps, triangoli e draw call). Poi, nell'ordine:
-   ritocchi estetici (campagna e uliveti, dettagli stradali, pareti chiare dei cigli), altri landmark `.glb`, nuove facciate
-   (programma sospeso qui sotto), fogli nord 454131 e 454144 solo con l'ok del committente.
+1. `git fetch origin --prune` e `git switch main && git pull --ff-only`: controlla che l'unione ci sia (`git log --oneline -5`,
+   deve comparire «Estetica 1»). Se manca, fermati e dimmelo.
+2. Elimina il branch, solo se è unito: `git branch -d estetica-1-cigli` (con `-d`) e, se esiste ancora sul remoto,
+   `git push origin --delete estetica-1-cigli`. Non toccare gli altri branch (né quelli del 9 dicembre) né i file non tracciati
+   (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
+3. GitHub Pages (https://giuseppecassano5bit.github.io/gravina-3d/): ultima esecuzione del deploy riuscita (`gh run list --limit 3`)
+   e `cd tools/test && npm run pages` verde.
+4. Proponimi il piano del punto **2b** (campagna e uliveti vicini) su un branch nuovo da `main` (per esempio `estetica-2-campagna`),
+   con una bozza di 5–6 righe prima di toccare la geometria. Spunti già visti nel codice:
+   - ulivi: oggi chioma tonda unica `#8a9a5b` (sparsi in `Tiles._trees`, a filari ogni 7 m in `Tiles._olives`, quelli del canyon in
+     `src/paesaggio.js`), tutti istanze (`src/istanze.js`): chioma verde-argento a due toni, tronco più basso e storto, età e
+     dimensioni diverse, sempre con la stessa forma istanziata (niente draw call in più);
+   - campi: oggi colore per faccia a grandi macchie (`fieldGold`, `fieldOlive`, `fieldOchre` in `_groundColor`): appezzamenti con
+     solchi orientati, stoppie, terra arata e maggese disegnati dallo shader (un tipo di superficie nuovo, come `PARETE`), terra
+     lavorata a strisce fra i filari (`COVER.FILARI`);
+   - eventuali muretti a secco o siepi ai confini: geometria, solo da vicino (celle) e solo se il peso resta trascurabile;
+   - prove: scatti prima/dopo da 4–5 viste della campagna (Botromagno, sponda ovest, Capotenda, strada per Matera), `prestazioni`
+     contro `tools/test/shots/prestazioni-cigli.json`, poi `difetti`, `rasoio`, `simula`, `interazioni`, `pages`.
 
 Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
-nelle prove.
+nelle prove; fermati per mostrare gli scatti prima di push e PR.
 
 ---
 

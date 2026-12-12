@@ -133,9 +133,13 @@ const World = {
     if (r < 0.2 || f < -0.35) c.lerp(this._dry ??= new THREE.Color('#bba66a'), 0.55);   // erba secca tra le pietre
   },
 
-  /** Colore di una faccia del terreno: roccia, gradoni, macchia, piazze, campi… */
+  /**
+   * Colore di una faccia del terreno: roccia, gradoni, macchia, piazze, campi… Restituisce true se la faccia è una parete di
+   * roccia a strati (estetica 1: lo shader ci disegna strati, colature e ombra alla base, `Tiles` le dà il tipo PARETE).
+   */
   faceColor(c, pal, { cy, slope, zone, side, ce, cn, areas }) {
     const T = CONFIG.terrain;
+    let roccia = false;
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
     const plat = side < 0 ? SpondaOvest.plateau(ce, cn) : 0;
     if (plat > 0 && SpondaOvest.inLanding(ce, cn)) {
@@ -152,6 +156,7 @@ const World = {
       const band = Math.floor((cy - T.floorY) / 3.2);          // strati di tufo per quota
       c.copy(pal.strata[((band % 4) + 4) % 4]);
       if (slope > 0.85) c.lerp(pal.ledge, 0.5);                 // cenge con un po' di macchia
+      roccia = true;
     } else if (zone === ZONE.SLOPE) {
       c.copy(r > 0.55 ? pal.ledge : pal.slope).lerp(pal.scrub, side < 0 ? 0.35 : 0.12);
     } else if (side > 0) {
@@ -169,6 +174,7 @@ const World = {
       c.copy(f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold);
     }
     c.multiplyScalar(0.95 + r * 0.1);                           // piccola variazione "pietra viva"
+    return roccia;
   },
 
   /** Basamento scuro sotto ogni zolla, come un plastico da esposizione. */

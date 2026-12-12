@@ -33,7 +33,7 @@ import { Istanze, forma } from './istanze.js';
  * ═══════════════════════════════════════════════════════════════════════ */
 
 /** Tipi di superficie disegnati dallo shader della città (attributo aInfo.x). */
-const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18 };
+const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21 };
 /** Blocco N1: tipo di superficie dello shader per il codice OSM delle vie del centro storico (edge.surface). */
 const PAVING = [SURF.PAVE, SURF.PAVE, SURF.ASPH, SURF.COBBLE, SURF.EARTH, SURF.ROMBI];
 /** Blocco 4.5: quanto sballotta il mezzo su ogni superficie del centro storico (l'asfalto niente). */
@@ -109,6 +109,10 @@ function cityMaterial() {
     varying vec4 vInfo;
     varying vec3 vWPos;
     float cityHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    float cityNoise(vec2 p) {
+      vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(cityHash(i), cityHash(i + vec2(1.0, 0.0)), u.x), mix(cityHash(i + vec2(0.0, 1.0)), cityHash(i + 1.0), u.x), u.y);
+    }
     vec3 cityShutter(float r) { return r < 0.2 ? ${shutters[0]} : r < 0.4 ? ${shutters[1]} : r < 0.6 ? ${shutters[2]} : r < 0.8 ? ${shutters[3]} : ${shutters[4]}; }
   `;
   const body = /* glsl */ `
@@ -117,7 +121,7 @@ function cityMaterial() {
       vec3 c = diffuseColor.rgb;
       vec3 glow = vec3(0.0);
       // materia (fase 3, blocco D): strato dell'atlante per tipo di superficie
-      mStrato = cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
+      mStrato = cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 7.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 8.5 ? ${MATERIA.TUFO}.0 : cityKind < 9.5 ? ${MATERIA.PIETRA}.0
         : cityKind < 10.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 11.5 ? ${MATERIA.PIETRA}.0 : cityKind < 12.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 13.5 ? ${MATERIA.PIETRA}.0 : cityKind < 15.5 ? ${MATERIA.TUFO}.0 : ${MATERIA.INTONACO}.0;
@@ -236,6 +240,28 @@ function cityMaterial() {
           float rr = length(vec2(along - a0, lat));
           if (rr < 0.34) c = mix(c, rr > 0.29 ? ${v3('#3b3835')} : ${v3('#5a5651')} * (0.9 + 0.2 * step(0.5, fract((along - a0) * 6.0))), fade);   // tombino
         }
+      } else if (cityKind > 20.5) {
+        // Pareti di roccia dei cigli, della falesia e della gola (estetica 1): banchi di calcarenite di spessore diverso,
+        // appena ondulati, coi giunti più scuri; colature scure dalla cima; base più scura e verdastra (umidità, muschio).
+        // Il disegno usa le coordinate del mondo (niente salti fra una faccia e l'altra) e si sfuma con la distanza.
+        vec2 xz = vWPos.xz;
+        float y = vWPos.y + 0.5 * (cityNoise(xz * 0.02) - 0.5) + 0.25 * (cityNoise(xz * 0.13) - 0.5);
+        float fw = fwidth(y), fino = 1.0 - smoothstep(0.25, 0.9, fw), vic = 1.0 - smoothstep(0.35, 1.1, length(fwidth(xz)));
+        float banco = floor(y / 4.3), strato = floor(y / 1.15);
+        float tono = 0.9 + 0.16 * cityHash(vec2(banco, 3.7)) + 0.06 * (cityHash(vec2(strato, 9.1)) - 0.5) * fino;
+        c *= tono;
+        float giunto = abs(fract(y / 4.3) - 0.04) * 4.3;                        // in metri dal giunto del banco
+        c *= 1.0 - 0.22 * (1.0 - smoothstep(0.08, 0.08 + 1.5 * fw, giunto)) * max(fino, 0.35);
+        float pat = smoothstep(0.55, 0.85, cityNoise(xz * 0.03 + vec2(y * 0.04, 0.0)));
+        c = mix(c, c * ${v3('#f2dcb8')} * 1.05, pat * 0.55);                  // patina ocra a chiazze
+        float col = smoothstep(0.58, 0.9, cityNoise(vec2(xz.x * 0.9 + xz.y * 0.13, xz.y * 0.9 - xz.x * 0.13)));
+        float daCima = vInfo.z - vWPos.y, lung = 3.0 + 9.0 * cityHash(floor(xz * 0.9));
+        float k = vInfo.z < 900.0 ? 1.0 - smoothstep(0.0, lung, daCima) : 0.35;
+        c = mix(c, c * ${v3('#8f877c')}, col * (0.35 + 0.65 * k) * 0.75 * vic);    // colature (da lontano sfumano: niente puntinato)
+        float alto = vWPos.y - vInfo.y;
+        float base = vInfo.y > -900.0 ? 1.0 - smoothstep(0.0, 4.5, alto) : 0.0;
+        c *= 1.0 - 0.3 * base;                                                  // ombra alla base
+        c = mix(c, c * ${v3('#b7c49a')}, base * base * 0.6);                    // umidità e muschio al piede
       } else if (cityKind > 19.5) {
         glow = c * vInfo.y;   // prospetti con il campo chiaro: intonaco o pietra chiara che resta chiara anche in ombra
       } else if (cityKind > 17.5) {
@@ -1079,13 +1105,25 @@ const Tiles = {
       const cy = (A[1] + B[1] + D[1]) / 3, ce = (vE[a] + vE[b] + vE[d]) / 3, cn = (vN[a] + vN[b] + vN[d]) / 3;
       const zone = Math.max(vZone[a], vZone[b], vZone[d]);
       faceInfo = ce > pbb[0] && ce < pbb[1] && cn > pbb[2] && cn < pbb[3] && Plane.contains(piazza, ce, cn) ? rombi : null;
+      let roccia;
       if (Terrain.procWeight(ce, cn) >= 0.5) {
-        World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas });
+        roccia = World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas });
         if (coarse) { /* niente punti per grotte e abitazioni */ }
         else if (zone === ZONE.WALL && slope < 0.55 && vSide[a] > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
         else if (zone === ZONE.WALL && slope < 0.6 && vSide[a] < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
         else if (zone === ZONE.SLOPE && slope < 0.62 && vSide[a] > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
-      } else this._groundColor(col, pal, { cy, slope, zone, ce, cn });
+      } else roccia = this._groundColor(col, pal, { cy, slope, zone, ce, cn });
+      // Estetica 1: le pareti ripide di roccia (cigli tagliati, falesia, gola) prendono il tipo PARETE: strati, colature e
+      // ombra alla base dallo shader, anche da lontano, senza triangoli in più. a = quota del piede, b = quota della cima,
+      // solo se lì la parete finisce davvero (3 m più in fuori il terreno non scende ancora / 3 m più in dentro non sale).
+      if (roccia && slope < 0.6 && !faceInfo) {
+        const h = Math.hypot(nx, nz) || 1, de = nx / h, dn = -nz / h;
+        const lo = vY[a] <= vY[b] && vY[a] <= vY[d] ? a : vY[b] <= vY[d] ? b : d;
+        const hi = vY[a] >= vY[b] && vY[a] >= vY[d] ? a : vY[b] >= vY[d] ? b : d;
+        const piede = H(vE[lo] + 3 * de, vN[lo] + 3 * dn) > vY[lo] - 1.5 ? vY[lo] : -999;
+        const cima = H(vE[hi] - 3 * de, vN[hi] - 3 * dn) < vY[hi] + 1.5 ? vY[hi] : 999;
+        faceInfo = [SURF.PARETE, piede, cima, 0];
+      }
       if (coarse) emit(A, B, D); else put(A, B, D);
     };
     /** Versione lontana: divide il triangolo sui lati di bordo lunghi (vedi sopra). */
@@ -1152,11 +1190,13 @@ const Tiles = {
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
     const fields = () => { const f = fbm(ce * 0.012, cn * 0.012, 2); return f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold; };
     const gola = Gola.rock(ce, cn);                    // blocco N5: nella gola di Capotenda calcare chiaro a strati
+    let roccia = false;                                // estetica 1: parete di roccia a strati (tipo PARETE nello shader)
     if (gola && zone === ZONE.FLOOR) c.copy(GOLA.pal[0]).lerp(pal.scrub, r > 0.6 ? 0.55 : 0.12);
     else if (zone === ZONE.FLOOR) c.copy(r > 0.35 ? pal.scrub : pal.scrubDark);
     else if (gola && slope < 0.85) {
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 2.2);
       c.copy(GOLA.pal[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.68 ? 0.45 : r > 0.85 ? 0.3 : 0);
+      roccia = true;
     } else if (Meninni.inside(ce, cn)) {
       c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.3 + r * 0.25).multiplyScalar(0.8);   // blocco N4: aghi e ombra sotto i pini del Casino
       if (slope < 0.9) c.lerp(pal.slope, 0.25);
@@ -1166,6 +1206,7 @@ const Tiles = {
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);        // strati di tufo, come nel canyon
       c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
       if (fbm(ce * 0.035, cn * 0.035, 2) > 0.22) c.lerp(pal.scrubDark, 0.55);   // blocco N5b: chiazze di macchia sulla roccia (satellite)
+      else roccia = true;
     } else if (this._banks(ce, cn)) {
       // blocco N5b (richiesta del committente): le sponde della gravina tra i due cigli sono calcare grigio-bianco con la
       // macchia a chiazze (satellite: sotto lo stadio e lungo tutto il torrente), non campi
@@ -1196,6 +1237,7 @@ const Tiles = {
       if (slope < 0.9) c.lerp(pal.slope, 0.4);
     }
     c.multiplyScalar(0.95 + r * 0.1);
+    return roccia;
   },
 
   /**
