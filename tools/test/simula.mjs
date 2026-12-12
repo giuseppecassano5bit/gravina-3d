@@ -69,6 +69,7 @@ const r = await page.evaluate(() => {
   const esclusa = (o) => { for (let x = o; x; x = x.parent) if (skip.has(x.name) || x.userData?.vehicle) return true; return false; };
   const dettagli = {};
   const v = new g.THREE.Vector3(), m = new g.THREE.Matrix4();
+  g.Istanze?.tutte();                // fase 4, blocco 7: tutte le istanze (alberi, ulivi, balconi delle villette), non solo quelle in vista
   g.scene.updateMatrixWorld(true);
   // Nei riquadri si controllano solo edifici (con finestre, torrini e cisterne) e alberi: terreno, vie
   // e binari sono superfici.

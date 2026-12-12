@@ -69,6 +69,41 @@ const ROUGH = { [SURF.PAVE]: 1, [SURF.ASPH]: 0, [SURF.COBBLE]: 1, [SURF.EARTH]: 
  *    (da 10 a 14 le recinzioni dei giardini: tra le sbarre il colore della faccia così com'è, il verde dietro).
  * Oltre una certa distanza i motivi si sfumano nel colore medio (niente sfarfallio).
  */
+/*
+ * Fase 4, blocco 7: lo stesso materiale disegna anche le istanze (src/istanze.js). Con USE_INSTANCING (solo le InstancedMesh:
+ * i riquadri e le celle compilano lo shader di sempre) il colore viene dall'istanza: `aTinta` sceglie fra i due colori, e con
+ * `aFace` ≥ 0 c'è la variazione per faccia di Tiles.put (0,9 + hash2(i, round(e)) · 0,18), con hash2 di util.js in interi
+ * senza segno a 32 bit (`aSeme` = imul(round(e), 668265263) già calcolato in JavaScript); poi la quantizzazione a 16 bit dei
+ * colori dei riquadri. `aInfo.y` si scala con l'istanza lungo `aAsse` (le ringhiere misurano in metri), `aInfo.w` viene
+ * da `aRail`, e `aOffZ` sposta in metri dopo la scala.
+ */
+const ISTANZE_VS = `#ifdef USE_INSTANCING
+attribute float aFace;
+attribute float aAsse;
+attribute float aOffZ;
+attribute float aTinta;
+attribute float aRail;
+attribute vec3 aColoreB;
+attribute uint aSeme;
+#endif`;
+const ISTANZE_COLORE = `#if defined(USE_INSTANCING) && defined(USE_INSTANCING_COLOR)
+{
+  vec3 ist = mix(instanceColor.rgb, aColoreB, aTinta);
+  if (aFace >= 0.0) {
+    uint h = (uint(aFace) * 374761393u) ^ aSeme;
+    h = (h ^ (h >> 13u)) * 1274126177u;
+    h = h ^ (h >> 16u);
+    ist *= 0.9 + float(h) / 4294967296.0 * 0.18;
+  }
+  vColor.rgb = floor(clamp(ist, 0.0, 1.0) * 65535.0 + 0.5) / 65535.0;
+}
+#endif`;
+const ISTANZE_INFO = `#ifdef USE_INSTANCING
+vInfo.y *= aAsse > 1.5 ? length(instanceMatrix[2].xyz) : aAsse > 0.5 ? length(instanceMatrix[0].xyz) : 1.0;
+if (aInfo.x > 0.5) vInfo.w = aRail;
+vWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
+#endif`;
+
 function cityMaterial() {
   const v3 = (hex) => { const c = new THREE.Color(hex); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
   const shutters = PALETTE.shutters.map(v3);
@@ -353,8 +388,10 @@ function cityMaterial() {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0 });
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec4 aInfo;\nvarying vec4 vInfo;\nvarying vec3 vWPos;')
-      .replace('#include <project_vertex>', '#include <project_vertex>\nvInfo = aInfo;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      .replace('#include <common>', `#include <common>\nattribute vec4 aInfo;\nvarying vec4 vInfo;\nvarying vec3 vWPos;\n${ISTANZE_VS}`)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.z += aOffZ / length(instanceMatrix[2].xyz);\n#endif')
+      .replace('#include <color_vertex>', `#include <color_vertex>\n${ISTANZE_COLORE}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvInfo = aInfo;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ISTANZE_INFO}`);
     conMateria(sh, { dichiara: helpers, colore: body });
   };
   mat.customProgramCacheKey = () => 'gravina-citta';
