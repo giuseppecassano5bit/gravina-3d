@@ -1529,16 +1529,17 @@ const Tiles = {
         }
       }
     }
+    this._olives(t, near, far, shapes, bark, c, gruppi);
     for (const g of gruppi.values()) this._alberiIstanze().chiudi(g);
-    this._olives(t, near, far, shapes, bark, c);
   },
 
   /**
    * Blocco N5b: gli uliveti a filari (GEO.uliveti: angolo dei filari e anello; tools/genera_dati.py, ULIVETI). Un ulivo ogni
    * 7 m sulla stessa griglia in tutta la zolla (così i riquadri vicini combaciano), col tronco e la chioma come gli ulivi sparsi;
-   * da lontano metà degli ulivi, senza tronco. Fuori dalle carreggiate e dalle case.
+   * da lontano metà degli ulivi, senza tronco. Fuori dalle carreggiate e dalle case. Fase 4, blocco 7: istanze negli stessi
+   * gruppi degli alberi del riquadro (`gruppi`).
    */
-  _olives(t, near, far, shapes, bark, c) {
+  _olives(t, near, far, shapes, bark, c, gruppi) {
     const L = this._olv ??= (GEO.uliveti ?? []).map(([a, ...flat]) => {
       const ring = DATA.pairs(flat), r = (a * Math.PI) / 180;
       return { ring, bb: Plane.bbox(ring), u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
@@ -1555,15 +1556,13 @@ const Tiles = {
           const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.8, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.8;
           if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1 || !Plane.contains(U.ring, e, n) || hash2(i + 3, j + 29) > dens) continue;
           const s = 0.85 + h2 * 0.4, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
-          if ((!near && !keep) || Terrain.conformer.clearance(e, n) < 1.9 * s + 0.6 || Buildings.occupied(e, n)) continue;
+          // fase 4, blocco 7: istanze, fatte col passaggio `near` (la chioma resta da lontano se `keep`)
+          if (!near || Terrain.conformer.clearance(e, n) < 1.9 * s + 0.6 || Buildings.occupied(e, n)) continue;
           const g = Terrain.heightAt(e, n);
           c.set(h1 < 0.5 ? '#8a9a5b' : '#7f9152');
-          if (near) {
-            this.put(near, shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot);
-            this.put(near, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
-          }
-          if (far && keep) this.put(far, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
-          this.olives = (this.olives ?? 0) + (near ? 1 : 0);
+          this._istanza(gruppi, t, shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot, false);
+          this._istanza(gruppi, t, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot, keep);
+          this.olives = (this.olives ?? 0) + 1;
         }
       }
     }
