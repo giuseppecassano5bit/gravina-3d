@@ -5,13 +5,26 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   WebGL; conferma o correggi il tetto provvisorio di 360 000 triangoli. Se la memoria non basta: piano di riserva del blocco 4
   (scarico dalla scheda dei riquadri lontani, `docs/PIANO_FASE4.md`);
 - **ritocchi estetici** (non urgenti), nell'ordine approvato il 12/12/2026: ~~pareti chiare e lisce dei cigli~~ (estetica 1, branch
-  `estetica-1-cigli`, qui sotto), poi campagna e uliveti, poi dettagli stradali;
+  `estetica-1-cigli`), ~~campagna e uliveti~~ (estetica 2b, branch `estetica-2-campagna`, qui sotto), poi dettagli stradali;
 - **altri landmark `.glb`** dopo il pilota Quattro Fontane (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
 - **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
   costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
 - **fogli nord** 454131 e 454144 (città moderna a nord, P.I.P.): solo con l'ok del committente; posto pronto in
   `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
   Copernicus vale fino ad allora.
+
+**Estetica 2b: campagna e uliveti vicini (12/12/2026, branch `estetica-2-campagna`)**: campi e filari disegnati dallo shader (tipo
+`CAMPO`, 22: appezzamenti arati, a stoppie, a maggese o seminati coi solchi, terra lavorata fra le file degli uliveti), ulivi
+verde-argento sopra e scuri sotto con chiome asimmetriche, età diverse e tronco basso e storto, filari regolari, muretti a secco
+lungo i bordi di `GEO.uliveti` solo da vicino (`docs/DESIGN.md`, 8b punto 5). Prestazioni (`prestazioni-campagna` contro
+`prestazioni-cigli`): telefono al massimo 352 316 triangoli («centro», prima 352 344), PC +5 700 nella vista peggiore
+(«accelerata»), draw call +1 al massimo, 60 fps ovunque, memoria JS 84 / 85 MB. `difetti` come `main` (sotto 29, galleggia 12:
+la prova ora conta anche il tipo 22 come terreno), `rasoio` 0 case, `interazioni` 87/87, `pages` verde, `simula` 0/0/0 (dettagli sulla strada vuoto).
+Scatti: `node tools/test/campagna.mjs --etichetta NOME` (nove viste fisse) e `--confronta prima,dopo`
+(`tools/test/shots/campagna-prima-dopo.png`). Resta:
+- i muretti seguono solo i poligoni degli uliveti (1 279 blocchi in tutto): sui confini fra campi non ci sono;
+- le tinte al tramonto virano al giallo: i colori veri (verde-argento) si vedono con `--giorno`;
+- niente prove su un telefono vero (come per tutto il resto).
 
 **Estetica 1: pareti dei cigli (12/12/2026, branch `estetica-1-cigli`)**: le facce ripide di roccia (cigli tagliati, falesia,
 pareti del canyon fuori dal disegno a mano, gola di Capotenda) hanno il tipo `PARETE` (21) nello shader della città: banchi di

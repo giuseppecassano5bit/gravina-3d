@@ -33,7 +33,7 @@ import { Istanze, forma } from './istanze.js';
  * ═══════════════════════════════════════════════════════════════════════ */
 
 /** Tipi di superficie disegnati dallo shader della città (attributo aInfo.x). */
-const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21 };
+const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21, CAMPO: 22 };
 /** Blocco N1: tipo di superficie dello shader per il codice OSM delle vie del centro storico (edge.surface). */
 const PAVING = [SURF.PAVE, SURF.PAVE, SURF.ASPH, SURF.COBBLE, SURF.EARTH, SURF.ROMBI];
 /** Blocco 4.5: quanto sballotta il mezzo su ogni superficie del centro storico (l'asfalto niente). */
@@ -121,7 +121,7 @@ function cityMaterial() {
       vec3 c = diffuseColor.rgb;
       vec3 glow = vec3(0.0);
       // materia (fase 3, blocco D): strato dell'atlante per tipo di superficie
-      mStrato = cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
+      mStrato = cityKind > 21.5 ? -1.0 : cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 7.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 8.5 ? ${MATERIA.TUFO}.0 : cityKind < 9.5 ? ${MATERIA.PIETRA}.0
         : cityKind < 10.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 11.5 ? ${MATERIA.PIETRA}.0 : cityKind < 12.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 13.5 ? ${MATERIA.PIETRA}.0 : cityKind < 15.5 ? ${MATERIA.TUFO}.0 : ${MATERIA.INTONACO}.0;
@@ -239,6 +239,50 @@ function cityMaterial() {
           float k = floor(along / 70.0), a0 = k * 70.0 + 18.0 + 34.0 * cityHash(vec2(k, floor(hw * 10.0)));
           float rr = length(vec2(along - a0, lat));
           if (rr < 0.34) c = mix(c, rr > 0.29 ? ${v3('#3b3835')} : ${v3('#5a5651')} * (0.9 + 0.2 * step(0.5, fract((along - a0) * 6.0))), fade);   // tombino
+        }
+      } else if (cityKind > 21.5) {
+        // Campi e uliveti a filari (estetica 2b): a = peso (0 ai margini con città, cigli e boschi, sfuma fra i vertici),
+        // b = 1 nei filari degli uliveti (c = angolo dei filari in radianti). Appezzamenti: una griglia ruotata e sfalsata a
+        // file, deformata dal rumore (una cella sola per pixel, niente cicli); ogni appezzamento ha un tipo (arato, stoppie,
+        // maggese, seminato) e i solchi nel verso di uno dei suoi lati. Toni vicini al colore della faccia (niente scacchiera
+        // dall'alto); solchi e bordi d'erba si spengono con la distanza (fwidth), le tinte degli appezzamenti restano a metà.
+        vec2 en = vec2(vWPos.x, -vWPos.z);
+        float w = clamp(vInfo.y, 0.0, 1.0), px = length(fwidth(en));
+        float lod = 1.0 - smoothstep(0.12, 0.45, px), tinta = w * (0.3 + 0.4 * (1.0 - smoothstep(0.5, 3.0, px)));
+        if (vInfo.z > 0.5) {
+          // filari: strisce di terra lavorata fra le file (ogni 7 m), erba sotto gli ulivi
+          float a = vInfo.w, sv = dot(en, vec2(-sin(a), cos(a))) / 7.0, d = (0.5 - abs(fract(sv) - 0.5)) * 7.0;   // metri dal filare
+          float terra = smoothstep(1.2, 1.9, d);
+          vec3 lavorata = c * ${v3('#e9d2b4')} * 1.08, erba = c * ${v3('#c9d3a0')} * 0.95;
+          vec3 f = mix(erba, lavorata, terra);
+          float solco = abs(fract(sv * 7.0 / 0.8) - 0.5);                          // solchi paralleli ai filari, ogni 0,8 m
+          f *= 1.0 - 0.1 * terra * (1.0 - smoothstep(0.1, 0.3, solco)) * (1.0 - smoothstep(0.15, 0.6, fwidth(sv * 7.0 / 0.8)));
+          c = mix(c, f, w * mix(0.35, 0.8, lod));
+        } else {
+          vec2 q = mat2(0.921, 0.391, -0.391, 0.921) * en / vec2(130.0, 90.0);
+          q.x += cityHash(vec2(floor(q.y), 3.7)) * 0.9;                                 // file sfalsate: niente griglia
+          q += (vec2(cityNoise(en * 0.006), cityNoise(en * 0.006 + 17.3)) - 0.5) * 0.55;
+          vec2 id = floor(q), f = fract(q);
+          float h = cityHash(id + 7.3), h2 = cityHash(id + 31.1), h3 = cityHash(id + 53.9);
+          // verso dei solchi: lungo uno dei lati dell'appezzamento (ruotato di 23°), con qualche grado di scarto
+          float ang = 0.402 + (h2 < 0.5 ? 0.0 : 1.5708) + (h3 - 0.5) * 0.12;
+          float s = dot(en, vec2(cos(ang), sin(ang)));
+          vec3 t;
+          float per, forza;
+          if (h < 0.3) { t = mix(c, c * ${v3('#e6c7a6')}, 0.6); per = 0.9; forza = 0.18; }         // terra arata, bruna, solchi fitti
+          else if (h < 0.55) { t = mix(c, ${v3('#d8c28a')}, 0.4); per = 0.3; forza = 0.12; }  // stoppie di grano, paglia
+          else if (h < 0.78) { t = mix(c, ${v3('#a39f68')}, 0.3); per = 0.0; forza = 0.0; }   // maggese: erba secca a chiazze
+          else { t = mix(c, ${v3('#97a25c')}, 0.32); per = 0.22; forza = 0.08; }            // seminato
+          t *= 0.95 + 0.1 * h3;
+          if (per > 0.0) {
+            float r = abs(fract(s / per) - 0.5) * 2.0, aa = 1.0 - smoothstep(0.15, 0.6, fwidth(s / per));
+            t *= 1.0 - forza * (1.0 - smoothstep(0.25, 0.55, r)) * aa;
+          } else t *= 0.94 + 0.12 * cityNoise(en * 0.21) * lod;
+          // bordo d'erba fra gli appezzamenti (circa 1,5 m)
+          vec2 m = min(f, 1.0 - f) * vec2(130.0, 90.0);
+          float bordo = (1.0 - smoothstep(0.8, 1.8, min(m.x, m.y))) * lod;
+          t = mix(t, mix(c, ${v3('#8e9356')}, 0.35), bordo * 0.7);
+          c = mix(c, t, mix(tinta, w, lod));
         }
       } else if (cityKind > 20.5) {
         // Pareti di roccia dei cigli, della falesia e della gola (estetica 1): banchi di calcarenite di spessore diverso,
@@ -1091,9 +1135,17 @@ const Tiles = {
     const piazza = this._piazza ??= GEO.centro?.piazza?.length ? DATA.pairs(GEO.centro.piazza) : [];
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
     let faceInfo = null;
+    const campo = { campo: null, campi: false }, fi12 = new Array(12);
     const put = (A, B, D) => {
       const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts) : null;
-      if (!pieces) { tb.tri(A, B, D, col, faceInfo, [0, 1, 0]); return; }
+      if (!pieces) {
+        // estetica 2b: nei campi il peso è per vertice (sfuma ai margini senza salti fra le facce)
+        if (faceInfo && faceInfo[0] === SURF.CAMPO) {
+          [A, B, D].forEach((V, k) => { fi12[k * 4] = SURF.CAMPO; fi12[k * 4 + 1] = this._pesoCampo(V[0], -V[2]); fi12[k * 4 + 2] = faceInfo[2]; fi12[k * 4 + 3] = faceInfo[3]; });
+          tb.tri(A, B, D, col, fi12, [0, 1, 0]);
+        } else tb.tri(A, B, D, col, faceInfo, [0, 1, 0]);
+        return;
+      }
       for (const P of pieces) for (let k = 1; k + 1 < P.length; k++) tb.tri(P[0], P[k], P[k + 1], col, null, [0, 1, 0]);
     };
     const pushTri = (a, b, d) => {
@@ -1107,12 +1159,21 @@ const Tiles = {
       faceInfo = ce > pbb[0] && ce < pbb[1] && cn > pbb[2] && cn < pbb[3] && Plane.contains(piazza, ce, cn) ? rombi : null;
       let roccia;
       if (Terrain.procWeight(ce, cn) >= 0.5) {
-        roccia = World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas });
+        campo.campi = false;
+        roccia = World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas }, campo);
+        if (campo.campi && !faceInfo) {                  // estetica 2b: i campi verso Botromagno, come fuori dal centro storico
+          const k = Relief.coverAt(ce, cn);
+          faceInfo = k === COVER.FILARI || k === COVER.ULIVETO ? this._filari(ce, cn, k === COVER.ULIVETO) : k === COVER.CAMPO || k === COVER.CAMPAGNA ? [SURF.CAMPO, 1, 0, 0] : null;
+        }
         if (coarse) { /* niente punti per grotte e abitazioni */ }
         else if (zone === ZONE.WALL && slope < 0.55 && vSide[a] > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
         else if (zone === ZONE.WALL && slope < 0.6 && vSide[a] < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
         else if (zone === ZONE.SLOPE && slope < 0.62 && vSide[a] > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
-      } else roccia = this._groundColor(col, pal, { cy, slope, zone, ce, cn });
+      } else {
+        campo.campo = null;
+        roccia = this._groundColor(col, pal, { cy, slope, zone, ce, cn }, campo);
+        if (campo.campo && !faceInfo) faceInfo = campo.campo;
+      }
       // Estetica 1: le pareti ripide di roccia (cigli tagliati, falesia, gola) prendono il tipo PARETE: strati, colature e
       // ombra alla base dallo shader, anche da lontano, senza triangoli in più. a = quota del piede, b = quota della cima,
       // solo se lì la parete finisce davvero (3 m più in fuori il terreno non scende ancora / 3 m più in dentro non sale).
@@ -1185,8 +1246,39 @@ const Tiles = {
     return v;
   },
 
+  /**
+   * Estetica 2b: peso del disegno dei campi nel vertice (e, n), da 0 a 1: la parte di campagna (campi, uliveti, vigne, filari)
+   * nei dintorni (centro e 4 punti a 22 m), zero vicino al torrente e ai cigli (Ravine.bed < 25 m). In cache a passo di 0,5 m:
+   * un vertice condiviso da due facce ha lo stesso peso.
+   */
+  _pesoCampo(e, n) {
+    const k = Math.round(e * 2) * 131071 + Math.round(n * 2), cache = (this._pesoCache ??= new Map());
+    let w = cache.get(k);
+    if (w !== undefined) return w;
+    const ok = (x, y) => { const c = Relief.coverAt(x, y); return c === COVER.CAMPAGNA || c === COVER.CAMPO || c === COVER.FILARI || c === COVER.ULIVETO || c === COVER.VIGNA ? 1 : 0; };
+    w = (2 * ok(e, n) + ok(e + 22, n) + ok(e - 22, n) + ok(e, n + 22) + ok(e, n - 22)) / 6;
+    w = Math.max(0, (w - 0.35) / 0.65);
+    if (w > 0) w *= Math.min(1, Math.max(0, (Ravine.bed(e, n).d - 25) / 30));
+    if (cache.size > 400000) cache.clear();
+    cache.set(k, (w = Math.round(w * 100) / 100));
+    return w;
+  },
+
+  /** Estetica 2b: info dei filari nella faccia di (e, n): angolo dell'uliveto di GEO.uliveti che la contiene, o un campo semplice (null con `solo`). */
+  _filari(e, n, solo = false) {
+    const L = this._olv ??= (GEO.uliveti ?? []).map(([a, ...flat]) => {
+      const ring = DATA.pairs(flat), r = (a * Math.PI) / 180;
+      return { ring, bb: Plane.bbox(ring), r, u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
+    });
+    for (const U of L) {
+      const [a, b, c, d] = U.bb;
+      if (e >= a && e <= b && n >= c && n <= d && Plane.contains(U.ring, e, n)) return [SURF.CAMPO, 1, 1, U.r];
+    }
+    return solo ? null : [SURF.CAMPO, 1, 0, 0];
+  },
+
   /** Colore del suolo fuori dal centro storico: pareti di roccia, letto del torrente, uso del suolo reale. */
-  _groundColor(c, pal, { cy, slope, zone, ce, cn }) {
+  _groundColor(c, pal, { cy, slope, zone, ce, cn }, out = null) {
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
     const fields = () => { const f = fbm(ce * 0.012, cn * 0.012, 2); return f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold; };
     const gola = Gola.rock(ce, cn);                    // blocco N5: nella gola di Capotenda calcare chiaro a strati
@@ -1214,6 +1306,7 @@ const Tiles = {
       c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, r > 0.8 ? 0.4 : 0);
       if (fbm(ce * 0.035, cn * 0.035, 2) > 0.12) c.lerp(pal.scrubDark, 0.6);
     } else {
+      let campo = 0;
       switch (Relief.coverAt(ce, cn)) {
         case COVER.CITTA: c.copy(pal.townGround).lerp(pal.paving, 0.35 + r * 0.3); break;
         case COVER.PIAZZA: c.copy(pal.plaza); break;
@@ -1224,16 +1317,18 @@ const Tiles = {
         case COVER.FITTO: c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.35 + r * 0.25).multiplyScalar(0.9); break;   // foglie nel bosco fitto (blocco L)
         case COVER.BRUCIATO: c.copy(pal.scrub).lerp(c.set('#8f8676'), 0.55 + r * 0.2); break;   // dopo gli incendi del 2017 e 2021
         case COVER.MACCHIA: c.copy(pal.scrub).lerp(pal.fieldGold, r * 0.3); break;
-        case COVER.ULIVETO: c.copy(pal.fieldOlive).lerp(pal.scrub, 0.3); break;
+        case COVER.ULIVETO: c.copy(pal.fieldOlive).lerp(pal.scrub, 0.3); campo = 3; break;   // estetica 2b: filari se dentro GEO.uliveti
         case COVER.INDUSTRIA: c.set('#cdbfa6'); break;
         case COVER.CIMITERO: c.set('#d8cdb6'); break;
         case COVER.CAVA: c.set('#dccfb2'); break;
         case COVER.ROCCIA: World.rockColor(c, ce, cn); break;
         case COVER.VIGNA: c.copy(pal.townGround).lerp(pal.fieldOlive, 0.3 + r * 0.15); break;   // blocco N5: terra chiara tra i filari
-        case COVER.FILARI: c.copy(pal.fieldOlive).lerp(pal.townGround, 0.35 + r * 0.15); break;   // blocco N5b: terra lavorata tra gli ulivi
-        case COVER.CAMPO: c.copy(fields()); break;
-        default: c.copy(fields()).lerp(pal.scrub, 0.18);
+        case COVER.FILARI: c.copy(pal.fieldOlive).lerp(pal.townGround, 0.35 + r * 0.15); campo = 2; break;   // blocco N5b: terra lavorata tra gli ulivi
+        case COVER.CAMPO: c.copy(fields()); campo = 1; break;
+        default: c.copy(fields()).lerp(pal.scrub, 0.18); campo = 1;
       }
+      // estetica 2b: appezzamenti e filari disegnati dallo shader (tipo CAMPO), solo in piano
+      if (out && campo) out.campo = campo === 1 ? [SURF.CAMPO, 1, 0, 0] : this._filari(ce, cn, campo === 3);
       if (slope < 0.9) c.lerp(pal.slope, 0.4);
     }
     c.multiplyScalar(0.95 + r * 0.1);
@@ -1507,11 +1602,26 @@ const Tiles = {
     return this._shapes ??= {
       round: new THREE.IcosahedronGeometry(1, 0).toNonIndexed(), cone: new THREE.ConeGeometry(1, 1, 5, 1, true).toNonIndexed(),
       trunk: new THREE.CylinderGeometry(0.1, 0.16, 1, 4, 1, true).translate(0, 0.5, 0).toNonIndexed(),
+      trunkOlivo: this._troncoOlivo(),
     };
   },
 
+  /**
+   * Estetica 2b: tronco d'ulivo, basso, tozzo e storto: 4 lati e due tratti (16 triangoli, contro gli 8 del tronco comune),
+   * largo al piede, piegato a metà e girato in cima. Alto 1 come `trunk`, piede in 0.
+   */
+  _troncoOlivo() {
+    const g = new THREE.CylinderGeometry(0.11, 0.2, 1, 4, 2, true).translate(0, 0.5, 0), P = g.attributes.position;
+    for (let i = 0; i < P.count; i++) {
+      const y = P.getY(i), x = P.getX(i), z = P.getZ(i);
+      const piega = Math.sin(y * Math.PI) * 0.13, giro = y * 0.9, cg = Math.cos(giro), sg = Math.sin(giro);
+      P.setXYZ(i, x * cg - z * sg + piega - y * 0.05, y, x * sg + z * cg + y * y * 0.08);
+    }
+    return g.toNonIndexed();
+  },
+
   /** Copia una forma (non indicizzata) nel raccoglitore: scalata, ruotata di `rot` attorno alla verticale, in (e, y, n). */
-  put(tb, geo, color, e, y, n, sx, sy, sz, rot) {
+  put(tb, geo, color, e, y, n, sx, sy, sz, rot, colore2 = null) {
     const P = geo.attributes.position, cr = Math.cos(rot), sr = Math.sin(rot), v = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
     const c = this._c ??= new THREE.Color();
     for (let i = 0; i < P.count; i += 3) {
@@ -1519,7 +1629,10 @@ const Tiles = {
         const x = P.getX(i + k) * sx, z = P.getZ(i + k) * sz;
         v[k][0] = e + x * cr - z * sr; v[k][1] = y + P.getY(i + k) * sy; v[k][2] = -n + x * sr + z * cr;
       }
-      tb.tri(v[0], v[1], v[2], c.copy(color).multiplyScalar(0.9 + hash2(i, Math.round(e)) * 0.18));
+      c.copy(color);
+      // estetica 2b: con `colore2` le facce alte prendono il secondo colore (come la tinta delle chiome istanziate)
+      if (colore2) c.lerp(colore2, Math.min(1, Math.max(0, ((P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3 + 0.45) / 1.2)));
+      tb.tri(v[0], v[1], v[2], c.multiplyScalar(0.9 + hash2(i, Math.round(e)) * 0.18));
     }
   },
 
@@ -1539,20 +1652,37 @@ const Tiles = {
       const se = Math.max(e0 - 8 - ctx.fe, 0, ctx.fe - e0 - C - 8), sn = Math.max(n0 - 8 - ctx.fn, 0, ctx.fn - n0 - C - 8);
       return 2 + ((!ctx.light || t.fine) && se <= ctx.raggio && sn <= ctx.raggio ? 4 : 0);
     };
-    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round)], ['coni', forma(S.cone)]], this.material, stato));
+    // estetica 2b: la chioma ha la tinta per vertice (0 sotto, 1 sopra): col secondo colore dell'istanza la parte alta degli
+    // ulivi è verde-argento e sfuma nel verde scuro di sotto (gli altri alberi hanno i due colori uguali)
+    const Y = S.round.attributes.position, tinta = Float32Array.from({ length: Y.count }, (_, i) => Math.min(1, Math.max(0, (Y.getY(i) + 0.45) / 1.2)));
+    return (this._ist = Istanze.crea('alberi', [['tronchi', forma(S.trunk)], ['chiome', forma(S.round, { tinta })], ['coni', forma(S.cone)], ['tronchi-ulivo', forma(S.trunkOlivo)]], this.material, stato));
   },
 
   /**
    * Fase 4, blocco 7: come `put`, ma un'istanza nel gruppo della cella da 60 m di (e, n) del riquadro (`gruppi`: Map aperta
    * finché il riquadro non li chiude). Stessa matrice di `put`, stesso colore e stesso seme della variazione per faccia.
    */
-  _istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, lontano) {
-    const S = this.treeShapes(), p = geo === S.trunk ? 0 : geo === S.round ? 1 : 2, I = this._alberiIstanze(), C = Celle.C;
+  _istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, lontano, colore2 = null) {
+    const S = this.treeShapes(), p = geo === S.trunk ? 0 : geo === S.round ? 1 : geo === S.trunkOlivo ? 3 : 2, I = this._alberiIstanze(), C = Celle.C;
     const i = Math.floor(e / C), j = Math.floor(n / C), k = `${i},${j}`;
     const g = gruppi.get(k) ?? gruppi.set(k, I.apri({ t, e0: i * C, n0: j * C })).get(k);
     const cr = Math.cos(rot), sr = Math.sin(rot);
     I.metti(g, p, [sx * cr, 0, sx * sr, 0, 0, sy, 0, 0, -sz * sr, 0, sz * cr, 0, e, y, -n, 1], color,
-      { seme: Math.imul(Math.round(e) | 0, 668265263) >>> 0, lontano });
+      { b: colore2 ?? color, seme: Math.imul(Math.round(e) | 0, 668265263) >>> 0, lontano });
+  },
+
+  /**
+   * Estetica 2b: un ulivo con `put(forma, colore, e, y, n, sx, sy, sz, rot, colore2)`: tronco storto (`trunkOlivo`); chioma verde scuro sotto e verde-argento
+   * sopra (i due colori dell'istanza, sfumati per vertice), un po' schiacciata e asimmetrica; età diverse (`s`: gli ulivi
+   * vecchi più larghi e scuri). Raggio della chioma entro 2,2 · s (come il controllo della carreggiata).
+   */
+  _ulivo(put, shapes, bark, c, e, g, n, s, rot, h1, h2) {
+    const a = 0.88 + 0.24 * h1, vecchio = s > 1.15 ? 1 : 0;
+    const sotto = this._olS ??= [new THREE.Color('#4f5d32'), new THREE.Color('#5a6a3b'), new THREE.Color('#495530')];
+    const sopra = this._olA ??= [new THREE.Color('#8e9c7a'), new THREE.Color('#88977a'), new THREE.Color('#97a283')];
+    const k = Math.floor(h2 * 2.999);
+    put(shapes.trunkOlivo, this._olT ??= new THREE.Color('#6b5f4f'), e, g - 0.2, n, 1.4 + vecchio * 0.5, 1.25 + 0.3 * h1, 1.4 + vecchio * 0.5, rot + h2 * 3);
+    put(shapes.round, c.copy(sotto[(k + vecchio) % 3]), e, g + 2 * s, n, 1.9 * s * a, 1.15 * s * (0.9 + 0.2 * h2), 1.9 * s * (2 - a), rot, sopra[k]);
   },
 
   /**
@@ -1565,8 +1695,8 @@ const Tiles = {
     const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CIMITERO]: 0.14, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
     const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let keepFar = false;
-    const put = (geo, color, e, y, n, sx, sy, sz, rot) => {
-      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk);
+    const put = (geo, color, e, y, n, sx, sy, sz, rot, colore2 = null) => {
+      if (near) this._istanza(gruppi, t, geo, color, e, y, n, sx, sy, sz, rot, keepFar && geo !== shapes.trunk && geo !== shapes.trunkOlivo, colore2);
     };
     const step = 8, k = this.size / step, dens = CONFIG.city.trees * (this.light ? 0.5 : 1);
     for (let gj = 0; gj < k; gj++) {
@@ -1580,7 +1710,7 @@ const Tiles = {
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
         const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
-          : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 1.9 * s : 2.4 * s;
+          : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 2.3 * s : 2.4 * s;
         if (Terrain.conformer.clearance(e, n) < reach + 0.6 || Buildings.occupied(e, n) || Ravine.bed(e, n).d < 5) continue;
         const g = Terrain.heightAt(e, n);
         if (code === COVER.CIMITERO) {                                            // cipresso
@@ -1596,8 +1726,7 @@ const Tiles = {
           put(shapes.trunk, bark, e, g - 0.2, n, 1.6, 4.2 * s, 1.6, rot);
           put(shapes.round, c.set(h2 < 0.33 ? '#56682f' : h2 < 0.66 ? '#6a7a36' : '#4a5e2c'), e, g + 5.4 * s, n, 3.6 * s, 2.6 * s, 3.2 * s, rot);
         } else if (code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO) {   // ulivo
-          put(shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot);
-          put(shapes.round, c.set('#8a9a5b'), e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot);
+          this._ulivo(put, shapes, bark, c, e, g, n, s, rot, h1, h2);
         } else if (code === COVER.MACCHIA) {                                      // cespuglio della macchia
           put(shapes.round, c.set(h2 < 0.5 ? '#6d7c3f' : '#7f8a4a'), e, g + 0.4, n, 1.4 * s, 0.9 * s, 1.4 * s, rot);
         } else {                                                                 // leccio o platano nei giardini
@@ -1607,7 +1736,70 @@ const Tiles = {
       }
     }
     this._olives(t, near, far, shapes, bark, c, gruppi);
+    if (near) this._muretti(t);
     for (const g of gruppi.values()) this._alberiIstanze().chiudi(g);
+  },
+
+  /**
+   * Estetica 2b: muretti a secco lungo i bordi degli uliveti (GEO.uliveti), istanze di un blocco di pietre da circa 2,5 m
+   * (scatola senza il fondo: 10 triangoli), solo da vicino (gruppi per cella da 60 m del riquadro, entro 120 m dalla camera,
+   * 70 m sul telefono). Il blocco segue la pendenza fra i due capi (matrice inclinata) e la base affonda di 35 cm: nessun
+   * tratto sospeso dal lato in discesa. Mai su vie e sentieri (3 punti per tratto a più di 1,6 m dalla rete), case e torrente;
+   * qualche breccia. Un tratto sta nel riquadro che contiene il suo centro.
+   */
+  _muretti(t) {
+    const L = this._olv;
+    if (!L?.length) return;
+    const I = this._murettiIstanze(), C = Celle.C, gruppi = new Map(), e1 = t.e0 + this.size, n1 = t.n0 + this.size;
+    const toni = this._murT ??= ['#c0b196', '#a6977d', '#cdbfa3', '#b3a487'].map((x) => new THREE.Color(x));
+    const libero = (e, n) => Terrain.conformer.clearance(e, n) > 1.6 && !Buildings.occupied(e, n) && Ravine.bed(e, n).d > 6;
+    L.forEach((U, u) => {
+      const [a, b, c0, d] = U.bb;
+      if (a > e1 + 3 || b < t.e0 - 3 || c0 > n1 + 3 || d < t.n0 - 3) return;
+      const R = U.ring;
+      for (let k = 0; k < R.length; k++) {
+        const A = R[k], B = R[(k + 1) % R.length], lung = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        const m = Math.max(1, Math.round(lung / 2.5)), ue = (B[0] - A[0]) / lung, un = (B[1] - A[1]) / lung, l = lung / m;
+        for (let j = 0; j < m; j++) {
+          const e = A[0] + ue * l * (j + 0.5), n = A[1] + un * l * (j + 0.5);
+          if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1) continue;
+          const h = hash2(u * 977 + k * 31 + j, 4111);
+          if (h < 0.08) continue;                                                   // breccia
+          const p0 = [e - ue * l / 2, n - un * l / 2], p1 = [e + ue * l / 2, n + un * l / 2];
+          if (!libero(e, n) || !libero(...p0) || !libero(...p1)) continue;
+          const y0 = Terrain.heightAt(...p0), y1 = Terrain.heightAt(...p1), ym = Terrain.heightAt(e, n);
+          const sink = 0.35 + Math.max(0, (y0 + y1) / 2 - ym), alto = 0.62 + 0.4 * hash2(j * 13 + u, k * 7 + 3), th = 0.55 + 0.15 * h;
+          const ci = Math.floor(e / C), cj = Math.floor(n / C), key = `${ci},${cj}`;
+          const g = gruppi.get(key) ?? gruppi.set(key, I.apri({ t, e0: ci * C, n0: cj * C })).get(key);
+          const lx = l + 0.08, dy = y1 - y0;
+          I.metti(g, 0, [lx * ue, dy, -lx * un, 0, 0, alto + sink, 0, 0, th * un, 0, th * ue, 0, e, (y0 + y1) / 2 - sink, -n, 1],
+            toni[Math.floor(h * 3.999)], { seme: Math.imul(Math.round(e * 4) | 0, 668265263) >>> 0 });
+          this.muretti = (this.muretti ?? 0) + 1;
+        }
+      }
+    });
+    for (const g of gruppi.values()) I.chiudi(g);
+  },
+
+  /** Estetica 2b: l'insieme di istanze dei muretti (vedi `_muretti`): blocco unitario, x e z in −0,5…0,5, y in 0…1, senza fondo. */
+  _murettiIstanze() {
+    if (this._mur) return this._mur;
+    const box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0).toNonIndexed(), P = box.attributes.position;
+    const tieni = [];
+    for (let i = 0; i < P.count; i += 3) if (!(P.getY(i) === 0 && P.getY(i + 1) === 0 && P.getY(i + 2) === 0)) tieni.push(i);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(tieni.flatMap((i) => [0, 1, 2].flatMap((q) => [P.getX(i + q), P.getY(i + q), P.getZ(i + q)])), 3));
+    const C = Celle.C;
+    const stato = (g, ctx) => {
+      const { t, e0, n0 } = g.dati;
+      if (!t.mesh || t.far) return 0;
+      const R = ctx.light ? 70 : 120;
+      const se = Math.max(e0 - ctx.e, 0, ctx.e - e0 - C), sn = Math.max(n0 - ctx.n, 0, ctx.n - n0 - C);
+      if (se * se + sn * sn > R * R) return 0;
+      const fe = Math.max(e0 - ctx.fe, 0, ctx.fe - e0 - C), fn = Math.max(n0 - ctx.fn, 0, ctx.fn - n0 - C);
+      return 2 + (!ctx.light && fe <= ctx.raggio && fn <= ctx.raggio ? 4 : 0);
+    };
+    return (this._mur = Istanze.crea('muretti', [['muretti', forma(geo)]], this.material, stato));
   },
 
   /**
@@ -1619,7 +1811,7 @@ const Tiles = {
   _olives(t, near, far, shapes, bark, c, gruppi) {
     const L = this._olv ??= (GEO.uliveti ?? []).map(([a, ...flat]) => {
       const ring = DATA.pairs(flat), r = (a * Math.PI) / 180;
-      return { ring, bb: Plane.bbox(ring), u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
+      return { ring, bb: Plane.bbox(ring), r, u: [Math.cos(r), Math.sin(r)], v: [-Math.sin(r), Math.cos(r)] };
     });
     const p = 7, e1 = t.e0 + this.size, n1 = t.n0 + this.size, dens = this.light ? 0.75 : 1;
     for (const U of L) {
@@ -1630,15 +1822,13 @@ const Tiles = {
       for (let i = Math.floor(Math.min(...pu) / p); i <= Math.ceil(Math.max(...pu) / p); i++) {
         for (let j = Math.floor(Math.min(...pv) / p); j <= Math.ceil(Math.max(...pv) / p); j++) {
           const h1 = hash2(i * 13 + 7, j * 17 + 3), h2 = hash2(i * 5 + 11, j * 7 + 19);
-          const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.8, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.8;
+          const e = (i * U.u[0] + j * U.v[0]) * p + (h1 - 0.5) * 0.25, n = (i * U.u[1] + j * U.v[1]) * p + (h2 - 0.5) * 0.25;   // estetica 2b: filari regolari
           if (e < t.e0 || e >= e1 || n < t.n0 || n >= n1 || !Plane.contains(U.ring, e, n) || hash2(i + 3, j + 29) > dens) continue;
-          const s = 0.85 + h2 * 0.4, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
+          const s = 0.8 + hash2(i * 7 + 2, j * 11 + 5) * 0.45, rot = h1 * TAU, keep = hash2(i * 3 + 1, j * 3 + 2) < 0.5;
           // fase 4, blocco 7: istanze, fatte col passaggio `near` (la chioma resta da lontano se `keep`)
-          if (!near || Terrain.conformer.clearance(e, n) < 1.9 * s + 0.6 || Buildings.occupied(e, n)) continue;
+          if (!near || Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n)) continue;
           const g = Terrain.heightAt(e, n);
-          c.set(h1 < 0.5 ? '#8a9a5b' : '#7f9152');
-          this._istanza(gruppi, t, shapes.trunk, bark, e, g - 0.2, n, 1.4, 1.4, 1.4, rot, false);
-          this._istanza(gruppi, t, shapes.round, c, e, g + 2 * s, n, 1.9 * s, 1.2 * s, 1.9 * s, rot, keep);
+          this._ulivo((geo, col, ...q) => this._istanza(gruppi, t, geo, col, ...q.slice(0, 7), geo === shapes.trunkOlivo ? false : keep, q[7]), shapes, bark, c, e, g, n, s, rot, h1, h2);
           this.olives = (this.olives ?? 0) + 1;
         }
       }

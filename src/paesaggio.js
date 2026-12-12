@@ -129,8 +129,8 @@ const Scenery = {
       if (olive && fbm(e * 0.02, n * 0.02) < -0.05) continue;
       if (olive && (Relief.coverAt(e, n) === COVER.ROCCIA || Botromagno.nearRuin(e, n, 3))) continue;   // blocco M1: roccia e rovine
       if (olive && (Plane.contains(PRATO_STELLA, e, n) || Relief.coverAt(e, n) === COVER.FILARI)) continue;   // blocco N5b: il prato tra Via Madonna della Stella e la gravina è senza alberi
-      const s = olive ? 1.5 + r() * 0.7 : 1.0 + r() * 1.3, tone = olive ? '#8a9a5b' : r() < 0.5 ? '#6d7c3f' : '#7f8a4a';
-      if (free(e, n, Math.max(2, s + 0.6))) spots.push({ e, n, s, tone });
+      const s = olive ? 1.5 + r() * 0.7 : 1.0 + r() * 1.3, tone = olive ? '#4f5d32' : r() < 0.5 ? '#6d7c3f' : '#7f8a4a';
+      if (free(e, n, Math.max(2, s * 1.12 + 0.6))) spots.push({ e, n, s, tone, olive });
     }
     const shapes = Tiles.treeShapes(), bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let count = 0;
@@ -139,10 +139,12 @@ const Scenery = {
       const g = Terrain.heightAt(t.e, t.n), rot = hash2(i, 5) * TAU, tb = Tiles.builderAt(t.e, t.n, 'alberi');
       // il pino a ombrello: tronco alto e chioma larga e schiacciata in cima (sopra i 5 m: fuori dalla carreggiata)
       const [th, cy, cw, ch] = t.pine ? [t.s * 2.1, t.s * 2.4, t.s * 1.25, t.s * 0.45] : [t.s * 0.7, t.s * 0.95, t.s, t.s * 0.8];
-      Tiles.put(tb, shapes.trunk, bark, t.e, g - 0.2, t.n, t.pine ? 1.3 : 1.15, th, t.pine ? 1.3 : 1.15, rot);
-      Tiles.put(tb, shapes.round, c.set(t.tone).multiplyScalar(0.9 + hash2(i, 9) * 0.2), t.e, g + cy, t.n, cw, ch, cw, rot);
+      Tiles.put(tb, t.olive ? shapes.trunkOlivo : shapes.trunk, t.olive ? (this._olT ??= new THREE.Color('#6b5f4f')) : bark, t.e, g - 0.2, t.n, t.pine ? 1.3 : 1.15, th, t.pine ? 1.3 : 1.15, rot);   // estetica 2b: tronco storto
+      // estetica 2b: ulivi verde scuro sotto e verde-argento sopra, chioma un po' asimmetrica
+      const argento = t.olive ? (this._argento ??= new THREE.Color('#8e9c7a')) : null, a = t.olive ? 0.88 + 0.24 * hash2(i, 13) : 1;
+      Tiles.put(tb, shapes.round, c.set(t.tone).multiplyScalar(0.9 + hash2(i, 9) * 0.2), t.e, g + cy, t.n, cw * a, ch, cw * (2 - a), rot, argento);
       // da lontano: metà degli alberi, solo la chioma (uguale: deve restare fuori dalla carreggiata)
-      if (hash2(i, 47) < 0.5) Tiles.put(Tiles.builderAt(t.e, t.n, 'alberiLontani'), shapes.round, c, t.e, g + cy, t.n, cw, ch, cw, rot);
+      if (hash2(i, 47) < 0.5) Tiles.put(Tiles.builderAt(t.e, t.n, 'alberiLontani'), shapes.round, c, t.e, g + cy, t.n, cw * a, ch, cw * (2 - a), rot, argento);
       count++;
     });
     return count;
