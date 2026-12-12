@@ -31,7 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 GEO_JSON = ROOT / 'dati' / 'geo.json'
 DEM_TIF = ROOT / 'tools' / '.cache' / 'dem' / 'Copernicus_DSM_COG_10_N40_00_E016_00_DEM.tif'
 SHOTS = ROOT / 'tools' / 'test' / 'shots'
-ZIP_PREDEFINITI = [Path.home() / 'Downloads' / '454132_asc.zip', Path.home() / 'Downloads' / '454143_asc.zip']
+import fogli_puglia                                 # fase 4, blocco 8: i fogli attivi in un posto solo
+ZIP_PREDEFINITI = fogli_puglia.zip_dtm()
 
 EPSG_DTM = 32633                      # dichiarato nella scheda dei metadati ISO (WGS84 / UTM 33N)
 

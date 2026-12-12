@@ -49,7 +49,7 @@ const Villette = {
     const c = b.c ?? Plane.centroid(b.rings[0]);
     const e = c[0], n = c[1];
     if (b.isOld || (e > -160 && e < 330 && n > -170 && n < 340 && (b.kind === 0 || b.kind === 4))) return 'centro_storico';
-    if (e > 2040 && e < 2760 && n > 300 && n < 1260) return 'pip';
+    if (DATA.tipoZolla(e, n) === 'pip') return 'pip';   // fase 4, blocco 8: la zolla del P.I.P. dai dati
     if (e < -100 || (e > 1000 && n < -350) || n > 1500 || (e > 1600 && n < 200) || e > 2760) return 'agro';
     if (e >= 150 && e <= 550 && n >= 120 && n <= 650) return 'centro_moderno';
     if (n > 550 || (e > 550 && n > 0)) return 'nord_est';

@@ -45,7 +45,7 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=28b8d64fbb', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  file: { geo: 'dati/geo.json?v=3ea0761c8d', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {
@@ -66,6 +66,26 @@ const Dati = {
     CTR_ZONE.push(...d.zone.zone.map((z) => z.zona));
     EDIFICI.push(...d.edifici.edifici);
     PROSPETTI.push(...d.prospetti.prospetti);
+  },
+
+  /*
+   * Fase 4, blocco 8: gancio per i dati divisi per zolla. Oggi ogni zolla ha `dati: 'geo'` (tutto in dati/geo.json, già qui
+   * all'avvio) e questi metodi non scaricano nulla. Una zolla nuova (i fogli nord) potrà avere `dati: 'zolle/<id>.json'` con
+   * la sua versione `v` scritta dalla pipeline: il file si chiede quando serve un suo riquadro (Tiles.build, buildSome) e,
+   * arrivato, sta in `arrivate`. Da scrivere quando la zolla entra davvero: come i suoi dati si uniscono a GEO, il
+   * precaricamento in tools/precarica.mjs e i controlli di tools/test/pages.mjs (vedi docs/DESIGN.md, 1b).
+   */
+  arrivate: new Map(),
+  _chieste: new Map(),
+  /** Vero se i dati della zolla sono già qui (sempre, per le zolle in geo.json e fuori dalle zolle). */
+  pronta(z) { return !z || z.dati === 'geo' || this.arrivate.has(z.id); },
+  /** Chiede i dati della zolla, una volta sola; la promessa si risolve quando sono arrivati. */
+  chiediZolla(z) {
+    if (this.pronta(z)) return Promise.resolve();
+    return (this._chieste.get(z.id) ?? this._chieste.set(z.id, fetch(new URL(`dati/${z.dati}${z.v ? `?v=${z.v}` : ''}`, document.baseURI))
+      .then((r) => { if (!r.ok) throw new Error(`dati/${z.dati}: ${r.status}`); return r.json(); })
+      .then((j) => { this.arrivate.set(z.id, j); })
+      .catch((e) => { this._chieste.delete(z.id); console.warn('[Dati] zolla', z.id, e.message); })).get(z.id));
   },
 };
 // Le richieste partono subito, mentre il resto del modulo si valuta (da file:// niente: lo spiega la riga di stato).
@@ -142,6 +162,24 @@ const DATA = {
     }
     return (this._city = out);
   },
+  /**
+   * Fase 4, blocco 8: le zolle descritte nei dati (`GEO.meta.elenco_zolle`, da tools/genera_dati.py): { id, nome, tipo
+   * ('citta', 'pip', 'bosco'), scala ('reale', 'compressa'), box [est min, est max, nord min, nord max], dati }. Con dati vecchi
+   * senza elenco: una zolla per rettangolo di `GEO.meta.zolle`, la prima è la città.
+   */
+  zolle() {
+    return (this._zolle ??= GEO.meta.elenco_zolle ?? (GEO.meta.zolle ?? [GEO.meta.area]).map((box, k) => ({ id: `z${k}`, nome: '', tipo: k ? 'altro' : 'citta', scala: 'reale', box, dati: 'geo' })));
+  },
+  /** La zolla che contiene il punto (e, n), allargata di `pad` m (bordi compresi; la prima dell'elenco vince), o null fuori. */
+  zolla(e, n, pad = 0) {
+    for (const z of this.zolle()) {
+      const [a, b, c, d] = z.box;
+      if (e >= a - pad && e <= b + pad && n >= c - pad && n <= d + pad) return z;
+    }
+    return null;
+  },
+  /** Il tipo della zolla che contiene il punto ('citta', 'pip', 'bosco'), o null fuori dalle zolle. */
+  tipoZolla(e, n) { return this.zolla(e, n)?.tipo ?? null; },
   /** Coppie [est, nord] da un array piatto. */
   pairs(flat) {
     const out = [];

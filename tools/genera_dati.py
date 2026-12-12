@@ -74,6 +74,8 @@ from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, mappin
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
+import fogli_puglia                                 # fase 4, blocco 8: i fogli CTR/DTM della Regione Puglia
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Configurazione
 # ─────────────────────────────────────────────────────────────────────────────
@@ -95,6 +97,18 @@ VIVAIO = (-840, 360, -2340, -1860)        # blocco L: strada fino al vivaio fore
 VIVAIO_SUD = (-600, -120, -2580, -2340)   # blocco M2: la vasca grande del vivaio (2 riquadri)
 ZOLLE = (AREA, PIP, BOSCO, VIVAIO, VIVAIO_SUD)
 BOSCHI = (BOSCO, VIVAIO, VIVAIO_SUD)      # zolle del bosco: paesaggio compresso
+# Fase 4, blocco 8: le zolle descritte nei dati (GEO.meta.elenco_zolle, stesso ordine di GEO.meta.zolle). `tipo` dice al codice
+# cosa c'è dentro (città, P.I.P., bosco) al posto dei numeri cablati; `scala` se il tracciato è reale o compresso (BOSCO_SCALA);
+# `dati` il file da cui arrivano i suoi dati pesanti: oggi tutte da geo.json, le zolle dei fogli nord potranno averne uno loro
+# (dati/zolle/<id>.json, caricato quando serve: Dati.zolla in src/dati.js). La prima zolla che contiene un punto vince.
+ELENCO_ZOLLE = (
+    ('citta', 'Città di Gravina in Puglia', 'citta', 'reale', AREA),
+    ('pip', 'P.I.P. - Zona Artigianale', 'pip', 'reale', PIP),
+    ('bosco', 'Strada e Bosco Difesa Grande', 'bosco', 'compressa', BOSCO),
+    ('vivaio', 'Strada del vivaio forestale', 'bosco', 'compressa', VIVAIO),
+    ('vivaio-sud', 'Vasca grande del vivaio', 'bosco', 'compressa', VIVAIO_SUD),
+)
+assert tuple(z[4] for z in ELENCO_ZOLLE) == ZOLLE
 BOUND = (-840, 2760, -2580, 1980)         # rettangolo delle zolle: origine e griglie di GEO
 ROAD_MARGIN = 10                          # le vie restano ad almeno 10 m dal bordo delle zolle
 # Zona Z0, il centro storico: edifici, vie e terreno con il dettaglio pieno (fasi 2–3).
@@ -104,7 +118,7 @@ ALT0 = 358                                # quota (m s.l.m.) dello zero del dior
 # dalla guida Copernicus, che comprende i tetti). `main` sceglie quale vale: ALT0 è sempre la quota0 di GEO.
 ALT0_DTM = 352
 USA_DTM = True                            # blocco 6, passo 2: il DTM fa il terreno dove c'è (senza gli zip resta Copernicus)
-DTM_ZIP = [Path.home() / 'Downloads' / '454132_asc.zip', Path.home() / 'Downloads' / '454143_asc.zip']
+DTM_ZIP = fogli_puglia.zip_dtm()                 # fase 4, blocco 8: i fogli attivi (tools/fogli_puglia.py)
 DTM_EPSG = 32633                          # UTM 33N WGS84, dalla scheda dei metadati (blocco 5)
 
 # Il Castello Svevo si raggiunge da una strada di servizio e da una sterrata reali, che con la
@@ -3999,7 +4013,7 @@ CLASS_CODE = {'secondary': 0, 'tertiary': 1, 'residential': 2, 'unclassified': 2
 
 COPERNICUS = ('produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 '
               'provided under COPERNICUS by the European Union and ESA; all rights reserved')
-DTM_PUGLIA = 'DTM © Regione Puglia, SIT Puglia (fogli 454132 e 454143, 2008), licenza IODL 2.0'
+DTM_PUGLIA = f'DTM © Regione Puglia, SIT Puglia ({fogli_puglia.elenco()}, 2008), licenza IODL 2.0'
 ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 
 
@@ -4106,7 +4120,10 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
             'fonte': f'Overture Maps Foundation {RELEASE.split("/")[-1]} · © OpenStreetMap contributors (ODbL)',
             'quote': COPERNICUS,
             **({'dtm': DTM_PUGLIA} if ALT0 == ALT0_DTM else {}),
-            'origine': list(ORIGIN), 'area': list(BOUND), 'zolle': [list(z) for z in ZOLLE], 'z0': list(Z0), 'riquadro': TILE, 'quota0': ALT0,
+            'origine': list(ORIGIN), 'area': list(BOUND), 'zolle': [list(z) for z in ZOLLE],
+            'fogli': fogli_puglia.meta(),
+            'elenco_zolle': [{'id': i, 'nome': nome, 'tipo': tipo, 'scala': scala, 'box': list(z), 'dati': 'geo'} for i, nome, tipo, scala, z in ELENCO_ZOLLE],
+            'z0': list(Z0), 'riquadro': TILE, 'quota0': ALT0,
         },
         'names': names,
         'nodes': varint(dm_ints(flat(nodes))),

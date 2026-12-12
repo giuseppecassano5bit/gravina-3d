@@ -217,8 +217,11 @@
 - Attribuzione del DTM della Regione Puglia (licenza IODL 2.0, blocco 6; `GEO.meta.dtm`): fonte, titolare e licenza nella
   schermata iniziale, nella mappa della pausa e nei crediti; in breve «© Regione Puglia» sotto la minimappa (tolta solo
   sui telefoni in verticale, dove la riga andrebbe a capo). Mai suggerire un avallo della Regione.
-- Budget (piano della fase 3.4, sezione 3): per fotogramma al massimo 400 000 triangoli su PC e
-  250 000 sul telefono, 90 e 70 draw call. Si misura con `node prestazioni.mjs`. I riquadri hanno
+- Budget: per fotogramma al massimo **500 000 triangoli su PC e 360 000 sul telefono**, 90 e 70 draw call. Ritarato dal
+  committente a fine fase 4 (12/12/2026; prima 400 000 e 250 000, dal piano della fase 3.4, sezione 3): con le facciate del
+  centro ferme è il peso misurato più un margine (PC al massimo 458k in «alta», telefono 352k in «centro»). **Il tetto del
+  telefono è provvisorio**: va confermato su un telefono vero (fps, calore, memoria della scheda). Si misura con
+  `node prestazioni.mjs`. I riquadri hanno
   due livelli di dettaglio nella stessa mesh (sezione 6e, `Tiles.updateLod`): quello che si
   aggiunge ai riquadri va anche nella versione lontana, semplificato, o solo in quella piena.
   Dal blocco 4.11 il tetto è ancora superato in alcune viste (numeri in `docs/DA_FARE.md`, blocco 4.11): balconi e vasi si
@@ -227,8 +230,11 @@
   nelle **celle da 60 m** (`src/celle.js`, `CONFIG.celle`: facciate piene entro 150/100 m, minori entro 200/120 m, PC/telefono).
   Un dettaglio nuovo che serve solo da vicino va in una cella (`Details.minore`), mai se è un monumento o sta in una zona
   protetta (`CONFIG.celle.protette`): la skyline da lontano non cambia, e `node fonti.mjs` lo controlla. Draw call al massimo 63 / 41;
-  triangoli ancora sopra il tetto in «centro», «alta», «mongolfiera» (PC) e «centro», «alta», «scacchi» (telefono):
-  numeri in `docs/DESIGN.md`, sezione 8.
+  triangoli ancora sopra il tetto di allora in «centro», «alta», «mongolfiera» (PC) e «centro», «alta», «scacchi» (telefono):
+  numeri in `docs/DESIGN.md`, sezione 8. Col tetto ritarato a fine fase 4 tutte le viste ci stanno dentro.
+  **Fase 4, blocco 8**: oltre 900 m sul PC e 700 sul telefono (`CONFIG.city.lod.molto`) i riquadri senza monumenti né case del
+  centro storico passano al livello «molto lontano» (`Tiles._molto`); un pezzo nuovo che deve restare nella skyline lontana va
+  nelle parti comuni o in un riquadro escluso, non solo nel livello lontano.
 - **Memoria** (fase 4, blocco 4, 11/12/2026): tetto di 150 MB di memoria JavaScript, misurata **dopo la pulizia** (garbage
   collection) con `node prestazioni.mjs` (`memoria JS … dopo la pulizia`); il dettaglio per voce con `node memoria.mjs`. Le
   geometrie di riquadri e celle tengono la copia in memoria solo finché non arrivano alla scheda video (`rilasciaCopie` in

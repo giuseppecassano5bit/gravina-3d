@@ -51,6 +51,12 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
   qualche minuto senza nomi con l'impronta, quindi gli URL dei dati portano `?v=<impronta del file>` (scritti da
   `tools/precarica.mjs`): il codice vecchio in cache chiede i dati vecchi, il nuovo i nuovi. Il resto del rischio (moduli
   nuovi e vecchi mescolati per qualche minuto dopo un deploy) è accettato. `npm run pages` prova il sito come su Pages.
+- **Dati per zolla** (fase 4, blocco 8, gancio pronto e spento): ogni zolla di `GEO.meta.elenco_zolle` dice da quale file
+  arrivano i suoi dati pesanti (`dati`). Oggi tutte valgono `'geo'` (tutto in `dati/geo.json`, scaricato all'avvio) e
+  `Dati.pronta(z)` è sempre vera; ogni riquadro sa la sua zolla (`t.zolla`) e `Tiles.build` aspetta `Dati.chiediZolla(z)` se i
+  dati non ci sono. Una zolla nuova potrà avere `dati/zolle/<id>.json` con la sua versione `v`: restano da scrivere, quando
+  entra davvero, come i suoi dati si uniscono a `GEO`, il precaricamento in `tools/precarica.mjs` e i controlli di `pages`.
+  È il blocco 3 della fase 4 (dati a riquadri), rinviato qui e tenuto al minimo: con i dati di oggi non conviene dividere.
 - **In locale** serve un server (`npm run serve` in `tools/test`); da `file://` la pagina lo dice.
 - **Peso**: 59 file, 1 802 KB (647 KB compressi file per file come li serve Pages) contro 1 756 KB (603 KB compressi) del
   file unico: compressi uno per uno i file guadagnano un po' meno. Il guadagno vero arriva con la fase 4 (riquadri caricati
@@ -238,6 +244,18 @@ torrini sulle palazzine; ombre solo dai riquadri del centro storico.
 attorno al mezzo con una griglia spaziale, e lo ridisegna quando il mezzo si allontana. La mappa
 della pausa si apre sul mezzo (circa 900 m di città), con zoom (rotella, pizzico, + e −),
 trascinamento e il pulsante **Centro storico**. L'elenco dei luoghi è diviso per gruppi.
+
+**Zolle e fogli nei dati (fase 4, blocco 8, 12/12/2026).** Le zolle non sono più numeri cablati nel codice:
+`tools/genera_dati.py` scrive `GEO.meta.elenco_zolle` (stesso ordine di `GEO.meta.zolle`), una voce per zolla con `id`, `nome`,
+`tipo` (`citta`, `pip`, `bosco`), `scala` (`reale` o `compressa`, la strada del Bosco), `box` [est min, est max, nord min, nord
+max] e `dati` (il file dei suoi dati pesanti, oggi sempre `geo`). Nel diorama `DATA.zolle()`, `DATA.zolla(e, n, pad)` e
+`DATA.tipoZolla(e, n)` sostituiscono i confini scritti a mano (bosco sotto nord −1140, P.I.P. oltre est 2040) in `bosco.js`,
+`rete.js`, `terreno.js` e `details/villette.js`; con dati vecchi senza elenco ogni rettangolo diventa una zolla e la prima è la
+città. I fogli della Regione Puglia (CTR 1:5000 e DTM a 8 m) stanno in un posto solo, `tools/fogli_puglia.py`, letto da
+`genera_dati.py`, `dtm_puglia.py` e `ctr_puglia.py`: 454132 e 454143 **attivi**, 454131 e 454144 **previsti** (città moderna a
+nord e P.I.P., copertura da verificare sui file); `GEO.meta.fogli` li elenca col loro stato. Per far entrare un foglio: stato
+`attivo`, una zolla nuova in `ELENCO_ZOLLE` (con l'ok del committente) e i suoi dati in `dati/zolle/<id>.json` (sezione 1b).
+Mondo identico: `impronta` uguale a `main` salvo il riassunto di `GEO` (le voci nuove `elenco_zolle` e `fogli`).
 
 ## 2c. Le strade per il Bosco e il P.I.P. (fase 3.4, blocco F)
 
@@ -1087,6 +1105,39 @@ riquadri** (358k triangoli sul PC, 202k sul telefono).
   case del centro storico, non i pezzi istanziati. Dove gli alberi pesavano, i triangoli calano perché lo scarto è per cella da
   60 m invece che per riquadro da 240 m (in «meninni» e «salsa» sul telefono nessun albero era davvero inquadrato).
 
+**Livello «molto lontano» e volo del V-22 (fase 4, blocco 8, 12/12/2026, branch `fase4-8-espansione`).** Due viste nuove nelle
+misure (`viste.mjs`): «osprey-alto» (V-22 in volo libero a 300 m sopra Madonna della Stella, verso la città) e «osprey-fuori»
+(camera d'inseguimento a ovest della zolla); `tools/test/osprey.mjs` ne fa gli scatti e conta i riquadri per livello. Oltre
+`CONFIG.city.lod.molto` (900/860 m sul PC, 700/660 sul telefono, dentro la nebbia 420–1 100 m) un riquadro mostra un terzo
+livello nella stessa mesh: vie e terreno del livello lontano (riordinato per condividerli: edifici e alberi lontani, vie lontane,
+terreno lontano, poi gli edifici «molto lontani»), case con la sagoma semplificata a 4 m invece di 1,2, senza le casette sotto
+30 m² e 4,5 m, senza alberi, coi binari. Chiese e ville tengono la sagoma lontana; **i riquadri del centro storico, quelli con
+case preparate fuori (luoghi), il castello e i ruderi dei casini non hanno il livello** (`Tiles._molto`): la skyline resta
+quella di prima. Costo: 25k triangoli e 2–3 MB sulla scheda in più; nessuna draw call in più.
+
+| Vista (migliaia di triangoli / draw call) | PC prima → dopo | Telefono prima → dopo |
+|---|---|---|
+| osprey-alto | 410 / 72 → **368** / 72 | 257 / 47 → **234** / 47 |
+| osprey-fuori | 132 / 67 → 123 / 67 | 94 / 41 → 92 / 41 |
+| alta | 492 / 64 → **458** / 64 | 329 / 37 → **300** / 37 |
+| mongolfiera | 447 / 61 → **404** / 61 | 201 / 38 → 168 / 38 |
+| panoramica | 270 / 60 → 248 / 60 | 186 / 38 → 177 / 38 |
+| centro | 424 / 34 → 424 / 34 | 352 / 30 → 352 / 30 |
+| partenza, scacchi, pausa, teletrasporto, villette, salsa | invariate | invariate (scacchi 257 → 252) |
+| Memoria JavaScript dopo la pulizia | 82 → 83 MB (`memoria`: 87 → 87) | 82 → 83 MB (`memoria`: 88 → 88) |
+| Geometrie sulla scheda (riquadri e celle) | 178,8 → 181,1 MB | 170,3 → 173,2 MB |
+
+(`prestazioni-prima-b8` → `prestazioni-finale-b8`, `memoria-prima-b8` → `memoria-finale-b8`.) 60 fps ovunque, «pronto» 3,08 s
+sul PC e 2,92 sul telefono come prima; dal V-22 135–157 riquadri su 189 sono al livello «molto lontano». Viste vicine
+identiche (`skyline.mjs`, `shots/skyline/diff-*.png`), scatti dal V-22 prima e dopo in `shots/osprey-prima-*.png` e `osprey-finale-*.png`: a occhio uguali.
+- **Nebbia e camera più larghe sul V-22 (P6): provate e scartate.** Con il V-22 sopra 120 m, la fine della nebbia e della
+  camera allungate di 1,5 o 1,25 volte mostravano più città, ma portavano le draw call di «osprey-alto» da 72 a **103 e 88**
+  (tetto 90), per un guadagno visivo minimo: il codice è stato tolto. Si riprende solo se il livello «molto lontano» diventa
+  una mesh unica per gruppi di riquadri.
+- **Budget ritarato** dal committente a fine fase 4: 500 000 triangoli sul PC (massimo misurato 458k, «alta») e 360 000 sul
+  telefono (massimo 352k, «centro»), con le facciate del centro ferme; il tetto del telefono è provvisorio fino alla prova su
+  un telefono vero (`docs/VINCOLI.md`).
+
 ## 9. Stato e prossimi passi
 
 | Fase | Contenuto | Stato |
@@ -1111,6 +1162,7 @@ riquadri** (358k triangoli sul PC, 202k sul telefono).
 | 3-E | **Landmark `.glb`** (fase 3, blocco E): loader con registro e decoder Draco dal CDN, pilota Quattro Fontane fatto da script in Blender | ⏳ PR aperta |
 | 4.6 | **Città e bosco**: piani delle vie principali da Street View, sponda ovest del ponte dalla foto da drone, suoni del bosco (grilli, cicale, gufo, civetta, cinghiale), corsa a piedi coi passi | ✅ (PR #36) |
 | 4.10 | **Cinema, teatri e scuole**: Mastrogiacomo e Centrone rifatti da foto e Street View (il Centrone al posto giusto), Teatro Vida in Via Giardini, Santomasi scuola media, nuova scuola Scacchi col cortile, tolto un campetto inventato | ⏳ (in attesa del sì) |
+| F4 | **Fase 4: prestazioni ed espansione** (blocchi 1–8): misure per fonte, celle da 60 m nel centro storico, memoria JavaScript da 324 a 87 MB, DTM della Regione Puglia, istanze, zolle e fogli nei dati, livello «molto lontano» per il V-22; budget ritarato a 500k / 360k triangoli (`docs/PIANO_FASE4.md`) | ✅ conclusa il 12/12/2026 (blocco 8 in attesa della PR); resta la prova su un telefono vero |
 | 4.2 | Licenza open source (`LICENSE`), note ODbL e Copernicus | ⏳ |
 | 4.3 | Rifinitura interfaccia e accessibilità | ⏳ |
 

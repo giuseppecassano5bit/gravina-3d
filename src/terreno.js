@@ -1032,7 +1032,7 @@ const Terrain = {
 
 /** Rione o quartiere di un punto, per la targa stradale. */
 function districtAt(e, n) {
-  if (n < -1140 && e < 2040) return forestAmount(e, n) > 0.3 ? 'Bosco Difesa Grande' : 'Verso il Bosco Difesa Grande';   // blocchi F e L
+  if (DATA.tipoZolla(e, n) === 'bosco') return forestAmount(e, n) > 0.3 ? 'Bosco Difesa Grande' : 'Verso il Bosco Difesa Grande';   // blocchi F e L
   if (Terrain.procWeight(e, n) < 0.5) return 'Gravina in Puglia';
   const L = Ravine.locate(e, n);
   if (L.side < 0) return 'Madonna della Stella · Botromagno';

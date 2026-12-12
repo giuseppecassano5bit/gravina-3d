@@ -1,4 +1,4 @@
-# Piano della fase 4 (approvato dal committente l'11/12/2026)
+# Piano della fase 4 (approvato dal committente l'11/12/2026, conclusa il 12/12/2026)
 
 Mappa a riquadri caricati a pezzi, DTM più fine, istanze e predisposizione all'espansione. Ordine: 1 → 2 → 3 → 4 (budget e
 memoria) → 5 → 6 (DTM) → 7 (istanze) → 8 (espansione); dall'11/12/2026 il 3 è rinviato dentro l'8 (vedi «Stato»). Un branch da `main` e una PR per ogni blocco, ognuno col via libera del
@@ -84,5 +84,18 @@ Il blocco 5 era in sola lettura (fatto, licenza confermata). Il promemoria della
   i balconi delle villette e per alberi e ulivi dei riquadri (`src/istanze.js`); gli altri gruppi restano fusi (guadagno sotto
   2 MB) o erano già istanze. Scheda video −52 MB sul PC e −36 sul telefono, copie in memoria −13 / −12 MB, draw call al massimo
   67 / 44, mondo identico (impronta: 1 pixel di 1/255). Dettagli in `docs/DESIGN.md`, sezione 8. Prossimo: blocco 8.
+- **Blocco 8 fatto** (12/12/2026, branch `fase4-8-espansione`, passi P0–P5 e P7; P6 scartato): viste «osprey-alto» e
+  «osprey-fuori» nelle misure (P0); zolle descritte nei dati, `GEO.meta.elenco_zolle` (P1), e usate dal codice al posto dei
+  confini cablati del Bosco e del P.I.P. (P2); fogli della Regione Puglia in `tools/fogli_puglia.py` e `GEO.meta.fogli`, 454131 e
+  454144 previsti (P3); gancio per i dati divisi per zolla, `Dati.pronta`/`chiediZolla`, spento finché tutto sta in `geo.json`
+  (P4, quel che serve oggi del blocco 3); livello «molto lontano» dei riquadri oltre 900 / 700 m (P5): dal V-22 410k → 368k
+  triangoli sul PC e 257k → 234k sul telefono, «alta» 492k → 458k e 329k → 300k, draw call invariate, scheda +2–3 MB.
+  **P6 scartato**: nebbia e camera più larghe col V-22 in quota (×1,5 e ×1,25) portavano le draw call di «osprey-alto» a 103 e
+  88 (tetto 90) per un guadagno visivo minimo. Prove finali verdi: `simula` (0 problemi, 0 case e 0 dettagli sulla strada),
+  `interazioni`, `pages`, `prestazioni` e `memoria` (`*-finale-b8`). Dettagli in `docs/DESIGN.md`, 1b, 2b e 8.
+- **Budget ritarato a fine fase** (decisione del committente, 12/12/2026): 500 000 triangoli sul PC e 360 000 sul telefono
+  (provvisorio, da confermare su un telefono vero), draw call 90 / 70 invariate. Con le facciate del centro ferme tutte le viste
+  ci stanno (massimi 458k «alta» e 352k «centro»).
+- **Fase 4 conclusa** il 12/12/2026 (col blocco 8 in attesa della PR). Coda dopo la fase 4 in `docs/DA_FARE.md`.
 - Prima del blocco 6 (11/12/2026): Decisione del committente (11/12/2026): le facciate vicine non si
   toccano ora; si prosegue coi blocchi 6, 7 e 8 (col 3 dentro) e solo dopo si valuta se limare altro o ritarare il budget.

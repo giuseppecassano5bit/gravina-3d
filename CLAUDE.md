@@ -42,7 +42,7 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `src/camera.js`, `scena.js` | camera (9); scena, luci, cielo e qualità adattiva (12) |
 | `src/ui/` | minimappa, mappa della pausa, interfaccia e testi in due lingue (10, 11, `I18N`) |
 | `src/audio/` | radio, suoni del bosco, bruciatore e Osprey, passi, motori (11b–11e) |
-| `dati/geo.json` | `GEO`, **generato** da `tools/genera_dati.py`: non modificarlo a mano. Il diorama è fatto di tre zolle (città, P.I.P., Bosco) in `GEO.meta.zolle` |
+| `dati/geo.json` | `GEO`, **generato** da `tools/genera_dati.py`: non modificarlo a mano. Il diorama è fatto di zolle (città, P.I.P., Bosco e vivaio) in `GEO.meta.zolle`, descritte in `GEO.meta.elenco_zolle` (tipo, scala, file dei dati; fase 4, blocco 8) |
 | `dati/ctr.json`, `earth-tetti.json` | altezze CTR e colori dei tetti, generati da `tools/ctr_puglia.py` e `tools/earth_tetti.py` |
 | `dati/ctr-zone.json` | zone dove vale l'altezza CTR, curate a mano |
 | `dati/edifici.json` | edifici del centro storico misurati uno per uno (gronda, tetto, quota), curati a mano |
@@ -50,7 +50,7 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote Copernicus → `dati/geo.json`) |
 | `tools/precarica.mjs` | versioni `?v=` dei dati e precaricamento in `index.html`: da rilanciare dopo ogni cambio di dati o di import (gli strumenti che scrivono `dati/` lo fanno da sé) |
 | `tools/spezza.mjs` | lo script che ha diviso il vecchio monolite (rieseguibile su un monolite rimasto indietro, `--da FILE`) |
-| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi), `difetti`, `snap` (viste rapide di un luogo o di una facciata, con foglio di contatto), più `vista`, `zenit`, `confronto`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
+| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi; anche dal V-22 in volo, scatti con `osprey`), `difetti`, `snap` (viste rapide di un luogo o di una facciata, con foglio di contatto), più `vista`, `zenit`, `confronto`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
 | `og-image.jpg`, `sitemap.xml` | anteprima per i social (1200×630) e mappa del sito per Google: file separati, il diorama non li usa |
 | `docs/DESIGN.md` | documento di progetto aggiornato, con le decisioni aperte |
 | `docs/DA_FARE.md` | **resoconto di cosa resta da fare**: leggilo a inizio lavoro |
@@ -79,9 +79,10 @@ mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che rigu
   Per le facciate usa la skill `rileva-facciata` (`.claude/skills/rileva-facciata/SKILL.md`).
 - Musica e suoni solo generati dal codice. Nelle schede solo fatti verificati, con la fonte nel README.
 - Unico credito Giuseppe Cassano; attribuzioni ODbL, Copernicus e DTM Regione Puglia (IODL 2.0) sempre visibili; nessuna pubblicità.
-- Budget: 400 000 triangoli e 90 draw call su PC, 250 000 e 70 su telefono; 60 fps; 150 MB di memoria JavaScript dopo la
-  pulizia. Le geometrie di riquadri e celle non tengono la copia in memoria dopo l'invio alla scheda: il codice non le
-  rilegge, le prove che lo fanno usano `&copie` (`docs/VINCOLI.md`).
+- Budget (ritarato a fine fase 4, 12/12/2026): 500 000 triangoli e 90 draw call su PC, 360 000 e 70 su telefono (il tetto del
+  telefono è provvisorio, da confermare su un telefono vero); 60 fps; 150 MB di memoria JavaScript dopo la pulizia. Le
+  geometrie di riquadri e celle non tengono la copia in memoria dopo l'invio alla scheda: il codice non le rilegge, le prove
+  che lo fanno usano `&copie` (`docs/VINCOLI.md`).
 
 ## Comandi
 

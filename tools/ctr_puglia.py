@@ -26,6 +26,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import fogli_puglia                                 # fase 4, blocco 8: i fogli attivi in un posto solo
+
 ROOT = Path(__file__).resolve().parent.parent
 DATI = ROOT / 'dati'                              # refactor v2 (passo 3): i dati non stanno più dentro index.html
 GEO_JSON, CTR_JSON, ZONE_JSON = DATI / 'geo.json', DATI / 'ctr.json', DATI / 'ctr-zone.json'
@@ -392,7 +394,7 @@ def unita_piatta(row):
 
 NOTA_CTR = {
     'generato': 'da tools/ctr_puglia.py: non modificare a mano',
-    'fonte': 'Regione Puglia, SIT Puglia, CTR 1:5000 (2006), fogli 454132 e 454143',
+    'fonte': f'Regione Puglia, SIT Puglia, CTR 1:5000 (2006), {fogli_puglia.elenco()}',
     'altezze': '[e, n, altezza del cornicione sopra il piede più alto, quota della gronda − 355], per le sagome di '
                'GEO.buildings del centro storico (CTR_ALTEZZE nel diorama)',
     'unita': 'le sagome OSM delle zone di CTR_ZONE col quinto elemento true divise nelle case della CTR (linee «dividente '
@@ -551,7 +553,7 @@ def rapporto(gronda, piede):
 
 
 def main():
-    zips = [a for a in sys.argv[1:] if a.endswith('.zip')]
+    zips = [a for a in sys.argv[1:] if a.endswith('.zip')] or [str(p) for p in fogli_puglia.zip_ctr()]   # di norma i fogli attivi
     gronda, piede = ctr_points(zips)
     if '--rapporto' in sys.argv:
         rapporto(gronda, piede)

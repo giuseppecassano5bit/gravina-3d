@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
-import { COVER, DATA, GEO, setteCamere } from './dati.js';
+import { COVER, DATA, Dati, GEO, setteCamere } from './dati.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
 import { World } from './mondo.js';
@@ -523,7 +523,7 @@ const Tiles = {
   list: [],
   group: new THREE.Group(),
   /** Triangoli per strato (per le misure di prestazioni). */
-  stats: { terreno: 0, vie: 0, edifici: 0, alberi: 0, binari: 0, fianchi: 0, lontano: 0 },
+  stats: { terreno: 0, vie: 0, edifici: 0, alberi: 0, binari: 0, fianchi: 0, lontano: 0, molto: 0 },
 
   /** Riquadro che contiene il punto (e, n), o null fuori dalle zolle. */
   at(e, n) {
@@ -550,6 +550,7 @@ const Tiles = {
       for (let i = 0; i < this.nx; i++) {
         if (!World.inZolle(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S)) continue;
         const t = { i, j, e0: e0 + i * S, n0: n0 + j * S, e1: e0 + (i + 1) * S, n1: n0 + (j + 1) * S, built: false, mesh: null, buildings: [], roads: [], nodes: [], rails: [] };
+        t.zolla = DATA.zolla(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S);   // fase 4, blocco 8: da quale zolla (e file di dati) viene
         const overlaps = (a, b, c, d) => t.e0 < b && t.e1 > a && t.n0 < d && t.n1 > c;
         let urban = 0, river = false;
         for (let k = 0; k < 64; k++) {
@@ -862,6 +863,7 @@ const Tiles = {
   /** Costruisce un riquadro (se non c'è già) e lo aggiunge alla scena. Restituisce i punti per grotte e abitazioni rupestri. */
   build(t, areas) {
     if (t.built) return null;
+    if (!Dati.pronta(t.zolla)) { Dati.chiediZolla(t.zolla); return null; }   // fase 4, blocco 8: aspetta i dati della sua zolla
     const spots = this._begin(t, areas);
     this._finish(t);
     return spots;
@@ -904,27 +906,43 @@ const Tiles = {
     const s4 = tb.n;
     this._rails(t, tb);
     const s5 = tb.n;                                   // da qui: solo da lontano
-    this._terrain(t, tb, this.areas, true);
-    const s6 = tb.n;
-    this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
-    Sottopassi.build(t, tb);                           // anche da lontano: la trincea non resta un buco
-    const s7 = tb.n;
+    // Fase 4, blocco 8: il terreno lontano si prepara prima (le vie lontane ci si appoggiano, t.farCells) ma va in fondo alla
+    // parte lontana, così il livello «molto lontano» lo condivide con le vie lontane:
+    // [edifici e alberi lontani][vie lontane][terreno lontano][molto lontano: edifici semplificati e binari].
+    const ft = new TileBuilder(4096);
+    if (tb.runs) ft.runs = [];
+    this._terrain(t, ft, this.areas, true);
+    t.farTb = ft;
     for (const b of t.buildings) this._building(tb, b, true);
-    const s8 = tb.n;
+    const s6 = tb.n;
     this._trees(t, null, tb);
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
+    const s7 = tb.n;
+    this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
+    Sottopassi.build(t, tb);                           // anche da lontano: la trincea non resta un buco
+    const s8 = tb.n;
+    tb.append(ft);
     const s9 = tb.n;
+    // Fase 4, blocco 8: livello «molto lontano» (oltre CONFIG.city.lod.molto, per il V-22 in quota): vie e terreno lontani
+    // qui sopra, gli edifici con la sagoma più semplice e i binari; niente alberi. Solo nei riquadri senza monumenti né
+    // case del centro storico (`_molto`): lì la skyline resta quella del livello lontano.
+    const molto = this._molto(t, pre);
+    if (molto) {
+      for (const b of t.buildings) this._building(tb, b, 'molto');
+      this._rails(t, tb);
+    }
+    const s10 = tb.n;
     Object.assign(this.stats, {
       vie: this.stats.vie + s1 - s0, edifici: this.stats.edifici + s2 - s1 + s4 - s3, alberi: this.stats.alberi + s3 - s2,
-      binari: this.stats.binari + s5 - s4, lontano: this.stats.lontano + s9 - s5,
+      binari: this.stats.binari + s5 - s4, lontano: this.stats.lontano + s9 - s5, molto: (this.stats.molto ?? 0) + s10 - s9,
     });
     // Intervalli di triangoli: le prove (simula.mjs) controllano edifici e alberi (le parti in
     // `controllo`, di tutti e due i livelli), non le superfici.
     t.ranges = {
-      terreno: [0, s0], vie: [s0, s1], edifici: [s1, s2], dettagli: [s1d, s2], alberi: [s2, s3], comuni: [s3, s5], lontano: [s5, s9], terrenoLontano: [s5, s6], vieLontane: [s6, s7], edificiLontani: [s7, s8], alberiLontani: [s8, s9],
-      controllo: [[s1, s3], [s3, s4], [s7, s9]],
+      terreno: [0, s0], vie: [s0, s1], edifici: [s1, s2], dettagli: [s1d, s2], alberi: [s2, s3], comuni: [s3, s5], lontano: [s5, s9], edificiLontani: [s5, s6], alberiLontani: [s6, s7], vieLontane: [s7, s8], terrenoLontano: [s8, s9],
+      molto: [s9, s10], controllo: [[s1, s3], [s3, s4], [s5, s7], [s9, s10]],
     };
-    t.lod = { near: [0, s5], far: [s3, s9] };
+    t.lod = { near: [0, s5], far: [s3, s9], molto: molto ? [s7, s10] : null };
     if (tb.runs) t.fonti = tb.runs;                    // fase 4, blocco 1: fonti dei triangoli (solo con ?debug&fonti)
     const geo = tb.build();
     rilasciaCopie(geo);                               // fase 4, blocco 4: copia liberata dopo l'invio alla scheda
@@ -935,16 +953,27 @@ const Tiles = {
     t.mesh = mesh;
     t.far = null;
     this._setLod(t, false);
-    t.tb = t.pre = t.farCells = null;
+    t.tb = t.pre = t.farCells = t.farTb = null;
     this.group.add(mesh);
     Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
   },
 
+  /**
+   * Fase 4, blocco 8: il riquadro ha il livello «molto lontano»? No nel centro storico e dove ci sono case preparate fuori
+   * (`pre.edifici`, parti comuni ai livelli: centro storico, luoghi), il castello (7) o i ruderi dei casini (12): lì la skyline
+   * e i monumenti restano quelli del livello lontano.
+   */
+  _molto(t, pre) {
+    return !t.fine && !pre.edifici?.n && !t.buildings.some((b) => b.kind === 7 || b.kind === 12);
+  },
+
   /** Mostra il livello pieno o quello semplificato del riquadro (che da lontano non fa ombra). */
   _setLod(t, far) {
+    if (far === true) far = 1; else if (!far) far = 0;    // 0 pieno, 1 lontano, 2 molto lontano (fase 4, blocco 8)
+    if (far === 2 && !t.lod.molto) far = 1;
     if (t.far === far) return;
     t.far = far;
-    const [a, b] = far ? t.lod.far : t.lod.near;
+    const [a, b] = far === 2 ? t.lod.molto : far ? t.lod.far : t.lod.near;
     t.mesh.geometry.setDrawRange(a * 3, (b - a) * 3);
     t.mesh.castShadow = !far && (!this.light || t.fine);
   },
@@ -954,11 +983,13 @@ const Tiles = {
    * (dal punto più vicino del riquadro), con l'isteresi di CONFIG.city.lod.
    */
   updateLod(camera) {
-    const [out, back] = CONFIG.city.lod[this.light ? 'light' : 'pc'], p = camera.position, e = p.x, n = -p.z;
+    const k = this.light ? 'light' : 'pc', [out, back] = CONFIG.city.lod[k], [mOut, mBack] = CONFIG.city.lod.molto[k];
+    const p = camera.position, e = p.x, n = -p.z;
     for (const t of this.list) {
       if (!t.mesh) continue;
       const dx = Math.max(t.e0 - e, 0, e - t.e1), dn = Math.max(t.n0 - n, 0, n - t.n1), d = Math.hypot(dx, dn, p.y - t.y);
-      this._setLod(t, t.far ? d > back : d > out);
+      const lon = t.far ? d > back : d > out;
+      this._setLod(t, lon && t.lod.molto && (t.far === 2 ? d > mBack : d > mOut) ? 2 : lon ? 1 : 0);
     }
   },
 
@@ -1178,7 +1209,7 @@ const Tiles = {
      * Versione lontana: la via resta sopra il terreno lontano del riquadro (maglia larga), cercato
      * nelle celle attorno al punto (t.farCells).
      */
-    const P = tb.pos, F = t.farCells;
+    const P = (far && t.farTb ? t.farTb : tb).pos, F = t.farCells;   // blocco 8: il terreno lontano sta nel suo builder
     const above = (x, z, y) => {
       const i = Math.floor((x - t.e0) / F.c), j = Math.floor((-z - t.n0) / F.c);
       if (i < 0 || j < 0 || i >= F.m || j >= F.m) return y;
@@ -1343,10 +1374,14 @@ const Tiles = {
       if (far && b.name) (b.name === 'Casino Scacchi' ? Scacchi : Meninni).far(tb);   // da lontano il guscio; da vicino i dettagli (N5b: Casino Scacchi)
       return;
     }
-    if (kind === 13 || b.vil) return Villette.building(tb, b, far);
+    const molto = far === 'molto';
+    if ((kind === 13 || b.vil) && !molto) return Villette.building(tb, b, far);
     if (far) {
-      // Da lontano: sagoma semplificata (scarto 1,2 m), senza cortili né torrini.
-      const keep = Plane.simplify(rings[0], 1.2);
+      // Da lontano: sagoma semplificata (scarto 1,2 m), senza cortili né torrini. Molto lontano (blocco 8): scarto 4 m (chiese
+      // e ville come da lontano: hanno il tetto a falde), e le casette sotto i 30 m² e i 4,5 m d'altezza non ci sono.
+      if (molto && kind !== 1 && kind !== 9 && Math.abs(Plane.signedArea(rings[0])) < 30 && b.height < 4.5) return;
+      let keep = Plane.simplify(rings[0], molto && kind !== 1 && kind !== 9 ? 4 : 1.2);
+      if (keep.length < 3) keep = Plane.simplify(rings[0], 1.2);
       rings = [keep.map((i) => rings[0][i])];
       ground = [keep.map((i) => ground[0][i])];
     }
