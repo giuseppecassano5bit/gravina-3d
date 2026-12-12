@@ -1042,6 +1042,24 @@ Tre cose, tutte generate dal codice e senza un triangolo né una draw call in pi
    lo shader della città disegna nelle coordinate del mondo i banchi (4,3 m, appena ondulati) con gli strati fini e i giunti
    scuri, la patina ocra a chiazze, le colature dalla cima (sfumate da lontano, niente puntinato) e l'ombra verdastra entro 4,5 m
    dal piede. Piede e cima valgono solo se 3 m oltre il terreno non scende ancora / non sale più (altrimenti −999 / 999).
+5. **Campi, uliveti e muretti** (estetica 2b, 12/12/2026):
+   - *campi nello shader*: le facce di campagna, campo e filari (da `Tiles._groundColor` e, verso Botromagno, da
+     `World.faceColor`) prendono `aInfo = [22, peso, filari, angolo]`. Il peso è per vertice (`Tiles._pesoCampo`: la parte di
+     campagna entro 22 m, zero entro 25–55 m dal torrente), così il disegno sfuma verso città, cigli e boschi senza salti fra le
+     facce. Appezzamenti di circa 130 × 90 m su una griglia ruotata di 23°, sfalsata a file e deformata dal rumore (una cella per
+     pixel, niente cicli: leggero sulle GPU dei telefoni); tipo per appezzamento (arato, stoppie, maggese, seminato), solchi lungo
+     un lato, bordo d'erba di 1,5 m. Le tinte restano vicine al colore della faccia e i solchi si spengono con `fwidth`: dall'alto
+     e dal V-22 restano macchie tenui, niente scacchiera. Negli uliveti di `GEO.uliveti` (`Tiles._filari`) terra lavorata fra le
+     file ogni 7 m, coi solchi paralleli, ed erba sotto gli ulivi (stessa griglia di `Tiles._olives`). Materia scelta dal colore,
+     come il terreno semplice.
+   - *ulivi*: chioma con la tinta per vertice (`forma(…, { tinta })`): verde scuro sotto e verde-argento sopra, il secondo colore
+     dell'istanza in `aColoreB` (nessun attributo in più, limite dei 16 dei telefoni); chiome asimmetriche ed età diverse
+     (`Tiles._ulivo`); tronco basso e storto `trunkOlivo` (16 triangoli, quarta forma dell'insieme «alberi», +1 draw call dove
+     ci sono ulivi). Negli ulivi del canyon (uniti nei riquadri) la stessa sfumatura per faccia in `Tiles.put`.
+   - *muretti a secco*: istanze (insieme «muretti», 10 triangoli) lungo i lati dei poligoni di `GEO.uliveti`, entro 120 m dalla
+     camera (70 sul telefono, senza ombra); il blocco segue la pendenza fra i due capi e la base affonda di 35 cm; mai a meno di
+     1,6 m da vie e sentieri. Sui confini degli appezzamenti dello shader niente muretti (allineamento fra JavaScript e shader
+     non garantito al pixel).
 
 ### 8c. Landmark `.glb` (fase 3, blocco E, 11/12/2026)
 
