@@ -61,13 +61,13 @@ function conta() {
       for (const key of keys) { let x; try { x = o[key]; } catch { continue; } if (x && (typeof x === 'object' || typeof x === 'string')) stack.push(x); }
     }
   };
-  const T = g.Tiles, tri = { vicino: 0, comune: 0, lontano: 0 };
+  const T = g.Tiles, tri = { vicino: 0, comune: 0, lontano: 0, molto: 0 };
   for (const t of T.list) {
     if (!t.mesh) continue;
     geometria(t.mesh.geometry, 'riquadri', true);
     seen.add(t.mesh);
     const [, n1] = t.lod.near, [f0, f1] = t.lod.far;
-    tri.vicino += f0; tri.comune += n1 - f0; tri.lontano += f1 - n1;
+    tri.vicino += f0; tri.comune += n1 - f0; tri.lontano += f1 - n1; tri.molto += t.lod.molto ? t.lod.molto[1] - f1 : 0;   // blocco 8
   }
   for (const c of g.Celle.lista) { geometria(c.mesh.geometry, 'celle'); seen.add(c.mesh); }
   for (const child of g.scene.children) {

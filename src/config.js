@@ -70,7 +70,10 @@ const CONFIG = {
     trees: 1,                // densità degli alberi (0,5 sul profilo leggero)
     // Livelli di dettaglio dei riquadri (m dalla camera): oltre la prima soglia la versione
     // semplificata, sotto la seconda di nuovo quella piena (isteresi, niente sfarfallii).
-    lod: { pc: [560, 520], light: [420, 380] },
+    lod: { pc: [560, 520], light: [420, 380],
+      // fase 4, blocco 8: oltre questa distanza il livello «molto lontano» (per il V-22 in quota; vedi Tiles._molto), dentro
+      // la nebbia (420–1 100 m): scelto sulle misure del blocco (docs/DESIGN.md, 8)
+      molto: { pc: [900, 860], light: [700, 660] } },
   },
 
   /**
