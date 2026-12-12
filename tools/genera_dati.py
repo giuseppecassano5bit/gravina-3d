@@ -74,6 +74,8 @@ from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, mappin
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
+import fogli_puglia                                 # fase 4, blocco 8: i fogli CTR/DTM della Regione Puglia
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Configurazione
 # ─────────────────────────────────────────────────────────────────────────────
@@ -116,7 +118,7 @@ ALT0 = 358                                # quota (m s.l.m.) dello zero del dior
 # dalla guida Copernicus, che comprende i tetti). `main` sceglie quale vale: ALT0 è sempre la quota0 di GEO.
 ALT0_DTM = 352
 USA_DTM = True                            # blocco 6, passo 2: il DTM fa il terreno dove c'è (senza gli zip resta Copernicus)
-DTM_ZIP = [Path.home() / 'Downloads' / '454132_asc.zip', Path.home() / 'Downloads' / '454143_asc.zip']
+DTM_ZIP = fogli_puglia.zip_dtm()                 # fase 4, blocco 8: i fogli attivi (tools/fogli_puglia.py)
 DTM_EPSG = 32633                          # UTM 33N WGS84, dalla scheda dei metadati (blocco 5)
 
 # Il Castello Svevo si raggiunge da una strada di servizio e da una sterrata reali, che con la
@@ -4011,7 +4013,7 @@ CLASS_CODE = {'secondary': 0, 'tertiary': 1, 'residential': 2, 'unclassified': 2
 
 COPERNICUS = ('produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 '
               'provided under COPERNICUS by the European Union and ESA; all rights reserved')
-DTM_PUGLIA = 'DTM © Regione Puglia, SIT Puglia (fogli 454132 e 454143, 2008), licenza IODL 2.0'
+DTM_PUGLIA = f'DTM © Regione Puglia, SIT Puglia ({fogli_puglia.elenco()}, 2008), licenza IODL 2.0'
 ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 
 
@@ -4119,6 +4121,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
             'quote': COPERNICUS,
             **({'dtm': DTM_PUGLIA} if ALT0 == ALT0_DTM else {}),
             'origine': list(ORIGIN), 'area': list(BOUND), 'zolle': [list(z) for z in ZOLLE],
+            'fogli': fogli_puglia.meta(),
             'elenco_zolle': [{'id': i, 'nome': nome, 'tipo': tipo, 'scala': scala, 'box': list(z), 'dati': 'geo'} for i, nome, tipo, scala, z in ELENCO_ZOLLE],
             'z0': list(Z0), 'riquadro': TILE, 'quota0': ALT0,
         },
