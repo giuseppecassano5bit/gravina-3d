@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
-import { COVER, DATA, GEO, setteCamere } from './dati.js';
+import { COVER, DATA, Dati, GEO, setteCamere } from './dati.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
 import { World } from './mondo.js';
@@ -550,6 +550,7 @@ const Tiles = {
       for (let i = 0; i < this.nx; i++) {
         if (!World.inZolle(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S)) continue;
         const t = { i, j, e0: e0 + i * S, n0: n0 + j * S, e1: e0 + (i + 1) * S, n1: n0 + (j + 1) * S, built: false, mesh: null, buildings: [], roads: [], nodes: [], rails: [] };
+        t.zolla = DATA.zolla(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S);   // fase 4, blocco 8: da quale zolla (e file di dati) viene
         const overlaps = (a, b, c, d) => t.e0 < b && t.e1 > a && t.n0 < d && t.n1 > c;
         let urban = 0, river = false;
         for (let k = 0; k < 64; k++) {
@@ -862,6 +863,7 @@ const Tiles = {
   /** Costruisce un riquadro (se non c'è già) e lo aggiunge alla scena. Restituisce i punti per grotte e abitazioni rupestri. */
   build(t, areas) {
     if (t.built) return null;
+    if (!Dati.pronta(t.zolla)) { Dati.chiediZolla(t.zolla); return null; }   // fase 4, blocco 8: aspetta i dati della sua zolla
     const spots = this._begin(t, areas);
     this._finish(t);
     return spots;

@@ -67,6 +67,26 @@ const Dati = {
     EDIFICI.push(...d.edifici.edifici);
     PROSPETTI.push(...d.prospetti.prospetti);
   },
+
+  /*
+   * Fase 4, blocco 8: gancio per i dati divisi per zolla. Oggi ogni zolla ha `dati: 'geo'` (tutto in dati/geo.json, già qui
+   * all'avvio) e questi metodi non scaricano nulla. Una zolla nuova (i fogli nord) potrà avere `dati: 'zolle/<id>.json'` con
+   * la sua versione `v` scritta dalla pipeline: il file si chiede quando serve un suo riquadro (Tiles.build, buildSome) e,
+   * arrivato, sta in `arrivate`. Da scrivere quando la zolla entra davvero: come i suoi dati si uniscono a GEO, il
+   * precaricamento in tools/precarica.mjs e i controlli di tools/test/pages.mjs (vedi docs/DESIGN.md, 1b).
+   */
+  arrivate: new Map(),
+  _chieste: new Map(),
+  /** Vero se i dati della zolla sono già qui (sempre, per le zolle in geo.json e fuori dalle zolle). */
+  pronta(z) { return !z || z.dati === 'geo' || this.arrivate.has(z.id); },
+  /** Chiede i dati della zolla, una volta sola; la promessa si risolve quando sono arrivati. */
+  chiediZolla(z) {
+    if (this.pronta(z)) return Promise.resolve();
+    return (this._chieste.get(z.id) ?? this._chieste.set(z.id, fetch(new URL(`dati/${z.dati}${z.v ? `?v=${z.v}` : ''}`, document.baseURI))
+      .then((r) => { if (!r.ok) throw new Error(`dati/${z.dati}: ${r.status}`); return r.json(); })
+      .then((j) => { this.arrivate.set(z.id, j); })
+      .catch((e) => { this._chieste.delete(z.id); console.warn('[Dati] zolla', z.id, e.message); })).get(z.id));
+  },
 };
 // Le richieste partono subito, mentre il resto del modulo si valuta (da file:// niente: lo spiega la riga di stato).
 if (location.protocol !== 'file:') Dati.richiedi().catch(() => {});   // l'errore lo raccoglie main, in Dati.carica
