@@ -71,26 +71,23 @@ const ROUGH = { [SURF.PAVE]: 1, [SURF.ASPH]: 0, [SURF.COBBLE]: 1, [SURF.EARTH]: 
  */
 /*
  * Fase 4, blocco 7: lo stesso materiale disegna anche le istanze (src/istanze.js). Con USE_INSTANCING (solo le InstancedMesh:
- * i riquadri e le celle compilano lo shader di sempre) il colore viene dall'istanza: `aTinta` sceglie fra i due colori, e con
- * `aFace` ≥ 0 c'è la variazione per faccia di Tiles.put (0,9 + hash2(i, round(e)) · 0,18), con hash2 di util.js in interi
+ * i riquadri e le celle compilano lo shader di sempre) il colore viene dall'istanza: `aForma` (per vertice: faccia, asse, spostamento
+ * z, tinta) e `aColoreB` (per istanza: secondo colore e ringhiera; un attributo solo per restare sotto i 16 dei telefoni):
+ * la tinta sceglie fra i due colori, e con la faccia ≥ 0 c'è la variazione per faccia di Tiles.put (0,9 + hash2(i, round(e)) · 0,18), con hash2 di util.js in interi
  * senza segno a 32 bit (`aSeme` = imul(round(e), 668265263) già calcolato in JavaScript); poi la quantizzazione a 16 bit dei
- * colori dei riquadri. `aInfo.y` si scala con l'istanza lungo `aAsse` (le ringhiere misurano in metri), `aInfo.w` viene
- * da `aRail`, e `aOffZ` sposta in metri dopo la scala.
+ * colori dei riquadri. `aInfo.y` si scala con l'istanza lungo l'asse (le ringhiere misurano in metri), `aInfo.w` viene
+ * dalla ringhiera dell'istanza, e lo spostamento z è in metri dopo la scala.
  */
 const ISTANZE_VS = `#ifdef USE_INSTANCING
-attribute float aFace;
-attribute float aAsse;
-attribute float aOffZ;
-attribute float aTinta;
-attribute float aRail;
-attribute vec3 aColoreB;
+attribute vec4 aForma;      // per vertice: faccia, asse, spostamento z, tinta
+attribute vec4 aColoreB;    // per istanza: secondo colore e codice della ringhiera
 attribute uint aSeme;
 #endif`;
 const ISTANZE_COLORE = `#if defined(USE_INSTANCING) && defined(USE_INSTANCING_COLOR)
 {
-  vec3 ist = mix(instanceColor.rgb, aColoreB, aTinta);
-  if (aFace >= 0.0) {
-    uint h = (uint(aFace) * 374761393u) ^ aSeme;
+  vec3 ist = mix(instanceColor.rgb, aColoreB.rgb, aForma.w);
+  if (aForma.x >= 0.0) {
+    uint h = (uint(aForma.x) * 374761393u) ^ aSeme;
     h = (h ^ (h >> 13u)) * 1274126177u;
     h = h ^ (h >> 16u);
     ist *= 0.9 + float(h) / 4294967296.0 * 0.18;
@@ -99,8 +96,8 @@ const ISTANZE_COLORE = `#if defined(USE_INSTANCING) && defined(USE_INSTANCING_CO
 }
 #endif`;
 const ISTANZE_INFO = `#ifdef USE_INSTANCING
-vInfo.y *= aAsse > 1.5 ? length(instanceMatrix[2].xyz) : aAsse > 0.5 ? length(instanceMatrix[0].xyz) : 1.0;
-if (aInfo.x > 0.5) vInfo.w = aRail;
+vInfo.y *= aForma.y > 1.5 ? length(instanceMatrix[2].xyz) : aForma.y > 0.5 ? length(instanceMatrix[0].xyz) : 1.0;
+if (aInfo.x > 0.5) vInfo.w = aColoreB.w;
 vWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
 #endif`;
 
@@ -389,7 +386,7 @@ function cityMaterial() {
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', `#include <common>\nattribute vec4 aInfo;\nvarying vec4 vInfo;\nvarying vec3 vWPos;\n${ISTANZE_VS}`)
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.z += aOffZ / length(instanceMatrix[2].xyz);\n#endif')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.z += aForma.z / length(instanceMatrix[2].xyz);\n#endif')
       .replace('#include <color_vertex>', `#include <color_vertex>\n${ISTANZE_COLORE}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvInfo = aInfo;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ISTANZE_INFO}`);
     conMateria(sh, { dichiara: helpers, colore: body });

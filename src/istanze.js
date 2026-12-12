@@ -26,18 +26,17 @@ import * as THREE from 'three';
 
 /**
  * Forma di base per le istanze, dalla geometria `geo` (non indicizzata), con gli attributi che lo shader dei riquadri legge
- * con USE_INSTANCING: `aInfo` (vec4, come nei riquadri), `aFace` (indice del primo vertice della faccia per la variazione di
- * colore; −1 = nessuna), `aAsse` (aInfo.y in metri lungo l'asse x = 1 o z = 2 dell'istanza), `aOffZ` (spostamento in metri
- * lungo z dopo la scala), `aTinta` (0 = colore dell'istanza, 1 = secondo colore). Ogni attributo mancante vale 0.
+ * con USE_INSTANCING: `aInfo` (vec4, come nei riquadri) e `aForma` (vec4, un attributo solo: i telefoni ne hanno 16): indice
+ * del primo vertice della faccia per la variazione di colore (−1 = nessuna), asse lungo cui aInfo.y è in metri (x = 1, z = 2),
+ * spostamento in metri lungo z dopo la scala, tinta (0 = colore dell'istanza, 1 = secondo colore).
  */
 function forma(geo, { faccia = true, info = null, asse = null, offZ = null, tinta = null } = {}) {
   const P = geo.attributes.position, n = P.count, g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(Float32Array.from(P.array), 3));
   g.setAttribute('aInfo', new THREE.Float32BufferAttribute(info ?? new Float32Array(n * 4), 4));
-  g.setAttribute('aFace', new THREE.Float32BufferAttribute(Float32Array.from({ length: n }, (_, i) => (faccia ? Math.floor(i / 3) * 3 : -1)), 1));
-  g.setAttribute('aAsse', new THREE.Float32BufferAttribute(asse ?? new Float32Array(n), 1));
-  g.setAttribute('aOffZ', new THREE.Float32BufferAttribute(offZ ?? new Float32Array(n), 1));
-  g.setAttribute('aTinta', new THREE.Float32BufferAttribute(tinta ?? new Float32Array(n), 1));
+  const F = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) F.set([faccia ? Math.floor(i / 3) * 3 : -1, asse?.[i] ?? 0, offZ?.[i] ?? 0, tinta?.[i] ?? 0], i * 4);
+  g.setAttribute('aForma', new THREE.Float32BufferAttribute(F, 4));
   g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(1), 3));
   g.computeVertexNormals();
   g.computeBoundingSphere();
@@ -49,8 +48,8 @@ class Sorgente {
   constructor() { this.n = 0; this.cap = 0; this.#alloca(256); }
   #alloca(cap) {
     const nuovo = (C, k, vecchio) => { const a = new C(cap * k); if (vecchio) a.set(vecchio.subarray(0, this.n * k)); return a; };
-    this.M = nuovo(Float32Array, 16, this.M); this.A = nuovo(Float32Array, 3, this.A); this.B = nuovo(Float32Array, 3, this.B);
-    this.S = nuovo(Uint32Array, 1, this.S); this.R = nuovo(Float32Array, 1, this.R);
+    this.M = nuovo(Float32Array, 16, this.M); this.A = nuovo(Float32Array, 3, this.A); this.B = nuovo(Float32Array, 4, this.B);
+    this.S = nuovo(Uint32Array, 1, this.S);
     this.cap = cap;
   }
   push(r) {
@@ -58,9 +57,9 @@ class Sorgente {
     const i = this.n++;
     this.M.set(r.m, i * 16);
     this.A[i * 3] = r.a[0]; this.A[i * 3 + 1] = r.a[1]; this.A[i * 3 + 2] = r.a[2];
-    if (r.b) { this.B[i * 3] = r.b[0]; this.B[i * 3 + 1] = r.b[1]; this.B[i * 3 + 2] = r.b[2]; }
+    if (r.b) { this.B[i * 4] = r.b[0]; this.B[i * 4 + 1] = r.b[1]; this.B[i * 4 + 2] = r.b[2]; }
+    this.B[i * 4 + 3] = r.rail ?? 0;
     this.S[i] = r.seme ?? 0;
-    this.R[i] = r.rail ?? 0;
   }
 }
 
@@ -69,8 +68,8 @@ function materialeOmbra() {
   const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aOmbra;\nattribute float aOffZ;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.z += aOffZ / length(instanceMatrix[2].xyz);\n#endif')
+      .replace('#include <common>', '#include <common>\nattribute float aOmbra;\nattribute vec4 aForma;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.z += aForma.z / length(instanceMatrix[2].xyz);\n#endif')
       .replace('#include <project_vertex>', '#include <project_vertex>\nif (aOmbra < 0.5) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);');
   };
   m.customProgramCacheKey = () => 'gravina-istanze-ombra';
@@ -142,9 +141,8 @@ class Insieme {
       if (C === Uint32Array) at.gpuType = THREE.IntType;
       return at;
     };
-    geo.setAttribute('aColoreB', ist('aColoreB', 3));
+    geo.setAttribute('aColoreB', ist('aColoreB', 4));          // secondo colore e codice della ringhiera
     geo.setAttribute('aSeme', ist('aSeme', 1, Uint32Array));
-    geo.setAttribute('aRail', ist('aRail', 1));
     geo.setAttribute('aOmbra', ist('aOmbra', 1));
     const mesh = new THREE.InstancedMesh(geo, this.material, cap);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -193,16 +191,15 @@ class Insieme {
       for (let i = 0; i < scelti.length; i += 3) { const [a, f, b] = scelti[i].parti[p]; need += (scelti[i + 1] === 2 ? b : f) - a; }
       const mesh = this.#mesh(P, need), S = P.s, G = mesh.geometry;
       const IM = mesh.instanceMatrix.array, IC = mesh.instanceColor.array, IB = G.attributes.aColoreB.array, IS = G.attributes.aSeme.array;
-      const IR = G.attributes.aRail.array, IO = G.attributes.aOmbra.array;
+      const IO = G.attributes.aOmbra.array;
       let n = 0, nMain = 0;
       for (let i = 0; i < scelti.length; i += 3) {
         const [a, f, b] = scelti[i].parti[p], z = scelti[i + 1] === 2 ? b : f, m = z - a;
         if (m > 0) {
           IM.set(S.M.subarray(a * 16, z * 16), n * 16);
           IC.set(S.A.subarray(a * 3, z * 3), n * 3);
-          IB.set(S.B.subarray(a * 3, z * 3), n * 3);
+          IB.set(S.B.subarray(a * 4, z * 4), n * 4);
           IS.set(S.S.subarray(a, z), n);
-          IR.set(S.R.subarray(a, z), n);
           IO.fill(scelti[i + 2] ? 1 : 0, n, n + m);
           n += m;
         }
@@ -213,7 +210,7 @@ class Insieme {
       mesh.count = nMain;
       mesh.visible = n > 0;
       mesh.castShadow = ombra && n > 0;
-      for (const at of [mesh.instanceMatrix, mesh.instanceColor, G.attributes.aColoreB, G.attributes.aSeme, G.attributes.aRail, G.attributes.aOmbra]) {
+      for (const at of [mesh.instanceMatrix, mesh.instanceColor, G.attributes.aColoreB, G.attributes.aSeme, G.attributes.aOmbra]) {
         at.clearUpdateRanges();
         at.addUpdateRange(0, Math.max(1, n) * at.itemSize);
         at.needsUpdate = true;

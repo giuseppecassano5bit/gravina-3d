@@ -5,7 +5,10 @@ import { DATA, GEO } from '../dati.js';
 import { Terrain } from '../terreno.js';
 import { wallFrame } from '../mondo.js';
 import { Buildings } from '../edifici.js';
-import { Tiles } from '../riquadri.js';
+import { CONFIG } from '../config.js';
+import { TileBuilder, Tiles } from '../riquadri.js';
+import { Celle } from '../celle.js';
+import { Istanze, forma } from '../istanze.js';
 import { Details } from './index.js';
 
 /**
@@ -230,7 +233,7 @@ const Villette = {
           const w = this._wc(un, this._onCut(V, un, P), false);
           const info = [kx, gp, top, w, kx, gq, top, w + nbays, kx, gq, top, w + nbays, kx, gp, top, w];
           tb.quad(P3(P, base), P3(Q, base), P3(Q, top), P3(P, top), col, info, [ox, 0, -on]);
-          if (!far && withBalc) this._balconies(Details.minore(b.c, tb), b, un, P, Q, L, [ox, on], roofY, nBalc, col);   // fase 4, blocco 2: nella cella
+          if (!far && withBalc) this._balconies(Details.minore(b.c, tb), b, un, P, Q, L, [ox, on], roofY, nBalc, col);   // fase 4, blocco 2: nella cella; blocco 7: istanze
         }
         if (!far && !un.coppi) {
           // parapetto: la faccia interna (verso la terrazza), anche sui tagli: tra due terrazze alla stessa quota fa il muretto
@@ -271,6 +274,7 @@ const Villette = {
       for (const [x, y, z] of tris) tb.tri(P3(allPts[x], roofY + 0.02), P3(allPts[y], roofY + 0.02), P3(allPts[z], roofY + 0.02), col, null, [0, 1, 0]);
       if (!far) this._roofThings(Details.minore(b.c, tb), b, un, roofY);
     }
+    if (this._gruppo) { this._ist.chiudi(this._gruppo); this._gruppo = null; }   // fase 4, blocco 7: i balconi di questa sagoma
   },
 
   /** Numero di campate di un muro lungo L (circa 3 m l'una, almeno una). */
@@ -292,6 +296,17 @@ const Villette = {
     if (!ok(D)) D = 0.7;
     if (!ok(D)) return;
     const slab = new THREE.Color('#e7e3da').multiplyScalar(0.96 + un.seed * 0.05), y3 = (p, y) => [p[0], y, -p[1]];
+    // fase 4, blocco 7: fuori dalle zone protette ogni balcone è un'istanza (stessa forma, scalata lungo il muro e in profondità)
+    if (!Celle.protetta(...b.c)) {
+      const g = this._gruppo ??= this._balconiIstanze().apri(this._datiCella(b.c)), A = at(m0, 0), Lr = m1 - m0, w = [wall.r, wall.g, wall.b];
+      for (let f = 0; f < nBalc; f++) {
+        const y = roofY - (f + 1) * this.PIANO;
+        this._ist.metti(g, 0, [t[0] * Lr, 0, -t[1] * Lr, 0, 0, 1, 0, 0, o[0] * D, 0, -o[1] * D, 0, A[0], y, -A[1], 1], slab, { b: w, rail: un.rail });
+        g.dati.y0 = Math.min(g.dati.y0, y - 0.18); g.dati.y1 = Math.max(g.dati.y1, y + 1);
+        this.count.balconi++;
+      }
+      return;
+    }
     for (let f = 0; f < nBalc; f++) {
       const y = roofY - (f + 1) * this.PIANO, A = at(m0, 0), B = at(m1, 0), C = at(m1, D), Dd = at(m0, D);
       // soletta: sopra, sotto, davanti e i due fianchi (contro il muro niente)
@@ -308,6 +323,64 @@ const Villette = {
       tb.quad(y3(Cr, y), y3(B, y), y3(B, y + h), y3(Cr, y + h), wall, I(0, D), [t[0], 0, -t[1]]);
       this.count.balconi++;
     }
+  },
+
+  /**
+   * Fase 4, blocco 7: l'insieme di istanze dei balconi (una forma: soletta e ringhiera, disegnata come in `_balconies` su un
+   * muro lungo 1 m con la soletta profonda 1 m; l'istanza la scala lungo il muro e in profondità, la ringhiera resta a 4 cm
+   * dal bordo con `aOffZ`). Si accende come i dettagli minori della cella da 60 m del centro della sagoma (`_statoCella`).
+   */
+  _balconiIstanze() {
+    if (this._ist) return this._ist;
+    const tb = new TileBuilder(32), y3 = (p, y) => [p[0], y, -p[1]], K = new THREE.Color(0, 0, 0), W = new THREE.Color(1, 1, 1);
+    const t = [1, 0], o = [0, -1], at = (s, d) => [t[0] * s + o[0] * d, t[1] * s + o[1] * d], y = 0;
+    const A = at(0, 0), B = at(1, 0), C = at(1, 1), Dd = at(0, 1);
+    tb.quad(y3(A, y), y3(B, y), y3(C, y), y3(Dd, y), K, null, [0, 1, 0]);
+    tb.quad(y3(A, y - 0.18), y3(Dd, y - 0.18), y3(C, y - 0.18), y3(B, y - 0.18), K, null, [0, -1, 0]);
+    tb.quad(y3(Dd, y - 0.18), y3(C, y - 0.18), y3(C, y), y3(Dd, y), K, null, [o[0], 0, -o[1]]);
+    tb.quad(y3(A, y - 0.18), y3(Dd, y - 0.18), y3(Dd, y), y3(A, y), K, null, [-t[0], 0, t[1]]);
+    tb.quad(y3(C, y - 0.18), y3(B, y - 0.18), y3(B, y), y3(C, y), K, null, [t[0], 0, -t[1]]);
+    const Cr = at(1, 0.96), Dr = at(0, 0.96), h = 1.0;
+    const I = (s0, s1) => [18, s0, 0, 0, 18, s1, 0, 0, 18, s1, 1, 0, 18, s0, 1, 0];
+    tb.quad(y3(Dr, y), y3(Cr, y), y3(Cr, y + h), y3(Dr, y + h), W, I(0, 1), [o[0], 0, -o[1]]);
+    tb.quad(y3(A, y), y3(Dr, y), y3(Dr, y + h), y3(A, y + h), W, I(0, 1), [-t[0], 0, t[1]]);
+    tb.quad(y3(Cr, y), y3(B, y), y3(B, y + h), y3(Cr, y + h), W, I(0, 1), [t[0], 0, -t[1]]);
+    const geo = tb.build(), pos = geo.attributes.position.array, info = geo.attributes.aInfo.array, col = geo.attributes.color.array, n = pos.length / 3;
+    const asse = new Float32Array(n), offZ = new Float32Array(n), tinta = new Float32Array(n);
+    for (let v = 0; v < n; v++) {
+      tinta[v] = col[v * 3] > 32767 ? 1 : 0;
+      if (info[v * 4] > 17.5) {                                    // ringhiera: davanti misura lungo il muro, sui fianchi in profondità
+        const f = Math.floor(v / 3) * 3, fronte = [0, 1, 2].every((k) => Math.abs(pos[(f + k) * 3 + 2] - 0.96) < 1e-5);
+        asse[v] = fronte ? 1 : 2;
+      }
+    }
+    for (let v = 0; v < n; v++) if (Math.abs(pos[v * 3 + 2] - 0.96) < 1e-5) { pos[v * 3 + 2] = 1; offZ[v] = -0.04; }
+    const stato = (g, ctx) => this._statoCella(g.dati, ctx);
+    return (this._ist = Istanze.crea('balconi-villette', [['balconi-villette', forma(geo, { faccia: false, info, asse, offZ, tinta })]], Tiles.material, stato));
+  },
+
+  /** Dati di visibilità della cella da 60 m che contiene `c` (come in Celle.chiudi): scatola e livello. */
+  _datiCella(c) {
+    const C = Celle.C, i = Math.floor(c[0] / C), j = Math.floor(c[1] / C);
+    return { i, j, e0: i * C, e1: (i + 1) * C, n0: j * C, n1: (j + 1) * C, y0: Infinity, y1: -Infinity, on: false, cella: false, centro: false };
+  },
+
+  /**
+   * Come Celle.update per i dettagli minori: acceso entro CONFIG.celle.minori m dalla scatola della cella (quella della cella,
+   * se c'è ancora, unita alle quote dei balconi), con l'isteresi; ombra dentro il quadrato delle ombre e, sul telefono, solo
+   * nel centro storico. Restituisce il livello per Istanze (0 o 2, +4 con l'ombra).
+   */
+  _statoCella(d, ctx) {
+    if (!d.cella) {
+      const c = Celle.mappa.get(`${d.i},${d.j}`);
+      if (c?.mesh) { d.cella = true; d.y0 = Math.min(d.y0, c.y0); d.y1 = Math.max(d.y1, c.y1); d.centro = c.centro; }
+    }
+    const { minori, isteresi } = CONFIG.celle, R = minori[ctx.light ? 'light' : 'pc'];
+    const de = Math.max(d.e0 - ctx.e, 0, ctx.e - d.e1), dn = Math.max(d.n0 - ctx.n, 0, ctx.n - d.n1), dy = Math.max(d.y0 - ctx.y, 0, ctx.y - d.y1);
+    d.on = Math.hypot(de, dn, dy) < R + (d.on ? isteresi : 0);
+    if (!d.on) return 0;
+    const se = Math.max(d.e0 - ctx.fe, 0, ctx.fe - d.e1), sn = Math.max(d.n0 - ctx.fn, 0, ctx.fn - d.n1);
+    return 2 + (se <= ctx.raggio && sn <= ctx.raggio && (!ctx.light || d.centro) ? 4 : 0);
   },
 
   /** Sulla terrazza: i pannelli solari (dove il satellite li mostra), l'attico arretrato, qualche torrino delle scale. */
