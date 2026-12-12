@@ -1,11 +1,37 @@
+**Dopo la Fase 4 (coda, 12/12/2026)**: la Fase 4 è conclusa (blocco 8 in attesa della PR). Budget ritarato a 500 000 triangoli sul
+PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordine:
+- **prova su un telefono vero** (prima di tutto): fps nelle viste pesanti («centro» 352k, «alta» 300k), calore, memoria della scheda
+  (circa 173 MB di geometrie), colori degli alberi istanziati (interi a 32 bit nello shader), ricarica dopo la perdita del contesto
+  WebGL; conferma o correggi il tetto provvisorio di 360 000 triangoli. Se la memoria non basta: piano di riserva del blocco 4
+  (scarico dalla scheda dei riquadri lontani, `docs/PIANO_FASE4.md`);
+- **ritocchi estetici** (non urgenti): campagna e uliveti, dettagli stradali, pareti chiare e lisce dei cigli tagliati in verticale
+  (viste `fondovico-pendio` e `gravina-da-nord` di `tools/test/dtm6.mjs`: gradoni o colore);
+- **altri landmark `.glb`** dopo il pilota Quattro Fontane (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
+- **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
+  costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
+- **fogli nord** 454131 e 454144 (città moderna a nord, P.I.P.): solo con l'ok del committente; posto pronto in
+  `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
+  Copernicus vale fino ad allora.
+
+**Fase 4, blocco 8: predisposizione all'espansione (12/12/2026, branch `fase4-8-espansione`)**: zolle descritte nei dati
+(`GEO.meta.elenco_zolle`, `DATA.zolla`/`tipoZolla` al posto dei confini cablati), fogli della Regione Puglia in
+`tools/fogli_puglia.py` (`GEO.meta.fogli`), gancio per i dati per zolla (`Dati.pronta`/`chiediZolla`, spento), livello «molto
+lontano» dei riquadri oltre 900 / 700 m. Dal V-22 410k → 368k triangoli sul PC, 257k → 234k sul telefono; «alta» 492k → 458k e
+329k → 300k; draw call invariate (al massimo 72 / 47); memoria JavaScript 83 / 83 MB; scheda +2–3 MB. `simula`, `interazioni`,
+`pages` verdi. Nebbia e camera più larghe sul V-22 (P6) provate e scartate: draw call a 88–103 sul PC. Prove nuove:
+`tools/test/osprey.mjs`, viste «osprey-alto» e «osprey-fuori» in `viste.mjs`. Resta:
+- il gancio dei dati per zolla non scarica ancora nulla: unione dei dati a `GEO`, precaricamento e controlli di `pages` si
+  scrivono quando entra una zolla con un file suo;
+- se un giorno si vuole più città visibile dal V-22, serve prima un livello «molto lontano» fuso per gruppi di riquadri (meno draw
+  call), poi si riprova la nebbia più lunga.
+
 **Fase 4, blocco 7: istanze (12/12/2026, branch `fase4-7-istanze`)**: balconi delle villette (15 968) e alberi e ulivi dei riquadri
 sono `InstancedMesh` (`src/istanze.js`), accesi come prima (cella dei dettagli minori, livello del riquadro), ricopiati sulla scheda
 solo quando cambia l'elenco dei gruppi in vista. Scheda video −52 MB sul PC e −36 sul telefono, copie in memoria −13 / −12 MB, memoria
 JavaScript 82 / 82 MB, draw call al massimo 67 / 44; `simula`, `interazioni`, `pages` verdi, `difetti` come `main` (sotto 29,
 galleggia 12), `rasoio` senza errori; impronta: 1 pixel di 1/255. Prova nuova `tools/test/istanze.mjs`. Resta:
-- viste ancora sopra il tetto dei triangoli (PC centro 423k, alta 491k, mongolfiera 446k; telefono centro 352k, alta 329k): il blocco 7
-  non le cambia, pesano facciate rilevate, `Villette.building`, terreno e case del centro storico (decisione del committente su cosa
-  limare, dopo il blocco 8);
+- ~~viste ancora sopra il tetto dei triangoli~~ (PC centro 423k, alta 491k, mongolfiera 446k; telefono centro 352k, alta 329k):
+  risolto a fine fase 4 col blocco 8 e col budget ritarato a 500k / 360k (12/12/2026);
 - da provare su un telefono vero: memoria della scheda (circa 170 MB di geometrie) e colori degli alberi (lo shader usa interi a 32 bit,
   obbligatori in WebGL 2);
 - restano fusi, perché non conviene istanziarli: fusti dei lampioni, arredo e alberi di `VIE_ARREDO`/`VIE_ALBERI`, alberi delle piazze,
