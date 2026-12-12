@@ -1036,6 +1036,12 @@ Tre cose, tutte generate dal codice e senza un triangolo né una draw call in pi
    4,3/4,1 s prima e 4,7/4,1 s dopo sul PC, 4,1/4,0 s e 4,5/4,0 s sul telefono (una prima misura a 6,4 s era rumore); memoria JS
    invariata. L'atlante si genera in `initMateria`, prima del primo fotogramma.
    Valori da ritoccare, in testa a `LEGGI` di `materia.js`: `scala`, `forza` (rilievo) e `ombra` (chiaroscuro) per strato.
+4. **Pareti di roccia** (estetica 1, 12/12/2026): il rilievo della materia si spegne oltre 240 m, e le pareti dei cigli, colorate
+   per faccia a fasce di 3,2 m, da lontano erano lisce e chiare. Le facce di roccia ripide (pendenza sotto 0,6, scelte da
+   `World.faceColor` e `Tiles._groundColor`, che ora restituiscono se la faccia è roccia) prendono `aInfo = [21, piede, cima, 0]`:
+   lo shader della città disegna nelle coordinate del mondo i banchi (4,3 m, appena ondulati) con gli strati fini e i giunti
+   scuri, la patina ocra a chiazze, le colature dalla cima (sfumate da lontano, niente puntinato) e l'ombra verdastra entro 4,5 m
+   dal piede. Piede e cima valgono solo se 3 m oltre il terreno non scende ancora / non sale più (altrimenti −999 / 999).
 
 ### 8c. Landmark `.glb` (fase 3, blocco E, 11/12/2026)
 

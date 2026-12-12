@@ -4,14 +4,23 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   (circa 173 MB di geometrie), colori degli alberi istanziati (interi a 32 bit nello shader), ricarica dopo la perdita del contesto
   WebGL; conferma o correggi il tetto provvisorio di 360 000 triangoli. Se la memoria non basta: piano di riserva del blocco 4
   (scarico dalla scheda dei riquadri lontani, `docs/PIANO_FASE4.md`);
-- **ritocchi estetici** (non urgenti): campagna e uliveti, dettagli stradali, pareti chiare e lisce dei cigli tagliati in verticale
-  (viste `fondovico-pendio` e `gravina-da-nord` di `tools/test/dtm6.mjs`: gradoni o colore);
+- **ritocchi estetici** (non urgenti), nell'ordine approvato il 12/12/2026: ~~pareti chiare e lisce dei cigli~~ (estetica 1, branch
+  `estetica-1-cigli`, qui sotto), poi campagna e uliveti, poi dettagli stradali;
 - **altri landmark `.glb`** dopo il pilota Quattro Fontane (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
 - **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
   costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
 - **fogli nord** 454131 e 454144 (città moderna a nord, P.I.P.): solo con l'ok del committente; posto pronto in
   `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
   Copernicus vale fino ad allora.
+
+**Estetica 1: pareti dei cigli (12/12/2026, branch `estetica-1-cigli`)**: le facce ripide di roccia (cigli tagliati, falesia,
+pareti del canyon fuori dal disegno a mano, gola di Capotenda) hanno il tipo `PARETE` (21) nello shader della città: banchi di
+calcarenite di spessore diverso coi giunti più scuri, patina ocra a chiazze, colature scure dalla cima, base più scura e verdastra
+dove la parete finisce davvero sul terreno. Solo colore: triangoli e memoria identici in tutte le viste (`prestazioni`), `difetti`
+come `main` (sotto 29, galleggia 12), `rasoio` 0 case, `simula` 0/0/0. Scatti in `tools/test/shots/dtm6/cigli-prima` e `cigli-p2`,
+foglio `foglio-cigli-prima-dopo.jpg`. Resta:
+- l'ombra alla base si vede poco negli scatti (il piede delle pareti è spesso nascosto o su un'altra faccia): da guardare dal vivo;
+- gradoni bassi veri non aggiunti (geometria): solo se il committente li vuole dopo aver visto il colore.
 
 **Fase 4, blocco 8: predisposizione all'espansione (12/12/2026, branch `fase4-8-espansione`)**: zolle descritte nei dati
 (`GEO.meta.elenco_zolle`, `DATA.zolla`/`tipoZolla` al posto dei confini cablati), fogli della Regione Puglia in
