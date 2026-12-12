@@ -1060,6 +1060,20 @@ Tre cose, tutte generate dal codice e senza un triangolo né una draw call in pi
      camera (70 sul telefono, senza ombra); il blocco segue la pendenza fra i due capi e la base affonda di 35 cm; mai a meno di
      1,6 m da vie e sentieri. Sui confini degli appezzamenti dello shader niente muretti (allineamento fra JavaScript e shader
      non garantito al pixel).
+6. **Dettagli stradali** (estetica 2c, 12/12/2026), solo nello shader delle vie moderne (tipi 1 e 2 di `SURF`, ramo
+   `cityKind < 3.5` di `src/riquadri.js`), senza un triangolo né un dato in più; il centro storico (tipi 9–13: chianche, asfalto,
+   ciottoli, terra, rombi) e i dischi degli incroci (`hw` = 50) restano com'erano, verificato al pixel con `tools/test/strade.mjs`:
+   - *usura*: due tracce più scure delle ruote per corsia (due corsie oltre 5 m di carreggiata), a tratti di 11 m; sporco lungo il
+     cordolo; rappezzi rettangolari col bordo sigillato in una cella su ~14 di una griglia 5 × 2,2 m; crepe sottili e storte in una
+     cella su sei (3 × 1,5 m), solo molto da vicino. Il peso si spegne con `fwidth` della distanza laterale (le tracce restano a
+     media distanza, i rappezzi con `fwidth` lungo la via): dal V-22 nessuna differenza;
+   - *cordolo e caditoie*: sulle vie coi marciapiedi il cordolo sale di 12 cm col rilievo finto (`mAlt`), con un filo d'ombra
+     a terra; una caditoia per lato ogni ~25 m (posizione da `cityHash`), 84 × 42 cm a filo del cordolo, telaio e sbarre, appena
+     incassata;
+   - *non fatti*: strisce pedonali, linee d'arresto, frecce e paletti. OSM a Gravina ne ha pochissimi (cache di Overture e `m2`:
+     6 passaggi con le strisce, 10 senza, 1 semaforo, 1 stop, 1 paletto; Overpass non raggiungibile il 12/12/2026): metterli a
+     ogni incrocio sarebbe inventarli. Marciapiedi rialzati veri e tombini in rilievo scartati per il budget del telefono e
+     per la carreggiata.
 
 ### 8c. Landmark `.glb` (fase 3, blocco E, 11/12/2026)
 

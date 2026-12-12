@@ -137,10 +137,55 @@ function cityMaterial() {
         } else {
           c = ${v3('#6f6a64')} * (0.95 + 0.07 * cityHash(floor(vWPos.xz * 0.6)));
           float sw = cityKind < 1.5 && hw > 3.0 ? clamp(hw * 0.24, 1.2, 2.2) : 0.0;
+          // Estetica 2c: usura sobria dell'asfalto moderno (solo tipi 1 e 2: il centro storico ha i suoi tipi 9–13, i dischi
+          // degli incroci hanno hw = 50 e restano puliti). Tutto si spegne con la distanza (vic, da fwidth): dal V-22 niente.
+          float cw = hw - sw - (sw > 0.0 ? 0.2 : 0.0), sy = vInfo.y;
+          float vic = (1.0 - smoothstep(0.06, 0.3, fwidth(lat))) * step(hw, 40.0), vicL = 1.0 - smoothstep(0.25, 0.9, fwidth(along));
+          if (vic > 0.0 && lat < cw) {
+            // tracce più scure delle ruote: due per corsia (con due corsie se la carreggiata supera 5 m), a tratti
+            float lane = cw > 2.5 ? abs(lat - cw * 0.5) : lat, tr = abs(lane - 0.8);
+            c *= 1.0 - 0.09 * vic * (1.0 - smoothstep(0.22, 0.42, tr)) * (0.6 + 0.4 * cityHash(vec2(floor(along / 11.0), floor(sy))));
+            // sporco lungo il cordolo
+            c = mix(c, ${v3('#625a50')}, 0.3 * vic * (1.0 - smoothstep(0.0, 0.7, cw - lat)));
+            // rappezzi: un rettangolo ogni tanto in una griglia di 5 × 2,2 m, un po' più scuro, col bordo sigillato
+            vec2 pc = vec2(along / 5.0, sy / 2.2), pk = floor(pc), pf = fract(pc);
+            float ph = cityHash(pk + 17.0);
+            if (ph < 0.07) {
+              vec2 lo = 0.08 + 0.25 * vec2(cityHash(pk + 3.0), cityHash(pk + 5.0)), hi = 0.92 - 0.25 * vec2(cityHash(pk + 7.0), cityHash(pk + 9.0));
+              vec2 dd = min(pf - lo, hi - pf) * vec2(5.0, 2.2);                                   // metri dal bordo del rappezzo
+              float inP = step(0.0, min(dd.x, dd.y)), orlo = inP * (1.0 - smoothstep(0.03, 0.07, min(dd.x, dd.y)));
+              c = mix(c, c * (0.86 + 0.06 * ph / 0.07), inP * vic * vicL);
+              c = mix(c, c * 0.78, orlo * vic * vicL);
+            }
+            // crepe sottili: un segmento storto in una cella su sei (3 × 1,5 m), visibili solo molto da vicino
+            vec2 kc = vec2(along / 3.0, sy / 1.5), kk = floor(kc), kf = (fract(kc) - 0.5) * vec2(3.0, 1.5);
+            float kh = cityHash(kk + 41.0);
+            if (kh < 0.17) {
+              float an = kh * 37.0, dl = abs(dot(kf, vec2(-sin(an), cos(an))) + 0.08 * sin(dot(kf, vec2(cos(an), sin(an))) * 6.0 + kh * 50.0));
+              float lun = 1.0 - smoothstep(0.7, 1.0, length(kf) / 1.3);
+              float fino = 1.0 - smoothstep(0.012, 0.035, max(fwidth(along), fwidth(lat)));
+              c = mix(c, c * 0.72, (1.0 - smoothstep(0.012, 0.03, dl)) * lun * fino * vic);
+            }
+          }
           if (sw > 0.0 && lat > hw - sw) c = ${v3('#cfc6b4')} * (0.96 + 0.06 * step(0.5, fract(along / 1.2)));
           else if (sw > 0.0 && lat > hw - sw - 0.2) c = ${v3('#e4dccb')};
           else if (cityKind > 1.5 && hw > 2.4 && abs(lat - (hw - 0.35)) < 0.09) c = mix(c, ${v3('#e8e2d2')}, fade);
           else if (dash > 0.5 && lat < 0.09 && fract(along / 6.0) < 0.5) c = mix(c, ${v3('#eee8da')}, fade);
+          if (sw > 0.0 && hw < 40.0) {
+            // Estetica 2c, passo 5: il cordolo smussato (rilievo finto con mAlt: lo spigolo sale di 12 cm verso il marciapiede)
+            // e le caditoie a filo del cordolo, una ogni ~25 m per lato, disegnate e lievemente incassate: niente geometria.
+            float kb = cw + 0.2;
+            mAlt = 0.12 * smoothstep(cw + 0.02, kb - 0.03, lat) - 0.025 * (1.0 - smoothstep(0.0, 0.06, cw - lat)) * step(lat, cw);
+            float side = step(0.0, sy), k = floor(along / 25.0), a0 = k * 25.0 + 4.0 + 17.0 * cityHash(vec2(k, side + floor(hw * 10.0)));
+            vec2 g = vec2(along - a0, cw - 0.05 - lat);                    // metri dal bordo della caditoia lungo la via e verso il centro
+            if (vic > 0.0 && abs(g.x) < 0.42 && g.y > 0.0 && g.y < 0.42) {
+              float telaio = 1.0 - step(0.05, min(0.42 - abs(g.x), min(g.y, 0.42 - g.y)));
+              float sbarre = step(0.45, fract(g.x / 0.07));
+              float fn = 1.0 - smoothstep(0.02, 0.05, fwidth(along));
+              c = mix(c, telaio > 0.5 ? ${v3('#56524c')} : mix(${v3('#2c2a28')}, ${v3('#4a4743')}, sbarre * fn), vic);
+              mAlt = -0.02 * (1.0 - telaio) * (1.0 - sbarre) * fn * vic;
+            }
+          }
         }
       } else if (cityKind < 5.5) {
         // Facciate: finestre con le persiane per piano e campata, negozi al piano terra.
