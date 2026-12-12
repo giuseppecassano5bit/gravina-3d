@@ -1120,6 +1120,27 @@ Blender **da script** (il committente non usa Blender a mano). Il blocco ha fatt
    - Prestazioni (`prestazioni-landmark2` contro `prestazioni-strade`): telefono «centro» 352 316 → 349 631 triangoli (31 draw
      call, +1), «partenza» −9 172, PC «alta» 458 429 → 455 482 (+2 draw call); 60 fps ovunque; memoria JS 86 / 87 MB. Peso
      dei modelli: 60 KB in tutto, scaricati dopo la costruzione.
+6. **Landmark 3: Chiesa del Purgatorio** (12/12/2026, branch `landmark-3`).
+   - **Separazione**: il volume (`Buildings.purgatorioVolume`, prima nelle parti comuni del riquadro), la facciata
+     (`Details.purgatorio`, prima nella mesh globale dei dettagli) e le tre aperture contate su Earth (riga di `EARTH_FACCIATE` con
+     `landmark: 'purgatorio'`, prima nello strato vicino del riquadro) stanno in un gruppo `purgatorio` con tre mesh: volume e
+     aperture col materiale dei riquadri, facciata con quello dei dettagli, così colori e grana non cambiano. Il gruppo segue il
+     riquadro (4, 10) con `Tiles.segui`: visibile a ogni livello appena il riquadro è costruito, come prima il volume, ombra solo
+     al livello pieno; il riquadro resta senza «molto lontano» (centro storico), quindi niente sagoma semplificata doppia.
+     Scatti identici (vista lontana: 1 pixel), impronta con gli stessi pixel e vertici. `Landmark._uno` accetta un gruppo (ombre
+     dalla prima mesh, libera tutte le geometrie); gli altri tre landmark restano montati e con gli stessi colori
+     (`landmark.mjs`).
+   - **.glb** (`tools/blender/purgatorio.py`, quote da `tools/test/profilo-purgatorio.mjs`): 1 504 triangoli contro 2 243, 12 KB.
+     Muri sulla sagoma OSM come il procedurale (il muro est resta al filo della porta laterale e della lesena d'angolo, che
+     restano nei dettagli: nessuna fessura né z-fighting nello scatto da Via Abbrazzo D'Ales); costoloni della cupola come facce
+     chiare della cupola stessa, 8 cm in rilievo (prima 40 scatole, 480 triangoli); cella del campaniletto aperta con la campana
+     di bronzo (unico colore nuovo, dichiarato in `landmark.mjs`); finestrelle del tiburio, finestrone e oculo come lastre;
+     pilastri del portale a 6 lati, scheletri in tre pezzi. Lo script si ferma se un vertice sta sulla carreggiata (regola di
+     `simula`) o se supera i triangoli del procedurale.
+   - Prestazioni (`prestazioni-landmark3-ter` contro `prestazioni-landmark2`): telefono «centro» 349 631 → 348 892 (32 draw
+     call, +1), PC «alta» 455 482 → 454 743 (+1); −2 241 nelle viste dove il Purgatorio stava nel riquadro ma fuori
+     inquadratura; memoria JS 86 / 88 MB; modelli 72 KB in tutto. Rumore fra esecuzioni uguali: PC «meninni» 110 219 o 117 737
+     (anche sullo stesso codice), «accelerata» 57–60 fps.
 
 
 **Istanze (fase 4, blocco 7, 12/12/2026, branch `fase4-7-istanze`).** Analisi sui numeri di `fonti.mjs` (`fonti-main-b7`): un

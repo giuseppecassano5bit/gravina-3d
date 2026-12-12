@@ -356,11 +356,12 @@ Con `?senza-glb` nell'indirizzo il diorama usa solo i monumenti procedurali.
   JavaScript di `index.html` e `src/`, `tools/`); i dati in `GEO` restano sotto le loro licenze (ODbL per
   quelli derivati da OSM, licenza del Copernicus DEM per le quote, IODL 2.0 per il DTM della Regione Puglia), come scritto qui sopra.
 * **Modelli 3D dei landmark** (`modelli/*.glb`): modelli originali low-poly di Giuseppe Cassano, costruiti da script in
-  Blender (`tools/blender/`), senza estrazioni da Google Earth né modelli di terzi; stessa licenza del codice. Oggi tre: le
-  Quattro Fontane, la struttura del Ponte Acquedotto e la Cattedrale (branch `landmark-2`), con le misure e le fonti dei modelli
+  Blender (`tools/blender/`), senza estrazioni da Google Earth né modelli di terzi; stessa licenza del codice. Oggi quattro: le
+  Quattro Fontane, la struttura del Ponte Acquedotto e la Cattedrale (branch `landmark-2`), il Purgatorio (branch `landmark-3`),
+  con le misure e le fonti dei modelli
   procedurali; per il ponte anche la voce [Gravina in Puglia](https://it.wikipedia.org/wiki/Gravina_in_Puglia) di Wikipedia (due
   ordini sovrapposti di arcate, 90 m × 37 m, 5,5 m di larghezza); le quote vengono dal diorama (`tools/test/profilo-ponte.mjs`,
-  `profilo-cattedrale.mjs`).
+  `profilo-cattedrale.mjs`, `profilo-purgatorio.mjs`).
 * **Librerie e caratteri**: [Three.js](https://threejs.org) (MIT) da CDN, con i suoi caricatori glTF e il decoder
   [Draco](https://github.com/google/draco) (Apache 2.0) dallo stesso CDN; Marcellus SC, Barlow e
   Barlow Semi Condensed (SIL Open Font License) da Google Fonts.

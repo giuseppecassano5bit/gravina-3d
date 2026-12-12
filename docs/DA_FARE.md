@@ -7,13 +7,23 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
 - **ritocchi estetici** (non urgenti), nell'ordine approvato il 12/12/2026: ~~pareti chiare e lisce dei cigli~~ (estetica 1, branch
   `estetica-1-cigli`), ~~campagna e uliveti~~ (estetica 2b, branch `estetica-2-campagna`), ~~dettagli stradali~~ (estetica 2c, branch
   `estetica-3-strade`, qui sotto);
-- **altri landmark `.glb`**: ~~Ponte Acquedotto e Cattedrale~~ (branch `landmark-2`, qui sotto); prossimo il Purgatorio (branch
-  `landmark-3`), poi gli altri da scegliere col committente (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
+- **altri landmark `.glb`**: ~~Ponte Acquedotto e Cattedrale~~ (branch `landmark-2`), ~~Purgatorio~~ (branch `landmark-3`, qui
+  sotto); poi gli altri da scegliere col committente (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
 - **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
   costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
 - **fogli nord** 454131 e 454144 (città moderna a nord, P.I.P.): solo con l'ok del committente; posto pronto in
   `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
   Copernicus vale fino ad allora.
+
+**Landmark 3: Chiesa del Purgatorio in `.glb` (12/12/2026, branch `landmark-3`)**: dettagli in `docs/DESIGN.md` 8c, punto 6.
+Volume, facciata e le tre aperture di Earth in un gruppo suo che segue il riquadro (scatti identici), poi il `.glb` di 1 504
+triangoli contro 2 243 (12 KB): cupola coi costoloni nella mesh, campaniletto con la cella aperta, finestrone centinato, portale
+con orsi, torri a 6 lati e scheletri; muro est al filo di porta laterale e lesena, che restano nei dettagli. Viste fisse del
+Purgatorio in `landmark-viste.mjs` (piazza, facciata, Via Abbrazzo D'Ales, cupola, lontano; foglio
+`shots/landmark-l3-prima-l3-dopo.png`). Prestazioni (`prestazioni-landmark3-ter` contro `prestazioni-landmark2`): telefono
+«centro» 348 892 (prima 349 631), +1 draw call dove il Purgatorio è in vista, 60 fps. `landmark.mjs` 4 `.glb` montati, `difetti`
+come prima (sotto 29, galleggia 12), `rasoio` 0 case, `simula` 0/0/0, `interazioni` 87/87, `pages` verde. Resta: la prova sul
+telefono vero (tetto di 360k ancora provvisorio).
 
 **Landmark 2: Ponte Acquedotto e Cattedrale in `.glb` (12/12/2026, branch `landmark-2`)**: dettagli in `docs/DESIGN.md` 8c,
 punto 5. Ponte: struttura in `.glb` (1 180 triangoli contro 1 442; parapetti, rocce e sponda restano procedurali in

@@ -16,7 +16,7 @@
     clic su `index.html`: da `file://` la pagina lo dice;
   - restano validi Three.js da CDN, low-poly, `flatShading`, tutto procedurale, niente servizi a pagamento né backend.
 
-- **Landmark `.glb` (decisione del committente dell'11/12/2026; fase 3, blocco E: loader e pilota fatti; landmark-2, 12/12/2026: Ponte Acquedotto e Cattedrale)**: eccezione a «tutto
+- **Landmark `.glb` (decisione del committente dell'11/12/2026; fase 3, blocco E: loader e pilota fatti; landmark-2, 12/12/2026: Ponte Acquedotto e Cattedrale; landmark-3: Purgatorio)**: eccezione a «tutto
   procedurale» solo per 10–15 monumenti iconici, con modelli `.glb` compressi con Draco. Solo **modelli originali low-poly
   fatti in Blender**: niente estrazioni da Google Earth né modelli di terzi con licenze o crediti incompatibili (resta
   l'unico credito). Serviti dal sito (`?v=`), decoder dal CDN di Three.js, nessuna dipendenza npm. Ogni `.glb` sostituisce il
