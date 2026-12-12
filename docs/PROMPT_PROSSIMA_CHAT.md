@@ -1,40 +1,24 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `main`. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch `fase4-6-dtm`. Rispondi sempre in italiano.
 
-PRIMA DI TUTTO: `git fetch --prune`, `git switch main`, `git merge --ff-only origin/main`; controlla che la PR del blocco 5
-(`fase4-5-dtm-analisi`) sia unita; se non lo è, fermati e chiedimelo. Se è unita, elimina il branch `fase4-5-dtm-analisi` (locale ed
-eventuale remoto) e verifica che GitHub Pages si sia aggiornato (`gh run list --limit 3`). Poi leggi: CLAUDE.md, AGENTS.md,
-docs/VINCOLI.md, docs/PIANO_FASE4.md (per intero), docs/DESIGN.md (sezione 3 «Il canyon», in particolare 3b «Il DTM della Regione
-Puglia», e sezione 8) e le prime righe di docs/DA_FARE.md. Python: `python3` di sistema con numpy, pyproj, tifffile, imagecodecs e
-Pillow (le immagini e il rapporto del blocco 5 si rigenerano con `python3 tools/dtm_puglia.py tutto`, ~35 s; la tessera Copernicus
-sta in `tools/.cache/dem/`; i DTM in `~/Downloads/454132_asc.zip` e `454143_asc.zip`).
+PRIMA DI TUTTO leggi: CLAUDE.md, docs/VINCOLI.md, docs/PIANO_FASE4.md (blocco 6), docs/DESIGN.md 3 e 3b, le prime righe di
+docs/DA_FARE.md. Python: `.venv/bin/python` (ora con pyproj) per `tools/genera_dati.py`; `python3` di sistema per `tools/dtm_puglia.py`.
 
-Stato: **fase 4 in corso** (`docs/PIANO_FASE4.md`). Blocchi 1, 2, 4 e 5 su `main`; il blocco 3 è rinviato dentro il blocco 8. Il
-blocco 5 (11/12/2026, sola lettura) ha confermato la licenza (IODL 2.0, EPSG:32633, attribuzione nel README) e misurato: `quota0` 358 m
-è alta di circa 6 m (DTM 351,7 m alla Cattedrale), il canyon vero è profondo 50–59 m (il diorama 38), `riverY` circa 5 m troppo alto,
-altopiano e versante ovest/sud-ovest del diorama troppo alti (oltre +20 m a sud-ovest), testate del ponte a −19 m contro −5 m; il DTM
-copre il 68 % dell'area (nord fino a +920). Triangoli ancora sopra il tetto in alcune viste: decisione mia, si prosegue col piano.
+Stato: **blocco 6 (DTM nel diorama, impostazione ibrida) in corso**, piano P0–P8 approvato dal committente il 12/12/2026.
+Fatti e committati su `fase4-6-dtm` (niente push): P0 `tools/test/dtm6.mjs` (scatti e misure negli stessi punti veri, quote s.l.m.;
+scatti «prima» in `tools/test/shots/dtm6/prima/`), P1 lettura del DTM in `genera_dati.py`, P2 `quota0` 352 e terreno dal DTM con
+raccordo a Copernicus (tetto del V-22 386, le due case con gronda assoluta, balconcino del sagrato, base delle case), P3 fondo del
+canyon dal letto del DTM, P4+P5 insieme (pareti e gradoni dal DTM con `GEO.canyon`, Botromagno dal DTM, cigli come tagli verticali).
+`simula` verde e `rasoio` 0 a ogni passo; `difetti`: 7 «galleggia» nuovi fra 0,7 e 0,9 m fuori dal centro.
 
-Ora il **blocco 6, DTM nel diorama**, sul branch nuovo `fase4-6-dtm` da `main`, con l'**impostazione ibrida** che ho scelto:
-- dal DTM: `quota0` ricalibrata (circa 352 m, così Cattedrale e altopiano restano vicino allo zero), quote dell'altopiano, fondo del
-  canyon (`riverY`), profilo delle pareti, versante ovest e sud-ovest (Botromagno), quote delle testate del ponte (il ponte riprende
-  il salto vero rispetto a Cattedrale e torrente);
-- cigli (`GEO.rims`), falesie (`GEO.cliffs`) e muraglioni (`GEO.walls`) restano **vincoli geometrici**, linee di taglio verticale,
-  adattati alle nuove quote: la maglia di 8 m da sola smusserebbe pareti e muri;
-- oltre il bordo nord del DTM (nord +920) un raccordo morbido verso Copernicus, fino ai fogli nord del blocco 8;
-- da preservare: vie entro il 18 %, appoggi del ponte, grotte rupestri, muraglioni; `simula`, `difetti`, `rasoio`, `interazioni` e
-  `prestazioni` verdi; scatti prima e dopo da farmi approvare; `dati/geo.json` si rigenera solo con `tools/genera_dati.py`.
-Il cambio di `quota0` tocca ogni quota assoluta (`riverY`, `GEO.dem`, `GEO.centro`, `ctr.json`, costanti con quote in `src/`): prima
-di scrivere codice proponimi il taglio in passi piccoli (commit piccoli) e aspetta il mio ok. Il mondo cambia apposta: `impronta`
-non sarà identica, quindi per ogni passo dimmi cosa deve cambiare e cosa no. Documenti: DESIGN 3, VINCOLI, README (attribuzione visibile nel
-diorama quando il DTM entra), DA_FARE.
+Resta: **P6** ponte e punti sensibili (testate dal DTM: est circa −14 m, ovest circa −12 rispetto a 352; `Guida.plateau` rMontea,
+`SpondaOvest` DECK/TOP/LANDING, `DirupoCattedrale` TOP/GIARDINO_Y; impalcato e rampe senza scalini; pile; vie entro il 18 %);
+**P7** attribuzione IODL 2.0 in `index.html` (crediti, schermata iniziale, riga sotto la minimappa senza andare a capo sul telefono in
+orizzontale, mappa della pausa) e `src/ui/i18n.js`, testo in `GEO.meta.dtm`; **P8** `node dtm6.mjs scatti dopo`, `misure dopo`,
+`foglio prima dopo`, prove complete (simula, difetti, rasoio, interazioni, prestazioni, pages), documenti (DESIGN 3/3b, VINCOLI,
+README, DA_FARE, PIANO_FASE4) e questo prompt. Poi fermati: niente push né PR prima che il committente veda il foglio prima/dopo.
 
-Gli altri landmark `.glb` (10–15) restano in coda: si fanno quando li scelgo, uno script per monumento.
-Facciate (quando le riprendiamo): modalità a pacchetto di `docs/PACCHETTI.md` e skill `rileva-facciata`; un dettaglio nuovo
-che serve solo da vicino va nelle celle (`Details.minore`), mai un monumento.
-Promemoria: quando si attiva la zona CTR di e 0.8 n -30.9, abbassare quella casa a ~8 m in `dati/edifici.json`.
-
-Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/,
-.graphifyignore. Commit piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
+Niente push automatici, non toccare i branch del 9 dicembre, non committare .claude/worktrees/, .codegraph/, .graphifyignore.
+Commit piccoli in italiano. A ogni stop dammi tu il prompt per la nuova chat (aggiorna questo file).
 
 ---
 
