@@ -5,7 +5,7 @@ import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, clamp, fbm, hash2, lerp, rng } from './util.js';
 import { COVER, DATA, GEO } from './dati.js';
 import { DirupoCattedrale, GOLA, Gola, PENDIO, Ravine, Relief, SpondaOvest, Terrain, ZONE } from './terreno.js';
-import { Sottopassi } from './rete.js';
+import { PONTI_VIE, Sottopassi } from './rete.js';
 import { Buildings } from './edifici.js';
 import { PAVING, SURF, Stadio, Tiles } from './riquadri.js';
 import { conMateria } from './materia.js';
@@ -109,9 +109,14 @@ const World = {
       for (let i = 0; i <= edge.count; i += stride) {
         const k = i * 3, d = edge.depth?.[i] ?? 0, e = edge.samples[k], n = -edge.samples[k + 2];
         // nella trincea dei sottopassi (blocco M2) il terreno attorno resta al piano stradale: lì si ritaglia
+        const P = edge.ponte, sotto = P && Math.hypot(e - P.c[0], n - P.c[1]);
+        if (P && sotto < P.r + edge.width / 2) continue;   // perimetro-nord: sotto la luce del ponte il terreno resta nell'alveo
         if (edge.wet?.[i]) continue;                    // blocco N5: sui sassi del guado il terreno resta il letto del torrente
-        features.push({ e, n, y: edge.samples[k + 1] + (d > 0.3 ? d : 0), r: edge.width / 2, b: (edge.walk && (terrazza(e, n) || Gola.rock(e, n))) || DirupoCattedrale.vicino(e, n) ? 2.5 : undefined });
+        features.push({ e, n, y: edge.samples[k + 1] + (d > 0.3 ? d : 0), r: edge.width / 2, b: (edge.walk && (terrazza(e, n) || Gola.rock(e, n))) || DirupoCattedrale.vicino(e, n) || PONTI_VIE.some((P) => Math.hypot(e - P.c[0], n - P.c[1]) < P.r + 14) ? 2.5 : undefined });
       }
+    }
+    for (const { c, r, alveo, corso } of PONTI_VIE) {
+      for (const d of [-5, 0, 5]) features.push({ e: c[0] + corso[0] * d, n: c[1] + corso[1] * d, y: alveo, r: r - 3, b: 2.5 });   // l'alveo continua sotto
     }
     for (const node of network.nodes) if (node.plaza) features.push({ e: node.e, n: node.n, y: node.y, r: node.plaza, b: terrazza(node.e, node.n) || DirupoCattedrale.vicino(node.e, node.n) ? 2.5 : undefined });
     features.push(...Stadio.platform());   // blocco M1: lo stadio sta su un terrapieno piano
@@ -121,7 +126,7 @@ const World = {
       const { r, spokes, ys } = Tiles.discRim(node);
       for (let k = 0; k < spokes; k += 2) {
         const a = (k / spokes) * TAU, x = node.pos.x + Math.cos(a) * r * 0.85, z = node.pos.z + Math.sin(a) * r * 0.85;
-        features.push({ e: x, n: -z, y: ys[k], r: 1 });
+        features.push({ e: x, n: -z, y: ys[k], r: 1, b: PONTI_VIE.some((P) => Math.hypot(x - P.c[0], -z - P.c[1]) < P.r + 14) ? 2.5 : undefined });
       }
     }
     return features.concat(Tiles.railFeatures());

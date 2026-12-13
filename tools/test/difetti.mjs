@@ -68,6 +68,7 @@ const out = await page.evaluate(() => {
       const top = Math.max(-1e9, ...ground.map((h) => h.y));
       if (!occ && top > yr + 0.12) R.sotto.push({ e: +e.toFixed(1), n: +n.toFixed(1), d: +(top - yr).toFixed(2), via: edge.name, deco });
       // 2. ai lati: galleggia (terreno sotto il bordo) o scarpata (terreno sopra)
+      if (edge.ponte && Math.hypot(e - edge.ponte.c[0], n - edge.ponte.c[1]) < edge.ponte.r + 5) continue;   // sul ponte la via sta sospesa
       for (const sg of [1, -1]) {
         const se = e + tn * (half + 0.4) * sg, sn = n - te * (half + 0.4) * sg;
         const gs = hits(se, sn).filter((h) => (h.type <= 3 || terra(h.type)) && h.up > 0.3);

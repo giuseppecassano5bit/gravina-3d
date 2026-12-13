@@ -235,6 +235,15 @@ const Raddrizza = {
   },
 };
 
+/**
+ * Perimetro nord: ponti veri delle vie di campagna, dove la strada non sta su un terrapieno. `c` è il centro della luce [est, nord],
+ * `r` mezza luce lungo la via, `corso` il verso del torrente, `alveo` la quota del fondo sotto (m rispetto a quota0): quella del letto
+ * inciso nel diorama a monte e a valle, così non resta una diga.
+ *  - provinciale sulla Gravina (OSM w254826196): le linee «ponte» della CTR 454131 danno circa 11 m di luce, 5–6 m fra i parapetti e
+ *    le sponde a 341,3 m, 3 m sotto la strada. L'aspetto (materiali, parapetti) non è verificato: impalcato e muretti semplici.
+ */
+const PONTI_VIE = [{ c: [-1286.5, 1713], r: 5.5, corso: [0.73, -0.68], alveo: -12.95 }];
+
 class TrackNetwork {
   constructor() {
     Raddrizza.run();                          // blocco 4.5: le vie lunghe della città senza zig-zag
@@ -326,8 +335,9 @@ class TrackNetwork {
       if (i > 0) length += p.distanceTo(pts[i - 1]);
     });
     const name = DATA.name(nameIdx) ?? (walk ? (dirt ? 'Sentiero nel bosco' : 'Passaggio pedonale') : foot ? 'Sentiero' : dirt ? 'Strada sterrata' : Terrain.procWeight(...mid) > 0.5 ? 'Vicolo' : DATA.tipoZolla(...mid) === 'bosco' ? 'Strada nel bosco' : 'Via senza nome');
+    const ponte = flags & FLAG.BRIDGE && !bridge ? PONTI_VIE.find(({ c }) => Math.hypot(c[0] - mid[0], c[1] - mid[1]) < 30) ?? null : null;
     return {
-      index, id: typeof index === 'number' ? `v${index}` : index, a: A, b: B, cls, name, named: nameIdx >= 0, bridge, turn, foot, dirt, urban, walk, span, wet,
+      ponte, index, id: typeof index === 'number' ? `v${index}` : index, a: A, b: B, cls, name, named: nameIdx >= 0, bridge, turn, foot, dirt, urban, walk, span, wet,
       tunnel: !!(flags & FLAG.TUNNEL), under, depth,
       surface: (flags >> 7) & 7,          // blocco N1: superficie OSM (0 ignota, 1 lastre, 2 asfalto, 3 ciottoli, 4 terra, 5 rombi)
       // larghezza calcolata dallo script sui vicoli reali (ristretta dove le facciate sono vicine); nei
@@ -877,4 +887,4 @@ const Sottopassi = {
   },
 };
 
-export { FLAG, Raddrizza, Sottopassi, TrackNetwork };
+export { FLAG, PONTI_VIE, Raddrizza, Sottopassi, TrackNetwork };

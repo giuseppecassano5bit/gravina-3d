@@ -703,6 +703,7 @@ const Tiles = {
     let count = 0;
     for (const edge of [...network.edges, ...network.deco]) {
       if (edge.bridge) continue;
+      if (edge.ponte) { const t = this.at(...edge.ponte.c); if (t && t.cell > fine) { t.cell = fine; count++; } }
       const S = edge.samples, st = Math.max(1, Math.round(4 / edge.step));
       for (let i = 0; i <= edge.count; i += st) {
         const e = S[i * 3], n = -S[i * 3 + 2];
@@ -914,36 +915,11 @@ const Tiles = {
    * sull'impalcato (niente terreno sotto) e ne danno la quota.
    */
   _railCrossings() {
-    const roads = this.net.edges.filter((e) => e.under || !e.walk), hits = [];
-    const cross = (p, q, a, b) => {
-      const d = (q[0] - p[0]) * (b[1] - a[1]) - (q[1] - p[1]) * (b[0] - a[0]);
-      if (Math.abs(d) < 1e-9) return null;
-      const u = ((a[0] - p[0]) * (b[1] - a[1]) - (a[1] - p[1]) * (b[0] - a[0])) / d, v = ((a[0] - p[0]) * (q[1] - p[1]) - (a[1] - p[1]) * (q[0] - p[0])) / d;
-      return u >= 0 && u <= 1 && v >= 0 && v <= 1 ? [u, v] : null;
-    };
-    for (const L of this.railLines) {
-      const bb = Plane.bbox(L.pts);
-      for (const edge of roads) {
-        const S = edge.samples;
-        if (edge.bridge) continue;
-        const under = !!edge.under;
-        if (!under && !L.bridge) continue;
-        let eb = edge._bb;
-        if (!eb) { const P = []; for (let i = 0; i <= edge.count; i += 4) P.push([S[i * 3], -S[i * 3 + 2]]); P.push([S[edge.count * 3], -S[edge.count * 3 + 2]]); eb = edge._bb = Plane.bbox(P); }
-        if (eb[1] < bb[0] - 5 || eb[0] > bb[1] + 5 || eb[3] < bb[2] - 5 || eb[2] > bb[3] + 5) continue;
-        for (let i = 0; i + 1 < L.pts.length; i++) {
-          const p = L.pts[i], q = L.pts[i + 1];
-          for (let j = 0; j < edge.count; j++) {
-            const a = [S[j * 3], -S[j * 3 + 2]], b = [S[j * 3 + 3], -S[j * 3 + 5]];
-            const x = cross(p, q, a, b);
-            if (!x) continue;
-            const roadY = lerp(S[j * 3 + 1], S[j * 3 + 4], x[1]);
-            hits.push({ L, i, u: x[0], at: [lerp(p[0], q[0], x[0]), lerp(p[1], q[1], x[0])], need: under ? Sottopassi.deckRoad(edge) : roadY + Sottopassi.CAR.clear + 1.4,
-              flat: under ? edge.width / 2 + edge.under.chain.P.side + 2 : 6, edge, under });
-          }
-        }
-      }
-    }
+    const hits = [];
+    this._incroci(this.net.edges.filter((e) => e.under || !e.walk), (L, edge) => edge.under || L.bridge, (h) => {
+      const { edge } = h, under = !!edge.under;
+      hits.push({ ...h, under, need: under ? Sottopassi.deckRoad(edge) : h.y + Sottopassi.CAR.clear + 1.4, flat: under ? edge.width / 2 + edge.under.chain.P.side + 2 : 6 });
+    });
     // i binari salgono dove serve (le linee vicine dello stesso scartamento, così la massicciata resta unita)
     for (const h of hits) {
       for (const L of this.railLines) {
@@ -963,6 +939,61 @@ const Tiles = {
       h.L.pts.forEach(([e, n], k) => { if (Math.hypot(e - h.at[0], n - h.at[1]) < reach) h.L.deck.add(k); });
     }
     this.railHits = hits.length;
+  },
+
+  /**
+   * Incroci in pianta fra vie e binari: per ogni coppia accettata da `vale(linea, via)` chiama `fn` con il punto ({ L, i, u: posto
+   * sulla linea, at: [est, nord], edge, j, y: quota della via }). I ponti delle vie non contano.
+   */
+  _incroci(roads, vale, fn) {
+    const cross = (p, q, a, b) => {
+      const d = (q[0] - p[0]) * (b[1] - a[1]) - (q[1] - p[1]) * (b[0] - a[0]);
+      if (Math.abs(d) < 1e-9) return null;
+      const u = ((a[0] - p[0]) * (b[1] - a[1]) - (a[1] - p[1]) * (b[0] - a[0])) / d, v = ((a[0] - p[0]) * (q[1] - p[1]) - (a[1] - p[1]) * (q[0] - p[0])) / d;
+      return u >= 0 && u <= 1 && v >= 0 && v <= 1 ? [u, v] : null;
+    };
+    for (const L of this.railLines) {
+      const bb = Plane.bbox(L.pts);
+      for (const edge of roads) {
+        if (edge.bridge || !vale(L, edge)) continue;
+        const S = edge.samples;
+        let eb = edge._bb;
+        if (!eb) { const P = []; for (let i = 0; i <= edge.count; i += 4) P.push([S[i * 3], -S[i * 3 + 2]]); P.push([S[edge.count * 3], -S[edge.count * 3 + 2]]); eb = edge._bb = Plane.bbox(P); }
+        if (eb[1] < bb[0] - 5 || eb[0] > bb[1] + 5 || eb[3] < bb[2] - 5 || eb[2] > bb[3] + 5) continue;
+        for (let i = 0; i + 1 < L.pts.length; i++) {
+          const p = L.pts[i], q = L.pts[i + 1];
+          for (let j = 0; j < edge.count; j++) {
+            const x = cross(p, q, [S[j * 3], -S[j * 3 + 2]], [S[j * 3 + 3], -S[j * 3 + 5]]);
+            if (x) fn({ L, i, u: x[0], at: [lerp(p[0], q[0], x[0]), lerp(p[1], q[1], x[0])], edge, j, y: lerp(S[j * 3 + 1], S[j * 3 + 4], x[1]) });
+          }
+        }
+      }
+    }
+  },
+
+  /**
+   * Ponte di una via di campagna (edge.ponte, PONTI_VIE in rete.js): impalcato sotto la carreggiata, muretti ai lati e spalle fino al
+   * terreno; tra un campione e l'altro della via, La/Lb a sinistra e Ra/Rb a destra.
+   */
+  _ponteVia(tb, edge, a, b, La, Ra, Lb, Rb) {
+    const { c, r } = edge.ponte, S = edge.samples, dist = (i) => Math.hypot(S[i * 3] - c[0], -S[i * 3 + 2] - c[1]);
+    if (Math.min(dist(a), dist(b)) > r + 3) return;
+    const pal = this._pvpal ??= { muro: new THREE.Color('#cfc3a6'), sotto: new THREE.Color('#a89c82') }, w = 0.35, alto = 0.85, giu = 0.75;
+    const dx = Lb[0] - La[0], dz = Lb[2] - La[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+    const verso = (La[0] - Ra[0]) * nx + (La[2] - Ra[2]) * nz > 0 ? 1 : -1;      // da destra a sinistra
+    const p = (A, s, o, h) => [A[0] + nx * verso * s * o, A[1] + h, A[2] + nz * verso * s * o];
+    tb.quad(p(La, 1, w, -giu), p(Lb, 1, w, -giu), p(Rb, -1, w, -giu), p(Ra, -1, w, -giu), pal.sotto, null, [0, -1, 0]);
+    for (const [A, B, s] of [[La, Lb, 1], [Ra, Rb, -1]]) {
+      const o = [nx * verso * s, 0, nz * verso * s];
+      tb.quad(p(A, s, w, -giu), p(B, s, w, -giu), p(B, s, w, alto), p(A, s, w, alto), pal.muro, null, o);
+      tb.quad(p(A, s, 0, 0), p(B, s, 0, 0), p(B, s, 0, alto), p(A, s, 0, alto), pal.muro, null, o.map((v) => -v));
+      tb.quad(p(A, s, 0, alto), p(B, s, 0, alto), p(B, s, w, alto), p(A, s, w, alto), pal.muro, null, [0, 1, 0]);
+    }
+    for (const [i, j, L, R] of [[a, b, La, Ra], [b, a, Lb, Rb]]) {               // spalle, dove la luce comincia, e testate dei muretti
+      const fuori = dist(i) > dist(j) ? 1 : -1, o = [S[i * 3] - S[j * 3], 0, S[i * 3 + 2] - S[j * 3 + 2]];
+      if (fuori > 0 && dist(i) >= r && dist(j) < r) tb.quad(p(L, 1, w, -giu), p(R, -1, w, -giu), p(R, -1, w, -4), p(L, 1, w, -4), pal.muro, null, o.map((v) => -v));
+      if (fuori > 0 && dist(i) > r + 3) for (const [A, s] of [[L, 1], [R, -1]]) tb.quad(p(A, s, 0, -0.5), p(A, s, w, -0.5), p(A, s, w, alto), p(A, s, 0, alto), pal.muro, null, o);
+    }
   },
 
   /** Punti delle rotaie per l'adattatore del terreno (niente sui ponti, sugli impalcati dei sottopassi e nelle trincee). */
@@ -1579,7 +1610,8 @@ const Tiles = {
       const sa = a * edge.step, sb = b * edge.step, h = half + dash;
       const info = [kind, -half, h, sa, kind, half, h, sa, kind, half, h, sb, kind, -half, h, sb];
       tb.quad(La, Ra, Rb, Lb, white, info, [0, 1, 0]);
-      if (!far) { this._wall(t, tb, La, Lb, S, a, b); this._wall(t, tb, Ra, Rb, S, a, b); }
+      if (edge.ponte) this._ponteVia(tb, edge, a, b, La, Ra, Lb, Rb);
+      else if (!far) { this._wall(t, tb, La, Lb, S, a, b); this._wall(t, tb, Ra, Rb, S, a, b); }
     }
     const spokes = far ? 6 : 14;
     for (const node of nodes) {
@@ -2139,6 +2171,7 @@ const MeshFit = {
         let te = S[i1] - S[i0], tn = -(S[i1 + 2] - S[i0 + 2]);
         const l = Math.hypot(te, tn) || 1; te /= l; tn /= l;
         for (const s of [0, 1, -1]) { const w = s * Math.max(0, half - 0.15); raw.push(e + tn * w, n - te * w, y + lift - 0.03, 1); }
+        if (edge.ponte && Math.hypot(e - edge.ponte.c[0], n - edge.ponte.c[1]) < edge.ponte.r + 4) continue;   // sul ponte la via sta sospesa
         for (const s of [1, -1]) raw.push(e + tn * (half + 0.4) * s, n - te * (half + 0.4) * s, y + lift - 0.4, -1);
       }
     }

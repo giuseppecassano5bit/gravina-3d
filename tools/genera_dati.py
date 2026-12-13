@@ -97,7 +97,6 @@ ORIGIN = (40.8174, 16.4134)               # Cattedrale: origine del sistema loca
 # Contiene la città fino alla stazione, al cimitero, allo Sportland e al Castello Svevo.
 TILE = 240
 AREA = (-840, 2040, -1140, 1980)
-AREA_ROADS = (-830, 2030, -1130, 1970)    # binari: devono stare tutti qui dentro
 # Blocco F: appendici a riquadri interi, attaccate alla zolla.
 PIP = (2040, 2760, 300, 1260)             # P.I.P. - Zona Artigianale, a scala reale (3 × 4 riquadri)
 BOSCO = (-120, 600, -1860, -1140)         # strada compressa per il Bosco Difesa Grande e area Quercus (3 × 3 riquadri)
@@ -106,7 +105,8 @@ VIVAIO_SUD = (-600, -120, -2580, -2340)   # blocco M2: la vasca grande del vivai
 # Perimetro nord (dicembre 2026): le zolle che chiudono l'anello stradale attorno al paese, a scala reale. Ogni zolla nuova sta in
 # fondo a ZOLLE ed ELENCO_ZOLLE, e i suoi edifici in fondo all'elenco (`dopo_quelli_di_prima`): l'indice fa da seme all'aspetto.
 PORTA_EST = (2040, 2280, 60, 300)         # la rotatoria fra Via Bari e Via Falcone e Borsellino (1 riquadro)
-NUOVE = (PORTA_EST,)
+NORD_OVEST = (-1800, -840, 780, 1980)     # Via Madonna della Stella, Contrada Sant'Angelo, strada provinciale e Via Spinazzola (4 × 5)
+NUOVE = (PORTA_EST, NORD_OVEST)
 ZOLLE = (AREA, PIP, BOSCO, VIVAIO, VIVAIO_SUD, *NUOVE)
 BOSCHI = (BOSCO, VIVAIO, VIVAIO_SUD)      # zolle del bosco: paesaggio compresso
 # Fase 4, blocco 8: le zolle descritte nei dati (GEO.meta.elenco_zolle, stesso ordine di GEO.meta.zolle). `tipo` dice al codice
@@ -120,6 +120,7 @@ ELENCO_ZOLLE = (
     ('vivaio', 'Strada del vivaio forestale', 'bosco', 'compressa', VIVAIO),
     ('vivaio-sud', 'Vasca grande del vivaio', 'bosco', 'compressa', VIVAIO_SUD),
     ('porta-est', 'Ingresso est, Via Bari', 'citta', 'reale', PORTA_EST),
+    ('nord-ovest', 'Contrada Sant’Angelo e valle della Gravina', 'citta', 'reale', NORD_OVEST),
 )
 assert tuple(z[4] for z in ELENCO_ZOLLE) == ZOLLE
 BOUND = (-1800, 2760, -2580, 1980)        # rettangolo delle zolle: origine e griglie di GEO (multipli di TILE dall'angolo di prima, −840)
@@ -1715,6 +1716,11 @@ def build_features(data):
     # l'appendice del bosco è un paesaggio compresso: il torrente reale si ferma 80 m prima
     rl = rl.difference(box(BOSCO[0] - 80, VIVAIO_SUD[2] - 80, BOSCO[1] + 80, BOSCO[3]))
     rl = max(getattr(rl, 'geoms', [rl]), key=lambda g: g.length).simplify(1.0)
+    # perimetro-nord: il tratto a monte, nella zolla nord-ovest, si aggiunge in testa; quello di prima resta punto per punto
+    monte = LineString([to_local(*p) for p in river['geom']['coordinates']]).intersection(box(BOUND[0] - 200, NORD_OVEST[2] - 200, big[0], BOUND[3] + 200))
+    monte = [g for g in getattr(monte, 'geoms', [monte]) if g.distance(Point(rl.coords[0])) < 1]
+    if monte:
+        rl = LineString(list(monte[0].simplify(1.0).coords)[:-1] + list(rl.coords))
 
     cliffs = [LineString([to_local(*p) for p in l['geom']['coordinates']])
               for l in data['land'] if l.get('class') == 'cliff' and l['geom']['type'] == 'LineString']
@@ -2187,11 +2193,17 @@ def land_cover(data, buildings, bosco_osm, rock=None, vigna=None, filari=()):
 
 def dopo_quelli_di_prima(buildings):
     """
-    Perimetro nord: gli edifici delle zolle NUOVE in fondo all'elenco, gli altri nell'ordine di sempre (il posto nell'elenco è il seme
-    dell'aspetto delle case). Chi stava a cavallo del vecchio bordo c'era già, tagliato: tiene il suo posto.
+    Perimetro nord: gli edifici delle zolle NUOVE in fondo all'elenco, una zolla dopo l'altra, gli altri nell'ordine di sempre (il posto
+    nell'elenco è il seme dell'aspetto delle case). Chi stava a cavallo del vecchio bordo c'era già, tagliato: tiene il suo posto.
     """
     prima = zone_union(tuple(z for z in ZOLLE if z not in NUOVE), 0.5)
-    return sorted(buildings, key=lambda b: not b['poly'].intersects(prima))      # ordinamento stabile
+    nuove = [box(a, c, b, d) for a, b, c, d in NUOVE]
+
+    def gruppo(b):
+        if b['poly'].intersects(prima):
+            return 0
+        return 1 + next((k for k, z in enumerate(nuove) if b['poly'].intersects(z)), len(nuove))
+    return sorted(buildings, key=gruppo)      # ordinamento stabile
 
 
 HEIGHT_CLASS = {'roof': 3.2, 'shed': 3.0, 'garage': 3.0, 'garages': 3.0, 'carport': 2.8, 'greenhouse': 3.0, 'grandstand': 8.0}
@@ -2700,6 +2712,7 @@ def west_side(river):
     if pts[0][1] > pts[-1][1]:
         pts = pts[::-1]
     ovest = AREA[0] - 50
+    pts = [p for p in pts if p[0] > AREA[0] - 200.5]      # senza il tratto a monte, nella zolla nord-ovest
     return Polygon(pts + [(ovest, pts[-1][1] + 50), (ovest, pts[0][1] - 50)]).buffer(0)
 
 
@@ -3840,7 +3853,7 @@ def city_pois(elements):
 def build_rails(data):
     """Binari reali (FAL a scartamento ridotto, RFI a scartamento ordinario): linee da guardare, senza gallerie."""
     rails = []
-    clip = box(AREA_ROADS[0], AREA_ROADS[2], AREA_ROADS[1], AREA_ROADS[3])
+    clip = zone_union((AREA, NORD_OVEST), ROAD_MARGIN)          # la città e il tratto della FAL a nord-ovest
     for sg in data['segment']:
         if sg.get('subtype') != 'rail' or sg.get('class') not in ('narrow_gauge', 'standard_gauge'):
             continue
