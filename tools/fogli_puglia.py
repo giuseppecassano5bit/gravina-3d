@@ -15,8 +15,8 @@ DOWNLOAD = Path.home() / 'Downloads'
 FOGLI = (
     {'id': '454132', 'stato': 'attivo', 'nota': ''},
     {'id': '454143', 'stato': 'attivo', 'nota': ''},
-    {'id': '454131', 'stato': 'previsto', 'nota': 'città moderna a nord e P.I.P. (copertura da verificare sui file)'},
-    {'id': '454144', 'stato': 'previsto', 'nota': 'città moderna a nord e P.I.P. (copertura da verificare sui file)'},
+    {'id': '454131', 'stato': 'attivo', 'nota': 'fascia nord della città e del P.I.P.: quote (DTM) e quote dei binari (CTR)'},
+    {'id': '454144', 'stato': 'attivo', 'nota': 'fascia nord della città e del P.I.P.: quote (DTM) e quote dei binari (CTR)'},
 )
 
 
