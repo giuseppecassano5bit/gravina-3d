@@ -49,9 +49,9 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=e4559ebaa2', opere: 'dati/opere.json?v=8ccd3e3672', quote: 'dati/quote.json?v=39a22d73c1', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  file: { geo: 'dati/geo.json?v=cdd5ed25fc', opere: 'dati/opere.json?v=8ccd3e3672', quote: 'dati/quote.json?v=39a22d73c1', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
   /** Dati divisi per zolla, caricati all'avvio (tools/zolle.py): l'elenco lo scrive tools/precarica.mjs da geo.json. */
-  fileZolle: ['dati/zolle/citta.json?v=6545850346', 'dati/zolle/pip.json?v=a9c841c3ff', 'dati/zolle/bosco.json?v=40fcd90d43', 'dati/zolle/vivaio.json?v=da6db339fb', 'dati/zolle/porta-est.json?v=8988872b00', 'dati/zolle/nord-ovest.json?v=0df20e3d3c'],
+  fileZolle: ['dati/zolle/citta.json?v=c9d09fe95f', 'dati/zolle/pip.json?v=a9c841c3ff', 'dati/zolle/bosco.json?v=40fcd90d43', 'dati/zolle/vivaio.json?v=da6db339fb', 'dati/zolle/porta-est.json?v=8988872b00', 'dati/zolle/nord-ovest.json?v=b2128581cc'],
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {

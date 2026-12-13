@@ -2139,6 +2139,58 @@ def uliveti(segments):
     return out
 
 
+# Perimetro nord: nella zolla nord-ovest OSM non ha quasi uso del suolo; i campi vengono dalla CTR 1:5000 (volo 2006). Gli incolti restano
+# campagna; dei vigneti c'è solo la terra (i filari veri sono quelli della vigna di Botromagno, rilevata dal satellite).
+CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vigneti': 'vigna'}
+
+
+def suolo_ctr(grid, E, N):
+    """Campi, uliveti e vigneti della CTR nella zolla nord-ovest, dove OSM non dice niente (celle ancora «campagna»)."""
+    from ctr_puglia import ctr_layer
+    libera = (grid == COVER['campagna']) & raster([box(NORD_OVEST[0], NORD_OVEST[2], NORD_OVEST[1], NORD_OVEST[3])], E, N)
+    conti = []
+    for descr, kind in CTR_SUOLO.items():
+        anelli = [Polygon(r).buffer(0) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3]
+        polys = [g for p in anelli for g in getattr(p, 'geoms', [p]) if g.geom_type == 'Polygon' and not g.is_empty]
+        m = raster(polys, E, N) & libera
+        grid[m] = COVER[kind]
+        conti.append(f'{descr[5:].lower()} {m.sum() * COVER_STEP ** 2 / 1e4:.0f} ha')
+    print('  suolo dalla CTR, zolla nord-ovest: ' + ', '.join(conti))
+
+
+CTR_NORD = 870          # m: da qui in su, in città, e in tutta la zolla nord-ovest le altezze sono quelle della CTR
+
+
+def altezze_ctr(city):
+    """
+    Perimetro nord: altezze vere dalla CTR (volo 2006) al posto delle stime per tipo e superficie: mediana dei punti di gronda dentro la
+    sagoma meno il piede più alto (dentro o entro 1,5 m), come in tools/ctr_puglia.py. Solo a nord (CTR_NORD). Si chiama prima
+    delle tabelle curate (villette, piani verificati, scuole, stadio), che quindi vincono. Dove la CTR non ha punti (case più recenti,
+    tettoie attaccate a un palazzo) resta la stima.
+    """
+    from shapely.strtree import STRtree
+    from ctr_puglia import ctr_points
+    gronda, piede = ctr_points(fogli_puglia.zip_ctr())
+    G, P = STRtree([Point(p[:2]) for p in gronda]), STRtree([Point(p[:2]) for p in piede])
+    tutti = cambi = 0
+    scarti = []
+    for b in city:
+        c = b['poly'].centroid
+        if not (inside((c.x, c.y), NORD_OVEST) or (inside((c.x, c.y), AREA) and c.y > CTR_NORD)) or b['cls'] == 'castle':
+            continue
+        tutti += 1
+        a = [gronda[i][2] for i in G.query(b['poly'], predicate='contains')]
+        z = [piede[i][2] for i in P.query(b['poly'].buffer(1.5), predicate='contains')]
+        h = float(np.median(a)) - max(z) if a and z else 0
+        if not 2 <= h <= (7 if b['kind'] == CITY_KIND['shed'] else 30):      # una tettoia più alta di 7 m prende la gronda del palazzo accanto
+            continue
+        cambi += 1
+        scarti.append(abs(h - b['height']))
+        b['height'] = round(h, 1)
+    print(f'  altezze dalla CTR a nord: {cambi} edifici su {tutti}; contro le stime di prima, scarto mediano {np.median(scarti):.1f} m, '
+          f'oltre 3 m in {sum(s > 3 for s in scarti)}')
+
+
 def land_cover(data, buildings, bosco_osm, rock=None, vigna=None, filari=()):
     """
     Uso del suolo su una griglia di COVER_STEP m (centri delle celle): colori del terreno e alberi nella città moderna.
@@ -2168,6 +2220,7 @@ def land_cover(data, buildings, bosco_osm, rock=None, vigna=None, filari=()):
         if kind == 'citta':
             m = dense                                    # la città è dove ci sono le case, non tutto il poligono "residenziale"
         grid[m] = COVER[kind]
+    suolo_ctr(grid, E, N)
     bosco_cover(grid, E, N, bosco_osm)
     if vigna is not None:
         grid[raster([vigna], E, N)] = COVER['vigna']   # blocco N5: la vigna di Botromagno
@@ -4411,6 +4464,7 @@ def main():
     old = [b for b in buildings if inside(b['poly'].centroid.coords[0], Z0)]
     city = city_buildings([b for b in buildings if not inside(b['poly'].centroid.coords[0], Z0)], cover)
     print(f'  edifici: {len(old)} nel centro storico, {len(city)} nella città')
+    altezze_ctr(city)
     versante(old, bot)
     ruderi(old, rovine)
     villette(city)                              # blocco N4b: prima dei piani, che per le villette sono da 3 m
