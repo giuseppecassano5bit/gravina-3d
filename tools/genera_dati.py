@@ -214,7 +214,7 @@ WEST_RIM = [(-240, -420), (-205, -300), (-182, -160), (-168, 20), (-156, 113), (
 
 CACHE = Path(__file__).with_name('.cache')
 ROOT = Path(__file__).resolve().parent.parent
-QUOTE_JSON = ROOT / 'dati' / 'quote.json'   # branch quote-dtm: la griglia delle quote in un file suo (Dati.carica la mette in GEO.dem)
+QUOTE_JSON = ROOT / 'dati' / 'quote.json'   # branch quote-dtm: le griglie delle quote in un file loro (Dati.carica le mette in GEO.dem e GEO.fini)
 GEO_JSON = ROOT / 'dati' / 'geo.json'   # refactor v2 (passo 3): i dati non stanno più dentro index.html
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1732,6 +1732,7 @@ def build_features(data):
 # 4b. Città moderna: quote reali, uso del suolo, altezze stimate, ferrovie, luoghi
 # ─────────────────────────────────────────────────────────────────────────────
 DEM_STEP = 30             # m: passo della griglia delle quote in GEO
+FINE_STEP = 15            # m: passo delle griglie fini (branch quote-dtm), una per zolla a scala reale coperta tutta dal DTM
 COVER_STEP = 15           # m: passo della griglia dell'uso del suolo in GEO
 COVER = {'campagna': 0, 'citta': 1, 'parco': 2, 'bosco': 3, 'campo': 4, 'uliveto': 5, 'industria': 6,
          'cimitero': 7, 'sport': 8, 'piazza': 9, 'macchia': 10, 'cava': 11, 'querce': 12, 'bruciato': 13, 'fitto': 14, 'roccia': 15,
@@ -1952,6 +1953,45 @@ def ground_model(dem_at, buildings, dtm_at=None):
         return at
     print(f'  quote: griglia {grid.shape[1]} × {grid.shape[0]} ogni {DEM_STEP} m, da {grid.min():.0f} a {grid.max():.0f} m s.l.m.')
     return campiona(G), grid, A, E, N, campiona(Gcop)
+
+
+def quote_fini(dtm_at, grid):
+    """
+    Branch quote-dtm: le quote a FINE_STEP m delle zolle a scala reale che il DTM copre tutte (città, P.I.P.); altrove, e nelle
+    zolle compresse del bosco, vale la griglia a DEM_STEP m (`grid`). Il DTM è a 8 m: letto ogni 5 m e smussato di mezzo passo
+    (7,5 m) contro l'aliasing. Dove la zolla confina con una compressa le ultime file tornano alla griglia larga in 60 m, così
+    al confine non c'è gradino. Ogni griglia dice da sé origine e passo: una zolla nuova aggiunge la sua.
+    """
+    if dtm_at is None:
+        return []
+    f, M = 5, 60
+    gj, gi = np.arange(grid.shape[0]), np.arange(grid.shape[1])
+
+    def larga(e, n):
+        x, y = np.clip((e - BOUND[0]) / DEM_STEP, 0, len(gi) - 1.001), np.clip((n - BOUND[2]) / DEM_STEP, 0, len(gj) - 1.001)
+        i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+        fx, fy = x - i, y - j
+        return (grid[j, i] * (1 - fx) + grid[j, i + 1] * fx) * (1 - fy) + (grid[j + 1, i] * (1 - fx) + grid[j + 1, i + 1] * fx) * fy
+    out = []
+    for zid, _, _, scala, (e0, e1, n0, n1) in ELENCO_ZOLLE:
+        if scala != 'reale':
+            continue
+        EE, NN = np.meshgrid(np.arange(e0 - M, e1 + M + 1, f, dtype=float), np.arange(n0 - M, n1 + M + 1, f, dtype=float))
+        Z = dtm_at(EE, NN)
+        if not np.isfinite(Z).all():
+            print(f'  quote fini: la zolla {zid} non è tutta coperta dal DTM, resta a {DEM_STEP} m')
+            continue
+        s, k = slice(M // f, -(M // f), FINE_STEP // f), FINE_STEP / 2 / f
+        Z, EE, NN = blur(Z, k)[s, s], EE[s, s], NN[s, s]
+        w = np.ones_like(Z)
+        for b in BOSCHI:                              # distanza dal rettangolo della zolla compressa
+            d = np.hypot(np.maximum(0, np.maximum(b[0] - EE, EE - b[1])), np.maximum(0, np.maximum(b[2] - NN, NN - b[3])))
+            t = np.clip(d / 60, 0, 1)
+            w = np.minimum(w, t * t * (3 - 2 * t))
+        Z = Z * w + larga(EE, NN) * (1 - w)
+        out.append({'zolla': zid, 'e0': e0, 'n0': n0, 'z': Z})
+        print(f'  quote fini: zolla {zid}, griglia {Z.shape[1]} × {Z.shape[0]} ogni {FINE_STEP} m, da {Z.min():.0f} a {Z.max():.0f} m s.l.m.')
+    return out
 
 
 def river_bed(river, dem_light, smooth=60):
@@ -4103,11 +4143,11 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         C += [b['kind'], nid(b['name']) + 1, round(b['height'] * 10), len(rings)]
         for r in rings:
             C += ring_ints(r.coords[:-1], 0.25)
-    g = extra['ground']
-    q = np.round((g - ALT0) / 0.25).astype(int)               # quote a passo di 0,25 m
-    dem = []
-    for row in q:
-        dem += [int(row[0])] + [int(v) for v in np.diff(row)]
+
+    def griglia(z, passo):                                     # quote a passo di 0,25 m, differenze lungo la riga
+        q = np.round((z - ALT0) / 0.25).astype(int)
+        return {'passo': passo, 'nx': z.shape[1], 'ny': z.shape[0], 'q': 0.25,
+                'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
     cov, runs = extra['cover'].ravel(), []
     k = 0
     while k < len(cov):
@@ -4170,8 +4210,10 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
             keys.append(f'  {dump(k)}: {dump(v)}')
     quote = {
         '_nota': 'Generato da tools/genera_dati.py: non modificare a mano. Quote del terreno fuori dal centro storico, rispetto a meta.quota0 di geo.json: '
-                 'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). Dati.carica lo mette in GEO.dem.',
-        'dem': {'passo': DEM_STEP, 'nx': g.shape[1], 'ny': g.shape[0], 'q': 0.25, 'dati': varint(dem)},
+                 'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). `dem` è la griglia larga di tutta l\'area, `fini` quelle delle zolle coperte dal DTM '
+                 '(dove c\'è, vale la fine). Dati.carica le mette in GEO.dem e GEO.fini.',
+        'dem': griglia(extra['ground'], DEM_STEP),
+        'fini': [{'zolla': f['zolla'], 'e0': f['e0'], 'n0': f['n0'], **griglia(f['z'], FINE_STEP)} for f in extra['fini']],
     }
     return '{\n' + ',\n'.join(keys) + '\n}\n', '{\n' + ',\n'.join(f'  {dump(k)}: {dump(v)}' for k, v in quote.items()) + '\n}\n'
 
@@ -4290,7 +4332,7 @@ def main():
     scacchi = casino_scacchi(city)
     sport_n5b = sportland(city)
     extra = {
-        'ground': ground, 'cover': cover, 'rails': build_rails(data), 'pois': city_pois(osm),
+        'ground': ground, 'fini': quote_fini(dtm_at, ground), 'cover': cover, 'rails': build_rails(data), 'pois': city_pois(osm),
         'riverY': river_bed(feats['river'], letto, 30 if dtm_at else 60), 'rims': rims,
         'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),

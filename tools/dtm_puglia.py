@@ -889,16 +889,23 @@ class Griglia:
     def __init__(self, radice=ROOT):
         geo = json.loads((radice / 'dati' / 'geo.json').read_text(encoding='utf-8'))
         f = radice / 'dati' / 'quote.json'
-        d = json.loads(f.read_text(encoding='utf-8'))['dem'] if f.is_file() else geo['dem']
-        self.z = np.cumsum(np.array(interi(d['dati']), float).reshape(d['ny'], d['nx']), axis=1) * d['q'] + geo['meta']['quota0']
-        self.passo, self.e0, self.n0 = d['passo'], geo['meta']['area'][0], geo['meta']['area'][2]
+        d = json.loads(f.read_text(encoding='utf-8')) if f.is_file() else geo
+        leggi = lambda g, e0, n0: (np.cumsum(np.array(interi(g['dati']), float).reshape(g['ny'], g['nx']), axis=1) * g['q'] + geo['meta']['quota0'], g['passo'], e0, n0)
+        self.griglie = [leggi(d['dem'], geo['meta']['area'][0], geo['meta']['area'][2])] + [leggi(g, g['e0'], g['n0']) for g in d.get('fini', [])]
+        self.passo = ' e '.join(str(p) for p in sorted({g[1] for g in self.griglie}))
 
     def at(self, e, n):
-        x = np.clip((np.asarray(e, float) - self.e0) / self.passo, 0, self.z.shape[1] - 1.001)
-        y = np.clip((np.asarray(n, float) - self.n0) / self.passo, 0, self.z.shape[0] - 1.001)
-        i, j = np.floor(x).astype(int), np.floor(y).astype(int)
-        fx, fy, z = x - i, y - j, self.z
-        return (z[j, i] * (1 - fx) + z[j, i + 1] * fx) * (1 - fy) + (z[j + 1, i] * (1 - fx) + z[j + 1, i + 1] * fx) * fy
+        e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
+        out_ = np.zeros(e.shape)
+        for k, (z, passo, e0, n0) in enumerate(self.griglie):              # la larga, poi le fini dove ci sono
+            x, y = (e - e0) / passo, (n - n0) / passo
+            ok = (x >= 0) & (y >= 0) & (x <= z.shape[1] - 1) & (y <= z.shape[0] - 1) | (k == 0)
+            x, y = np.clip(x, 0, z.shape[1] - 1.001), np.clip(y, 0, z.shape[0] - 1.001)
+            i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+            fx, fy = x - i, y - j
+            v = (z[j, i] * (1 - fx) + z[j, i + 1] * fx) * (1 - fy) + (z[j + 1, i] * (1 - fx) + z[j + 1, i + 1] * fx) * fy
+            out_ = np.where(ok, v, out_)
+        return out_
 
 
 def cmd_scarti(args):
