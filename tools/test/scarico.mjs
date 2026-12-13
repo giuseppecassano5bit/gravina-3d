@@ -136,6 +136,76 @@ async function buchi(profile) {
   return { profile, viste, ok: ok && viste.every((v) => v.diversi === 0) };
 }
 
+/**
+ * Volo veloce (68 m/s, il massimo del V-22) nel ciclo vero, in tempo reale: centro → Bosco → P.I.P. → centro, 90 m sopra il
+ * terreno. A ogni fotogramma conta i riquadri mancanti inquadrati entro la fine della nebbia (sarebbero buchi). In fondo il
+ * teletrasporto più lungo (tempo di `Tiles.ensure` sotto la dissolvenza).
+ */
+async function volo(profile) {
+  const { browser, page, logs } = await open(profile === 'telefono' ? { mobile: true, dpr: 3, gpu: true } : { dpr: 2, gpu: true });
+  await page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 120000 });
+  if (!await page.evaluate(() => 'scarico' in window.gravina.Tiles)) { await browser.close(); return null; }
+  await page.click('#btn-start');
+  const r = await page.evaluate(async (tappe) => {
+    const g = window.gravina, T = g.Tiles, h = g.heli;
+    g.useVehicle('osprey');
+    const punti = [...tappe.map(([, at]) => at), tappe[0][1]];
+    let fatti = 0, scarichi = 0;
+    const build = T.build.bind(T), scarica = T.scarica.bind(T), ensure = T.ensure.bind(T);
+    const durate = [], celle = g.Celle.update.bind(g.Celle);
+    T.build = (t, a) => { const c = t.built, t0 = performance.now(); const r = build(t, a); if (!c && t.built) { fatti++; durate.push([+(performance.now() - t0).toFixed(1), t.i, t.j, !!t.rifacimento]); } return r; };
+    T.scarica = (t) => { const r = scarica(t); if (r) scarichi++; return r; };
+    const F = new g.THREE.Frustum(), M = new g.THREE.Matrix4();
+    let fotogrammi = 0, conBuchi = 0, piuVicino = Infinity, maxVivi = 0, maxGeo = 0, metri = 0;
+    const tempi = [];
+    for (let k = 0; k + 1 < punti.length; k++) {
+      const [a, b] = [punti[k], punti[k + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+      let s = 0, prima = performance.now();
+      while (s < L) {
+        const ora = await new Promise((ok) => requestAnimationFrame(ok));
+        const dt = Math.min(0.05, Math.max(0, (ora - prima) / 1000));
+        tempi.push(ora - prima);
+        prima = ora;
+        s += 68 * dt; metri += 68 * dt;
+        const e = a[0] + dir[0] * Math.min(s, L), n = a[1] + dir[1] * Math.min(s, L);
+        h.position.set(e, g.Terrain.heightAt(e, n) + 90, -n);
+        h.yaw = Math.atan2(dir[0], -dir[1]); h.forward.set(dir[0], 0, -dir[1]);
+        h.speed = 0; h.vy = 0; h.grounded = false;
+        fotogrammi++;
+        if (fotogrammi < 3) continue;
+        const c = g.camera;
+        F.setFromProjectionMatrix(M.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
+        let buco = false, vivi = 0;
+        for (const t of T.list) {
+          if (t.mesh) { vivi++; continue; }
+          const d = Math.hypot(Math.max(t.e0 - c.position.x, 0, c.position.x - t.e1), Math.max(t.n0 + c.position.z, 0, -c.position.z - t.n1));
+          if (d < 1100 && F.intersectsBox(t.box)) { buco = true; piuVicino = Math.min(piuVicino, d); }
+        }
+        if (buco) conBuchi++;
+        maxVivi = Math.max(maxVivi, vivi);
+        maxGeo = Math.max(maxGeo, g.renderer.info.memory.geometries);
+      }
+    }
+    // teletrasporto lungo: dal centro al Bosco in volo, poi a terra con la macchina
+    let teletrasporto = 0;
+    const [be, bn] = tappe[1][1];
+    h.position.set(be, g.Terrain.heightAt(be, bn) + 90, -bn);
+    T.ensure = (...a) => { const t0 = performance.now(); ensure(...a); teletrasporto = performance.now() - t0; };
+    g.useVehicle('car');
+    Object.assign(T, { build, scarica, ensure });
+    const lenti = tempi.map((x, i) => [i, Math.round(x)]).filter(([, x]) => x > 34).map(([i, x]) => `${x} ms al fotogramma ${i}`);
+    tempi.sort((a, b) => a - b);
+    durate.sort((a, b) => b[0] - a[0]);
+    const q = (p) => +tempi[Math.floor(p * (tempi.length - 1))].toFixed(1);
+    return { metri: Math.round(metri), fotogrammi, conBuchi, piuVicino: conBuchi ? Math.round(piuVicino) : null, maxVivi, maxGeo, costruiti: fatti, scaricati: scarichi,
+      msMediano: q(0.5), ms95: q(0.95), msMax: q(1), teletrasportoMs: Math.round(teletrasporto),
+      fotogrammiLenti: lenti.length, lenti: lenti.slice(-8), costruzioniLunghe: durate.slice(0, 5), costruzioneMediana: durate[Math.floor(durate.length / 2)]?.[0] };
+  }, TAPPE);
+  const ok = report(logs);
+  await browser.close();
+  return { profile, ...r, ok: ok && r.conBuchi === 0 };
+}
+
 async function misura(profile) {
   const { browser, page, logs } = await open(profile === 'telefono' ? { mobile: true, dpr: 3, gpu: true } : { dpr: 2, gpu: true });
   const cdp = await page.context().newCDPSession(page);
@@ -178,6 +248,16 @@ if (!args.includes('--solo-giro')) {
     for (const v of r.viste) console.log(`  ${v.vista.padEnd(14)} ${String(v.montati).padStart(3)}/${v.tutti} montati   ${v.diversi} pixel diversi su ${v.pixel}`);
   }
 }
+if (!args.includes('--solo-giro')) {
+  out.volo = [];
+  for (const p of ['pc', 'telefono']) {
+    if (solo && solo !== p) continue;
+    const r = await volo(p);
+    if (!r) continue;
+    out.volo.push(r);
+    console.log(`\n[${p}] volo a 68 m/s: ${JSON.stringify(r)}`);
+  }
+}
 for (const p of ['pc', 'telefono']) if (!solo || solo === p) out.profiles.push(await misura(p));
 for (const p of out.profiles) {
   console.log(`\n[${p.profile}] giro  tappa              riquadri  geometrie  texture  riquadri MB  celle MB  GPU MB  JS MB`);
@@ -186,4 +266,4 @@ for (const p of out.profiles) {
   }
 }
 fs.writeFileSync(path.join(SHOTS, `scarico-${label}.json`), JSON.stringify(out, null, 2));
-process.exit(out.profiles.every((p) => p.ok) && (out.identita?.ok ?? true) && (out.buchi ?? []).every((b) => b.ok) ? 0 : 1);
+process.exit(out.profiles.every((p) => p.ok) && (out.identita?.ok ?? true) && (out.buchi ?? []).every((b) => b.ok) && (out.volo ?? []).every((v) => v.ok) ? 0 : 1);
