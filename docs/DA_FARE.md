@@ -23,6 +23,13 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   `difetti` 28 / 7, `rasoio` 0 case.
 - Resta: il teletrasporto a freddo blocca fino a circa 250 ms sotto la dissolvenza (su un telefono di più: da provare); la
   prova su un telefono vero.
+- **Da riguardare, draw call**: «meninni» sul PC passa da 59 a 82 (tetto 90) nella misura di `prestazioni`. Causa probabile,
+  non verificata: gli invii a vuoto (zero triangoli) delle celle nate avvicinandosi, `Celle._invia`, che Three.js conta
+  comunque. Se serve margine: meno invii per fotogramma (`INVIO`) e rimisurare.
+- **Per 2b (perimetro-nord) e soprattutto 3 (bosco-reale)**: si scaricano solo i riquadri «liberi». Restano le celle da 60 m
+  (dettagli minori, fra cui quelli delle villette), le istanze di alberi, muretti e balconi, il bosco fitto (costruito
+  all'avvio) e i riquadri fissi. Un bosco fatto come `Forest` peserebbe tutto, sempre: nel piano di bosco-reale va previsto
+  come caricarlo e scaricarlo, e misurato con `scarico.mjs` e `memoria.mjs` (dettagli in `docs/DESIGN.md` 1b).
 
 **Quote vere in tutta la città (13/12/2026, branch `quote-dtm`)**: dettagli in `docs/DESIGN.md` 3c.
 - Fogli nord attivi, griglia a 15 m, quote in `dati/quote.json`, binari e ponti in `dati/opere.json` (`tools/opere.py`).
