@@ -103,7 +103,11 @@ PIP = (2040, 2760, 300, 1260)             # P.I.P. - Zona Artigianale, a scala r
 BOSCO = (-120, 600, -1860, -1140)         # strada compressa per il Bosco Difesa Grande e area Quercus (3 × 3 riquadri)
 VIVAIO = (-840, 360, -2340, -1860)        # blocco L: strada fino al vivaio forestale; blocco M2: a ovest l'anello V2 (5 × 2 riquadri)
 VIVAIO_SUD = (-600, -120, -2580, -2340)   # blocco M2: la vasca grande del vivaio (2 riquadri)
-ZOLLE = (AREA, PIP, BOSCO, VIVAIO, VIVAIO_SUD)
+# Perimetro nord (dicembre 2026): le zolle che chiudono l'anello stradale attorno al paese, a scala reale. Ogni zolla nuova sta in
+# fondo a ZOLLE ed ELENCO_ZOLLE, e i suoi edifici in fondo all'elenco (`dopo_quelli_di_prima`): l'indice fa da seme all'aspetto.
+PORTA_EST = (2040, 2280, 60, 300)         # la rotatoria fra Via Bari e Via Falcone e Borsellino (1 riquadro)
+NUOVE = (PORTA_EST,)
+ZOLLE = (AREA, PIP, BOSCO, VIVAIO, VIVAIO_SUD, *NUOVE)
 BOSCHI = (BOSCO, VIVAIO, VIVAIO_SUD)      # zolle del bosco: paesaggio compresso
 # Fase 4, blocco 8: le zolle descritte nei dati (GEO.meta.elenco_zolle, stesso ordine di GEO.meta.zolle). `tipo` dice al codice
 # cosa c'è dentro (città, P.I.P., bosco) al posto dei numeri cablati; `scala` se il tracciato è reale o compresso (BOSCO_SCALA);
@@ -115,6 +119,7 @@ ELENCO_ZOLLE = (
     ('bosco', 'Strada e Bosco Difesa Grande', 'bosco', 'compressa', BOSCO),
     ('vivaio', 'Strada del vivaio forestale', 'bosco', 'compressa', VIVAIO),
     ('vivaio-sud', 'Vasca grande del vivaio', 'bosco', 'compressa', VIVAIO_SUD),
+    ('porta-est', 'Ingresso est, Via Bari', 'citta', 'reale', PORTA_EST),
 )
 assert tuple(z[4] for z in ELENCO_ZOLLE) == ZOLLE
 BOUND = (-1800, 2760, -2580, 1980)        # rettangolo delle zolle: origine e griglie di GEO (multipli di TILE dall'angolo di prima, −840)
@@ -262,9 +267,9 @@ def zone_mask(E, N, pad):
     return m
 
 
-# Città e P.I.P. prendono vie ed edifici reali; nell'appendice del bosco c'è solo la strada compressa.
-CITY_ZONE = zone_union((AREA, PIP))
-CITY_ROADS = zone_union((AREA, PIP), ROAD_MARGIN)
+# Città, P.I.P. e zolle dell'anello prendono vie ed edifici reali; nell'appendice del bosco c'è solo la strada compressa.
+CITY_ZONE = zone_union((AREA, PIP, *NUOVE))
+CITY_ROADS = zone_union((AREA, PIP, *NUOVE), ROAD_MARGIN)
 ALL_ROADS = zone_union(ZOLLE, ROAD_MARGIN)
 
 
@@ -1047,7 +1052,6 @@ luoghi_m2.detto = False
 # 01/10/2026, come la strada del Bosco): id OSM della via, punto dove finisce, perché.
 VIE_CIECHE = [
     (946720266, (-140, 1044)),      # strada della Fiera fino al parcheggio dello stadio (w1340515588): la goccia resta fuori dalla recinzione
-    (28355376, (1912, 126)),        # Via Bari fino al monumento alla Cola Cola (OSM w411137509)
     (1158532123, (1559, -816)),     # blocco N5b: via Guardialto Alto fino al piazzale dei campi di Sportland (vedi SERVIZIO_OSM)
 ]
 # Blocco N5b (piano approvato dal committente il 14/10/2026, risposta «1b»; eccezione scritta in CLAUDE.md): la SP201 torna
@@ -2179,6 +2183,15 @@ def land_cover(data, buildings, bosco_osm, rock=None, vigna=None, filari=()):
     fill_masked(grid, zone_mask(E, N, s))
     print('  uso del suolo:', ', '.join(f'{k} {100 * np.mean(grid == v):.0f}%' for k, v in COVER.items() if np.any(grid == v)))
     return grid
+
+
+def dopo_quelli_di_prima(buildings):
+    """
+    Perimetro nord: gli edifici delle zolle NUOVE in fondo all'elenco, gli altri nell'ordine di sempre (il posto nell'elenco è il seme
+    dell'aspetto delle case). Chi stava a cavallo del vecchio bordo c'era già, tagliato: tiene il suo posto.
+    """
+    prima = zone_union(tuple(z for z in ZOLLE if z not in NUOVE), 0.5)
+    return sorted(buildings, key=lambda b: not b['poly'].intersects(prima))      # ordinamento stabile
 
 
 HEIGHT_CLASS = {'roof': 3.2, 'shed': 3.0, 'garage': 3.0, 'garages': 3.0, 'carport': 2.8, 'greenhouse': 3.0, 'grandstand': 8.0}
@@ -4394,6 +4407,7 @@ def main():
     meninni_ruderi(city)
     scacchi = casino_scacchi(city)
     sport_n5b = sportland(city)
+    city = dopo_quelli_di_prima(city)
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     rails = build_rails(data)
