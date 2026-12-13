@@ -55,7 +55,9 @@ const imp = await page.evaluate(() => {
   const hex = (h) => h.toString(16).padStart(8, '0');
   const arr = (a) => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 
-  const dati = { GEO: hex(fnvStr(JSON.stringify(Object.fromEntries(Object.entries(g.GEO).sort(([a], [b]) => (a < b ? -1 : 1)))))), CONFIG: hex(fnvStr(JSON.stringify(g.CONFIG))) };
+  const dati = { GEO: hex(fnvStr(JSON.stringify(Object.fromEntries(Object.entries(g.GEO).sort(([a], [b]) => (a < b ? -1 : 1)))))), CONFIG: hex(fnvStr(JSON.stringify(g.CONFIG))),
+    // zolle-streaming: edifici della città e quote fini vengono dai file per zolla, il contenuto deve restare questo
+    citta: hex(fnvStr(JSON.stringify(g.DATA.city().map((b) => [b.kind, b.name, b.height, b.rings])))), quoteFini: hex(fnvStr(JSON.stringify(g.GEO.fini))) };
 
   const net = g.network;
   let len = 0, hNet = 0x811c9dc5;
