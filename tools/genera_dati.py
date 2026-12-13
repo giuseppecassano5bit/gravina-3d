@@ -81,10 +81,16 @@ import fogli_puglia                                 # fase 4, blocco 8: i fogli 
 # ─────────────────────────────────────────────────────────────────────────────
 # Configurazione
 # ─────────────────────────────────────────────────────────────────────────────
-RELEASE = 'release/2026-09-23.1'
+RELEASE = 'release/2026-09-23.1'         # non c'è più sul server di Overture (restano solo le ultime): vale la copia in tools/.cache
 BASE_URL = 'https://overturemaps-us-west-2.s3.amazonaws.com/'
 CA_BUNDLE = None                      # es. '/percorso/ca.crt' se serve un proxy con CA propria
 BBOX = (16.395, 16.455, 40.800, 40.840)   # lon min, lon max, lat min, lat max (la città intera)
+# Perimetro nord: la striscia a ovest di BBOX (fino a est −1800, nord 780…1980) non era nella cache. Edifici e uso del suolo vengono
+# da una release più nuova, in file a parte (`<nome>-ovest.json`): solo ciò che non tocca BBOX, così i dati di prima non cambiano.
+# Vie e incroci vengono dalla cache «ampia», della stessa release di sempre.
+RELEASE_OVEST = 'release/2026-11-18.0'
+BBOX_OVEST = (16.3915, BBOX[0], 40.823, 40.837)
+OVEST_TEMI = ('building', 'water', 'infrastructure', 'land', 'land_use')
 ORIGIN = (40.8174, 16.4134)               # Cattedrale: origine del sistema locale (lat, lon)
 
 # Zolla del diorama in metri locali (est min/max, nord min/max): 12 × 13 riquadri da 240 m.
@@ -316,8 +322,8 @@ class RangeFile(io.RawIOBase):
         return len(d)
 
 
-def list_keys(theme_type: str) -> list[tuple[str, int]]:
-    prefix = f'{RELEASE}/{theme_type}/'
+def list_keys(theme_type: str, release: str = RELEASE) -> list[tuple[str, int]]:
+    prefix = f'{release}/{theme_type}/'
     keys, token = [], None
     while True:
         url = BASE_URL + f'?list-type=2&prefix={prefix}'
@@ -331,8 +337,8 @@ def list_keys(theme_type: str) -> list[tuple[str, int]]:
         token = m.group(1)
 
 
-def row_groups_in_bbox(pf) -> list[int]:
-    """Indici dei row group le cui statistiche sul bbox intersecano BBOX."""
+def row_groups_in_bbox(pf, bbox=BBOX) -> list[int]:
+    """Indici dei row group le cui statistiche sul bbox intersecano `bbox`."""
     md, hits = pf.metadata, []
     for r in range(md.num_row_groups):
         rg, st = md.row_group(r), {}
@@ -340,8 +346,8 @@ def row_groups_in_bbox(pf) -> list[int]:
             c = rg.column(i)
             if c.path_in_schema.startswith('bbox.') and c.statistics is not None:
                 st[c.path_in_schema] = (c.statistics.min, c.statistics.max)
-        if (st['bbox.xmin'][0] <= BBOX[1] and st['bbox.xmax'][1] >= BBOX[0]
-                and st['bbox.ymin'][0] <= BBOX[3] and st['bbox.ymax'][1] >= BBOX[2]):
+        if (st['bbox.xmin'][0] <= bbox[1] and st['bbox.xmax'][1] >= bbox[0]
+                and st['bbox.ymin'][0] <= bbox[3] and st['bbox.ymax'][1] >= bbox[2]):
             hits.append(r)
     return hits
 
@@ -354,16 +360,18 @@ def clean(v):
     return None if isinstance(v, bytes) else v
 
 
-def download(name: str, theme_type: str, force: bool) -> list[dict]:
+def download(name: str, theme_type: str, force: bool, release=RELEASE, bbox=BBOX) -> list[dict]:
     CACHE.mkdir(exist_ok=True)
     out = CACHE / f'{name}.json'
     if out.exists() and not force:
         return json.loads(out.read_text())
-    keys = list_keys(theme_type)
+    keys = list_keys(theme_type, release)
+    if not keys:                                      # senza questo controllo --forza sovrascriveva la cache con un elenco vuoto
+        sys.exit(f'{release} non è più sul server di Overture: {out.name} resta com\'è (copia di sicurezza della cache: docs/DESIGN.md, 2)')
 
     def scan(k):
         f = RangeFile(*k)
-        return k, f, row_groups_in_bbox(pq.ParquetFile(f))
+        return k, f, row_groups_in_bbox(pq.ParquetFile(f), bbox)
 
     with ThreadPoolExecutor(24) as ex:
         scanned = [s for s in ex.map(scan, keys) if s[2]]
@@ -373,7 +381,7 @@ def download(name: str, theme_type: str, force: bool) -> list[dict]:
         for rg in rgs:
             for row in pf.read_row_group(rg).to_pylist():
                 b = row.pop('bbox')
-                if b['xmin'] > BBOX[1] or b['xmax'] < BBOX[0] or b['ymin'] > BBOX[3] or b['ymax'] < BBOX[2]:
+                if b['xmin'] > bbox[1] or b['xmax'] < bbox[0] or b['ymin'] > bbox[3] or b['ymax'] < bbox[2]:
                     continue
                 g = shapely.from_wkb(row.pop('geometry'))
                 props = clean(row)
@@ -382,6 +390,25 @@ def download(name: str, theme_type: str, force: bool) -> list[dict]:
     out.write_text(json.dumps(feats, default=str))
     print(f'  {name}: {len(feats)} elementi')
     return feats
+
+
+def striscia_ovest(data: dict, force: bool) -> None:
+    """Aggiunge a `data`, in coda, la striscia a ovest di BBOX (vedi BBOX_OVEST): solo elementi che in `data` non ci sono."""
+    def fuori(g):
+        x = shape(g).bounds
+        return x[2] < BBOX[0] and x[0] < BBOX_OVEST[1] and x[2] > BBOX_OVEST[0] and x[1] < BBOX_OVEST[3] and x[3] > BBOX_OVEST[2]
+    conta = {}
+    for name in OVEST_TEMI:
+        noti = {x['id'] for x in data[name]}
+        nuovi = [x for x in download(f'{name}-ovest', THEMES[name], force, RELEASE_OVEST, BBOX_OVEST) if x['id'] not in noti and fuori(x['geom'])]
+        data[name] += nuovi
+        conta[name] = len(nuovi)
+    for name in ('segment', 'connector'):
+        noti = {x['id'] for x in data[name]}
+        nuovi = [x for x in json.loads((CACHE / 'ampia' / f'{name}.json').read_text()) if x['id'] not in noti and fuori(x['geom'])]
+        data[name] += nuovi
+        conta[name] = len(nuovi)
+    print('  striscia ovest: ' + ', '.join(f'{k} {v}' for k, v in conta.items()))
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -4309,6 +4336,7 @@ def main():
     t0 = time.time()
     print('1. Download (Overture Maps, OpenStreetMap via Overpass, Copernicus GLO-30)')
     data = {name: download(name, tt, args.forza) for name, tt in THEMES.items()}
+    striscia_ovest(data, args.forza)
     osm = overpass()
     dem_at = load_dem()
     global ALT0
