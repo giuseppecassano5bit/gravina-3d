@@ -277,7 +277,21 @@ const Buildings = {
       }
 
       if (name === 'Santa Maria del Suffragio') {   // lavoro-mappa: il Purgatorio con navata, transetto e cupola (Earth 3D)
-        tops.set(name, { top: this.purgatorioVolume(tb, outer, base, gMax, stone, index), at: [ce, cn] });
+        // landmark-3: come la Cattedrale, un gruppo suo che segue il riquadro (prima il volume era nelle parti comuni, uguale a
+        // tutti i livelli): qui il volume col materiale dei riquadri, Details.build ci aggiunge la facciata col materiale dei
+        // dettagli; il .glb sostituisce tutti e due. Riferimento del modello: assi del mondo con l'origine nel baricentro.
+        const tbP = new TileBuilder(2048);
+        tops.set(name, { top: this.purgatorioVolume(tbP, outer, base, gMax, stone, index), at: [ce, cn] });
+        const volume = new THREE.Mesh(tbP.build(), Tiles.material);
+        volume.name = 'purgatorio-volume';
+        volume.receiveShadow = true;
+        const gruppo = new THREE.Group();
+        gruppo.name = 'purgatorio';
+        gruppo.add(volume);
+        Tiles.segui(ce, cn, gruppo);
+        Tiles.group.add(gruppo);
+        Landmark.esterni.push({ id: 'purgatorio', mesh: gruppo, triangoli: tbP.n, matrice: new THREE.Matrix4().makeTranslation(ce, 0, -cn),
+          montato: (radice) => Tiles.segui(ce, cn, radice, gruppo) });
         return;
       }
 
@@ -627,7 +641,7 @@ const Buildings = {
         const p = at(s);
         if (!p) return;
         if (tipo === 'porta' || tipo === 'arco') { windows.push({ e: p.e, n: p.n, y: p.street + 1.15, yaw: p.yaw, door: true, c: tipo === 'arco' ? 0 : 0.1 }); return; }
-        const w = { e: p.e, n: p.n, y: F.assolute ? y + dq : p.street + y, yaw: p.yaw, door: false, c: F.c, tall: tipo === 'alta' };
+        const w = { e: p.e, n: p.n, y: F.assolute ? y + dq : p.street + y, yaw: p.yaw, door: false, c: F.c, tall: tipo === 'alta', landmark: F.landmark };
         windows.push(w);
         return { p, w };
       };
@@ -1316,6 +1330,7 @@ const Buildings = {
   placeWindows() {
     const shutters = PALETTE.shutters.map((h) => new THREE.Color(h)), woods = ['#5b3f2a', '#6b4a33', '#47331f', '#3f4d3c'].map((h) => new THREE.Color(h));
     this.hiddenWindows = 0;
+    const perLandmark = {};               // landmark-3: id → raccoglitore delle aperture che vanno nel gruppo del landmark
     for (const w of this.windowList ?? []) {
       if (w.cleared) continue;
       const ox = Math.sin(w.yaw), on = -Math.cos(w.yaw);               // normale verso l'esterno [est, nord]
@@ -1329,10 +1344,21 @@ const Buildings = {
       const yc = w.y + H - hh;                                          // le porte (alte 2,3) restano con la soglia dov'era
       const X0 = -hw - fr, X1 = hw + fr, Y0 = -H - sill, Y1 = H + fr, te = -on, tn = ox;
       const P = (x, y) => [w.e + x * te, yc + y, -(w.n + x * tn)];
-      const tb = Tiles.builderAt(w.e, w.n, 'dettagli');
+      const tb = w.landmark ? (perLandmark[w.landmark] ??= new TileBuilder(256)) : Tiles.builderAt(w.e, w.n, 'dettagli');
       tb.quad(P(X0, Y0), P(X1, Y0), P(X1, Y1), P(X0, Y1), w.door ? woods[Math.floor(fract(w.c * 5.1) * woods.length)] : shutters[Math.floor(w.c * shutters.length)],
         [SURF.WIN, X0, Y0, code, SURF.WIN, X1, Y0, code, SURF.WIN, X1, Y1, code, SURF.WIN, X0, Y1, code], [ox, 0, -on]);
       if (w.steps) this.doorSteps(Celle.at(w.e, w.n, 'minori') ?? tb, w, ox, on);   // fase 4, blocco 2: i gradini nella cella
+    }
+    // landmark-3: le aperture del landmark in una mesh del suo gruppo (visibili quando lo è il gruppo, a tutti i livelli)
+    for (const [id, tb] of Object.entries(perLandmark)) {
+      const lm = Landmark.esterni.find((p) => p.id === id);
+      if (!lm?.mesh.isGroup) continue;
+      const mesh = new THREE.Mesh(tb.build(), Tiles.material);
+      mesh.name = `${id}-aperture`;
+      mesh.receiveShadow = true;
+      mesh.castShadow = lm.mesh.children[0].castShadow;
+      lm.mesh.add(mesh);
+      lm.triangoli += tb.n;
     }
   },
 

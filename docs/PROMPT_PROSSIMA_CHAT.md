@@ -1,28 +1,25 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-**Landmark 2 (Ponte Acquedotto e Cattedrale in `.glb`) fatto il 12/12/2026** sul branch `landmark-2`: struttura del ponte
-(1 180 triangoli contro 1 442) e Cattedrale (6 225 contro 8 910, cella del campanile aperta, cipolla a 12 spicchi), dettagli in
-`docs/DESIGN.md` 8c punto 5 e `docs/DA_FARE.md`. La PR verso `main` la unisce il committente da GitHub. Tetto del telefono a 360k
-ancora **provvisorio** finché il committente non riferisce la prova sul telefono vero con `?debug`.
-Ordine approvato: estetica 2a–2c (fatte) → landmark `.glb` (Quattro Fontane, ponte, Cattedrale fatti; **Purgatorio** in
-`landmark-3`) → nuove facciate → fogli nord (solo con l'ok).
+**Landmark 3 (Chiesa del Purgatorio in `.glb`) fatto il 12/12/2026** sul branch `landmark-3`: volume, facciata e aperture di Earth
+in un gruppo che segue il riquadro, poi il `.glb` di 1 504 triangoli contro 2 243 (12 KB); dettagli in `docs/DESIGN.md` 8c punto 6
+e `docs/DA_FARE.md`. La PR verso `main` la unisce il committente da GitHub. Tetto del telefono a 360k ancora **provvisorio**
+finché il committente non riferisce la prova sul telefono vero con `?debug` (telefono «centro» oggi 348 892).
+Ordine approvato: estetica 2a–2c (fatte) → landmark `.glb` (Quattro Fontane, ponte, Cattedrale, Purgatorio fatti; i prossimi da
+scegliere col committente) → nuove facciate → fogli nord (solo con l'ok).
 
 Prima di tutto:
 1. `git fetch origin --prune` e `git switch main && git pull --ff-only`: controlla che l'unione ci sia (`git log --oneline -5`,
-   deve comparire il merge della PR di `landmark-2`). Se manca, fermati e dimmelo.
-2. Elimina il branch, solo se è unito: `git branch -d landmark-2` e, se esiste ancora sul remoto, `git push origin --delete
-   landmark-2` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i file non tracciati
+   deve comparire il merge della PR di `landmark-3`). Se manca, fermati e dimmelo.
+2. Elimina il branch, solo se è unito: `git branch -d landmark-3` e, se esiste ancora sul remoto, `git push origin --delete
+   landmark-3` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i file non tracciati
    (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
 3. GitHub Pages: ultima esecuzione del deploy riuscita (`gh run list --limit 3`) e `cd tools/test && npm run pages` verde.
-4. Crea `landmark-3` da `main` e, **prima di toccare `src/`, `modelli/` o `tools/blender/`**, proponimi un piano a passi piccoli
-   per il **Purgatorio** (Santa Maria del Suffragio: volume `Buildings.purgatorioVolume` nel riquadro, 1 133 triangoli, e facciata
-   `Details.purgatorio` nei dettagli, 1 104): come per la Cattedrale, prima una mesh sua che segue il riquadro (`Tiles.segui`,
-   `Landmark.esterni`, scatti identici), poi `profilo-purgatorio.mjs` per le quote e `tools/blender/purgatorio.py` con
-   `lowpoly.py`; saldo di triangoli e draw call contro il tetto di 360k (telefono «centro» oggi 349 631); viste fisse in
-   `landmark-viste.mjs`, alla fine `prestazioni` contro `prestazioni-landmark2.json`, `difetti`, `rasoio`, `simula`,
-   `interazioni`, `pages`. Aspetta l'ok.
+4. Chiedimi quale lavoro scegliere fra: altri landmark `.glb` (proponimi 3–4 candidati con triangoli del procedurale e peso
+   stimato), le nuove facciate (programma sospeso qui sotto) o i ritocchi rimasti in `docs/DA_FARE.md`; aspetta l'ok prima di
+   toccare `src/`, `modelli/` o `tools/blender/`.
    Da guardare quando capita: numero e luci delle arcate del ponte contro una foto frontale (Wikipedia dà solo i due ordini);
-   la macchia rettangolare puntinata a metà di Via Trieste (circa e 510, n −200), su `main` da prima di 2c.
+   la macchia rettangolare puntinata a metà di Via Trieste (circa e 510, n −200), su `main` da prima di 2c; il rumore di
+   `prestazioni` (PC «meninni» 110 219 o 117 737 su esecuzioni uguali, «accelerata» 57–60 fps).
 
 Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
 nelle prove; fermati per mostrare gli scatti prima di push e PR.

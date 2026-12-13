@@ -18,21 +18,29 @@ async function misura(page) {
   await page.waitForFunction(() => Object.values(window.gravina.Landmark.stato).every((s) => s !== 'attesa'), null, { timeout: 60000 });
   return page.evaluate(() => {
     const { Details, Landmark, scene } = window.gravina;
-    const colori = (geo) => {
-      const c = geo.attributes.color, set = new Set();
-      for (let i = 0; i < c.count; i++) set.add([c.getX(i), c.getY(i), c.getZ(i)].map((v) => Math.round(v * 255)).join(','));
+    // landmark-3: il procedurale può essere un gruppo (il Purgatorio): i colori di tutte le sue mesh
+    const colori = (obj) => {
+      const set = new Set();
+      obj.traverse((o) => {
+        const c = o.isMesh && o.geometry.attributes.color;
+        if (c) for (let i = 0; i < c.count; i++) set.add([c.getX(i), c.getY(i), c.getZ(i)].map((v) => Math.round(v * 255)).join(','));
+      });
       return [...set].sort();
     };
     return Details.procedurali.map((p) => {
       const glb = scene.getObjectByName(`${p.id}-glb`);
       let tri = 0, col = [];
-      glb?.traverse((o) => { if (o.isMesh) { tri += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; col = colori(o.geometry); } });
+      glb?.traverse((o) => { if (o.isMesh) tri += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; });
+      if (glb) col = colori(glb);
       const e = p.matrice.elements;
-      return { id: p.id, stato: Landmark.stato[p.id] ?? 'non nel registro', procedurale: p.triangoli, coloriProcedurale: colori(p.mesh.geometry),
+      return { id: p.id, stato: Landmark.stato[p.id] ?? 'non nel registro', procedurale: p.triangoli, coloriProcedurale: colori(p.mesh),
         glb: glb ? tri : null, coloriGlb: col, centro: [e[12], e[13], e[14]], inScena: !!p.mesh.parent };
     });
   });
 }
+
+// landmark-3: colori dei pezzi che il .glb aggiunge di proposito (la campana di bronzo nella cella aperta del campaniletto)
+const NUOVI = { purgatorio: ['65,37,11'] };
 
 // i colori del procedurale si leggono anche dopo la sostituzione: dispose() libera la GPU, gli array restano
 const { browser, page, logs } = await apriPerScatti({ w: 1100, h: 800 });
@@ -42,13 +50,14 @@ for (const r of righe) {
   // pochi colori (la fontana): gli stessi nei due (±2/255); molti (il ponte, con la variazione per faccia): ogni colore del .glb
   // vicino (±3/255) a uno del procedurale
   const vicino = (a, b, t) => a.split(',').every((v, i) => Math.abs(v - b.split(',')[i]) <= t);
+  const nuovi = NUOVI[r.id] ?? [];
   const coloriUguali = r.coloriGlb.length > 0 && (r.coloriProcedurale?.length > 16
-    ? r.coloriGlb.every((g) => r.coloriProcedurale.some((c) => vicino(g, c, 3)))
+    ? r.coloriGlb.every((g) => nuovi.includes(g) || r.coloriProcedurale.some((c) => vicino(g, c, 3)))
     : r.coloriProcedurale?.every((c) => r.coloriGlb.some((g) => vicino(g, c, 2))));
   console.log(`${r.id}: ${r.stato} · triangoli procedurale ${r.procedurale}, .glb ${r.glb ?? '—'} · procedurale in scena: ${r.inScena ? 'sì' : 'no'}`);
   const elenco = (c) => (c.length > 16 ? `${c.slice(0, 8).join(' ')} …` : c.join(' '));
   if (r.coloriProcedurale) console.log(`  colori procedurale ${r.coloriProcedurale.length}: ${elenco(r.coloriProcedurale)}\n  colori .glb ${r.coloriGlb.length}: ${elenco(r.coloriGlb)}\n  colori: ${coloriUguali ? 'come il procedurale' : 'DIVERSI'}`);
-  if (!coloriUguali && r.coloriProcedurale?.length > 16) console.log(`  colori del .glb senza un vicino nel procedurale: ${r.coloriGlb.filter((g) => !r.coloriProcedurale.some((c) => vicino(g, c, 3))).join(' ')}`);
+  if (!coloriUguali && r.coloriProcedurale?.length > 16) console.log(`  colori del .glb senza un vicino nel procedurale: ${r.coloriGlb.filter((g) => !nuovi.includes(g) && !r.coloriProcedurale.some((c) => vicino(g, c, 3))).join(' ')}`);
   if (r.stato !== 'glb' || r.glb > r.procedurale || r.inScena || !coloriUguali) ok = false;
 }
 const sano = report(logs);

@@ -1,11 +1,11 @@
 /**
- * Landmark .glb (landmark-2): scatti fissi di Ponte Acquedotto e Cattedrale, prima e dopo i modelli, col tramonto del diorama
- * e con la luce di giorno. Stesso schema di strade.mjs.
+ * Landmark .glb (landmark-2, landmark-3): scatti fissi di Ponte Acquedotto, Cattedrale e Purgatorio, prima e dopo i modelli,
+ * col tramonto del diorama e con la luce di giorno. Stesso schema di strade.mjs.
  *
  * Uso:
  *   node landmark-viste.mjs --etichetta prima        scatti in shots/landmark-prima/<vista>-<luce>.png
  *   node landmark-viste.mjs --confronta prima,dopo   foglio affiancato in shots/landmark-prima-dopo.png
- *   node landmark-viste.mjs --misura [--etichetta x] triangoli dei procedurali (Ponte Acquedotto e Cattedrale) e,
+ *   node landmark-viste.mjs --misura [--etichetta x] triangoli dei procedurali (ponte, Cattedrale, Purgatorio) e,
  *                                                    con l'etichetta, anche in shots/landmark-<x>.json
  * Opzioni: --viste a,b (solo alcune), --luci tramonto|giorno (una sola luce), --senza-glb (il procedurale anche col .glb).
  *
@@ -30,6 +30,13 @@ const VISTE = [
   { vista: 'cattedrale-ponte', e: -24, n: 297, y: -10.3, guarda: [0, 0, 't+14'], fov: 30 },
   { vista: 'cattedrale-campanile', e: 22, n: -30, y: 't+22', guarda: [37, -2, 28], fov: 40 },
   { vista: 'cattedrale-alto', e: 70, n: -70, y: 't+65', guarda: [0, 0, 't+5'], fov: 50 },
+  // Purgatorio (landmark-3): facciata a sud su Piazza Notar Domenico (n ≈ −6,5), muro est su Via Abbrazzo D'Ales con la porta
+  // laterale, cupola a [127,6, 15,9]; «lontano» oltre i 560 m del livello lontano (CONFIG.city.lod), col teleobiettivo
+  { vista: 'purgatorio-piazza', e: 134, n: -33, y: 't+1.7', guarda: [127, 0, 't+10'], fov: 62 },
+  { vista: 'purgatorio-facciata', e: 123.5, n: -17, y: 't+1.7', guarda: [127, -6.5, 't+6'], fov: 62 },
+  { vista: 'purgatorio-abbrazzo', e: 139.5, n: -3, y: 't+1.7', guarda: [135, 18, 't+5'], fov: 66 },
+  { vista: 'purgatorio-cupola', e: 152, n: -26, y: 't+34', guarda: [127.6, 12, 't+14'], fov: 48 },
+  { vista: 'purgatorio-lontano', e: 330, n: -640, y: 't+70', guarda: [127.6, 6, 't+12'], fov: 5 },
 ];
 const LUCI = ['tramonto', 'giorno'];
 
@@ -48,7 +55,7 @@ if (val('--confronta')) {
   const p = await br.newPage({ viewport: { width: larg, height: alt } });
   const img = (f) => `<img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}" style="display:block;width:${tw}px;height:${th}px">`;
   await p.setContent(`<body style="margin:0;background:#16130f;color:#f2e8d8;font:13px/1.3 system-ui,sans-serif">
-    <div style="height:40px;padding:10px ${gap}px 0;box-sizing:border-box;font-weight:700;font-size:16px">Ponte Acquedotto e Cattedrale · ${a} (sinistra) / ${b} (destra)</div>
+    <div style="height:40px;padding:10px ${gap}px 0;box-sizing:border-box;font-weight:700;font-size:16px">Landmark · ${a} (sinistra) / ${b} (destra)</div>
     ${nomi.map((v) => `<div style="display:grid;grid-template-columns:${tw}px ${tw}px;gap:${gap}px;padding:0 ${gap}px ${gap}px">
       <figure style="margin:0">${img(path.join(da, `${v}.png`))}<figcaption style="height:${etH}px;line-height:${etH}px"><b>${v}</b> · ${a}</figcaption></figure>
       <figure style="margin:0">${img(path.join(a2, `${v}.png`))}<figcaption style="height:${etH}px;line-height:${etH}px"><b>${v}</b> · ${b}</figcaption></figure>
@@ -78,6 +85,8 @@ if (misura) {
     const tri = (o) => { let n = 0; o?.traverse((x) => { if (x.isMesh) n += (x.geometry.index?.count ?? x.geometry.attributes.position.count) / 3; }); return n; };
     const out = { stato: { ...Landmark.stato }, procedurali: {} };
     for (const p of g.Details.procedurali) out.procedurali[p.id] = { triangoli: p.triangoli, glb: tri(scene.getObjectByName(`${p.id}-glb`)) || null };
+    const pg = scene.getObjectByName('purgatorio');
+    if (pg && !out.procedurali.purgatorio) out.procedurali.purgatorio = { triangoli: tri(pg) };
     out.scena = { 'ponte-acquedotto': tri(scene.getObjectByName('ponte-acquedotto')), 'ponte-sponda': tri(scene.getObjectByName('ponte-sponda')) || null };
     if (!out.procedurali.cattedrale) {                    // prima della mesh sua: il metodo su un raccoglitore vuoto
       const k = GEO.buildings.find((b) => b[0] === 2), outer = DATA.pairs(k[3][0]);
@@ -86,6 +95,14 @@ if (misura) {
       const tb = new TileBuilder(), C = (h) => new g.THREE.Color(h);
       Bd.cathedral(tb, outer, gMin - 0.8, gMax, C('#d8c49a'), C('#9c8562'), C('#a66245'));
       out.procedurali['cattedrale (conto)'] = { triangoli: tb.n };
+    }
+    if (!out.procedurali.purgatorio) {                    // prima di landmark-3: il volume su un raccoglitore vuoto (la facciata
+      const k = GEO.buildings.find((b) => DATA.name(b[1]) === 'Santa Maria del Suffragio'), outer = DATA.pairs(k[3][0]);   // sta nei dettagli)
+      const tb = new TileBuilder(), C = (h) => new g.THREE.Color(h);
+      let gMax = -Infinity; for (const [e, n] of outer) gMax = Math.max(gMax, Terrain.heightAt(e, n));
+      Bd.purgatorioVolume(tb, outer, -5, gMax, C('#d8c49a'), 117);
+      out.procedurali['purgatorio volume (conto)'] = { triangoli: tb.n };
+      Bd.roofs.splice(-2);                                // i due tetti che il conto ha aggiunto
     }
     return out;
   });
