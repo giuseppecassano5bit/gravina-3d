@@ -20,8 +20,12 @@ import { TileBuilder, rilasciaCopie } from './riquadri.js';
  *     Le celle sono allineate ai riquadri (4 × 4 per riquadro) e si chiudono con il
  *     loro riquadro (Tiles._finish).
  * ═══════════════════════════════════════════════════════════════════════ */
-/** Celle spente mandate alla scheda per fotogramma (fase 4, blocco 4): 1 003 celle da circa 80 KB in poco più di 30 fotogrammi. */
-const INVIO = 32;
+/**
+ * Celle spente mandate alla scheda per fotogramma (fase 4, blocco 4). Un invio non disegna triangoli ma Three.js (e la scheda) lo
+ * contano come una draw call: con 32 per fotogramma «meninni» passava da 50 a 82 (perimetro-nord). Con 8 circa 950 celle vanno alla
+ * scheda in circa 120 fotogrammi (2 s).
+ */
+const INVIO = 8;
 
 const Celle = {
   C: 60,
@@ -126,8 +130,9 @@ const Celle = {
    * memoria si libera (rilasciaCopie). Le celle spente (quasi tutte: si accendono entro 200 m) la tenevano per sempre,
    * 60–66 MB. Qui, dopo il calcolo dei livelli e prima di renderer.render, fino a `INVIO` celle spente per
    * fotogramma si mostrano con zero triangoli da disegnare (drawRange vuoto, niente frustum culling): Three.js le manda alla
-   * scheda senza disegnare nulla (nessuna draw call, nessun pixel); al fotogramma dopo `_dopoInvio` le rispegne. Sui telefoni la
-   * memoria della scheda e quella della pagina sono la stessa: cala la memoria JavaScript, non quella della pagina.
+   * scheda senza disegnare nulla (nessun triangolo, nessun pixel; ma ogni invio conta come una draw call, vedi INVIO); al
+   * fotogramma dopo `_dopoInvio` le rispegne. Sui telefoni la memoria della scheda e quella della pagina sono la stessa: cala la
+   * memoria JavaScript, non quella della pagina.
    */
   _invia() {
     const max = INVIO;
