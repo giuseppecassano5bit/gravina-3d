@@ -24,7 +24,7 @@ class MapLayers {
     this.b = { minE, maxE, minN, maxN };
     this.cell = 120;
     this.grid = new Map();
-    const add = (list, item, bb) => {
+    const add = this._add = (list, item, bb) => {
       for (let i = Math.floor(bb[0] / this.cell); i <= Math.floor(bb[1] / this.cell); i++) {
         for (let j = Math.floor(bb[2] / this.cell); j <= Math.floor(bb[3] / this.cell); j++) {
           const k = i * 4099 + j;
@@ -66,6 +66,14 @@ class MapLayers {
       }
     }
     cctx.putImageData(img, 0, 0);
+  }
+
+  /** Edifici arrivati dopo (zolle a richiesta). */
+  aggiungi(edifici) {
+    for (const b of edifici) {
+      const v = { pts: b.rings[0], kind: b.kind === 7 ? 2 : b.kind, bb: Plane.bbox(b.rings[0]), area: Math.abs(Plane.signedArea(b.rings[0])) };
+      this._add('b', this.buildings.push(v) - 1, v.bb);
+    }
   }
 
   /** Elementi (indici) delle celle che toccano il riquadro [e0, e1, n0, n1]. */

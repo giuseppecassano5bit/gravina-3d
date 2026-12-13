@@ -94,14 +94,14 @@ const Dati = {
   },
 
   /*
-   * Fase 4, blocco 8: gancio per i dati divisi per zolla. Oggi ogni zolla ha `dati: 'geo'` (tutto in dati/geo.json, già qui
-   * all'avvio) e questi metodi non scaricano nulla. Una zolla nuova (i fogli nord) potrà avere `dati: 'zolle/<id>.json'` con
-   * la sua versione `v` scritta dalla pipeline: il file si chiede quando serve un suo riquadro (Tiles.build, buildSome) e,
-   * arrivato, sta in `arrivate`. Da scrivere quando la zolla entra davvero: come i suoi dati si uniscono a GEO, il
-   * precaricamento in tools/precarica.mjs e i controlli di tools/test/pages.mjs (vedi docs/DESIGN.md, 1b).
+   * Zolle a richiesta (`avvio: false` in GEO.meta.elenco_zolle, tools/zolle.py): il file si chiede quando serve un loro
+   * riquadro (Tiles.build); arrivano gli edifici. Vie e quote sono sempre tutte all'avvio. Oggi tutte le zolle sono
+   * all'avvio: il percorso lo prova tools/test/richiesta.mjs.
    */
   arrivate: new Map(),
   _chieste: new Map(),
+  /** Chiamata da main: (zolla, edifici nuovi) quando arriva il file di una zolla a richiesta, prima che i suoi riquadri si costruiscano. */
+  quandoArriva: null,
   /** Vero se i dati della zolla sono già qui (sempre, per le zolle caricate all'avvio, senza file proprio e fuori dalle zolle). */
   pronta(z) { return !z || z.dati === 'geo' || z.avvio || this.arrivate.has(z.id); },
   /** Chiede i dati della zolla, una volta sola; la promessa si risolve quando sono arrivati. */
@@ -109,7 +109,11 @@ const Dati = {
     if (this.pronta(z)) return Promise.resolve();
     return (this._chieste.get(z.id) ?? this._chieste.set(z.id, fetch(new URL(`dati/${z.dati}${z.v ? `?v=${z.v}` : ''}`, document.baseURI))
       .then((r) => { if (!r.ok) throw new Error(`dati/${z.dati}: ${r.status}`); return r.json(); })
-      .then((j) => { this.arrivate.set(z.id, j); })
+      .then((j) => {
+        const nuovi = DATA.aggiungiEdifici(j);
+        this.quandoArriva?.(z, nuovi);
+        this.arrivate.set(z.id, j);                            // per ultima: da qui i riquadri della zolla si possono costruire
+      })
       .catch((e) => { this._chieste.delete(z.id); console.warn('[Dati] zolla', z.id, e.message); })).get(z.id));
   },
 };

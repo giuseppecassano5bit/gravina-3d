@@ -133,7 +133,7 @@ async function main() {
   // Griglia dei tetti (celle da 10 m): dice se un punto è occupato da un edificio
   // e a che quota arriva il tetto. La usano alberi, vetrina e camera nei vicoli.
   const occupancy = new Map();
-  for (const roof of [...Buildings.roofs, ...Tiles.roofs]) {
+  const segnaTetto = (roof) => {
     const bb = Plane.bbox(roof.pts);
     for (let i = Math.floor(bb[0] / 10); i <= Math.floor(bb[1] / 10); i++) {
       for (let j = Math.floor(bb[2] / 10); j <= Math.floor(bb[3] / 10); j++) {
@@ -141,7 +141,8 @@ async function main() {
         (occupancy.get(k) ?? occupancy.set(k, []).get(k)).push(roof);
       }
     }
-  }
+  };
+  for (const roof of [...Buildings.roofs, ...Tiles.roofs]) segnaTetto(roof);
   /** Quota del tetto nel punto (e, n), −Infinity se lì non c'è un edificio. */
   Buildings.roofAt = (e, n) => {
     let top = -Infinity;
@@ -203,6 +204,12 @@ async function main() {
   const walk = new Passeggiata(network);
   const minimap = new MiniMap(document.getElementById('minimap'), network);
   const pauseMap = new PauseMap(ui.el.bigmap, minimap, landmarks);
+  // Zolle a richiesta: gli edifici arrivati entrano nei riquadri, nella griglia dei tetti e nelle mappe
+  Dati.quandoArriva = (zolla, edifici) => {
+    Tiles.placeBuildings(edifici).forEach(segnaTetto);
+    minimap.layers.aggiungi(edifici);
+    minimap.center = null;
+  };
 
   scene.add(Walker.mesh);
   Soste.setup(network, landmarks);
@@ -1230,7 +1237,7 @@ async function main() {
         driver.place(r.edge, r.dir, Math.max(0, r.s - back));
         return r.edge.name;
       },
-      roadWalls, Balconi, Istanze, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
+      roadWalls, Balconi, Dati, Istanze, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
       get mode() { return mode; },
       /** Il mezzo disegnato (root, body, animate): per le prove sul tremolio (blocco 4.5). */
       get vehicle() { return car; },

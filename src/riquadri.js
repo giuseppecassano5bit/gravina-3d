@@ -738,9 +738,10 @@ const Tiles = {
    * Edifici della città moderna: quota della base, del tetto e del suolo a ogni vertice.
    * Va chiamata dopo aver adattato il terreno alle vie (Terrain.conformer).
    */
-  placeBuildings() {
-    this.roofs = [];
-    DATA.city().forEach((b) => {
+  placeBuildings(edifici = DATA.city()) {
+    this.roofs ??= [];
+    const prima = this.roofs.length;
+    edifici.forEach((b) => {
       const t = this.at(...b.c);
       if (!t) return;
       const outer = b.rings[0];
@@ -756,6 +757,7 @@ const Tiles = {
       t.buildings.push(b);
       this.roofs.push({ pts: outer, top: b.top + (b.kind === 1 ? 4 : 0.5), wall: b.top });
     });
+    return this.roofs.slice(prima);                        // i tetti appena aggiunti (per le zolle a richiesta)
   },
 
   /**
