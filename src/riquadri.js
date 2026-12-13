@@ -667,6 +667,8 @@ const Tiles = {
         if (!World.inZolle(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S)) continue;
         const t = { i, j, e0: e0 + i * S, n0: n0 + j * S, e1: e0 + (i + 1) * S, n1: n0 + (j + 1) * S, built: false, mesh: null, buildings: [], roads: [], nodes: [], rails: [] };
         t.zolla = DATA.zolla(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S);   // fase 4, blocco 8: da quale zolla (e file di dati) viene
+        // streaming: ingombro per sapere se è inquadrato; finché non è costruito, altezze larghe quanto tutta la mappa
+        t.box = new THREE.Box3(new THREE.Vector3(t.e0, -120, -t.n1), new THREE.Vector3(t.e1, 160, -t.n0));
         const overlaps = (a, b, c, d) => t.e0 < b && t.e1 > a && t.n0 < d && t.n1 > c;
         let urban = 0, river = false;
         for (let k = 0; k < 64; k++) {
@@ -740,7 +742,7 @@ const Tiles = {
    */
   placeBuildings(edifici = DATA.city()) {
     this.roofs ??= [];
-    const prima = this.roofs.length;
+    const prima = this.roofs.length, daRifare = new Set();
     edifici.forEach((b) => {
       const t = this.at(...b.c);
       if (!t) return;
@@ -755,8 +757,13 @@ const Tiles = {
       b.seed = hash2(b.index, 1231);
       if (b.kind === 13 || Villette.shouldPrepare?.(b)) Villette.prepare(b);
       t.buildings.push(b);
+      if (t.mesh) daRifare.add(t);                          // zolla a richiesta a cavallo di un riquadro già costruito
       this.roofs.push({ pts: outer, top: b.top + (b.kind === 1 ? 4 : 0.5), wall: b.top });
     });
+    for (const t of daRifare) {
+      t.buildings.sort((a, b) => a.index - b.index);        // stesso ordine di quando sono tutti all'avvio
+      if (!this.scarica(t)) console.warn('[Riquadri] edifici arrivati in un riquadro che non si può rifare', t.i, t.j);
+    }
     return this.roofs.slice(prima);                        // i tetti appena aggiunti (per le zolle a richiesta)
   },
 
@@ -1043,8 +1050,11 @@ const Tiles = {
   build(t, areas) {
     if (t.built) return null;
     if (!Dati.pronta(t.zolla)) { Dati.chiediZolla(t.zolla); return null; }   // fase 4, blocco 8: aspetta i dati della sua zolla
+    // Un riquadro rifatto dopo lo scarico: celle e istanze ci sono già, si ridisegna solo la sua mesh.
+    Celle.ripetizione = Istanze.ripetizione = !!t.rifacimento;
     const spots = this._begin(t, areas);
     this._finish(t);
+    Celle.ripetizione = Istanze.ripetizione = false;
     return spots;
   },
 
@@ -1067,6 +1077,11 @@ const Tiles = {
   _finish(t) {
     this._runLater(t);
     const tb = t.tb, pre = t.pre ?? {};
+    // Streaming: gli strati preparati si consumano qui, quindi questi riquadri (centro storico e luoghi) non si rifanno
+    // dai dati e non si scaricano mai.
+    t.fisso = t.fine || !!t.seguaci?.length || Object.values(pre).some((s) => s.n > 0);
+    const prima = !t.rifacimento;
+    this._corrente = t;                                    // per _meshY
     const s0 = tb.n;
     this._roads(t, tb, t.roads, t.nodes, false);
     if (pre.vie) tb.append(pre.vie);
@@ -1079,7 +1094,7 @@ const Tiles = {
     const s1d = tb.n;                                  // da qui: i dettagli solo da vicino preparati con builderAt
     if (pre.dettagli) tb.append(pre.dettagli);
     const s2 = tb.n;
-    this._trees(t, tb, null);
+    if (prima) this._trees(t, tb, null);                  // solo istanze: restano anche a riquadro scaricato
     if (pre.alberi) tb.append(pre.alberi);
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
@@ -1095,7 +1110,7 @@ const Tiles = {
     t.farTb = ft;
     for (const b of t.buildings) this._building(tb, b, true);
     const s6 = tb.n;
-    this._trees(t, null, tb);
+    if (prima) this._trees(t, null, tb);
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
@@ -1113,7 +1128,7 @@ const Tiles = {
       this._rails(t, tb);
     }
     const s10 = tb.n;
-    Object.assign(this.stats, {
+    if (prima) Object.assign(this.stats, {                // triangoli per strato: ogni riquadro conta una volta sola
       vie: this.stats.vie + s1 - s0, edifici: this.stats.edifici + s2 - s1 + s4 - s3, alberi: this.stats.alberi + s3 - s2,
       binari: this.stats.binari + s5 - s4, lontano: this.stats.lontano + s9 - s5, molto: (this.stats.molto ?? 0) + s10 - s9,
     });
@@ -1132,11 +1147,29 @@ const Tiles = {
     mesh.receiveShadow = true;
     mesh.matrixAutoUpdate = false;
     t.mesh = mesh;
+    t.box.copy(geo.boundingBox);
     t.far = null;
     this._setLod(t, false);
     t.tb = t.pre = t.farCells = t.farTb = null;
     this.group.add(mesh);
     Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
+    this._corrente = null;
+  },
+
+  /**
+   * Streaming: toglie il riquadro dalla scena e libera la sua geometria (anche sulla scheda); `build` lo rifà identico dai
+   * dati. Le istanze (alberi, muretti) restano e si spengono da sé; le celle da 60 m restano. Falso se il riquadro non c'è o
+   * è fisso (vedi `_finish`).
+   */
+  scarica(t) {
+    if (!t.mesh || t.fisso) return false;
+    this.group.remove(t.mesh);
+    t.mesh.geometry.dispose();
+    t.mesh = t.lod = t.ranges = t.far = null;
+    t.built = false;
+    t.walls = null;                                      // l'elenco dei muretti (lo legge difetti.mjs) si rifà con la mesh
+    t.rifacimento = true;
+    return true;
   },
 
   /**
@@ -1325,7 +1358,7 @@ const Tiles = {
     if (cells) cells[m * m] = tb.n;
     if (!coarse) {
       t._vy = vY;                                       // quote dei vertici: i muretti delle vie le leggono (blocco M1)
-      this.stats.terreno += 2 * m * m;
+      if (!t.rifacimento) this.stats.terreno += 2 * m * m;
       let sum = 0;
       for (const y of vY) sum += y;
       t.y = sum / vY.length;                            // quota media: serve alla scelta del livello
@@ -1340,7 +1373,7 @@ const Tiles = {
     if (!side.n) for (let i = 0; i < m; i++) wall(m * stride + i, m * stride + i + 1, [0, 0, -1]);
     if (!side.w) for (let j = 0; j < m; j++) wall(j * stride, (j + 1) * stride, [-1, 0, 0]);
     if (!side.e) for (let j = 0; j < m; j++) wall(j * stride + m, (j + 1) * stride + m, [1, 0, 0]);
-    if (!coarse) this.stats.fianchi += tb.n - n0;
+    if (!coarse && !t.rifacimento) this.stats.fianchi += tb.n - n0;
     return { caveSpots, dwellSpots };
   },
 
@@ -1546,8 +1579,16 @@ const Tiles = {
 
   /** Quota della maglia vicina nel punto (e, n), dai vertici del riquadro costruito; altrimenti quella del terreno. */
   _meshY(e, n) {
-    const t = this.at(e, n), L = t?._vy && MeshFit.locate(t, e, n, this._ml ??= { k: [0, 0, 0], l: [0, 0, 0] });
-    return L ? L.l[0] * t._vy[L.k[0]] + L.l[1] * t._vy[L.k[1]] + L.l[2] * t._vy[L.k[2]] : Terrain.heightAt(e, n);
+    const t = this.at(e, n), c = this._corrente;
+    let vy = t?._vy;
+    // La maglia di un vicino c'è solo se era già costruito: a riquadro rifatto si usano gli stessi vicini della prima volta,
+    // così i muretti (e tutta la geometria) tornano identici.
+    if (vy && c && t !== c) {
+      if (!c.rifacimento) (c.vicini ??= new Set()).add(t);
+      else if (!c.vicini?.has(t)) vy = null;
+    }
+    const L = vy && MeshFit.locate(t, e, n, this._ml ??= { k: [0, 0, 0], l: [0, 0, 0] });
+    return L ? L.l[0] * vy[L.k[0]] + L.l[1] * vy[L.k[1]] + L.l[2] * vy[L.k[2]] : Terrain.heightAt(e, n);
   },
 
   /**

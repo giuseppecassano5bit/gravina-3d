@@ -30,6 +30,8 @@ const Celle = {
   /** Fase 4, blocco 4: celle chiuse non ancora mandate alla scheda video (vedi `invia`). */
   daInviare: [],
   inviate: [],
+  /** Streaming: vero mentre si rifà un riquadro scaricato (le sue celle restano, ciò che le riguarda si butta). */
+  ripetizione: false,
   group: new THREE.Group(),
 
   init({ light = false } = {}) {
@@ -55,7 +57,10 @@ const Celle = {
     const i = Math.floor(e / this.C), j = Math.floor(n / this.C), k = `${i},${j}`;
     let c = this.mappa.get(k);
     if (!c) this.mappa.set(k, (c = { i, j, piene: null, minori: null, mesh: null, livello: -1 }));
-    if (c.mesh) console.warn('[Celle] strato aggiunto a una cella già chiusa', k, parte);
+    if (c.mesh) {
+      if (!this.ripetizione) console.warn('[Celle] strato aggiunto a una cella già chiusa', k, parte);
+      else { const s = this._scarto ??= new TileBuilder(512); s.n = 0; return s; }   // riquadro rifatto: la cella c'è già
+    }
     return (c[parte] ??= new TileBuilder(512));
   },
 

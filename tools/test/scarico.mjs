@@ -2,7 +2,9 @@
  * Zolle in streaming: memoria e geometrie sulla scheda lungo il giro centro → Bosco → P.I.P. → centro, ripetuto.
  * Gira anche su una copia senza scarico (GRAVINA_ROOT=…), per il confronto prima/dopo.
  *
- * Uso: node scarico.mjs [etichetta] [--solo pc|telefono] [--giri N] → tabella in console e shots/scarico-<etichetta>.json
+ * Prima del giro, sul codice con lo scarico: ricostruzione identica di tutti i riquadri liberi.
+ *
+ * Uso: node scarico.mjs [etichetta] [--solo pc|telefono] [--giri N] [--solo-giro] → tabella in console e shots/scarico-<etichetta>.json
  *
  * A ogni tappa: riquadri montati, geometrie e texture di renderer.info.memory, MB di geometrie di riquadri e celle (quello
  * che sta, o starà, sulla scheda) e memoria JavaScript dopo la pulizia. Dal secondo giro in poi i numeri di ogni tappa
@@ -47,6 +49,44 @@ const conta = () => {
   return { riquadri: R.length, geometrie: m.geometries, texture: m.textures, riquadriMb: +riquadriMb.toFixed(1), celleMb: +celleMb.toFixed(1), gpuMb: +(riquadriMb + celleMb).toFixed(1) };
 };
 
+/**
+ * Ricostruzione identica: con `&copie`, tutti i riquadri liberi scaricati e rifatti devono avere gli stessi byte, e niente
+ * deve raddoppiare (istanze, celle, strati).
+ */
+async function identita() {
+  const prima = process.env.GRAVINA_PARAMETRI;
+  process.env.GRAVINA_PARAMETRI = `${prima ?? ''}&copie`;
+  const { browser, page, logs } = await open();
+  if (prima === undefined) delete process.env.GRAVINA_PARAMETRI; else process.env.GRAVINA_PARAMETRI = prima;
+  await page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 300000 });
+  const r = await page.evaluate(() => {
+    const g = window.gravina, T = g.Tiles;
+    if (!T.scarica) return null;
+    const fnv = (u8, h) => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 16777619); } return h >>> 0; };
+    const impronta = (t) => {
+      let h = 0x811c9dc5;
+      for (const n of Object.keys(t.mesh.geometry.attributes).sort()) { const a = t.mesh.geometry.attributes[n].array; h = fnv(new Uint8Array(a.buffer, a.byteOffset, a.byteLength), h); }
+      return `${h}|${JSON.stringify(t.ranges)}|${JSON.stringify(t.lod)}`;
+    };
+    const stato = () => ({
+      istanze: g.Istanze.insiemi.map((I) => `${I.nome}:${I.gruppi.length}:${I.parti.map((p) => p.s.n).join('+')}`).join(' '),
+      celle: g.Celle.lista.length, strati: JSON.stringify(T.stats),
+    });
+    const liberi = T.list.filter((t) => !t.fisso);
+    const a = liberi.map(impronta), s0 = stato();
+    let scaricati = 0;
+    for (const t of T.list) if (T.scarica(t)) scaricati++;
+    const rimasti = T.list.filter((t) => t.mesh).length;
+    g.buildAll();
+    const b = liberi.map(impronta), s1 = stato();
+    const diversi = liberi.map((t, k) => (a[k] === b[k] ? null : `${t.i},${t.j} [${a[k]} → ${b[k]}]`)).filter(Boolean);
+    return { riquadri: T.list.length, fissi: T.list.length - liberi.length, scaricati, rimasti, diversi, stato0: s0, stato1: s1 };
+  });
+  const ok = report(logs);
+  await browser.close();
+  return r && { ...r, ok: ok && !r.diversi.length && JSON.stringify(r.stato0) === JSON.stringify(r.stato1) };
+}
+
 async function misura(profile) {
   const { browser, page, logs } = await open(profile === 'telefono' ? { mobile: true, dpr: 3, gpu: true } : { dpr: 2, gpu: true });
   const cdp = await page.context().newCDPSession(page);
@@ -70,6 +110,14 @@ async function misura(profile) {
 }
 
 const out = { label, date: new Date().toISOString(), profiles: [] };
+if (!args.includes('--solo-giro')) {
+  const r = await identita();
+  if (r) {
+    out.identita = r;
+    console.log(`\n[ricostruzione] ${r.riquadri} riquadri, ${r.fissi} fissi, ${r.scaricati} scaricati e rifatti · diversi: ${r.diversi.length ? r.diversi.join(' ') : 'nessuno'}`);
+    console.log(`  istanze, celle e conteggi ${JSON.stringify(r.stato0) === JSON.stringify(r.stato1) ? 'invariati' : `CAMBIATI: ${JSON.stringify(r.stato0)} → ${JSON.stringify(r.stato1)}`}`);
+  }
+}
 for (const p of ['pc', 'telefono']) if (!solo || solo === p) out.profiles.push(await misura(p));
 for (const p of out.profiles) {
   console.log(`\n[${p.profile}] giro  tappa              riquadri  geometrie  texture  riquadri MB  celle MB  GPU MB  JS MB`);
@@ -78,4 +126,4 @@ for (const p of out.profiles) {
   }
 }
 fs.writeFileSync(path.join(SHOTS, `scarico-${label}.json`), JSON.stringify(out, null, 2));
-process.exit(out.profiles.every((p) => p.ok) ? 0 : 1);
+process.exit(out.profiles.every((p) => p.ok) && (out.identita?.ok ?? true) ? 0 : 1);

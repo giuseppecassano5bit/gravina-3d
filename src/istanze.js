@@ -105,6 +105,7 @@ class Insieme {
 
   /** Chiude il gruppo: le istanze vanno nelle sorgenti (prima le lontane), con la sfera che le contiene tutte. */
   chiudi(g) {
+    if (Istanze.ripetizione) return null;             // riquadro rifatto dopo lo scarico: le sue istanze ci sono già
     const centri = [];
     g.parti = this.parti.map((P, p) => {
       const L = g.attesa[p], a = P.s.n;
@@ -226,6 +227,8 @@ const Istanze = {
   _frustum: new THREE.Frustum(),
   _pv: new THREE.Matrix4(),
   _tutte: false,
+  /** Streaming: vero mentre si rifà un riquadro scaricato. */
+  ripetizione: false,
 
   init({ light = false } = {}) {
     this.light = light;
