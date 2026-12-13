@@ -740,7 +740,7 @@ const Tiles = {
    */
   placeBuildings() {
     this.roofs = [];
-    DATA.city().forEach((b, index) => {
+    DATA.city().forEach((b) => {
       const t = this.at(...b.c);
       if (!t) return;
       const outer = b.rings[0];
@@ -751,8 +751,7 @@ const Tiles = {
       // blocco N3: le chiese con la facciata rifatta dalle foto hanno i muri alti come nella foto, sopra la strada
       b.facade = b.kind === 1 ? FACCIATE.of(outer, b.name) : null;
       if (b.facade) b.top = b.facade.top = FACCIATE.street(b.facade) + b.facade.alto;
-      b.seed = hash2(index, 1231);
-      b.index = index;
+      b.seed = hash2(b.index, 1231);
       if (b.kind === 13 || Villette.shouldPrepare?.(b)) Villette.prepare(b);
       t.buildings.push(b);
       this.roofs.push({ pts: outer, top: b.top + (b.kind === 1 ? 4 : 0.5), wall: b.top });

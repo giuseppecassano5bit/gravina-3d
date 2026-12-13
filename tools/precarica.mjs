@@ -22,7 +22,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT_PREDEFINITA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INIZIO = '<!-- @@PRECARICA-INIZIO@@ generato da tools/precarica.mjs: non modificare a mano -->';
 const FINE = '<!-- @@PRECARICA-FINE@@ -->';
-const URL_DATI = /'(dati\/[\w-]+\.json)(?:\?v=[0-9a-f]*)?'/g;
+const URL_DATI = /'(dati\/(?:zolle\/)?[\w-]+\.json)(?:\?v=[0-9a-f]*)?'/g;
+const ELENCO_ZOLLE = /fileZolle: \[[^\]]*\]/;
 // Blocco E: i modelli dei landmark (src/landmark.js, REGISTRO) portano anche loro `?v=`; non si precaricano (arrivano dopo).
 const URL_MODELLI = /'(modelli\/[\w-]+\.glb)(?:\?v=[0-9a-f]*)?'/g;
 
@@ -50,7 +51,11 @@ export function stato(root = ROOT_PREDEFINITA) {
   const nuovoLandmark = vecchioLandmark?.replace(URL_MODELLI, (_, f) => `'${f}?v=${impronta(path.join(root, f))}'`);
   const vecchioDati = fs.readFileSync(datiJs, 'utf8'), vecchioHtml = fs.readFileSync(html, 'utf8');
   const dati = [];
-  const nuovoDati = vecchioDati.replace(URL_DATI, (_, f) => { const v = impronta(path.join(root, f)); dati.push(`${f}?v=${v}`); return `'${f}?v=${v}'`; });
+  // i file di zolla da caricare all'avvio li dice dati/geo.json (tools/zolle.py)
+  const { meta } = JSON.parse(fs.readFileSync(path.join(root, 'dati/geo.json'), 'utf8'));
+  const zolle = (meta.elenco_zolle ?? []).filter((z) => z.avvio).map((z) => `'dati/${z.dati}'`);
+  if (!ELENCO_ZOLLE.test(vecchioDati)) throw new Error('src/dati.js: manca l\'elenco fileZolle');
+  const nuovoDati = vecchioDati.replace(ELENCO_ZOLLE, `fileZolle: [${zolle.join(', ')}]`).replace(URL_DATI, (_, f) => { const v = impronta(path.join(root, f)); dati.push(`${f}?v=${v}`); return `'${f}?v=${v}'`; });
   if (!dati.length) throw new Error('src/dati.js: nessun URL dei dati trovato');
   const blocco = [INIZIO,
     ...dati.map((u) => `<link rel="preload" href="./${u}" as="fetch" crossorigin>`),
