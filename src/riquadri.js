@@ -41,6 +41,13 @@ const PAVING = [SURF.PAVE, SURF.PAVE, SURF.ASPH, SURF.COBBLE, SURF.EARTH, SURF.R
 const ROUGH = { [SURF.PAVE]: 1, [SURF.ASPH]: 0, [SURF.COBBLE]: 1, [SURF.EARTH]: 0.7, [SURF.ROMBI]: 1 };
 
 /**
+ * Passaggi a livello con le sbarre: solo quelli confermati. FAL su Via Madonna della Stella (nodo OSM 2718044504): passaggio a raso con
+ * sbarre, conferma del committente del 13/12/2026. Gli altri nodi `level_crossing` di OSM (RFI sulla provinciale, −110, 1531; FAL a Botromagno,
+ * −339, 240) restano senza sbarre: non verificato.
+ */
+const BARRIERE = [[-854, 975]];
+
+/**
  * Materiale della città: colori per faccia, come il resto del diorama, più i motivi disegnati
  * dallo shader a costo zero in triangoli. aInfo = [tipo, a, b, c]:
  *  - vie (1 urbana, 2 di campagna, 3 sterrato): a = distanza dal centro con segno, b = mezza
@@ -895,6 +902,7 @@ const Tiles = {
       for (let i = 0; i + 1 < out.length; i++) this.at((out[i][0] + out[i + 1][0]) / 2, (out[i][1] + out[i + 1][1]) / 2)?.rails.push({ line, i });
     }
     this._railCrossings();
+    this._passaggi();
     // branch quote-dtm: maglia fitta anche dove i binari stanno in un taglio o a mezza costa, altrimenti quella larga li copre
     for (const L of this.railLines) {
       if (L.bridge) continue;
@@ -967,6 +975,71 @@ const Tiles = {
             if (x) fn({ L, i, u: x[0], at: [lerp(p[0], q[0], x[0]), lerp(p[1], q[1], x[0])], edge, j, y: lerp(S[j * 3 + 1], S[j * 3 + 4], x[1]) });
           }
         }
+      }
+    }
+  },
+
+  /**
+   * Passaggi a livello (perimetro-nord): dove una via carrabile incrocia i binari alla stessa quota, il ferro si porta a filo della
+   * strada (rampa del 2,5%, il terreno lo segue) e sulla carreggiata c'è la pedana con le due rotaie. Le sbarre solo dove sono
+   * confermate (BARRIERE), alzate: di treni non ne passano.
+   */
+  _passaggi() {
+    const lift = CONFIG.city.roadLift;
+    this.passaggi = [];
+    this._incroci([...this.net.edges, ...this.net.deco].filter((e) => !e.walk && !e.under && !e.turn), (L) => !L.bridge, ({ L, i, at, edge, j, y }) => {
+      if (this.inZ0(...at) || L.trincea.has(i) || this.passaggi.some((p) => p.L === L && Math.hypot(p.at[0] - at[0], p.at[1] - at[1]) < 4)) return;
+      const S = edge.samples, a = Math.max(0, j - 2), b = Math.min(edge.count, j + 3), [p, q] = [L.pts[i], L.pts[i + 1]];
+      const de = S[b * 3] - S[a * 3], dn = -(S[b * 3 + 2] - S[a * 3 + 2]), l = Math.hypot(de, dn), lr = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const via = [de / l, dn / l], ferro = [(q[0] - p[0]) / lr, (q[1] - p[1]) / lr], sen = Math.abs(via[0] * ferro[1] - via[1] * ferro[0]);
+      if (sen < 0.35) return;                                // quasi paralleli: la via accosta i binari, non li attraversa
+      const P = { L, at, via, ferro, y, pend: (S[b * 3 + 1] - S[a * 3 + 1]) / l, half: edge.width / 2, lungo: edge.width / 2 / sen };
+      P.quota = (e, n) => y + P.pend * clamp((e - at[0]) * via[0] + (n - at[1]) * via[1], -8, 8);
+      P.barriere = BARRIERE.some((c) => Math.hypot(c[0] - at[0], c[1] - at[1]) < 15);
+      L.pts.forEach(([e, n], k) => {
+        const d = Math.hypot(e - at[0], n - at[1]);
+        if (d > 120 || L.trincea.has(k)) return;
+        const filo = P.quota(e, n) + lift - 0.18, gioco = 0.025 * Math.max(0, d - P.lungo - 2);      // massicciata appena sotto l'asfalto
+        L.ys[k] = clamp(L.ys[k], filo - gioco, filo + gioco);
+      });
+      this.passaggi.push(P);
+      const t = this.at(...at);
+      if (t) (t.passaggi ??= []).push(P);
+    });
+  },
+
+  /** Pedana, rotaie e (dove ci sono) sbarre e croci di Sant'Andrea dei passaggi a livello del riquadro. */
+  _passaggio(tb, { L, at, via, ferro, quota, half, barriere }) {
+    const pal = this._plpal ??= { pedana: new THREE.Color('#5d5450'), rotaia: new THREE.Color('#a39c94'), palo: new THREE.Color('#8f9296'), rosso: new THREE.Color('#c0352c'), bianco: new THREE.Color('#efebe2'), nero: new THREE.Color('#2a2a2c') };
+    const lift = CONFIG.city.roadLift, nv = [-via[1], via[0]], nf = [-ferro[1], ferro[0]];
+    const k = ferro[0] * nv[0] + ferro[1] * nv[1], m = nf[0] * nv[0] + nf[1] * nv[1];
+    // fascia parallela ai binari fra v0 e v1 (metri di lato), tagliata sui bordi della carreggiata
+    const fascia = (v0, v1, alto, c) => {
+      const p = (v, s) => { const q = (s * half - v * m) / k, e = at[0] + nf[0] * v + ferro[0] * q, n = at[1] + nf[1] * v + ferro[1] * q; return [e, quota(e, n) + lift + alto, -n]; };
+      tb.quad(p(v0, -1), p(v1, -1), p(v1, 1), p(v0, 1), c, null, [0, 1, 0]);
+    };
+    fascia(-1.6, 1.6, 0.035, pal.pedana);
+    const g = L.gauge ? 0.72 : 0.48;
+    for (const s of [-1, 1]) fascia(s * g - 0.05, s * g + 0.05, 0.05, pal.rotaia);
+    if (!barriere) return;
+    for (const s of [-1, 1]) {                               // una per senso di marcia, a destra di chi arriva
+      const d = (3.4 + half * Math.abs(m)) / Math.abs(k), lato = half + 0.9;
+      const base = (dd, ll) => [at[0] - via[0] * s * dd + nv[0] * -s * ll, at[1] - via[1] * s * dd + nv[1] * -s * ll];
+      const [e, n] = base(d, lato), y = Terrain.heightAt(e, n);
+      tb.box(e, n, y - 0.3, 0.45, 1.5, 0.45, via, pal.palo);                              // cassa del motore
+      for (let q = 0; q < 6; q++) tb.box(e, n, y + 1.2 + q * 0.9, 0.12, 0.9, 0.16, via, q % 2 ? pal.bianco : pal.rosso);   // asta alzata
+      const [ec, nc] = base(d + 1.6, lato + 0.3), yc = Terrain.heightAt(ec, nc);
+      tb.box(ec, nc, yc - 0.3, 0.1, 3.1, 0.1, via, pal.palo);
+      const W = (x, h, f) => [ec - via[0] * s * f + nv[0] * x, yc + h, -(nc - via[1] * s * f + nv[1] * x)], o = [-via[0] * s, 0, via[1] * s];
+      for (const z of [-1, 1]) {                             // croce di Sant'Andrea, verso chi arriva e sul retro
+        const asta = [[-0.62 * z, 2.05], [-0.5 * z, 1.95], [0.62 * z, 2.75], [0.5 * z, 2.85]];
+        tb.quad(...asta.map(([x, h]) => W(x, h, 0.08)), pal.bianco, null, o);
+        tb.quad(...asta.map(([x, h]) => W(x, h, 0.07)), pal.rosso, null, o.map((v) => -v));
+      }
+      for (const x of [-0.28, 0.28]) {                       // luci (spente)
+        const c = [W(x - 0.14, 1.4, 0.09), W(x + 0.14, 1.4, 0.09), W(x + 0.14, 1.68, 0.09), W(x - 0.14, 1.68, 0.09)];
+        tb.quad(...c, pal.nero, null, o);
+        tb.quad(...c, pal.nero, null, o.map((v) => -v));
       }
     }
   },
@@ -1134,6 +1207,7 @@ const Tiles = {
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
     this._rails(t, tb);
+    for (const p of t.passaggi ?? []) this._passaggio(tb, p);
     const s5 = tb.n;                                   // da qui: solo da lontano
     // Fase 4, blocco 8: il terreno lontano si prepara prima (le vie lontane ci si appoggiano, t.farCells) ma va in fondo alla
     // parte lontana, così il livello «molto lontano» lo condivide con le vie lontane:
