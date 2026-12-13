@@ -35,6 +35,7 @@ import { Plane } from './util.js';
  * Refactor v2 (passi 3 e 4): i dati generati e i fronti rilevati non stanno più qui ma in dati/*.json, caricati con fetch() all'avvio
  * (Dati.carica, in main) e copiati nelle costanti di sempre, così il resto del codice non cambia.
  *   dati/geo.json          GEO                       tools/genera_dati.py
+ *   dati/quote.json        GEO.dem                   tools/genera_dati.py (griglia delle quote, branch quote-dtm)
  *   dati/ctr.json          CTR_ALTEZZE, CTR_UNITA    tools/ctr_puglia.py (Regione Puglia, CTR 1:5000)
  *   dati/earth-tetti.json  EARTH_TETTI               tools/earth_tetti.py (viste zenitali di Google Earth 3D)
  *   dati/ctr-zone.json     CTR_ZONE                  a mano (zone della staffetta Earth), letto anche da ctr_puglia.py
@@ -45,7 +46,7 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=a569d78205', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  file: { geo: 'dati/geo.json?v=5980b31dea', quote: 'dati/quote.json?v=ed4770c13b', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {
@@ -58,7 +59,7 @@ const Dati = {
   /** Aspetta i dati e li mette nelle costanti di sempre. */
   async carica() {
     const d = await this.richiedi();
-    Object.assign(GEO, d.geo);
+    Object.assign(GEO, d.geo, { dem: d.quote.dem });
     decodificaGEO();
     CTR_ALTEZZE.push(...d.ctr.altezze);
     CTR_UNITA.push(...d.ctr.unita);

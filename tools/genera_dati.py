@@ -214,6 +214,7 @@ WEST_RIM = [(-240, -420), (-205, -300), (-182, -160), (-168, 20), (-156, 113), (
 
 CACHE = Path(__file__).with_name('.cache')
 ROOT = Path(__file__).resolve().parent.parent
+QUOTE_JSON = ROOT / 'dati' / 'quote.json'   # branch quote-dtm: la griglia delle quote in un file suo (Dati.carica la mette in GEO.dem)
 GEO_JSON = ROOT / 'dati' / 'geo.json'   # refactor v2 (passo 3): i dati non stanno più dentro index.html
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -4131,7 +4132,6 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'deco': varint(D),
         'buildings': varint(B),
         'city': varint(C),
-        'dem': {'passo': DEM_STEP, 'nx': g.shape[1], 'ny': g.shape[0], 'q': 0.25, 'dati': varint(dem)},
         'cover': {'passo': COVER_STEP, 'nx': extra['cover'].shape[1], 'ny': extra['cover'].shape[0], 'dati': varint(runs)},
         'arches': [[nid(a['name']), a['width'], flat(a['poly'].exterior.coords[:-1])] for a in arches],
         'river': flat(feats['river'].coords),
@@ -4168,12 +4168,19 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
             keys.append(f'  {dump(k)}: [\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]')
         else:
             keys.append(f'  {dump(k)}: {dump(v)}')
-    return '{\n' + ',\n'.join(keys) + '\n}\n'
+    quote = {
+        '_nota': 'Generato da tools/genera_dati.py: non modificare a mano. Quote del terreno fuori dal centro storico, rispetto a meta.quota0 di geo.json: '
+                 'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). Dati.carica lo mette in GEO.dem.',
+        'dem': {'passo': DEM_STEP, 'nx': g.shape[1], 'ny': g.shape[0], 'q': 0.25, 'dati': varint(dem)},
+    }
+    return '{\n' + ',\n'.join(keys) + '\n}\n', '{\n' + ',\n'.join(f'  {dump(k)}: {dump(v)}' for k, v in quote.items()) + '\n}\n'
 
 
-def write_geo(text: str):
-    """Scrive dati/geo.json, che index.html carica con fetch() all'avvio (refactor v2, passo 3)."""
-    json.loads(text)                            # deve essere JSON valido: altrimenti non si scrive niente
+def write_geo(text: str, quote: str):
+    """Scrive dati/geo.json e dati/quote.json, che index.html carica con fetch() all'avvio (refactor v2, passo 3)."""
+    json.loads(text), json.loads(quote)         # devono essere JSON validi: altrimenti non si scrive niente
+    QUOTE_JSON.write_text(quote, encoding='utf-8')
+    print(f'  {QUOTE_JSON.relative_to(ROOT)} aggiornato ({len(quote.encode()) / 1024:.0f} KB di dati)')
     GEO_JSON.parent.mkdir(exist_ok=True)
     GEO_JSON.write_text(text, encoding='utf-8')
     print(f'  {GEO_JSON.relative_to(ROOT)} aggiornato ({len(text.encode()) / 1024:.0f} KB di dati)')
@@ -4297,7 +4304,7 @@ def main():
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }
     print('5. Scrittura')
-    write_geo(encode(edges, deco, pos, old, city, arches, feats, extra))
+    write_geo(*encode(edges, deco, pos, old, city, arches, feats, extra))
     print(f'  fatto in {time.time() - t0:.0f} s')
     if args.anteprima:
         preview(args.anteprima, edges, deco, old, city, arches, feats, extra)
