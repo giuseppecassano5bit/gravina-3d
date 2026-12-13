@@ -26,6 +26,9 @@ const VISTE = [
   { vista: 'centro-asfalto-2', e: 331, n: -255, y: 't+1.8', guarda: [331, -295, 't+0.5'], fov: 60 },
   // caditoie e cordolo da vicino, su Via Trieste prima dell'incrocio con Via Milano
   { vista: 'cordolo', e: 512, n: -195, y: 't+1.3', guarda: [506, -210, 't'], fov: 60 },
+  // pulizia-strade-test: la macchia puntinata a metà carreggiata di Via Trieste (circa e 510, n −200), da vicino e dall'alto
+  { vista: 'macchia', e: 514, n: -190, y: 't+4', guarda: [510, -200, 't'], fov: 50 },
+  { vista: 'macchia-alto', e: 510.5, n: -199.5, y: 't+14', guarda: [510, -200, 't'], fov: 50 },
   // via larga di periferia (Via Alcide De Gasperi verso la provinciale per Matera)
   { vista: 'periferia', e: 300, n: -620, y: 't+1.6', guarda: [233, -735, 't+0.5'], fov: 60 },
   // vista alta come dal V-22 sulla città moderna: la lettura da lontano non deve sporcarsi

@@ -93,10 +93,25 @@ async function measure(profile) {
       await page.waitForFunction(() => !document.getElementById('btn-start').disabled, null, { timeout: 120000 });
       await page.click('#btn-start');
     }
+    // pulizia-strade-test: nelle viste di guida (`at`) il mezzo camminava in tempo reale durante la misura e il massimo dipendeva
+    // da quali fotogrammi capitavano lungo la strada («meninni» 110 197 o 117 511 sullo stesso codice). Ora mezzo e camera si
+    // muovono solo dentro `advance` (passi fissi): lo stesso tratto di strada a tappe uguali a ogni esecuzione.
+    await page.evaluate((fermo) => {
+      const g = window.gravina;
+      if (!g.__tappe) {
+        g.__tappe = { fermo: false, sim: false };
+        const T = g.__tappe, adv = g.advance.bind(g);
+        for (const o of [g.driver, g.rig]) { const u = o.update; o.update = function (...a) { if (!T.fermo || T.sim) return u.apply(this, a); }; }
+        g.advance = (...a) => { T.sim = true; try { adv(...a); } finally { T.sim = false; } };
+      }
+      g.__tappe.fermo = fermo;
+    }, !!v?.at);
     await mettiVista(page, v);
     // fps reali (la pagina disegna da sola con la GPU), poi triangoli e draw call del fotogramma più pesante.
     const r = await page.evaluate(async () => {
-      const g = window.gravina, info = g.renderer.info.render, R = g.renderer;
+      const g = window.gravina, info = g.renderer.info.render, R = g.renderer, tappe = g.__tappe.fermo;
+      // a tappe: prima il tratto che si faceva nell'attesa (1,5 s), poi l'assestamento di riquadri e celle a mezzo fermo
+      if (tappe) g.advance(1.5);
       if (!g.driver.boosting) await new Promise((res) => setTimeout(res, 1500));
       // tempo di CPU di ogni renderer.render() (culling, stato, draw call): la GPU non ha un tetto a 60 fps
       const render = R.render, cpu = [];
@@ -104,15 +119,21 @@ async function measure(profile) {
       let frames = 0, worst = 0, last = performance.now();
       const t0 = last;
       let tri = 0, calls = 0;
+      // a tappe: 12 passi da 0,25 s di guida (i 3 s di prima), sei fotogrammi fermi su ciascuno
+      let tappa = 0, fermi = 0;
       await new Promise((res) => {
         const tick = () => {
           const now = performance.now();
           worst = Math.max(worst, now - last); last = now; frames++;
           tri = Math.max(tri, info.triangles); calls = Math.max(calls, info.calls);
-          if (now - t0 < 3000) requestAnimationFrame(tick); else res();
+          if (tappe) {
+            if (++fermi >= 6) { fermi = 0; if (++tappa > 12) return res(); g.advance(0.25); }
+            requestAnimationFrame(tick);
+          } else if (now - t0 < 3000) requestAnimationFrame(tick); else res();
         };
         requestAnimationFrame(tick);
       });
+      g.__tappe.fermo = false;
       R.render = render;
       cpu.sort((a, b) => a - b);
       return { fps: Math.round(frames / ((last - t0) / 1000)), peggiore: Math.round(worst), cpuMs: +cpu[Math.floor(cpu.length / 2)].toFixed(2), triangoli: tri, draw: calls };

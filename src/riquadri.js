@@ -788,10 +788,20 @@ const Tiles = {
     for (const edge of [...network.edges, ...network.deco]) {
       if (edge.bridge) continue;
       const S = edge.samples, stride = Math.max(1, Math.round(2 / edge.step));
+      // pulizia-strade-test: le vie cieche (deco) finivano sull'asse della via vera a cui si innestano, e il loro asfalto
+      // stava a pochi millimetri da quello della carreggiata (macchia puntinata in Via Trieste, e 510 n −200): ora il
+      // nastro comincia e finisce al primo campione fuori dalla carreggiata della via vera (non a piedi) più vicina
+      let i0 = 0, i1 = edge.count;
+      if (network.deco.includes(edge)) {
+        const dentro = (i) => { const c = network.closestSample(S[i * 3], -S[i * 3 + 2]); return !!c && !c.edge.walk && c.d < c.edge.width / 2; };
+        while (i0 < i1 && dentro(i0)) i0++;
+        while (i1 > i0 && dentro(i1)) i1--;
+        if (i1 - i0 < 1) continue;
+      }
       // stessi punti dei nastri del centro storico (World.buildRoads): i due tratti si toccano
       const idx = [];
-      for (let i = 0; i < edge.count; i += stride) idx.push(i);
-      idx.push(edge.count);
+      for (let i = i0; i < i1; i += stride) idx.push(i);
+      idx.push(i1);
       const z0 = (k) => this.inZ0((S[idx[k] * 3] + S[idx[k + 1] * 3]) / 2, -(S[idx[k] * 3 + 2] + S[idx[k + 1] * 3 + 2]) / 2);
       for (let k = 0; k < idx.length - 1;) {
         if (z0(k)) { k++; continue; }
