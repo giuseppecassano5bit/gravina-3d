@@ -1538,11 +1538,14 @@ const Tiles = {
     const out = (X, i) => { const dx = X[0] - S[i * 3], dz = X[2] - S[i * 3 + 2], l = Math.hypot(dx, dz) || 1; return [dx / l, dz / l]; };
     const oa = out(P, a), ob = out(Q, b);
     const ya = this._meshY(P[0] + oa[0] * 0.3, -(P[2] + oa[1] * 0.3)), yb = this._meshY(Q[0] + ob[0] * 0.3, -(Q[2] + ob[1] * 0.3));
-    if (P[1] - ya < 0.65 && Q[1] - yb < 0.65) return;
+    // branch quote-dtm: anche a metà del tratto, dove la scarpata può essere più bassa che ai capi
+    const me = (P[0] + Q[0]) / 2, mz = (P[2] + Q[2]) / 2, ym = this._meshY(me + (oa[0] + ob[0]) * 0.15, -(mz + (oa[1] + ob[1]) * 0.15));
+    const giu = Math.max(0, (Math.min(ya, P[1]) + Math.min(yb, Q[1])) / 2 - ym);
+    if (P[1] - ya < 0.65 && Q[1] - yb < 0.65 && (P[1] + Q[1]) / 2 - ym < 0.65) return;
     const c = this._wallCol ??= new THREE.Color('#c4ad80');
     const nx = (oa[0] + ob[0]) / 2, nz = (oa[1] + ob[1]) / 2;
-    tb.quad([P[0], Math.min(ya, P[1]) - 0.25, P[2]], [Q[0], Math.min(yb, Q[1]) - 0.25, Q[2]], [Q[0], Q[1], Q[2]], [P[0], P[1], P[2]], c, null, [nx, 0, nz]);
-    (t.walls ??= []).push([P[0], -P[2], Q[0], -Q[2], Math.min(ya, yb) - 0.25]);
+    tb.quad([P[0], Math.min(ya, P[1]) - 0.25 - giu, P[2]], [Q[0], Math.min(yb, Q[1]) - 0.25 - giu, Q[2]], [Q[0], Q[1], Q[2]], [P[0], P[1], P[2]], c, null, [nx, 0, nz]);
+    (t.walls ??= []).push([P[0], -P[2], Q[0], -Q[2], Math.min(ya, yb) - 0.25 - giu]);
   },
 
   /** Binari: massicciata larga 3,2 m, traversine e rotaie disegnate dallo shader. */

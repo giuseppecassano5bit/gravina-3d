@@ -79,7 +79,7 @@ const Capotenda = {
         const [x0, y0, z0, edge] = run[k], [x1, y1, z1] = run[k + 1], l = Math.hypot(x1 - x0, z1 - z0) || 1, ux = (x1 - x0) / l, uz = (z1 - z0) / l;
         const tb = this._tb(x0, -z0), V = (x, y, z, s) => [x - uz * s, y + 0.12, z + ux * s];
         c.copy(this.col.wood[Math.floor(along / 0.7) % 3]);
-        if (![edge.a, edge.b].some((N) => N.edges.length > 2 && Math.hypot(N.e - x0, N.n + z0) < 2.6)) tb.quad(V(x0, y0, z0, 1.15), V(x0, y0, z0, -1.15), V(x1, y1, z1, -1.15), V(x1, y1, z1, 1.15), c, null, [0, 1, 0]);
+        if (![edge.a, edge.b].some((N) => N.edges.length > 2 && Math.hypot(N.e - x0, N.n + z0) < 3.2)) tb.quad(V(x0, y0, z0, 1.15), V(x0, y0, z0, -1.15), V(x1, y1, z1, -1.15), V(x1, y1, z1, 1.15), c, null, [0, 1, 0]);
         along += l;
         this.count.passerella += 2;
         if (along - post < 2) continue;
