@@ -1140,7 +1140,20 @@ Blender **da script** (il committente non usa Blender a mano). Il blocco ha fatt
    - Prestazioni (`prestazioni-landmark3-ter` contro `prestazioni-landmark2`): telefono «centro» 349 631 → 348 892 (32 draw
      call, +1), PC «alta» 455 482 → 454 743 (+1); −2 241 nelle viste dove il Purgatorio stava nel riquadro ma fuori
      inquadratura; memoria JS 86 / 88 MB; modelli 72 KB in tutto. Rumore fra esecuzioni uguali: PC «meninni» 110 219 o 117 737
-     (anche sullo stesso codice), «accelerata» 57–60 fps.
+     (anche sullo stesso codice), «accelerata» 57–60 fps. Il rumore delle viste di guida veniva dallo script e si è chiuso
+     nel branch `pulizia-strade-test` (13/12/2026): `prestazioni.mjs` ora le misura a tappe fisse (punto 7 qui sotto).
+7. **Pulizia (13/12/2026, branch `pulizia-strade-test`)**.
+   - **Vie cieche**: le vie di `GEO.deco` (vie cieche reali, fuori dalla rete percorribile) finivano sull'asse della via vera
+     a cui si innestano, e il loro asfalto stava a pochi millimetri da quello della carreggiata: z-fighting, cioè la macchia
+     puntinata a metà di Via Trieste (Vicolo `d112`, e 510 n −200). In `Tiles` (ripartizione dei tratti nei riquadri) il nastro
+     di ogni via cieca ora comincia e finisce al primo campione fuori dalla carreggiata della via vera più vicina (non a piedi):
+     da vicino e da lontano. Il terreno sotto (`_refine`, `MeshFit`) non cambia. Viste «macchia» e «macchia-alto» in
+     `strade.mjs`; centro storico identico al pixel, cambiano solo le teste delle vie cieche («periferia», «incrocio-guida»).
+   - **Misura deterministica**: nelle viste di guida (`at`) di `prestazioni.mjs` il mezzo camminava in tempo reale durante la
+     misura e il massimo dipendeva da quali fotogrammi capitavano lungo la strada. Ora mezzo e camera si muovono solo dentro
+     `advance` (passi fissi): lo stesso tratto (1,5 + 3 s di guida) in 12 tappe da 0,25 s, sei fotogrammi fermi su ciascuna.
+     Tre esecuzioni di fila danno gli stessi triangoli e draw call. I numeri delle viste di guida cambiano rispetto a prima
+     (vedi `docs/DA_FARE.md`): il riferimento nuovo del telefono «centro» è 351 066.
 
 
 **Istanze (fase 4, blocco 7, 12/12/2026, branch `fase4-7-istanze`).** Analisi sui numeri di `fonti.mjs` (`fonti-main-b7`): un

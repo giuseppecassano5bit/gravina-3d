@@ -15,6 +15,20 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
   Copernicus vale fino ad allora.
 
+**Pulizia: vie cieche e misura stabile (13/12/2026, branch `pulizia-strade-test`)**: dettagli in `docs/DESIGN.md` 8c, punto 7.
+- ~~macchia puntinata a metà di Via Trieste (e 510, n −200)~~: era lo z-fighting fra l'asfalto di Via Trieste e la testa del
+  Vicolo `d112`, una via cieca (`GEO.deco`) che finiva sull'asse della via vera. Il nastro delle vie cieche ora si ferma al
+  primo campione fuori dalla carreggiata (`Tiles`, ripartizione dei tratti). Scatti: `node tools/test/strade.mjs`, viste nuove
+  «macchia» e «macchia-alto», foglio `tools/test/shots/strade-prima-dopo.png`; centro storico identico al pixel.
+- ~~rumore di `prestazioni` su «meninni» (110k o 118k)~~: veniva dallo script (il mezzo camminava in tempo reale durante la
+  misura). Le viste di guida ora si misurano a tappe fisse: tre esecuzioni di fila identiche (`prestazioni-pulizia-1/2/3`).
+  Nuovi riferimenti (cambiano solo le viste di guida): telefono «centro» 351 066 (prima 348 892: margine ~9k sul tetto di
+  360k), «villette» 71 535, «salsa» 188 538, «meninni» 50 681; PC «centro» 460 034 (prima 420 336), «meninni» 109 018,
+  «salsa» 135 812. Le altre viste come prima (−4…−28 triangoli, le teste delle vie cieche); 60 fps, memoria JS 87 / 88 MB.
+- Prove: `difetti` come prima (sotto 29, galleggia 12), `rasoio` 0 case, `simula` 0/0/0, `interazioni` 87/87, `pages` verde.
+- Resta: ai lati del Vicolo `d112`, dove passa sotto un edificio (e 485–505), una zona d'ombra puntinata fuori dalla carreggiata
+  (c'era già; si vede nelle viste «macchia»): da guardare a parte. Le arcate del ponte contro una foto frontale restano aperte.
+
 **Landmark 3: Chiesa del Purgatorio in `.glb` (12/12/2026, branch `landmark-3`)**: dettagli in `docs/DESIGN.md` 8c, punto 6.
 Volume, facciata e le tre aperture di Earth in un gruppo suo che segue il riquadro (scatti identici), poi il `.glb` di 1 504
 triangoli contro 2 243 (12 KB): cupola coi costoloni nella mesh, campaniletto con la cella aperta, finestrone centinato, portale
@@ -51,8 +65,8 @@ verde, `simula` 0/0/0 (dettagli sulla strada vuoto). Non fatti, e perché:
   Se un giorno servono, le 6 strisce vere sono già nella cache di Overture (`tools/.cache/infrastructure.json`);
 - **marciapiedi rialzati veri e tombini in rilievo**: 6–14k triangoli in vista contro un margine di ~8k sul telefono, e i
   tombini starebbero sulla carreggiata;
-- in Via Trieste, a metà carreggiata prima dell'incrocio con Via Milano (circa e 510, n −200), una macchia rettangolare
-  puntinata che c'era già su `main` (vista «cordolo» di `strade.mjs`): da capire cos'è (forse due superfici sovrapposte).
+- ~~in Via Trieste, a metà carreggiata prima dell'incrocio con Via Milano (circa e 510, n −200), una macchia rettangolare
+  puntinata~~: chiusa nel branch `pulizia-strade-test` (13/12/2026), era la testa di una via cieca sovrapposta all'asfalto.
 
 **Estetica 2b: campagna e uliveti vicini (12/12/2026, branch `estetica-2-campagna`)**: campi e filari disegnati dallo shader (tipo
 `CAMPO`, 22: appezzamenti arati, a stoppie, a maggese o seminati coi solchi, terra lavorata fra le file degli uliveti), ulivi

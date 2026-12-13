@@ -1,25 +1,23 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
 
-**Landmark 3 (Chiesa del Purgatorio in `.glb`) fatto il 12/12/2026** sul branch `landmark-3`: volume, facciata e aperture di Earth
-in un gruppo che segue il riquadro, poi il `.glb` di 1 504 triangoli contro 2 243 (12 KB); dettagli in `docs/DESIGN.md` 8c punto 6
-e `docs/DA_FARE.md`. La PR verso `main` la unisce il committente da GitHub. Tetto del telefono a 360k ancora **provvisorio**
-finché il committente non riferisce la prova sul telefono vero con `?debug` (telefono «centro» oggi 348 892).
-Ordine approvato: estetica 2a–2c (fatte) → landmark `.glb` (Quattro Fontane, ponte, Cattedrale, Purgatorio fatti; i prossimi da
-scegliere col committente) → nuove facciate → fogli nord (solo con l'ok).
+**Pulizia fatta il 13/12/2026** sul branch `pulizia-strade-test` (due commit più i documenti): la macchia puntinata di Via
+Trieste era la testa di una via cieca (`GEO.deco`, Vicolo `d112`) sovrapposta all'asfalto, e ora il nastro si ferma al bordo
+della carreggiata; `prestazioni.mjs` misura le viste di guida a tappe fisse, e tre esecuzioni di fila danno gli stessi numeri.
+Nuovo riferimento del telefono «centro»: 351 066 (margine ~9k sul tetto provvisorio di 360k). Dettagli in `docs/DESIGN.md` 8c
+punto 7 e in cima a `docs/DA_FARE.md`. Push e PR li fa il committente (o li chiede): la PR verso `main` la unisce da GitHub.
 
 Prima di tutto:
 1. `git fetch origin --prune` e `git switch main && git pull --ff-only`: controlla che l'unione ci sia (`git log --oneline -5`,
-   deve comparire il merge della PR di `landmark-3`). Se manca, fermati e dimmelo.
-2. Elimina il branch, solo se è unito: `git branch -d landmark-3` e, se esiste ancora sul remoto, `git push origin --delete
-   landmark-3` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i file non tracciati
-   (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
+   deve comparire il merge della PR di `pulizia-strade-test`). Se manca, fermati e dimmelo.
+2. Elimina il branch, solo se è unito: `git branch -d pulizia-strade-test` e, se esiste ancora sul remoto, `git push origin
+   --delete pulizia-strade-test` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i file non
+   tracciati (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
 3. GitHub Pages: ultima esecuzione del deploy riuscita (`gh run list --limit 3`) e `cd tools/test && npm run pages` verde.
-4. Chiedimi quale lavoro scegliere fra: altri landmark `.glb` (proponimi 3–4 candidati con triangoli del procedurale e peso
-   stimato), le nuove facciate (programma sospeso qui sotto) o i ritocchi rimasti in `docs/DA_FARE.md`; aspetta l'ok prima di
-   toccare `src/`, `modelli/` o `tools/blender/`.
-   Da guardare quando capita: numero e luci delle arcate del ponte contro una foto frontale (Wikipedia dà solo i due ordini);
-   la macchia rettangolare puntinata a metà di Via Trieste (circa e 510, n −200), su `main` da prima di 2c; il rumore di
-   `prestazioni` (PC «meninni» 110 219 o 117 737 su esecuzioni uguali, «accelerata» 57–60 fps).
+4. Chiedimi quale lavoro scegliere fra: nuove facciate (programma sospeso qui sotto) restando nel margine di ~9k sul telefono,
+   un altro landmark `.glb` (candidati misurati il 13/12: Cola Cola 1 424 triangoli, Castello Svevo 912, Villa Comunale con
+   i Caduti 2 916, Madonna della Stella 246: nessun risparmio vero, solo resa), i fogli nord (solo con l'ok) o i punti
+   aperti: arcate del ponte contro una foto frontale, l'ombra puntinata sotto l'edificio sopra il Vicolo `d112` (e 485–505,
+   n −190…−200). Aspetta l'ok prima di toccare `src/`, `modelli/` o `tools/blender/`.
 
 Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
 nelle prove; fermati per mostrare gli scatti prima di push e PR.
