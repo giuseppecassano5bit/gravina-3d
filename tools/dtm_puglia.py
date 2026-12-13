@@ -205,16 +205,19 @@ def cmd_riepilogo(args):
         out(f'  quote {v.min():.1f}…{v.max():.1f} m (media {v.mean():.1f}); buchi NODATA {f.nodata}')
         e, n = mondo.locale([f.xll, f.x1, f.x1, f.xll], [f.yll, f.yll, f.y1, f.y1])
         out(f'  angoli nel diorama (e, n): {[(round(float(a)), round(float(b))) for a, b in zip(e, n)]}')
-    a = dtm.fogli
-    if len(a) == 2:
-        x0, x1 = max(a[0].xll, a[1].xll), min(a[0].x1, a[1].x1)
-        y0, y1 = max(a[0].yll, a[1].yll), min(a[0].y1, a[1].y1)
-        if x1 > x0 and y1 > y0:
-            gx, gy = np.meshgrid(np.arange(x0 + 4, x1 - 4, 8.0), np.arange(y0 + 4, y1 - 4, 8.0))
-            d = a[0].at(gx, gy) - a[1].at(gx, gy)
-            d = d[~np.isnan(d)]
-            out(f'\nSovrapposizione dei due fogli: {x1 - x0:.0f} × {y1 - y0:.0f} m, {d.size} punti, differenza media {d.mean():+.2f} m, '
-                  f'scarto tipico {d.std():.2f} m, massimo {np.abs(d).max():.2f} m')
+    from itertools import combinations
+    out('\nSovrapposizioni fra i fogli:')
+    for a, b in combinations(dtm.fogli, 2):
+        x0, x1 = max(a.xll, b.xll), min(a.x1, b.x1)
+        y0, y1 = max(a.yll, b.yll), min(a.y1, b.y1)
+        if x1 - x0 < 16 or y1 - y0 < 16:
+            out(f'  {a.nome} e {b.nome}: non si sovrappongono')
+            continue
+        gx, gy = np.meshgrid(np.arange(x0 + 4, x1 - 4, 8.0), np.arange(y0 + 4, y1 - 4, 8.0))
+        d = a.at(gx, gy) - b.at(gx, gy)
+        d = d[~np.isnan(d)]
+        out(f'  {a.nome} e {b.nome}: {x1 - x0:.0f} × {y1 - y0:.0f} m, {d.size} punti, differenza media {d.mean():+.2f} m, '
+            f'scarto tipico {d.std():.2f} m, massimo {np.abs(d).max():.2f} m')
     e0, e1, n0, n1 = mondo.area
     out('\nCopertura dell\'area del diorama (est ' f'{e0}…{e1}, nord {n0}…{n1}):')
     ge, gn = np.meshgrid(np.arange(e0, e1 + 1, 20.0), np.arange(n0, n1 + 1, 20.0))
@@ -222,6 +225,9 @@ def cmd_riepilogo(args):
     ok = ~np.isnan(z)
     out(f'  {ok.mean() * 100:.0f}% dell\'area ha una quota DTM; nord coperto da {gn[ok].min():.0f} a {gn[ok].max():.0f}, '
           f'est da {ge[ok].min():.0f} a {ge[ok].max():.0f}')
+    for z in geo['meta']['elenco_zolle']:
+        e, n = np.meshgrid(np.arange(z['box'][0], z['box'][1] + 1, 10.0), np.arange(z['box'][2], z['box'][3] + 1, 10.0))
+        out(f"  zolla {z['id']:11s} {100 * np.isfinite(dtm_locale(mondo, dtm, e, n)).mean():5.1f}% coperta{' (tracciato compresso: le quote vere sono altrove)' if z['scala'] == 'compressa' else ''}")
     out('\nQuote nei punti noti (m s.l.m.; «y diorama» = quota − quota0):')
     cop = Copernicus(mondo)
     for nome, e, n in punti_noti(geo):
