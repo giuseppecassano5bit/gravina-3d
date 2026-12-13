@@ -11,9 +11,18 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   sotto); poi gli altri da scegliere col committente (originali in Blender, `tools/blender/`, regole in `docs/VINCOLI.md`);
 - **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
   costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
-- **fogli nord** 454131 e 454144 (città moderna a nord, P.I.P.): solo con l'ok del committente; posto pronto in
-  `tools/fogli_puglia.py`, `ELENCO_ZOLLE` e `Dati.chiediZolla` (`docs/DESIGN.md`, 1b e 2b); il raccordo nord del DTM verso
-  Copernicus vale fino ad allora.
+- ~~**fogli nord** 454131 e 454144~~ (branch `quote-dtm`, qui sotto). Roadmap approvata il 13/12/2026: ~~quote-dtm~~ →
+  zolle-streaming → perimetro-nord → bosco-reale.
+
+**Quote vere in tutta la città (13/12/2026, branch `quote-dtm`)**: dettagli in `docs/DESIGN.md` 3c.
+- Fogli nord attivi, griglia a 15 m, quote in `dati/quote.json`, binari e ponti in `dati/opere.json` (`tools/opere.py`).
+- Scatti: `tools/test/quote-viste.mjs`, foglio `tools/test/shots/quote-prima-dopo.png`. Centro storico identico al pixel; nelle viste
+  larghe di controllo (centro-alto, ponte, bosco, vivaio) cambia quasi solo lo sfondo della città.
+- Prove: `difetti` sotto 28, galleggia 7 (prima 29 e 12), `rasoio` 0 case, `simula` 0/0/0, `interazioni` 87/87, `pages` verde;
+  `prestazioni` (`prestazioni-quote-dopo`): telefono «centro» 350 469, PC «centro» 459 723, 60 fps, memoria JS 88 MB.
+- Resta: due bordi di sentiero a 0,7–0,8 m dal terreno (Sentiero degli scavi −164, 634; Pineta Robinson 20, 639); un punto del
+  binario FAL coperto a (−572, −230), circa 0,6 m; ponte della SP243 come rilevato pieno; muri della trincea FAL da
+  confrontare con una foto.
 
 **Pulizia: vie cieche e misura stabile (13/12/2026, branch `pulizia-strade-test`)**: dettagli in `docs/DESIGN.md` 8c, punto 7.
 - ~~macchia puntinata a metà di Via Trieste (e 510, n −200)~~: era lo z-fighting fra l'asfalto di Via Trieste e la testa del

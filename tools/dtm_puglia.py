@@ -2,8 +2,8 @@
 """
 DTM della Regione Puglia (griglia ASCII a 8 m): analisi in sola lettura (fase 4, blocco 5, 11/12/2026).
 
-Fonte: Regione Puglia, SIT Puglia, «Modello Digitale del Terreno - DTM» (voli 2006–2007, edizione 2008), fogli 454132 e
-454143, UTM 33N WGS84 (EPSG:32633 secondo la scheda dei metadati), solo terreno (niente case né alberi). Licenza Italian
+Fonte: Regione Puglia, SIT Puglia, «Modello Digitale del Terreno - DTM» (voli 2006–2007, edizione 2008), fogli 454131,
+454132, 454143 e 454144, UTM 33N WGS84 (EPSG:32633 secondo la scheda dei metadati), solo terreno (niente case né alberi). Licenza Italian
 Open Data License (IODL 2.0): attribuzione nel README. Gli zip si scaricano da sit.puglia.it e NON vanno nel repository
 (stanno nei Download del committente).
 
@@ -14,7 +14,7 @@ Porta le quote nelle coordinate del diorama (origine `GEO.meta.origine`, est/nor
 
 Uso (serve numpy, pyproj, tifffile; per le immagini anche Pillow):
     python3 tools/dtm_puglia.py riepilogo                    # copertura, buchi, sovrapposizione dei fogli, quote nei punti noti
-    python3 tools/dtm_puglia.py riepilogo --zip A.zip B.zip  # altri file (di norma ~/Downloads/454132_asc.zip e 454143_asc.zip)
+    python3 tools/dtm_puglia.py riepilogo --zip A.zip B.zip  # altri file (di norma ~/Downloads/<foglio>_asc.zip, fogli di tools/fogli_puglia.py)
 """
 import argparse
 import io
