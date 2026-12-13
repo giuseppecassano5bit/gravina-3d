@@ -1,6 +1,6 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
 
-**Branch `zolle-streaming` finito il 13/12/2026** (non pubblicato finché non lo dico io): dati per zolla in `dati/zolle/`,
+**Branch `zolle-streaming` approvato il 13/12/2026, PR aperta e non unita** (https://github.com/giuseppecassano5bit/gravina-3d/pull/64): dati per zolla in `dati/zolle/`,
 scarico dei riquadri lontani e ricostruzione identica. Dettagli in `docs/DESIGN.md` 1b e in cima a `docs/DA_FARE.md`.
 
 Roadmap approvata: ~~quote-dtm~~ → ~~zolle-streaming~~ → **perimetro-nord** → bosco-reale. Architettura approvata: `to_local`
@@ -8,11 +8,14 @@ fermo su Gravina, origine per zolla per le aree lontane future. Altamura, Poggio
 implementarli.
 
 Prima di tutto:
-1. `git fetch origin --prune`; controlla se la PR di `zolle-streaming` è unita. Se il branch non è ancora pubblicato o unito,
+1. `git fetch origin --prune`; controlla se la PR di `zolle-streaming` è unita. Se non è ancora unita,
    dimmelo e fermati. Se è unita: `git switch main && git pull --ff-only`, deploy di Pages riuscito,
    `cd tools/test && npm run pages` verde.
-2. Proponimi il piano del branch `perimetro-nord` senza toccare file, tenendo conto della nota «per 2b e 3» in
-   `docs/DESIGN.md` 1b (celle, istanze e riquadri fissi non si scaricano), e aspetta il mio ok.
+2. Proponimi il piano del branch `perimetro-nord` senza toccare file, e aspetta il mio ok. Tieni conto di due punti annotati
+   in cima a `docs/DA_FARE.md` e in `docs/DESIGN.md` 1b:
+   - non si scaricano celle da 60 m, istanze di alberi, muretti e balconi, bosco fitto e riquadri fissi: nel piano di
+     `perimetro-nord` stima quanto peso fisso aggiunge (conta soprattutto per `bosco-reale`, dopo);
+   - «meninni» sul PC è a 82 draw call su 90 (causa probabile, non verificata: invii a vuoto delle celle).
 
 Regole: branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta; fermati per
 mostrare gli scatti prima di push e PR. Non toccare i branch del 9 dicembre né i file non tracciati (`.claude/worktrees/`,
