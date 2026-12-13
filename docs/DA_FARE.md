@@ -14,6 +14,16 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
 - ~~**fogli nord** 454131 e 454144~~ (branch `quote-dtm`, qui sotto). Roadmap approvata il 13/12/2026: ~~quote-dtm~~ →
   zolle-streaming → perimetro-nord → bosco-reale.
 
+**Zolle e streaming (13/12/2026, branch `zolle-streaming`, non pubblicato)**: dettagli in `docs/DESIGN.md` 1b.
+- Dati per zolla in `dati/zolle/`; i riquadri lontani si scaricano dalla memoria della scheda e si rifanno identici.
+- Memoria della scheda (riquadri e celle), nel giro centro → Bosco → P.I.P. → centro: da 190 MB fissi a 153–168 MB sul PC, da
+  188 a 149–166 sul telefono; geometrie ferme dal secondo giro, texture 6. Memoria JS (`prestazioni`): 88 → 82 / 80 MB.
+- Prove: `impronta` identica (salvo `GEO` e `CONFIG`), `scarico` (ricostruzione identica, 0 pixel diversi nelle viste alte,
+  nessun riquadro mancante a 68 m/s), `simula` 0/0/0 con 20 minuti di guida in streaming, `interazioni` 87/87, `pages` verde,
+  `difetti` 28 / 7, `rasoio` 0 case.
+- Resta: il teletrasporto a freddo blocca fino a circa 250 ms sotto la dissolvenza (su un telefono di più: da provare); la
+  prova su un telefono vero.
+
 **Quote vere in tutta la città (13/12/2026, branch `quote-dtm`)**: dettagli in `docs/DESIGN.md` 3c.
 - Fogli nord attivi, griglia a 15 m, quote in `dati/quote.json`, binari e ponti in `dati/opere.json` (`tools/opere.py`).
 - Scatti: `tools/test/quote-viste.mjs`, foglio `tools/test/shots/quote-prima-dopo.png`. Centro storico identico al pixel; nelle viste

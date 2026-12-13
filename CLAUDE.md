@@ -43,7 +43,8 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `src/ui/` | minimappa, mappa della pausa, interfaccia e testi in due lingue (10, 11, `I18N`) |
 | `src/audio/` | radio, suoni del bosco, bruciatore e Osprey, passi, motori (11b–11e) |
 | `dati/geo.json` | `GEO`, **generato** da `tools/genera_dati.py`: non modificarlo a mano. Il diorama è fatto di zolle (città, P.I.P., Bosco e vivaio) in `GEO.meta.zolle`, descritte in `GEO.meta.elenco_zolle` (tipo, scala, file dei dati; fase 4, blocco 8) |
-| `dati/quote.json` | griglie delle quote (30 m ovunque, 15 m su città e P.I.P.), **generate** da `tools/genera_dati.py` (`GEO.dem`, `GEO.fini`) |
+| `dati/quote.json` | griglia delle quote a 30 m, **generata** da `tools/genera_dati.py` (`GEO.dem`) |
+| `dati/zolle/<id>.json` | edifici e griglie a 15 m di ogni zolla (`DATA.city()`, `GEO.fini`), **generati** da `tools/zolle.py` (lo chiama `genera_dati.py`): non modificarli a mano (`docs/DESIGN.md` 1b) |
 | `dati/opere.json` | quote del ferro di ogni tratto di binario, ponti, trincee e testate dei ponti delle vie, **generate** con `tools/opere.py`: criterio ed `ECCEZIONI` stanno lì (`GEO.rails`, `GEO.testate`) |
 | `dati/ctr.json`, `earth-tetti.json` | altezze CTR e colori dei tetti, generati da `tools/ctr_puglia.py` e `tools/earth_tetti.py` |
 | `dati/ctr-zone.json` | zone dove vale l'altezza CTR, curate a mano |
@@ -52,7 +53,7 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote DTM e Copernicus → `dati/geo.json`, `quote.json`, `opere.json`); per le quote servono i fogli `<foglio>_asc.zip` e `_ctr.zip` nei Download |
 | `tools/precarica.mjs` | versioni `?v=` dei dati e precaricamento in `index.html`: da rilanciare dopo ogni cambio di dati o di import (gli strumenti che scrivono `dati/` lo fanno da sé) |
 | `tools/spezza.mjs` | lo script che ha diviso il vecchio monolite (rieseguibile su un monolite rimasto indietro, `--da FILE`) |
-| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi; anche dal V-22 in volo, scatti con `osprey`), `difetti`, `snap` (viste rapide di un luogo o di una facciata, con foglio di contatto), più `vista`, `zenit`, `confronto`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
+| `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera e la guida in streaming), `scarico` (riquadri scaricati e rifatti identici, viste alte, volo veloce, memoria della scheda), `richiesta` (zolla a richiesta), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi; anche dal V-22 in volo, scatti con `osprey`), `difetti`, `snap` (viste rapide di un luogo o di una facciata, con foglio di contatto), più `vista`, `zenit`, `confronto`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |
 | `og-image.jpg`, `sitemap.xml` | anteprima per i social (1200×630) e mappa del sito per Google: file separati, il diorama non li usa |
 | `docs/DESIGN.md` | documento di progetto aggiornato, con le decisioni aperte |
 | `docs/DA_FARE.md` | **resoconto di cosa resta da fare**: leggilo a inizio lavoro |
@@ -84,7 +85,9 @@ mezzi, suoni, schede, luoghi speciali o interfaccia, leggi lì la parte che rigu
 - Budget (ritarato a fine fase 4, 12/12/2026): 500 000 triangoli e 90 draw call su PC, 360 000 e 70 su telefono (il tetto del
   telefono è provvisorio, da confermare su un telefono vero); 60 fps; 150 MB di memoria JavaScript dopo la pulizia. Le
   geometrie di riquadri e celle non tengono la copia in memoria dopo l'invio alla scheda: il codice non le rilegge, le prove
-  che lo fanno usano `&copie` (`docs/VINCOLI.md`).
+  che lo fanno usano `&copie` (`docs/VINCOLI.md`). I riquadri lontani si
+  scaricano e si rifanno (`Tiles.stream`, `CONFIG.city.stream`): chi aggiunge geometrie a un riquadro fuori da `_begin`/`_finish`
+  o dagli strati preparati deve reggere la ricostruzione identica (`node scarico.mjs`).
 
 ## Comandi
 
