@@ -874,13 +874,57 @@ def cmd_tutto(args):
     print(f'\nrapporto scritto in {md.relative_to(ROOT)}', file=sys.stderr)
 
 
+# ── Scarto fra la griglia delle quote del diorama e il DTM (branch quote-dtm) ─────────────────────
+
+class Griglia:
+    """La griglia delle quote del diorama (y rispetto a quota0), letta come `Relief.at` di src/terreno.js. `radice`: un'altra copia
+    del sito. Le quote stanno in dati/quote.json; nelle copie di prima del branch quote-dtm in `GEO.dem`."""
+
+    def __init__(self, radice=ROOT):
+        geo = json.loads((radice / 'dati' / 'geo.json').read_text(encoding='utf-8'))
+        f = radice / 'dati' / 'quote.json'
+        d = json.loads(f.read_text(encoding='utf-8'))['dem'] if f.is_file() else geo['dem']
+        self.z = np.cumsum(np.array(interi(d['dati']), float).reshape(d['ny'], d['nx']), axis=1) * d['q'] + geo['meta']['quota0']
+        self.passo, self.e0, self.n0 = d['passo'], geo['meta']['area'][0], geo['meta']['area'][2]
+
+    def at(self, e, n):
+        x = np.clip((np.asarray(e, float) - self.e0) / self.passo, 0, self.z.shape[1] - 1.001)
+        y = np.clip((np.asarray(n, float) - self.n0) / self.passo, 0, self.z.shape[0] - 1.001)
+        i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+        fx, fy, z = x - i, y - j, self.z
+        return (z[j, i] * (1 - fx) + z[j, i + 1] * fx) * (1 - fy) + (z[j + 1, i] * (1 - fx) + z[j + 1, i + 1] * fx) * fy
+
+
+def cmd_scarti(args):
+    """Δ = griglia del diorama − DTM, su punti ogni 10 m, per zona. Il bosco compresso non c'entra: lì le quote vere sono altrove."""
+    geo = carica_geo()
+    mondo, g, dtm = Mondo(geo), Griglia(Path(args.radice).resolve()), leggi_fogli(args.zip)
+    zolle = {z['id']: z['box'] for z in geo['meta']['elenco_zolle']}
+    z0 = geo['meta']['z0']
+    out(f'## Griglia del diorama (passo {g.passo} m) contro il DTM: Δ = diorama − DTM, in metri (punti ogni 10 m)\n')
+    out('| zona | punti | media | mediana | p10 | p90 | scarto tip. | \\|Δ\\| > 5 m |')
+    out('|---|---|---|---|---|---|---|---|')
+    for nome, (e0, e1, n0, n1) in (('città a sud di nord 873 (fuori dal centro storico)', (*zolle['citta'][:2], zolle['citta'][2], 870)),
+                                   ('fascia nord della città (oltre nord 873)', (*zolle['citta'][:2], 880, zolle['citta'][3])),
+                                   ('P.I.P. a sud di nord 873', (*zolle['pip'][:2], zolle['pip'][2], 870)),
+                                   ('P.I.P. oltre nord 873', (*zolle['pip'][:2], 880, zolle['pip'][3]))):
+        e, n = np.meshgrid(np.arange(e0, e1 + 1, 10.0), np.arange(n0, n1 + 1, 10.0))
+        centro = (e >= z0[0]) & (e <= z0[1]) & (n >= z0[2]) & (n <= z0[3])
+        out(riga_stat(nome, np.where(centro, np.nan, g.at(e, n) - dtm_locale(mondo, dtm, e, n))))
+    out('\nPunti noti della fascia nord (m s.l.m.):')
+    for nome, e, n in (('Stazione', 381, 951), ('Castello Svevo', 574, 1811), ('Parco', 154, 1688), ('Binari RFI a nord', -110, 1531), ('P.I.P. nord', 2400, 1100)):
+        a, b = float(g.at(e, n)), float(dtm_locale(mondo, dtm, e, n))
+        out(f'  {nome:20s} diorama {a:6.1f}   DTM {b:6.1f}   Δ {a - b:+5.1f}')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto), ('cigli', cmd_cigli), ('immagini', cmd_immagini), ('tutto', cmd_tutto)):
+    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto), ('cigli', cmd_cigli), ('immagini', cmd_immagini), ('tutto', cmd_tutto), ('scarti', cmd_scarti)):
         p = sub.add_parser(nome)
         p.add_argument('--zip', nargs='+', default=ZIP_PREDEFINITI, help='zip (o .asc) del DTM; di norma i due fogli nei Download')
         p.add_argument('--rifai', action='store_true', help='rimisura il terreno del diorama invece di usare la cache in tools/.cache')
+        p.add_argument('--radice', default=str(ROOT), help='solo per scarti: un\'altra copia del sito (per esempio main in tools/test/shots/…)')
         p.set_defaults(fn=fn)
     args = ap.parse_args()
     args.fn(args)
