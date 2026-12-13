@@ -5,6 +5,7 @@ import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
 import { COVER, DATA, Dati, GEO, setteCamere } from './dati.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
+import { Trincee } from './trincee.js';
 import { World } from './mondo.js';
 import { MATERIA, conMateria } from './materia.js';
 import { Buildings } from './edifici.js';
@@ -840,20 +841,35 @@ const Tiles = {
     }
   },
 
-  /** Binari FAL e RFI: punti ogni ~4 m, con le quote del terreno smussate (in linea retta sui ponti). */
+  /**
+   * Binari FAL e RFI: punti ogni ~4 m, con la quota del profilo di dati/opere.json (tools/opere.py: CTR, livelletta fra le spalle
+   * dei ponti, branch quote-dtm); senza profilo le quote del terreno smussate, in linea retta sui ponti.
+   */
   _binRails() {
     this.railLines = [];
-    for (const [gauge, bridge, flat] of GEO.rails ?? []) {
+    for (const [gauge, bridge, flat, prof, scavo] of GEO.rails ?? []) {
       const pts = DATA.pairs(flat), out = [];
       for (let i = 0; i + 1 < pts.length; i++) {
         const [a, b] = [pts[i], pts[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(1, Math.ceil(L / 4));
         for (let s = 0; s < k; s++) out.push([lerp(a[0], b[0], s / k), lerp(a[1], b[1], s / k)]);
       }
       out.push(pts[pts.length - 1]);
-      let ys = out.map(([e, n]) => Terrain.roadHeight(e, n));
-      if (bridge) ys = ys.map((_, i) => lerp(ys[0], ys[ys.length - 1], i / (ys.length - 1)));
+      let ys;
+      if (prof?.length) {
+        let s = 0, k = 0;
+        ys = out.map((p, i) => {
+          if (i) s += Math.hypot(p[0] - out[i - 1][0], p[1] - out[i - 1][1]);
+          while (k + 4 < prof.length && prof[k + 2] < s) k += 2;
+          return lerp(prof[k + 1], prof[k + 3], clamp((s - prof[k]) / Math.max(prof[k + 2] - prof[k], 0.01), 0, 1));
+        });
+      } else ys = out.map(([e, n]) => Terrain.roadHeight(e, n));
+      if (prof?.length) { /* già in livelletta */ } else if (bridge) ys = ys.map((_, i) => lerp(ys[0], ys[ys.length - 1], i / (ys.length - 1)));
       else ys = ys.map((_, i) => { let s = 0, c = 0; for (let k = Math.max(0, i - 3); k <= Math.min(ys.length - 1, i + 3); k++) { s += ys[k]; c++; } return s / c; });
-      const line = { gauge, bridge: !!bridge, pts: out, ys, deck: new Set() };
+      const line = { gauge, bridge: !!bridge, pts: out, ys, deck: new Set(), trincea: new Set() };
+      if (scavo) {                                       // branch quote-dtm: i punti in trincea (Trincee), niente terreno adattato sotto
+        let s = 0;
+        out.forEach((p, i) => { if (i) s += Math.hypot(p[0] - out[i - 1][0], p[1] - out[i - 1][1]); if (s >= scavo[0] && s <= scavo[1]) line.trincea.add(i); });
+      }
       this.railLines.push(line);
       for (let i = 0; i + 1 < out.length; i++) this.at((out[i][0] + out[i + 1][0]) / 2, (out[i][1] + out[i + 1][1]) / 2)?.rails.push({ line, i });
     }
@@ -918,10 +934,10 @@ const Tiles = {
     this.railHits = hits.length;
   },
 
-  /** Punti delle rotaie per l'adattatore del terreno (niente sui ponti né sugli impalcati dei sottopassi). */
+  /** Punti delle rotaie per l'adattatore del terreno (niente sui ponti, sugli impalcati dei sottopassi e nelle trincee). */
   railFeatures() {
     const out = [];
-    for (const L of this.railLines ?? []) if (!L.bridge) L.pts.forEach(([e, n], i) => { if (!L.deck.has(i)) out.push({ e, n, y: L.ys[i] - 0.05, r: 1.8 }); });
+    for (const L of this.railLines ?? []) if (!L.bridge) L.pts.forEach(([e, n], i) => { if (!L.deck.has(i) && !L.trincea.has(i)) out.push({ e, n, y: L.ys[i] - 0.05, r: 1.8 }); });
     return out;
   },
 
@@ -1034,6 +1050,7 @@ const Tiles = {
     this._roads(t, tb, t.roads, t.nodes, false);
     if (pre.vie) tb.append(pre.vie);
     Sottopassi.build(t, tb);                           // blocco M2: muri, marciapiedi e impalcati dei sottopassi (opere della via)
+    Trincee.build(t, tb, this);
     ScalinataMarconi.buildDiscesa(t, tb);
     ScalinataMarconi.build(t, tb);                     // gradini e ringhiere del Passaggio pedonale di Via Marconi
     const s1 = tb.n;
@@ -1062,6 +1079,7 @@ const Tiles = {
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     Sottopassi.build(t, tb);                           // anche da lontano: la trincea non resta un buco
+    Trincee.build(t, tb, this);
     const s8 = tb.n;
     tb.append(ft);
     const s9 = tb.n;
@@ -1203,7 +1221,7 @@ const Tiles = {
     const col = new THREE.Color(), pal = this.pal ?? (this.pal = Object.fromEntries(Object.entries(PALETTE).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => new THREE.Color(x)) : new THREE.Color(v)])));
     const caveSpots = [], dwellSpots = [];
     // Blocco M2: nelle trincee dei sottopassi il terreno si ritaglia (restano i pezzi fuori, sullo stesso piano)
-    const cuts = Sottopassi.cutsFor(t);
+    const cuts = [...Sottopassi.cutsFor(t), ...Trincee.cutsFor(t, this.railLines ?? [])];
     // Blocco N1: Piazza Benedetto XIII (sagoma OSM in GEO.centro) lastricata a rombi dallo shader
     const piazza = this._piazza ??= GEO.centro?.piazza?.length ? DATA.pairs(GEO.centro.piazza) : [];
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];

@@ -239,7 +239,8 @@ class TrackNetwork {
   constructor() {
     Raddrizza.run();                          // blocco 4.5: le vie lunghe della città senza zig-zag
     this.nodes = DATA.pairs(GEO.nodes).map(([e, n], id) => {
-      const y = Terrain.roadHeight(e, n);
+      // branch quote-dtm: le testate dei ponti che il DTM mette già nell'alveo (dati/opere.json)
+      const y = (GEO.testate ?? []).find((t) => Math.hypot(t[0] - e, t[1] - n) < 1)?.[2] ?? Terrain.roadHeight(e, n);
       return { id, e, n, y, pos: Geo.toWorld(e, n, y), edges: [], plaza: 0 };
     });
     this.#limitNodes(GEO.edges);              // blocco N1: incroci vicini a quote compatibili col 18%

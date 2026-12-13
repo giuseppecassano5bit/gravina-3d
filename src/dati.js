@@ -28,7 +28,9 @@ import { Plane } from './util.js';
  *      city      edifici: tipo, nome + 1, altezza in dm, anelli a passo di 0,25 m
  *      dem       quote reali (Copernicus GLO-30 smussato) a passo di 30 m, in quarti di metro
  *                rispetto a meta.quota0; cover: uso del suolo a passo di 15 m (COVER)
- *      rails     binari FAL e RFI: [scartamento 0 ridotto / 1 ordinario, ponte, polilinea]
+ *      rails     binari FAL e RFI: [scartamento 0 ridotto / 1 ordinario, ponte, polilinea, profilo [progressiva, quota, …],
+ *                trincea [da, a] in progressiva o null] (dati/opere.json, tools/opere.py)
+ *      testate   quote delle testate dei ponti delle vie [est, nord, quota] (dati/opere.json)
  *      pois      luoghi con nome da OpenStreetMap: [est, nord, nome, tipo, id OSM, Wikidata]
  * ═══════════════════════════════════════════════════════════════════════ */
 /**
@@ -36,6 +38,7 @@ import { Plane } from './util.js';
  * (Dati.carica, in main) e copiati nelle costanti di sempre, così il resto del codice non cambia.
  *   dati/geo.json          GEO                       tools/genera_dati.py
  *   dati/quote.json        GEO.dem, GEO.fini         tools/genera_dati.py (griglie delle quote: larga e fini per zolla, branch quote-dtm)
+ *   dati/opere.json        GEO.rails, GEO.testate    tools/genera_dati.py con tools/opere.py (binari, ponti e rilevati, branch quote-dtm)
  *   dati/ctr.json          CTR_ALTEZZE, CTR_UNITA    tools/ctr_puglia.py (Regione Puglia, CTR 1:5000)
  *   dati/earth-tetti.json  EARTH_TETTI               tools/earth_tetti.py (viste zenitali di Google Earth 3D)
  *   dati/ctr-zone.json     CTR_ZONE                  a mano (zone della staffetta Earth), letto anche da ctr_puglia.py
@@ -46,7 +49,7 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=5980b31dea', quote: 'dati/quote.json?v=bae2bfcccd', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  file: { geo: 'dati/geo.json?v=a1db61c4f1', opere: 'dati/opere.json?v=e26fa87e05', quote: 'dati/quote.json?v=bae2bfcccd', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {
@@ -59,7 +62,11 @@ const Dati = {
   /** Aspetta i dati e li mette nelle costanti di sempre. */
   async carica() {
     const d = await this.richiedi();
-    Object.assign(GEO, d.geo, { dem: d.quote.dem, fini: d.quote.fini ?? [] });
+    Object.assign(GEO, d.geo, {
+      dem: d.quote.dem, fini: d.quote.fini ?? [],
+      rails: d.opere.binari.map((b) => [b.scartamento === 1435 ? 1 : 0, b.ponte ? 1 : 0, b.asse, b.profilo, b.trincea ?? null]),
+      testate: d.opere.vie.flatMap((v) => v.testate),
+    });
     decodificaGEO();
     CTR_ALTEZZE.push(...d.ctr.altezze);
     CTR_UNITA.push(...d.ctr.unita);
