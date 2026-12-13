@@ -26,7 +26,7 @@ import { Plane } from './util.js';
  *      deco      vie cieche reali, da guardare: [classe, nome, flag, larghezza, polilinea]
  *                flag delle vie: 8 sterrato, 16 via urbana con marciapiedi
  *      city      edifici: tipo, nome + 1, altezza in dm, anelli a passo di 0,25 m
- *      dem       quote reali (Copernicus GLO-30 smussato) a passo di 30 m, in quarti di metro
+ *      dem       quote reali (DTM Regione Puglia; Copernicus GLO-30 fuori dai fogli) a passo di 30 m, in quarti di metro
  *                rispetto a meta.quota0; cover: uso del suolo a passo di 15 m (COVER)
  *      rails     binari FAL e RFI: [scartamento 0 ridotto / 1 ordinario, ponte, polilinea, profilo [progressiva, quota, …],
  *                trincea [da, a] in progressiva o null] (dati/opere.json, tools/opere.py)

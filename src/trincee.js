@@ -11,6 +11,7 @@ import { Terrain } from './terreno.js';
 const Trincee = {
   OFF: 2.6,                 // m dall'asse al muro
   MIN: 0.3,                 // m: sotto questa profondità il terreno resta com'è
+  ATTACCO: 20,              // m in più ai capi: la maglia larga trascina il terreno alto oltre la fine dello scavo
   CORDOLO: 0.5,             // m: il muro sporge dal terreno
 
   /** I due punti ai lati del punto i della linea, a `off` m dall'asse: [sinistra, destra] in [est, nord]. */

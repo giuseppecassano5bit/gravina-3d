@@ -862,18 +862,38 @@ const Tiles = {
           while (k + 4 < prof.length && prof[k + 2] < s) k += 2;
           return lerp(prof[k + 1], prof[k + 3], clamp((s - prof[k]) / Math.max(prof[k + 2] - prof[k], 0.01), 0, 1));
         });
+        // verso il centro storico, disegnato a mano, il terreno lascia le quote vere: il ferro lo segue nella stessa misura
+        const w = bridge ? [] : out.map(([e, n]) => Terrain.procWeight(e, n));
+        if (w.some((v) => v > 0)) {
+          const suolo = out.map(([e, n]) => Terrain.roadHeight(e, n));
+          ys = ys.map((y, i) => {
+            const vicini = suolo.slice(Math.max(0, i - 6), i + 7);
+            return lerp(y, vicini.reduce((a, b) => a + b, 0) / vicini.length, w[i]);
+          });
+        }
       } else ys = out.map(([e, n]) => Terrain.roadHeight(e, n));
       if (prof?.length) { /* già in livelletta */ } else if (bridge) ys = ys.map((_, i) => lerp(ys[0], ys[ys.length - 1], i / (ys.length - 1)));
       else ys = ys.map((_, i) => { let s = 0, c = 0; for (let k = Math.max(0, i - 3); k <= Math.min(ys.length - 1, i + 3); k++) { s += ys[k]; c++; } return s / c; });
       const line = { gauge, bridge: !!bridge, pts: out, ys, deck: new Set(), trincea: new Set() };
       if (scavo) {                                       // branch quote-dtm: i punti in trincea (Trincee), niente terreno adattato sotto
         let s = 0;
-        out.forEach((p, i) => { if (i) s += Math.hypot(p[0] - out[i - 1][0], p[1] - out[i - 1][1]); if (s >= scavo[0] && s <= scavo[1]) line.trincea.add(i); });
+        out.forEach((p, i) => { if (i) s += Math.hypot(p[0] - out[i - 1][0], p[1] - out[i - 1][1]); if (s >= scavo[0] - Trincee.ATTACCO && s <= scavo[1] + Trincee.ATTACCO) line.trincea.add(i); });
       }
       this.railLines.push(line);
       for (let i = 0; i + 1 < out.length; i++) this.at((out[i][0] + out[i + 1][0]) / 2, (out[i][1] + out[i + 1][1]) / 2)?.rails.push({ line, i });
     }
     this._railCrossings();
+    // branch quote-dtm: maglia fitta anche dove i binari stanno in un taglio o a mezza costa, altrimenti quella larga li copre
+    for (const L of this.railLines) {
+      if (L.bridge) continue;
+      L.pts.forEach(([e, n], i) => {
+        const t = this.at(e, n);
+        if (!t || t.cell <= CONFIG.city.refine || L.trincea.has(i) || this.inZ0(e, n)) return;
+        // il terreno a mezza cella larga dai binari: la pendenza che la maglia porterebbe sopra il ferro
+        const alto = Math.max(...Trincee.lati(L.pts, i, 12).map((p) => Terrain.heightAt(...p)), Terrain.heightAt(e, n));
+        if (alto - L.ys[i] > (t.cell > 15 ? 1.5 : 3)) { t.cell = CONFIG.city.refine; this.refined++; }
+      });
+    }
   },
 
   /**
