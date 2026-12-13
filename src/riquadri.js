@@ -666,7 +666,9 @@ const Tiles = {
     for (let j = 0; j < this.ny; j++) {
       for (let i = 0; i < this.nx; i++) {
         if (!World.inZolle(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S)) continue;
-        const t = { i, j, e0: e0 + i * S, n0: n0 + j * S, e1: e0 + (i + 1) * S, n1: n0 + (j + 1) * S, built: false, mesh: null, buildings: [], roads: [], nodes: [], rails: [] };
+        // perimetro-nord: `si`, `sj` fanno da seme (alberi): contati da un angolo fisso, non da quello dell'area, che si allarga
+        const si = i + Math.round((e0 - CONFIG.city.semi[0]) / S), sj = j + Math.round((n0 - CONFIG.city.semi[1]) / S);
+        const t = { i, j, si, sj, e0: e0 + i * S, n0: n0 + j * S, e1: e0 + (i + 1) * S, n1: n0 + (j + 1) * S, built: false, mesh: null, buildings: [], roads: [], nodes: [], rails: [] };
         t.zolla = DATA.zolla(e0 + (i + 0.5) * S, n0 + (j + 0.5) * S);   // fase 4, blocco 8: da quale zolla (e file di dati) viene
         // streaming: ingombro per sapere se è inquadrato; finché non è costruito, altezze larghe quanto tutta la mappa
         t.box = new THREE.Box3(new THREE.Vector3(t.e0, -120, -t.n1), new THREE.Vector3(t.e1, 160, -t.n0));
@@ -1898,11 +1900,11 @@ const Tiles = {
     const step = 8, k = this.size / step, dens = CONFIG.city.trees * (this.light ? 0.5 : 1);
     for (let gj = 0; gj < k; gj++) {
       for (let gi = 0; gi < k; gi++) {
-        const h1 = hash2(t.i * 97 + gi, t.j * 89 + gj), h2 = hash2(t.i * 31 + gi * 7, t.j * 17 + gj * 5);
+        const h1 = hash2(t.si * 97 + gi, t.sj * 89 + gj), h2 = hash2(t.si * 31 + gi * 7, t.sj * 17 + gj * 5);
         const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
-        if (hash2(gi * 13 + t.i, gj * 11 + t.j) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
-        keepFar = hash2(gi * 7 + t.j, gj * 5 + t.i) < 0.5;
+        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
+        keepFar = hash2(gi * 7 + t.sj, gj * 5 + t.si) < 0.5;
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata

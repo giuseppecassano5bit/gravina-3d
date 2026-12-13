@@ -612,10 +612,10 @@ const World = {
   buildRiver() {
     const { E, N } = Ravine.river;
     const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river);
-    const half = 2.4, [a, b, c, d] = GEO.meta.area, [ga, gb, gc, gd] = GOLA.box;
+    const half = 2.4, [ga, gb, gc, gd] = GOLA.box;
     const ys = Array.from(E, (e, i) => Terrain.sample(e, N[i]).y + 0.35);
     for (let i = 0; i < E.length - 1; i++) {
-      if ((E[i] < a || E[i] > b || N[i] < c || N[i] > d) && (E[i + 1] < a || E[i + 1] > b || N[i + 1] < c || N[i + 1] > d)) continue;
+      if (!this.inZolle(E[i], N[i]) && !this.inZolle(E[i + 1], N[i + 1])) continue;   // fuori dalle zolle niente torrente
       const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1;
       // Blocco N5: nella gola di Capotenda il nastro segue il letto ogni 3 m e si allarga nei laghetti
       const gola = Math.max(E[i], E[i + 1]) > ga - 40 && Math.min(E[i], E[i + 1]) < gb + 40 && Math.max(N[i], N[i + 1]) > gc - 40 && Math.min(N[i], N[i + 1]) < gd + 40;

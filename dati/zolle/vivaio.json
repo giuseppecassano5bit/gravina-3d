@@ -3,6 +3,6 @@
   "versione": 1,
   "id": "vivaio",
   "origine": [40.8174,16.4134],
-  "base": [-840,-2580],
-  "edifici": {"q":0.25,"nomi":["Vivaio forestale","Base Scout Gravina 1"],"indici":"6-DECCCCCC","dati":"AAyCCI-uD8mCRZfQOeMCgDCI0gE4kCtGyGiDiDwGvGGAoCCIw8B2uEPHPiBQIAA0CCIkpEizCpBd7BuCqBgBGAoCCIy6DyuCZbVWYeAAuCCIu_EmtDtBmBekBuBjBAAwCCMqmE6wCxC9BzBmCgCyBYfQMSEsCCQ2kE49EtBrC3BiBPXrBcuCgEwBbRd"}
+  "base": [-1800,-2580],
+  "edifici": {"q":0.25,"nomi":["Vivaio forestale","Base Scout Gravina 1"],"indici":"6-DECCCCCC","dati":"AAyCCI--K8mCRZfQOeMCgDCI0wL4kCtGyGiDiDwGvGGAoCCIwsJ2uEPHPiBQIAA0CCIk5LizCpBd7BuCqBgBGAoCCIyqLyuCZbVWYeAAuCCIuvMmtDtBmBekBuBjBAAwCCMq2L6wCxC9BzBmCgCyBYfQMSEsCCQ20L49EtBrC3BiBPXrBcuCgEwBbRd"}
 }

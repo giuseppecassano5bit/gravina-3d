@@ -117,7 +117,7 @@ ELENCO_ZOLLE = (
     ('vivaio-sud', 'Vasca grande del vivaio', 'bosco', 'compressa', VIVAIO_SUD),
 )
 assert tuple(z[4] for z in ELENCO_ZOLLE) == ZOLLE
-BOUND = (-840, 2760, -2580, 1980)         # rettangolo delle zolle: origine e griglie di GEO
+BOUND = (-1800, 2760, -2580, 1980)        # rettangolo delle zolle: origine e griglie di GEO (multipli di TILE dall'angolo di prima, −840)
 ROAD_MARGIN = 10                          # le vie restano ad almeno 10 m dal bordo delle zolle
 # Zona Z0, il centro storico: edifici, vie e terreno con il dettaglio pieno (fasi 2–3).
 Z0 = (-340, 450, -320, 540)
@@ -1938,16 +1938,8 @@ def building_density(buildings, E, N, sigma):
     return blur(acc / (step * step), sigma / step)
 
 
-def ground_model(dem_at, buildings, dtm_at=None):
-    """
-    Quote del terreno dal DSM Copernicus. Il DSM comprende tetti e alberi: in città si
-    prende un percentile basso su 90 m e si smussa molto (35 m), in campagna e nel canyon
-    si smussa poco (15 m), così la valle del torrente resta incisa.
-    Restituisce la funzione di quota fine (10 m) e la griglia di GEO (DEM_STEP m).
-    """
-    f, M = 10, 180
-    E = np.arange(BOUND[0] - M, BOUND[1] + M + 1, f, dtype=float)
-    N = np.arange(BOUND[2] - M, BOUND[3] + M + 1, f, dtype=float)
+def _quote_lavorate(dem_at, buildings, dtm_at, E, N, f):
+    """Quote sulla griglia (E, N) a passo `f`: (terreno, versione leggera, terreno dal solo Copernicus). Vedi ground_model."""
     EE, NN = np.meshgrid(E, N)
     Z = dem_at(EE, NN)
     U = np.clip((building_density(buildings, E, N, 45) - 0.06) / 0.14, 0, 1)
@@ -1967,6 +1959,25 @@ def ground_model(dem_at, buildings, dtm_at=None):
         S = blur(G, 10)
         mean = float((S * Wb).sum() / Wb.sum())
         G = G * (1 - Wb) + (mean + (S - mean) * 0.5) * Wb
+    return G, A, Gcop
+
+
+def ground_model(dem_at, buildings, dtm_at=None):
+    """
+    Quote del terreno dal DSM Copernicus. Il DSM comprende tetti e alberi: in città si
+    prende un percentile basso su 90 m e si smussa molto (35 m), in campagna e nel canyon
+    si smussa poco (15 m), così la valle del torrente resta incisa.
+    Restituisce la funzione di quota fine (10 m) e la griglia di GEO (DEM_STEP m).
+    """
+    f, M = 10, 180
+    E = np.arange(BOUND[0] - M, BOUND[1] + M + 1, f, dtype=float)
+    N = np.arange(BOUND[2] - M, BOUND[3] + M + 1, f, dtype=float)
+    G, A, Gcop = _quote_lavorate(dem_at, buildings, dtm_at, E, N, f)
+    # perimetro-nord: le sfocature dipendono (poco) dal bordo della finestra. Da 180 m a ovest della città in poi valgono quelle
+    # fatte nella finestra di sempre: se l'area si allarga a ovest, città e bosco restano identici.
+    k0 = int((AREA[0] - M - E[0]) // f)
+    for larga, stretta in zip((G, A, Gcop), _quote_lavorate(dem_at, buildings, dtm_at, E[k0:], N, f)):
+        larga[:, k0:] = stretta
     k = DEM_STEP // f
     grid = G[M // f::k, M // f::k][:(BOUND[3] - BOUND[2]) // DEM_STEP + 1, :(BOUND[1] - BOUND[0]) // DEM_STEP + 1].copy()
     ge = BOUND[0] + DEM_STEP * np.arange(grid.shape[1])
@@ -2675,7 +2686,8 @@ def west_side(river):
     pts = list(river.coords)
     if pts[0][1] > pts[-1][1]:
         pts = pts[::-1]
-    return Polygon(pts + [(BOUND[0] - 50, pts[-1][1] + 50), (BOUND[0] - 50, pts[0][1] - 50)]).buffer(0)
+    ovest = AREA[0] - 50
+    return Polygon(pts + [(ovest, pts[-1][1] + 50), (ovest, pts[0][1] - 50)]).buffer(0)
 
 
 def botromagno(elements, river, west_rim, buildings):
