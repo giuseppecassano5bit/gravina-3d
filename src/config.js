@@ -74,6 +74,11 @@ const CONFIG = {
       // fase 4, blocco 8: oltre questa distanza il livello «molto lontano» (per il V-22 in quota; vedi Tiles._molto), dentro
       // la nebbia (420–1 100 m): scelto sulle misure del blocco (docs/DESIGN.md, 8)
       molto: { pc: [900, 860], light: [700, 660] } },
+    // Streaming dei riquadri (zolle-streaming). Un riquadro serve se è entro `carica` m in pianta dalla camera o dal mezzo,
+    // oppure se è inquadrato (nebbia e piano lontano si misurano in profondità: agli angoli dello schermo si vede oltre quel
+    // raggio). Si scarica solo se non serve, è oltre `scarica` m e non è inquadrato da `attesa` s. `liberi`: quanti riquadri
+    // scaricabili restano vivi al massimo (cadono prima i più lontani fra quelli che non servono).
+    stream: { carica: 1200, scarica: 1350, attesa: 4, liberi: 60 },
   },
 
   /**

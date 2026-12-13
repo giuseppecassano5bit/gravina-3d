@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { open, report, SHOTS } from './common.mjs';
-import { mettiVista } from './viste.mjs';
+import { mettiVista, VIEWS } from './viste.mjs';
 
 const args = process.argv.slice(2);
 const opzione = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
@@ -87,6 +87,55 @@ async function identita() {
   return r && { ...r, ok: ok && !r.diversi.length && JSON.stringify(r.stato0) === JSON.stringify(r.stato1) };
 }
 
+/** Le viste rialzate: lì il raggio in pianta non basta, contano anche gli angoli dell'inquadratura. */
+const ALTE = ['alta', 'panoramica', 'mongolfiera', 'osprey-alto', 'osprey-fuori'];
+
+/**
+ * Buchi nelle viste alte: con lo scarico attivo si aspetta che la scena si assesti, si rende un fotogramma e subito dopo, nello
+ * stesso compito (niente si muove), lo stesso fotogramma con tutta la mappa montata. Un pixel diverso è un riquadro mancante.
+ */
+async function buchi(profile) {
+  const { browser, page, logs } = await open(profile === 'telefono' ? { mobile: true, dpr: 3, gpu: true } : { dpr: 2, gpu: true });
+  await page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 120000 });
+  if (!await page.evaluate(() => 'scarico' in window.gravina.Tiles)) { await browser.close(); return null; }
+  await page.click('#btn-start');
+  const viste = [];
+  for (const nome of ALTE) {
+    // ogni vista si prepara partendo dal centro (per arrivarci con lo scarico attivo, non da una mappa già tutta montata)
+    await page.evaluate(() => { window.gravina.Tiles.scarico = true; window.gravina.useVehicle('car'); });
+    await mettiVista(page, { at: [40, -12], heading: [1, 0] });
+    await page.waitForTimeout(6000);
+    await mettiVista(page, VIEWS[nome]);
+    if (VIEWS[nome].camera) await page.evaluate(() => { window.gravina.rig.mode = 'free'; });
+    await assesta(page);
+    await page.screenshot({ path: path.join(SHOTS, `scarico-${label}-${profile}-${nome}.png`) });
+    const r = await page.evaluate(() => {
+      const g = window.gravina, r = g.renderer, gl = r.getContext(), cam = g.camera;
+      const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+      const rendi = () => {
+        cam.updateMatrixWorld();
+        g.Tiles.updateLod(cam);
+        g.Istanze.update(cam, g.rig.target, 90);
+        r.render(g.scene, cam);
+        const px = new Uint8Array(W * H * 4);
+        gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        return px;
+      };
+      const montati = g.Tiles.list.filter((t) => t.mesh).length;
+      const A = rendi();
+      g.buildAll();
+      const B = rendi();
+      let diversi = 0;
+      for (let i = 0; i < A.length; i += 4) if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) diversi++;
+      return { montati, tutti: g.Tiles.list.length, diversi, pixel: W * H };
+    });
+    viste.push({ vista: nome, ...r });
+  }
+  const ok = report(logs);
+  await browser.close();
+  return { profile, viste, ok: ok && viste.every((v) => v.diversi === 0) };
+}
+
 async function misura(profile) {
   const { browser, page, logs } = await open(profile === 'telefono' ? { mobile: true, dpr: 3, gpu: true } : { dpr: 2, gpu: true });
   const cdp = await page.context().newCDPSession(page);
@@ -118,6 +167,17 @@ if (!args.includes('--solo-giro')) {
     console.log(`  istanze, celle e conteggi ${JSON.stringify(r.stato0) === JSON.stringify(r.stato1) ? 'invariati' : `CAMBIATI: ${JSON.stringify(r.stato0)} → ${JSON.stringify(r.stato1)}`}`);
   }
 }
+if (!args.includes('--solo-giro')) {
+  out.buchi = [];
+  for (const p of ['pc', 'telefono']) {
+    if (solo && solo !== p) continue;
+    const r = await buchi(p);
+    if (!r) continue;
+    out.buchi.push(r);
+    console.log(`\n[${p}] viste alte: riquadri montati / pixel diversi dalla mappa intera`);
+    for (const v of r.viste) console.log(`  ${v.vista.padEnd(14)} ${String(v.montati).padStart(3)}/${v.tutti} montati   ${v.diversi} pixel diversi su ${v.pixel}`);
+  }
+}
 for (const p of ['pc', 'telefono']) if (!solo || solo === p) out.profiles.push(await misura(p));
 for (const p of out.profiles) {
   console.log(`\n[${p.profile}] giro  tappa              riquadri  geometrie  texture  riquadri MB  celle MB  GPU MB  JS MB`);
@@ -126,4 +186,4 @@ for (const p of out.profiles) {
   }
 }
 fs.writeFileSync(path.join(SHOTS, `scarico-${label}.json`), JSON.stringify(out, null, 2));
-process.exit(out.profiles.every((p) => p.ok) && (out.identita?.ok ?? true) ? 0 : 1);
+process.exit(out.profiles.every((p) => p.ok) && (out.identita?.ok ?? true) && (out.buchi ?? []).every((b) => b.ok) ? 0 : 1);

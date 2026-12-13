@@ -659,6 +659,7 @@ const Tiles = {
     Object.assign(this, { e0, n0, size: S, nx: Math.round((e1 - e0) / S), ny: Math.round((n1 - n0) / S), net: network, light });
     this.group.name = 'citta';
     this.material = cityMaterial();
+    this.scarico = !COPIE;                                 // con `&copie` (prove sulle geometrie) resta montato tutto
     const [z0a, z0b, z0c, z0d] = GEO.meta.z0, [pa, pb, pc, pd] = CONFIG.terrain.proc;
     const [fine, city, country] = CONFIG.city.cells;
     this.grid = new Array(this.nx * this.ny).fill(null);   // null: fuori dalle zolle (blocco F: città, P.I.P., bosco)
@@ -1208,8 +1209,48 @@ const Tiles = {
     }
   },
 
-  /** Costruisce subito i riquadri entro `radius` m da (e, n) (teletrasporto). */
+  /**
+   * Streaming, a ogni fotogramma: costruisce (entro `budget` ms, prima gli inquadrati, poi i più vicini) i riquadri che
+   * servono e scarica quelli che non servono più (CONFIG.city.stream). `focus` = [e, n] del mezzo. Vero se ne restano da
+   * costruire. Senza scarico (`&copie`, buildAll) costruisce tutta la mappa, come prima.
+   */
+  stream(camera, focus, budget, areas) {
+    if (!this.scarico) return this.buildSome(focus, budget, areas);
+    const S = CONFIG.city.stream, t0 = performance.now();
+    camera.updateMatrixWorld();
+    const F = this._frustum ??= new THREE.Frustum();
+    F.setFromProjectionMatrix((this._pv ??= new THREE.Matrix4()).multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    const p = camera.position;
+    const dist = (t, e, n) => Math.hypot(Math.max(t.e0 - e, 0, e - t.e1), Math.max(t.n0 - n, 0, n - t.n1));
+    const mancano = [], avanzo = [];
+    let liberi = 0;
+    for (const t of this.list) {
+      const d = Math.min(dist(t, p.x, -p.z), dist(t, focus[0], focus[1])), inquadrato = F.intersectsBox(t.box);
+      const serve = inquadrato || d < S.carica;
+      if (serve) t.visto = t0;
+      if (!t.mesh) { if (serve) mancano.push({ t, d, k: inquadrato ? 0 : 1 }); continue; }
+      if (t.fisso) continue;
+      if (!serve && d > S.scarica && t0 - (t.visto ?? 0) > S.attesa * 1000) { this.scarica(t); continue; }
+      liberi++;
+      if (!serve) avanzo.push({ t, d });
+    }
+    if (liberi > S.liberi) {
+      avanzo.sort((a, b) => b.d - a.d);
+      for (const { t } of avanzo.slice(0, liberi - S.liberi)) this.scarica(t);
+    }
+    mancano.sort((a, b) => a.k - b.k || a.d - b.d);
+    let restano = mancano.length;
+    for (const { t } of mancano) {
+      this.build(t, areas);
+      if (t.built) restano--;
+      if (performance.now() - t0 > budget) break;
+    }
+    return restano > 0;
+  },
+
+  /** Costruisce subito i riquadri entro `radius` m da (e, n) (teletrasporto); con lo streaming, tutti quelli entro `carica`. */
   ensure(e, n, radius, areas) {
+    if (this.scarico) radius = Math.max(radius, CONFIG.city.stream.carica);
     for (const t of this.list) {
       const dx = Math.max(t.e0 - e, 0, e - t.e1), dn = Math.max(t.n0 - n, 0, n - t.n1);
       if (!t.built && Math.hypot(dx, dn) < radius) this.build(t, areas);

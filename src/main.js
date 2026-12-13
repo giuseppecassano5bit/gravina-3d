@@ -1119,12 +1119,13 @@ async function main() {
   // Partenza: il centro storico è pronto; la città si costruisce a pezzi nei prossimi secondi.
   performance.mark('gravina:pronto');
   let cityDone = false;
-  const buildCity = () => {
-    if (cityDone) return;
+  // Streaming dei riquadri: a ogni fotogramma si costruisce ciò che serve e si scarica il lontano (Tiles.stream)
+  const buildCity = (budget = CONFIG.city.buildBudget) => {
     const p = subject().position;
-    if (!Tiles.buildSome([p.x, -p.z], CONFIG.city.buildBudget, areas)) {
+    const restano = Tiles.stream(camera, [p.x, -p.z], budget, areas);
+    if (!restano && !cityDone) {
       cityDone = true;
-      performance.mark('gravina:completo');
+      performance.mark('gravina:completo');               // «completo»: c'è tutto quello che serve da qui
     }
   };
   ui.enableStart(
@@ -1227,10 +1228,10 @@ async function main() {
       stopTour: () => driver.stopTour(),
       nextTourStop: () => driver.nextTourStop(),
       /** Costruisce subito tutti i riquadri della città (prove). */
-      buildAll() { for (const t of Tiles.list) Tiles.build(t, areas); cityDone = false; buildCity(); },
+      buildAll() { Tiles.scarico = false; for (const t of Tiles.list) Tiles.build(t, areas); cityDone = false; buildCity(); },
       get phase() { return phase; },
       /** Fa avanzare la simulazione di `seconds` senza disegnare (test e screenshot). */
-      advance(seconds, dt = 1 / 30) { for (let t = 0; t < seconds; t += dt) step(dt); },
+      advance(seconds, dt = 1 / 30) { for (let t = 0; t < seconds; t += dt) step(dt); buildCity(Infinity); },
       /** Colloca il mezzo sulla via più vicina a (est, nord), diretto verso `heading`. */
       placeAt(e, n, heading = [1, 0], back = 0) {
         const r = network.nearest(e, n, heading);
@@ -1252,8 +1253,8 @@ async function main() {
   renderer.setAnimationLoop(() => {
     const raw = clock.getDelta();
     const dt = Math.min(raw, 0.05);   // tetto: niente salti dopo un cambio di scheda
-    buildCity();
     step(dt);
+    buildCity();                                           // dopo step: la camera di questo fotogramma
     if (phase !== 'menu') ui.updateLabels(camera, innerWidth, innerHeight, (mode === 'balloon' || mode === 'osprey') ? 560 : 320, (mode === 'balloon' ? flight.position : mode === 'osprey' ? heli.position : null), CONFIG.balloon.minorLabels);
     Tiles.updateLod(camera);
     Celle.update(camera, sun.target.position, sun.shadow.camera.right);
