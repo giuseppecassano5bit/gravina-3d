@@ -129,7 +129,8 @@ Dalla fase 3.4 servono anche:
      case di campagna 1–2 piani). Le altezze Microsoft si scartano anche qui: sono troppo basse.
    - Quote: il DSM Copernicus comprende tetti e alberi. In città si prende un percentile basso
      su 90 m e si smussa molto, in campagna poco; il letto del torrente è il minimo di traverso,
-     sempre in discesa (`GEO.riverY`). Griglia `GEO.dem` ogni 30 m, in quarti di metro; `ALT0`
+     sempre in discesa (`GEO.riverY`). Griglia `GEO.dem` ogni 30 m, in quarti di metro, e griglie fini a 15 m su città e P.I.P.
+     (`GEO.fini`, sezione 3c), nel file `dati/quote.json`; `ALT0`
      (358 m s.l.m., l'altopiano della Cattedrale) è lo zero del diorama.
    - I cigli del canyon, tracciati a mano nel centro storico, proseguono a nord e a sud guidati
      dal DSM.
@@ -252,8 +253,8 @@ max] e `dati` (il file dei suoi dati pesanti, oggi sempre `geo`). Nel diorama `D
 `DATA.tipoZolla(e, n)` sostituiscono i confini scritti a mano (bosco sotto nord −1140, P.I.P. oltre est 2040) in `bosco.js`,
 `rete.js`, `terreno.js` e `details/villette.js`; con dati vecchi senza elenco ogni rettangolo diventa una zolla e la prima è la
 città. I fogli della Regione Puglia (CTR 1:5000 e DTM a 8 m) stanno in un posto solo, `tools/fogli_puglia.py`, letto da
-`genera_dati.py`, `dtm_puglia.py` e `ctr_puglia.py`: 454132 e 454143 **attivi**, 454131 e 454144 **previsti** (città moderna a
-nord e P.I.P., copertura da verificare sui file); `GEO.meta.fogli` li elenca col loro stato. Per far entrare un foglio: stato
+`genera_dati.py`, `dtm_puglia.py` e `ctr_puglia.py`: tutti e quattro **attivi** dal branch `quote-dtm` (454131 e 454144 coprono la città
+moderna a nord e il P.I.P., sezione 3c); `GEO.meta.fogli` li elenca col loro stato. Per far entrare un foglio: stato
 `attivo`, una zolla nuova in `ELENCO_ZOLLE` (con l'ok del committente) e i suoi dati in `dati/zolle/<id>.json` (sezione 1b).
 Mondo identico: `impronta` uguale a `main` salvo il riassunto di `GEO` (le voci nuove `elenco_zolle` e `fogli`).
 
@@ -452,6 +453,26 @@ Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande�
     sopra vie e sentieri, conci delle rovine di Botromagno a 0,6 m dal sentiero.
 
 ---
+
+### 3c. Quote vere in tutta la città (branch `quote-dtm`, 13/12/2026)
+
+* **Fogli nord**: 454131 e 454144 attivi. Città e P.I.P. coperti al 100 % dal DTM, nessun buco; nelle sovrapposizioni i fogli
+  differiscono in media di 0,23 m al massimo. A nord del vecchio confine (nord 873) c'era Copernicus: il Castello Svevo stava
+  11 m troppo in basso, la Stazione 3.
+* **`dati/quote.json`**: le griglie fuori da `geo.json`. `dem` a 30 m ovunque e `fini` a 15 m (città 193 × 209, P.I.P. 49 × 65);
+  `Relief.at` prende la fine se contiene il punto. 66 KB, 28 compressi (a soli 30 m erano 20 e 8). Una zolla futura porta la sua.
+* **Scarto diorama − DTM** (`dtm_puglia.py scarti`, punti ogni 10 m): fascia nord 2,1 → 0,3 m, città a sud 1,1 → 0,5, P.I.P. nord
+  0,6 → 0,1; nessuna zona con punti oltre i 5 m (prima il 4 % a nord).
+* **Binari: `dati/opere.json`** (`tools/opere.py`). Il DTM è solo terreno e sotto i ponti dà il fondovalle, come la CTR. Criterio:
+  (1) quota della linea «binario» della CTR entro 3 m, altrimenti DTM; (2) livelletta massima 35 per mille, che alza il ferro dove
+  il terreno scende più in fretta (spalle dei ponti: fino a +4,8 m sulla FAL a ovest) e non lo abbassa mai; (3) retta fra le
+  spalle del ponte intero, anche se OSM lo spezza; (4) `ECCEZIONI` scritte a mano con la fonte: oggi una, la FAL che sottopassa la RFI
+  a (33, 1255). Ogni tratto porta linea, scartamento, asse, profilo e trincea: una linea più lunga aggiunge tratti.
+* **Trincee** (`src/trincee.js`): dove il ferro corre sotto il terreno questo si ritaglia come nei sottopassi, con fondo e muri.
+  Vicino al centro disegnato a mano il ferro torna a seguire il terreno (`Terrain.procWeight`); dove i binari stanno a mezza costa
+  il riquadro ha la maglia a 7,5 m (3 riquadri).
+* **Limiti**: muri della trincea e spalle non verificati su foto; la quota della FAL sotto la RFI è interpolata fra i due capi
+  (circa 4,5 m liberi); il ponte della SP243 sul torrente resta un rilevato pieno, come prima.
 
 ## 4. Edifici e monumenti
 

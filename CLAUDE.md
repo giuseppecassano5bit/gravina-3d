@@ -43,11 +43,13 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `src/ui/` | minimappa, mappa della pausa, interfaccia e testi in due lingue (10, 11, `I18N`) |
 | `src/audio/` | radio, suoni del bosco, bruciatore e Osprey, passi, motori (11b–11e) |
 | `dati/geo.json` | `GEO`, **generato** da `tools/genera_dati.py`: non modificarlo a mano. Il diorama è fatto di zolle (città, P.I.P., Bosco e vivaio) in `GEO.meta.zolle`, descritte in `GEO.meta.elenco_zolle` (tipo, scala, file dei dati; fase 4, blocco 8) |
+| `dati/quote.json` | griglie delle quote (30 m ovunque, 15 m su città e P.I.P.), **generate** da `tools/genera_dati.py` (`GEO.dem`, `GEO.fini`) |
+| `dati/opere.json` | quote del ferro di ogni tratto di binario, ponti, trincee e testate dei ponti delle vie, **generate** con `tools/opere.py`: criterio ed `ECCEZIONI` stanno lì (`GEO.rails`, `GEO.testate`) |
 | `dati/ctr.json`, `earth-tetti.json` | altezze CTR e colori dei tetti, generati da `tools/ctr_puglia.py` e `tools/earth_tetti.py` |
 | `dati/ctr-zone.json` | zone dove vale l'altezza CTR, curate a mano |
 | `dati/edifici.json` | edifici del centro storico misurati uno per uno (gronda, tetto, quota), curati a mano |
 | `dati/prospetti.json` | le facciate rilevate su Street View (`PROSPETTI`), una riga per fronte con `fonte` e `nota`: si aggiungono con la skill `rileva-facciata` |
-| `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote Copernicus → `dati/geo.json`) |
+| `tools/genera_dati.py` | pipeline dei dati reali (Overture Maps, OSM via Overpass, quote DTM e Copernicus → `dati/geo.json`, `quote.json`, `opere.json`); per le quote servono i fogli `<foglio>_asc.zip` e `_ctr.zip` nei Download |
 | `tools/precarica.mjs` | versioni `?v=` dei dati e precaricamento in `index.html`: da rilanciare dopo ogni cambio di dati o di import (gli strumenti che scrivono `dati/` lo fanno da sé) |
 | `tools/spezza.mjs` | lo script che ha diviso il vecchio monolite (rieseguibile su un monolite rimasto indietro, `--da FILE`) |
 | `tools/test/` | prove Playwright: `simula` (anche il giro della mongolfiera), `interazioni`, `pages` (come su GitHub Pages, sotto `/gravina-3d/`), `impronta` (il mondo identico dopo un cambio di struttura), `foto`, `prestazioni` (GPU vera: peso dei file, triangoli, draw call, tempi; anche dal V-22 in volo, scatti con `osprey`), `difetti`, `snap` (viste rapide di un luogo o di una facciata, con foglio di contatto), più `vista`, `zenit`, `confronto`, `valuta`, `vetrina` per lo sviluppo e `anteprima` per `og-image.jpg` |

@@ -326,21 +326,28 @@ const Relief = {
   init() {
     const [e0, e1, n0, n1] = GEO.meta.area;
     Object.assign(this, { e0, e1, n0, n1 });
-    const D = GEO.dem, r = CODEC.reader(D.dati), h = new Float32Array(D.nx * D.ny);
-    for (let j = 0; j < D.ny; j++) {
-      let v = 0;
-      for (let i = 0; i < D.nx; i++) { v += r.int(); h[j * D.nx + i] = v * D.q; }
-    }
-    Object.assign(this, { h, step: D.passo, nx: D.nx, ny: D.ny });
+    // branch quote-dtm: la griglia larga (30 m) su tutta l'area e quelle fini (15 m) delle zolle coperte dal DTM
+    const leggi = (D, e0, n0) => {
+      const r = CODEC.reader(D.dati), h = new Float32Array(D.nx * D.ny);
+      for (let j = 0; j < D.ny; j++) {
+        let v = 0;
+        for (let i = 0; i < D.nx; i++) { v += r.int(); h[j * D.nx + i] = v * D.q; }
+      }
+      return { h, step: D.passo, nx: D.nx, ny: D.ny, e0, n0, e1: e0 + (D.nx - 1) * D.passo, n1: n0 + (D.ny - 1) * D.passo };
+    };
+    this.larga = leggi(GEO.dem, e0, n0);
+    this.fini = (GEO.fini ?? []).map((F) => leggi(F, F.e0, F.n0));
     const C = GEO.cover, rc = CODEC.reader(C.dati), cover = new Uint8Array(C.nx * C.ny);
     for (let k = 0; !rc.done;) { const code = rc.int(), run = rc.int(); cover.fill(code, k, k + run); k += run; }
     Object.assign(this, { cover, cstep: C.passo, cnx: C.nx, cny: C.ny });
   },
   /** Quota reale smussata (m, rispetto allo zero del diorama). */
   at(e, n) {
-    const x = clamp((e - this.e0) / this.step, 0, this.nx - 1.001), y = clamp((n - this.n0) / this.step, 0, this.ny - 1.001);
-    const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * this.nx + i, h = this.h;
-    return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + this.nx], h[k + this.nx + 1], fx), fy);
+    let G = this.larga;
+    for (const F of this.fini) if (e >= F.e0 && e <= F.e1 && n >= F.n0 && n <= F.n1) { G = F; break; }
+    const x = clamp((e - G.e0) / G.step, 0, G.nx - 1.001), y = clamp((n - G.n0) / G.step, 0, G.ny - 1.001);
+    const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * G.nx + i, h = G.h;
+    return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + G.nx], h[k + G.nx + 1], fx), fy);
   },
   /** Uso del suolo nel punto (COVER). */
   coverAt(e, n) {

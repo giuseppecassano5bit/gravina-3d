@@ -3,7 +3,7 @@
  * controllare che una modifica di struttura (moduli, dati esterni) lasci il mondo identico.
  *
  * Aspetta che la città sia completa (segno «gravina:completo») e raccoglie:
- * - dati: impronta di GEO decodificato e di CONFIG;
+ * - dati: impronta di GEO decodificato (chiavi in ordine alfabetico: conta il contenuto, non da quale file arriva) e di CONFIG;
  * - rete: incroci, vie, lunghezza totale, impronta di nomi, quote e lunghezze;
  * - luoghi: id dei monumenti;
  * - scena: numero di mesh, vertici e indici per tipo, impronta delle geometrie (posizioni, indici, drawRange) e dei materiali;
@@ -55,7 +55,7 @@ const imp = await page.evaluate(() => {
   const hex = (h) => h.toString(16).padStart(8, '0');
   const arr = (a) => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 
-  const dati = { GEO: hex(fnvStr(JSON.stringify(g.GEO))), CONFIG: hex(fnvStr(JSON.stringify(g.CONFIG))) };
+  const dati = { GEO: hex(fnvStr(JSON.stringify(Object.fromEntries(Object.entries(g.GEO).sort(([a], [b]) => (a < b ? -1 : 1)))))), CONFIG: hex(fnvStr(JSON.stringify(g.CONFIG))) };
 
   const net = g.network;
   let len = 0, hNet = 0x811c9dc5;

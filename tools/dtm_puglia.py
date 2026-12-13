@@ -2,8 +2,8 @@
 """
 DTM della Regione Puglia (griglia ASCII a 8 m): analisi in sola lettura (fase 4, blocco 5, 11/12/2026).
 
-Fonte: Regione Puglia, SIT Puglia, «Modello Digitale del Terreno - DTM» (voli 2006–2007, edizione 2008), fogli 454132 e
-454143, UTM 33N WGS84 (EPSG:32633 secondo la scheda dei metadati), solo terreno (niente case né alberi). Licenza Italian
+Fonte: Regione Puglia, SIT Puglia, «Modello Digitale del Terreno - DTM» (voli 2006–2007, edizione 2008), fogli 454131,
+454132, 454143 e 454144, UTM 33N WGS84 (EPSG:32633 secondo la scheda dei metadati), solo terreno (niente case né alberi). Licenza Italian
 Open Data License (IODL 2.0): attribuzione nel README. Gli zip si scaricano da sit.puglia.it e NON vanno nel repository
 (stanno nei Download del committente).
 
@@ -14,7 +14,7 @@ Porta le quote nelle coordinate del diorama (origine `GEO.meta.origine`, est/nor
 
 Uso (serve numpy, pyproj, tifffile; per le immagini anche Pillow):
     python3 tools/dtm_puglia.py riepilogo                    # copertura, buchi, sovrapposizione dei fogli, quote nei punti noti
-    python3 tools/dtm_puglia.py riepilogo --zip A.zip B.zip  # altri file (di norma ~/Downloads/454132_asc.zip e 454143_asc.zip)
+    python3 tools/dtm_puglia.py riepilogo --zip A.zip B.zip  # altri file (di norma ~/Downloads/<foglio>_asc.zip, fogli di tools/fogli_puglia.py)
 """
 import argparse
 import io
@@ -205,16 +205,19 @@ def cmd_riepilogo(args):
         out(f'  quote {v.min():.1f}…{v.max():.1f} m (media {v.mean():.1f}); buchi NODATA {f.nodata}')
         e, n = mondo.locale([f.xll, f.x1, f.x1, f.xll], [f.yll, f.yll, f.y1, f.y1])
         out(f'  angoli nel diorama (e, n): {[(round(float(a)), round(float(b))) for a, b in zip(e, n)]}')
-    a = dtm.fogli
-    if len(a) == 2:
-        x0, x1 = max(a[0].xll, a[1].xll), min(a[0].x1, a[1].x1)
-        y0, y1 = max(a[0].yll, a[1].yll), min(a[0].y1, a[1].y1)
-        if x1 > x0 and y1 > y0:
-            gx, gy = np.meshgrid(np.arange(x0 + 4, x1 - 4, 8.0), np.arange(y0 + 4, y1 - 4, 8.0))
-            d = a[0].at(gx, gy) - a[1].at(gx, gy)
-            d = d[~np.isnan(d)]
-            out(f'\nSovrapposizione dei due fogli: {x1 - x0:.0f} × {y1 - y0:.0f} m, {d.size} punti, differenza media {d.mean():+.2f} m, '
-                  f'scarto tipico {d.std():.2f} m, massimo {np.abs(d).max():.2f} m')
+    from itertools import combinations
+    out('\nSovrapposizioni fra i fogli:')
+    for a, b in combinations(dtm.fogli, 2):
+        x0, x1 = max(a.xll, b.xll), min(a.x1, b.x1)
+        y0, y1 = max(a.yll, b.yll), min(a.y1, b.y1)
+        if x1 - x0 < 16 or y1 - y0 < 16:
+            out(f'  {a.nome} e {b.nome}: non si sovrappongono')
+            continue
+        gx, gy = np.meshgrid(np.arange(x0 + 4, x1 - 4, 8.0), np.arange(y0 + 4, y1 - 4, 8.0))
+        d = a.at(gx, gy) - b.at(gx, gy)
+        d = d[~np.isnan(d)]
+        out(f'  {a.nome} e {b.nome}: {x1 - x0:.0f} × {y1 - y0:.0f} m, {d.size} punti, differenza media {d.mean():+.2f} m, '
+            f'scarto tipico {d.std():.2f} m, massimo {np.abs(d).max():.2f} m')
     e0, e1, n0, n1 = mondo.area
     out('\nCopertura dell\'area del diorama (est ' f'{e0}…{e1}, nord {n0}…{n1}):')
     ge, gn = np.meshgrid(np.arange(e0, e1 + 1, 20.0), np.arange(n0, n1 + 1, 20.0))
@@ -222,6 +225,9 @@ def cmd_riepilogo(args):
     ok = ~np.isnan(z)
     out(f'  {ok.mean() * 100:.0f}% dell\'area ha una quota DTM; nord coperto da {gn[ok].min():.0f} a {gn[ok].max():.0f}, '
           f'est da {ge[ok].min():.0f} a {ge[ok].max():.0f}')
+    for z in geo['meta']['elenco_zolle']:
+        e, n = np.meshgrid(np.arange(z['box'][0], z['box'][1] + 1, 10.0), np.arange(z['box'][2], z['box'][3] + 1, 10.0))
+        out(f"  zolla {z['id']:11s} {100 * np.isfinite(dtm_locale(mondo, dtm, e, n)).mean():5.1f}% coperta{' (tracciato compresso: le quote vere sono altrove)' if z['scala'] == 'compressa' else ''}")
     out('\nQuote nei punti noti (m s.l.m.; «y diorama» = quota − quota0):')
     cop = Copernicus(mondo)
     for nome, e, n in punti_noti(geo):
@@ -874,13 +880,64 @@ def cmd_tutto(args):
     print(f'\nrapporto scritto in {md.relative_to(ROOT)}', file=sys.stderr)
 
 
+# ── Scarto fra la griglia delle quote del diorama e il DTM (branch quote-dtm) ─────────────────────
+
+class Griglia:
+    """La griglia delle quote del diorama (y rispetto a quota0), letta come `Relief.at` di src/terreno.js. `radice`: un'altra copia
+    del sito. Le quote stanno in dati/quote.json; nelle copie di prima del branch quote-dtm in `GEO.dem`."""
+
+    def __init__(self, radice=ROOT):
+        geo = json.loads((radice / 'dati' / 'geo.json').read_text(encoding='utf-8'))
+        f = radice / 'dati' / 'quote.json'
+        d = json.loads(f.read_text(encoding='utf-8')) if f.is_file() else geo
+        leggi = lambda g, e0, n0: (np.cumsum(np.array(interi(g['dati']), float).reshape(g['ny'], g['nx']), axis=1) * g['q'] + geo['meta']['quota0'], g['passo'], e0, n0)
+        self.griglie = [leggi(d['dem'], geo['meta']['area'][0], geo['meta']['area'][2])] + [leggi(g, g['e0'], g['n0']) for g in d.get('fini', [])]
+        self.passo = ' e '.join(str(p) for p in sorted({g[1] for g in self.griglie}))
+
+    def at(self, e, n):
+        e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
+        out_ = np.zeros(e.shape)
+        for k, (z, passo, e0, n0) in enumerate(self.griglie):              # la larga, poi le fini dove ci sono
+            x, y = (e - e0) / passo, (n - n0) / passo
+            ok = (x >= 0) & (y >= 0) & (x <= z.shape[1] - 1) & (y <= z.shape[0] - 1) | (k == 0)
+            x, y = np.clip(x, 0, z.shape[1] - 1.001), np.clip(y, 0, z.shape[0] - 1.001)
+            i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+            fx, fy = x - i, y - j
+            v = (z[j, i] * (1 - fx) + z[j, i + 1] * fx) * (1 - fy) + (z[j + 1, i] * (1 - fx) + z[j + 1, i + 1] * fx) * fy
+            out_ = np.where(ok, v, out_)
+        return out_
+
+
+def cmd_scarti(args):
+    """Δ = griglia del diorama − DTM, su punti ogni 10 m, per zona. Il bosco compresso non c'entra: lì le quote vere sono altrove."""
+    geo = carica_geo()
+    mondo, g, dtm = Mondo(geo), Griglia(Path(args.radice).resolve()), leggi_fogli(args.zip)
+    zolle = {z['id']: z['box'] for z in geo['meta']['elenco_zolle']}
+    z0 = geo['meta']['z0']
+    out(f'## Griglia del diorama (passo {g.passo} m) contro il DTM: Δ = diorama − DTM, in metri (punti ogni 10 m)\n')
+    out('| zona | punti | media | mediana | p10 | p90 | scarto tip. | \\|Δ\\| > 5 m |')
+    out('|---|---|---|---|---|---|---|---|')
+    for nome, (e0, e1, n0, n1) in (('città a sud di nord 873 (fuori dal centro storico)', (*zolle['citta'][:2], zolle['citta'][2], 870)),
+                                   ('fascia nord della città (oltre nord 873)', (*zolle['citta'][:2], 880, zolle['citta'][3])),
+                                   ('P.I.P. a sud di nord 873', (*zolle['pip'][:2], zolle['pip'][2], 870)),
+                                   ('P.I.P. oltre nord 873', (*zolle['pip'][:2], 880, zolle['pip'][3]))):
+        e, n = np.meshgrid(np.arange(e0, e1 + 1, 10.0), np.arange(n0, n1 + 1, 10.0))
+        centro = (e >= z0[0]) & (e <= z0[1]) & (n >= z0[2]) & (n <= z0[3])
+        out(riga_stat(nome, np.where(centro, np.nan, g.at(e, n) - dtm_locale(mondo, dtm, e, n))))
+    out('\nPunti noti della fascia nord (m s.l.m.):')
+    for nome, e, n in (('Stazione', 381, 951), ('Castello Svevo', 574, 1811), ('Parco', 154, 1688), ('Binari RFI a nord', -110, 1531), ('P.I.P. nord', 2400, 1100)):
+        a, b = float(g.at(e, n)), float(dtm_locale(mondo, dtm, e, n))
+        out(f'  {nome:20s} diorama {a:6.1f}   DTM {b:6.1f}   Δ {a - b:+5.1f}')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto), ('cigli', cmd_cigli), ('immagini', cmd_immagini), ('tutto', cmd_tutto)):
+    for nome, fn in (('riepilogo', cmd_riepilogo), ('confronto', cmd_confronto), ('cigli', cmd_cigli), ('immagini', cmd_immagini), ('tutto', cmd_tutto), ('scarti', cmd_scarti)):
         p = sub.add_parser(nome)
         p.add_argument('--zip', nargs='+', default=ZIP_PREDEFINITI, help='zip (o .asc) del DTM; di norma i due fogli nei Download')
         p.add_argument('--rifai', action='store_true', help='rimisura il terreno del diorama invece di usare la cache in tools/.cache')
+        p.add_argument('--radice', default=str(ROOT), help='solo per scarti: un\'altra copia del sito (per esempio main in tools/test/shots/…)')
         p.set_defaults(fn=fn)
     args = ap.parse_args()
     args.fn(args)

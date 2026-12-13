@@ -1,26 +1,21 @@
-Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d), branch **`main`**. Rispondi sempre in italiano.
+Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
 
-**Pulizia fatta il 13/12/2026** sul branch `pulizia-strade-test` (due commit più i documenti): la macchia puntinata di Via
-Trieste era la testa di una via cieca (`GEO.deco`, Vicolo `d112`) sovrapposta all'asfalto, e ora il nastro si ferma al bordo
-della carreggiata; `prestazioni.mjs` misura le viste di guida a tappe fisse, e tre esecuzioni di fila danno gli stessi numeri.
-Nuovo riferimento del telefono «centro»: 351 066 (margine ~9k sul tetto provvisorio di 360k). Dettagli in `docs/DESIGN.md` 8c
-punto 7 e in cima a `docs/DA_FARE.md`. Push e PR li fa il committente (o li chiede): la PR verso `main` la unisce da GitHub.
+**Branch `quote-dtm` finito il 13/12/2026** (non pubblicato finché non lo dico io): quote vere del DTM in tutta la città e nel
+P.I.P., griglia a 15 m in `dati/quote.json`, binari e ponti in `dati/opere.json` con criterio ed eccezioni in `tools/opere.py`.
+Dettagli in `docs/DESIGN.md` 3c e in cima a `docs/DA_FARE.md`.
+
+Roadmap approvata: ~~quote-dtm~~ → **zolle-streaming** → perimetro-nord → bosco-reale. Architettura approvata: `to_local` fermo su
+Gravina, origine per zolla per le aree lontane future. Altamura, Poggiorsini, treno e Bari sono visione futura: non implementarli.
 
 Prima di tutto:
-1. `git fetch origin --prune` e `git switch main && git pull --ff-only`: controlla che l'unione ci sia (`git log --oneline -5`,
-   deve comparire il merge della PR di `pulizia-strade-test`). Se manca, fermati e dimmelo.
-2. Elimina il branch, solo se è unito: `git branch -d pulizia-strade-test` e, se esiste ancora sul remoto, `git push origin
-   --delete pulizia-strade-test` (hai già l'ok). Non toccare gli altri branch (né quelli del 9 dicembre) né i file non
-   tracciati (`.claude/worktrees/`, `.codegraph/`, `.graphifyignore`).
-3. GitHub Pages: ultima esecuzione del deploy riuscita (`gh run list --limit 3`) e `cd tools/test && npm run pages` verde.
-4. Chiedimi quale lavoro scegliere fra: nuove facciate (programma sospeso qui sotto) restando nel margine di ~9k sul telefono,
-   un altro landmark `.glb` (candidati misurati il 13/12: Cola Cola 1 424 triangoli, Castello Svevo 912, Villa Comunale con
-   i Caduti 2 916, Madonna della Stella 246: nessun risparmio vero, solo resa), i fogli nord (solo con l'ok) o i punti
-   aperti: arcate del ponte contro una foto frontale, l'ombra puntinata sotto l'edificio sopra il Vicolo `d112` (e 485–505,
-   n −190…−200). Aspetta l'ok prima di toccare `src/`, `modelli/` o `tools/blender/`.
+1. `git fetch origin --prune`; controlla se la PR di `quote-dtm` è unita. Se il branch non è ancora pubblicato o unito, dimmelo e
+   fermati. Se è unita: `git switch main && git pull --ff-only`, deploy di Pages riuscito, `cd tools/test && npm run pages` verde.
+2. Proponimi il piano del branch `zolle-streaming` (dati per zolla caricati su richiesta, `Dati.chiediZolla`, sezione 1b e 2b di
+   `docs/DESIGN.md`) senza toccare file, e aspetta il mio ok.
 
-Ogni lavoro nuovo su un branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta
-nelle prove; fermati per mostrare gli scatti prima di push e PR.
+Regole: branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta; fermati per
+mostrare gli scatti prima di push e PR. Non toccare i branch del 9 dicembre né i file non tracciati (`.claude/worktrees/`,
+`.codegraph/`, `.graphifyignore`). `dati/geo.json`, `quote.json` e `opere.json` non si modificano a mano.
 
 ---
 

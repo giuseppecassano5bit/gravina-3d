@@ -74,6 +74,7 @@ from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, mappin
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
+import opere
 import fogli_puglia                                 # fase 4, blocco 8: i fogli CTR/DTM della Regione Puglia
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -214,6 +215,8 @@ WEST_RIM = [(-240, -420), (-205, -300), (-182, -160), (-168, 20), (-156, 113), (
 
 CACHE = Path(__file__).with_name('.cache')
 ROOT = Path(__file__).resolve().parent.parent
+OPERE_JSON = ROOT / 'dati' / 'opere.json'   # branch quote-dtm: binari, ponti e rilevati (tools/opere.py; Dati.carica li mette in GEO.rails e GEO.testate)
+QUOTE_JSON = ROOT / 'dati' / 'quote.json'   # branch quote-dtm: le griglie delle quote in un file loro (Dati.carica le mette in GEO.dem e GEO.fini)
 GEO_JSON = ROOT / 'dati' / 'geo.json'   # refactor v2 (passo 3): i dati non stanno più dentro index.html
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1731,6 +1734,7 @@ def build_features(data):
 # 4b. Città moderna: quote reali, uso del suolo, altezze stimate, ferrovie, luoghi
 # ─────────────────────────────────────────────────────────────────────────────
 DEM_STEP = 30             # m: passo della griglia delle quote in GEO
+FINE_STEP = 15            # m: passo delle griglie fini (branch quote-dtm), una per zolla a scala reale coperta tutta dal DTM
 COVER_STEP = 15           # m: passo della griglia dell'uso del suolo in GEO
 COVER = {'campagna': 0, 'citta': 1, 'parco': 2, 'bosco': 3, 'campo': 4, 'uliveto': 5, 'industria': 6,
          'cimitero': 7, 'sport': 8, 'piazza': 9, 'macchia': 10, 'cava': 11, 'querce': 12, 'bruciato': 13, 'fitto': 14, 'roccia': 15,
@@ -1951,6 +1955,60 @@ def ground_model(dem_at, buildings, dtm_at=None):
         return at
     print(f'  quote: griglia {grid.shape[1]} × {grid.shape[0]} ogni {DEM_STEP} m, da {grid.min():.0f} a {grid.max():.0f} m s.l.m.')
     return campiona(G), grid, A, E, N, campiona(Gcop)
+
+
+def griglia_diorama(grid, fini):
+    """La quota (m s.l.m.) che il diorama legge in un punto: la griglia fine della zolla se c'è, altrimenti la larga (Relief.at)."""
+    tutte = [(f['z'], FINE_STEP, f['e0'], f['n0']) for f in fini] + [(grid, DEM_STEP, BOUND[0], BOUND[2])]
+
+    def at(e, n):
+        for z, passo, e0, n0 in tutte:
+            x, y = (e - e0) / passo, (n - n0) / passo
+            if z is grid or (0 <= x <= z.shape[1] - 1 and 0 <= y <= z.shape[0] - 1):
+                x, y = min(max(x, 0), z.shape[1] - 1.001), min(max(y, 0), z.shape[0] - 1.001)
+                i, j = int(x), int(y)
+                fx, fy = x - i, y - j
+                return (z[j, i] * (1 - fx) + z[j, i + 1] * fx) * (1 - fy) + (z[j + 1, i] * (1 - fx) + z[j + 1, i + 1] * fx) * fy
+    return at
+
+
+def quote_fini(dtm_at, grid):
+    """
+    Branch quote-dtm: le quote a FINE_STEP m delle zolle a scala reale che il DTM copre tutte (città, P.I.P.); altrove, e nelle
+    zolle compresse del bosco, vale la griglia a DEM_STEP m (`grid`). Il DTM è a 8 m: letto ogni 5 m e smussato di mezzo passo
+    (7,5 m) contro l'aliasing. Dove la zolla confina con una compressa le ultime file tornano alla griglia larga in 60 m, così
+    al confine non c'è gradino. Ogni griglia dice da sé origine e passo: una zolla nuova aggiunge la sua.
+    """
+    if dtm_at is None:
+        return []
+    f, M = 5, 60
+    gj, gi = np.arange(grid.shape[0]), np.arange(grid.shape[1])
+
+    def larga(e, n):
+        x, y = np.clip((e - BOUND[0]) / DEM_STEP, 0, len(gi) - 1.001), np.clip((n - BOUND[2]) / DEM_STEP, 0, len(gj) - 1.001)
+        i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+        fx, fy = x - i, y - j
+        return (grid[j, i] * (1 - fx) + grid[j, i + 1] * fx) * (1 - fy) + (grid[j + 1, i] * (1 - fx) + grid[j + 1, i + 1] * fx) * fy
+    out = []
+    for zid, _, _, scala, (e0, e1, n0, n1) in ELENCO_ZOLLE:
+        if scala != 'reale':
+            continue
+        EE, NN = np.meshgrid(np.arange(e0 - M, e1 + M + 1, f, dtype=float), np.arange(n0 - M, n1 + M + 1, f, dtype=float))
+        Z = dtm_at(EE, NN)
+        if not np.isfinite(Z).all():
+            print(f'  quote fini: la zolla {zid} non è tutta coperta dal DTM, resta a {DEM_STEP} m')
+            continue
+        s, k = slice(M // f, -(M // f), FINE_STEP // f), FINE_STEP / 2 / f
+        Z, EE, NN = blur(Z, k)[s, s], EE[s, s], NN[s, s]
+        w = np.ones_like(Z)
+        for b in BOSCHI:                              # distanza dal rettangolo della zolla compressa
+            d = np.hypot(np.maximum(0, np.maximum(b[0] - EE, EE - b[1])), np.maximum(0, np.maximum(b[2] - NN, NN - b[3])))
+            t = np.clip(d / 60, 0, 1)
+            w = np.minimum(w, t * t * (3 - 2 * t))
+        Z = Z * w + larga(EE, NN) * (1 - w)
+        out.append({'zolla': zid, 'e0': e0, 'n0': n0, 'z': Z})
+        print(f'  quote fini: zolla {zid}, griglia {Z.shape[1]} × {Z.shape[0]} ogni {FINE_STEP} m, da {Z.min():.0f} a {Z.max():.0f} m s.l.m.')
+    return out
 
 
 def river_bed(river, dem_light, smooth=60):
@@ -3755,16 +3813,17 @@ def build_rails(data):
                     rails.append({'gauge': 0 if sg['class'] == 'narrow_gauge' else 1, 'bridge': bridge, 'line': g.simplify(0.5)})
     # Blocco M2: i ponti dei binari come in OSM (Overture a Via Spinazzola chiude il ponte RFI 18 m prima,
     # proprio sopra la via): i tratti dentro un ponte OSM diventano ponte.
-    osm_bridges = [LineString([to_local(g['lon'], g['lat']) for g in el['geometry']]) for el in osm_m2()
+    # Branch quote-dtm: per scartamento, così il ponte RFI non fa diventare ponte anche la FAL che ci passa sotto.
+    osm_bridges = [(0 if el['tags'].get('railway') == 'narrow_gauge' else 1, LineString([to_local(g['lon'], g['lat']) for g in el['geometry']])) for el in osm_m2()
                    if el.get('type') == 'way' and (el.get('tags') or {}).get('railway') and (el.get('tags') or {}).get('bridge')]
     if osm_bridges:
-        zone = shapely.union_all([b.buffer(2.5, cap_style='flat') for b in osm_bridges])
+        zone = {k: shapely.union_all([b.buffer(2.5, cap_style='flat') for g, b in osm_bridges if g == k]) for k in (0, 1)}
         out = []
         for r in rails:
-            if r['bridge'] or not r['line'].intersects(zone):
+            if r['bridge'] or not r['line'].intersects(zone[r['gauge']]):
                 out.append(r)
                 continue
-            for part, bridge in ((r['line'].intersection(zone), True), (r['line'].difference(zone), False)):
+            for part, bridge in ((r['line'].intersection(zone[r['gauge']]), True), (r['line'].difference(zone[r['gauge']]), False)):
                 part = shapely.line_merge(part) if part.geom_type == 'MultiLineString' else part
                 for g in getattr(part, 'geoms', [part]):
                     if g.geom_type == 'LineString' and g.length > 3:
@@ -4102,11 +4161,11 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         C += [b['kind'], nid(b['name']) + 1, round(b['height'] * 10), len(rings)]
         for r in rings:
             C += ring_ints(r.coords[:-1], 0.25)
-    g = extra['ground']
-    q = np.round((g - ALT0) / 0.25).astype(int)               # quote a passo di 0,25 m
-    dem = []
-    for row in q:
-        dem += [int(row[0])] + [int(v) for v in np.diff(row)]
+
+    def griglia(z, passo):                                     # quote a passo di 0,25 m, differenze lungo la riga
+        q = np.round((z - ALT0) / 0.25).astype(int)
+        return {'passo': passo, 'nx': z.shape[1], 'ny': z.shape[0], 'q': 0.25,
+                'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
     cov, runs = extra['cover'].ravel(), []
     k = 0
     while k < len(cov):
@@ -4131,12 +4190,10 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'deco': varint(D),
         'buildings': varint(B),
         'city': varint(C),
-        'dem': {'passo': DEM_STEP, 'nx': g.shape[1], 'ny': g.shape[0], 'q': 0.25, 'dati': varint(dem)},
         'cover': {'passo': COVER_STEP, 'nx': extra['cover'].shape[1], 'ny': extra['cover'].shape[0], 'dati': varint(runs)},
         'arches': [[nid(a['name']), a['width'], flat(a['poly'].exterior.coords[:-1])] for a in arches],
         'river': flat(feats['river'].coords),
         'riverY': [round(float(y) - ALT0, 1) for y in extra['riverY']],
-        'rails': [[r['gauge'], int(r['bridge']), flat(r['line'].coords, 0)] for r in extra['rails']],
         'cliffs': [flat(c.coords) for c in feats['cliffs']],
         'walls': [flat(w.coords) for w in feats['walls'] if w.geom_type == 'LineString'],
         'views': [[round(g.centroid.x, 1), round(g.centroid.y, 1), nid(n)] for g, n in feats['views']],
@@ -4164,16 +4221,29 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     keys = []
     for k, v in geo.items():
-        if k in ('arches', 'places', 'pois', 'areas', 'cliffs', 'walls', 'views', 'bridges', 'steps', 'rails'):
+        if k in ('arches', 'places', 'pois', 'areas', 'cliffs', 'walls', 'views', 'bridges', 'steps'):
             keys.append(f'  {dump(k)}: [\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]')
         else:
             keys.append(f'  {dump(k)}: {dump(v)}')
-    return '{\n' + ',\n'.join(keys) + '\n}\n'
+    quote = {
+        '_nota': 'Generato da tools/genera_dati.py: non modificare a mano. Quote del terreno fuori dal centro storico, rispetto a meta.quota0 di geo.json: '
+                 'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). `dem` è la griglia larga di tutta l\'area, `fini` quelle delle zolle coperte dal DTM '
+                 '(dove c\'è, vale la fine). Dati.carica le mette in GEO.dem e GEO.fini.',
+        'dem': griglia(extra['ground'], DEM_STEP),
+        'fini': [{'zolla': f['zolla'], 'e0': f['e0'], 'n0': f['n0'], **griglia(f['z'], FINE_STEP)} for f in extra['fini']],
+    }
+    righe = lambda v: '[\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]' if v else '[]'
+    opere_txt = '{\n' + ',\n'.join(f'  {dump(k)}: {righe(v) if isinstance(v, list) else dump(v)}' for k, v in extra['opere'].items()) + '\n}\n'
+    return '{\n' + ',\n'.join(keys) + '\n}\n', opere_txt, '{\n' + ',\n'.join(f'  {dump(k)}: {dump(v)}' for k, v in quote.items()) + '\n}\n'
 
 
-def write_geo(text: str):
-    """Scrive dati/geo.json, che index.html carica con fetch() all'avvio (refactor v2, passo 3)."""
-    json.loads(text)                            # deve essere JSON valido: altrimenti non si scrive niente
+def write_geo(text: str, opere_txt: str, quote: str):
+    """Scrive dati/geo.json, dati/opere.json e dati/quote.json, che index.html carica con fetch() all'avvio (refactor v2, passo 3)."""
+    json.loads(text), json.loads(opere_txt), json.loads(quote)         # devono essere JSON validi: altrimenti non si scrive niente
+    QUOTE_JSON.write_text(quote, encoding='utf-8')
+    OPERE_JSON.write_text(opere_txt, encoding='utf-8')
+    print(f'  {OPERE_JSON.relative_to(ROOT)} aggiornato ({len(opere_txt.encode()) / 1024:.0f} KB di dati)')
+    print(f'  {QUOTE_JSON.relative_to(ROOT)} aggiornato ({len(quote.encode()) / 1024:.0f} KB di dati)')
     GEO_JSON.parent.mkdir(exist_ok=True)
     GEO_JSON.write_text(text, encoding='utf-8')
     print(f'  {GEO_JSON.relative_to(ROOT)} aggiornato ({len(text.encode()) / 1024:.0f} KB di dati)')
@@ -4282,8 +4352,13 @@ def main():
     meninni_ruderi(city)
     scacchi = casino_scacchi(city)
     sport_n5b = sportland(city)
+    # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
+    fini = quote_fini(dtm_at, ground)
+    rails = build_rails(data)
     extra = {
-        'ground': ground, 'cover': cover, 'rails': build_rails(data), 'pois': city_pois(osm),
+        'opere': opere.dati(rails, edges, griglia_diorama(ground, fini), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
+                            lambda e: in_z0(e) or e['name'] == BRIDGE_ROUTE_NAME),
+        'ground': ground, 'fini': fini, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
         'riverY': river_bed(feats['river'], letto, 30 if dtm_at else 60), 'rims': rims,
         'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
@@ -4297,7 +4372,7 @@ def main():
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }
     print('5. Scrittura')
-    write_geo(encode(edges, deco, pos, old, city, arches, feats, extra))
+    write_geo(*encode(edges, deco, pos, old, city, arches, feats, extra))
     print(f'  fatto in {time.time() - t0:.0f} s')
     if args.anteprima:
         preview(args.anteprima, edges, deco, old, city, arches, feats, extra)
