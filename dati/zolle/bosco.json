@@ -1,0 +1,8 @@
+{
+  "_nota": "Generato da tools/zolle.py: non modificare a mano (formato in testa allo script).",
+  "versione": 1,
+  "id": "bosco",
+  "origine": [40.8174,16.4134],
+  "base": [-840,-2580],
+  "edifici": {"q":0.25,"nomi":["Area Quercus"],"indici":"8-D","dati":"SC8CCIyvHgmGrF9ElBqBsF-E"}
+}

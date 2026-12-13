@@ -75,6 +75,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 import opere
+import zolle
 import fogli_puglia                                 # fase 4, blocco 8: i fogli CTR/DTM della Regione Puglia
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -4247,6 +4248,7 @@ def write_geo(text: str, opere_txt: str, quote: str):
     GEO_JSON.parent.mkdir(exist_ok=True)
     GEO_JSON.write_text(text, encoding='utf-8')
     print(f'  {GEO_JSON.relative_to(ROOT)} aggiornato ({len(text.encode()) / 1024:.0f} KB di dati)')
+    zolle.dividi(ROOT)                                   # edifici della città e quote fini in dati/zolle/ (tools/zolle.py)
     aggiorna_versioni()
 
 

@@ -114,9 +114,37 @@ const r = await page.evaluate(() => {
   giro.cestaDallaVia = +(cesta.d - cesta.edge.width / 2).toFixed(1);
   return { problemi: g.problems, monumenti: g.landmarks.length, casesullastrada: invasioni, esempi, dettaglisullastrada: dettagli, giro, simulazione: g.driver.simulate(3600, { step: 1 / 20 }) };
 });
+// Streaming dei riquadri attivo (zolle-streaming): venti minuti di guida vera con scarico immediato, il caso più severo. Il
+// controllo qui sopra ha bisogno di tutta la mappa montata; qui nessun riquadro inquadrato vicino deve mancare, la console
+// deve restare pulita e la memoria della scheda limitata.
+r.streaming = await page.evaluate(() => {
+  const g = window.gravina, T = g.Tiles;
+  T.scarico = true;
+  g.CONFIG.city.stream.attesa = 0;
+  let scaricati = 0, mancanti = 0, maxVivi = 0;
+  const scarica = T.scarica.bind(T);
+  T.scarica = (t) => { const ok = scarica(t); if (ok) scaricati++; return ok; };
+  const F = new g.THREE.Frustum(), M = new g.THREE.Matrix4();
+  g.useVehicle('car');
+  g.driver.start();
+  g.rig.snap(g.driver);
+  for (let s = 0; s < 1200; s++) {
+    g.advance(1);
+    const c = g.camera;
+    c.updateMatrixWorld();
+    F.setFromProjectionMatrix(M.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
+    let vivi = 0;
+    for (const t of T.list) {
+      if (t.mesh) { vivi++; continue; }
+      if (F.intersectsBox(t.box) || Math.hypot(Math.max(t.e0 - c.position.x, 0, c.position.x - t.e1), Math.max(t.n0 + c.position.z, 0, -c.position.z - t.n1)) < g.CONFIG.city.stream.carica) mancanti++;
+    }
+    maxVivi = Math.max(maxVivi, vivi);
+  }
+  return { scaricati, mancanti, maxVivi, riquadri: T.list.length };
+});
 console.log(JSON.stringify(r, null, 2));
 const G = r.giro;
 const ok = report(logs) && r.problemi.length === 0 && r.casesullastrada === 0 && Object.keys(r.dettaglisullastrada).length === 0
-  && G.sottoQuota === 0 && G.fuoriZolla === 0 && G.nan === 0 && G.bosco === 0 && G.cestaDallaVia > 3.2;
+  && r.streaming.mancanti === 0 && r.streaming.scaricati > 0 && G.sottoQuota === 0 && G.fuoriZolla === 0 && G.nan === 0 && G.bosco === 0 && G.cestaDallaVia > 3.2;
 await browser.close();
 process.exit(ok ? 0 : 1);

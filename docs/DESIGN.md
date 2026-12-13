@@ -51,12 +51,31 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
   qualche minuto senza nomi con l'impronta, quindi gli URL dei dati portano `?v=<impronta del file>` (scritti da
   `tools/precarica.mjs`): il codice vecchio in cache chiede i dati vecchi, il nuovo i nuovi. Il resto del rischio (moduli
   nuovi e vecchi mescolati per qualche minuto dopo un deploy) è accettato. `npm run pages` prova il sito come su Pages.
-- **Dati per zolla** (fase 4, blocco 8, gancio pronto e spento): ogni zolla di `GEO.meta.elenco_zolle` dice da quale file
-  arrivano i suoi dati pesanti (`dati`). Oggi tutte valgono `'geo'` (tutto in `dati/geo.json`, scaricato all'avvio) e
-  `Dati.pronta(z)` è sempre vera; ogni riquadro sa la sua zolla (`t.zolla`) e `Tiles.build` aspetta `Dati.chiediZolla(z)` se i
-  dati non ci sono. Una zolla nuova potrà avere `dati/zolle/<id>.json` con la sua versione `v`: restano da scrivere, quando
-  entra davvero, come i suoi dati si uniscono a `GEO`, il precaricamento in `tools/precarica.mjs` e i controlli di `pages`.
-  È il blocco 3 della fase 4 (dati a riquadri), rinviato qui e tenuto al minimo: con i dati di oggi non conviene dividere.
+- **Dati per zolla** (branch `zolle-streaming`, 13/12/2026): gli edifici e le griglie a 15 m stanno in
+  `dati/zolle/<id>.json` (`citta`, `pip`, `bosco`, `vivaio`; la zolla del vivaio sud non ha file), scritti da `tools/zolle.py`
+  (lo chiama `genera_dati.py`). Formato: `origine` (lat, lon), `quote.fini`, `edifici` con gli indici originali (l'indice è il
+  seme dell'aspetto, va conservato); coordinate relative a `origine`, per le aree lontane future (`to_local` resta fermo su
+  Gravina). La griglia a 30 m resta in `quote.json`, la rete e tutto il resto in `geo.json`. In `GEO.meta.elenco_zolle`,
+  `avvio` dice se il file si scarica subito (oggi tutti) o a richiesta (`Dati.chiediZolla`, provato da
+  `tools/test/richiesta.mjs` su una copia). **Limite**: una zolla con luoghi curati (ref, scuole, fiera, Meninni, giardini
+  delle villette, Raddrizza, rifiniture del castello) non può essere a richiesta, perché quei luoghi leggono gli edifici
+  all'avvio; i monumenti di una zolla a richiesta vogliono un `at` esplicito.
+- **Streaming dei riquadri** (stesso branch): `Tiles.stream` (`src/riquadri.js`, parametri in `CONFIG.city.stream`) a ogni
+  fotogramma costruisce, entro 7 ms, ciò che **serve** (entro 1 200 m in pianta da camera o mezzo, **oppure inquadrato**:
+  nebbia e piano lontano si misurano in profondità, agli angoli dello schermo si vede oltre) e scarica (`Tiles.scarica`,
+  `dispose` della geometria) ciò che non serve da 4 s ed è oltre 1 350 m; al massimo 60 riquadri scaricabili vivi. Il
+  teletrasporto costruisce tutto il raggio sotto la dissolvenza (fino a circa 250 ms a freddo su Mac). Un riquadro rifatto è
+  identico byte per byte; con `&copie` e `buildAll()` lo scarico è spento.
+- **Che cosa si scarica e che cosa no** (oggi 189 riquadri: 130 «liberi», 59 fissi). Fissi: centro storico (riquadri fini),
+  monumenti e tutto ciò che usa strati preparati (`builderAt`, `later`, giardini delle villette, piazze). Non si scaricano mai
+  neppure le **celle da 60 m** (dettagli minori, circa 52 MB sulla scheda), le istanze di alberi, muretti e balconi, il bosco
+  fitto, le cache dei riquadri (circa 15 MB di memoria JS) e i dati globali (`GEO`, rete, minimappa, griglia dei tetti).
+- **Nota per 2b (perimetro-nord) e 3 (bosco-reale)**: edifici generici e terreno nuovi finiscono nei riquadri liberi e pesano
+  solo quando sono vicini o inquadrati. Ma **non tutto**: le case disegnate come villette (tipo 13) mettono balconi,
+  terrazze e giardini nelle celle e nelle istanze, che restano; alberi e muretti restano come istanze; ogni facciata o luogo
+  curato rende fisso il suo riquadro; un bosco fatto come `Forest` si costruisce all'avvio e resta tutto. Quindi sul telefono:
+  le zone nuove di sole case generiche costano poco; villette e bosco fitto aggiungono peso fisso, da misurare
+  (`scarico.mjs`, `memoria.mjs`) e, se serve, da rendere a loro volta scaricabile prima di estenderli.
 - **In locale** serve un server (`npm run serve` in `tools/test`); da `file://` la pagina lo dice.
 - **Peso**: 59 file, 1 802 KB (647 KB compressi file per file come li serve Pages) contro 1 756 KB (603 KB compressi) del
   file unico: compressi uno per uno i file guadagnano un po' meno. Il guadagno vero arriva con la fase 4 (riquadri caricati

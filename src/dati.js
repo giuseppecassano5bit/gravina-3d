@@ -49,25 +49,42 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=a1db61c4f1', opere: 'dati/opere.json?v=e26fa87e05', quote: 'dati/quote.json?v=bae2bfcccd', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  file: { geo: 'dati/geo.json?v=1034492f74', opere: 'dati/opere.json?v=e26fa87e05', quote: 'dati/quote.json?v=22a8ef48f0', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  /** Dati divisi per zolla, caricati all'avvio (tools/zolle.py): l'elenco lo scrive tools/precarica.mjs da geo.json. */
+  fileZolle: ['dati/zolle/citta.json?v=afafa4c9da', 'dati/zolle/pip.json?v=f1a58ee37c', 'dati/zolle/bosco.json?v=1014e37e57', 'dati/zolle/vivaio.json?v=04e10c400e'],
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {
-    return (this._richiesta ??= Promise.all(Object.entries(this.file).map(async ([k, f]) => {
+    const scarica = async (f) => {
       const r = await fetch(new URL(f, document.baseURI));
       if (!r.ok) throw Object.assign(new Error(`${f}: ${r.status} ${r.statusText}`), { name: 'DatiMancanti' });
-      return [k, await r.json()];
-    })).then(Object.fromEntries));
+      return r.json();
+    };
+    return (this._richiesta ??= Promise.all([
+      Promise.all(Object.entries(this.file).map(async ([k, f]) => [k, await scarica(f)])).then(Object.fromEntries),
+      Promise.all(this.fileZolle.map(scarica)),
+    ]).then(([d, zolle]) => ({ ...d, zolle })));
+  },
+  /** Metri (est, nord) dall'origine di Gravina (GEO.meta.origine) a quella di un file di zolla: oggi zero per tutte. */
+  scarto([lat, lon]) {
+    const [lat0, lon0] = GEO.meta.origine;
+    return [(lon - lon0) * 111320 * Math.cos((lat0 * Math.PI) / 180), (lat - lat0) * 111132];
   },
   /** Aspetta i dati e li mette nelle costanti di sempre. */
   async carica() {
     const d = await this.richiedi();
     Object.assign(GEO, d.geo, {
-      dem: d.quote.dem, fini: d.quote.fini ?? [],
+      dem: d.quote.dem,
       rails: d.opere.binari.map((b) => [b.scartamento === 1435 ? 1 : 0, b.ponte ? 1 : 0, b.asse, b.profilo, b.trincea ?? null]),
       testate: d.opere.vie.flatMap((v) => v.testate),
     });
     decodificaGEO();
+    // le griglie fini: quelle rimaste in quote.json (zolle a richiesta) e quelle dei file di zolla, riportate su Gravina
+    GEO.fini = [...(d.quote.fini ?? []), ...d.zolle.flatMap((f) => {
+      const [de, dn] = this.scarto(f.origine);
+      return (f.quote?.fini ?? []).map((g) => ({ ...g, e0: g.e0 + de, n0: g.n0 + dn }));
+    })];
+    for (const f of d.zolle) if (DATA.zolle().find((z) => z.id === f.id)?.avvio) DATA.aggiungiEdifici(f);
     CTR_ALTEZZE.push(...d.ctr.altezze);
     CTR_UNITA.push(...d.ctr.unita);
     EARTH_TETTI.push(...d.tetti.tetti);
@@ -77,22 +94,26 @@ const Dati = {
   },
 
   /*
-   * Fase 4, blocco 8: gancio per i dati divisi per zolla. Oggi ogni zolla ha `dati: 'geo'` (tutto in dati/geo.json, già qui
-   * all'avvio) e questi metodi non scaricano nulla. Una zolla nuova (i fogli nord) potrà avere `dati: 'zolle/<id>.json'` con
-   * la sua versione `v` scritta dalla pipeline: il file si chiede quando serve un suo riquadro (Tiles.build, buildSome) e,
-   * arrivato, sta in `arrivate`. Da scrivere quando la zolla entra davvero: come i suoi dati si uniscono a GEO, il
-   * precaricamento in tools/precarica.mjs e i controlli di tools/test/pages.mjs (vedi docs/DESIGN.md, 1b).
+   * Zolle a richiesta (`avvio: false` in GEO.meta.elenco_zolle, tools/zolle.py): il file si chiede quando serve un loro
+   * riquadro (Tiles.build); arrivano gli edifici. Vie e quote sono sempre tutte all'avvio. Oggi tutte le zolle sono
+   * all'avvio: il percorso lo prova tools/test/richiesta.mjs.
    */
   arrivate: new Map(),
   _chieste: new Map(),
-  /** Vero se i dati della zolla sono già qui (sempre, per le zolle in geo.json e fuori dalle zolle). */
-  pronta(z) { return !z || z.dati === 'geo' || this.arrivate.has(z.id); },
+  /** Chiamata da main: (zolla, edifici nuovi) quando arriva il file di una zolla a richiesta, prima che i suoi riquadri si costruiscano. */
+  quandoArriva: null,
+  /** Vero se i dati della zolla sono già qui (sempre, per le zolle caricate all'avvio, senza file proprio e fuori dalle zolle). */
+  pronta(z) { return !z || z.dati === 'geo' || z.avvio || this.arrivate.has(z.id); },
   /** Chiede i dati della zolla, una volta sola; la promessa si risolve quando sono arrivati. */
   chiediZolla(z) {
     if (this.pronta(z)) return Promise.resolve();
     return (this._chieste.get(z.id) ?? this._chieste.set(z.id, fetch(new URL(`dati/${z.dati}${z.v ? `?v=${z.v}` : ''}`, document.baseURI))
       .then((r) => { if (!r.ok) throw new Error(`dati/${z.dati}: ${r.status}`); return r.json(); })
-      .then((j) => { this.arrivate.set(z.id, j); })
+      .then((j) => {
+        const nuovi = DATA.aggiungiEdifici(j);
+        this.quandoArriva?.(z, nuovi);
+        this.arrivate.set(z.id, j);                            // per ultima: da qui i riquadri della zolla si possono costruire
+      })
       .catch((e) => { this._chieste.delete(z.id); console.warn('[Dati] zolla', z.id, e.message); })).get(z.id));
   },
 };
@@ -153,22 +174,32 @@ const COVER = { CAMPAGNA: 0, CITTA: 1, PARCO: 2, BOSCO: 3, CAMPO: 4, ULIVETO: 5,
 const DATA = {
   name: (i) => (i >= 0 ? GEO.names[i] : null),
 
-  /** Edifici della città moderna (decodificati una volta sola): { kind, name, height, rings, bb, c }. */
-  city() {
-    if (this._city) return this._city;
-    const r = CODEC.reader(GEO.city), [e0, , n0] = GEO.meta.area, out = [];
+  /** Edifici della città moderna: { index, kind, name, height, rings, bb, c }, nell'ordine dell'elenco intero. */
+  _city: [],
+  city() { return this._city; },
+  /**
+   * Aggiunge gli edifici di un file di zolla (formato in tools/zolle.py) e li restituisce. `index` è il posto nell'elenco
+   * intero: fa da seme all'aspetto delle case, quindi non dipende da quali zolle sono arrivate.
+   */
+  aggiungiEdifici(f) {
+    const [de, dn] = Dati.scarto(f.origine), e0 = f.base[0] + de, n0 = f.base[1] + dn, q = f.edifici.q;
+    const posti = CODEC.reader(f.edifici.indici), r = CODEC.reader(f.edifici.dati), nuovi = [];
+    let index = 0;
     while (!r.done) {
-      const kind = r.int(), name = DATA.name(r.int() - 1), height = r.int() / 10, rings = [];
+      index += posti.int();
+      const kind = r.int(), name = f.edifici.nomi[r.int() - 1] ?? null, height = r.int() / 10, rings = [];
       for (let k = r.int(); k > 0; k--) {
         const n = r.int(), ring = [];
         let x = r.int(), y = r.int();
-        ring.push([e0 + x * 0.25, n0 + y * 0.25]);
-        for (let i = 1; i < n; i++) { x += r.int(); y += r.int(); ring.push([e0 + x * 0.25, n0 + y * 0.25]); }
+        ring.push([e0 + x * q, n0 + y * q]);
+        for (let i = 1; i < n; i++) { x += r.int(); y += r.int(); ring.push([e0 + x * q, n0 + y * q]); }
         rings.push(ring);
       }
-      out.push({ kind, name, height, rings, bb: Plane.bbox(rings[0]), c: Plane.centroid(rings[0]) });
+      nuovi.push({ index, kind, name, height, rings, bb: Plane.bbox(rings[0]), c: Plane.centroid(rings[0]) });
     }
-    return (this._city = out);
+    this._city.push(...nuovi);
+    this._city.sort((a, b) => a.index - b.index);
+    return nuovi;
   },
   /**
    * Fase 4, blocco 8: le zolle descritte nei dati (`GEO.meta.elenco_zolle`, da tools/genera_dati.py): { id, nome, tipo

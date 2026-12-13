@@ -891,7 +891,11 @@ class Griglia:
         f = radice / 'dati' / 'quote.json'
         d = json.loads(f.read_text(encoding='utf-8')) if f.is_file() else geo
         leggi = lambda g, e0, n0: (np.cumsum(np.array(interi(g['dati']), float).reshape(g['ny'], g['nx']), axis=1) * g['q'] + geo['meta']['quota0'], g['passo'], e0, n0)
-        self.griglie = [leggi(d['dem'], geo['meta']['area'][0], geo['meta']['area'][2])] + [leggi(g, g['e0'], g['n0']) for g in d.get('fini', [])]
+        fini = list(d.get('fini', []))
+        for z in geo['meta'].get('elenco_zolle', []):        # branch zolle-streaming: le griglie fini nei file di zolla
+            if z.get('avvio'):
+                fini += json.loads((radice / 'dati' / z['dati']).read_text(encoding='utf-8')).get('quote', {}).get('fini', [])
+        self.griglie = [leggi(d['dem'], geo['meta']['area'][0], geo['meta']['area'][2])] + [leggi(g, g['e0'], g['n0']) for g in fini]
         self.passo = ' e '.join(str(p) for p in sorted({g[1] for g in self.griglie}))
 
     def at(self, e, n):

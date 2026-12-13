@@ -135,7 +135,7 @@ diventate moduli ES in `src/` (ogni modulo dice in testa da quale sezione viene)
 | 4 | `terreno.js` | canyon sul corso reale del torrente, falesie, gradoni e discesa dei rioni Piaggio e Fondovico (`RIONI`) |
 | 5 | `rete.js` | vie reali come spline, uscite agli incroci, cartelli, controlli |
 | 6 | `mondo.js`, `edifici.js`, `paesaggio.js` | terreno, strade, Ponte Acquedotto ad archi, edifici reali con le case a gradoni dei rioni, archi sulle vie, Cattedrale, chiese rupestri, grotte, abitazioni rupestri, alberi |
-| 6e | `riquadri.js` | la zolla in riquadri da 240 m (una mesh ciascuno): terreno a 5/15/30 m (7,5 m da vicino lungo le vie difficili), vie ed edifici della città, binari, alberi, fianco della zolla; finestre e marciapiedi disegnati dallo shader; da lontano una versione semplificata nella stessa mesh (livelli di dettaglio, blocco I); la maglia adattata alle vie (`MeshFit`, blocco M1) |
+| 6e | `riquadri.js` | la zolla in riquadri da 240 m (una mesh ciascuno): terreno a 5/15/30 m (7,5 m da vicino lungo le vie difficili), vie ed edifici della città, binari, alberi, fianco della zolla; finestre e marciapiedi disegnati dallo shader; da lontano una versione semplificata nella stessa mesh (livelli di dettaglio, blocco I); i lontani si scaricano dalla memoria e si rifanno identici (`Tiles.stream`); la maglia adattata alle vie (`MeshFit`, blocco M1) |
 | 6d | `details/` (un file per luogo) | portali delle chiese, portale del Purgatorio, palazzi, Fontana della Stella, scalinate, belvederi, lanterne; dal blocco M1 le rovine e le tombe di Botromagno, lo stadio e la Fiera; dal blocco N4 il Casino di Meninni, dal blocco N4b le villette del Liceo Tarantino (`Villette`: unità della schiera, balconi, terrazze, coppi, giardinetti, piazzette), dal blocco N5 Capotenda (`Capotenda`: sassi del guado, passerella, cave di salnitro, grotta del Padre Eterno, muretti, filari della vigna) |
 | 7 | `mezzi/mezzi.js` | Panda 2013, RS Q8, Monza SP2 e John Deere 8R per sezioni (`Shop.loft`), con abitacolo, guidatore, luci da uniform e 4 mesh per mezzo; mappa d'ambiente al tramonto solo per i mezzi |
 | 7c | `mezzi/mongolfiera.js` | pallone a 14 spicchi, cesta, funi, bruciatore con la fiamma, pilota e visitatore (circa 2 400 triangoli) |
@@ -242,7 +242,7 @@ python3 -m venv .venv
 
 Lo script scarica solo i pochi MB che riguardano Gravina (la prima volta, con la città intera
 e la tessera Copernicus di 39 MB, servono una decina di minuti; poi circa 18 s dalla cache in
-`tools/.cache/`), costruisce la rete stradale senza vicoli ciechi e riscrive `dati/geo.json` (poi aggiorna la versione
+`tools/.cache/`), costruisce la rete stradale senza vicoli ciechi e riscrive `dati/geo.json` e `dati/zolle/` (poi aggiorna la versione
 dei dati con `tools/precarica.mjs`). Le scelte (vie cieche da
 conservare, ciglio del canyon, area del diorama) sono costanti commentate in cima allo script.
 
@@ -325,7 +325,7 @@ Con `?senza-glb` nell'indirizzo il diorama usa solo i monumenti procedurali.
 
 * **Autore**: Giuseppe Cassano ([github.com/giuseppecassano5bit](https://github.com/giuseppecassano5bit)).
 
-* **Dati cartografici** (`GEO`, in `dati/geo.json`): © OpenStreetMap contributors, disponibili
+* **Dati cartografici** (`GEO`, in `dati/geo.json` e `dati/zolle/`): © OpenStreetMap contributors, disponibili
   sotto [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). Sono un
   database derivato e restano sotto ODbL; l'attribuzione è visibile nella pagina.
 * **Musica**: i sei brani della radio sono composizioni originali generate dal codice (Web Audio),

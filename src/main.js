@@ -133,7 +133,7 @@ async function main() {
   // Griglia dei tetti (celle da 10 m): dice se un punto è occupato da un edificio
   // e a che quota arriva il tetto. La usano alberi, vetrina e camera nei vicoli.
   const occupancy = new Map();
-  for (const roof of [...Buildings.roofs, ...Tiles.roofs]) {
+  const segnaTetto = (roof) => {
     const bb = Plane.bbox(roof.pts);
     for (let i = Math.floor(bb[0] / 10); i <= Math.floor(bb[1] / 10); i++) {
       for (let j = Math.floor(bb[2] / 10); j <= Math.floor(bb[3] / 10); j++) {
@@ -141,7 +141,8 @@ async function main() {
         (occupancy.get(k) ?? occupancy.set(k, []).get(k)).push(roof);
       }
     }
-  }
+  };
+  for (const roof of [...Buildings.roofs, ...Tiles.roofs]) segnaTetto(roof);
   /** Quota del tetto nel punto (e, n), −Infinity se lì non c'è un edificio. */
   Buildings.roofAt = (e, n) => {
     let top = -Infinity;
@@ -203,6 +204,12 @@ async function main() {
   const walk = new Passeggiata(network);
   const minimap = new MiniMap(document.getElementById('minimap'), network);
   const pauseMap = new PauseMap(ui.el.bigmap, minimap, landmarks);
+  // Zolle a richiesta: gli edifici arrivati entrano nei riquadri, nella griglia dei tetti e nelle mappe
+  Dati.quandoArriva = (zolla, edifici) => {
+    Tiles.placeBuildings(edifici).forEach(segnaTetto);
+    minimap.layers.aggiungi(edifici);
+    minimap.center = null;
+  };
 
   scene.add(Walker.mesh);
   Soste.setup(network, landmarks);
@@ -1112,12 +1119,13 @@ async function main() {
   // Partenza: il centro storico è pronto; la città si costruisce a pezzi nei prossimi secondi.
   performance.mark('gravina:pronto');
   let cityDone = false;
-  const buildCity = () => {
-    if (cityDone) return;
+  // Streaming dei riquadri: a ogni fotogramma si costruisce ciò che serve e si scarica il lontano (Tiles.stream)
+  const buildCity = (budget = CONFIG.city.buildBudget) => {
     const p = subject().position;
-    if (!Tiles.buildSome([p.x, -p.z], CONFIG.city.buildBudget, areas)) {
+    const restano = Tiles.stream(camera, [p.x, -p.z], budget, areas);
+    if (!restano && !cityDone) {
       cityDone = true;
-      performance.mark('gravina:completo');
+      performance.mark('gravina:completo');               // «completo»: c'è tutto quello che serve da qui
     }
   };
   ui.enableStart(
@@ -1220,17 +1228,17 @@ async function main() {
       stopTour: () => driver.stopTour(),
       nextTourStop: () => driver.nextTourStop(),
       /** Costruisce subito tutti i riquadri della città (prove). */
-      buildAll() { for (const t of Tiles.list) Tiles.build(t, areas); cityDone = false; buildCity(); },
+      buildAll() { Tiles.scarico = false; for (const t of Tiles.list) Tiles.build(t, areas); cityDone = false; buildCity(); },
       get phase() { return phase; },
       /** Fa avanzare la simulazione di `seconds` senza disegnare (test e screenshot). */
-      advance(seconds, dt = 1 / 30) { for (let t = 0; t < seconds; t += dt) step(dt); },
+      advance(seconds, dt = 1 / 30) { for (let t = 0; t < seconds; t += dt) step(dt); buildCity(Infinity); },
       /** Colloca il mezzo sulla via più vicina a (est, nord), diretto verso `heading`. */
       placeAt(e, n, heading = [1, 0], back = 0) {
         const r = network.nearest(e, n, heading);
         driver.place(r.edge, r.dir, Math.max(0, r.s - back));
         return r.edge.name;
       },
-      roadWalls, Balconi, Istanze, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
+      roadWalls, Balconi, Dati, Istanze, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
       get mode() { return mode; },
       /** Il mezzo disegnato (root, body, animate): per le prove sul tremolio (blocco 4.5). */
       get vehicle() { return car; },
@@ -1245,8 +1253,8 @@ async function main() {
   renderer.setAnimationLoop(() => {
     const raw = clock.getDelta();
     const dt = Math.min(raw, 0.05);   // tetto: niente salti dopo un cambio di scheda
-    buildCity();
     step(dt);
+    buildCity();                                           // dopo step: la camera di questo fotogramma
     if (phase !== 'menu') ui.updateLabels(camera, innerWidth, innerHeight, (mode === 'balloon' || mode === 'osprey') ? 560 : 320, (mode === 'balloon' ? flight.position : mode === 'osprey' ? heli.position : null), CONFIG.balloon.minorLabels);
     Tiles.updateLod(camera);
     Celle.update(camera, sun.target.position, sun.shadow.camera.right);

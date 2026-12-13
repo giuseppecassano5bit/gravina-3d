@@ -46,6 +46,9 @@ const stili = await page.evaluate(() => {
 
 await page.waitForFunction(() => performance.getEntriesByName('gravina:completo').length > 0, null, { timeout: 300000 });
 await page.waitForTimeout(500);
+// zolle-streaming: livelli, celle e istanze dipendono dalla camera del menu (che gira) e dalla sua storia: senza fissarle
+// l'impronta delle geometrie cambia da un giro all'altro. Camera ferma, livelli ricalcolati da zero, istanze tutte.
+await page.waitForFunction(() => window.gravina.Celle.daInviare.length === 0 && window.gravina.Celle.inviate.length === 0, null, { timeout: 60000 });
 
 const imp = await page.evaluate(() => {
   const g = window.gravina;
@@ -55,7 +58,9 @@ const imp = await page.evaluate(() => {
   const hex = (h) => h.toString(16).padStart(8, '0');
   const arr = (a) => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 
-  const dati = { GEO: hex(fnvStr(JSON.stringify(Object.fromEntries(Object.entries(g.GEO).sort(([a], [b]) => (a < b ? -1 : 1)))))), CONFIG: hex(fnvStr(JSON.stringify(g.CONFIG))) };
+  const dati = { GEO: hex(fnvStr(JSON.stringify(Object.fromEntries(Object.entries(g.GEO).sort(([a], [b]) => (a < b ? -1 : 1)))))), CONFIG: hex(fnvStr(JSON.stringify(g.CONFIG))),
+    // zolle-streaming: edifici della città e quote fini vengono dai file per zolla, il contenuto deve restare questo
+    citta: hex(fnvStr(JSON.stringify(g.DATA.city().map((b) => [b.kind, b.name, b.height, b.rings])))), quoteFini: hex(fnvStr(JSON.stringify(g.GEO.fini))) };
 
   const net = g.network;
   let len = 0, hNet = 0x811c9dc5;
@@ -64,6 +69,16 @@ const imp = await page.evaluate(() => {
   const rete = { incroci: net.nodes.length, vie: net.edges.length, lunghezza: Math.round(len), impronta: hex(hNet), problemi: g.problems.length };
 
   const luoghi = g.landmarks.map((l) => l.id);
+
+  g.rig.mode = 'free';
+  g.camera.position.set(0, 600, 300);
+  g.camera.lookAt(0, 300, 0);
+  g.camera.updateMatrixWorld();
+  for (const t of g.Tiles.list) t.far = null;
+  g.Tiles.updateLod(g.camera);
+  for (const c of g.Celle.lista) c.livello = -1;
+  g.Celle.update(g.camera);
+  g.Istanze?.tutte();
 
   // Scena: ogni oggetto con una geometria, in ordine di visita (l'ordine fa parte dell'impronta).
   const tipi = {};
@@ -88,6 +103,7 @@ const imp = await page.evaluate(() => {
       hMat = fnvStr(`${m.type}|${m.color?.getHexString?.() ?? ''}|${m.flatShading}|${m.transparent}|${m.opacity}|${m.side}|${m.vertexColors}`, hMat);
     }
   });
+  g.Istanze?.tutte(false);
   const scena = { oggetti, tipi, geometrie: hex(hGeo), materiali: hex(hMat), memoria: { ...g.renderer.info.memory } };
 
   // Pixel di tre inquadrature fisse, letti nello stesso compito del render (niente preserveDrawingBuffer).
