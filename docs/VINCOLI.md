@@ -83,7 +83,10 @@
   Fiera di San Giorgio e fino alla Base Scout non sono in OSM (`PERCORSI` in `genera_dati.py`) e si
   disegnano solo perché chiudono un anello con vie reali; Villa Comunale e Piazza della Repubblica sono
   pedonali anche dove OSM segna `residential`; due vie cieche reali si percorrono fino al luogo, con la
-  goccia (`VIE_CIECHE`): la strada della Fiera fino al parcheggio dello stadio, Via Bari fino alla Cola Cola.
+  goccia (`VIE_CIECHE`): la strada della Fiera fino al parcheggio dello stadio, Via Bari fino alla Cola Cola (dal 14/12/2026
+  Via Bari prosegue fino alla rotatoria e non è più cieca).
+- **Passaggi a livello** (decisione del committente, 13/12/2026): la FAL su Via Madonna della Stella si incrocia a raso, con le
+  sbarre; niente sottopasso né cavalcavia. Sbarre solo dove sono confermate (`BARRIERE` in `src/riquadri.js`).
 - **Casino di Meninni (blocco N4, piano approvato dal committente il 14/10/2026)**: lo sterrato «Ingresso del
   Casino di Meninni» (`STRADA_MENINNI`, 18 m, non in OSM: punti scelti su satellite e Street View) lascia la SP201
   e finisce con la goccia del mezzo nello spiazzo davanti al cancello; la goccia di prima in mezzo alla SP201 non

@@ -162,7 +162,7 @@ parte da **[OpenStreetMap](https://www.openstreetmap.org/copyright)**.
 Dalla fase 3.4 la zolla contiene **la città intera** (2,9 × 3,1 km, dal cimitero alla stazione,
 dallo Sportland al Castello Svevo):
 
-* **87 km di vie percorribili** (1 461 tratti, 908 incroci) e 240 vie cieche reali disegnate ma
+* **101 km di vie percorribili** (1 605 tratti, 1 012 incroci), con l'anello attorno al paese chiuso, e 224 vie cieche reali disegnate ma
   non percorribili; la sterrata del Castello Svevo si percorre;
 * **percorsi a piedi** nel centro storico (blocco G): 19 tratti reali di marciapiede, passaggio
   pedonale o scalinata (584 m), solo dove si collegano ad altre vie; le 5 scalinate che nei dati
@@ -498,7 +498,7 @@ Dati geografici della città intera (fase 3.4):
   Via Angelo Corrado (`_xcXmnlWR-RMOmChvU11uw`), Via XXIV Maggio (`oknvD0qAERzSezxvBJeKTA`) e Via Lopriore (`PxqR16Fm1U039ZNKWrEGuQ`, `28YFgnxW-_tu85MpembDwA`, maggio 2025), casa a est della scuola (`ddDJBGjYuKtG2SCfpQNI6w`, `t269RpI97Z_4ExRbpXp4ow`) e Via Marconi (`4yVdrG5E9lrbhQYqZLWNrQ`), ottobre 2025; Via Fighera (`LX7L7Pp4i2ypZ5r4yc9brg`, `k2pu9v1wa2rZWkcSYaUyGw`) e Via Santa Cecilia (`twWKE-yx48iWSWZH8iUJ5A`) **gennaio 2012**: possono essere cambiate. Numero e forma delle aperture confrontati col diorama, misure a grandi linee.
 * Aggiunte del 10/12/2026 sera, Street View (solo riferimento visivo): palazzo bianco della farmacia in Piazza Pellicciari e testata del palazzo giallo (maggio e ottobre 2025; `e0qP73TF9xkOnSHsSLi-RQ`, `Li4fusdVFujzVWsLOpODfQ`); civici 34 e 38 di Via Fighera (ottobre 2025; `ugULpy9xm1DCtYrUpiQXig`, `qk8W0HbKAUBiBiddUYGc2g`); Via Marconi, lato ovest verso nord (ottobre 2025; `4yVdrG5E9lrbhQYqZLWNrQ`, `gJRP3pJu-cOL1LbOrlAx6A`).
 * Altezze delle case (copia di lavoro `lavoro-mappa`, dall'08/12/2026, solo nelle zone rifatte, `dati/ctr-zone.json`):
-  Regione Puglia, SIT Puglia, **Carta Tecnica Regionale 1:5000** (volo 2006), fogli 454132 e 454143 (per le linee «binario» anche 454131 e 454144), punti «quota gronda
+  Regione Puglia, SIT Puglia, **Carta Tecnica Regionale 1:5000** (volo 2006), fogli 454132 e 454143 (per le linee «binario», le altezze degli edifici a nord, i campi e il ponte della provinciale anche 454131 e 454144), punti «quota gronda
   edificio» e «quota piede fabbricato» (UTM 33N WGS84, m s.l.m.); la tabella `CTR_ALTEZZE` la scrive `tools/ctr_puglia.py`
   dagli zip scaricati da sit.puglia.it (non nel repository). Licenza dei dati della Regione da confermare prima di unire su `main`.
   Nelle righe di `CTR_ZONE` col quinto elemento `true` (Via D'Ales, Via Orsini, Via Museo) le sagome OSM si dividono nelle case
