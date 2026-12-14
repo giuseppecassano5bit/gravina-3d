@@ -25,13 +25,18 @@ export const VIEWS = {
   sportland: { at: [1546, -655], heading: [0.62, -0.78] },
   salsa: { at: [960, -865], heading: [0.81, -0.59] },
   // Blocco M3: la mongolfiera nel punto più pesante del giro (2 250 m, sopra il ciglio ovest verso la città),
-  // vista esterna (cercato ogni 150 m con quattro angoli della camera). Resta l'ultima: dopo si è in volo.
+  // vista esterna (cercato ogni 150 m con quattro angoli della camera). Da qui in poi si è in volo: le viste di guida vanno prima.
   mongolfiera: { balloon: 2250, spin: 4.71 },
   // Fase 4, blocco 8: il V-22 in volo libero, con la sua camera d'inseguimento (quasi orizzontale, guarda lontano).
   // `osprey`: [est, nord, quota sopra il suolo], `yaw` del velivolo. «osprey-alto»: 300 m sopra il bordo sud-ovest del centro
   // storico, verso la città; «osprey-fuori»: 250 m sopra la campagna a ovest, fuori dalle zolle, verso est (tutta la città).
   'osprey-alto': { osprey: [-250, -250, 300], yaw: 2.27 },
   'osprey-fuori': { osprey: [-1300, 400, 250], yaw: Math.PI / 2 },
+  // Canyon a sud e cimitero: 88 m sopra la sponda ovest a sud di San Michele, verso sud: canyon, Tufara, cimitero, cave, Parco di
+  // Bruno; poi la camera di guida su Viale Cimitero, lungo il muro di cinta verso il canyon. Stanno in coda (`dopo`): passare di qui
+  // costruisce riquadri in più e porta la memoria JS da 93 a 98–100 MB sullo stesso codice; prestazioni.mjs la legge prima e dopo.
+  'volo-sud': { osprey: [-215, -215, 88], yaw: -0.15, dopo: true },
+  'viale-cimitero': { mezzo: 'car', at: [60, -636], heading: [-0.7, 0.75], dopo: true },
 };
 
 /** Porta il diorama nella vista `v` (una voce di VIEWS, null per la partenza): mezzo, camera, pausa. */
@@ -43,6 +48,7 @@ await page.evaluate(async (v) => {
     if (g.phase === 'pause') g.resume();
     if (!v) return;
     if (v.boost) { g.driver.boosting = true; g.rig.follow?.(); return; }
+    if (v.mezzo && g.mode !== v.mezzo) { g.useVehicle(v.mezzo); g.rig.mode = 'drive'; }
     if (v.osprey) {
       const [e, n, q] = v.osprey, h = g.heli;
       if (g.mode !== 'osprey') g.useVehicle('osprey');

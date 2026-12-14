@@ -81,10 +81,18 @@ async function measure(profile) {
     return { total: Math.round(total), meshes, layers: Object.fromEntries(Object.entries(layers).map(([k, v]) => [k, Math.round(v)]).sort((a, b) => b[1] - a[1])), tiles: { ...g.Tiles.stats } };
   });
 
+  // Fase 4, blocco 4: la memoria si legge prima e dopo la pulizia (garbage collection via CDP). Prima del blocco 4 si leggeva
+  // solo senza pulizia: 345 MB sul PC erano 321 dopo; il numero confrontabile col tetto di 150 è quello dopo (`memoryMb`).
+  // Si legge due volte: prima delle viste `dopo` (confrontabile con le misure fino al 14/12/2026) e alla fine di tutte.
+  const cdp = await page.context().newCDPSession(page), leggi = () => page.evaluate(() => Math.round((performance.memory?.usedJSHeapSize ?? 0) / 1048576));
+  const pulita = async () => { const senza = await leggi(); await cdp.send('HeapProfiler.collectGarbage'); await page.waitForTimeout(300); return [senza, await leggi()]; };
+  let memoria = null;
+
   const views = {};
   await page.click('#btn-start');
   for (const [name, view] of Object.entries(VIEWS)) {
     if (profile === 'telefono' && name === 'accelerata') continue;              // sul telefono niente acceleratore
+    if (view?.dopo) memoria ??= await pulita();
     const v = profile === 'telefono' && view?.boost ? { ...view, boost: false } : view;
     // Fase 4, blocco 1: «partenza» è la vetrina subito dopo «Parti». Dopo «accelerata» (solo PC) il mezzo era già lontano e la
     // camera la seguiva: la misura ereditava quella posizione (604 000 triangoli invece di circa 300 000). Si riapre la pagina.
@@ -140,16 +148,11 @@ async function measure(profile) {
     });
     views[name] = r;
   }
-  // Fase 4, blocco 4: la memoria si legge prima e dopo la pulizia (garbage collection via CDP). Prima del blocco 4 si leggeva
-  // solo senza pulizia: 345 MB sul PC erano 321 dopo; il numero confrontabile col tetto di 150 è quello dopo (`memoryMb`).
-  const memoryNoGc = await page.evaluate(() => Math.round((performance.memory?.usedJSHeapSize ?? 0) / 1048576));
-  await (await page.context().newCDPSession(page)).send('HeapProfiler.collectGarbage');
-  await page.waitForTimeout(300);
-  const memory = await page.evaluate(() => Math.round((performance.memory?.usedJSHeapSize ?? 0) / 1048576));
+  const [, memoryEnd] = await pulita(), [memoryNoGc, memory] = memoria ?? [null, memoryEnd];
   const longTasks = await page.evaluate(() => (window.__lunghi ?? []).map(([s, d]) => [Math.round(s), Math.round(d)]));
   const ok = report(logs);
   await browser.close();
-  return { profile, gpu: gpuName, openMs, build: Object.fromEntries(Object.entries(build).map(([k, v]) => [k, v === null ? null : Math.round(v)])), memoryMb: memory, memoryNoGcMb: memoryNoGc, scene, views, longTasks: longTasks.filter(([s]) => s > build.pronto).sort((a, b) => b[1] - a[1]).slice(0, 5), ok };
+  return { profile, gpu: gpuName, openMs, build: Object.fromEntries(Object.entries(build).map(([k, v]) => [k, v === null ? null : Math.round(v)])), memoryMb: memory, memoryNoGcMb: memoryNoGc, memoryEndMb: memoryEnd, scene, views, longTasks: longTasks.filter(([s]) => s > build.pronto).sort((a, b) => b[1] - a[1]).slice(0, 5), ok };
 }
 
 const out = { label, date: new Date().toISOString(), file, profiles: [] };
@@ -158,7 +161,7 @@ for (const p of ['pc', 'telefono']) out.profiles.push(await measure(p));
 console.log(`\nPrestazioni · ${label} · ${file.file} file, ${file.kb} KB (${file.gzipKb} KB compressi): ${Object.entries(file.gruppi).map(([k, g]) => `${k} ${g.kb} KB (${g.gzipKb})`).join(', ')}`);
 for (const p of out.profiles) {
   console.log(`\n[${p.profile}] ${p.gpu}`);
-  console.log(`  pronto (Parti) ${p.build.pronto} ms dall'apertura (${p.build.pronto - p.build.inizio} ms di costruzione) · completo ${p.build.completo} ms · memoria JS ${p.memoryMb} MB dopo la pulizia (${p.memoryNoGcMb ?? '?'} senza) · triangoli nella scena ${p.scene.total} (${p.scene.meshes} mesh)`);
+  console.log(`  pronto (Parti) ${p.build.pronto} ms dall'apertura (${p.build.pronto - p.build.inizio} ms di costruzione) · completo ${p.build.completo} ms · memoria JS ${p.memoryMb} MB dopo la pulizia (${p.memoryNoGcMb ?? '?'} senza), ${p.memoryEndMb} dopo tutte le viste · triangoli nella scena ${p.scene.total} (${p.scene.meshes} mesh)`);
   console.log(`  strati: ${Object.entries(p.scene.layers).map(([k, v]) => `${k} ${Math.round(v / 1000)}k`).join(', ')}`);
   if (p.scene.tiles) console.log(`  nei riquadri: ${Object.entries(p.scene.tiles).map(([k, v]) => `${k} ${Math.round(v / 1000)}k`).join(', ')}`);
   for (const [v, r] of Object.entries(p.views)) console.log(`  ${v.padEnd(11)} ${String(r.fps).padStart(3)} fps (fotogramma peggiore ${r.peggiore} ms, CPU ${r.cpuMs} ms) · ${String(r.triangoli).padStart(7)} triangoli · ${r.draw} draw call`);
