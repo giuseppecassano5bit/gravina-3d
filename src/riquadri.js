@@ -1551,6 +1551,7 @@ const Tiles = {
       const K = cave && Cave.taglia(A, B, D, H);
       if (!K) { posa(A, B, D); return; }
       for (const P of K.pezzi) { tinta(...P, zone, side); posa(...P); }
+      for (const [a, b, c, out] of K.ritti) tb.tri(a, b, c, Cave.colore(parete, (a[0] + b[0]) / 2, -(a[2] + b[2]) / 2), null, out);
       for (const [a, b, c, d, out] of K.pareti) {
         Cave.colore(parete, (a[0] + b[0]) / 2, -(a[2] + b[2]) / 2);
         tb.quad(a, b, c, d, parete, [SURF.PARETE, a[1], a[1], 0, SURF.PARETE, b[1], b[1], 0, SURF.PARETE, b[1], b[1], 0, SURF.PARETE, a[1], a[1], 0].map((v, k) => (k % 4 === 1 ? (c[1] + d[1]) / 2 : v)), out);

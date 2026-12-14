@@ -5,11 +5,12 @@ import { DATA, GEO } from './dati.js';
 
 /**
  * Il DTM a 8 m sfuma il salto di una parete su 20–30 m. Qui la quota è a due valori: a destra di ogni linea il bordo, a sinistra il
- * fondo, raccordati al DTM in BORDO e FONDO metri (`quota`, chiamata da Relief.at). I triangoli del terreno che la linea attraversa si
+ * fondo, piani fino al piede e raccordati al DTM in BORDO e FONDO metri (`quota`, chiamata da Relief.at); dove la larghezza è minore c'è
+ * un altro muro di fronte e in mezzo un ripiano in piano (i doppi gradoni, il setto fra due fosse). I triangoli del terreno che la linea attraversa si
  * dividono lungo la linea (`taglia`, chiamata da Tiles._terrain, da vicino e da lontano) e fra i due bordi sta la parete, verticale.
  * Tutto nella mesh dei riquadri: si scarica e si rifà con loro. Ai capi di una linea il salto si chiude in CAPO metri.
  */
-const BORDO = 9, FONDO = 22, CAPO = 14, CELLA = 24;
+const BORDO = 14, FONDO = 22, CAPO = 8, CELLA = 24;
 
 const Cave = {
   pareti: [], griglia: new Map(), bb: null,
@@ -18,8 +19,8 @@ const Cave = {
     this.pareti = (GEO.cave ?? []).map((flat) => {
       const V = [];
       let s = 0;
-      for (let i = 0; i < flat.length; i += 4) {
-        const p = { e: flat[i], n: flat[i + 1], alto: flat[i + 2], basso: flat[i + 3] }, q = V[V.length - 1];
+      for (let i = 0; i < flat.length; i += 6) {
+        const p = { e: flat[i], n: flat[i + 1], alto: flat[i + 2], basso: flat[i + 3], wa: flat[i + 4], wb: flat[i + 5] }, q = V[V.length - 1];
         if (q) s += Math.hypot(p.e - q.e, p.n - q.n);
         p.s = s;
         V.push(p);
@@ -74,15 +75,13 @@ const Cave = {
   quota(e, n, grezza) {
     const y = grezza(e, n);
     if (!this._presso(e, n)) return y;
-    const v = this.vicina(e, n), W = v.sin ? FONDO : BORDO;
+    const v = this.vicina(e, n), W = v.sin ? FONDO : BORDO, piano = (v.sin ? v.g.a.wb : v.g.a.wa) < W;
     if (v.d >= W) return y;
     const { g, t, d } = v, s = lerp(g.a.s, g.b.s, t), capo = smoothstep(0, CAPO, Math.min(s, g.L - s));
     if (capo <= 0) return y;
-    let q;
-    if (v.sin) {                                         // il fondo: il DTM della rampa si legge 22 m dentro, dove è già piano
-      const k = d / W, f = d > 0.01 ? W / d : 0;
-      q = lerp(lerp(g.a.basso, g.b.basso, t), f ? grezza(e + v.de * (f - 1), n + v.dn * (f - 1)) : y, k);
-    } else q = lerp(lerp(g.a.alto, g.b.alto, t), y, (d / W) ** 2);
+    const orlo = v.sin ? lerp(g.a.basso, g.b.basso, t) : lerp(g.a.alto, g.b.alto, t);
+    // la rampa del DTM non si legge: si va a prendere la sua quota W metri dentro, dove è già in piano
+    const f = d > 0.01 ? W / d : 0, q = piano ? orlo : lerp(orlo, f ? grezza(e + v.de * (f - 1), n + v.dn * (f - 1)) : y, d / W);
     return lerp(y, q, capo);
   },
 
@@ -125,7 +124,7 @@ const Cave = {
 
   /**
    * Divide il triangolo A, B, D (vertici [x, y, z]) lungo le pareti: null se non ne tocca, se no { pezzi: triangoli, pareti: quadrilateri
-   * [alto, alto, basso, basso, verso il vuoto] }. `H` è la quota della maglia.
+   * [alto, alto, basso, basso, verso il vuoto], ritti: i triangoli in piedi col loro verso }. `H` è la quota della maglia.
    */
   taglia(A, B, D, H) {
     let V = [A, B, D].map((v) => ({ e: v[0], n: -v[2], y: v[1] }));
@@ -184,7 +183,7 @@ const Cave = {
         pareti.push([[a.e, a.alto, -a.n], [c.e, c.alto, -c.n], [c.e, c.basso, -c.n], [a.e, a.basso, -a.n], [-(c.n - a.n), 0, -(c.e - a.e)]]);
       }
     }
-    const pezzi = [];
+    const pezzi = [], ritti = [];
     for (const poly of poli) {
       const P = poly.filter((v, i) => { const w = poly[(i + 1) % poly.length]; return Math.abs(v.e - w.e) > 1e-5 || Math.abs(v.n - w.n) > 1e-5 || Math.abs(v.y - w.y) > 0.02; });
       // i vertici della parete in fila con quelli accanto: il triangolatore li salta e, se la quota non è in linea, resterebbe una
@@ -193,7 +192,8 @@ const Cave = {
         const a = P[(i + P.length - 1) % P.length], v = P[i], w = P[(i + 1) % P.length], x = v.e - a.e, y = v.n - a.n, p = w.e - v.e, q = w.n - v.n;
         if (Math.abs(x * q - y * p) > 2e-3 || x * p + y * q <= 0) { i++; continue; }
         const t = Math.hypot(x, y) / (Math.hypot(x, y) + Math.hypot(p, q));
-        if (Math.abs(lerp(a.y, w.y, t) - v.y) > 4e-3) pezzi.push([a, v, w].map((k) => [k.e, k.y, -k.n]));
+        const su = v.y - lerp(a.y, w.y, t);
+        if (Math.abs(su) > 4e-3) ritti.push([...[a, v, w].map((k) => [k.e, k.y, -k.n]), [-(w.n - a.n) * Math.sign(su), 0, -(w.e - a.e) * Math.sign(su)]]);   // guarda verso la parte più bassa
         P.splice(i, 1);
         if (i) i--;
       }
@@ -201,7 +201,7 @@ const Cave = {
       const tri = P.length === 3 ? [[0, 1, 2]] : THREE.ShapeUtils.triangulateShape(P.map((v) => new THREE.Vector2(v.e, v.n)), []);
       for (const [i, j, k] of tri) pezzi.push([P[i], P[j], P[k]].map((v) => [v.e, v.y, -v.n]));
     }
-    return { pezzi, pareti };
+    return { pezzi, pareti, ritti };
   },
 
   /** Le rotture del lato P–Q ([x, y, z]) sul bordo della zolla: [P, …(alto/basso)…, Q] a coppie di punti, per il fianco. */

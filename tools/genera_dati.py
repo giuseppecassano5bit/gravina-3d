@@ -2221,23 +2221,29 @@ def sponde_ctr():
     return np.array([c for l in L for c in l.coords if c[2] > 200])
 
 
+def linee_quotate(attorno, descr, salta=None, grana=0.1):
+    """I punti (est, nord, m s.l.m.) ogni 3 m delle linee 3D della CTR vicine ad `attorno` e la loro triangolazione: (P, quota(E, N))."""
+    import matplotlib.tri as mtri                              # requirements.txt
+    P = []
+    for d in descr:
+        for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d):
+            if l.intersects(attorno):
+                c = shapely.get_coordinates(shapely.segmentize(l, 3), include_z=True)
+                P.append(c[(c[:, 2] > 200) & shapely.contains(attorno, shapely.points(c[:, :2])) & (True if salta is None else ~salta(d, c))])
+    P = np.concatenate(P)
+    P = P[np.unique((P[:, :2] / grana).round(), axis=0, return_index=True)[1]]         # punti troppo vicini: la triangolazione non vale
+    k = np.arange(len(P))                                      # un centimetro di scarto: i punti in fila perfetta danno triangoli nulli
+    T = mtri.Triangulation(P[:, 0] + 0.01 * np.sin(k * 12.9898), P[:, 1] + 0.01 * np.sin(k * 78.233))
+    tri = mtri.LinearTriInterpolator(T, P[:, 2])
+    return P, lambda E, N: np.ma.filled(tri(np.asarray(E, float), np.asarray(N, float)), np.nan)
+
+
 def quote_ripe(fini, fascia, river):
     """Scarti (m) delle linee quotate della CTR dalla quota che il diorama legge già (griglia fine + fascia), nella gola a sud."""
-    import matplotlib.tri as mtri                              # triangolazione delle linee (requirements.txt)
-    largo, zona = RIPE_LARGA[1] + 30, box(RIPE[0], RIPE[2], RIPE[1], RIPE[3])
-    asse, P = river.intersection(zona.buffer(60)), []
+    asse = river.intersection(box(RIPE[0], RIPE[2], RIPE[1], RIPE[3]).buffer(60))
     shapely.prepare(asse)
-    for d in RIPE_LINEE:
-        for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d):
-            if l.distance(asse) > largo:
-                continue
-            c = shapely.get_coordinates(shapely.segmentize(l, 3), include_z=True)
-            lontano = shapely.distance(asse, shapely.points(c[:, :2]))
-            # le vie che scavalcano la gola (il ponte della SP 243) non sono terreno
-            P.append(c[(c[:, 2] > 200) & (lontano < largo) & ((d != 'strada') | (lontano > 18))])
-    P = np.concatenate(P)
-    P = P[np.unique(P[:, :2].round(1), axis=0, return_index=True)[1]]
-    tri = mtri.LinearTriInterpolator(mtri.Triangulation(P[:, 0], P[:, 1]), P[:, 2])
+    # le vie che scavalcano la gola (il ponte della SP 243) non sono terreno
+    P, tri = linee_quotate(asse.buffer(RIPE_LARGA[1] + 30), RIPE_LINEE, lambda d, c: (d == 'strada') & (shapely.distance(asse, shapely.points(c[:, :2])) < 18))
     E, N = np.arange(RIPE[0], RIPE[1] + 1, RIPE_PASSO), np.arange(RIPE[2], RIPE[3] + 1, RIPE_PASSO)
     EE, NN = np.meshgrid(E, N)
     Q = shapely.points(EE, NN)
@@ -2249,7 +2255,7 @@ def quote_ripe(fini, fascia, river):
         w = w * np.clip((shapely.distance(LineString([p[:2] for p in profilo]), Q) - fine_m) / 8, 0, 1)
     q = [{**F, 'z': np.round(F['z'] / FASCIA_Q) * FASCIA_Q} for F in fascia]
     ora = griglia_diorama(None, [{**f, 'z': ALT0 + np.round((f['z'] - ALT0) / 0.25) * 0.25} for f in fini], q)
-    z, s = np.ma.filled(tri(EE, NN), np.nan), np.zeros_like(EE)
+    z, s = tri(EE, NN), np.zeros_like(EE)
     for j, i in zip(*np.nonzero((w > 0) & np.isfinite(z))):
         s[j, i] = w[j, i] * (z[j, i] - ora(EE[j, i], NN[j, i]))
     s = np.round(s / FASCIA_Q) * FASCIA_Q
@@ -2291,64 +2297,106 @@ def quote_fascia(dtm_at, fini, river):
     return out
 
 
-# Le cave di tufo a sud del cimitero (branch canyon-sud-cimitero, 14/12/2026): le pareti tagliate, lungo le linee «muro sostegno» della
-# CTR (volo 2006). Il DTM a 8 m ha bordo e fondo giusti, ma sfuma il salto su 20–30 m: qui si prendono le due quote e il diorama rimette il
-# taglio. Ogni percorso è solo una guida: i punti veri sono quelli della linea CTR più vicina. Dove fra due linee corre una pista (due muri a
-# 8 m: il lato est) la parete è una sola, sul muro di sopra. Le scarpate («ciglio scarpata artificiale») restano quelle del DTM.
+# Le cave di tufo (branch canyon-sud-cimitero, 14/12/2026): le pareti tagliate a filo, dritte fra uno spigolo e l'altro. Gli spigoli sono i
+# vertici delle linee «muro sostegno», «muro in calce» e «muro a secco» della CTR (volo 2006), elencati col vuoto a SINISTRA; le quote di
+# bordo e fondo vengono dalle linee quotate della CTR e dal DTM, che sul fondo coincidono coi punti quotati (−96,8 e −94,4) ma sfumano il
+# salto su 20–30 m. Due muri a pochi metri fanno un gradone: il ripiano in mezzo ha la sua quota. Le rampe di terra («ciglio scarpata
+# artificiale») restano quelle del DTM. I due fianchi della cava nord e la parete fra i due scavi centrali sono qui perché la CTR li quota.
 CAVE_PERCORSI = [
-    [(208, -985), (197, -965), (192, -955), (173, -933), (150, -930), (128, -931), (116, -936), (103, -939), (55, -946), (46, -948), (40, -953), (36, -957), (31, -960), (10, -963),
-     (2, -934), (-8, -927), (-13, -913), (-19, -905), (-22, -886), (-25, -876), (-41, -877), (-46, -868), (-68, -877), (-77, -875), (-95, -869), (-109, -863), (-117, -860), (-122, -871),
-     (-150, -869), (-175, -865), (-198, -859), (-207, -874), (-211, -863), (-241, -872), (-247, -861), (-267, -863), (-296, -867), (-294, -873), (-289, -889), (-242, -960), (-202, -1001), (-184, -986)],
-    [(-147, -978), (-165, -991), (-175, -999), (-183, -1005), (-176, -1015), (-186, -1022), (-182, -1028), (-137, -1092), (-111, -1130), (-99, -1131), (-75, -1117), (-47, -1097), (-43, -1096),
-     (-36, -1108), (-7, -1127), (24, -1142), (41, -1152)],
-    [(53, -1143), (59, -1130), (68, -1107), (77, -1088), (89, -1057), (96, -1048), (102, -1033)],
-    [(-322, -322), (-278, -361), (-246, -324)],      # la piccola cava accanto alla strada (il muro è «muro in calce»; a nord la scarpata è del DTM)
+    # il muro di sopra, da est verso ovest e poi in giù lungo la pista della cava centrale
+    [(207.3, -987.6), (200.8, -973), (192.2, -955.1), (169.3, -928.6), (149.7, -929.9), (127.9, -931.4), (115.9, -936.4), (102.6, -939.1), (55.5, -946.1), (46.5, -951.5), (35.1, -953.6),
+     (30.8, -959.5), (9.5, -963), (1.7, -933.5), (-1.5, -921.9), (5.2, -920.5), (2.9, -911), (-7.6, -913.5), (-11.9, -889.5)],
+    # il muro di sotto, poi le pareti nord e la cava a ovest fin sulla rampa
+    [(142, -939), (61.5, -952.4), (62.5, -961.5), (5.6, -971), (-7.6, -929.1), (-9.8, -918.2), (-14.2, -912.5), (-19.4, -904.6), (-21.9, -885.9), (-25.3, -875.9), (-30.3, -872.8), (-41.3, -876.9),
+     (-45.2, -868.1), (-48.1, -867.5), (-67.9, -877.3), (-77, -875.2), (-117.5, -860.2), (-122.1, -871.2), (-164.5, -867.5), (-197.8, -858.9), (-201.5, -871.2), (-207.2, -875), (-211.2, -862.6),
+     (-241.1, -872.4), (-244.3, -857.3), (-247.1, -860.5), (-295.9, -867.3), (-288.8, -889.4), (-238.2, -964.9), (-202.4, -1001.1), (-172.3, -977.2), (-157.9, -972.5)],
+    # la cava a sud-ovest (l'uliveto) e il muro lungo la strada
+    [(-146.7, -977.9), (-183.5, -1004.9), (-176.3, -1015), (-185.6, -1022.2), (-106.3, -1135.7), (-76, -1116.2), (-47, -1097), (-35.5, -1107.7), (0.2, -1131.7), (23.7, -1141.8), (52, -1157.4)],
+    # il gradino fra l'uliveto e la cava centrale
+    [(-131.9, -980.5), (-81, -1025), (-89, -1044), (-57, -1060), (-36.5, -1070.5)],
+    # il muro di sotto a sud, poi il setto di roccia: la faccia sulla cava centrale e, girato in cima, quella sulla fossa rettangolare a est
+    [(-36, -1099.8), (-15.6, -1116.2), (10.7, -1131.1), (49.5, -1146.5), (52.8, -1144.7), (72.2, -1098.2), (94.8, -1031.3), (103.5, -1030.5), (109, -1032), (80.3, -1110.1), (60.8, -1155.1)],
+    # il lato est della fossa rettangolare, fino allo sperone a nord
+    [(136, -1160), (169.8, -1079.3), (181.8, -1044.4), (161.2, -1034.5), (176.1, -1027.7)],
+    # la fossa accanto, oltre la strada: il lato ovest
+    [(193, -1091), (176.7, -1113.4), (154, -1145.5)],
+    # la piccola cava a nord del Parco di Bruno: il lato sulla strada, quello sull'uliveto, quello a est e il muro che prosegue verso la gola
+    [(-260, -294.6), (-273.5, -306.5), (-280, -301.4), (-321.5, -322.2), (-278.5, -361.5), (-246.3, -323.5), (-203.4, -361.5)],
 ]
-CAVE_BORDO, CAVE_FONDO = 9, 22        # m dalla linea: dove il DTM ha di nuovo la quota del bordo e quella del fondo
+CAVE_BORDO, CAVE_FONDO = 14, 22       # m dalla linea: dove il DTM ha di nuovo la quota del bordo e quella del fondo
 CAVE_SOTTO = 74                       # m sotto ALT0: il fondo e le scarpate delle cave (il suolo attorno sta fra −35 e −65)
-CAVE_ZONE = [(-300, 215, -1140, -865), (-335, -245, -365, -285)]     # m: dove vale il DTM grezzo a 7,5 m (la seconda: la piccola cava a ovest)
+CAVE_ZONE = [(-300, 215, -1140, -865), (-335, -245, -365, -285)]     # m: dove vale il DTM grezzo a 7,5 m (la seconda: la piccola cava a nord del Parco di Bruno)
 
 
 def cave_ctr(dtm_at, city):
     """
-    Le pareti delle cave: [est, nord, quota del bordo, quota del fondo] (m, rispetto a ALT0) lungo ogni linea, col vuoto a sinistra.
-    Dove la sagoma OSM di una casa sul bordo sporge di un metro oltre il muro della CTR (il palazzo a est 113) la parete le gira attorno.
+    Le pareti delle cave: [est, nord, quota del bordo, quota del fondo, larghezza del bordo, larghezza del fondo] (m, quote rispetto a ALT0)
+    in ogni spigolo, col vuoto a sinistra. Una larghezza minore di CAVE_BORDO o CAVE_FONDO vuol dire ripiano: un altro muro sta a due volte
+    tanto, e in mezzo la quota è una sola. Dove la sagoma OSM di una casa sporge oltre il muro della CTR la parete le gira attorno.
     """
     case = shapely.union_all([b['poly'].buffer(1.5, join_style='mitre') for b in city if b['poly'].intersects(box(*[CAVE_ZONE[0][k] for k in (0, 2, 1, 3)]).buffer(80))])
-    linee = shapely.union_all([shapely.force_2d(l) for d in ('muro sostegno', 'muro in calce') for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d)])
-    out = []
+    muri = shapely.union_all([shapely.force_2d(l) for d in ('muro sostegno', 'muro in calce', 'muro a secco') for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d)])
+    spigoli = np.array([c for l in getattr(muri, 'geoms', [muri]) for c in l.coords])
+    zone = shapely.union_all([box(a, c, b, d).buffer(60) for a, b, c, d in CAVE_ZONE])
+    _, ctr = linee_quotate(zone, ('curva di livello', 'fiume', 'ciglio', 'piede', 'scarpata', 'strada', 'bordo strada', 'vialetto', 'bordo di campestre', 'limite di coltura'), grana=0.5)
+    linee = []
     for percorso in CAVE_PERCORSI:
-        guida = LineString(percorso)
         P = []
-        for s in np.arange(0, guida.length + 2, 2.0):
-            p = guida.interpolate(s)
-            q = shapely.ops.nearest_points(linee, p)[0]
-            q = q if q.distance(p) < 5 else p
-            if case.contains(q):
-                q = shapely.ops.nearest_points(case.boundary, q)[0]
-            if not P or math.dist(P[-1], q.coords[0]) > 0.5:
-                P.append(q.coords[0])
-        linea = LineString(P).simplify(0.8)
-        linea = LineString([c for c in shapely.segmentize(linea, 9).coords])
-        c = np.array(linea.coords)
-        t = np.gradient(c, axis=0)
-        t /= np.hypot(*t.T)[:, None]
-        nx, ny = -t[:, 1], t[:, 0]                             # a sinistra
-        z = lambda o: dtm_at(c[:, 0] + nx * o, c[:, 1] + ny * o)
-        if np.median(z(CAVE_FONDO) - z(-CAVE_FONDO)) > 0:
-            c = c[::-1]                                        # il vuoto a sinistra
-            t = np.gradient(c, axis=0)
-            t /= np.hypot(*t.T)[:, None]
-            nx, ny = -t[:, 1], t[:, 0]
-        # il bordo: il DTM a 9 m, riportato sulla linea con la pendenza che ha più indietro (dove il suolo sale, il bordo è più basso)
-        bordo = np.clip(2 * z(-CAVE_BORDO) - z(-2 * CAVE_BORDO), z(-5), np.max([z(-o) for o in (5, 7, CAVE_BORDO)], axis=0))
-        fondo = np.min([z(o) for o in (CAVE_FONDO - 6, CAVE_FONDO - 3, CAVE_FONDO)], axis=0)
-        liscia = lambda v: np.array([np.median(v[max(0, i - 1):i + 2]) for i in range(len(v))])
-        bordo, fondo = liscia(bordo) - ALT0, liscia(fondo) - ALT0
-        fondo = np.minimum(fondo, bordo)
-        salto = bordo - fondo
-        print(f'  parete di cava dalla CTR: {linea.length:.0f} m, {len(c)} punti, bordo da {bordo.min():.0f} a {bordo.max():.0f} m, fondo da {fondo.min():.0f} a {fondo.max():.0f}, salto mediano {np.median(salto):.0f} (massimo {salto.max():.0f})')
-        out.append([round(float(v), 1) for q in zip(c[:, 0], c[:, 1], bordo, fondo) for v in q])
+        for p in percorso:                                     # ogni spigolo è un vertice vero della CTR, se ce n'è uno lì
+            d = np.hypot(spigoli[:, 0] - p[0], spigoli[:, 1] - p[1])
+            P.append(tuple(spigoli[d.argmin()]) if d.min() < 1.5 else p)
+        l = LineString(P)
+        dentro = l.intersection(case)
+        if not dentro.is_empty:                                # la casa sul bordo: la parete segue la sua sagoma
+            Q = []
+            for s in np.arange(0, l.length + 1, 1.0):
+                p = l.interpolate(s)
+                Q.append(p.coords[0] if not case.contains(p) else shapely.ops.nearest_points(case.boundary, p)[0].coords[0])
+            l = LineString(Q).simplify(0.9)
+        linee.append(l)
+    out = []
+    for q, linea in enumerate(linee):
+        c, lati = np.array(linea.coords), []
+        for i0, (a, b) in enumerate(zip(c, c[1:])):            # ogni lato: quote e larghezze ai due capi, su una retta
+            altri = [m for h, m in enumerate(linee) if h != q] + [LineString(c[k:k + 2]) for k in range(len(c) - 1) if abs(k - i0) > 1]
+            L = math.dist(a, b)
+            t = (b - a) / L
+            n = np.array([-t[1], t[0]])                        # verso il vuoto
+            S = np.linspace(0, L, max(3, int(L / 3) + 1))[1:-1] if L > 6 else np.array([L / 2])
+            X = a + t * S[:, None]
+            at = lambda f, o: f(X[:, 0] + n[0] * o, X[:, 1] + n[1] * o)
+            larghi, quote = [], []
+            for v, piena in ((-1, CAVE_BORDO), (1, CAVE_FONDO)):
+                W = np.full(len(S), float(piena))
+                for k, x in enumerate(X):                      # un altro muro di fronte, vicino: un ripiano (o il setto fra due fosse)
+                    raggio = LineString([x + n * v * 0.5, x + n * v * 26])
+                    d = min((raggio.intersection(m).distance(Point(x)) for m in altri if raggio.intersects(m)), default=99)
+                    W[k] = min(W[k], d / 2) if d / 2 < piena * 0.95 else W[k]
+                mezzo = np.array([float(ctr(x[0] + n[0] * v * w, x[1] + n[1] * v * w)) for x, w in zip(X, W)])
+                if v < 0:
+                    z = np.where(W < piena, mezzo, np.nanmedian([at(ctr, -o) for o in (5, 8, 11)], axis=0))
+                else:
+                    z = np.where(W < piena, mezzo, np.fmin(at(ctr, 8), np.min([at(dtm_at, o) for o in (16, 19, 22)], axis=0)))
+                z = np.where(np.isfinite(z), z, at(dtm_at, v * piena))
+                if len(S) > 3:                                 # una retta robusta: le quote di un lato salgono o scendono, non ondeggiano
+                    m = np.median([(z[j] - z[i]) / (S[j] - S[i]) for i in range(len(S)) for j in range(i + 1, len(S))])
+                    r = np.median(z - m * S)
+                    quote.append(tuple(np.clip((r, r + m * L), z.min(), z.max())))
+                else:
+                    quote.append((float(np.median(z)),) * 2)
+                larghi.append(float(np.median(W)))
+            lati.append((quote, larghi))
+        P = []
+        for k, (e, nn) in enumerate(c):
+            q0 = [lati[k][0][v][0] for v in (0, 1)] if k < len(lati) else None
+            q1 = [lati[k - 1][0][v][1] for v in (0, 1)] if k else None
+            quota = q0 if q1 is None else q1 if q0 is None else [(u + w) / 2 for u, w in zip(q0, q1)]
+            larg = lati[min(k, len(lati) - 1)][1]
+            P.append([e, nn, quota[0] - ALT0, min(quota) - ALT0, *larg])
+        P = np.array(P)
+        salto = P[:, 2] - P[:, 3]
+        print(f'  parete di cava dalla CTR: {linea.length:.0f} m, {len(c)} spigoli, bordo da {P[:, 2].min():.0f} a {P[:, 2].max():.0f} m, fondo da {P[:, 3].min():.0f} a {P[:, 3].max():.0f}, salto mediano {np.median(salto):.0f} (massimo {salto.max():.0f})')
+        out.append([round(float(v), 1) for p in P for v in p])
     return out
 
 
