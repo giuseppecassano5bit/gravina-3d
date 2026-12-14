@@ -344,12 +344,12 @@ const Relief = {
     for (let k = 0; !rc.done;) { const code = rc.int(), run = rc.int(); cover.fill(code, k, k + run); k += run; }
     Object.assign(this, { cover, cstep: C.passo, cnx: C.nx, cny: C.ny });
     this.fasce = (GEO.fascia ?? []).map((F) => leggi(F, F.e0, F.n0));
-    this.ripe = GEO.ripe ? [leggi(GEO.ripe, GEO.ripe.e0, GEO.ripe.n0)] : [];
+    this.ripe = (GEO.ripe ?? []).map((F) => leggi(F, F.e0, F.n0));
   },
   /**
-   * Canyon a nord-ovest e a sud di San Michele: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la
+   * Canyon a nord-ovest, a sud di San Michele e a nord del Ponte Acquedotto: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la
    * valletta nord (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalle fasce, che non si sovrappongono.
-   * Nella gola a sud si aggiungono le ripe delle linee quotate della CTR, a 3,75 m (GEO.ripe, `quote_ripe`).
+   * Nella gola a sud, e dal ponte alla pineta, si aggiungono le ripe delle linee quotate della CTR, a 3,75 m (GEO.ripe, `quote_ripe`).
    */
   scarto(e, n) { return this._legge(this.fasce, e, n) + this._legge(this.ripe, e, n); },
   _legge(griglie, e, n) {
@@ -970,11 +970,14 @@ const Terrain = {
    * Peso del terreno disegnato a mano: 1 nel centro storico e nel canyon, 0 fuori, sfumato. Canyon a sud: oltre San Michele il
    * ciglio a mano tagliava dritto dove il canyon piega a ovest (un falso ciglio fino a 30 m sopra il DTM e un falso pianoro fin
    * oltre Via San Vito Vecchio); lì vale il DTM, e le due forme si raccordano in `sud.n` (fra `sud.e`, dove coincidono, resta la guida).
+   * Lo stesso a nord del Ponte Acquedotto (14/12/2026: falso pianoro fino a 27 m troppo alto, Parco Robinson 15 m troppo basso): il raccordo
+   * comincia sulla linea `nord` ([est, nord], oltre il ponte e la rampa della sponda ovest) e dura `bandNord` m.
    */
   procWeight(e, n) {
-    const { proc: [a, b, c, d], sud } = CONFIG.terrain;
+    const { proc: [a, b, c, d], sud, nord: [P, Q], bandNord } = CONFIG.terrain;
     const dx = Math.max(a - e, 0, e - b), dn = Math.max(c - n, 0, n - d);
-    const w = dx === 0 && dn === 0 ? 1 : 1 - smoothstep(0, n < c ? CONFIG.terrain.bandSouth : CONFIG.terrain.band, Math.hypot(dx, dn));
+    let w = dx === 0 && dn === 0 ? 1 : 1 - smoothstep(0, n < c ? CONFIG.terrain.bandSouth : CONFIG.terrain.band, Math.hypot(dx, dn));
+    if (n > Q[1]) w *= 1 - smoothstep(0, bandNord, n - lerp(P[1], Q[1], clamp((e - P[0]) / (Q[0] - P[0]), 0, 1)));
     return n < sud.n[0] && e < sud.e[1] ? w * (1 - smoothstep(-sud.n[0], -sud.n[1], -n) * (1 - smoothstep(sud.e[0], sud.e[1], e))) : w;
   },
 

@@ -1740,8 +1740,8 @@ const Tiles = {
    */
   _ripido(e, n) { const k = Relief.coverAt(e, n); return k === COVER.GERBIDO || k === COVER.ROCCIA ? 0.915 : 0.8; },
 
-  /** Nella gola a sud, dove le ripe sono quelle della CTR (Relief.ripe)? Lì da 33° in su è roccia viva, anche accanto a un campo. */
-  _inGola(e, n) { const G = Relief.ripe[0]; return !!G && e > G.e0 && e < G.e1 && n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < 75; },
+  /** Nella gola (a sud, o dal Ponte Acquedotto alla pineta), dove le ripe sono quelle della CTR (Relief.ripe)? Lì da 33° in su è roccia viva, anche accanto a un campo. */
+  _inGola(e, n) { return Relief.ripe.some((G) => e > G.e0 && e < G.e1 && n > G.n0 && n < G.n1) && Ravine.bed(e, n).d < 75; },
 
   /** Colore del suolo fuori dal centro storico: pareti di roccia, letto del torrente, uso del suolo reale. */
   _groundColor(c, pal, { cy, slope, zone, ce, cn }, out = null) {
@@ -1761,7 +1761,7 @@ const Tiles = {
       if (slope < 0.9) c.lerp(pal.slope, 0.25);
     } else if (Sportland.gravel(ce, cn)) {
       c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
-    } else if (ctr && slope < 0.84 && this._inGola(ce, cn)) {
+    } else if ((ctr || cn > 0) && slope < 0.84 && this._inGola(ce, cn)) {
       World.rockColor(c, ce, cn);                        // calcare chiaro, con la macchia a chiazze sulle facce meno ripide (Earth)
       if (slope > 0.7 && fbm(ce * 0.06, cn * 0.06, 2) > 0.12) c.lerp(pal.scrubDark, 0.5);
       roccia = true;
