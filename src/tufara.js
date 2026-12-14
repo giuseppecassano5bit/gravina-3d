@@ -1,7 +1,8 @@
 // La Tufara e la gola a sud del centro (14/12/2026): ruderi, gradoni di roccia e alberi isolati dalla CTR (GEO.tufara, edifici di tipo 15).
 import * as THREE from 'three';
-import { Plane, hash2 } from './util.js';
+import { Plane, fbm, hash2 } from './util.js';
 import { DATA, GEO } from './dati.js';
+import { Campi } from './campi.js';
 import { Terrain } from './terreno.js';
 import { Buildings } from './edifici.js';
 import { World } from './mondo.js';
@@ -13,7 +14,7 @@ import { World } from './mondo.js';
  */
 const Tufara = {
   SPESSORE: 0.6,            // m: muri dei ruderi
-  count: { ruderi: 0, gradoni: 0, alberi: 0 },
+  count: { ruderi: 0, gradoni: 0, alberi: 0, cespugli: 0 },
 
   pal() {
     const C = (h) => new THREE.Color(h);
@@ -88,10 +89,29 @@ const Tufara = {
     return false;
   },
 
+  /**
+   * Macchia negli incolti della CTR nel Parco di Bruno (PARCO): cespugli a chiazze, dove e di che specie è INDICATIVO (la CTR dà solo
+   * il contorno dell'incolto). Da lontano uno su tre, 4 triangoli.
+   */
+  PARCO: [-505, -285, -720, -330],
+  _macchia(t, tb, Tiles, F, far) {
+    const [a, b, c, d] = this.PARCO, p = 5, verdi = this._verdi ??= ['#6d7c3f', '#7f8a4a', '#5d6d38'].map((h) => new THREE.Color(h)), chiari = this._chiari ??= ['#8e9655', '#9ba060', '#7d8a4c'].map((h) => new THREE.Color(h));
+    for (let j = Math.ceil(Math.max(c, t.n0) / p); j * p < Math.min(d, t.n1); j++) {
+      for (let i = Math.ceil(Math.max(a, t.e0) / p); i * p < Math.min(b, t.e1); i++) {
+        const h1 = hash2(i * 11 + 5, j * 19 + 7), h2 = hash2(i * 3 + 23, j * 5 + 1), e = (i + (h1 - 0.5) * 0.8) * p, n = (j + (h2 - 0.5) * 0.8) * p;
+        if (!(Tiles.at(e, n) === t) || (far && (i + 2 * j) % 3) || fbm(e * 0.05, n * 0.05, 2) + h1 * 0.5 < 0.18) continue;
+        const s = 0.7 + 0.6 * h2, k = Math.floor(h1 * 2.99);
+        if (Campi.at(e, n).tipo !== Campi.TIPO.INCOLTO || Terrain.conformer.clearance(e, n) < 1.4 * s + 0.8 || Buildings.occupied(e, n) || this.suGradone(e, n)) continue;
+        Tiles.put(tb, far ? F.lontana : F.chioma, verdi[k], e, Terrain.heightAt(e, n) + 0.45 * s, n, 1.4 * s, (far ? 0.6 : 0.95) * s, 1.3 * s, h1 * 6, chiari[k]);
+        if (!far) this.count.cespugli++;
+      }
+    }
+  },
+
   /** Gradoni e alberi isolati del riquadro t. `PARETE`: il tipo di superficie della roccia. */
   build(t, tb, Tiles, PARETE, far = false) {
     const G = GEO.tufara;
-    if (!G || t.e0 > 60 || t.e1 < -320 || t.n0 > -320 || t.n1 < -810) return;
+    if (!G || t.e0 > 60 || t.e1 < -510 || t.n0 > -320 || t.n1 < -810) return;
     const pal = this.pal(), mio = (e, n) => Tiles.at(e, n) === t;
     if (!far) {
       const c = new THREE.Color();
@@ -108,6 +128,7 @@ const Tufara = {
       }
     }
     const F = Tiles.formeCampo();
+    this._macchia(t, tb, Tiles, F, far);
     for (const [e, n] of DATA.pairs(G.alberi)) {
       if (!mio(e, n)) continue;
       const h1 = hash2(Math.round(e * 10), Math.round(n * 10)), h2 = hash2(Math.round(n * 10), Math.round(e * 10)), s = 0.9 + 0.5 * h1, k = Math.floor(h2 * 2.99);

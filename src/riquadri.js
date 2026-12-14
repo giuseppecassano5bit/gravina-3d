@@ -1260,9 +1260,10 @@ const Tiles = {
     // Streaming: gli strati preparati si consumano qui, quindi questi riquadri (centro storico e luoghi) non si rifanno
     // dai dati e non si scaricano mai. Nel canyon a nord-ovest (Capotenda) sono piccoli: si tengono in memoria (circa 1 MB in
     // tutto) e il riquadro si scarica e si rifà come gli altri.
-    const tieni = strati.length > 0 && !t.fine && !t.seguaci?.length && Relief.nelCanyon(t);
+    // Così anche il riquadro a maglia fine del Parco di Bruno (a sud): pochi triangoli preparati, niente case del centro.
+    const tieni = strati.length > 0 && !t.seguaci?.length && Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && strati.reduce((s, q) => s + q.n, 0) < 6000));
     if (tieni && prima) { t.preTenuti = pre; for (const s of strati) s.stringi(); }
-    t.fisso = t.fine || !!t.seguaci?.length || (strati.length > 0 && !tieni);
+    t.fisso = !tieni && (t.fine || !!t.seguaci?.length || strati.length > 0);
     this._corrente = t;                                    // per _meshY
     const s0 = tb.n;
     this._roads(t, tb, t.roads, t.nodes, false);
@@ -1300,6 +1301,7 @@ const Tiles = {
     if (prima) this._trees(t, null, tb);
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
     Cimitero.build(t, tb, this, true);
+    this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
@@ -1343,6 +1345,7 @@ const Tiles = {
     this._setLod(t, false);
     t.tb = t.pre = t.farCells = t.farTb = null;
     this.group.add(mesh);
+    this.daInviare.push(mesh);
     Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
     this._corrente = null;
   },
@@ -1391,12 +1394,39 @@ const Tiles = {
   updateLod(camera) {
     const k = this.light ? 'light' : 'pc', [out, back] = CONFIG.city.lod[k], [mOut, mBack] = CONFIG.city.lod.molto[k];
     const p = camera.position, e = p.x, n = -p.z;
+    this._dopoInvio();
     for (const t of this.list) {
       if (!t.mesh) continue;
       const dx = Math.max(t.e0 - e, 0, e - t.e1), dn = Math.max(t.n0 - n, 0, n - t.n1), d = Math.hypot(dx, dn, p.y - t.y);
       const lon = t.far ? d > back : d > out;
       this._setLod(t, lon && t.lod.molto && (t.far === 2 ? d > mBack : d > mOut) ? 2 : lon ? 1 : 0);
     }
+    this._invia();
+  },
+
+  /**
+   * Come Celle._invia: un riquadro costruito ma mai inquadrato teneva la sua copia in memoria (circa 20 MB sul telefono). Uno per
+   * fotogramma, solo quando le celle hanno finito, va alla scheda con zero triangoli da disegnare; al fotogramma dopo torna com'era.
+   */
+  daInviare: [],
+  _invia() {
+    if (COPIE || Celle.daInviare.length || Celle.inviate.length) return;
+    while (this.daInviare.length) {
+      const mesh = this.daInviare.pop();
+      if (!mesh.parent || !mesh.geometry.attributes.position.array) continue;      // scaricato, o già sulla scheda
+      mesh.geometry.setDrawRange(0, 0);
+      mesh.frustumCulled = false;
+      this._inviato = mesh;
+      return;
+    }
+  },
+  _dopoInvio() {
+    const mesh = this._inviato;
+    if (!mesh) return;
+    this._inviato = null;
+    mesh.frustumCulled = true;
+    const t = this.list.find((x) => x.mesh === mesh);
+    if (t) { const far = t.far; t.far = null; this._setLod(t, far); }
   },
 
   /**
@@ -2153,15 +2183,16 @@ const Tiles = {
   /**
    * Gli uliveti e i frutteti della CTR (Campi): filari nel verso del campo, un ulivo ogni 8 m, un albero da frutto ogni 6 (sesto e
    * specie INDICATIVI: la CTR dà solo il contorno). Stanno nella mesh del riquadro, non fra le istanze: si scaricano con lui.
-   * 21 triangoli l'uno, solo da vicino.
+   * 21 triangoli l'uno, solo da vicino. Con `far` (solo a sud) la versione leggera: un albero sì e uno no, 4 triangoli.
    */
-  _uliviCampi(t, tb) {
+  _uliviCampi(t, tb, far = false) {
+    if (far && t.n0 >= 0) return;
     const S = this.formeCampo(), colori = (L) => L.map((x) => new THREE.Color(x));
     const ULIVI = this._olC ??= { p: 8, y: 2, sotto: colori(['#4f5d32', '#5a6a3b', '#495530']), sopra: colori(['#8e9c7a', '#88977a', '#97a283']) };
     const FRUTTA = this._olD ??= { p: 6, y: 1.9, sotto: colori(['#4d6a2f', '#587536', '#5f7a3c']), sopra: colori(['#7f9c4a', '#8aa653', '#769344']) };
     const bark = this._olT ??= new THREE.Color('#6b5f4f');
     Campi.lista.forEach((C, id) => {
-      if ((C.tipo !== 3 && C.tipo !== Campi.TIPO.FRUTTETO) || C.bb[0] > t.e1 || C.bb[1] < t.e0 || C.bb[2] > t.n1 || C.bb[3] < t.n0) return;
+      if ((C.tipo !== 3 && C.tipo !== Campi.TIPO.FRUTTETO) || (far && C.bb[2] >= 0) || C.bb[0] > t.e1 || C.bb[1] < t.e0 || C.bb[2] > t.n1 || C.bb[3] < t.n0) return;
       const { p, y, sotto, sopra } = C.tipo === 3 ? ULIVI : FRUTTA;
       const u = [Math.cos(C.ang), Math.sin(C.ang)], v = [-u[1], u[0]], X = [t.e0, t.e1, t.e1, t.e0], Y = [t.n0, t.n0, t.n1, t.n1];
       const pu = X.map((x, k) => x * u[0] + Y[k] * u[1]), pv = X.map((x, k) => x * v[0] + Y[k] * v[1]);
@@ -2169,11 +2200,12 @@ const Tiles = {
         for (let j = Math.floor(Math.min(...pv) / p); j <= Math.ceil(Math.max(...pv) / p); j++) {
           const h1 = hash2(i * 13 + id, j * 17 + 3), h2 = hash2(i * 5 + 11, j * 7 + id);
           const e = (i * u[0] + j * v[0]) * p + (h1 - 0.5) * 0.4, n = (i * u[1] + j * v[1]) * p + (h2 - 0.5) * 0.4;
-          if (e < t.e0 || e >= t.e1 || n < t.n0 || n >= t.n1 || h1 < 0.06 || Campi.at(e, n) !== C) continue;             // qualche fallanza
+          if (e < t.e0 || e >= t.e1 || n < t.n0 || n >= t.n1 || h1 < 0.06 || (far && (i + j) & 1) || Campi.at(e, n) !== C) continue;             // qualche fallanza
           if (Campi.at(e + 2, n) !== C || Campi.at(e - 2, n) !== C || Campi.at(e, n + 2) !== C || Campi.at(e, n - 2) !== C) continue;
           const s = 0.75 + h2 * 0.4;
           if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n) || Tufara.suGradone(e, n)) continue;
           const g = Terrain.heightAt(e, n), k = Math.floor(h2 * 2.999), rot = h1 * TAU;
+          if (far) { this.put(tb, S.lontana, sotto[k], e, g + 1.9 * s, n, 2.1 * s, 1.1 * s, 2 * s, rot, sopra[k]); continue; }
           this.put(tb, S.tronco, bark, e, g - 0.2, n, 1.5, 1.5, 1.5, rot);
           this.put(tb, S.chioma, sotto[k], e, g + y * s, n, 1.9 * s, 1.15 * s, 1.8 * s, rot, sopra[k]);
         }

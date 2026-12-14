@@ -2377,7 +2377,7 @@ CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vignet
 
 
 CAMPI_BOX = (-1800, -100, 733, 1980)  # m: dove i campi sono quelli della CTR, coi confini veri (733: bordo sud del foglio)
-CAMPI_SUD = (-300, 180, -804, -330)   # m: la seconda zona, a sud: cimitero e Tufara
+CAMPI_SUD = (-600, 180, -804, -330)   # m: la seconda zona, a sud: cimitero, Tufara e Parco di Bruno
 CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4, 'area Frutteti': 7}     # 0: vuoto dentro un altro poligono; 5 e 6: il cimitero
 CAMPI_Q = 0.5                         # m: passo delle coordinate in GEO.campi
 CANYON_NORD = (-1330, -240, 800, 1735)     # m: dove il suolo non classificato lungo il torrente è gerbido e roccia
