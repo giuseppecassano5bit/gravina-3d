@@ -324,6 +324,29 @@ Il DSM a 30 m e la griglia a 15 m perdevano le forme; qui vengono dal DTM a 8 m 
 * **Binario FAL** (`Tiles._rails` con `rialzo`): da lontano la maglia larga copriva la FAL per 20 m vicino a (−855, 975). I tratti
   coperti, 84 in tutta la mappa, si ridisegnano sopra il terreno.
 
+### Canyon a sud, cimitero, cave, Tufara e Parco di Bruno (branch `canyon-sud-cimitero`, 14/12/2026)
+
+Stesso metodo del nord-ovest, dalla CTR 454143 (volo 2006) e dal DTM. Tutto sta nella mesh dei riquadri: si scarica e si rifà con loro,
+nessuna istanza fissa e nessuna draw call in più.
+
+* **Canyon a sud di San Michele**: forme dal DTM grezzo a 7,5 m (`quote_fascia`), torrente fra le sponde della CTR (`Alveo.tratti`), ponte
+  della SP 243 aperto (`PONTI_VIE`). Dove il canyon a sud incontra il centro storico l'acqua scende di mezzo metro con una soglia. La CTR
+  dà due ponti affiancati sulla SP 243, nel diorama ce n'è uno.
+* **Cimitero** (`cimitero_ctr`, `src/cimitero.js`, edifici di tipo 14): 157 file di cappelle, 13 aiuole, 41 alberi e 411 m di muro di cinta.
+  **Indicativi**: divisione in cappelle, altezze, colori, specie degli alberi, cipressi in più attorno alle aiuole a est.
+* **Cave di tufo** (`cave_ctr`, `GEO.cave`, `src/cave.js`): quattro pareti lungo le linee «muro sostegno», 843, 387, 121 e 107 m, salto
+  mediano 28, 21, 18 e 16 m, bordo e fondo dal DTM. Il terreno ha due valori sulla linea (`Cave.quota`) e i triangoli si dividono lungo
+  la parete (`Cave.taglia`), da vicino e da lontano. Fondo nudo, 4,4 ha, dove la CTR non classifica il suolo. Dove due muri corrono a
+  8 m l'uno dall'altro la parete è una sola. Colore del tufo e strati indicativi.
+* **Tufara** (`tufara_ctr`, `GEO.tufara`, `src/tufara.js`): 9 «edifici diroccati» della CTR come ruderi senza tetto (tipo 15; altezza
+  3 m, profilo e varchi **indicativi**, la CTR non ha quote di gronda), 72 gradoni lungo le linee «roccia affiorante» col salto del DTM,
+  33 alberi isolati. Uliveto e frutteto (tipo 7 dei campi, un albero ogni 6 m) dai contorni veri. Nessuna grotta o facciata rupestre
+  inventata.
+* **Parco di Bruno**: gli ulivi nei campi della CTR e la macchia negli incolti (`Tufara._macchia`); da lontano un ulivo su due e un cespuglio
+  su tre, 4 triangoli l'uno. Specie, sesto e posizione delle singole piante **non verificati**. I due riquadri del Parco, (−360, −660) e
+  (−360, −420), ora si scaricano; a maglia fine resta fisso chi ha le case del centro storico.
+* **Campi a sud** (`CAMPI_SUD`): seconda zona di `Campi`, est −600…180, nord −804…−330, 102 poligoni.
+
 ## 2c. Le strade per il Bosco e il P.I.P. (fase 3.4, blocco F)
 
 **Zolle.** Il diorama non è più un rettangolo solo: è fatto di tre zolle (`ZOLLE` in

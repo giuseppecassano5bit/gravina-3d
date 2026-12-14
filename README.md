@@ -132,7 +132,7 @@ diventate moduli ES in `src/` (ogni modulo dice in testa da quale sezione viene)
 | 1 | `util.js` | matematica, rumore procedurale, geometria piana |
 | 2 | `geo.js` | conversione da latitudine/longitudine a metri |
 | 3 | `dati.js` | caricamento di `dati/*.json` (`GEO` generato: vie, incroci, edifici, torrente…; facciate in `dati/prospetti.json`) e monumenti curati |
-| 4 | `terreno.js` | canyon sul corso reale del torrente (a nord-ovest dal DTM a 8 m, con `alveo.js` e `campi.js`), falesie, gradoni e discesa dei rioni Piaggio e Fondovico (`RIONI`) |
+| 4 | `terreno.js` | canyon sul corso reale del torrente (a nord-ovest e a sud dal DTM a 8 m, con `alveo.js` e `campi.js`; a sud anche `cave.js`, `cimitero.js` e `tufara.js`), falesie, gradoni e discesa dei rioni Piaggio e Fondovico (`RIONI`) |
 | 5 | `rete.js` | vie reali come spline, uscite agli incroci, cartelli, controlli |
 | 6 | `mondo.js`, `edifici.js`, `paesaggio.js` | terreno, strade, Ponte Acquedotto ad archi, edifici reali con le case a gradoni dei rioni, archi sulle vie, Cattedrale, chiese rupestri, grotte, abitazioni rupestri, alberi |
 | 6e | `riquadri.js` | la zolla in riquadri da 240 m (una mesh ciascuno): terreno a 5/15/30 m (7,5 m da vicino lungo le vie difficili), vie ed edifici della città, binari, alberi, fianco della zolla; finestre e marciapiedi disegnati dallo shader; da lontano una versione semplificata nella stessa mesh (livelli di dettaglio, blocco I); i lontani si scaricano dalla memoria e si rifanno identici (`Tiles.stream`); la maglia adattata alle vie (`MeshFit`, blocco M1) |

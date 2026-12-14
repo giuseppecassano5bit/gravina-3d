@@ -1,4 +1,18 @@
-**Canyon a sud, cimitero e cave (14/12/2026, branch `canyon-sud-cimitero`)**
+**Canyon a sud, cimitero, cave, Tufara e Parco di Bruno (14/12/2026, branch `canyon-sud-cimitero`, finito in locale: né push né PR)**:
+dettagli in `docs/DESIGN.md` 2b-bis.
+- Prove finali: `simula` 0/0/0, `rasoio` 0 case, `difetti` sotto 28 (decorative 2) e galleggia 7 (decorative 1, prima 0), `interazioni`, `pages` e
+  `richiesta` verdi. `scarico`: 161 riquadri rifatti identici, compresi i due del Parco di Bruno, 49 fissi (prima 51), 0 pixel diversi nelle
+  viste alte, geometrie ferme dal secondo giro.
+- `prestazioni` (PC / telefono): «centro» 456 907 / 348 429 triangoli, «volo-sud» 166 394 / 93 973, «viale-cimitero» 214 821 / 84 253;
+  «accelerata» e «osprey-alto» a 75 draw call, al limite; 60 fps («accelerata» 58). **Memoria JS 87 / 84 MB** (a metà branch 93 / 95): i
+  riquadri mai inquadrati vanno alla scheda uno per fotogramma e liberano la copia (`Tiles._invia`). Memoria della scheda nel giro: PC 150–173 MB, telefono 142–171
+  (prima 151–166 e 144–165).
+- Scatti: `tools/test/shots/cs-prima-dopo-alto.png`, `cs-prima-dopo-cimitero-cave.png`, `cs-prima-dopo-tufara-bruno.png`.
+- **Spostati rispetto a prima**: grotte, abitazioni rupestri e alberi indicativi dei rioni, perché seguono il terreno nuovo (abitazioni 12 su 49
+  nello stesso posto, grotte 36 su 45). Guardati: nessun difetto evidente. Via San Vito Vecchio e la testata della SP 243 sono alle quote CTR.
+- **Acqua al raccordo col centro**: scende di mezzo metro con una soglia. Si legge come una piccola cascata, lasciata così.
+- **Non verificato**: stato di oggi dei ruderi (CTR del 2006) e altezza dei muri; specie degli alberi; colore del tufo. La CTR dà una serra a
+  (−110, −545): in OSM è un edificio e nel diorama resta una casa. Due ruderi della CTR a est 45 (nord −424 e −507), fra le case, restano case.
 - **Parete sud delle cave tagliata**: la zolla della città finisce a nord −1140 (oltre c'è la zolla compressa del Bosco) e il branch non la
   allarga. La cava grande arriva a circa nord −1155: il tratto di parete fra est 24 e 53 si chiude in 14 m a cavallo del bordo invece di girare
   l'angolo. Per finirla, e per le cave più a est (est 60…240, nord −1140…−1240), bisogna allargare la zolla verso sud.
