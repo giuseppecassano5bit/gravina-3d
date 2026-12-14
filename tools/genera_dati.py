@@ -226,6 +226,14 @@ WEST_RIM = [(-240, -420), (-205, -300), (-182, -160), (-168, 20), (-156, 113), (
             (-124, 199), (-106, 249), (-84, 300), (-80, 350), (-62, 400), (-90, 428),
             (-150, 445), (-230, 530), (-260, 640)]
 
+# A sud di San Michele il canyon piega a ovest: qui i cigli vengono dal DTM a 8 m (dove la parete si spiana, letta ogni 25 m
+# di nord). Quelli a mano, che tagliavano dritto, restano solo per la guida del centro storico (rioni_profile, centro_guide).
+EAST_RIM_SUD = [(-195, -525), (-180, -500), (-175, -475), (-172, -450), (-170, -425), (-155, -400), (-128, -375), (-85, -350),
+                (-72, -325), (-70, -300), (-68, -275), (-72, -250)]
+WEST_RIM_SUD = [(-272, -525), (-262, -500), (-255, -475), (-252, -450), (-248, -425), (-235, -400), (-215, -375), (-200, -350),
+                (-180, -325), (-185, -300), (-190, -275), (-188, -250)]
+CIGLIO_SUD = -235                     # m di nord: da qui in giù valgono questi
+
 CACHE = Path(__file__).with_name('.cache')
 ROOT = Path(__file__).resolve().parent.parent
 OPERE_JSON = ROOT / 'dati' / 'opere.json'   # branch quote-dtm: binari, ponti e rilevati (tools/opere.py; Dati.carica li mette in GEO.rails e GEO.testate)
@@ -2007,18 +2015,19 @@ def ground_model(dem_at, buildings, dtm_at=None):
 
 
 def griglia_diorama(grid, fini, fascia=None):
-    """La quota (m s.l.m.) che il diorama legge in un punto: la griglia fine della zolla se c'è, altrimenti la larga, più gli scarti della fascia del canyon (Relief.at)."""
+    """La quota (m s.l.m.) che il diorama legge in un punto: la griglia fine della zolla se c'è, altrimenti la larga, più gli scarti delle fasce del canyon (Relief.at)."""
     tutte = [(f['z'], FINE_STEP, f['e0'], f['n0']) for f in fini] + ([] if grid is None else [(grid, DEM_STEP, BOUND[0], BOUND[2])])
     if fascia:
-        base, scarto = griglia_diorama(grid, fini), fascia['z']
+        base = griglia_diorama(grid, fini)
 
         def con_scarto(e, n):
-            x, y = (e - fascia['e0']) / FASCIA_PASSO, (n - fascia['n0']) / FASCIA_PASSO
-            i, j = math.floor(x), math.floor(y)
-            if not (0 <= i < scarto.shape[1] - 1 and 0 <= j < scarto.shape[0] - 1):
-                return base(e, n)
-            fx, fy = x - i, y - j
-            return base(e, n) + (scarto[j, i] * (1 - fx) + scarto[j, i + 1] * fx) * (1 - fy) + (scarto[j + 1, i] * (1 - fx) + scarto[j + 1, i + 1] * fx) * fy
+            for F in fascia:                                   # le fasce non si sovrappongono
+                scarto, x, y = F['z'], (e - F['e0']) / FASCIA_PASSO, (n - F['n0']) / FASCIA_PASSO
+                i, j = math.floor(x), math.floor(y)
+                if 0 <= i < scarto.shape[1] - 1 and 0 <= j < scarto.shape[0] - 1:
+                    fx, fy = x - i, y - j
+                    return base(e, n) + (scarto[j, i] * (1 - fx) + scarto[j, i + 1] * fx) * (1 - fy) + (scarto[j + 1, i] * (1 - fx) + scarto[j + 1, i + 1] * fx) * fy
+            return base(e, n)
         return con_scarto
 
     def at(e, n):
@@ -2030,6 +2039,16 @@ def griglia_diorama(grid, fini, fascia=None):
                 fx, fy = x - i, y - j
                 return (z[j, i] * (1 - fx) + z[j, i + 1] * fx) * (1 - fy) + (z[j + 1, i] * (1 - fx) + z[j + 1, i + 1] * fx) * fy
     return at
+
+
+def peso_boschi(EE, NN):
+    """1 lontano dalle zolle compresse del bosco, 0 sul loro bordo: negli ultimi 60 m le quote fini tornano alla griglia larga."""
+    w = np.ones_like(EE)
+    for b in BOSCHI:                                  # distanza dal rettangolo della zolla compressa
+        d = np.hypot(np.maximum(0, np.maximum(b[0] - EE, EE - b[1])), np.maximum(0, np.maximum(b[2] - NN, NN - b[3])))
+        t = np.clip(d / 60, 0, 1)
+        w = np.minimum(w, t * t * (3 - 2 * t))
+    return w
 
 
 def quote_fini(dtm_at, grid):
@@ -2060,11 +2079,7 @@ def quote_fini(dtm_at, grid):
             continue
         s, k = slice(M // f, -(M // f), FINE_STEP // f), FINE_STEP / 2 / f
         Z, EE, NN = blur(Z, k)[s, s], EE[s, s], NN[s, s]
-        w = np.ones_like(Z)
-        for b in BOSCHI:                              # distanza dal rettangolo della zolla compressa
-            d = np.hypot(np.maximum(0, np.maximum(b[0] - EE, EE - b[1])), np.maximum(0, np.maximum(b[2] - NN, NN - b[3])))
-            t = np.clip(d / 60, 0, 1)
-            w = np.minimum(w, t * t * (3 - 2 * t))
+        w = peso_boschi(EE, NN)
         Z = Z * w + larga(EE, NN) * (1 - w)
         out.append({'zolla': zid, 'e0': e0, 'n0': n0, 'z': Z})
         print(f'  quote fini: zolla {zid}, griglia {Z.shape[1]} × {Z.shape[0]} ogni {FINE_STEP} m, da {Z.min():.0f} a {Z.max():.0f} m s.l.m.')
@@ -2093,20 +2108,32 @@ def river_bed(river, dem_light, smooth=60):
 # Canyon a nord-ovest (13/12/2026): le forme dal DTM grezzo a 8 m, senza smusso, in una fascia attorno al torrente e alla valletta
 # che scende da nord. La griglia è a 7,5 m e dice solo lo SCARTO dalla griglia fine a 15 m: zero fuori dalla fascia.
 FASCIA = (-1560, -240, 720, 1980)     # m: ingombro della griglia (est min, est max, nord min, nord max)
+# La seconda fascia (branch canyon-sud-cimitero, 14/12/2026): il canyon a sud di San Michele, fino al bordo sud della zolla.
+FASCIA_SUD = (-600, 240, -1140, -210)
+# Dove una via corre su un muro di sostegno o accanto all'alveo il DTM a 8 m la sfuma più in basso: lì valgono le quote del bordo della
+# carreggiata nella CTR. [est, nord, m s.l.m.] lungo l'asse, poi larghezza piana e fine della scarpata (m dall'asse: bordo e una maglia).
+RIPIANI = [
+    # Via San Vito Vecchio sopra la scarpata della Tufara (linee «strada asf. con muro» e «muro in calce»; il DTM dà 3–5 m in meno)
+    ([(-27, -503, 326.6), (-24, -484, 327.2), (-20, -458, 328.9), (-16, -430, 330.6), (-15, -423, 331.1), (-14, -414, 331.7), (-10, -400, 332.7), (-7.5, -392, 333.9), (-7, -378, 336.8)], 11, 17),
+    # SP 243, testata est del ponte sulla Gravina (linee «strada asf.»; il DTM dà 1–2 m in meno)
+    ([(-296, -737.5, 302.7), (-286, -747, 303.4), (-279, -752.5, 304.1), (-268.5, -760.7, 305.0)], 9, 14),
+]
 FASCIA_PASSO, FASCIA_Q = 7.5, 0.2     # m: passo e precisione (a 7,5 m l'errore sul DTM è 0,22 m, a 15 m 0,51)
 FASCIA_LARGA = (100, 145)             # m dal torrente o dal fondo della valletta: piena fino a, zero oltre
 VALLETTA = (-790, 1700)               # un punto del rio della valletta nord (linea CTR «fiume non rappresentabile in scala»)
 CANALE_PESCARA = [(-1443, 2020), (-1325, 1750)]   # capi del tratto a monte, che OSM non ha: da qui si cercano le sponde CTR
 ALVEO_FINE = (-500, 800)              # l'asse CTR arriva qui; da qui a valle il torrente del centro storico resta quello di prima
+ALVEO_SUD = -205                      # m di nord: da qui in giù, fino al bordo della zolla, di nuovo le sponde della CTR (comincia dove il fondo è ancora quello piano disegnato a mano: CONFIG.terrain.sud)
 
 
 def asse_ctr(river):
     """
     Asse e mezza larghezza del torrente dalle due sponde della CTR (linee «fiume», 1:5.000), dalla testa della zolla nord-ovest
-    all'ansa sotto lo stadio: di traverso all'asse OSM si cercano le due sponde, si prende il mezzo, e si ripete sull'asse
-    trovato. A valle resta l'asse di prima, punto per punto. Restituisce (linea, mezze larghezze; 0 = tratto di prima).
+    all'ansa sotto lo stadio e, a sud, da San Michele al bordo della zolla: di traverso all'asse OSM si cercano le due sponde, si
+    prende il mezzo, e si ripete sull'asse trovato. Nel centro storico resta l'asse di prima, punto per punto. Restituisce
+    (linea, mezze larghezze; 0 = tratto di prima, (primo, ultimo + 1) dei vertici di prima che restano).
     """
-    linee = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume') if l.intersects(box(*[FASCIA[k] for k in (0, 2, 1, 3)]))]
+    linee = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume') if any(l.intersects(box(*[F[k] for k in (0, 2, 1, 3)])) for F in (FASCIA, FASCIA_SUD))]
     tree = shapely.STRtree(linee)
     vecchi = list(river.coords)
     giu = next(i for i, p in enumerate(vecchi) if p[0] > ALVEO_FINE[0] and p[1] < ALVEO_FINE[1])      # primo punto che resta
@@ -2129,57 +2156,262 @@ def asse_ctr(river):
                 u, v = min(coppie, key=lambda c: abs(c[0] + c[1]))
                 out.append((p.x + nx * (u + v) / 2, p.y + ny * (u + v) / 2, (v - u) / 2))
         return out
-    asse = LineString(CANALE_PESCARA + vecchi[su:giu + 1])
-    for reach in (16, 8, 8):
-        P = sponde(asse, reach)
-        asse = LineString([p[:2] for p in P]).simplify(0.5)
-    P = np.array([p for p in P if p[0] < ALVEO_FINE[0] or p[1] > ALVEO_FINE[1]])
-    asse = LineString(P[:, :2]).simplify(0.4)
-    largo = [float(np.median(P[np.argsort(np.hypot(P[:, 0] - x, P[:, 1] - y))[:3], 2])) for x, y in asse.coords]
-    print(f'  torrente dalle sponde CTR: {asse.length:.0f} m, {len(asse.coords)} punti, largo da {2 * min(largo):.1f} a {2 * max(largo):.1f} m')
-    return LineString(list(asse.coords) + vecchi[giu:]), largo + [0.0] * (len(vecchi) - giu)
+
+    def tratto(asse, tieni, dove):
+        for reach in (16, 8, 8):
+            P = sponde(asse, reach)
+            asse = LineString([p[:2] for p in P]).simplify(0.5)
+        P = np.array([p for p in P if tieni(p)])
+        asse = LineString(P[:, :2]).simplify(0.4)
+        largo = [float(np.median(P[np.argsort(np.hypot(P[:, 0] - x, P[:, 1] - y))[:3], 2])) for x, y in asse.coords]
+        print(f'  torrente dalle sponde CTR, {dove}: {asse.length:.0f} m, {len(asse.coords)} punti, largo da {2 * min(largo):.1f} a {2 * max(largo):.1f} m')
+        return list(asse.coords), largo
+    nord, ln = tratto(LineString(CANALE_PESCARA + vecchi[su:giu + 1]), lambda p: p[0] < ALVEO_FINE[0] or p[1] > ALVEO_FINE[1], 'a nord-ovest')
+    sud = next(i for i, p in enumerate(vecchi) if p[1] < ALVEO_SUD)                                  # primo punto da rifare a sud
+    (xa, ya), (xb, yb) = vecchi[-2:]                                                                 # oltre il bordo, per le sponde degli ultimi metri
+    valle, ls = tratto(LineString(vecchi[sud - 1:] + [(xb + (xb - xa) * 0.5, yb + (yb - ya) * 0.5)]), lambda p: yb < p[1] < ALVEO_SUD, 'a sud')
+    (xa, ya), (xc, yc) = valle[-2:]
+    valle.append((xc + (xc - xa) * (yb - yc) / (yc - ya), yb))                                       # fin sul bordo della zolla
+    return LineString(nord + vecchi[giu:sud] + valle), ln + [0.0] * (sud - giu) + ls + ls[-1:], (giu, sud)
 
 
 def letto_ctr(river, largo, prima, dtm_at):
     """
-    Quota dell'acqua nei vertici del torrente: nel tratto della CTR il minimo del DTM grezzo fra le sponde (e 4 m attorno),
-    smussato e reso sempre in discesa senza abbassarlo (media fra il minimo da monte e il massimo da valle); a valle `prima`.
+    Quota dell'acqua nei vertici del torrente: nei due tratti della CTR il minimo del DTM grezzo fra le sponde (e 4 m attorno),
+    smussato e reso sempre in discesa senza abbassarlo (media fra il minimo da monte e il massimo da valle); in mezzo `prima`.
     """
-    n = sum(w > 0 for w in largo)
-    P = np.array(river.coords)[:n]
-    asse = LineString(P)
-    S = np.arange(0, asse.length + 4, 5.0)
-    z = []
-    for s in S:
-        p, a, b = asse.interpolate(s), asse.interpolate(max(0, s - 5)), asse.interpolate(min(asse.length, s + 5))
-        l = math.hypot(b.x - a.x, b.y - a.y) or 1
-        o = np.arange(-6, 6.1, 2)
-        z.append(float(np.min(dtm_at(p.x - (b.y - a.y) / l * o, p.y + (b.x - a.x) / l * o))))
-    k = np.exp(-((S[:, None] - S[None]) / 15) ** 2)
-    z = k @ np.array(z) / k.sum(1)
-    z = np.maximum(z, prima[0])
-    z = (np.minimum.accumulate(z) + np.maximum.accumulate(z[::-1])[::-1]) / 2
-    print(f'  acqua del torrente: da {z[0]:.1f} a {z[-1]:.1f} m s.l.m., poi {prima[0]:.1f}')
-    return np.concatenate([np.interp([asse.project(Point(p)) for p in P], S, z), prima])
+    n, m = next(i for i, w in enumerate(largo) if not w), len(prima)
+
+    def letto(P, taglia, sponde=None):
+        asse = LineString(P)
+        S = np.arange(0, asse.length + 4, 5.0)
+        z = []
+        for s in S:
+            p, a, b = asse.interpolate(s), asse.interpolate(max(0, s - 5)), asse.interpolate(min(asse.length, s + 5))
+            l = math.hypot(b.x - a.x, b.y - a.y) or 1
+            o = np.arange(-6, 6.1, 2)
+            z.append(float(np.min(dtm_at(p.x - (b.y - a.y) / l * o, p.y + (b.x - a.x) / l * o))))
+            if sponde is not None:                             # a sud la sponda più bassa della CTR: il DTM a 8 m la dà 1–2 m più alta
+                d = np.hypot(sponde[:, 0] - p.x, sponde[:, 1] - p.y)
+                if d.min() < 12:
+                    z[-1] = float(sponde[d < 12, 2].min())
+        k = np.exp(-((S[:, None] - S[None]) / 15) ** 2)
+        z = taglia(k @ np.array(z) / k.sum(1))
+        z = (np.minimum.accumulate(z) + np.maximum.accumulate(z[::-1])[::-1]) / 2
+        return np.interp([asse.project(Point(p)) for p in P], S, z)
+    P = np.array(river.coords)
+    nord = letto(P[:n], lambda z: np.maximum(z, prima[0]))
+    sud = letto(P[n + m:], lambda z: np.minimum(z, prima[-1]), sponde_ctr())
+    print(f'  acqua del torrente: da {nord[0]:.1f} a {nord[-1]:.1f} m s.l.m., poi {prima[0]:.1f}…{prima[-1]:.1f}, a sud da {sud[0]:.1f} a {sud[-1]:.1f}')
+    return np.concatenate([nord, prima, sud])
+
+
+# Le ripe del canyon a sud (14/12/2026): il DTM a 8 m le liscia (in un quarto della gola sta a più di 2 m dalle linee quotate e non ha una
+# parete oltre i 45°). Qui la forma è quella delle linee 3D della CTR (curve a 1 m, sponde, roccia affiorante, muri a secco, scarpate),
+# unite in triangoli: il diorama le legge come scarto dalle altre griglie, a RIPE_PASSO m, e raffina la maglia fino a RIPE_MAGLIA dall'alveo.
+RIPE = (-420, -45, -870, -217.5)      # m: ingombro della griglia
+RIPE_PASSO = 3.75
+RIPE_LARGA = (62, 88)                 # m dal torrente: piena fino a, zero oltre
+RIPE_LINEE = ('curva di livello', 'fiume', 'linea roccia', 'ciglio', 'piede', 'scarpata', 'strada', 'bordo di campestre', 'muro a secco', 'limite di coltura', 'vialetto')
+
+
+def sponde_ctr():
+    """Le quote (est, nord, m s.l.m.) delle due sponde del torrente nella CTR, a sud."""
+    L = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume rappresentabile') if l.intersects(box(*[FASCIA_SUD[k] for k in (0, 2, 1, 3)]))]
+    return np.array([c for l in L for c in l.coords if c[2] > 200])
+
+
+def linee_quotate(attorno, descr, salta=None, grana=0.1):
+    """I punti (est, nord, m s.l.m.) ogni 3 m delle linee 3D della CTR vicine ad `attorno` e la loro triangolazione: (P, quota(E, N))."""
+    import matplotlib.tri as mtri                              # requirements.txt
+    P = []
+    for d in descr:
+        for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d):
+            if l.intersects(attorno):
+                c = shapely.get_coordinates(shapely.segmentize(l, 3), include_z=True)
+                P.append(c[(c[:, 2] > 200) & shapely.contains(attorno, shapely.points(c[:, :2])) & (True if salta is None else ~salta(d, c))])
+    P = np.concatenate(P)
+    P = P[np.unique((P[:, :2] / grana).round(), axis=0, return_index=True)[1]]         # punti troppo vicini: la triangolazione non vale
+    k = np.arange(len(P))                                      # un centimetro di scarto: i punti in fila perfetta danno triangoli nulli
+    T = mtri.Triangulation(P[:, 0] + 0.01 * np.sin(k * 12.9898), P[:, 1] + 0.01 * np.sin(k * 78.233))
+    tri = mtri.LinearTriInterpolator(T, P[:, 2])
+    return P, lambda E, N: np.ma.filled(tri(np.asarray(E, float), np.asarray(N, float)), np.nan)
+
+
+def quote_ripe(fini, fascia, river):
+    """Scarti (m) delle linee quotate della CTR dalla quota che il diorama legge già (griglia fine + fascia), nella gola a sud."""
+    asse = river.intersection(box(RIPE[0], RIPE[2], RIPE[1], RIPE[3]).buffer(60))
+    shapely.prepare(asse)
+    # le vie che scavalcano la gola (il ponte della SP 243) non sono terreno
+    P, tri = linee_quotate(asse.buffer(RIPE_LARGA[1] + 30), RIPE_LINEE, lambda d, c: (d == 'strada') & (shapely.distance(asse, shapely.points(c[:, :2])) < 18))
+    E, N = np.arange(RIPE[0], RIPE[1] + 1, RIPE_PASSO), np.arange(RIPE[2], RIPE[3] + 1, RIPE_PASSO)
+    EE, NN = np.meshgrid(E, N)
+    Q = shapely.points(EE, NN)
+    t = np.clip((shapely.distance(asse, Q) - RIPE_LARGA[0]) / (RIPE_LARGA[1] - RIPE_LARGA[0]), 0, 1)
+    w = 1 - t * t * (3 - 2 * t)
+    for k, v in ((NN - RIPE[2], 45), (RIPE[3] - NN, 30)):     # ai due capi sfuma
+        w = w * np.clip(k / v, 0, 1)
+    for profilo, _, fine_m in RIPIANI:                         # dove il ripiano della via è già preso dalla CTR
+        w = w * np.clip((shapely.distance(LineString([p[:2] for p in profilo]), Q) - fine_m) / 8, 0, 1)
+    q = [{**F, 'z': np.round(F['z'] / FASCIA_Q) * FASCIA_Q} for F in fascia]
+    ora = griglia_diorama(None, [{**f, 'z': ALT0 + np.round((f['z'] - ALT0) / 0.25) * 0.25} for f in fini], q)
+    z, s = tri(EE, NN), np.zeros_like(EE)
+    for j, i in zip(*np.nonzero((w > 0) & np.isfinite(z))):
+        s[j, i] = w[j, i] * (z[j, i] - ora(EE[j, i], NN[j, i]))
+    s = np.round(s / FASCIA_Q) * FASCIA_Q
+    print(f'  ripe del canyon a sud dalla CTR: {len(P)} punti quotati, griglia {E.size} × {N.size} ogni {RIPE_PASSO} m, {np.count_nonzero(s)} diversi, scarti da {s.min():.1f} a {s.max():.1f} m')
+    return {'e0': RIPE[0], 'n0': RIPE[2], 'z': s}
 
 
 def quote_fascia(dtm_at, fini, river):
-    """Scarti (m) del DTM grezzo dalle griglie fini nella fascia del canyon, a FASCIA_PASSO m; sfumano a zero ai margini."""
+    """
+    Scarti (m) del DTM grezzo dalle griglie fini nelle due fasce del canyon (a nord-ovest, con la valletta nord, e a sud), a
+    FASCIA_PASSO m; sfumano a zero ai margini, e a sud anche verso la zolla compressa del bosco.
+    """
     valletta = min((l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume')), key=lambda l: l.distance(Point(VALLETTA)))
-    fondo = shapely.union_all([river, shapely.force_2d(valletta)])
-    E, N = np.arange(FASCIA[0], FASCIA[1] + 1, FASCIA_PASSO), np.arange(FASCIA[2], FASCIA[3] + 1, FASCIA_PASSO)
-    EE, NN = np.meshgrid(E, N)
-    d = shapely.distance(fondo, shapely.points(EE, NN))
-    t = np.clip((d - FASCIA_LARGA[0]) / (FASCIA_LARGA[1] - FASCIA_LARGA[0]), 0, 1)
-    w = 1 - t * t * (3 - 2 * t)
     fine = griglia_diorama(None, [{**f, 'z': ALT0 + np.round((f['z'] - ALT0) / 0.25) * 0.25} for f in fini])     # come le legge il diorama
-    z = dtm_at(EE, NN)
-    s = np.zeros_like(z)
-    for j, i in zip(*np.nonzero(w)):
-        s[j, i] = w[j, i] * (z[j, i] - fine(EE[j, i], NN[j, i]))
-    s = np.round(s / FASCIA_Q) * FASCIA_Q
-    print(f'  canyon: {E.size} × {N.size} punti ogni {FASCIA_PASSO} m, {np.count_nonzero(s)} diversi dalla griglia fine, scarti da {s.min():.1f} a {s.max():.1f} m')
-    return {'e0': FASCIA[0], 'n0': FASCIA[2], 'z': s}
+    out = []
+    for nome, riquadro, fondo in (('a nord-ovest', FASCIA, shapely.union_all([river, shapely.force_2d(valletta)])), ('a sud', FASCIA_SUD, river)):
+        E, N = np.arange(riquadro[0], riquadro[1] + 1, FASCIA_PASSO), np.arange(riquadro[2], riquadro[3] + 1, FASCIA_PASSO)
+        EE, NN = np.meshgrid(E, N)
+        d = shapely.distance(fondo, shapely.points(EE, NN))
+        t = np.clip((d - FASCIA_LARGA[0]) / (FASCIA_LARGA[1] - FASCIA_LARGA[0]), 0, 1)
+        w = (1 - t * t * (3 - 2 * t)) * peso_boschi(EE, NN)
+        z = dtm_at(EE, NN)
+        for profilo, piano, fine_m in RIPIANI if riquadro is FASCIA_SUD else ():
+            q = np.array(profilo)
+            asse, P = LineString(q[:, :2]), shapely.points(EE, NN)
+            lungo = [asse.project(Point(p)) for p in q[:, :2]]
+            a = np.clip((fine_m - shapely.distance(asse, P)) / (fine_m - piano), 0, 1)
+            z = z * (1 - a) + np.interp(shapely.line_locate_point(asse, P), lungo, q[:, 2]) * a
+            w = np.maximum(w, a)
+        if riquadro is FASCIA_SUD:                              # le cave: DTM grezzo, sfumato in 25 m attorno
+            dc = shapely.distance(shapely.union_all([box(a, c, b, d) for a, b, c, d in CAVE_ZONE]), shapely.points(EE, NN))
+            w = np.maximum(w, np.clip(1 - dc / 25, 0, 1) * np.clip((riquadro[1] - EE) / 20, 0, 1))
+        s = np.zeros_like(z)
+        for j, i in zip(*np.nonzero(w)):
+            s[j, i] = w[j, i] * (z[j, i] - fine(EE[j, i], NN[j, i]))
+        s = np.round(s / FASCIA_Q) * FASCIA_Q
+        print(f'  canyon {nome}: {E.size} × {N.size} punti ogni {FASCIA_PASSO} m, {np.count_nonzero(s)} diversi dalla griglia fine, scarti da {s.min():.1f} a {s.max():.1f} m')
+        out.append({'e0': riquadro[0], 'n0': riquadro[2], 'z': s})
+    return out
+
+
+# Le cave di tufo (branch canyon-sud-cimitero, 14/12/2026): le pareti tagliate a filo, dritte fra uno spigolo e l'altro. Gli spigoli sono i
+# vertici delle linee «muro sostegno», «muro in calce» e «muro a secco» della CTR (volo 2006), elencati col vuoto a SINISTRA; le quote di
+# bordo e fondo vengono dalle linee quotate della CTR e dal DTM, che sul fondo coincidono coi punti quotati (−96,8 e −94,4) ma sfumano il
+# salto su 20–30 m. Due muri a pochi metri fanno un gradone: il ripiano in mezzo ha la sua quota. Le rampe di terra («ciglio scarpata
+# artificiale») restano quelle del DTM. I due fianchi della cava nord e la parete fra i due scavi centrali sono qui perché la CTR li quota.
+CAVE_PERCORSI = [
+    # il muro di sopra, da est verso ovest e poi in giù lungo la pista della cava centrale
+    [(207.3, -987.6), (200.8, -973), (192.2, -955.1), (169.3, -928.6), (149.7, -929.9), (127.9, -931.4), (115.9, -936.4), (102.6, -939.1), (55.5, -946.1), (46.5, -951.5), (35.1, -953.6),
+     (30.8, -959.5), (9.5, -963), (1.7, -933.5), (-1.5, -921.9), (5.2, -920.5), (2.9, -911), (-7.6, -913.5), (-11.9, -889.5)],
+    # il muro di sotto, poi le pareti nord e la cava a ovest fin sulla rampa
+    [(142, -939), (61.5, -952.4), (62.5, -961.5), (5.6, -971), (-7.6, -929.1), (-9.8, -918.2), (-14.2, -912.5), (-19.4, -904.6), (-21.9, -885.9), (-25.3, -875.9), (-30.3, -872.8), (-41.3, -876.9),
+     (-45.2, -868.1), (-48.1, -867.5), (-67.9, -877.3), (-77, -875.2), (-117.5, -860.2), (-122.1, -871.2), (-164.5, -867.5), (-197.8, -858.9), (-201.5, -871.2), (-207.2, -875), (-211.2, -862.6),
+     (-241.1, -872.4), (-244.3, -857.3), (-247.1, -860.5), (-295.9, -867.3), (-288.8, -889.4), (-238.2, -964.9), (-202.4, -1001.1), (-172.3, -977.2), (-157.9, -972.5)],
+    # la cava a sud-ovest (l'uliveto) e il muro lungo la strada
+    [(-146.7, -977.9), (-183.5, -1004.9), (-176.3, -1015), (-185.6, -1022.2), (-106.3, -1135.7), (-76, -1116.2), (-47, -1097), (-35.5, -1107.7), (0.2, -1131.7), (23.7, -1141.8), (52, -1157.4)],
+    # il gradino fra l'uliveto e la cava centrale
+    [(-131.9, -980.5), (-81, -1025), (-89, -1044), (-57, -1060), (-36.5, -1070.5)],
+    # il muro di sotto a sud, poi il setto di roccia: la faccia sulla cava centrale e, girato in cima, quella sulla fossa rettangolare a est
+    [(-36, -1099.8), (-15.6, -1116.2), (10.7, -1131.1), (49.5, -1146.5), (52.8, -1144.7), (72.2, -1098.2), (94.8, -1031.3), (103.5, -1030.5), (109, -1032), (80.3, -1110.1), (60.8, -1155.1)],
+    # il lato est della fossa rettangolare, fino allo sperone a nord
+    [(136, -1160), (169.8, -1079.3), (181.8, -1044.4), (161.2, -1034.5), (176.1, -1027.7)],
+    # la fossa accanto, oltre la strada: il lato ovest
+    [(193, -1091), (176.7, -1113.4), (154, -1145.5)],
+    # la piccola cava a nord del Parco di Bruno: il lato sulla strada, quello sull'uliveto, quello a est e il muro che prosegue verso la gola
+    [(-260, -294.6), (-273.5, -306.5), (-280, -301.4), (-321.5, -322.2), (-278.5, -361.5), (-246.3, -323.5), (-203.4, -361.5)],
+]
+CAVE_BORDO, CAVE_FONDO = 14, 22       # m dalla linea: dove il DTM ha di nuovo la quota del bordo e quella del fondo
+CAVE_SOTTO = 74                       # m sotto ALT0: il fondo e le scarpate delle cave (il suolo attorno sta fra −35 e −65)
+CAVE_ZONE = [(-300, 215, -1140, -865), (-335, -245, -365, -285)]     # m: dove vale il DTM grezzo a 7,5 m (la seconda: la piccola cava a nord del Parco di Bruno)
+
+
+def cave_ctr(dtm_at, city):
+    """
+    Le pareti delle cave: [est, nord, quota del bordo, quota del fondo, larghezza del bordo, larghezza del fondo] (m, quote rispetto a ALT0)
+    in ogni spigolo, col vuoto a sinistra. Una larghezza minore di CAVE_BORDO o CAVE_FONDO vuol dire ripiano: un altro muro sta a due volte
+    tanto, e in mezzo la quota è una sola. Dove la sagoma OSM di una casa sporge oltre il muro della CTR la parete le gira attorno.
+    """
+    case = shapely.union_all([b['poly'].buffer(1.5, join_style='mitre') for b in city if b['poly'].intersects(box(*[CAVE_ZONE[0][k] for k in (0, 2, 1, 3)]).buffer(80))])
+    muri = shapely.union_all([shapely.force_2d(l) for d in ('muro sostegno', 'muro in calce', 'muro a secco') for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d)])
+    spigoli = np.array([c for l in getattr(muri, 'geoms', [muri]) for c in l.coords])
+    zone = shapely.union_all([box(a, c, b, d).buffer(60) for a, b, c, d in CAVE_ZONE])
+    _, ctr = linee_quotate(zone, ('curva di livello', 'fiume', 'ciglio', 'piede', 'scarpata', 'strada', 'bordo strada', 'vialetto', 'bordo di campestre', 'limite di coltura'), grana=0.5)
+    linee = []
+    for percorso in CAVE_PERCORSI:
+        P = []
+        for p in percorso:                                     # ogni spigolo è un vertice vero della CTR, se ce n'è uno lì
+            d = np.hypot(spigoli[:, 0] - p[0], spigoli[:, 1] - p[1])
+            P.append(tuple(spigoli[d.argmin()]) if d.min() < 1.5 else p)
+        l = LineString(P)
+        dentro = l.intersection(case)
+        if not dentro.is_empty:                                # la casa sul bordo: la parete segue la sua sagoma
+            Q = []
+            for s in np.arange(0, l.length + 1, 1.0):
+                p = l.interpolate(s)
+                Q.append(p.coords[0] if not case.contains(p) else shapely.ops.nearest_points(case.boundary, p)[0].coords[0])
+            l = LineString(Q).simplify(0.9)
+        linee.append(l)
+    out = []
+    for q, linea in enumerate(linee):
+        c, lati = np.array(linea.coords), []
+        for i0, (a, b) in enumerate(zip(c, c[1:])):            # ogni lato: quote e larghezze ai due capi, su una retta
+            altri = [m for h, m in enumerate(linee) if h != q] + [LineString(c[k:k + 2]) for k in range(len(c) - 1) if abs(k - i0) > 1]
+            L = math.dist(a, b)
+            t = (b - a) / L
+            n = np.array([-t[1], t[0]])                        # verso il vuoto
+            S = np.linspace(0, L, max(3, int(L / 3) + 1))[1:-1] if L > 6 else np.array([L / 2])
+            X = a + t * S[:, None]
+            at = lambda f, o: f(X[:, 0] + n[0] * o, X[:, 1] + n[1] * o)
+            larghi, quote = [], []
+            for v, piena in ((-1, CAVE_BORDO), (1, CAVE_FONDO)):
+                W = np.full(len(S), float(piena))
+                for k, x in enumerate(X):                      # un altro muro di fronte, vicino: un ripiano (o il setto fra due fosse)
+                    raggio = LineString([x + n * v * 0.5, x + n * v * 26])
+                    d = min((raggio.intersection(m).distance(Point(x)) for m in altri if raggio.intersects(m)), default=99)
+                    W[k] = min(W[k], d / 2) if d / 2 < piena * 0.95 else W[k]
+                mezzo = np.array([float(ctr(x[0] + n[0] * v * w, x[1] + n[1] * v * w)) for x, w in zip(X, W)])
+                if v < 0:
+                    z = np.where(W < piena, mezzo, np.nanmedian([at(ctr, -o) for o in (5, 8, 11)], axis=0))
+                else:
+                    z = np.where(W < piena, mezzo, np.fmin(at(ctr, 8), np.min([at(dtm_at, o) for o in (16, 19, 22)], axis=0)))
+                z = np.where(np.isfinite(z), z, at(dtm_at, v * piena))
+                if len(S) > 3:                                 # una retta robusta: le quote di un lato salgono o scendono, non ondeggiano
+                    m = np.median([(z[j] - z[i]) / (S[j] - S[i]) for i in range(len(S)) for j in range(i + 1, len(S))])
+                    r = np.median(z - m * S)
+                    quote.append(tuple(np.clip((r, r + m * L), z.min(), z.max())))
+                else:
+                    quote.append((float(np.median(z)),) * 2)
+                larghi.append(float(np.median(W)))
+            lati.append((quote, larghi))
+        P = []
+        for k, (e, nn) in enumerate(c):
+            q0 = [lati[k][0][v][0] for v in (0, 1)] if k < len(lati) else None
+            q1 = [lati[k - 1][0][v][1] for v in (0, 1)] if k else None
+            quota = q0 if q1 is None else q1 if q0 is None else [(u + w) / 2 for u, w in zip(q0, q1)]
+            larg = lati[min(k, len(lati) - 1)][1]
+            P.append([e, nn, quota[0] - ALT0, min(quota) - ALT0, *larg])
+        P = np.array(P)
+        salto = P[:, 2] - P[:, 3]
+        print(f'  parete di cava dalla CTR: {linea.length:.0f} m, {len(c)} spigoli, bordo da {P[:, 2].min():.0f} a {P[:, 2].max():.0f} m, fondo da {P[:, 3].min():.0f} a {P[:, 3].max():.0f}, salto mediano {np.median(salto):.0f} (massimo {salto.max():.0f})')
+        out.append([round(float(v), 1) for p in P for v in p])
+    return out
+
+
+def suolo_cave(cover, dtm_at):
+    """Il fondo nudo delle cave: dove il DTM sta più di CAVE_SOTTO m sotto lo zero e la CTR non classifica il suolo (né incolto né uliveto)."""
+    from ctr_puglia import ctr_layer
+    s, (a, b, c, d) = COVER_STEP, CAVE_ZONE[0]
+    E, N = np.arange(BOUND[0] + s / 2, BOUND[1], s, dtype=float), np.arange(BOUND[2] + s / 2, BOUND[3], s, dtype=float)
+    zona = raster([box(a, c, b, d)], E, N) & (cover == COVER['campagna'])
+    nota = raster([g for descr in CAMPI_TIPI for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3
+                   for p in [Polygon(r).buffer(0)] for g in getattr(p, 'geoms', [p]) if g.geom_type == 'Polygon' and not g.is_empty], E, N)
+    j, i = np.nonzero(zona & ~nota)
+    sotto = dtm_at(E[i], N[j]) < ALT0 - CAVE_SOTTO
+    cover[j[sotto], i[sotto]] = COVER['cava']
+    print(f'  fondo delle cave: {sotto.sum() * s * s / 1e4:.1f} ha')
 
 
 def fill_masked(grid, active):
@@ -2244,23 +2476,25 @@ def uliveti(segments):
 
 # Perimetro nord: nella zolla nord-ovest OSM non ha quasi uso del suolo; i campi vengono dalla CTR 1:5000 (volo 2006). Gli incolti restano
 # campagna; dei vigneti c'è solo la terra (i filari veri sono quelli della vigna di Botromagno, rilevata dal satellite).
-CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vigneti': 'vigna'}
+CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vigneti': 'vigna', 'area Frutteti': 'uliveto'}
 
 
 CAMPI_BOX = (-1800, -100, 733, 1980)  # m: dove i campi sono quelli della CTR, coi confini veri (733: bordo sud del foglio)
-CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4}     # 0: vuoto dentro un altro poligono
+CAMPI_SUD = (-600, 180, -804, -330)   # m: la seconda zona, a sud: cimitero, Tufara e Parco di Bruno
+CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4, 'area Frutteti': 7}     # 0: vuoto dentro un altro poligono; 5 e 6: il cimitero
 CAMPI_Q = 0.5                         # m: passo delle coordinate in GEO.campi
 CANYON_NORD = (-1330, -240, 800, 1735)     # m: dove il suolo non classificato lungo il torrente è gerbido e roccia
 ROCCIA_CTR = 14                       # m dalle linee «roccia affiorante» della CTR
 
 
-def campi_ctr():
+def campi_ctr(zona, sopra=()):
     """
-    Campi, uliveti, vigneti e incolti della CTR 1:5.000 (volo 2006) a nord-ovest, coi loro confini: [tipo, verso dei solchi in
-    gradi, anello], dal più grande al più piccolo (chi sta dentro un altro viene dopo). Il verso è quello del lato lungo.
+    Campi, uliveti, vigneti e incolti della CTR 1:5.000 (volo 2006) nel rettangolo `zona`, coi loro confini: [tipo, verso dei solchi
+    in gradi, anello], dal più grande al più piccolo (chi sta dentro un altro viene dopo). Il verso è quello del lato lungo.
+    `sopra`: altri [tipo, anello] da mettere per ultimi.
     """
     from ctr_puglia import ctr_layer
-    out, zona = [], box(CAMPI_BOX[0], CAMPI_BOX[2], CAMPI_BOX[1], CAMPI_BOX[3])
+    out, riquadro, zona = [], zona, box(zona[0], zona[2], zona[1], zona[3])
     for descr, tipo in CAMPI_TIPI.items():
         for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr):
             if len(r) < 4:
@@ -2278,8 +2512,143 @@ def campi_ctr():
                     a, b = max(zip(c, c[1:]), key=lambda s: math.dist(*s))
                     out.append((0 if buco else tipo, round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))) % 180, h))
     out.sort(key=lambda c: -c[2].area)
+    out += [(tipo, 0, p) for tipo, p in sopra]
     print(f'  campi dalla CTR: {len(out)} poligoni, {sum(len(c[2].exterior.coords) for c in out)} vertici')
-    return out
+    return riquadro, out
+
+
+# Il cimitero comunale (branch canyon-sud-cimitero, 14/12/2026) dalla CTR 454143 (volo 2006): cappelle, aiuole, alberi, muri di cinta e
+# fontana. La CTR dà l'ingombro delle file, non le singole cappelle né le altezze: 4 m e la divisione in cappelle sono INDICATIVE.
+CIMITERO = (-252, 180, -804, -546)
+CIMITERO_ALTE = 4.0
+CINTA = ('muro in calce', 'muro sostegno', 'strada asf. con muro', 'strada non asf. rapp. muro')       # le linee di muro della CTR
+CINTA_OVEST = [(-203, -611), (-217, -668), (-232, -729), (-179, -788), (-155, -787)]          # dove il muro sta lontano dalle cappelle
+
+
+def cimitero_ctr(city, edges):
+    """
+    Le cappelle della CTR al posto degli edifici OSM del cimitero: ogni edificio OSM prende la sagoma che copre di più (resta al suo posto
+    nell'elenco, che fa da seme alle altre case), le cappelle in più vanno in fondo. Mai sulla carreggiata. Restituisce (GEO.cimitero, suoli).
+    """
+    from ctr_puglia import ctr_layer, ctr_punti
+    zona, zips = box(CIMITERO[0], CIMITERO[2], CIMITERO[1], CIMITERO[3]), fogli_puglia.zip_ctr()
+    strati = lambda d: [p for r in ctr_layer(zips, 'pol', d) if len(r) > 3 for p in [Polygon(r).buffer(0)] if p.geom_type == 'Polygon' and p.within(zona)]
+    cappelle, aiuole = strati('cappella cimitero'), strati('area giardino non qualificato')
+    vie = shapely.union_all([g for e in edges if LineString(e['poly']).intersects(zona) for g in [LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + FACADE_GAP, quad_segs=6)] if g.intersects(zona)])
+    resto = [c.difference(vie) for c in cappelle]
+    cappelle = [max(getattr(c, 'geoms', [c]), key=lambda g: g.area).simplify(0.15) for c in resto if c.area > 2]
+    chiudi = lambda g, d: g.buffer(d, join_style='mitre').buffer(-d, join_style='mitre')
+    corpo = chiudi(shapely.union_all(cappelle + aiuole), 12)
+    linee = [l for d in CINTA for l in opere.linee_ctr(zips, d)]
+    fuori = shapely.union_all([corpo.boundary.buffer(5), LineString(CINTA_OVEST).buffer(3)])
+    dentro = corpo.buffer(-5).difference(shapely.union_all(aiuole).buffer(6))
+    dove = shapely.union_all([fuori, dentro]).difference(shapely.union_all(cappelle).buffer(0.4)).difference(vie)
+    muri = []
+    for l in linee:
+        m = shapely.force_2d(l).intersection(dove)
+        muri += [g.simplify(0.3) for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 2]
+    recinto = chiudi(shapely.union_all([corpo, *[m.buffer(0.2) for m in muri if m.distance(corpo.boundary) < 60]]), 20)
+    recinto = max(getattr(recinto, 'geoms', [recinto]), key=lambda g: g.area).difference(vie)
+    recinto = max(getattr(recinto, 'geoms', [recinto]), key=lambda g: g.area).simplify(0.5)
+    # la cinta continua: la CTR spezza il muro in tratti; qui corre lungo tutto il confine del recinto (35 cm dentro, mai sulla carreggiata) e si
+    # ferma solo dove c'è la schiena di una cappella. Dei tratti della carta restano quelli interni, lontani dal confine.
+    veri = sum(m.length for m in muri)
+    orlo = recinto.buffer(-0.35, join_style='mitre').exterior
+    cinta = orlo.difference(shapely.union_all(cappelle).buffer(0.3))
+    cinta = shapely.line_merge(cinta) if cinta.geom_type == 'MultiLineString' else cinta
+    interni = [m.difference(recinto.exterior.buffer(4)) for m in muri]
+    muri = [g.simplify(0.15) for m in [cinta, *interni] for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 0.6]
+    print(f'  cimitero: cinta {cinta.length:.0f} m di muro su {orlo.length:.0f} m di recinto, il resto schiene di cappelle (nella CTR {veri:.0f} m)')
+    vecchi = [b for b in city if b['poly'].centroid.within(recinto)]
+    coppie = sorted(((b['poly'].intersection(c).area, i, k) for i, b in enumerate(vecchi) for k, c in enumerate(cappelle)), reverse=True)
+    preso, usata = {}, set()
+    for _, i, k in coppie:
+        if i not in preso and k not in usata:
+            preso[i] = k
+            usata.add(k)
+    assert len(preso) == len(vecchi), 'più edifici OSM che cappelle CTR'
+    for i, b in enumerate(vecchi):
+        b.update(poly=cappelle[preso[i]], kind=CITY_KIND['cappella'], height=CIMITERO_ALTE, name=None)
+    city += [{'poly': c, 'kind': CITY_KIND['cappella'], 'cls': 'cappella', 'name': None, 'height': CIMITERO_ALTE, 'level': 0} for k, c in enumerate(cappelle) if k not in usata]
+    alberi = [p[:2] for p in ctr_punti(zips, 'albero isolato') if recinto.contains(Point(p[:2]))]
+    fontana = strati('fontana rappresentabile')
+    print(f'  cimitero dalla CTR: {len(cappelle)} cappelle ({len(vecchi)} al posto di edifici OSM), {len(aiuole)} aiuole, {len(alberi)} alberi, '
+          f'muro di cinta {sum(m.length for m in muri):.0f} m, recinto {recinto.area / 1e4:.1f} ha')
+    geo = {'recinto': flat(recinto.exterior.coords[:-1]), 'muri': [flat(m.coords) for m in muri], 'alberi': flat(alberi),
+           'aiuole': [flat(a.simplify(0.3).exterior.coords[:-1]) for a in aiuole], 'fontana': flat(fontana[0].exterior.coords[:-1]) if fontana else []}
+    return geo, [(5, recinto), *[(6, a.simplify(0.3)) for a in aiuole]]
+
+
+# La Tufara e la gola a sud del centro (branch canyon-sud-cimitero, 14/12/2026) dalla CTR 454143 (volo 2006): edifici diroccati, linee
+# «roccia affiorante» e alberi isolati. I muri dei ruderi sono alti quanto le gronde della CTR; com'erano le facciate non si sa.
+TUFARA = (-310, 40, -800, -330)
+ROCCIA_SUD = 7                        # m dalle linee «roccia affiorante»
+RUDERE_ALTO = 3.0                     # m: i ruderi senza punti di gronda (INDICATIVO)
+
+
+def tufara_ctr(city, dtm_at, recinto):
+    """I ruderi della CTR al posto delle case generiche (tipo 15), e GEO.tufara: gradoni [est, nord, salto…] e alberi isolati [est, nord…]."""
+    from ctr_puglia import ctr_layer, ctr_points, ctr_punti
+    zips, zona = fogli_puglia.zip_ctr(), box(TUFARA[0], TUFARA[2], TUFARA[1], TUFARA[3])
+    rotti = shapely.union_all([p for r in ctr_layer(zips, 'pol', 'edificio diroccato') if len(r) > 3 for p in [Polygon(r).buffer(0)] if p.within(zona)])
+    gronda, piede = ctr_points(zips)
+    alti = []
+    for b in city:
+        if not b['poly'].intersects(rotti) or b['poly'].intersection(rotti).area < 0.6 * b['poly'].area:
+            continue
+        a, z = [p[2] for p in gronda if b['poly'].buffer(0.5).contains(Point(p[:2]))], [p[2] for p in piede if b['poly'].buffer(1.5).contains(Point(p[:2]))]
+        h = float(np.median(a)) - float(np.median(z)) if a and z else 0
+        b.update(kind=CITY_KIND['diroccato'], name=None, height=round(h, 1) if 1.5 <= h <= 9 else RUDERE_ALTO)
+        alti.append(b['height'])
+    gradoni = []
+    for l in opere.linee_ctr(zips, 'linea roccia'):
+        l = shapely.force_2d(l).intersection(zona)
+        for g in getattr(l, 'geoms', [l]):
+            if g.geom_type != 'LineString' or g.length < 8:
+                continue
+            m = max(1, round(g.length / 6))
+            P = np.array([g.interpolate(k / m, normalized=True).coords[0] for k in range(m + 1)])
+            T = np.gradient(P, axis=0)
+            T /= np.hypot(*T.T)[:, None]
+            V = np.column_stack([-T[:, 1], T[:, 0]])
+            z = [dtm_at(*(P + V * d).T) for d in (-2.5, 2.5)]
+            gradoni.append([round(float(v), 1) for q in zip(P[:, 0], P[:, 1], np.clip(np.nan_to_num(np.abs(z[1] - z[0])), 0.6, 3.0)) for v in q])
+    alberi = [p[:2] for p in ctr_punti(zips, 'albero isolato') if zona.contains(Point(p[:2])) and not recinto.buffer(2).contains(Point(p[:2]))]
+    print(f'  Tufara: {len(alti)} ruderi (muri {alti} m), {len(gradoni)} gradoni, salto mediano '
+          f'{np.median([v for g in gradoni for v in g[2::3]]):.1f} m, {len(alberi)} alberi isolati')
+    return {'gradoni': gradoni, 'alberi': flat(alberi)}
+
+
+# Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza
+# (le viste di Earth del committente mostrano il muro continuo). L'ingresso ad arco è la «tettoia» con la croce accanto al ponte, gronda
+# 306,3 m. Il contorno del bosco viene a occhio dalle stesse viste (INDICATIVO): la CTR è del 2006 e lì dà ancora uliveti.
+PARCO_MURI = [[(-277.8, -298.7), (-303.7, -309.1), (-356.5, -329.8), (-460, -356.5), (-469.3, -358.8), (-482.6, -400.6), (-497.1, -445.7), (-503.3, -465), (-507.2, -477.1),
+               (-512.6, -494.1), (-520.6, -519), (-522.9, -526.6), (-522.8, -530.6), (-521.8, -534.5), (-509, -545.2), (-498.3, -554.3), (-341.8, -687.8), (-333.2, -695), (-329.5, -697.9), (-328.2, -697.9)],
+              [(-322.2, -702.6), (-321.7, -704.8), (-316.9, -708.8)]]
+PARCO_ARCO = [(-328, -697.7), (-322.4, -702.4)]          # spostato di 2 m verso il vialetto, che in OSM passa un po' più a ovest
+PARCO_VIALETTO = 3.2                  # m: largo fra i due bordi nella CTR
+PARCO_ARCO_ALTO = 4.3
+PARCO_CIGLIO = [(-203.4, -363), (-212, -369), (-218, -375.5), (-226, -386.5), (-238, -411), (-244, -422), (-247, -437), (-248.5, -452), (-253, -471), (-260.5, -491), (-263, -500.5), (-268.5, -505), (-271, -519),
+                (-276.5, -537), (-278.5, -537), (-282, -549), (-290.5, -557), (-291, -562), (-290, -572), (-293, -589), (-298, -600), (-296.5, -659), (-300, -664), (-299.5, -671), (-304, -680), (-306, -681), (-313.8, -704.9)]
+PARCO_BOSCO = [(-467, -365), (-482, -408), (-497, -453), (-470, -485), (-458, -520), (-462, -552), (-430, -573), (-400, -594), (-368, -603), (-352, -583), (-331, -571), (-327, -520), (-320, -470), (-317, -428), (-303, -398),
+               (-318, -372), (-327, -331), (-356, -335), (-410, -349)]
+
+
+def parco_ctr(edges, deco):
+    """GEO.parco: muri lungo le vie, muretto sul ciglio della gola, ingresso [est, nord, est, nord, altezza] e contorno del bosco. Mai sulla carreggiata."""
+    zona = box(-560, -740, -190, -280)
+    for d in deco:
+        if LineString(d['poly']).intersects(LineString(PARCO_ARCO)):
+            d['width'] = PARCO_VIALETTO
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.6, quad_segs=6) for e in edges if LineString(e['poly']).intersects(zona)])
+    def libere(linee):
+        out = [LineString(l).difference(vie) for l in linee]
+        return [g for m in out for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 1]
+    muri, ciglio = libere(PARCO_MURI), libere([PARCO_CIGLIO])
+    tolti = sum(LineString(l).length for l in PARCO_MURI) - sum(m.length for m in muri)
+    print(f'  Parco di Bruno: muro {sum(m.length for m in muri):.0f} m in {len(muri)} tratti (tolti {tolti:.0f} m sulle vie), muretto sul ciglio {sum(m.length for m in ciglio):.0f} m, '
+          f'bosco {Polygon(PARCO_BOSCO).area / 1e4:.1f} ha, arco a {LineString(PARCO_ARCO).distance(vie):.1f} m dalla via')
+    return {'muri': [flat(m.coords) for m in muri], 'ciglio': [flat(m.coords) for m in ciglio], 'arco': [*flat(PARCO_ARCO), PARCO_ARCO_ALTO], 'bosco': flat(PARCO_BOSCO)}
 
 
 def gerbido(grid, E, N):
@@ -2308,7 +2677,7 @@ def gerbido(grid, E, N):
 def suolo_ctr(grid, E, N):
     """Campi, uliveti e vigneti della CTR a nord-ovest, dove OSM non dice niente (celle ancora «campagna»)."""
     from ctr_puglia import ctr_layer
-    libera = (grid == COVER['campagna']) & raster([box(CAMPI_BOX[0], CAMPI_BOX[2], CAMPI_BOX[1], CAMPI_BOX[3])], E, N)
+    libera = (grid == COVER['campagna']) & raster([box(a, c, b, d) for a, b, c, d in (CAMPI_BOX, CAMPI_SUD)], E, N)
     conti = []
     for descr, kind in CTR_SUOLO.items():
         anelli = [Polygon(r).buffer(0) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3]
@@ -2317,7 +2686,12 @@ def suolo_ctr(grid, E, N):
         grid[m] = COVER[kind]
         conti.append(f'{descr[5:].lower()} {m.sum() * COVER_STEP ** 2 / 1e4:.0f} ha')
     gerbido(grid, E, N)
-    print('  suolo dalla CTR, a nord-ovest: ' + ', '.join(conti))
+    # a sud la roccia sta solo lungo le linee della CTR, fuori dai coltivi
+    EE, NN = np.meshgrid(E, N)
+    r = (grid == COVER['campagna']) & raster([box(TUFARA[0], TUFARA[2], TUFARA[1], TUFARA[3])], E, N)
+    r &= shapely.distance(shapely.union_all(opere.linee_ctr(fogli_puglia.zip_ctr(), 'linea roccia')), shapely.points(EE, NN)) < ROCCIA_SUD
+    grid[r] = COVER['roccia']
+    print('  suolo dalla CTR, a nord-ovest e a sud: ' + ', '.join(conti))
 
 
 CTR_NORD = 870          # m: da qui in su, in città, e in tutta la zolla nord-ovest le altezze sono quelle della CTR
@@ -2460,7 +2834,7 @@ def city_height(b, dense, industrial):
 
 
 CITY_KIND = {'house': 0, 'church': 1, 'shed': 3, 'apartments': 4, 'public': 5, 'industry': 6, 'castle': 7, 'school': 8, 'villa': 9, 'padiglione': 10, 'tribuna': 11,
-             'rudere': 12, 'villetta': 13}
+             'rudere': 12, 'villetta': 13, 'cappella': 14, 'diroccato': 15}
 
 
 def city_buildings(buildings, cover):
@@ -4170,6 +4544,11 @@ def extend_rims(river, dem_light):
     return east, west
 
 
+def cigli_veri(rims):
+    """I cigli che il diorama usa per il terreno, la mappa e le rocce: a sud di CIGLIO_SUD quelli del DTM al posto della coda disegnata a mano."""
+    return tuple(sud + [p for i, p in enumerate(r) if p[1] > CIGLIO_SUD] for sud, r in zip((EAST_RIM_SUD, WEST_RIM_SUD), rims))
+
+
 RIONI_N = (-240, 300, 15)   # m: tratto del ciglio est in cui si misura la discesa dei rioni, e passo
 RIONI_SCALA = 0.45         # le quote a 30 m esagerano la discesa vicino al ciglio (il canyon sfocato), e il canyon del
                            # diorama resta quello disegnato a mano: se ne usa meno della metà
@@ -4475,7 +4854,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'arches': [[nid(a['name']), a['width'], flat(a['poly'].exterior.coords[:-1])] for a in arches],
         'river': flat(feats['river'].coords),
         'riverY': [round(float(y) - ALT0, 1) for y in extra['riverY']],
-        **({'riverW': [round(w, 1) for w in extra['riverW'] if w]} if extra.get('riverW') else {}),
+        **({'riverW': [round(w, 1) for w in extra['riverW']]} if extra.get('riverW') else {}),
         'cliffs': [flat(c.coords) for c in feats['cliffs']],
         'walls': [flat(w.coords) for w in feats['walls'] if w.geom_type == 'LineString'],
         'views': [[round(g.centroid.x, 1), round(g.centroid.y, 1), nid(n)] for g, n in feats['views']],
@@ -4496,7 +4875,12 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'villette': extra['villette'],
         'capotenda': extra['capotenda'],
         'uliveti': extra['uliveti'],
-        **({'campi': {'q': CAMPI_Q, 'box': list(CAMPI_BOX), 'dati': varint([v for tipo, ang, p in extra['campi'] for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}} if extra.get('campi') else {}),
+        **({'campi': [{'q': CAMPI_Q, 'box': list(zona), 'dati': varint([v for tipo, ang, p in campi for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}
+                      for zona, campi in extra['campi']]} if extra.get('campi') else {}),
+        **({'cimitero': extra['cimitero']} if extra.get('cimitero') else {}),
+        **({'cave': extra['cave']} if extra.get('cave') else {}),
+        **({'tufara': extra['tufara']} if extra.get('tufara') else {}),
+        **({'parco': extra['parco']} if extra.get('parco') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -4511,15 +4895,17 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
     quote = {
         '_nota': 'Generato da tools/genera_dati.py: non modificare a mano. Quote del terreno fuori dal centro storico, rispetto a meta.quota0 di geo.json: '
                  'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). `dem` è la griglia larga di tutta l\'area, `fini` quelle delle zolle coperte dal DTM '
-                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon a nord-ovest. Dati.carica le mette in GEO.dem, GEO.fini e GEO.fascia.',
+                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon, a nord-ovest e a sud, e `ripe` quelli delle linee quotate della CTR, in più, nella gola a sud. Dati.carica le mette in GEO.dem, GEO.fini, GEO.fascia e GEO.ripe.',
         'dem': griglia(extra['ground'], DEM_STEP),
         'fini': [{'zolla': f['zolla'], 'e0': f['e0'], 'n0': f['n0'], **griglia(f['z'], FINE_STEP)} for f in extra['fini']],
     }
     if extra.get('fascia'):
-        F = extra['fascia']
-        q = np.round(F['z'] / FASCIA_Q).astype(int)
-        quote['fascia'] = {'e0': F['e0'], 'n0': F['n0'], 'passo': FASCIA_PASSO, 'nx': q.shape[1], 'ny': q.shape[0], 'q': FASCIA_Q,
-                           'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
+        def scarti(F, passo=FASCIA_PASSO):
+            q = np.round(F['z'] / FASCIA_Q).astype(int)
+            return {'e0': F['e0'], 'n0': F['n0'], 'passo': passo, 'nx': q.shape[1], 'ny': q.shape[0], 'q': FASCIA_Q,
+                    'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
+        quote['fascia'] = [scarti(F) for F in extra['fascia']]
+        quote['ripe'] = scarti(extra['ripe'], RIPE_PASSO)
     righe = lambda v: '[\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]' if v else '[]'
     opere_txt = '{\n' + ',\n'.join(f'  {dump(k)}: {righe(v) if isinstance(v, list) else dump(v)}' for k, v in extra['opere'].items()) + '\n}\n'
     return '{\n' + ',\n'.join(keys) + '\n}\n', opere_txt, '{\n' + ',\n'.join(f'  {dump(k)}: {dump(v)}' for k, v in quote.items()) + '\n}\n'
@@ -4630,6 +5016,8 @@ def main():
     vigna = vigna_botromagno(data['segment'])
     filari = uliveti(data['segment'])
     cover = land_cover(data, buildings, bosco_osm, bot['rock'], vigna, filari)
+    if dtm_at is not None:
+        suolo_cave(cover, dtm_at)
     old = [b for b in buildings if inside(b['poly'].centroid.coords[0], Z0)]
     city = city_buildings([b for b in buildings if not inside(b['poly'].centroid.coords[0], Z0)], cover)
     print(f'  edifici: {len(old)} nel centro storico, {len(city)} nella città')
@@ -4644,22 +5032,24 @@ def main():
     scacchi = casino_scacchi(city)
     sport_n5b = sportland(city)
     city = dopo_quelli_di_prima(city)
+    cimitero, suoli = cimitero_ctr(city, edges + deco) if dtm_at else (None, [])      # dopo: le cappelle in più stanno in fondo a tutti
+    parco = parco_ctr(edges + deco, deco) if dtm_at else None
+    tufara = tufara_ctr(city, dtm_at, Polygon(list(zip(cimitero['recinto'][::2], cimitero['recinto'][1::2])))) if dtm_at else None
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
-    riverY, largo, fascia = river_bed(feats['river'], letto, 30 if dtm_at else 60), None, None
+    riverY, largo, fascia, ripe = river_bed(feats['river'], letto, 30 if dtm_at else 60), None, None, None
     if dtm_at is not None:
-        vecchio = len(feats['river'].coords)
-        feats['river'], largo = asse_ctr(feats['river'])
-        resta = sum(w == 0 for w in largo)
-        riverY = letto_ctr(feats['river'], largo, riverY[vecchio - resta:], dtm_at)
+        feats['river'], largo, (giu, sud) = asse_ctr(feats['river'])
+        riverY = letto_ctr(feats['river'], largo, riverY[giu:sud], dtm_at)
         fascia = quote_fascia(dtm_at, fini, feats['river'])
+        ripe = quote_ripe(fini, fascia, feats['river'])
     rails = build_rails(data)
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
                             lambda e: in_z0(e) or e['name'] == BRIDGE_ROUTE_NAME),
         'ground': ground, 'fini': fini, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
-        'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'rims': rims,
+        'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'ripe': ripe, 'rims': cigli_veri(rims),
         'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
         'sport': sport, 'm2': luoghi_m2(osm_m2()),
@@ -4667,8 +5057,9 @@ def main():
         'villette': villette_dati(city),
         'capotenda': {'vigna': flat(vigna.exterior.coords[:-1])},
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
-        'campi': campi_ctr() if dtm_at else None,
-        'scacchi': scacchi, 'sportland': sport_n5b,
+        'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
+        'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
+        'tufara': tufara, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }

@@ -1,3 +1,24 @@
+**Canyon a sud, cimitero, cave, Tufara e Parco di Bruno (14/12/2026, branch `canyon-sud-cimitero`, finito in locale: né push né PR)**:
+dettagli in `docs/DESIGN.md` 2b-bis.
+- **Seconda passata** (commit `f2b4fe5`, `793d59b`, `b5d561f`, `6974e0e`): gola incisa dalle linee quotate della CTR, cave squadrate con la piccola
+  cava a nord del Parco, muri di cinta continui e bosco fitto del Parco di Bruno, ponte della SP 243 a tre arcate.
+- Prove finali: `simula` 0/0/0, `rasoio` 0 case, `difetti` sotto 28 (decorative 2) e galleggia 7, `interazioni`, `pages` e `richiesta` verdi.
+  `scarico`: 161 riquadri rifatti identici, 49 fissi, 0 pixel diversi nelle viste alte, geometrie ferme dal secondo giro.
+- `prestazioni` (PC / telefono): «centro» 456 888 / 348 054 triangoli, «volo-sud» 192 136 / 113 303, «viale-cimitero» 236 548 / 97 072;
+  «accelerata» e «osprey-alto» a 75 draw call, al limite; 60 fps («accelerata» 58). **Memoria JS 87 / 83 MB** dopo la pulizia; nel giro di
+  `scarico` fino a 96 / 86. Scheda: fino a 176 / 174 MB.
+- Scatti: `tools/test/shots/cs2-prima-dopo-gola.png`, `cs2-prima-dopo-cave.png`, `cs2-prima-dopo-parco-ponte.png`.
+- **Indicativi, dalle viste di Earth**: contorno e specie del bosco del Parco, altezza dei muri, forma dell'ingresso ad arco, numero e misure
+  delle tre luci del ponte, terreno fra le pile. Il cimitero non ha cancelli: la CTR non ne segna.
+- **Spostati rispetto a prima**: grotte, abitazioni rupestri e alberi indicativi dei rioni, perché seguono il terreno nuovo (abitazioni 12 su 49
+  nello stesso posto, grotte 36 su 45). Guardati: nessun difetto evidente. Via San Vito Vecchio e la testata della SP 243 sono alle quote CTR.
+- **Acqua al raccordo col centro**: scende di mezzo metro con una soglia. Si legge come una piccola cascata, lasciata così.
+- **Non verificato**: stato di oggi dei ruderi (CTR del 2006) e altezza dei muri; specie degli alberi; colore del tufo. La CTR dà una serra a
+  (−110, −545): in OSM è un edificio e nel diorama resta una casa. Due ruderi della CTR a est 45 (nord −424 e −507), fra le case, restano case.
+- **Parete sud delle cave tagliata**: la zolla della città finisce a nord −1140 (oltre c'è la zolla compressa del Bosco) e il branch non la
+  allarga. La cava grande arriva a circa nord −1155: il tratto di parete fra est 24 e 53 si chiude in 14 m a cavallo del bordo invece di girare
+  l'angolo. Per finirla, e per le cave più a est (est 60…240, nord −1140…−1240), bisogna allargare la zolla verso sud.
+
 **Dopo la Fase 4 (coda, 12/12/2026)**: la Fase 4 è conclusa (blocco 8 in attesa della PR). Budget ritarato a 500 000 triangoli sul
 PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordine:
 - **prova su un telefono vero** (prima di tutto): fps nelle viste pesanti («centro» 352k, «alta» 300k), calore, memoria della scheda

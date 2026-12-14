@@ -58,7 +58,7 @@ const Villette = {
 
   shouldPrepare(b) {
     if (b.kind === 13) return true;
-    if (b.kind === 1 || b.kind === 7 || b.kind === 11 || b.kind === 12 || b.facade) return false;
+    if (b.kind === 1 || b.kind === 7 || b.kind === 11 || b.kind === 12 || b.kind === 14 || b.kind === 15 || b.facade) return false;
     if (b.name === 'Scuola media Santomasi') return false;
     const z = this.zone(b);
     return this.activeZones.has(z);

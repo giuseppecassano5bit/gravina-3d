@@ -241,8 +241,18 @@ const Raddrizza = {
  * inciso nel diorama a monte e a valle, così non resta una diga.
  *  - provinciale sulla Gravina (OSM w254826196): le linee «ponte» della CTR 454131 danno circa 11 m di luce, 5–6 m fra i parapetti e
  *    le sponde a 341,3 m, 3 m sotto la strada. L'aspetto (materiali, parapetti) non è verificato: impalcato e muretti semplici.
+ *  - SP 243 sulla Gravina, sotto il cimitero (OSM w252748871; canyon a sud, 14/12/2026): nella CTR 454132 un ponte solo, lungo 38 m e
+ *    largo 6,6, con la strada a 302,3 m e l'acqua 10 m più sotto. Le viste di Earth del committente lo mostrano in pietra, con tre
+ *    arcate, quella di mezzo più alta sull'acqua: `luci` (s = metri dall'inizio della via, a est; r = mezza luce; imposta = quota dove
+ *    comincia l'arco), misure INDICATIVE. Senza `alveo` sotto resta il terreno vero, con l'acqua. `muretti`: di quanto i parapetti
+ *    passano `r`; `piede`: fin dove scendono le pile. `suolo` [s, quota, raggio]: il terreno fra le pile (il DTM lì interpola il rilevato).
  */
-const PONTI_VIE = [{ c: [-1286.5, 1713], r: 5.5, corso: [0.73, -0.68], alveo: -12.95 }];
+const PONTI_VIE = [
+  { c: [-1286.5, 1713], r: 5.5, corso: [0.73, -0.68], alveo: -12.95 },
+  { c: [-306, -729], r: 13, muretti: 1, piede: -62,
+    luci: [{ s: 4.3, r: 1.9, imposta: -53.2 }, { s: 11.5, r: 3.6, imposta: -54.3 }, { s: 19.7, r: 3, imposta: -54 }],
+    suolo: [[4.8, -55.2, 0.4], [14.2, -57, 0.2], [18, -56.2, 0.6], [20.8, -55.8, 0.6]] },
+];
 
 class TrackNetwork {
   constructor() {

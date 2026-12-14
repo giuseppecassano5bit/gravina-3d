@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { CONFIG } from './config.js';
 import { Plane, clamp, fbm, lerp, rng, smoothstep } from './util.js';
 import { CODEC, DATA, GEO } from './dati.js';
+import { Cave } from './cave.js';
 import { FLAG } from './rete.js';
 import { MeshFit, Tiles } from './riquadri.js';
 import { Meninni } from './details/meninni.js';
@@ -121,7 +122,10 @@ function terrace(t, steps) {
  * sempre la sponda della città (est) e "sinistra" quella di Botromagno.
  */
 const Ravine = (() => {
-  let river = null, eastRim = null, westRim = null, bedY = null, cum = null, larghi = null, sCtr = Infinity;
+  let river = null, eastRim = null, westRim = null, bedY = null, cum = null, larghi = null, tratti = [];
+  /** Metri dal bordo sud della zolla al primo punto del centro storico (est −135,6, nord −167,1) sull'asse di prima: le posizioni
+   *  lungo il torrente (GOLA) contano da lì, così non si spostano se cambia il tratto a sud. */
+  const S_CENTRO = 1096.66;
   /** Griglia (celle da 50 m) dei tratti di torrente vicini: il letto si cerca solo lì. */
   const near = new Map(), CELL = 50, REACH = 60;
   const key = (i, j) => i * 4099 + j;
@@ -134,8 +138,10 @@ const Ravine = (() => {
     larghi = Float32Array.from(ws);
     cum = new Float32Array(pts.length);                // metri lungo il torrente, da sud (blocco N5: la gola di Capotenda)
     for (let k = 1; k < pts.length; k++) cum[k] = cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
-    const k0 = ws.findIndex((w) => w > 0);
-    sCtr = k0 < 0 ? Infinity : cum[k0];
+    const centro = ws.findIndex((w) => !w), sposta = centro < 0 ? 0 : S_CENTRO - cum[centro];
+    for (let k = 0; k < pts.length; k++) cum[k] += sposta;
+    tratti = [];                                       // i tratti con le sponde della CTR (a sud di San Michele e a nord-ovest): primo e ultimo vertice
+    for (let k = 0; k < ws.length; k++) if (ws[k] > 0) { if (k && ws[k - 1] > 0) tratti[tratti.length - 1][1] = k; else tratti.push([k, k]); }
     eastRim = new Polyline2D(DATA.pairs(GEO.rims.east));
     westRim = new Polyline2D(DATA.pairs(GEO.rims.west));
     for (let k = 0; k + 1 < pts.length; k++) {
@@ -151,16 +157,13 @@ const Ravine = (() => {
   return {
     init,
     get river() { return river; },
-    /** Il tratto con le sponde della CTR (canyon a nord-ovest), da sud: punti, quota del letto, mezza larghezza e metri. */
-    get ctr() {
-      const k = larghi.findIndex((w) => w > 0);
-      return k < 0 ? [] : Array.from(larghi.subarray(k), (w, i) => ({ e: river.E[k + i], n: river.N[k + i], y: bedY[k + i], w, s: cum[k + i] }));
-    },
+    /** I tratti con le sponde della CTR (canyon a sud e a nord-ovest), da sud: punti, quota del letto, mezza larghezza e metri. */
+    get ctr() { return tratti.map(([a, b]) => Array.from(larghi.subarray(a, b + 1), (w, i) => ({ e: river.E[a + i], n: river.N[a + i], y: bedY[a + i], w, s: cum[a + i] }))); },
     /**
      * Letto reale del torrente vicino a (e, n), entro ~60 m: distanza, quota del letto
      * (dal DSM, sempre in discesa verso sud), sponda e metri lungo il torrente da sud (`s`);
-     * `w`: mezza larghezza fra le sponde CTR (0 a valle); `ctr` (0–1): quanto il punto sta nel tratto della CTR, dove la
-     * forma del canyon è quella del DTM e il letto non si incide a mano.
+     * `w`: mezza larghezza fra le sponde CTR (0 nel centro storico); `ctr` (0–1): quanto il punto sta in un tratto della CTR, dove
+     * la forma del canyon è quella del DTM e il letto non si incide a mano.
      * Oggetto riutilizzato; d = ∞ se lontano.
      */
     bed(e, n) {
@@ -174,7 +177,11 @@ const Ravine = (() => {
         const d = Math.hypot(E[k] + dx * t - e, N[k] + dn * t - n);
         if (d < bed.d) { bed.d = d; bed.y = lerp(bedY[k], bedY[k + 1], t); bed.side = dx * (n - N[k]) - dn * (e - E[k]) < 0 ? 1 : -1; bed.s = lerp(cum[k], cum[k + 1], t); bed.w = lerp(larghi[k], larghi[k + 1], t); }
       }
-      bed.ctr = smoothstep(sCtr, sCtr + 40, bed.s);
+      bed.ctr = 0;
+      for (const [a, b] of tratti) {                   // pieno dentro il tratto, sfuma in 40 m dove ricomincia il centro storico
+        const s0 = cum[a], s1 = cum[b];
+        if (bed.s >= s0 && bed.s <= s1) bed.ctr = Math.min(a ? smoothstep(s0, s0 + 40, bed.s) : 1, b < larghi.length - 1 ? 1 - smoothstep(s1 - 40, s1, bed.s) : 1);
+      }
       return bed;
     },
     /** Distanza dal ciglio più vicino (lato città o lato Botromagno). */
@@ -336,30 +343,35 @@ const Relief = {
     const C = GEO.cover, rc = CODEC.reader(C.dati), cover = new Uint8Array(C.nx * C.ny);
     for (let k = 0; !rc.done;) { const code = rc.int(), run = rc.int(); cover.fill(code, k, k + run); k += run; }
     Object.assign(this, { cover, cstep: C.passo, cnx: C.nx, cny: C.ny });
-    this.fascia = GEO.fascia ? leggi(GEO.fascia, GEO.fascia.e0, GEO.fascia.n0) : null;
+    this.fasce = (GEO.fascia ?? []).map((F) => leggi(F, F.e0, F.n0));
+    this.ripe = GEO.ripe ? [leggi(GEO.ripe, GEO.ripe.e0, GEO.ripe.n0)] : [];
   },
   /**
-   * Canyon a nord-ovest: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la valletta nord
-   * (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalla fascia.
+   * Canyon a nord-ovest e a sud di San Michele: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la
+   * valletta nord (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalle fasce, che non si sovrappongono.
+   * Nella gola a sud si aggiungono le ripe delle linee quotate della CTR, a 3,75 m (GEO.ripe, `quote_ripe`).
    */
-  scarto(e, n) {
-    const G = this.fascia;
-    if (!G || e < G.e0 || e >= G.e1 || n < G.n0 || n >= G.n1) return 0;
-    const x = (e - G.e0) / G.step, y = (n - G.n0) / G.step, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * G.nx + i, h = G.h;
-    return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + G.nx], h[k + G.nx + 1], fx), fy);
+  scarto(e, n) { return this._legge(this.fasce, e, n) + this._legge(this.ripe, e, n); },
+  _legge(griglie, e, n) {
+    for (const G of griglie) {
+      if (e < G.e0 || e >= G.e1 || n < G.n0 || n >= G.n1) continue;
+      const x = (e - G.e0) / G.step, y = (n - G.n0) / G.step, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * G.nx + i, h = G.h;
+      return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + G.nx], h[k + G.nx + 1], fx), fy);
+    }
+    return 0;
   },
-  /** Il rettangolo prende dentro il canyon? (almeno `min` punti della fascia che si scostano di mezzo metro dalla griglia fine) */
+  /** Il rettangolo prende dentro il canyon? (almeno `min` punti di una fascia che si scostano di mezzo metro dalla griglia fine) */
   nelCanyon({ e0, e1, n0, n1 }, min = 12) {
-    const G = this.fascia;
-    if (!G) return false;
     let c = 0;
-    for (let j = Math.max(0, Math.ceil((n0 - G.n0) / G.step)); j < G.ny && G.n0 + j * G.step <= n1; j++) {
-      for (let i = Math.max(0, Math.ceil((e0 - G.e0) / G.step)); i < G.nx && G.e0 + i * G.step <= e1; i++) if (Math.abs(G.h[j * G.nx + i]) > 0.5 && ++c >= min) return true;
+    for (const G of this.fasce) {
+      for (let j = Math.max(0, Math.ceil((n0 - G.n0) / G.step)); j < G.ny && G.n0 + j * G.step <= n1; j++) {
+        for (let i = Math.max(0, Math.ceil((e0 - G.e0) / G.step)); i < G.nx && G.e0 + i * G.step <= e1; i++) if (Math.abs(G.h[j * G.nx + i]) > 0.5 && ++c >= min) return true;
+      }
     }
     return false;
   },
-  /** Quota reale (m, rispetto allo zero del diorama): smussata, e nel canyon a nord-ovest quella del DTM grezzo. */
-  at(e, n) { return this.base(e, n) + this.scarto(e, n); },
+  /** Quota reale (m, rispetto allo zero del diorama): smussata, e nel canyon (a nord-ovest e a sud) quella del DTM grezzo; sulle pareti delle cave, a due valori (Cave). */
+  at(e, n) { return Cave.quota(e, n, this._grezza ??= (a, b) => this.base(a, b) + this.scarto(a, b)); },
   base(e, n) {
     let G = this.larga;
     for (const F of this.fini) if (e >= F.e0 && e <= F.e1 && n >= F.n0 && n <= F.n1) { G = F; break; }
@@ -954,11 +966,16 @@ const Terrain = {
   /** Adattatore alle strade: impostato dopo la costruzione della rete. */
   conformer: null,
 
-  /** Peso del terreno disegnato a mano: 1 nel centro storico e nel canyon, 0 fuori, sfumato. */
+  /**
+   * Peso del terreno disegnato a mano: 1 nel centro storico e nel canyon, 0 fuori, sfumato. Canyon a sud: oltre San Michele il
+   * ciglio a mano tagliava dritto dove il canyon piega a ovest (un falso ciglio fino a 30 m sopra il DTM e un falso pianoro fin
+   * oltre Via San Vito Vecchio); lì vale il DTM, e le due forme si raccordano in `sud.n` (fra `sud.e`, dove coincidono, resta la guida).
+   */
   procWeight(e, n) {
-    const [a, b, c, d] = CONFIG.terrain.proc;
+    const { proc: [a, b, c, d], sud } = CONFIG.terrain;
     const dx = Math.max(a - e, 0, e - b), dn = Math.max(c - n, 0, n - d);
-    return dx === 0 && dn === 0 ? 1 : 1 - smoothstep(0, n < c ? CONFIG.terrain.bandSouth : CONFIG.terrain.band, Math.hypot(dx, dn));
+    const w = dx === 0 && dn === 0 ? 1 : 1 - smoothstep(0, n < c ? CONFIG.terrain.bandSouth : CONFIG.terrain.band, Math.hypot(dx, dn));
+    return n < sud.n[0] && e < sud.e[1] ? w * (1 - smoothstep(-sud.n[0], -sud.n[1], -n) * (1 - smoothstep(sud.e[0], sud.e[1], e))) : w;
   },
 
   /**
@@ -975,7 +992,7 @@ const Terrain = {
     return { y: lerp(r.y, p.y, w), zone: w > 0.5 ? p.zone : r.zone, rough: lerp(r.rough, p.rough, w), side: p.side };
   },
 
-  /** Quote reali; a valle del canyon (b.ctr < 1) col letto del torrente inciso nella valle, più a monte l'alveo lo ritaglia Alveo. */
+  /** Quote reali; nel centro storico (b.ctr < 1) col letto del torrente inciso nella valle, nei due tratti della CTR l'alveo lo ritaglia Alveo. */
   sampleReal(e, n) {
     let y = Relief.at(e, n);
     const b = Ravine.bed(e, n);

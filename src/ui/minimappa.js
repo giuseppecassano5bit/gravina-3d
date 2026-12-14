@@ -113,7 +113,7 @@ class MapLayers {
       const b = this.buildings[i];
       if (b.area < tiny || b.bb[1] < e0 || b.bb[0] > e1 || b.bb[3] < n0 || b.bb[2] > n1) continue;
       path(b.pts, true);
-      ctx.fillStyle = b.kind === 1 || b.kind === 2 ? '#b0613a' : b.kind === 6 || b.kind === 3 || b.kind === 7 ? '#cfc4b2' : '#d6c092';
+      ctx.fillStyle = b.kind === 1 || b.kind === 2 ? '#b0613a' : b.kind === 6 || b.kind === 3 || b.kind === 7 || b.kind === 14 || b.kind === 15 ? '#cfc4b2' : '#d6c092';
       ctx.fill();
     }
     const roads = [...this.#query('r', e0, e1, n0, n1)].map((i) => this.roads[i]);

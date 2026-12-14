@@ -113,10 +113,23 @@ const World = {
         const P = edge.ponte, sotto = P && Math.hypot(e - P.c[0], n - P.c[1]);
         if (P && sotto < P.r + edge.width / 2) continue;   // perimetro-nord: sotto la luce del ponte il terreno resta nell'alveo
         if (edge.wet?.[i]) continue;                    // blocco N5: sui sassi del guado il terreno resta il letto del torrente
+        // una via larga che arriva alla testata di un ponte ad arcate: dischi piccoli affiancati al posto di uno, che coprirebbe la prima luce
+        const L = !P && edge.width > 8 && PONTI_VIE.find((p) => p.luci && Math.hypot(e - p.c[0], n - p.c[1]) < p.r + edge.width + 2);
+        if (L) {
+          const j = Math.min(edge.count, i + 1) * 3, h = Math.max(0, i - 1) * 3, te = edge.samples[j] - edge.samples[h], tn = -(edge.samples[j + 2] - edge.samples[h + 2]), l = Math.hypot(te, tn) || 1, f = edge.width / 2 - 1.2;
+          for (const q of [-f, -f * 0.67, -f * 0.33, 0, f * 0.33, f * 0.67, f]) features.push({ e: e - (tn / l) * q, n: n + (te / l) * q, y: edge.samples[k + 1], r: 1.2, b: 1.5 });
+          continue;
+        }
         features.push({ e, n, y: edge.samples[k + 1] + (d > 0.3 ? d : 0), r: edge.width / 2, b: (edge.walk && (terrazza(e, n) || Gola.rock(e, n))) || DirupoCattedrale.vicino(e, n) || PONTI_VIE.some((P) => Math.hypot(e - P.c[0], n - P.c[1]) < P.r + 14) ? 2.5 : undefined });
       }
     }
+    for (const edge of network.edges) {                  // sotto le arcate: il terreno fra una pila e l'altra (`flat`: non è una via)
+      if (!edge.ponte?.luci) continue;
+      const S = edge.samples, e = S[0], n = -S[2], k = edge.count * 3, L = Math.hypot(S[k] - e, -S[k + 2] - n), u = [(S[k] - e) / L, (-S[k + 2] - n) / L];
+      for (const [s, y, r] of edge.ponte.suolo) for (const d of [-5, -2.5, 0, 2.5, 5]) features.push({ e: e + u[0] * s - u[1] * d, n: n + u[1] * s + u[0] * d, y, r, b: 1.5, flat: true });
+    }
     for (const { c, r, alveo, corso } of PONTI_VIE) {
+      if (alveo === undefined) continue;                 // sotto le arcate resta il terreno vero
       for (const d of [-5, 0, 5]) features.push({ e: c[0] + corso[0] * d, n: c[1] + corso[1] * d, y: alveo, r: r - 3, b: 2.5 });   // l'alveo continua sotto
     }
     for (const node of network.nodes) if (node.plaza) features.push({ e: node.e, n: node.n, y: node.y, r: node.plaza, b: terrazza(node.e, node.n) || DirupoCattedrale.vicino(node.e, node.n) ? 2.5 : undefined });
@@ -615,23 +628,32 @@ const World = {
   },
 
   /**
-   * Il torrente del centro storico e della valle a sud: nastro sottile sul fondo della gravina, che scende con le quote reali.
-   * Nel canyon a nord-ovest (il tratto con le sponde della CTR) l'acqua sta nei riquadri: `Alveo`.
+   * Il torrente del centro storico: nastro sottile sul fondo della gravina, che scende con le quote reali.
+   * Nel canyon a nord-ovest e a sud di San Michele (i tratti con le sponde della CTR) l'acqua sta nei riquadri: `Alveo`.
    */
   buildRiver() {
-    const { E, N } = Ravine.river, monte = Alveo.sezioni[0];       // dove comincia Alveo, risalendo da sud
+    const { E, N } = Ravine.river, T = Alveo.tratti, capo = (p, i) => p && Math.hypot(E[i] - p.e, N[i] - p.n) < 0.5;
+    const monte = T.length ? T[T.length - 1][0] : null, sud = T.length > 1 ? T[0][T[0].length - 1] : null;     // dove ricomincia Alveo a monte, e dove finisce a sud
+    let parte = !sud;
     const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river), half = 2.4;
     const ys = Array.from(E, (e, i) => Terrain.sample(e, N[i]).y + 0.35);
     for (let i = 0; i < E.length - 1; i++) {
-      if (monte && Math.hypot(E[i] - monte.e, N[i] - monte.n) < 0.5) break;
+      if (capo(monte, i)) break;
+      if (!(parte ||= capo(sud, i))) continue;
       if (!this.inZolle(E[i], N[i]) && !this.inZolle(E[i + 1], N[i + 1])) continue;   // fuori dalle zolle niente torrente
       const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1, ux = -tn / l, un = tx / l;
-      // l'ultimo tratto sale fino all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno
-      const raccordo = monte && Math.hypot(E[i + 1] - monte.e, N[i + 1] - monte.n) < 0.5, k = raccordo ? Math.ceil(l / 5) : 1;
+      // il primo e l'ultimo tratto si attaccano all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno. A sud
+      // l'acqua passa dal nastro sul fondo all'alveo scavato con una soglia: un salto di mezzo metro, come il gradino del terreno
+      const su = capo(monte, i + 1) ? monte : null, giu = capo(sud, i) ? sud : null, raccordo = su || giu, k = raccordo ? Math.ceil(l / 5) : 1;
       const P = (q) => {
         const t = q / k, e = lerp(E[i], E[i + 1], t), n = lerp(N[i], N[i + 1], t);
-        return [e, n, !raccordo ? ys[i + t] : q === k ? monte.y : Terrain.sample(e, n).y + 0.35, raccordo && q === k ? monte.w : half];
+        const a = su && q === k ? su : giu && q === 0 ? giu : null;
+        return [e, n, a && a === su ? a.y : raccordo ? Terrain.sample(e, n).y + 0.35 : ys[i + t], a ? a.w : half];
       };
+      if (giu) {
+        const [e0, n0, y0, h0] = P(0);
+        tb.quad([e0 + ux * h0, giu.y, -(n0 + un * h0)], [e0 - ux * h0, giu.y, -(n0 - un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e0 + ux * h0, y0, -(n0 + un * h0)], color, null, [-tx, 0, tn]);
+      }
       for (let q = 0; q < k; q++) {
         const [e0, n0, y0, h0] = P(q), [e1, n1, y1, h1] = P(q + 1);
         tb.quad([e0 + ux * h0, y0, -(n0 + un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e1 - ux * h1, y1, -(n1 - un * h1)], [e1 + ux * h1, y1, -(n1 + un * h1)], color);

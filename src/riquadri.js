@@ -5,8 +5,13 @@ import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
 import { COVER, DATA, Dati, GEO, setteCamere } from './dati.js';
 import { Alveo } from './alveo.js';
 import { Campi } from './campi.js';
+import { Cave } from './cave.js';
+import { Cimitero } from './cimitero.js';
+import { Tufara } from './tufara.js';
+import { Parco } from './parco.js';
+import { Muri } from './muri.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
-import { Sottopassi } from './rete.js';
+import { PONTI_VIE, Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
 import { World } from './mondo.js';
 import { MATERIA, conMateria } from './materia.js';
@@ -36,7 +41,7 @@ import { Istanze, forma } from './istanze.js';
  * ═══════════════════════════════════════════════════════════════════════ */
 
 /** Tipi di superficie disegnati dallo shader della città (attributo aInfo.x). */
-const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21, CAMPO: 22 };
+const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21, CAMPO: 22, CAPPELLA: 23 };
 /** Blocco N1: tipo di superficie dello shader per il codice OSM delle vie del centro storico (edge.surface). */
 const PAVING = [SURF.PAVE, SURF.PAVE, SURF.ASPH, SURF.COBBLE, SURF.EARTH, SURF.ROMBI];
 /** Blocco 4.5: quanto sballotta il mezzo su ogni superficie del centro storico (l'asfalto niente). */
@@ -78,6 +83,8 @@ const BARRIERE = [[-854, 975]];
  *  - ringhiere delle villette (18, blocco N4b): a = metri lungo la ringhiera, b = altezza da 0 a 1, c = tipo (0 sbarre
  *    di ferro scuro, 1 verdi, 2 bianche, 3 vetro, 4 muratura); il colore della faccia è il muro dietro, in ombra tra le sbarre
  *    (da 10 a 14 le recinzioni dei giardini: tra le sbarre il colore della faccia così com'è, il verde dietro).
+ *  - cappelle del cimitero (23): a = quota del suolo, b = quota della cima, c = metri dal centro del fronte (99: senza porta): porta
+ *    scura con la cornice, croce, zoccolo e cornicione.
  * Oltre una certa distanza i motivi si sfumano nel colore medio (niente sfarfallio).
  */
 /*
@@ -131,7 +138,7 @@ function cityMaterial() {
       vec3 c = diffuseColor.rgb;
       vec3 glow = vec3(0.0);
       // materia (fase 3, blocco D): strato dell'atlante per tipo di superficie
-      mStrato = cityKind > 21.5 ? -1.0 : cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
+      mStrato = cityKind > 22.5 ? ${MATERIA.TUFO}.0 : cityKind > 21.5 ? -1.0 : cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 7.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 8.5 ? ${MATERIA.TUFO}.0 : cityKind < 9.5 ? ${MATERIA.PIETRA}.0
         : cityKind < 10.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 11.5 ? ${MATERIA.PIETRA}.0 : cityKind < 12.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 13.5 ? ${MATERIA.PIETRA}.0 : cityKind < 15.5 ? ${MATERIA.TUFO}.0 : ${MATERIA.INTONACO}.0;
@@ -295,6 +302,20 @@ function cityMaterial() {
           float rr = length(vec2(along - a0, lat));
           if (rr < 0.34) c = mix(c, rr > 0.29 ? ${v3('#3b3835')} : ${v3('#5a5651')} * (0.9 + 0.2 * step(0.5, fract((along - a0) * 6.0))), fade);   // tombino
         }
+      } else if (cityKind > 22.5) {
+        // Cappelle del cimitero: porta, cornice e croce al centro di ogni fronte, zoccolo e cornicione (indicativi).
+        float h = vWPos.y - vInfo.y, below = vInfo.z - vWPos.y, x = abs(vInfo.w), lod = 1.0 - smoothstep(0.15, 0.5, max(fwidth(vInfo.w), fwidth(vWPos.y)));
+        if (below < 0.26) c *= 1.09;
+        else if (below < 0.4) c *= mix(1.0, 0.8, lod);
+        else if (h < 0.35) c *= 0.84;
+        if (h > 0.0 && h < 2.3 && x < 0.78) c = mix(c, c * 1.12, lod);
+        if (h > 0.05 && h < 2.1 && x < 0.6) {
+          float anta = step(0.03, x) * step(x, 0.54) * step(0.12, h) * step(h, 2.02);
+          c = mix(c, mix(${v3('#6d675c')}, ${v3('#3b3c3a')}, anta * lod), 0.35 + 0.6 * lod);
+          mRilievo = 0.0;
+        }
+        float k = h - 2.75;
+        if (below > 0.45 && ((x < 0.045 && abs(k) < 0.28) || (abs(k - 0.1) < 0.045 && x < 0.17))) c = mix(c, c * 0.55, lod);
       } else if (cityKind > 21.5) {
         // Campi e uliveti a filari (estetica 2b): a = peso (0 ai margini con città, cigli e boschi, sfuma fra i vertici),
         // b = 1 nei filari degli uliveti (c = angolo dei filari in radianti). Appezzamenti: una griglia ruotata e sfalsata a
@@ -309,6 +330,11 @@ function cityMaterial() {
           // colture e tinte indicative. La faccia presta solo il chiaro e lo scuro (resta il low-poly).
           vec4 k = campoIn(en);
           if (k.x < 1.5) c *= 0.95 + 0.1 * cityNoise(en * 0.3);                   // incolto e margini: i colori della faccia
+          else if (k.x > 4.5 && k.x < 6.5) {                                                  // il cimitero: viali chiari e aiuole col cordolo
+            float grana = cityNoise(en * 0.35) * 0.6 + cityNoise(en * 1.7) * 0.4;
+            vec3 prato = mix(${v3('#7e8a4a')}, ${v3('#98995a')}, grana);
+            c = k.x < 5.5 ? ${v3('#cfc5b0')} * (0.95 + 0.08 * grana) : mix(${v3('#e2dac6')}, prato, smoothstep(0.12, 0.2, k.w));
+          }
           else {
             float vic = 1.0 - smoothstep(0.5, 3.0, px), luce = clamp(dot(c, vec3(0.3, 0.5, 0.2)) / vInfo.w, 0.9, 1.1);
             float chiazze = cityNoise(en * 0.045) * 0.6 + cityNoise(en * 0.21) * 0.4;
@@ -321,9 +347,9 @@ function cityMaterial() {
               else t = mix(${v3('#ada566')}, ${v3('#a39a5c')}, smoothstep(0.35, 0.65, chiazze));                                                                   // maggese
               fine *= 1.0 - 0.07 * campoSolchi(en, k.y, 9.0, 0.06, 0.12);         // le passate del trattore
               t *= fine * (0.96 + 0.08 * chiazze);
-            } else if (k.x < 3.5) {                                               // uliveto: terra lavorata fra le file, ogni 8 m
-              float sv = dot(en, vec2(-sin(k.y), cos(k.y))) / 8.0, d = (0.5 - abs(fract(sv) - 0.5)) * 8.0;
-              t = mix(${v3('#8f9459')}, ${v3('#b39a6c')}, smoothstep(1.2, 1.9, d));
+            } else if (k.x < 3.5 || k.x > 6.5) {                                  // uliveto (file ogni 8 m) e frutteto (ogni 6): terra lavorata fra le file
+              float passo = k.x > 6.5 ? 6.0 : 8.0, sv = dot(en, vec2(-sin(k.y), cos(k.y))) / passo, d = (0.5 - abs(fract(sv) - 0.5)) * passo;
+              t = mix(k.x > 6.5 ? ${v3('#869a52')} : ${v3('#8f9459')}, ${v3('#b39a6c')}, smoothstep(1.2, 1.9, d));
             } else {                                                              // vigneto: filari ogni 2,5 m
               t = mix(${v3('#a98d63')}, ${v3('#63773a')}, campoSolchi(en, k.y, 2.5, 0.25, 0.4));
               t = mix(t, ${v3('#86834d')}, smoothstep(0.2, 0.7, px / 2.5));
@@ -1086,13 +1112,13 @@ const Tiles = {
    * terreno; tra un campione e l'altro della via, La/Lb a sinistra e Ra/Rb a destra.
    */
   _ponteVia(tb, edge, a, b, La, Ra, Lb, Rb) {
-    const { c, r } = edge.ponte, S = edge.samples, dist = (i) => Math.hypot(S[i * 3] - c[0], -S[i * 3 + 2] - c[1]);
-    if (Math.min(dist(a), dist(b)) > r + 3) return;
+    const { c, r, spalle = 4, muretti = 3, luci } = edge.ponte, S = edge.samples, dist = (i) => Math.hypot(S[i * 3] - c[0], -S[i * 3 + 2] - c[1]);
+    if (Math.min(dist(a), dist(b)) > r + muretti) return;
     const pal = this._pvpal ??= { muro: new THREE.Color('#cfc3a6'), sotto: new THREE.Color('#a89c82') }, w = 0.35, alto = 0.85, giu = 0.75;
     const dx = Lb[0] - La[0], dz = Lb[2] - La[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
     const verso = (La[0] - Ra[0]) * nx + (La[2] - Ra[2]) * nz > 0 ? 1 : -1;      // da destra a sinistra
     const p = (A, s, o, h) => [A[0] + nx * verso * s * o, A[1] + h, A[2] + nz * verso * s * o];
-    tb.quad(p(La, 1, w, -giu), p(Lb, 1, w, -giu), p(Rb, -1, w, -giu), p(Ra, -1, w, -giu), pal.sotto, null, [0, -1, 0]);
+    if (!luci) tb.quad(p(La, 1, w, -giu), p(Lb, 1, w, -giu), p(Rb, -1, w, -giu), p(Ra, -1, w, -giu), pal.sotto, null, [0, -1, 0]);
     for (const [A, B, s] of [[La, Lb, 1], [Ra, Rb, -1]]) {
       const o = [nx * verso * s, 0, nz * verso * s];
       tb.quad(p(A, s, w, -giu), p(B, s, w, -giu), p(B, s, w, alto), p(A, s, w, alto), pal.muro, null, o);
@@ -1101,9 +1127,19 @@ const Tiles = {
     }
     for (const [i, j, L, R] of [[a, b, La, Ra], [b, a, Lb, Rb]]) {               // spalle, dove la luce comincia, e testate dei muretti
       const fuori = dist(i) > dist(j) ? 1 : -1, o = [S[i * 3] - S[j * 3], 0, S[i * 3 + 2] - S[j * 3 + 2]];
-      if (fuori > 0 && dist(i) >= r && dist(j) < r) tb.quad(p(L, 1, w, -giu), p(R, -1, w, -giu), p(R, -1, w, -4), p(L, 1, w, -4), pal.muro, null, o.map((v) => -v));
-      if (fuori > 0 && dist(i) > r + 3) for (const [A, s] of [[L, 1], [R, -1]]) tb.quad(p(A, s, 0, -0.5), p(A, s, w, -0.5), p(A, s, w, alto), p(A, s, 0, alto), pal.muro, null, o);
+      if (!luci && fuori > 0 && dist(i) >= r && dist(j) < r) tb.quad(p(L, 1, w, -giu), p(R, -1, w, -giu), p(R, -1, w, -spalle), p(L, 1, w, -spalle), pal.muro, null, o.map((v) => -v));
+      if (fuori > 0 && dist(i) > r + muretti) for (const [A, s] of [[L, 1], [R, -1]]) tb.quad(p(A, s, 0, -0.5), p(A, s, w, -0.5), p(A, s, w, alto), p(A, s, 0, alto), pal.muro, null, o);
     }
+  },
+
+  /** Ponte ad arcate (PONTI_VIE con `luci`): pile, archi e timpani in pietra sotto i muretti di _ponteVia, una volta sola. */
+  _ponteArcate(t, tb, edge, far) {
+    const { c, luci, piede } = edge.ponte, S = edge.samples, P = (i) => [S[i * 3], -S[i * 3 + 2]];
+    if (this.at(...c) !== t) return;
+    const pal = this._pvpal ??= { muro: new THREE.Color('#cfc3a6'), sotto: new THREE.Color('#a89c82') };
+    const A = P(0), B = P(edge.count), L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
+    const sopra = (s) => { const q = Math.min(edge.count - 1e-6, (s / L) * edge.count), i = Math.floor(q); return lerp(S[i * 3 + 1], S[i * 3 + 4], q - i) - 0.55; };
+    Muri.arcata(tb, { o: A, u, L, w: edge.width / 2 + 0.35, sopra, sotto: () => piede, luci, lati: far ? 4 : 10, colore: pal.muro, dentro: pal.sotto });
   },
 
   /** Punti delle rotaie per l'adattatore del terreno (niente sui ponti, sugli impalcati dei sottopassi e nelle trincee). */
@@ -1121,6 +1157,18 @@ const Tiles = {
 
   /** Maglie di confine dei quattro lati del riquadro. */
   _sides(t) { return { w: this._edgeCell(t, -1, 0), e: this._edgeCell(t, 1, 0), s: this._edgeCell(t, 0, -1), n: this._edgeCell(t, 0, 1) }; },
+
+  /**
+   * Canyon a sud: un riquadro a 5 m accanto a uno a 7,5 m ha i vertici di bordo fuori posto (5 e 10 contro 7,5): sulla scarpata
+   * restava una fessura. Ogni 15 m i due vertici in mezzo scivolano a 7,5 (quello del vicino) e a 11,25. `x`: metri lungo il lato;
+   * `indietro`: dalla posizione spostata a quella di prima. Altre coppie di maglie (multiple fra loro) non si toccano.
+   */
+  _lungoBordo(t, vicino, x, indietro = false) {
+    if (t.cell !== 5 || vicino !== 7.5) return x;
+    const k = Math.floor(x / 15 + 1e-6), u = x - k * 15, [a, b] = indietro ? [[0, 7.5, 11.25, 15], [0, 5, 10, 15]] : [[0, 5, 10, 15], [0, 7.5, 11.25, 15]];
+    const q = u <= a[1] ? 0 : u <= a[2] ? 1 : 2;
+    return k * 15 + b[q] + (u - a[q]) * (b[q + 1] - b[q]) / (a[q + 1] - a[q]);
+  },
 
   /**
    * Quota di un vertice di bordo (lati `h` sud/nord e `v` ovest/est), come nella versione piena:
@@ -1224,9 +1272,10 @@ const Tiles = {
     // Streaming: gli strati preparati si consumano qui, quindi questi riquadri (centro storico e luoghi) non si rifanno
     // dai dati e non si scaricano mai. Nel canyon a nord-ovest (Capotenda) sono piccoli: si tengono in memoria (circa 1 MB in
     // tutto) e il riquadro si scarica e si rifà come gli altri.
-    const tieni = strati.length > 0 && !t.fine && !t.seguaci?.length && Relief.nelCanyon(t);
+    // Così anche il riquadro a maglia fine del Parco di Bruno (a sud): pochi triangoli preparati, niente case del centro.
+    const tieni = strati.length > 0 && !t.seguaci?.length && Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && strati.reduce((s, q) => s + q.n, 0) < 6000));
     if (tieni && prima) { t.preTenuti = pre; for (const s of strati) s.stringi(); }
-    t.fisso = t.fine || !!t.seguaci?.length || (strati.length > 0 && !tieni);
+    t.fisso = !tieni && (t.fine || !!t.seguaci?.length || strati.length > 0);
     this._corrente = t;                                    // per _meshY
     const s0 = tb.n;
     this._roads(t, tb, t.roads, t.nodes, false);
@@ -1244,6 +1293,9 @@ const Tiles = {
     if (prima) this._trees(t, tb, null);                  // solo istanze: restano anche a riquadro scaricato
     if (pre.alberi) tb.append(pre.alberi);
     this._uliviCampi(t, tb);
+    Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
+    Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
+    Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1261,6 +1313,10 @@ const Tiles = {
     const s6 = tb.n;
     if (prima) this._trees(t, null, tb);
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
+    Cimitero.build(t, tb, this, true);
+    Parco.build(t, tb, this, true);
+    this._uliviCampi(t, tb, true);
+    Tufara.build(t, tb, this, SURF.PARETE, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);
@@ -1303,6 +1359,7 @@ const Tiles = {
     this._setLod(t, false);
     t.tb = t.pre = t.farCells = t.farTb = null;
     this.group.add(mesh);
+    this.daInviare.push(mesh);
     Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
     this._corrente = null;
   },
@@ -1351,12 +1408,39 @@ const Tiles = {
   updateLod(camera) {
     const k = this.light ? 'light' : 'pc', [out, back] = CONFIG.city.lod[k], [mOut, mBack] = CONFIG.city.lod.molto[k];
     const p = camera.position, e = p.x, n = -p.z;
+    this._dopoInvio();
     for (const t of this.list) {
       if (!t.mesh) continue;
       const dx = Math.max(t.e0 - e, 0, e - t.e1), dn = Math.max(t.n0 - n, 0, n - t.n1), d = Math.hypot(dx, dn, p.y - t.y);
       const lon = t.far ? d > back : d > out;
       this._setLod(t, lon && t.lod.molto && (t.far === 2 ? d > mBack : d > mOut) ? 2 : lon ? 1 : 0);
     }
+    this._invia();
+  },
+
+  /**
+   * Come Celle._invia: un riquadro costruito ma mai inquadrato teneva la sua copia in memoria (circa 20 MB sul telefono). Uno per
+   * fotogramma, solo quando le celle hanno finito, va alla scheda con zero triangoli da disegnare; al fotogramma dopo torna com'era.
+   */
+  daInviare: [],
+  _invia() {
+    if (COPIE || Celle.daInviare.length || Celle.inviate.length) return;
+    while (this.daInviare.length) {
+      const mesh = this.daInviare.pop();
+      if (!mesh.parent || !mesh.geometry.attributes.position.array) continue;      // scaricato, o già sulla scheda
+      mesh.geometry.setDrawRange(0, 0);
+      mesh.frustumCulled = false;
+      this._inviato = mesh;
+      return;
+    }
+  },
+  _dopoInvio() {
+    const mesh = this._inviato;
+    if (!mesh) return;
+    this._inviato = null;
+    mesh.frustumCulled = true;
+    const t = this.list.find((x) => x.mesh === mesh);
+    if (t) { const far = t.far; t.far = null; this._setLod(t, far); }
   },
 
   /**
@@ -1451,7 +1535,8 @@ const Tiles = {
         if (!border) {
           e += (hash2(Math.round(e * 7), Math.round(n * 3) + 3) - 0.5) * 2 * jit;
           n += (hash2(Math.round(e * 13) + 5, Math.round(n * 7)) - 0.5) * 2 * jit;
-        }
+        } else if (j === 0 || j === m) e = t.e0 + this._lungoBordo(t, j ? side.n : side.s, i * c);
+        else n = t.n0 + this._lungoBordo(t, i ? side.e : side.w, j * c);
         const s = Terrain.sample(e, n);
         let y = Terrain.finalize(s, e, n);
         // Versione lontana vicino alle vie: la quota più bassa dei dintorni, così un triangolo
@@ -1474,7 +1559,19 @@ const Tiles = {
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
     let faceInfo = null;
     const campo = { campo: null, campi: false }, fi12 = new Array(12);
-    const put = (A, B, D) => {
+    const cave = Cave.tocca(t), parete = new THREE.Color();
+    /** Un triangolo del terreno: dove passa una parete di cava si divide, e ogni pezzo prende il colore della sua pendenza. */
+    const put = (A, B, D, zone, side) => {
+      const K = cave && Cave.taglia(A, B, D, H);
+      if (!K) { posa(A, B, D); return; }
+      for (const P of K.pezzi) { tinta(...P, zone, side); posa(...P); }
+      for (const [a, b, c, out] of K.ritti) tb.tri(a, b, c, Cave.colore(parete, (a[0] + b[0]) / 2, -(a[2] + b[2]) / 2), null, out);
+      for (const [a, b, c, d, out] of K.pareti) {
+        Cave.colore(parete, (a[0] + b[0]) / 2, -(a[2] + b[2]) / 2);
+        tb.quad(a, b, c, d, parete, [SURF.PARETE, a[1], a[1], 0, SURF.PARETE, b[1], b[1], 0, SURF.PARETE, b[1], b[1], 0, SURF.PARETE, a[1], a[1], 0].map((v, k) => (k % 4 === 1 ? (c[1] + d[1]) / 2 : v)), out);
+      }
+    };
+    const posa = (A, B, D) => {
       const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts, alveo.length ? 1e-5 : 0.01) : null;
       if (!pieces) {
         // estetica 2b: nei campi il peso è per vertice (sfuma ai margini senza salti fra le facce)
@@ -1491,26 +1588,30 @@ const Tiles = {
       }
     };
     const pushTri = (a, b, d) => {
-      const A = [vE[a], vY[a], -vN[a]], B = [vE[b], vY[b], -vN[b]], D = [vE[d], vY[d], -vN[d]];
+      const A = [vE[a], vY[a], -vN[a]], B = [vE[b], vY[b], -vN[b]], D = [vE[d], vY[d], -vN[d]], zone = Math.max(vZone[a], vZone[b], vZone[d]);
+      tinta(A, B, D, zone, vSide[a]);
+      if (coarse) emit(A, B, D, zone, vSide[a]); else put(A, B, D, zone, vSide[a]);
+    };
+    /** Colore e tipo di superficie della faccia (`col`, `faceInfo`). */
+    const tinta = (A, B, D, zone, lato) => {
       const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], wx = D[0] - A[0], wy = D[1] - A[1], wz = D[2] - A[2];
       let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
       if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
       const len = Math.hypot(nx, ny, nz) || 1, slope = ny / len;
-      const cy = (A[1] + B[1] + D[1]) / 3, ce = (vE[a] + vE[b] + vE[d]) / 3, cn = (vN[a] + vN[b] + vN[d]) / 3;
-      const zone = Math.max(vZone[a], vZone[b], vZone[d]);
+      const cy = (A[1] + B[1] + D[1]) / 3, ce = (A[0] + B[0] + D[0]) / 3, cn = (-A[2] - B[2] - D[2]) / 3;
       faceInfo = ce > pbb[0] && ce < pbb[1] && cn > pbb[2] && cn < pbb[3] && Plane.contains(piazza, ce, cn) ? rombi : null;
       let roccia;
       if (Terrain.procWeight(ce, cn) >= 0.5) {
         campo.campi = false;
-        roccia = World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas }, campo);
+        roccia = World.faceColor(col, pal, { cy, slope, zone, side: lato, ce, cn, areas }, campo);
         if (campo.campi && !faceInfo) {                  // estetica 2b: i campi verso Botromagno, come fuori dal centro storico
           const k = Relief.coverAt(ce, cn);
           faceInfo = k === COVER.FILARI || k === COVER.ULIVETO ? this._filari(ce, cn, k === COVER.ULIVETO) : k === COVER.CAMPO || k === COVER.CAMPAGNA ? [SURF.CAMPO, 1, 0, 0] : null;
         }
         if (coarse) { /* niente punti per grotte e abitazioni */ }
-        else if (zone === ZONE.WALL && slope < 0.55 && vSide[a] > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
-        else if (zone === ZONE.WALL && slope < 0.6 && vSide[a] < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
-        else if (zone === ZONE.SLOPE && slope < 0.62 && vSide[a] > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
+        else if (zone === ZONE.WALL && slope < 0.55 && lato > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
+        else if (zone === ZONE.WALL && slope < 0.6 && lato < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
+        else if (zone === ZONE.SLOPE && slope < 0.62 && lato > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
       } else {
         campo.campo = null;
         roccia = this._groundColor(col, pal, { cy, slope, zone, ce, cn }, campo);
@@ -1521,33 +1622,44 @@ const Tiles = {
       // solo se lì la parete finisce davvero (3 m più in fuori il terreno non scende ancora / 3 m più in dentro non sale).
       if (roccia && slope < 0.6 && !faceInfo) {
         const h = Math.hypot(nx, nz) || 1, de = nx / h, dn = -nz / h;
-        const lo = vY[a] <= vY[b] && vY[a] <= vY[d] ? a : vY[b] <= vY[d] ? b : d;
-        const hi = vY[a] >= vY[b] && vY[a] >= vY[d] ? a : vY[b] >= vY[d] ? b : d;
-        const piede = H(vE[lo] + 3 * de, vN[lo] + 3 * dn) > vY[lo] - 1.5 ? vY[lo] : -999;
-        const cima = H(vE[hi] - 3 * de, vN[hi] - 3 * dn) < vY[hi] + 1.5 ? vY[hi] : 999;
+        const lo = A[1] <= B[1] && A[1] <= D[1] ? A : B[1] <= D[1] ? B : D;
+        const hi = A[1] >= B[1] && A[1] >= D[1] ? A : B[1] >= D[1] ? B : D;
+        const piede = H(lo[0] + 3 * de, -lo[2] + 3 * dn) > lo[1] - 1.5 ? lo[1] : -999;
+        const cima = H(hi[0] - 3 * de, -hi[2] - 3 * dn) < hi[1] + 1.5 ? hi[1] : 999;
         faceInfo = [SURF.PARETE, piede, cima, 0];
       }
-      if (coarse) emit(A, B, D); else put(A, B, D);
     };
     /** Versione lontana: divide il triangolo sui lati di bordo lunghi (vedi sopra). */
-    const emit = (A, B, D) => {
+    const emit = (A, B, D, zone, lato) => {
       const V = [A, B, D];
       for (let q = 0; q < 3; q++) {
         const P = V[q], Q = V[(q + 1) % 3], R = V[(q + 2) % 3], sd = along(P, Q);
         if (!sd) continue;
-        const e = (P[0] + Q[0]) / 2, n = -(P[2] + Q[2]) / 2, h = sd === 's' || sd === 'n';
+        const h = sd === 's' || sd === 'n', mezzo = (a, b) => this._lungoBordo(t, side[sd], (this._lungoBordo(t, side[sd], a, true) + this._lungoBordo(t, side[sd], b, true)) / 2);
+        const e = h ? t.e0 + mezzo(P[0] - t.e0, Q[0] - t.e0) : P[0], n = h ? -P[2] : t.n0 + mezzo(-P[2] - t.n0, -Q[2] - t.n0);
         const M = [e, edgeY(e, n, h ? sd : null, h ? null : sd) ?? H(e, n), -n];
-        emit(P, M, R); emit(M, Q, R);
+        emit(P, M, R, zone, lato); emit(M, Q, R, zone, lato);
         return;
       }
-      put(A, B, D);
+      put(A, B, D, zone, lato);
     };
     // Versione lontana: primo triangolo di ogni cella, per ritrovare in fretta la quota (vie lontane)
+    const punto = (k) => [vE[k], vN[k], vY[k], vZone[k], vSide[k]], mezzo = (A, B) => { const e = (A[0] + B[0]) / 2, n = (A[1] + B[1]) / 2; return [e, n, H(e, n), Math.max(A[3], B[3]), A[4]]; };
     const cells = coarse ? (t.farCells = { m, c, start: new Int32Array(m * m + 1) }).start : null;
     for (let j = 0; j < m; j++) {
       for (let i = 0; i < m; i++) {
         const k00 = j * stride + i, k10 = k00 + 1, k01 = k00 + stride, k11 = k01 + 1;
         if (cells) cells[j * m + i] = tb.n;
+        // gola a sud: da vicino le celle lungo il torrente si dividono in quattro
+        const pezzi = coarse ? null : MeshFit.pezzi(t, i, j, punto, mezzo);
+        if (pezzi) {
+          for (const p of pezzi) {
+            const [A, B, D] = p.map((v) => [v[0], v[2], -v[1]]), zone = Math.max(p[0][3], p[1][3], p[2][3]);
+            tinta(A, B, D, zone, p[0][4]);
+            put(A, B, D, zone, p[0][4]);
+          }
+          continue;
+        }
         if ((i + j) & 1) { pushTri(k00, k10, k11); pushTri(k00, k11, k01); }
         else { pushTri(k00, k10, k01); pushTri(k10, k11, k01); }
       }
@@ -1564,7 +1676,9 @@ const Tiles = {
     const n0 = tb.n, skirt = new THREE.Color('#ffffff'), info = [SURF.SKIRT, 0, 0, 0];
     const wall = (k0, k1, out) => {
       const x0 = vE[k0], z0 = -vN[k0], y0 = vY[k0], x1 = vE[k1], z1 = -vN[k1], y1 = vY[k1], yb = T.baseY;
-      tb.quad([x0, yb, z0], [x1, yb, z1], [x1, y1, z1], [x0, y0, z0], skirt, info, out);
+      const rotto = cave && Cave.lungoBordo([x0, y0, z0], [x1, y1, z1], H);     // una parete di cava arriva al bordo della zolla
+      if (rotto) for (const [P, Q] of rotto) tb.quad([P[0], yb, P[2]], [Q[0], yb, Q[2]], Q, P, skirt, info, out);
+      else tb.quad([x0, yb, z0], [x1, yb, z1], [x1, y1, z1], [x0, y0, z0], skirt, info, out);
     };
     if (!side.s) for (let i = 0; i < m; i++) wall(i, i + 1, [0, 0, 1]);
     if (!side.n) for (let i = 0; i < m; i++) wall(m * stride + i, m * stride + i + 1, [0, 0, -1]);
@@ -1626,11 +1740,14 @@ const Tiles = {
    */
   _ripido(e, n) { const k = Relief.coverAt(e, n); return k === COVER.GERBIDO || k === COVER.ROCCIA ? 0.915 : 0.8; },
 
+  /** Nella gola a sud, dove le ripe sono quelle della CTR (Relief.ripe)? Lì da 33° in su è roccia viva, anche accanto a un campo. */
+  _inGola(e, n) { const G = Relief.ripe[0]; return !!G && e > G.e0 && e < G.e1 && n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < 75; },
+
   /** Colore del suolo fuori dal centro storico: pareti di roccia, letto del torrente, uso del suolo reale. */
   _groundColor(c, pal, { cy, slope, zone, ce, cn }, out = null) {
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
     const fields = () => { const f = fbm(ce * 0.012, cn * 0.012, 2); return f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold; };
-    const ctr = out && Campi.dentro(ce, cn), colto = ctr && Campi.coltivato(ce, cn);      // campi e suoli veri a nord-ovest
+    const ctr = out && Campi.dentro(ce, cn), colto = ctr && Campi.coltivato(ce, cn);      // campi e suoli veri a nord-ovest e a sud
     const gola = !colto && Gola.rock(ce, cn);          // blocco N5: nella gola di Capotenda calcare chiaro a strati
     let roccia = false;                                // estetica 1: parete di roccia a strati (tipo PARETE nello shader)
     if (gola && zone === ZONE.FLOOR) c.copy(GOLA.pal[0]).lerp(pal.scrub, r > 0.6 ? 0.55 : 0.12);
@@ -1644,12 +1761,17 @@ const Tiles = {
       if (slope < 0.9) c.lerp(pal.slope, 0.25);
     } else if (Sportland.gravel(ce, cn)) {
       c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
+    } else if (ctr && slope < 0.84 && this._inGola(ce, cn)) {
+      World.rockColor(c, ce, cn);                        // calcare chiaro, con la macchia a chiazze sulle facce meno ripide (Earth)
+      if (slope > 0.7 && fbm(ce * 0.06, cn * 0.06, 2) > 0.12) c.lerp(pal.scrubDark, 0.5);
+      roccia = true;
     } else if (slope < (colto ? 0.6 : ctr ? this._ripido(ce, cn) : 0.8)) {
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);        // strati di tufo, come nel canyon
-      c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
-      if (fbm(ce * 0.035, cn * 0.035, 2) > 0.22) c.lerp(pal.scrubDark, 0.55);   // blocco N5b: chiazze di macchia sulla roccia (satellite)
+      if (Relief.coverAt(ce, cn) === COVER.CAVA) { Cave.colore(c, ce, cn).multiplyScalar(0.95); roccia = true; }      // le scarpate fra una cava e l'altra
+      else c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
+      if (fbm(ce * 0.035, cn * 0.035, 2) > 0.22) c.lerp(pal.scrubDark, roccia ? 0.25 : 0.55);   // blocco N5b: chiazze di macchia sulla roccia (satellite)
       else roccia = true;
-    } else if (!ctr && this._banks(ce, cn)) {
+    } else if ((!ctr || (cn < 0 && Campi.at(ce, cn).tipo === 0)) && this._banks(ce, cn)) {      // a sud la CTR non classifica le sponde
       // blocco N5b (richiesta del committente): le sponde della gravina tra i due cigli sono calcare grigio-bianco con la
       // macchia a chiazze (satellite: sotto lo stadio e lungo tutto il torrente), non campi
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);
@@ -1686,7 +1808,7 @@ const Tiles = {
         case COVER.ULIVETO: c.copy(pal.fieldOlive).lerp(pal.scrub, 0.3); campo = 3; break;   // estetica 2b: filari se dentro GEO.uliveti
         case COVER.INDUSTRIA: c.set('#cdbfa6'); break;
         case COVER.CIMITERO: c.set('#d8cdb6'); break;
-        case COVER.CAVA: c.set('#dccfb2'); break;
+        case COVER.CAVA: { const f = fbm(ce * 0.03, cn * 0.03, 2); c.set('#dccfb2').lerp(pal.scrub, f > 0.12 ? 0.45 : 0.1 + r * 0.12); break; }      // polvere di tufo, con l'erba a chiazze
         case COVER.ROCCIA: World.rockColor(c, ce, cn); break;
         case COVER.VIGNA: c.copy(pal.townGround).lerp(pal.fieldOlive, 0.3 + r * 0.15); break;   // blocco N5: terra chiara tra i filari
         case COVER.FILARI: c.copy(pal.fieldOlive).lerp(pal.townGround, 0.35 + r * 0.15); campo = 2; break;   // blocco N5b: terra lavorata tra gli ulivi
@@ -1694,7 +1816,7 @@ const Tiles = {
         default: c.copy(fields()).lerp(pal.scrub, 0.18); campo = 1;
       }
       // estetica 2b: appezzamenti e filari disegnati dallo shader (tipo CAMPO), solo in piano
-      if (ctr && (code === COVER.GERBIDO || code === COVER.ROCCIA)) out.campo = vero;       // anche qui il confine del campo accanto è quello vero
+      if (ctr && (code === COVER.GERBIDO || code === COVER.ROCCIA || code === COVER.CIMITERO || Campi.at(ce, cn).tipo > 4)) out.campo = vero;       // anche qui il confine del campo accanto è quello vero
       if (out && campo) out.campo = campo === 1 ? [SURF.CAMPO, 1, 0, 0] : this._filari(ce, cn, campo === 3);
       if (slope < 0.9) c.lerp(pal.slope, 0.4);
     }
@@ -1765,6 +1887,7 @@ const Tiles = {
       if (edge.ponte) this._ponteVia(tb, edge, a, b, La, Ra, Lb, Rb);
       else if (!far) { this._wall(t, tb, La, Lb, S, a, b); this._wall(t, tb, Ra, Rb, S, a, b); }
     }
+    for (const edge of new Set(roads.map((q) => q.edge))) if (edge.ponte?.luci) this._ponteArcate(t, tb, edge, far);
     const spokes = far ? 6 : 14;
     for (const node of nodes) {
       const r = node.plaza || Math.max(...node.edges.map((e) => e.width)) / 2 + 0.2;
@@ -1815,7 +1938,8 @@ const Tiles = {
       else if (!c.vicini?.has(t)) vy = null;
     }
     const L = vy && MeshFit.locate(t, e, n, this._ml ??= { k: [0, 0, 0], l: [0, 0, 0] });
-    return L ? L.l[0] * vy[L.k[0]] + L.l[1] * vy[L.k[1]] + L.l[2] * vy[L.k[2]] : Terrain.heightAt(e, n);
+    if (!L) return Terrain.heightAt(e, n);
+    return MeshFit._fine(t, L.i, L.j, e, n, (k) => vy[k]) ?? L.l[0] * vy[L.k[0]] + L.l[1] * vy[L.k[1]] + L.l[2] * vy[L.k[2]];
   },
 
   /**
@@ -1899,6 +2023,8 @@ const Tiles = {
     });
     let { kind, rings, ground, base, top, seed } = b;
     if (kind === 7) return this._castle(tb, b, pal, far);
+    if (kind === 14) return Cimitero.building(tb, b, far, SURF.CAPPELLA);      // le file di cappelle del cimitero
+    if (kind === 15) return Tufara.building(tb, b, far);                       // ruderi della CTR a sud
     if (kind === 11) return;                          // tribune dello stadio: le disegna Details.stadio (blocco M1)
     if (kind === 12) {                                // blocco N4: ruderi del Casino di Meninni (Meninni, sezione 6d)
       if (far && b.name) (b.name === 'Casino Scacchi' ? Scacchi : Meninni).far(tb);   // da lontano il guscio; da vicino i dettagli (N5b: Casino Scacchi)
@@ -1986,7 +2112,7 @@ const Tiles = {
   },
 
   /**
-   * Alberi dei parchi e dei boschi reali, cipressi nel cimitero, ulivi e macchia in campagna.
+   * Alberi dei parchi e dei boschi reali, ulivi e macchia in campagna (i cipressi del cimitero: Cimitero).
    * Punti su una griglia sfalsata di 8 m, mai sulle vie né dentro le case. Vanno nella mesh
    * del riquadro: si tagliano fuori dalla vista insieme al resto.
    */
@@ -2078,34 +2204,47 @@ const Tiles = {
     put(shapes.round, c.copy(sotto[(k + vecchio) % 3]), e, g + 2 * s, n, 1.9 * s * a, 1.15 * s * (0.9 + 0.2 * h2), 1.9 * s * (2 - a), rot, sopra[k]);
   },
 
-  /**
-   * Gli uliveti della CTR a nord-ovest (Campi): filari nel verso del campo, un ulivo ogni 8 m (sesto INDICATIVO: la CTR dà solo
-   * il contorno). Stanno nella mesh del riquadro, non fra le istanze: si scaricano con lui. 21 triangoli l'uno, solo da vicino.
-   */
-  _uliviCampi(t, tb) {
-    const S = this._olF ??= (() => {
+  /** Forme degli alberi che stanno nella mesh del riquadro: chioma (15 triangoli), tronco (6) e la chioma da lontano (4). */
+  formeCampo() {
+    return this._olF ??= (() => {
       const I = this.treeShapes().round, P = I.attributes.position, su = [];
       for (let i = 0; i < P.count; i += 3) if (P.getY(i) + P.getY(i + 1) + P.getY(i + 2) > -1.8) for (let q = 0; q < 3; q++) su.push(P.getX(i + q), P.getY(i + q), P.getZ(i + q));
       const tronco = new THREE.CylinderGeometry(0.13, 0.22, 1, 3, 1, true).translate(0, 0.5, 0).toNonIndexed();
-      return { chioma: new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(su, 3)), tronco };
+      const lontana = new THREE.ConeGeometry(1.15, 2.4, 4, 1, true).toNonIndexed();
+      return { chioma: new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(su, 3)), tronco, lontana };
     })();
-    const p = 8, sotto = this._olC ??= ['#4f5d32', '#5a6a3b', '#495530'].map((x) => new THREE.Color(x)), sopra = this._olD ??= ['#8e9c7a', '#88977a', '#97a283'].map((x) => new THREE.Color(x));
+  },
+
+  /**
+   * Gli uliveti e i frutteti della CTR (Campi): filari nel verso del campo, un ulivo ogni 8 m, un albero da frutto ogni 6 (sesto e
+   * specie INDICATIVI: la CTR dà solo il contorno). Stanno nella mesh del riquadro, non fra le istanze: si scaricano con lui.
+   * 21 triangoli l'uno, solo da vicino. Con `far` (solo a sud) la versione leggera: un albero sì e uno no, 4 triangoli.
+   */
+  _uliviCampi(t, tb, far = false) {
+    if (far && t.n0 >= 0) return;
+    const S = this.formeCampo(), colori = (L) => L.map((x) => new THREE.Color(x));
+    const ULIVI = this._olC ??= { p: 8, y: 2, sotto: colori(['#4f5d32', '#5a6a3b', '#495530']), sopra: colori(['#8e9c7a', '#88977a', '#97a283']) };
+    const FRUTTA = this._olD ??= { p: 6, y: 1.9, sotto: colori(['#4d6a2f', '#587536', '#5f7a3c']), sopra: colori(['#7f9c4a', '#8aa653', '#769344']) };
     const bark = this._olT ??= new THREE.Color('#6b5f4f');
     Campi.lista.forEach((C, id) => {
-      if (C.tipo !== 3 || C.bb[0] > t.e1 || C.bb[1] < t.e0 || C.bb[2] > t.n1 || C.bb[3] < t.n0) return;
+      if ((C.tipo !== 3 && C.tipo !== Campi.TIPO.FRUTTETO) || (far && C.bb[2] >= 0) || C.bb[0] > t.e1 || C.bb[1] < t.e0 || C.bb[2] > t.n1 || C.bb[3] < t.n0) return;
+      const { p, y, sotto, sopra } = C.tipo === 3 ? ULIVI : FRUTTA;
       const u = [Math.cos(C.ang), Math.sin(C.ang)], v = [-u[1], u[0]], X = [t.e0, t.e1, t.e1, t.e0], Y = [t.n0, t.n0, t.n1, t.n1];
       const pu = X.map((x, k) => x * u[0] + Y[k] * u[1]), pv = X.map((x, k) => x * v[0] + Y[k] * v[1]);
       for (let i = Math.floor(Math.min(...pu) / p); i <= Math.ceil(Math.max(...pu) / p); i++) {
         for (let j = Math.floor(Math.min(...pv) / p); j <= Math.ceil(Math.max(...pv) / p); j++) {
           const h1 = hash2(i * 13 + id, j * 17 + 3), h2 = hash2(i * 5 + 11, j * 7 + id);
           const e = (i * u[0] + j * v[0]) * p + (h1 - 0.5) * 0.4, n = (i * u[1] + j * v[1]) * p + (h2 - 0.5) * 0.4;
-          if (e < t.e0 || e >= t.e1 || n < t.n0 || n >= t.n1 || h1 < 0.06 || Campi.at(e, n) !== C) continue;             // qualche fallanza
+          if (e < t.e0 || e >= t.e1 || n < t.n0 || n >= t.n1 || h1 < 0.06 || (far && (i + j) & 1) || Campi.at(e, n) !== C) continue;             // qualche fallanza
           if (Campi.at(e + 2, n) !== C || Campi.at(e - 2, n) !== C || Campi.at(e, n + 2) !== C || Campi.at(e, n - 2) !== C) continue;
           const s = 0.75 + h2 * 0.4;
-          if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n)) continue;
+          if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n) || Tufara.suGradone(e, n) || Parco.inBosco(e, n)) continue;
+          // sulle ripe della gola (oltre 27°) c'è roccia, non uliveto
+          if (this._inGola(e, n) && Math.hypot(Terrain.heightAt(e + 2, n) - Terrain.heightAt(e - 2, n), Terrain.heightAt(e, n + 2) - Terrain.heightAt(e, n - 2)) > 2) continue;
           const g = Terrain.heightAt(e, n), k = Math.floor(h2 * 2.999), rot = h1 * TAU;
+          if (far) { this.put(tb, S.lontana, sotto[k], e, g + 1.9 * s, n, 2.1 * s, 1.1 * s, 2 * s, rot, sopra[k]); continue; }
           this.put(tb, S.tronco, bark, e, g - 0.2, n, 1.5, 1.5, 1.5, rot);
-          this.put(tb, S.chioma, sotto[k], e, g + 2 * s, n, 1.9 * s, 1.15 * s, 1.8 * s, rot, sopra[k]);
+          this.put(tb, S.chioma, sotto[k], e, g + y * s, n, 1.9 * s, 1.15 * s, 1.8 * s, rot, sopra[k]);
         }
       }
     });
@@ -2118,7 +2257,7 @@ const Tiles = {
   _trees(t, near, far) {
     const shapes = this.treeShapes();
     const gruppi = new Map();
-    const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CIMITERO]: 0.14, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
+    const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
     const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let keepFar = false;
     const put = (geo, color, e, y, n, sx, sy, sz, rot, colore2 = null) => {
@@ -2130,20 +2269,17 @@ const Tiles = {
         const h1 = hash2(t.si * 97 + gi, t.sj * 89 + gj), h2 = hash2(t.si * 31 + gi * 7, t.sj * 17 + gj * 5);
         const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
-        if (code === COVER.ULIVETO && Campi.at(e, n).tipo === 3) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
+        if (code === COVER.ULIVETO && [3, Campi.TIPO.FRUTTETO].includes(Campi.at(e, n).tipo)) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
         if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.sj, gj * 5 + t.si) < 0.5;
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
-        const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
+        const reach = code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
           : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 2.3 * s : 2.4 * s;
         if (Terrain.conformer.clearance(e, n) < reach + 0.6 || Buildings.occupied(e, n) || Ravine.bed(e, n).d < 5 + Ravine.bed(e, n).w) continue;
         const g = Terrain.heightAt(e, n);
-        if (code === COVER.CIMITERO) {                                            // cipresso
-          put(shapes.trunk, bark, e, g - 0.2, n, 1, 1.2, 1, rot);
-          put(shapes.cone, c.set('#3f5a32'), e, g + 4.2 * s, n, 0.9 * s, 7 * s, 0.9 * s, rot);
-        } else if (code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5)) { // pino d'Aleppo, chioma a ombrello
+        if (code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5)) { // pino d'Aleppo, chioma a ombrello
           put(shapes.trunk, bark, e, g - 0.2, n, 1.2, 5.5 * s, 1.2, rot);
           put(shapes.round, c.set(h2 < 0.5 ? '#4f6b35' : '#5b7a3a'), e, g + 5.8 * s, n, 3 * s, 1.3 * s, 3 * s, rot);
         } else if (code === COVER.BRUCIATO && h1 < 0.75) {                     // quercia morta dopo gli incendi: tronco grigio e rami spogli
@@ -2273,6 +2409,7 @@ const Tiles = {
  * serve: prima si abbassa (la via non va mai coperta), poi si alza. Gli scarti entrano in
  * Terrain.heightAt interpolati sul triangolo, così case, alberi e dettagli restano sulla maglia.
  */
+const GOLA_FINE = 45;        // m dal torrente: fin qui, nella gola a sud, la maglia è a metà passo
 const MeshFit = {
   ready: false,
 
@@ -2280,13 +2417,14 @@ const MeshFit = {
   grid(t) {
     if (t._fg?.cell === t.cell) return t._fg;
     const c = t.cell, m = Math.round(Tiles.size / c), st = m + 1, jit = CONFIG.terrain.jitter * Math.min(c / 5, 2.5);
-    const P = new Float32Array(st * st * 2);
+    const P = new Float32Array(st * st * 2), S = Tiles._sides(t);
     for (let j = 0; j <= m; j++) for (let i = 0; i <= m; i++) {
       let e = t.e0 + i * c, n = t.n0 + j * c;
       if (i > 0 && j > 0 && i < m && j < m) {
         e += (hash2(Math.round(e * 7), Math.round(n * 3) + 3) - 0.5) * 2 * jit;
         n += (hash2(Math.round(e * 13) + 5, Math.round(n * 7)) - 0.5) * 2 * jit;
-      }
+      } else if (j === 0 || j === m) e = t.e0 + Tiles._lungoBordo(t, j ? S.n : S.s, i * c);
+      else n = t.n0 + Tiles._lungoBordo(t, i ? S.e : S.w, j * c);
       P[(j * st + i) * 2] = e; P[(j * st + i) * 2 + 1] = n;
     }
     return (t._fg = { cell: c, m, st, P });
@@ -2312,10 +2450,68 @@ const MeshFit = {
         const l1 = ((P[b + 1] - P[d + 1]) * (e - P[d]) + (P[d] - P[b]) * (n - P[d + 1])) / det;
         const l2 = ((P[d + 1] - P[a + 1]) * (e - P[d]) + (P[a] - P[d]) * (n - P[d + 1])) / det, l3 = 1 - l1 - l2;
         if (l1 >= -1e-6 && l2 >= -1e-6 && l3 >= -1e-6) {
-          out.k[0] = tris[h]; out.k[1] = tris[h + 1]; out.k[2] = tris[h + 2]; out.l[0] = l1; out.l[1] = l2; out.l[2] = l3;
+          out.k[0] = tris[h]; out.k[1] = tris[h + 1]; out.k[2] = tris[h + 2]; out.l[0] = l1; out.l[1] = l2; out.l[2] = l3; out.i = i; out.j = j;
           return out;
         }
       }
+    }
+    return null;
+  },
+
+  /**
+   * Le celle della gola a sud che si dividono in quattro (14/12/2026): a 7,5 m le ripe della CTR si perdono, a 3,75 no. Entro
+   * GOLA_FINE metri dal torrente, lontano dalle vie (lì i vertici li sceglie `fit`) o sotto un ponte ad arcate. Uint8Array m × m, o null se non ce ne sono.
+   */
+  fitte(t) {
+    if (t._fitte !== undefined) return t._fitte;
+    const c = t.cell, m = Math.round(Tiles.size / c), G = Relief.ripe[0];
+    if (!G || t.e1 <= G.e0 || t.e0 >= G.e1 || t.n1 <= G.n0 || t.n0 >= G.n1 || !Terrain.conformer) return (t._fitte = null);
+    const F = new Uint8Array(m * m);
+    let q = 0;
+    for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) {
+      const e = t.e0 + (i + 0.5) * c, n = t.n0 + (j + 0.5) * c;
+      if (n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < GOLA_FINE && (Terrain.conformer.clearance(e, n) > 9 || PONTI_VIE.some((P) => P.luci && Math.hypot(e - P.c[0], n - P.c[1]) < 18))) F[j * m + i] = 1, q++;
+    }
+    return (t._fitte = q ? F : null);
+  },
+
+  /**
+   * I triangoli della cella (i, j), se è fitta o tocca una cella fitta; null: i due di sempre. `V(k)` dà il vertice k della maglia e
+   * `mezzo(A, B)` quello a metà lato ([est, nord, quota]). Sui lati del riquadro niente vertici in più: il vicino non cambia.
+   * Una cella fitta è un ventaglio attorno al centro; una accanto divide solo i triangoli sui lati in comune (nessuna fessura).
+   */
+  pezzi(t, i, j, V, mezzo) {
+    const F = this.fitte(t);
+    if (!F) return null;
+    const m = Math.round(Tiles.size / t.cell), st = m + 1, f = (a, b) => a >= 0 && b >= 0 && a < m && b < m && F[b * m + a] === 1, io = f(i, j);
+    const rotto = [j > 0 && (io || f(i, j - 1)), i < m - 1 && (io || f(i + 1, j)), j < m - 1 && (io || f(i, j + 1)), i > 0 && (io || f(i - 1, j))];   // sud, est, nord, ovest
+    if (!io && !rotto.some(Boolean)) return null;
+    const k00 = j * st + i, C = [V(k00), V(k00 + 1), V(k00 + st + 1), V(k00 + st)], M = rotto.map((r, q) => (r ? mezzo(C[q], C[(q + 1) % 4]) : null)), out = [];
+    if (io) {
+      const A = C.flatMap((v, q) => (M[q] ? [v, M[q]] : [v])), o = mezzo(mezzo(C[0], C[2]), mezzo(C[1], C[3]));
+      A.forEach((v, q) => out.push([o, v, A[(q + 1) % A.length]]));
+      return out;
+    }
+    // la diagonale di sempre: ogni triangolo ha due lati della cella, con 0, 1 o 2 vertici a metà
+    for (const [a, b, d] of (i + j) & 1 ? [[0, 1, 2], [2, 3, 0]] : [[1, 2, 3], [3, 0, 1]]) {
+      const p = M[a], q = M[b], A = C[a], B = C[b], D = C[d];
+      if (p && q) out.push([p, B, q], [A, p, q], [A, q, D]);
+      else if (p) out.push([A, p, D], [p, B, D]);
+      else if (q) out.push([A, B, q], [A, q, D]);
+      else out.push([A, B, D]);
+    }
+    return out;
+  },
+
+  /** Quota di (e, n) nella cella (i, j) divisa da `pezzi`, con le quote dei vertici `vy(k)`; null se la cella è intera. */
+  _fine(t, i, j, e, n, vy) {
+    if (!this.fitte(t)) return null;
+    const { P } = this.grid(t), mezzo = (A, B) => { const x = (A[0] + B[0]) / 2, y = (A[1] + B[1]) / 2; return [x, y, Terrain.heightAt(x, y)]; };
+    for (const [A, B, D] of this.pezzi(t, i, j, (k) => [P[k * 2], P[k * 2 + 1], vy(k)], mezzo) ?? []) {
+      const det = (B[1] - D[1]) * (A[0] - D[0]) + (D[0] - B[0]) * (A[1] - D[1]);
+      if (Math.abs(det) < 1e-9) continue;
+      const l1 = ((B[1] - D[1]) * (e - D[0]) + (D[0] - B[0]) * (n - D[1])) / det, l2 = ((D[1] - A[1]) * (e - D[0]) + (A[0] - D[0]) * (n - D[1])) / det, l3 = 1 - l1 - l2;
+      if (l1 >= -1e-5 && l2 >= -1e-5 && l3 >= -1e-5) return l1 * A[2] + l2 * B[2] + l3 * D[2];
     }
     return null;
   },
@@ -2350,7 +2546,8 @@ const MeshFit = {
   /** Quota della maglia vicina definitiva nel punto (e, n), anche se il riquadro non è ancora costruito (dopo `fit`). */
   quota(e, n) {
     const t = Tiles.at(e, n), L = t && this.locate(t, e, n, this._q ??= { k: [0, 0, 0], l: [0, 0, 0] });
-    return L ? L.l[0] * this.base(t, L.k[0]) + L.l[1] * this.base(t, L.k[1]) + L.l[2] * this.base(t, L.k[2]) : Terrain.heightAt(e, n);
+    if (!L) return Terrain.heightAt(e, n);
+    return this._fine(t, L.i, L.j, e, n, (k) => this.base(t, k)) ?? L.l[0] * this.base(t, L.k[0]) + L.l[1] * this.base(t, L.k[1]) + L.l[2] * this.base(t, L.k[2]);
   },
   /** Libera le quote tenute da parte da `quota`. */
   pulisci() { for (const t of Tiles.list) t._fy = t._side = null; },
@@ -2398,7 +2595,7 @@ const MeshFit = {
     }
     let refined = 0;
     for (const [t, count] of wrong) if (count >= 3) { t.cell = fine; refined++; }
-    for (const t of Tiles.list) t._fy = t._side = null;
+    for (const t of Tiles.list) t._fy = t._side = t._fg = null;          // anche le posizioni: i vertici di bordo dipendono dalla maglia del vicino
     // 2. Punti nei triangoli della maglia definitiva, in array compatti (sono più di 150 000)
     const N = raw.length / 4, PT = new Int16Array(N), PK = new Int32Array(N * 3), PL = new Float32Array(N * 3);
     const PY = new Float32Array(N), PD = new Int8Array(N), PF = new Uint8Array(N), PG = new Float32Array(N);
@@ -2408,6 +2605,7 @@ const MeshFit = {
     for (let q = 0; q < raw.length; q += 4) {
       const t = Tiles.at(raw[q], raw[q + 1]);
       if (!t || !this.locate(t, raw[q], raw[q + 1], L)) continue;
+      if (Cave.aCavallo(L.k.map((k) => [this.grid(t).P[k * 2], this.grid(t).P[k * 2 + 1]]))) continue;     // lì il triangolo si taglia: il fondo della cava non conta per la via sul bordo
       let fl = 0, fsum = 0, den = 0;
       for (let h = 0; h < 3; h++) {
         this.base(t, L.k[h]);

@@ -172,6 +172,24 @@ def ctr_layer(zips, layer, descr):
     return out
 
 
+def ctr_punti(zips, descr):
+    """Punti 3D (est, nord, quota s.l.m.) della CTR con la descrizione `descr`, in coordinate locali."""
+    out = []
+    for z in zips:
+        with zipfile.ZipFile(z) as zf:
+            dbf = next(n for n in zf.namelist() if n.endswith('_poi.dbf'))
+            rows, b = dbf_rows(zf.read(dbf)), zf.read(dbf[:-4] + '.shp')
+        o = 100
+        for row in rows:
+            n = struct.unpack('>i', b[o + 4:o + 8])[0] * 2
+            c = b[o + 8:o + 8 + n]
+            o += 8 + n
+            if row['DESCR'] == descr and struct.unpack('<i', c[:4])[0] == 11:     # 11 = PointZ
+                E, N, q = struct.unpack('<ddd', c[4:28])
+                out.append((*utm_to_local(E, N), q))
+    return out
+
+
 def area(p):
     return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(p, p[1:] + p[:1])) / 2
 
