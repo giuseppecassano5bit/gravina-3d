@@ -226,6 +226,14 @@ WEST_RIM = [(-240, -420), (-205, -300), (-182, -160), (-168, 20), (-156, 113), (
             (-124, 199), (-106, 249), (-84, 300), (-80, 350), (-62, 400), (-90, 428),
             (-150, 445), (-230, 530), (-260, 640)]
 
+# A sud di San Michele il canyon piega a ovest: qui i cigli vengono dal DTM a 8 m (dove la parete si spiana, letta ogni 25 m
+# di nord). Quelli a mano, che tagliavano dritto, restano solo per la guida del centro storico (rioni_profile, centro_guide).
+EAST_RIM_SUD = [(-195, -525), (-180, -500), (-175, -475), (-172, -450), (-170, -425), (-155, -400), (-128, -375), (-85, -350),
+                (-72, -325), (-70, -300), (-68, -275), (-72, -250)]
+WEST_RIM_SUD = [(-272, -525), (-262, -500), (-255, -475), (-252, -450), (-248, -425), (-235, -400), (-215, -375), (-200, -350),
+                (-180, -325), (-185, -300), (-190, -275), (-188, -250)]
+CIGLIO_SUD = -235                     # m di nord: da qui in giù valgono questi
+
 CACHE = Path(__file__).with_name('.cache')
 ROOT = Path(__file__).resolve().parent.parent
 OPERE_JSON = ROOT / 'dati' / 'opere.json'   # branch quote-dtm: binari, ponti e rilevati (tools/opere.py; Dati.carica li mette in GEO.rails e GEO.testate)
@@ -2007,18 +2015,19 @@ def ground_model(dem_at, buildings, dtm_at=None):
 
 
 def griglia_diorama(grid, fini, fascia=None):
-    """La quota (m s.l.m.) che il diorama legge in un punto: la griglia fine della zolla se c'è, altrimenti la larga, più gli scarti della fascia del canyon (Relief.at)."""
+    """La quota (m s.l.m.) che il diorama legge in un punto: la griglia fine della zolla se c'è, altrimenti la larga, più gli scarti delle fasce del canyon (Relief.at)."""
     tutte = [(f['z'], FINE_STEP, f['e0'], f['n0']) for f in fini] + ([] if grid is None else [(grid, DEM_STEP, BOUND[0], BOUND[2])])
     if fascia:
-        base, scarto = griglia_diorama(grid, fini), fascia['z']
+        base = griglia_diorama(grid, fini)
 
         def con_scarto(e, n):
-            x, y = (e - fascia['e0']) / FASCIA_PASSO, (n - fascia['n0']) / FASCIA_PASSO
-            i, j = math.floor(x), math.floor(y)
-            if not (0 <= i < scarto.shape[1] - 1 and 0 <= j < scarto.shape[0] - 1):
-                return base(e, n)
-            fx, fy = x - i, y - j
-            return base(e, n) + (scarto[j, i] * (1 - fx) + scarto[j, i + 1] * fx) * (1 - fy) + (scarto[j + 1, i] * (1 - fx) + scarto[j + 1, i + 1] * fx) * fy
+            for F in fascia:                                   # le fasce non si sovrappongono
+                scarto, x, y = F['z'], (e - F['e0']) / FASCIA_PASSO, (n - F['n0']) / FASCIA_PASSO
+                i, j = math.floor(x), math.floor(y)
+                if 0 <= i < scarto.shape[1] - 1 and 0 <= j < scarto.shape[0] - 1:
+                    fx, fy = x - i, y - j
+                    return base(e, n) + (scarto[j, i] * (1 - fx) + scarto[j, i + 1] * fx) * (1 - fy) + (scarto[j + 1, i] * (1 - fx) + scarto[j + 1, i + 1] * fx) * fy
+            return base(e, n)
         return con_scarto
 
     def at(e, n):
@@ -2030,6 +2039,16 @@ def griglia_diorama(grid, fini, fascia=None):
                 fx, fy = x - i, y - j
                 return (z[j, i] * (1 - fx) + z[j, i + 1] * fx) * (1 - fy) + (z[j + 1, i] * (1 - fx) + z[j + 1, i + 1] * fx) * fy
     return at
+
+
+def peso_boschi(EE, NN):
+    """1 lontano dalle zolle compresse del bosco, 0 sul loro bordo: negli ultimi 60 m le quote fini tornano alla griglia larga."""
+    w = np.ones_like(EE)
+    for b in BOSCHI:                                  # distanza dal rettangolo della zolla compressa
+        d = np.hypot(np.maximum(0, np.maximum(b[0] - EE, EE - b[1])), np.maximum(0, np.maximum(b[2] - NN, NN - b[3])))
+        t = np.clip(d / 60, 0, 1)
+        w = np.minimum(w, t * t * (3 - 2 * t))
+    return w
 
 
 def quote_fini(dtm_at, grid):
@@ -2060,11 +2079,7 @@ def quote_fini(dtm_at, grid):
             continue
         s, k = slice(M // f, -(M // f), FINE_STEP // f), FINE_STEP / 2 / f
         Z, EE, NN = blur(Z, k)[s, s], EE[s, s], NN[s, s]
-        w = np.ones_like(Z)
-        for b in BOSCHI:                              # distanza dal rettangolo della zolla compressa
-            d = np.hypot(np.maximum(0, np.maximum(b[0] - EE, EE - b[1])), np.maximum(0, np.maximum(b[2] - NN, NN - b[3])))
-            t = np.clip(d / 60, 0, 1)
-            w = np.minimum(w, t * t * (3 - 2 * t))
+        w = peso_boschi(EE, NN)
         Z = Z * w + larga(EE, NN) * (1 - w)
         out.append({'zolla': zid, 'e0': e0, 'n0': n0, 'z': Z})
         print(f'  quote fini: zolla {zid}, griglia {Z.shape[1]} × {Z.shape[0]} ogni {FINE_STEP} m, da {Z.min():.0f} a {Z.max():.0f} m s.l.m.')
@@ -2093,6 +2108,12 @@ def river_bed(river, dem_light, smooth=60):
 # Canyon a nord-ovest (13/12/2026): le forme dal DTM grezzo a 8 m, senza smusso, in una fascia attorno al torrente e alla valletta
 # che scende da nord. La griglia è a 7,5 m e dice solo lo SCARTO dalla griglia fine a 15 m: zero fuori dalla fascia.
 FASCIA = (-1560, -240, 720, 1980)     # m: ingombro della griglia (est min, est max, nord min, nord max)
+# La seconda fascia (branch canyon-sud-cimitero, 14/12/2026): il canyon a sud di San Michele, fino al bordo sud della zolla.
+FASCIA_SUD = (-600, 240, -1140, -210)
+# Via San Vito Vecchio corre su un muro di sostegno sopra la scarpata: il DTM a 8 m la sfuma 3–5 m più in basso. Quote del bordo
+# della carreggiata nella CTR (linee «strada asf. con muro» e «muro in calce»): [m di nord, m s.l.m.].
+RIPIANO_VIA = ('Via San Vito Vecchio', [(-503, 326.6), (-484, 327.2), (-458, 328.9), (-430, 330.6), (-423, 331.1), (-414, 331.7), (-400, 332.7), (-392, 333.9), (-378, 336.8)])
+RIPIANO_LARGO = (11, 17)              # m dall'asse della via: piano fino a (bordo e una maglia), poi la scarpata del DTM
 FASCIA_PASSO, FASCIA_Q = 7.5, 0.2     # m: passo e precisione (a 7,5 m l'errore sul DTM è 0,22 m, a 15 m 0,51)
 FASCIA_LARGA = (100, 145)             # m dal torrente o dal fondo della valletta: piena fino a, zero oltre
 VALLETTA = (-790, 1700)               # un punto del rio della valletta nord (linea CTR «fiume non rappresentabile in scala»)
@@ -2163,23 +2184,36 @@ def letto_ctr(river, largo, prima, dtm_at):
     return np.concatenate([np.interp([asse.project(Point(p)) for p in P], S, z), prima])
 
 
-def quote_fascia(dtm_at, fini, river):
-    """Scarti (m) del DTM grezzo dalle griglie fini nella fascia del canyon, a FASCIA_PASSO m; sfumano a zero ai margini."""
+def quote_fascia(dtm_at, fini, river, edges):
+    """
+    Scarti (m) del DTM grezzo dalle griglie fini nelle due fasce del canyon (a nord-ovest, con la valletta nord, e a sud), a
+    FASCIA_PASSO m; sfumano a zero ai margini, e a sud anche verso la zolla compressa del bosco.
+    """
     valletta = min((l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume')), key=lambda l: l.distance(Point(VALLETTA)))
-    fondo = shapely.union_all([river, shapely.force_2d(valletta)])
-    E, N = np.arange(FASCIA[0], FASCIA[1] + 1, FASCIA_PASSO), np.arange(FASCIA[2], FASCIA[3] + 1, FASCIA_PASSO)
-    EE, NN = np.meshgrid(E, N)
-    d = shapely.distance(fondo, shapely.points(EE, NN))
-    t = np.clip((d - FASCIA_LARGA[0]) / (FASCIA_LARGA[1] - FASCIA_LARGA[0]), 0, 1)
-    w = 1 - t * t * (3 - 2 * t)
     fine = griglia_diorama(None, [{**f, 'z': ALT0 + np.round((f['z'] - ALT0) / 0.25) * 0.25} for f in fini])     # come le legge il diorama
-    z = dtm_at(EE, NN)
-    s = np.zeros_like(z)
-    for j, i in zip(*np.nonzero(w)):
-        s[j, i] = w[j, i] * (z[j, i] - fine(EE[j, i], NN[j, i]))
-    s = np.round(s / FASCIA_Q) * FASCIA_Q
-    print(f'  canyon: {E.size} × {N.size} punti ogni {FASCIA_PASSO} m, {np.count_nonzero(s)} diversi dalla griglia fine, scarti da {s.min():.1f} a {s.max():.1f} m')
-    return {'e0': FASCIA[0], 'n0': FASCIA[2], 'z': s}
+    out = []
+    for nome, riquadro, fondo in (('a nord-ovest', FASCIA, shapely.union_all([river, shapely.force_2d(valletta)])), ('a sud', FASCIA_SUD, river)):
+        E, N = np.arange(riquadro[0], riquadro[1] + 1, FASCIA_PASSO), np.arange(riquadro[2], riquadro[3] + 1, FASCIA_PASSO)
+        EE, NN = np.meshgrid(E, N)
+        d = shapely.distance(fondo, shapely.points(EE, NN))
+        t = np.clip((d - FASCIA_LARGA[0]) / (FASCIA_LARGA[1] - FASCIA_LARGA[0]), 0, 1)
+        w = (1 - t * t * (3 - 2 * t)) * peso_boschi(EE, NN)
+        z = dtm_at(EE, NN)
+        via, profilo = RIPIANO_VIA
+        asse = [LineString(e['poly']) for e in edges if e['name'] == via]
+        if riquadro is FASCIA_SUD and asse:
+            q = np.array(profilo)
+            a = np.clip((RIPIANO_LARGO[1] - shapely.distance(shapely.union_all(asse), shapely.points(EE, NN))) / (RIPIANO_LARGO[1] - RIPIANO_LARGO[0]), 0, 1)
+            a = np.where((NN >= q[0, 0]) & (NN <= q[-1, 0]), a, 0)
+            z = z * (1 - a) + np.interp(NN, q[:, 0], q[:, 1]) * a
+            w = np.maximum(w, a)
+        s = np.zeros_like(z)
+        for j, i in zip(*np.nonzero(w)):
+            s[j, i] = w[j, i] * (z[j, i] - fine(EE[j, i], NN[j, i]))
+        s = np.round(s / FASCIA_Q) * FASCIA_Q
+        print(f'  canyon {nome}: {E.size} × {N.size} punti ogni {FASCIA_PASSO} m, {np.count_nonzero(s)} diversi dalla griglia fine, scarti da {s.min():.1f} a {s.max():.1f} m')
+        out.append({'e0': riquadro[0], 'n0': riquadro[2], 'z': s})
+    return out
 
 
 def fill_masked(grid, active):
@@ -4170,6 +4204,11 @@ def extend_rims(river, dem_light):
     return east, west
 
 
+def cigli_veri(rims):
+    """I cigli che il diorama usa per il terreno, la mappa e le rocce: a sud di CIGLIO_SUD quelli del DTM al posto della coda disegnata a mano."""
+    return tuple(sud + [p for i, p in enumerate(r) if p[1] > CIGLIO_SUD] for sud, r in zip((EAST_RIM_SUD, WEST_RIM_SUD), rims))
+
+
 RIONI_N = (-240, 300, 15)   # m: tratto del ciglio est in cui si misura la discesa dei rioni, e passo
 RIONI_SCALA = 0.45         # le quote a 30 m esagerano la discesa vicino al ciglio (il canyon sfocato), e il canyon del
                            # diorama resta quello disegnato a mano: se ne usa meno della metà
@@ -4511,15 +4550,16 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
     quote = {
         '_nota': 'Generato da tools/genera_dati.py: non modificare a mano. Quote del terreno fuori dal centro storico, rispetto a meta.quota0 di geo.json: '
                  'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). `dem` è la griglia larga di tutta l\'area, `fini` quelle delle zolle coperte dal DTM '
-                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon a nord-ovest. Dati.carica le mette in GEO.dem, GEO.fini e GEO.fascia.',
+                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon, a nord-ovest e a sud. Dati.carica le mette in GEO.dem, GEO.fini e GEO.fascia.',
         'dem': griglia(extra['ground'], DEM_STEP),
         'fini': [{'zolla': f['zolla'], 'e0': f['e0'], 'n0': f['n0'], **griglia(f['z'], FINE_STEP)} for f in extra['fini']],
     }
     if extra.get('fascia'):
-        F = extra['fascia']
-        q = np.round(F['z'] / FASCIA_Q).astype(int)
-        quote['fascia'] = {'e0': F['e0'], 'n0': F['n0'], 'passo': FASCIA_PASSO, 'nx': q.shape[1], 'ny': q.shape[0], 'q': FASCIA_Q,
-                           'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
+        def scarti(F):
+            q = np.round(F['z'] / FASCIA_Q).astype(int)
+            return {'e0': F['e0'], 'n0': F['n0'], 'passo': FASCIA_PASSO, 'nx': q.shape[1], 'ny': q.shape[0], 'q': FASCIA_Q,
+                    'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
+        quote['fascia'] = [scarti(F) for F in extra['fascia']]
     righe = lambda v: '[\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]' if v else '[]'
     opere_txt = '{\n' + ',\n'.join(f'  {dump(k)}: {righe(v) if isinstance(v, list) else dump(v)}' for k, v in extra['opere'].items()) + '\n}\n'
     return '{\n' + ',\n'.join(keys) + '\n}\n', opere_txt, '{\n' + ',\n'.join(f'  {dump(k)}: {dump(v)}' for k, v in quote.items()) + '\n}\n'
@@ -4653,13 +4693,13 @@ def main():
         feats['river'], largo = asse_ctr(feats['river'])
         resta = sum(w == 0 for w in largo)
         riverY = letto_ctr(feats['river'], largo, riverY[vecchio - resta:], dtm_at)
-        fascia = quote_fascia(dtm_at, fini, feats['river'])
+        fascia = quote_fascia(dtm_at, fini, feats['river'], edges)
     rails = build_rails(data)
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
                             lambda e: in_z0(e) or e['name'] == BRIDGE_ROUTE_NAME),
         'ground': ground, 'fini': fini, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
-        'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'rims': rims,
+        'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'rims': cigli_veri(rims),
         'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
         'sport': sport, 'm2': luoghi_m2(osm_m2()),

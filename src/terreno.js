@@ -336,29 +336,31 @@ const Relief = {
     const C = GEO.cover, rc = CODEC.reader(C.dati), cover = new Uint8Array(C.nx * C.ny);
     for (let k = 0; !rc.done;) { const code = rc.int(), run = rc.int(); cover.fill(code, k, k + run); k += run; }
     Object.assign(this, { cover, cstep: C.passo, cnx: C.nx, cny: C.ny });
-    this.fascia = GEO.fascia ? leggi(GEO.fascia, GEO.fascia.e0, GEO.fascia.n0) : null;
+    this.fasce = (GEO.fascia ?? []).map((F) => leggi(F, F.e0, F.n0));
   },
   /**
-   * Canyon a nord-ovest: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la valletta nord
-   * (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalla fascia.
+   * Canyon a nord-ovest e a sud di San Michele: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la
+   * valletta nord (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalle fasce, che non si sovrappongono.
    */
   scarto(e, n) {
-    const G = this.fascia;
-    if (!G || e < G.e0 || e >= G.e1 || n < G.n0 || n >= G.n1) return 0;
-    const x = (e - G.e0) / G.step, y = (n - G.n0) / G.step, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * G.nx + i, h = G.h;
-    return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + G.nx], h[k + G.nx + 1], fx), fy);
+    for (const G of this.fasce) {
+      if (e < G.e0 || e >= G.e1 || n < G.n0 || n >= G.n1) continue;
+      const x = (e - G.e0) / G.step, y = (n - G.n0) / G.step, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * G.nx + i, h = G.h;
+      return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + G.nx], h[k + G.nx + 1], fx), fy);
+    }
+    return 0;
   },
-  /** Il rettangolo prende dentro il canyon? (almeno `min` punti della fascia che si scostano di mezzo metro dalla griglia fine) */
+  /** Il rettangolo prende dentro il canyon? (almeno `min` punti di una fascia che si scostano di mezzo metro dalla griglia fine) */
   nelCanyon({ e0, e1, n0, n1 }, min = 12) {
-    const G = this.fascia;
-    if (!G) return false;
     let c = 0;
-    for (let j = Math.max(0, Math.ceil((n0 - G.n0) / G.step)); j < G.ny && G.n0 + j * G.step <= n1; j++) {
-      for (let i = Math.max(0, Math.ceil((e0 - G.e0) / G.step)); i < G.nx && G.e0 + i * G.step <= e1; i++) if (Math.abs(G.h[j * G.nx + i]) > 0.5 && ++c >= min) return true;
+    for (const G of this.fasce) {
+      for (let j = Math.max(0, Math.ceil((n0 - G.n0) / G.step)); j < G.ny && G.n0 + j * G.step <= n1; j++) {
+        for (let i = Math.max(0, Math.ceil((e0 - G.e0) / G.step)); i < G.nx && G.e0 + i * G.step <= e1; i++) if (Math.abs(G.h[j * G.nx + i]) > 0.5 && ++c >= min) return true;
+      }
     }
     return false;
   },
-  /** Quota reale (m, rispetto allo zero del diorama): smussata, e nel canyon a nord-ovest quella del DTM grezzo. */
+  /** Quota reale (m, rispetto allo zero del diorama): smussata, e nel canyon (a nord-ovest e a sud) quella del DTM grezzo. */
   at(e, n) { return this.base(e, n) + this.scarto(e, n); },
   base(e, n) {
     let G = this.larga;
@@ -954,11 +956,16 @@ const Terrain = {
   /** Adattatore alle strade: impostato dopo la costruzione della rete. */
   conformer: null,
 
-  /** Peso del terreno disegnato a mano: 1 nel centro storico e nel canyon, 0 fuori, sfumato. */
+  /**
+   * Peso del terreno disegnato a mano: 1 nel centro storico e nel canyon, 0 fuori, sfumato. Canyon a sud: oltre San Michele il
+   * ciglio a mano tagliava dritto dove il canyon piega a ovest (un falso ciglio fino a 30 m sopra il DTM e un falso pianoro fin
+   * oltre Via San Vito Vecchio); lì vale il DTM, e le due forme si raccordano in `sud.n` (fra `sud.e`, dove coincidono, resta la guida).
+   */
   procWeight(e, n) {
-    const [a, b, c, d] = CONFIG.terrain.proc;
+    const { proc: [a, b, c, d], sud } = CONFIG.terrain;
     const dx = Math.max(a - e, 0, e - b), dn = Math.max(c - n, 0, n - d);
-    return dx === 0 && dn === 0 ? 1 : 1 - smoothstep(0, n < c ? CONFIG.terrain.bandSouth : CONFIG.terrain.band, Math.hypot(dx, dn));
+    const w = dx === 0 && dn === 0 ? 1 : 1 - smoothstep(0, n < c ? CONFIG.terrain.bandSouth : CONFIG.terrain.band, Math.hypot(dx, dn));
+    return n < sud.n[0] && e < sud.e[1] ? w * (1 - smoothstep(-sud.n[0], -sud.n[1], -n) * (1 - smoothstep(sud.e[0], sud.e[1], e))) : w;
   },
 
   /**

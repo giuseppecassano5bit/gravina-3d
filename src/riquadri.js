@@ -1123,6 +1123,18 @@ const Tiles = {
   _sides(t) { return { w: this._edgeCell(t, -1, 0), e: this._edgeCell(t, 1, 0), s: this._edgeCell(t, 0, -1), n: this._edgeCell(t, 0, 1) }; },
 
   /**
+   * Canyon a sud: un riquadro a 5 m accanto a uno a 7,5 m ha i vertici di bordo fuori posto (5 e 10 contro 7,5): sulla scarpata
+   * restava una fessura. Ogni 15 m i due vertici in mezzo scivolano a 7,5 (quello del vicino) e a 11,25. `x`: metri lungo il lato;
+   * `indietro`: dalla posizione spostata a quella di prima. Altre coppie di maglie (multiple fra loro) non si toccano.
+   */
+  _lungoBordo(t, vicino, x, indietro = false) {
+    if (t.cell !== 5 || vicino !== 7.5) return x;
+    const k = Math.floor(x / 15 + 1e-6), u = x - k * 15, [a, b] = indietro ? [[0, 7.5, 11.25, 15], [0, 5, 10, 15]] : [[0, 5, 10, 15], [0, 7.5, 11.25, 15]];
+    const q = u <= a[1] ? 0 : u <= a[2] ? 1 : 2;
+    return k * 15 + b[q] + (u - a[q]) * (b[q + 1] - b[q]) / (a[q + 1] - a[q]);
+  },
+
+  /**
    * Quota di un vertice di bordo (lati `h` sud/nord e `v` ovest/est), come nella versione piena:
    * verso un vicino a maglia più larga, interpolata tra i suoi vertici; null: quella del terreno.
    */
@@ -1451,7 +1463,8 @@ const Tiles = {
         if (!border) {
           e += (hash2(Math.round(e * 7), Math.round(n * 3) + 3) - 0.5) * 2 * jit;
           n += (hash2(Math.round(e * 13) + 5, Math.round(n * 7)) - 0.5) * 2 * jit;
-        }
+        } else if (j === 0 || j === m) e = t.e0 + this._lungoBordo(t, j ? side.n : side.s, i * c);
+        else n = t.n0 + this._lungoBordo(t, i ? side.e : side.w, j * c);
         const s = Terrain.sample(e, n);
         let y = Terrain.finalize(s, e, n);
         // Versione lontana vicino alle vie: la quota più bassa dei dintorni, così un triangolo
@@ -1535,7 +1548,8 @@ const Tiles = {
       for (let q = 0; q < 3; q++) {
         const P = V[q], Q = V[(q + 1) % 3], R = V[(q + 2) % 3], sd = along(P, Q);
         if (!sd) continue;
-        const e = (P[0] + Q[0]) / 2, n = -(P[2] + Q[2]) / 2, h = sd === 's' || sd === 'n';
+        const h = sd === 's' || sd === 'n', mezzo = (a, b) => this._lungoBordo(t, side[sd], (this._lungoBordo(t, side[sd], a, true) + this._lungoBordo(t, side[sd], b, true)) / 2);
+        const e = h ? t.e0 + mezzo(P[0] - t.e0, Q[0] - t.e0) : P[0], n = h ? -P[2] : t.n0 + mezzo(-P[2] - t.n0, -Q[2] - t.n0);
         const M = [e, edgeY(e, n, h ? sd : null, h ? null : sd) ?? H(e, n), -n];
         emit(P, M, R); emit(M, Q, R);
         return;
@@ -2280,13 +2294,14 @@ const MeshFit = {
   grid(t) {
     if (t._fg?.cell === t.cell) return t._fg;
     const c = t.cell, m = Math.round(Tiles.size / c), st = m + 1, jit = CONFIG.terrain.jitter * Math.min(c / 5, 2.5);
-    const P = new Float32Array(st * st * 2);
+    const P = new Float32Array(st * st * 2), S = Tiles._sides(t);
     for (let j = 0; j <= m; j++) for (let i = 0; i <= m; i++) {
       let e = t.e0 + i * c, n = t.n0 + j * c;
       if (i > 0 && j > 0 && i < m && j < m) {
         e += (hash2(Math.round(e * 7), Math.round(n * 3) + 3) - 0.5) * 2 * jit;
         n += (hash2(Math.round(e * 13) + 5, Math.round(n * 7)) - 0.5) * 2 * jit;
-      }
+      } else if (j === 0 || j === m) e = t.e0 + Tiles._lungoBordo(t, j ? S.n : S.s, i * c);
+      else n = t.n0 + Tiles._lungoBordo(t, i ? S.e : S.w, j * c);
       P[(j * st + i) * 2] = e; P[(j * st + i) * 2 + 1] = n;
     }
     return (t._fg = { cell: c, m, st, P });
@@ -2398,7 +2413,7 @@ const MeshFit = {
     }
     let refined = 0;
     for (const [t, count] of wrong) if (count >= 3) { t.cell = fine; refined++; }
-    for (const t of Tiles.list) t._fy = t._side = null;
+    for (const t of Tiles.list) t._fy = t._side = t._fg = null;          // anche le posizioni: i vertici di bordo dipendono dalla maglia del vicino
     // 2. Punti nei triangoli della maglia definitiva, in array compatti (sono più di 150 000)
     const N = raw.length / 4, PT = new Int16Array(N), PK = new Int32Array(N * 3), PL = new Float32Array(N * 3);
     const PY = new Float32Array(N), PD = new Int8Array(N), PF = new Uint8Array(N), PG = new Float32Array(N);

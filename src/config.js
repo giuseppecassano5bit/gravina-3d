@@ -57,6 +57,7 @@ const CONFIG = {
      * (`bandSouth`) più lunga, perché lì le quote reali scendono di 15–30 m sotto l'altopiano (blocco D).
      */
     proc: [-360, 460, -380, 600], band: 230, bandSouth: 220,   // blocco E: a nord e a est da 110 a 230 m, per vie entro il 18%
+    sud: { n: [-212, -252], e: [40, 110] },   // canyon a sud: da nord −212 a −252 il terreno a mano lascia il posto al DTM, a ovest di est 40–110
     relief: 1,               // blocco N1: esagerazione della guida delle quote del centro storico (×1; ×1,5 di riserva)
   },
 

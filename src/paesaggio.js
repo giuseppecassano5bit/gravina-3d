@@ -20,11 +20,11 @@ const Scenery = {
     shape.lineTo(-1, 0);
     const geo = new THREE.ShapeGeometry(shape, 4);
     const picks = [], sette = [];
-    const r = rng(314);
+    const caso = (s, k) => hash2(Math.round(s.e * 2) + k, Math.round(s.n * 2));      // dal posto, non dall'ordine: se il terreno cambia altrove, le grotte di qui restano
     for (const s of spots) {
       // blocco 6: niente bocche sopra le vie e i sentieri (col profilo del DTM una parete scende fino al Sentiero degli scavi)
       if (Terrain.conformer && Terrain.conformer.clearance(s.e, s.n) < 2.5) continue;
-      if (!s.sette) { if (r() < 0.12 && picks.length < 220) picks.push(s); continue; }
+      if (!s.sette) { if (caso(s, 0) < 0.12 && picks.length < 220) picks.push(s); continue; }
       // Sette Camere: una fila fitta di grotte sulla parete di fronte (foto su Wikimedia Commons)
       if (sette.length < 36 && !sette.some((q) => Math.hypot(q.e - s.e, q.n - s.n, q.y - s.y) < 3.6)) sette.push(s);
     }
@@ -33,7 +33,7 @@ const Scenery = {
     const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: PALETTE.cave, roughness: 1, flatShading: true }), Math.max(1, picks.length));
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     picks.forEach((s, i) => {
-      const k = 0.9 + r() * 1.4;
+      const k = 0.9 + caso(s, 7) * 1.4;
       q.setFromAxisAngle(up, Math.atan2(s.nx, s.nz));
       m.compose(p.set(s.e + s.nx * 0.6, s.y - 1.2, -s.n + s.nz * 0.6), q, sc.set(k, k, 1));
       mesh.setMatrixAt(i, m);
@@ -46,15 +46,16 @@ const Scenery = {
    * ABITAZIONI RUPESTRI dei rioni Piaggio e Fondovico: sui pendii della gravina se ne
    * contano circa ottanta (fonti nel README), grotte chiuse da una fronte in muratura
    * con la porta e una finestrella. Qui stanno sui salti dei gradoni lato città, lontano
-   * da vie ed edifici. Una sola mesh.
+   * da vie ed edifici (al massimo 50: altre 20 stavano sul falso ciglio a sud di San Michele). Posto e aspetto vengono
+   * dalla posizione del salto, non dall'ordine: se il terreno cambia altrove, quelle di qui restano. Una sola mesh.
    */
   dwellings(spots, network) {
-    const tb = new TriBuilder(), r = rng(999), picked = [];
+    const tb = new TriBuilder(), picked = [];
     const tufo = PALETTE.facadesOld.map((h) => new THREE.Color(h)), white = new THREE.Color(PALETTE.facadesOld[4]);
     const hole = new THREE.Color(PALETTE.cave), door = new THREE.Color('#4a2e1c'), stone = new THREE.Color(PALETTE.stoneDark);
-    const order = spots.map((sp) => [r(), sp]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const order = spots.map((sp) => [hash2(Math.round(sp.e * 2), Math.round(sp.n * 2) + 999), sp]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     for (const sp of order) {
-      if (picked.length >= 70) break;
+      if (picked.length >= 50) break;
       const l = Math.hypot(sp.nx, sp.nz) || 1, o = [sp.nx / l, -sp.nz / l];   // normale orizzontale [est, nord]
       const M = [sp.e + o[0] * 0.4, sp.n + o[1] * 0.4], F = [M[0] + o[0] * 2.5, M[1] + o[1] * 2.5];
       if (picked.some((q) => Math.hypot(q[0] - M[0], q[1] - M[1]) < 5.5)) continue;
@@ -63,7 +64,7 @@ const Scenery = {
       const yb = Terrain.heightAt(...F);
       if (sp.y - yb < 0.3) continue;                                      // serve un salto di roccia sopra la porta
       picked.push(M);
-      const f = wallFrame(tb, M, o), k = r();
+      const r = rng(Math.round(M[0] * 2) * 4099 + Math.round(M[1] * 2)), f = wallFrame(tb, M, o), k = r();
       const wall = k < 0.35 ? white : tufo[Math.floor(r() * tufo.length)];
       const w = 2.6 + r() * 1.4;
       f.box(w, 3, 2.2, wall, 0, yb - 0.4, -0.9);                            // fronte in muratura, incassata nella roccia
@@ -122,6 +123,7 @@ const Scenery = {
     }
     // Ulivi e macchia sull'altopiano di Botromagno e nel canyon
     for (let k = 0; k < 2600 && spots.length < 1400; k++) {
+      const r = rng(174300 + k);                       // ogni tentativo ha il suo caso: se il terreno o i cigli cambiano in un posto, gli alberi altrove restano
       const e = lerp(B.minX + 8, B.maxX - 8, r()), n = lerp(B.minN + 8, B.maxN - 8, r());
       const L = Ravine.locate(e, n);
       if (L.side > 0 && L.t >= 1) continue;
@@ -130,11 +132,12 @@ const Scenery = {
       if (olive && (Relief.coverAt(e, n) === COVER.ROCCIA || Botromagno.nearRuin(e, n, 3))) continue;   // blocco M1: roccia e rovine
       if (olive && (Plane.contains(PRATO_STELLA, e, n) || Relief.coverAt(e, n) === COVER.FILARI)) continue;   // blocco N5b: il prato tra Via Madonna della Stella e la gravina è senza alberi
       const s = olive ? 1.5 + r() * 0.7 : 1.0 + r() * 1.3, tone = olive ? '#4f5d32' : r() < 0.5 ? '#6d7c3f' : '#7f8a4a';
-      if (free(e, n, Math.max(2, s * 1.12 + 0.6))) spots.push({ e, n, s, tone, olive });
+      if (free(e, n, Math.max(2, s * 1.12 + 0.6))) spots.push({ e, n, s, tone, olive, id: 2000 + k });
     }
     const shapes = Tiles.treeShapes(), bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let count = 0;
-    spots.forEach((t, i) => {
+    spots.forEach((t, posto) => {
+      const i = t.id ?? posto;
       if (Tiles.light && hash2(i, 31) < 0.5) return;
       const g = Terrain.heightAt(t.e, t.n), rot = hash2(i, 5) * TAU, tb = Tiles.builderAt(t.e, t.n, 'alberi');
       // il pino a ombrello: tronco alto e chioma larga e schiacciata in cima (sopra i 5 m: fuori dalla carreggiata)
