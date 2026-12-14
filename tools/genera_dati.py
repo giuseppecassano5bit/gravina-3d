@@ -1776,7 +1776,7 @@ FINE_STEP = 15            # m: passo delle griglie fini (branch quote-dtm), una 
 COVER_STEP = 15           # m: passo della griglia dell'uso del suolo in GEO
 COVER = {'campagna': 0, 'citta': 1, 'parco': 2, 'bosco': 3, 'campo': 4, 'uliveto': 5, 'industria': 6,
          'cimitero': 7, 'sport': 8, 'piazza': 9, 'macchia': 10, 'cava': 11, 'querce': 12, 'bruciato': 13, 'fitto': 14, 'roccia': 15,
-         'vigna': 16, 'filari': 17}
+         'vigna': 16, 'filari': 17, 'gerbido': 18}
 # Blocco N5: la vigna di Botromagno (indicazione del committente del 03/10/2026: «a Botromagno vicino a Padre Eterno c'è la
 # vigna di Botromagno»; piano approvato il 14/10/2026). Sul satellite a zoom 20 filari nord-sud a spalliera, ogni 2,4 m. Il
 # contorno viene dagli elementi OSM: Via Madonna della Stella a sud-ovest, le carrarecce w578916725–726 a est (i vertici qui
@@ -2247,10 +2247,68 @@ def uliveti(segments):
 CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vigneti': 'vigna'}
 
 
-def suolo_ctr(grid, E, N):
-    """Campi, uliveti e vigneti della CTR nella zolla nord-ovest, dove OSM non dice niente (celle ancora «campagna»)."""
+CAMPI_BOX = (-1800, -100, 733, 1980)  # m: dove i campi sono quelli della CTR, coi confini veri (733: bordo sud del foglio)
+CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4}     # 0: vuoto dentro un altro poligono
+CAMPI_Q = 0.5                         # m: passo delle coordinate in GEO.campi
+CANYON_NORD = (-1330, -240, 800, 1735)     # m: dove il suolo non classificato lungo il torrente è gerbido e roccia
+ROCCIA_CTR = 14                       # m dalle linee «roccia affiorante» della CTR
+
+
+def campi_ctr():
+    """
+    Campi, uliveti, vigneti e incolti della CTR 1:5.000 (volo 2006) a nord-ovest, coi loro confini: [tipo, verso dei solchi in
+    gradi, anello], dal più grande al più piccolo (chi sta dentro un altro viene dopo). Il verso è quello del lato lungo.
+    """
     from ctr_puglia import ctr_layer
-    libera = (grid == COVER['campagna']) & raster([box(NORD_OVEST[0], NORD_OVEST[2], NORD_OVEST[1], NORD_OVEST[3])], E, N)
+    out, zona = [], box(CAMPI_BOX[0], CAMPI_BOX[2], CAMPI_BOX[1], CAMPI_BOX[3])
+    for descr, tipo in CAMPI_TIPI.items():
+        for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr):
+            if len(r) < 4:
+                continue
+            buco = shapely.is_ccw(shapely.linearrings(r))            # negli shapefile gli anelli antiorari sono i buchi
+            p = Polygon(r).buffer(0)
+            for g in getattr(p, 'geoms', [p]):
+                if g.geom_type != 'Polygon' or not g.intersects(zona):
+                    continue
+                for h in getattr(x := g.intersection(zona.buffer(40, join_style='mitre')), 'geoms', [x]):
+                    h = h.simplify(0.7) if h.geom_type == 'Polygon' else None
+                    if h is None or h.area < 250 or h.buffer(-2.5).is_empty:      # ritagli e strisce lungo le vie
+                        continue
+                    c = list(h.minimum_rotated_rectangle.exterior.coords)
+                    a, b = max(zip(c, c[1:]), key=lambda s: math.dist(*s))
+                    out.append((0 if buco else tipo, round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))) % 180, h))
+    out.sort(key=lambda c: -c[2].area)
+    print(f'  campi dalla CTR: {len(out)} poligoni, {sum(len(c[2].exterior.coords) for c in out)} vertici')
+    return out
+
+
+def gerbido(grid, E, N):
+    """
+    Canyon a nord-ovest: dove la CTR non classifica il suolo (né campi né incolti) lungo il torrente e la valletta c'è il
+    gerbido roccioso, e la roccia attorno alle linee «roccia affiorante». Solo colori: nessun albero in più.
+    """
+    from ctr_puglia import ctr_layer
+    nota = [p for descr in (*CAMPI_TIPI, 'bosco di conifere') for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3
+            for q in [Polygon(r).buffer(0)] for p in getattr(q, 'geoms', [q]) if p.geom_type == 'Polygon']
+    coltivi = [p for descr in CTR_SUOLO for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3
+               for q in [Polygon(r).buffer(0)] for p in getattr(q, 'geoms', [q]) if p.geom_type == 'Polygon']
+    zona = raster([box(CANYON_NORD[0], CANYON_NORD[2], CANYON_NORD[1], CANYON_NORD[3])], E, N) & (grid == COVER['campagna'])
+    linee = opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume')
+    acqua = shapely.union_all([l for l in linee if l.intersects(box(-1330, 780, -240, 1735))])
+    EE, NN = np.meshgrid(E, N)
+    P = shapely.points(EE, NN)
+    g = zona & ~raster(nota, E, N) & (shapely.distance(acqua, P) < 260)
+    grid[g] = COVER['gerbido']
+    rocce = shapely.union_all(opere.linee_ctr(fogli_puglia.zip_ctr(), 'linea roccia'))
+    r = zona & ~raster(coltivi, E, N) & (shapely.distance(rocce, P) < ROCCIA_CTR)
+    grid[r] = COVER['roccia']
+    print(f'  canyon a nord-ovest: gerbido {g.sum() * COVER_STEP ** 2 / 1e4:.0f} ha, roccia affiorante {r.sum() * COVER_STEP ** 2 / 1e4:.0f} ha')
+
+
+def suolo_ctr(grid, E, N):
+    """Campi, uliveti e vigneti della CTR a nord-ovest, dove OSM non dice niente (celle ancora «campagna»)."""
+    from ctr_puglia import ctr_layer
+    libera = (grid == COVER['campagna']) & raster([box(CAMPI_BOX[0], CAMPI_BOX[2], CAMPI_BOX[1], CAMPI_BOX[3])], E, N)
     conti = []
     for descr, kind in CTR_SUOLO.items():
         anelli = [Polygon(r).buffer(0) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3]
@@ -2258,7 +2316,8 @@ def suolo_ctr(grid, E, N):
         m = raster(polys, E, N) & libera
         grid[m] = COVER[kind]
         conti.append(f'{descr[5:].lower()} {m.sum() * COVER_STEP ** 2 / 1e4:.0f} ha')
-    print('  suolo dalla CTR, zolla nord-ovest: ' + ', '.join(conti))
+    gerbido(grid, E, N)
+    print('  suolo dalla CTR, a nord-ovest: ' + ', '.join(conti))
 
 
 CTR_NORD = 870          # m: da qui in su, in città, e in tutta la zolla nord-ovest le altezze sono quelle della CTR
@@ -4437,6 +4496,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'villette': extra['villette'],
         'capotenda': extra['capotenda'],
         'uliveti': extra['uliveti'],
+        **({'campi': {'q': CAMPI_Q, 'box': list(CAMPI_BOX), 'dati': varint([v for tipo, ang, p in extra['campi'] for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}} if extra.get('campi') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -4607,6 +4667,7 @@ def main():
         'villette': villette_dati(city),
         'capotenda': {'vigna': flat(vigna.exterior.coords[:-1])},
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
+        'campi': campi_ctr() if dtm_at else None,
         'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},

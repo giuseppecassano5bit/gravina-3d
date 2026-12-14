@@ -4,6 +4,7 @@ import { CONFIG } from './config.js';
 import { Emitter, Plane, clamp, damp, lerp, nextFrame, smoothstep } from './util.js';
 import { CITY_LANDMARKS, DATA, Dati, GEO, LANDMARKS, START } from './dati.js';
 import { Alveo } from './alveo.js';
+import { Campi } from './campi.js';
 import { GOLA, Gola, Guida, Ravine, Relief, RoadConformer, ScalinataMarconi, SpondaOvest, Terrain, districtAt } from './terreno.js';
 import { Raddrizza, Sottopassi, TrackNetwork } from './rete.js';
 import { World } from './mondo.js';
@@ -88,6 +89,7 @@ async function main() {
   ui.setStatus('Vie e incroci reali…');
   await nextFrame();
   Relief.init();
+  Campi.init();                          // i campi della CTR a nord-ovest: prima dello shader della città (Tiles.init)
   Guida.init();
   Meninni.init();                        // blocco N4: il Casino di Meninni modella il terreno attorno (Terrain.sampleReal)
   Scacchi.init();                        // blocco N5b: Casino Scacchi e Sportland
@@ -1225,7 +1227,7 @@ async function main() {
     document.body.append(debugEl);
     window.gravina = {
       THREE, CONFIG, scene, camera, renderer, network, driver, walk, toggleWalk, rig, Terrain, Ravine, Relief, Guida, Tiles, Celle, TileBuilder, MeshFit, Botromagno, Stadio, Sottopassi, Buildings, Details, Scenery, DATA, GEO, Plane, problems, landmarks,
-      FACCIATE, SCUOLE, Landmark, Meninni, Corvi, Villette, Gola, GOLA, Alveo, Capotenda, Scacchi, Sportland,
+      FACCIATE, SCUOLE, Landmark, Meninni, Corvi, Villette, Gola, GOLA, Alveo, Campi, Capotenda, Scacchi, Sportland,
       takePostcard, TOUR_STOPS,
       startTour: (idx = 0) => driver.startTour(TOUR_STOPS, idx),
       stopTour: () => driver.stopTour(),

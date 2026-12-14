@@ -57,7 +57,7 @@ const Alveo = {
 
   /** Colori: acqua come il resto del torrente, riva di terra ed erba (nella gola la roccia chiara). */
   pal() {
-    return this._pal ??= { acqua: new THREE.Color(PALETTE.river), riva: new THREE.Color('#8a8556'), c: new THREE.Color() };
+    return this._pal ??= { acqua: new THREE.Color(PALETTE.river), riva: new THREE.Color('#7f8152'), c: new THREE.Color() };
   },
 
   /**
