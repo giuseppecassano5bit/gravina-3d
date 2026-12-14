@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Plane, TAU, lerp, rng } from '../util.js';
 import { DATA, GEO } from '../dati.js';
 import { GOLA, Gola, Ravine, Terrain } from '../terreno.js';
-import { Tiles } from '../riquadri.js';
+import { MeshFit, Tiles } from '../riquadri.js';
 import { Details } from './index.js';
 
 /**
@@ -48,8 +48,10 @@ const Capotenda = {
     for (let j = 0; j < k; j++) {
       const f = P[0] + (j / (k - 1)) * (P[P.length - 1] - P[0]), i = Math.min(Math.floor(f), edge.count - 1), t = f - i;
       const at = (o) => lerp(S[i * 3 + o], S[i * 3 + 3 + o], t), x = at(0) + (r() - 0.5) * 0.2, z = at(2) + (r() - 0.5) * 0.2, rad = 0.4 + r() * 0.1;
-      const g = new THREE.CylinderGeometry(rad * 0.95, rad * 1.1, 0.8, 7).rotateY(r() * TAU).scale(1.15, 1, 0.85).translate(x, at(1) - 0.4, z);
-      this._tb(x, -z).addGeometry(g, this.col.stone[Math.floor(r() * 4)]);
+      const giro = r() * TAU, tinta = Math.floor(r() * 4);
+      if (MeshFit.quota(x, -z) > at(1) - 0.02) continue;       // già sulla riva: il terreno lo coprirebbe
+      const g = new THREE.CylinderGeometry(rad * 0.95, rad * 1.1, 0.8, 7).rotateY(giro).scale(1.15, 1, 0.85).translate(x, at(1) - 0.4, z);
+      this._tb(x, -z).addGeometry(g, this.col.stone[tinta]);
       this.count.sassi++;
     }
   },

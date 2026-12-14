@@ -255,11 +255,11 @@ const Gola = {
     for (const [s0, hl, hw] of GOLA.laghi) if (Math.abs(s - s0) < hl) w = Math.max(w, hw * Math.sqrt(1 - ((s - s0) / hl) ** 2));
     return w;
   },
-  /** Sul guado, sopra l'acqua: la quota della cima dei sassi (con `ramp` m di raccordo sulle sponde, 0,4 m più giù); altrimenti 0. */
+  /** Sul guado, sopra l'acqua: la quota della cima dei sassi (con `ramp` m di raccordo sulle sponde, 0,2 m più giù); altrimenti 0. */
   ford(e, n, ramp) {
     const [ge, gn] = GOLA.guado, d = Math.hypot(e - ge, n - gn) - GOLA.guadoR;
     if (d > ramp) return ramp ? -Infinity : 0;
-    return (this._fordY ??= Ravine.bed(ge, gn).y) + 0.55 - 0.4 * clamp(d / (ramp || 1), 0, 1);
+    return (this._fordY ??= Ravine.bed(ge, gn).y) + 0.2 - 0.2 * clamp(d / (ramp || 1), 0, 1);   // circa 0,35 m sopra l'acqua di Alveo
   },
   _out(e, n) { const [a, b, c, d] = GOLA.box; return e < a - 60 || e > b + 60 || n < c - 60 || n > d + 60; },
   /** Faccia di roccia della gola (per il colore): vicino al torrente, nel tratto inciso. */
