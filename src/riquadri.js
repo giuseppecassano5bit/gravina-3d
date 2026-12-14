@@ -589,6 +589,11 @@ class TileBuilder {
     this.info.set(o.info.subarray(0, o.n * 12), this.n * 12);
     this.n += o.n;
   }
+  /** Taglia gli array sulla misura vera: per gli strati tenuti in memoria (Tiles._finish). */
+  stringi() {
+    this.pos = this.pos.slice(0, this.n * 9); this.col = this.col.slice(0, this.n * 9); this.info = this.info.slice(0, this.n * 12);
+    return this;
+  }
   /**
    * Parallelepipedo senza la faccia di sotto (5 facce, 10 triangoli): base al centro (e, n) alla
    * quota y, lato sx lungo la direzione u = [est, nord], sz di traverso, alto sy.
@@ -690,7 +695,8 @@ const Tiles = {
         const castle = DATA.city().some((b) => b.kind === 7 && b.c[0] > t.e0 - 60 && b.c[0] < t.e1 + 60 && b.c[1] > t.n0 - 60 && b.c[1] < t.n1 + 60);
         t.cell = t.fine ? fine : urban >= 2 || river || castle ? city : country;
         t.cell0 = t.cell;                      // la maglia lontana resta questa (×2) anche se quella vicina si raffina (blocco M1)
-        if (river && Gola.touches(t)) t.cell = Math.min(t.cell, CONFIG.city.refine);   // blocco N5: la gola di Capotenda da vicino
+        // canyon a nord-ovest (e gola di Capotenda): maglia di 7,5 m da vicino e 15 da lontano, quanto chiede il DTM
+        if (Relief.nelCanyon(t)) t.cell = t.cell0 = Math.min(t.cell, CONFIG.city.refine);
         this.list.push(t);
         this.grid[j * this.nx + i] = t;
       }
@@ -1183,11 +1189,13 @@ const Tiles = {
    */
   _finish(t) {
     this._runLater(t);
-    const tb = t.tb, pre = t.pre ?? {};
+    const tb = t.tb, pre = t.pre ?? t.preTenuti ?? {}, prima = !t.rifacimento, strati = Object.values(pre).filter((s) => s.n > 0);
     // Streaming: gli strati preparati si consumano qui, quindi questi riquadri (centro storico e luoghi) non si rifanno
-    // dai dati e non si scaricano mai.
-    t.fisso = t.fine || !!t.seguaci?.length || Object.values(pre).some((s) => s.n > 0);
-    const prima = !t.rifacimento;
+    // dai dati e non si scaricano mai. Nel canyon a nord-ovest (Capotenda) sono piccoli: si tengono in memoria (circa 1 MB in
+    // tutto) e il riquadro si scarica e si rifà come gli altri.
+    const tieni = strati.length > 0 && !t.fine && !t.seguaci?.length && Relief.nelCanyon(t);
+    if (tieni && prima) { t.preTenuti = pre; for (const s of strati) s.stringi(); }
+    t.fisso = t.fine || !!t.seguaci?.length || (strati.length > 0 && !tieni);
     this._corrente = t;                                    // per _meshY
     const s0 = tb.n;
     this._roads(t, tb, t.roads, t.nodes, false);
