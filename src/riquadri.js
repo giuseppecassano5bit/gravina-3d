@@ -5,6 +5,7 @@ import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
 import { COVER, DATA, Dati, GEO, setteCamere } from './dati.js';
 import { Alveo } from './alveo.js';
 import { Campi } from './campi.js';
+import { Cave } from './cave.js';
 import { Cimitero } from './cimitero.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
@@ -1511,7 +1512,18 @@ const Tiles = {
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
     let faceInfo = null;
     const campo = { campo: null, campi: false }, fi12 = new Array(12);
-    const put = (A, B, D) => {
+    const cave = Cave.tocca(t), parete = new THREE.Color();
+    /** Un triangolo del terreno: dove passa una parete di cava si divide, e ogni pezzo prende il colore della sua pendenza. */
+    const put = (A, B, D, zone, side) => {
+      const K = cave && Cave.taglia(A, B, D, H);
+      if (!K) { posa(A, B, D); return; }
+      for (const P of K.pezzi) { tinta(...P, zone, side); posa(...P); }
+      for (const [a, b, c, d, out] of K.pareti) {
+        Cave.colore(parete, (a[0] + b[0]) / 2, -(a[2] + b[2]) / 2);
+        tb.quad(a, b, c, d, parete, [SURF.PARETE, a[1], a[1], 0, SURF.PARETE, b[1], b[1], 0, SURF.PARETE, b[1], b[1], 0, SURF.PARETE, a[1], a[1], 0].map((v, k) => (k % 4 === 1 ? (c[1] + d[1]) / 2 : v)), out);
+      }
+    };
+    const posa = (A, B, D) => {
       const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts, alveo.length ? 1e-5 : 0.01) : null;
       if (!pieces) {
         // estetica 2b: nei campi il peso è per vertice (sfuma ai margini senza salti fra le facce)
@@ -1528,26 +1540,30 @@ const Tiles = {
       }
     };
     const pushTri = (a, b, d) => {
-      const A = [vE[a], vY[a], -vN[a]], B = [vE[b], vY[b], -vN[b]], D = [vE[d], vY[d], -vN[d]];
+      const A = [vE[a], vY[a], -vN[a]], B = [vE[b], vY[b], -vN[b]], D = [vE[d], vY[d], -vN[d]], zone = Math.max(vZone[a], vZone[b], vZone[d]);
+      tinta(A, B, D, zone, vSide[a]);
+      if (coarse) emit(A, B, D, zone, vSide[a]); else put(A, B, D, zone, vSide[a]);
+    };
+    /** Colore e tipo di superficie della faccia (`col`, `faceInfo`). */
+    const tinta = (A, B, D, zone, lato) => {
       const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], wx = D[0] - A[0], wy = D[1] - A[1], wz = D[2] - A[2];
       let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
       if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
       const len = Math.hypot(nx, ny, nz) || 1, slope = ny / len;
-      const cy = (A[1] + B[1] + D[1]) / 3, ce = (vE[a] + vE[b] + vE[d]) / 3, cn = (vN[a] + vN[b] + vN[d]) / 3;
-      const zone = Math.max(vZone[a], vZone[b], vZone[d]);
+      const cy = (A[1] + B[1] + D[1]) / 3, ce = (A[0] + B[0] + D[0]) / 3, cn = (-A[2] - B[2] - D[2]) / 3;
       faceInfo = ce > pbb[0] && ce < pbb[1] && cn > pbb[2] && cn < pbb[3] && Plane.contains(piazza, ce, cn) ? rombi : null;
       let roccia;
       if (Terrain.procWeight(ce, cn) >= 0.5) {
         campo.campi = false;
-        roccia = World.faceColor(col, pal, { cy, slope, zone, side: vSide[a], ce, cn, areas }, campo);
+        roccia = World.faceColor(col, pal, { cy, slope, zone, side: lato, ce, cn, areas }, campo);
         if (campo.campi && !faceInfo) {                  // estetica 2b: i campi verso Botromagno, come fuori dal centro storico
           const k = Relief.coverAt(ce, cn);
           faceInfo = k === COVER.FILARI || k === COVER.ULIVETO ? this._filari(ce, cn, k === COVER.ULIVETO) : k === COVER.CAMPO || k === COVER.CAMPAGNA ? [SURF.CAMPO, 1, 0, 0] : null;
         }
         if (coarse) { /* niente punti per grotte e abitazioni */ }
-        else if (zone === ZONE.WALL && slope < 0.55 && vSide[a] > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
-        else if (zone === ZONE.WALL && slope < 0.6 && vSide[a] < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
-        else if (zone === ZONE.SLOPE && slope < 0.62 && vSide[a] > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
+        else if (zone === ZONE.WALL && slope < 0.55 && lato > 0 && cy < -8) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
+        else if (zone === ZONE.WALL && slope < 0.6 && lato < 0 && Math.hypot(ce - setteCamere()[0], cn - setteCamere()[1]) < 40) caveSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len, sette: true });
+        else if (zone === ZONE.SLOPE && slope < 0.62 && lato > 0) dwellSpots.push({ e: ce, n: cn, y: cy, nx: nx / len, nz: nz / len });
       } else {
         campo.campo = null;
         roccia = this._groundColor(col, pal, { cy, slope, zone, ce, cn }, campo);
@@ -1558,16 +1574,15 @@ const Tiles = {
       // solo se lì la parete finisce davvero (3 m più in fuori il terreno non scende ancora / 3 m più in dentro non sale).
       if (roccia && slope < 0.6 && !faceInfo) {
         const h = Math.hypot(nx, nz) || 1, de = nx / h, dn = -nz / h;
-        const lo = vY[a] <= vY[b] && vY[a] <= vY[d] ? a : vY[b] <= vY[d] ? b : d;
-        const hi = vY[a] >= vY[b] && vY[a] >= vY[d] ? a : vY[b] >= vY[d] ? b : d;
-        const piede = H(vE[lo] + 3 * de, vN[lo] + 3 * dn) > vY[lo] - 1.5 ? vY[lo] : -999;
-        const cima = H(vE[hi] - 3 * de, vN[hi] - 3 * dn) < vY[hi] + 1.5 ? vY[hi] : 999;
+        const lo = A[1] <= B[1] && A[1] <= D[1] ? A : B[1] <= D[1] ? B : D;
+        const hi = A[1] >= B[1] && A[1] >= D[1] ? A : B[1] >= D[1] ? B : D;
+        const piede = H(lo[0] + 3 * de, -lo[2] + 3 * dn) > lo[1] - 1.5 ? lo[1] : -999;
+        const cima = H(hi[0] - 3 * de, -hi[2] - 3 * dn) < hi[1] + 1.5 ? hi[1] : 999;
         faceInfo = [SURF.PARETE, piede, cima, 0];
       }
-      if (coarse) emit(A, B, D); else put(A, B, D);
     };
     /** Versione lontana: divide il triangolo sui lati di bordo lunghi (vedi sopra). */
-    const emit = (A, B, D) => {
+    const emit = (A, B, D, zone, lato) => {
       const V = [A, B, D];
       for (let q = 0; q < 3; q++) {
         const P = V[q], Q = V[(q + 1) % 3], R = V[(q + 2) % 3], sd = along(P, Q);
@@ -1575,10 +1590,10 @@ const Tiles = {
         const h = sd === 's' || sd === 'n', mezzo = (a, b) => this._lungoBordo(t, side[sd], (this._lungoBordo(t, side[sd], a, true) + this._lungoBordo(t, side[sd], b, true)) / 2);
         const e = h ? t.e0 + mezzo(P[0] - t.e0, Q[0] - t.e0) : P[0], n = h ? -P[2] : t.n0 + mezzo(-P[2] - t.n0, -Q[2] - t.n0);
         const M = [e, edgeY(e, n, h ? sd : null, h ? null : sd) ?? H(e, n), -n];
-        emit(P, M, R); emit(M, Q, R);
+        emit(P, M, R, zone, lato); emit(M, Q, R, zone, lato);
         return;
       }
-      put(A, B, D);
+      put(A, B, D, zone, lato);
     };
     // Versione lontana: primo triangolo di ogni cella, per ritrovare in fretta la quota (vie lontane)
     const cells = coarse ? (t.farCells = { m, c, start: new Int32Array(m * m + 1) }).start : null;
@@ -1602,7 +1617,9 @@ const Tiles = {
     const n0 = tb.n, skirt = new THREE.Color('#ffffff'), info = [SURF.SKIRT, 0, 0, 0];
     const wall = (k0, k1, out) => {
       const x0 = vE[k0], z0 = -vN[k0], y0 = vY[k0], x1 = vE[k1], z1 = -vN[k1], y1 = vY[k1], yb = T.baseY;
-      tb.quad([x0, yb, z0], [x1, yb, z1], [x1, y1, z1], [x0, y0, z0], skirt, info, out);
+      const rotto = cave && Cave.lungoBordo([x0, y0, z0], [x1, y1, z1], H);     // una parete di cava arriva al bordo della zolla
+      if (rotto) for (const [P, Q] of rotto) tb.quad([P[0], yb, P[2]], [Q[0], yb, Q[2]], Q, P, skirt, info, out);
+      else tb.quad([x0, yb, z0], [x1, yb, z1], [x1, y1, z1], [x0, y0, z0], skirt, info, out);
     };
     if (!side.s) for (let i = 0; i < m; i++) wall(i, i + 1, [0, 0, 1]);
     if (!side.n) for (let i = 0; i < m; i++) wall(m * stride + i, m * stride + i + 1, [0, 0, -1]);
@@ -1684,8 +1701,9 @@ const Tiles = {
       c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
     } else if (slope < (colto ? 0.6 : ctr ? this._ripido(ce, cn) : 0.8)) {
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);        // strati di tufo, come nel canyon
-      c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
-      if (fbm(ce * 0.035, cn * 0.035, 2) > 0.22) c.lerp(pal.scrubDark, 0.55);   // blocco N5b: chiazze di macchia sulla roccia (satellite)
+      if (Relief.coverAt(ce, cn) === COVER.CAVA) { Cave.colore(c, ce, cn).multiplyScalar(0.95); roccia = true; }      // le scarpate fra una cava e l'altra
+      else c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
+      if (fbm(ce * 0.035, cn * 0.035, 2) > 0.22) c.lerp(pal.scrubDark, roccia ? 0.25 : 0.55);   // blocco N5b: chiazze di macchia sulla roccia (satellite)
       else roccia = true;
     } else if (!ctr && this._banks(ce, cn)) {
       // blocco N5b (richiesta del committente): le sponde della gravina tra i due cigli sono calcare grigio-bianco con la
@@ -1724,7 +1742,7 @@ const Tiles = {
         case COVER.ULIVETO: c.copy(pal.fieldOlive).lerp(pal.scrub, 0.3); campo = 3; break;   // estetica 2b: filari se dentro GEO.uliveti
         case COVER.INDUSTRIA: c.set('#cdbfa6'); break;
         case COVER.CIMITERO: c.set('#d8cdb6'); break;
-        case COVER.CAVA: c.set('#dccfb2'); break;
+        case COVER.CAVA: { const f = fbm(ce * 0.03, cn * 0.03, 2); c.set('#dccfb2').lerp(pal.scrub, f > 0.12 ? 0.45 : 0.1 + r * 0.12); break; }      // polvere di tufo, con l'erba a chiazze
         case COVER.ROCCIA: World.rockColor(c, ce, cn); break;
         case COVER.VIGNA: c.copy(pal.townGround).lerp(pal.fieldOlive, 0.3 + r * 0.15); break;   // blocco N5: terra chiara tra i filari
         case COVER.FILARI: c.copy(pal.fieldOlive).lerp(pal.townGround, 0.35 + r * 0.15); campo = 2; break;   // blocco N5b: terra lavorata tra gli ulivi
@@ -2445,6 +2463,7 @@ const MeshFit = {
     for (let q = 0; q < raw.length; q += 4) {
       const t = Tiles.at(raw[q], raw[q + 1]);
       if (!t || !this.locate(t, raw[q], raw[q + 1], L)) continue;
+      if (Cave.aCavallo(L.k.map((k) => [this.grid(t).P[k * 2], this.grid(t).P[k * 2 + 1]]))) continue;     // lì il triangolo si taglia: il fondo della cava non conta per la via sul bordo
       let fl = 0, fsum = 0, den = 0;
       for (let h = 0; h < 3; h++) {
         this.base(t, L.k[h]);

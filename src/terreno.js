@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { CONFIG } from './config.js';
 import { Plane, clamp, fbm, lerp, rng, smoothstep } from './util.js';
 import { CODEC, DATA, GEO } from './dati.js';
+import { Cave } from './cave.js';
 import { FLAG } from './rete.js';
 import { MeshFit, Tiles } from './riquadri.js';
 import { Meninni } from './details/meninni.js';
@@ -366,8 +367,8 @@ const Relief = {
     }
     return false;
   },
-  /** Quota reale (m, rispetto allo zero del diorama): smussata, e nel canyon (a nord-ovest e a sud) quella del DTM grezzo. */
-  at(e, n) { return this.base(e, n) + this.scarto(e, n); },
+  /** Quota reale (m, rispetto allo zero del diorama): smussata, e nel canyon (a nord-ovest e a sud) quella del DTM grezzo; sulle pareti delle cave, a due valori (Cave). */
+  at(e, n) { return Cave.quota(e, n, this._grezza ??= (a, b) => this.base(a, b) + this.scarto(a, b)); },
   base(e, n) {
     let G = this.larga;
     for (const F of this.fini) if (e >= F.e0 && e <= F.e1 && n >= F.n0 && n <= F.n1) { G = F; break; }

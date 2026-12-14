@@ -1,3 +1,8 @@
+**Canyon a sud, cimitero e cave (14/12/2026, branch `canyon-sud-cimitero`)**
+- **Parete sud delle cave tagliata**: la zolla della città finisce a nord −1140 (oltre c'è la zolla compressa del Bosco) e il branch non la
+  allarga. La cava grande arriva a circa nord −1155: il tratto di parete fra est 24 e 53 si chiude in 14 m a cavallo del bordo invece di girare
+  l'angolo. Per finirla, e per le cave più a est (est 60…240, nord −1140…−1240), bisogna allargare la zolla verso sud.
+
 **Dopo la Fase 4 (coda, 12/12/2026)**: la Fase 4 è conclusa (blocco 8 in attesa della PR). Budget ritarato a 500 000 triangoli sul
 PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordine:
 - **prova su un telefono vero** (prima di tutto): fps nelle viste pesanti («centro» 352k, «alta» 300k), calore, memoria della scheda

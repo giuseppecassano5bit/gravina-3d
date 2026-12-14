@@ -2224,6 +2224,9 @@ def quote_fascia(dtm_at, fini, river):
             a = np.clip((fine_m - shapely.distance(asse, P)) / (fine_m - piano), 0, 1)
             z = z * (1 - a) + np.interp(shapely.line_locate_point(asse, P), lungo, q[:, 2]) * a
             w = np.maximum(w, a)
+        if riquadro is FASCIA_SUD:                              # le cave: DTM grezzo, sfumato in 25 m attorno
+            dc = shapely.distance(shapely.union_all([box(a, c, b, d) for a, b, c, d in CAVE_ZONE]), shapely.points(EE, NN))
+            w = np.maximum(w, np.clip(1 - dc / 25, 0, 1) * np.clip((riquadro[1] - EE) / 20, 0, 1))
         s = np.zeros_like(z)
         for j, i in zip(*np.nonzero(w)):
             s[j, i] = w[j, i] * (z[j, i] - fine(EE[j, i], NN[j, i]))
@@ -2231,6 +2234,81 @@ def quote_fascia(dtm_at, fini, river):
         print(f'  canyon {nome}: {E.size} × {N.size} punti ogni {FASCIA_PASSO} m, {np.count_nonzero(s)} diversi dalla griglia fine, scarti da {s.min():.1f} a {s.max():.1f} m')
         out.append({'e0': riquadro[0], 'n0': riquadro[2], 'z': s})
     return out
+
+
+# Le cave di tufo a sud del cimitero (branch canyon-sud-cimitero, 14/12/2026): le pareti tagliate, lungo le linee «muro sostegno» della
+# CTR (volo 2006). Il DTM a 8 m ha bordo e fondo giusti, ma sfuma il salto su 20–30 m: qui si prendono le due quote e il diorama rimette il
+# taglio. Ogni percorso è solo una guida: i punti veri sono quelli della linea CTR più vicina. Dove fra due linee corre una pista (due muri a
+# 8 m: il lato est) la parete è una sola, sul muro di sopra. Le scarpate («ciglio scarpata artificiale») restano quelle del DTM.
+CAVE_PERCORSI = [
+    [(208, -985), (197, -965), (192, -955), (173, -933), (150, -930), (128, -931), (116, -936), (103, -939), (55, -946), (46, -948), (40, -953), (36, -957), (31, -960), (10, -963),
+     (2, -934), (-8, -927), (-13, -913), (-19, -905), (-22, -886), (-25, -876), (-41, -877), (-46, -868), (-68, -877), (-77, -875), (-95, -869), (-109, -863), (-117, -860), (-122, -871),
+     (-150, -869), (-175, -865), (-198, -859), (-207, -874), (-211, -863), (-241, -872), (-247, -861), (-267, -863), (-296, -867), (-294, -873), (-289, -889), (-242, -960), (-202, -1001), (-184, -986)],
+    [(-147, -978), (-165, -991), (-175, -999), (-183, -1005), (-176, -1015), (-186, -1022), (-182, -1028), (-137, -1092), (-111, -1130), (-99, -1131), (-75, -1117), (-47, -1097), (-43, -1096),
+     (-36, -1108), (-7, -1127), (24, -1142), (41, -1152)],
+    [(53, -1143), (59, -1130), (68, -1107), (77, -1088), (89, -1057), (96, -1048), (102, -1033)],
+    [(-322, -322), (-278, -361), (-246, -324)],      # la piccola cava accanto alla strada (il muro è «muro in calce»; a nord la scarpata è del DTM)
+]
+CAVE_BORDO, CAVE_FONDO = 9, 22        # m dalla linea: dove il DTM ha di nuovo la quota del bordo e quella del fondo
+CAVE_SOTTO = 74                       # m sotto ALT0: il fondo e le scarpate delle cave (il suolo attorno sta fra −35 e −65)
+CAVE_ZONE = [(-300, 215, -1140, -865), (-335, -245, -365, -285)]     # m: dove vale il DTM grezzo a 7,5 m (la seconda: la piccola cava a ovest)
+
+
+def cave_ctr(dtm_at, city):
+    """
+    Le pareti delle cave: [est, nord, quota del bordo, quota del fondo] (m, rispetto a ALT0) lungo ogni linea, col vuoto a sinistra.
+    Dove la sagoma OSM di una casa sul bordo sporge di un metro oltre il muro della CTR (il palazzo a est 113) la parete le gira attorno.
+    """
+    case = shapely.union_all([b['poly'].buffer(1.5, join_style='mitre') for b in city if b['poly'].intersects(box(*[CAVE_ZONE[0][k] for k in (0, 2, 1, 3)]).buffer(80))])
+    linee = shapely.union_all([shapely.force_2d(l) for d in ('muro sostegno', 'muro in calce') for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d)])
+    out = []
+    for percorso in CAVE_PERCORSI:
+        guida = LineString(percorso)
+        P = []
+        for s in np.arange(0, guida.length + 2, 2.0):
+            p = guida.interpolate(s)
+            q = shapely.ops.nearest_points(linee, p)[0]
+            q = q if q.distance(p) < 5 else p
+            if case.contains(q):
+                q = shapely.ops.nearest_points(case.boundary, q)[0]
+            if not P or math.dist(P[-1], q.coords[0]) > 0.5:
+                P.append(q.coords[0])
+        linea = LineString(P).simplify(0.8)
+        linea = LineString([c for c in shapely.segmentize(linea, 9).coords])
+        c = np.array(linea.coords)
+        t = np.gradient(c, axis=0)
+        t /= np.hypot(*t.T)[:, None]
+        nx, ny = -t[:, 1], t[:, 0]                             # a sinistra
+        z = lambda o: dtm_at(c[:, 0] + nx * o, c[:, 1] + ny * o)
+        if np.median(z(CAVE_FONDO) - z(-CAVE_FONDO)) > 0:
+            c = c[::-1]                                        # il vuoto a sinistra
+            t = np.gradient(c, axis=0)
+            t /= np.hypot(*t.T)[:, None]
+            nx, ny = -t[:, 1], t[:, 0]
+        # il bordo: il DTM a 9 m, riportato sulla linea con la pendenza che ha più indietro (dove il suolo sale, il bordo è più basso)
+        bordo = np.clip(2 * z(-CAVE_BORDO) - z(-2 * CAVE_BORDO), z(-5), np.max([z(-o) for o in (5, 7, CAVE_BORDO)], axis=0))
+        fondo = np.min([z(o) for o in (CAVE_FONDO - 6, CAVE_FONDO - 3, CAVE_FONDO)], axis=0)
+        liscia = lambda v: np.array([np.median(v[max(0, i - 1):i + 2]) for i in range(len(v))])
+        bordo, fondo = liscia(bordo) - ALT0, liscia(fondo) - ALT0
+        fondo = np.minimum(fondo, bordo)
+        salto = bordo - fondo
+        print(f'  parete di cava dalla CTR: {linea.length:.0f} m, {len(c)} punti, bordo da {bordo.min():.0f} a {bordo.max():.0f} m, fondo da {fondo.min():.0f} a {fondo.max():.0f}, salto mediano {np.median(salto):.0f} (massimo {salto.max():.0f})')
+        out.append([round(float(v), 1) for q in zip(c[:, 0], c[:, 1], bordo, fondo) for v in q])
+    return out
+
+
+def suolo_cave(cover, dtm_at):
+    """Il fondo nudo delle cave: dove il DTM sta più di CAVE_SOTTO m sotto lo zero e la CTR non classifica il suolo (né incolto né uliveto)."""
+    from ctr_puglia import ctr_layer
+    s, (a, b, c, d) = COVER_STEP, CAVE_ZONE[0]
+    E, N = np.arange(BOUND[0] + s / 2, BOUND[1], s, dtype=float), np.arange(BOUND[2] + s / 2, BOUND[3], s, dtype=float)
+    zona = raster([box(a, c, b, d)], E, N) & (cover == COVER['campagna'])
+    nota = raster([g for descr in CAMPI_TIPI for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3
+                   for p in [Polygon(r).buffer(0)] for g in getattr(p, 'geoms', [p]) if g.geom_type == 'Polygon' and not g.is_empty], E, N)
+    j, i = np.nonzero(zona & ~nota)
+    sotto = dtm_at(E[i], N[j]) < ALT0 - CAVE_SOTTO
+    cover[j[sotto], i[sotto]] = COVER['cava']
+    print(f'  fondo delle cave: {sotto.sum() * s * s / 1e4:.1f} ha')
 
 
 def fill_masked(grid, active):
@@ -4611,6 +4689,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         **({'campi': [{'q': CAMPI_Q, 'box': list(zona), 'dati': varint([v for tipo, ang, p in campi for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}
                       for zona, campi in extra['campi']]} if extra.get('campi') else {}),
         **({'cimitero': extra['cimitero']} if extra.get('cimitero') else {}),
+        **({'cave': extra['cave']} if extra.get('cave') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -4745,6 +4824,8 @@ def main():
     vigna = vigna_botromagno(data['segment'])
     filari = uliveti(data['segment'])
     cover = land_cover(data, buildings, bosco_osm, bot['rock'], vigna, filari)
+    if dtm_at is not None:
+        suolo_cave(cover, dtm_at)
     old = [b for b in buildings if inside(b['poly'].centroid.coords[0], Z0)]
     city = city_buildings([b for b in buildings if not inside(b['poly'].centroid.coords[0], Z0)], cover)
     print(f'  edifici: {len(old)} nel centro storico, {len(city)} nella città')
@@ -4782,7 +4863,7 @@ def main():
         'capotenda': {'vigna': flat(vigna.exterior.coords[:-1])},
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
-        'cimitero': cimitero,
+        'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
         'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
