@@ -241,8 +241,14 @@ const Raddrizza = {
  * inciso nel diorama a monte e a valle, così non resta una diga.
  *  - provinciale sulla Gravina (OSM w254826196): le linee «ponte» della CTR 454131 danno circa 11 m di luce, 5–6 m fra i parapetti e
  *    le sponde a 341,3 m, 3 m sotto la strada. L'aspetto (materiali, parapetti) non è verificato: impalcato e muretti semplici.
+ *  - SP 243 sulla Gravina, sotto il cimitero (OSM w252748871; canyon a sud, 14/12/2026): la CTR 454132 ha due ponti affiancati (qui
+ *    uno solo, come in OSM), con la strada a 302,4 m, il letto a 294,5 e le sponde a 7–8 m una dall'altra lungo la via. `spalle`: quanto
+ *    scendono le spalle sotto la strada; `muretti`: di quanto i parapetti passano la luce (qui poco: a est c'è subito lo slargo). Anche qui aspetto, numero e forma delle luci non sono verificati.
  */
-const PONTI_VIE = [{ c: [-1286.5, 1713], r: 5.5, corso: [0.73, -0.68], alveo: -12.95 }];
+const PONTI_VIE = [
+  { c: [-1286.5, 1713], r: 5.5, corso: [0.73, -0.68], alveo: -12.95 },
+  { c: [-303.4, -731.2], r: 6.5, corso: [-0.6, -0.8], alveo: -57.2, spalle: 9, muretti: 1 },
+];
 
 class TrackNetwork {
   constructor() {

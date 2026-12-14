@@ -615,23 +615,32 @@ const World = {
   },
 
   /**
-   * Il torrente del centro storico e della valle a sud: nastro sottile sul fondo della gravina, che scende con le quote reali.
-   * Nel canyon a nord-ovest (il tratto con le sponde della CTR) l'acqua sta nei riquadri: `Alveo`.
+   * Il torrente del centro storico: nastro sottile sul fondo della gravina, che scende con le quote reali.
+   * Nel canyon a nord-ovest e a sud di San Michele (i tratti con le sponde della CTR) l'acqua sta nei riquadri: `Alveo`.
    */
   buildRiver() {
-    const { E, N } = Ravine.river, monte = Alveo.sezioni[0];       // dove comincia Alveo, risalendo da sud
+    const { E, N } = Ravine.river, T = Alveo.tratti, capo = (p, i) => p && Math.hypot(E[i] - p.e, N[i] - p.n) < 0.5;
+    const monte = T.length ? T[T.length - 1][0] : null, sud = T.length > 1 ? T[0][T[0].length - 1] : null;     // dove ricomincia Alveo a monte, e dove finisce a sud
+    let parte = !sud;
     const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river), half = 2.4;
     const ys = Array.from(E, (e, i) => Terrain.sample(e, N[i]).y + 0.35);
     for (let i = 0; i < E.length - 1; i++) {
-      if (monte && Math.hypot(E[i] - monte.e, N[i] - monte.n) < 0.5) break;
+      if (capo(monte, i)) break;
+      if (!(parte ||= capo(sud, i))) continue;
       if (!this.inZolle(E[i], N[i]) && !this.inZolle(E[i + 1], N[i + 1])) continue;   // fuori dalle zolle niente torrente
       const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1, ux = -tn / l, un = tx / l;
-      // l'ultimo tratto sale fino all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno
-      const raccordo = monte && Math.hypot(E[i + 1] - monte.e, N[i + 1] - monte.n) < 0.5, k = raccordo ? Math.ceil(l / 5) : 1;
+      // il primo e l'ultimo tratto si attaccano all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno. A sud
+      // l'acqua passa dal nastro sul fondo all'alveo scavato con una soglia: un salto di mezzo metro, come il gradino del terreno
+      const su = capo(monte, i + 1) ? monte : null, giu = capo(sud, i) ? sud : null, raccordo = su || giu, k = raccordo ? Math.ceil(l / 5) : 1;
       const P = (q) => {
         const t = q / k, e = lerp(E[i], E[i + 1], t), n = lerp(N[i], N[i + 1], t);
-        return [e, n, !raccordo ? ys[i + t] : q === k ? monte.y : Terrain.sample(e, n).y + 0.35, raccordo && q === k ? monte.w : half];
+        const a = su && q === k ? su : giu && q === 0 ? giu : null;
+        return [e, n, a && a === su ? a.y : raccordo ? Terrain.sample(e, n).y + 0.35 : ys[i + t], a ? a.w : half];
       };
+      if (giu) {
+        const [e0, n0, y0, h0] = P(0);
+        tb.quad([e0 + ux * h0, giu.y, -(n0 + un * h0)], [e0 - ux * h0, giu.y, -(n0 - un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e0 + ux * h0, y0, -(n0 + un * h0)], color, null, [-tx, 0, tn]);
+      }
       for (let q = 0; q < k; q++) {
         const [e0, n0, y0, h0] = P(q), [e1, n1, y1, h1] = P(q + 1);
         tb.quad([e0 + ux * h0, y0, -(n0 + un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e1 - ux * h1, y1, -(n1 - un * h1)], [e1 + ux * h1, y1, -(n1 + un * h1)], color);

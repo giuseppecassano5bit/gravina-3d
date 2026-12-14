@@ -2110,24 +2110,30 @@ def river_bed(river, dem_light, smooth=60):
 FASCIA = (-1560, -240, 720, 1980)     # m: ingombro della griglia (est min, est max, nord min, nord max)
 # La seconda fascia (branch canyon-sud-cimitero, 14/12/2026): il canyon a sud di San Michele, fino al bordo sud della zolla.
 FASCIA_SUD = (-600, 240, -1140, -210)
-# Via San Vito Vecchio corre su un muro di sostegno sopra la scarpata: il DTM a 8 m la sfuma 3–5 m più in basso. Quote del bordo
-# della carreggiata nella CTR (linee «strada asf. con muro» e «muro in calce»): [m di nord, m s.l.m.].
-RIPIANO_VIA = ('Via San Vito Vecchio', [(-503, 326.6), (-484, 327.2), (-458, 328.9), (-430, 330.6), (-423, 331.1), (-414, 331.7), (-400, 332.7), (-392, 333.9), (-378, 336.8)])
-RIPIANO_LARGO = (11, 17)              # m dall'asse della via: piano fino a (bordo e una maglia), poi la scarpata del DTM
+# Dove una via corre su un muro di sostegno o accanto all'alveo il DTM a 8 m la sfuma più in basso: lì valgono le quote del bordo della
+# carreggiata nella CTR. [est, nord, m s.l.m.] lungo l'asse, poi larghezza piana e fine della scarpata (m dall'asse: bordo e una maglia).
+RIPIANI = [
+    # Via San Vito Vecchio sopra la scarpata della Tufara (linee «strada asf. con muro» e «muro in calce»; il DTM dà 3–5 m in meno)
+    ([(-27, -503, 326.6), (-24, -484, 327.2), (-20, -458, 328.9), (-16, -430, 330.6), (-15, -423, 331.1), (-14, -414, 331.7), (-10, -400, 332.7), (-7.5, -392, 333.9), (-7, -378, 336.8)], 11, 17),
+    # SP 243, testata est del ponte sulla Gravina (linee «strada asf.»; il DTM dà 1–2 m in meno)
+    ([(-296, -737.5, 302.7), (-286, -747, 303.4), (-279, -752.5, 304.1), (-268.5, -760.7, 305.0)], 9, 14),
+]
 FASCIA_PASSO, FASCIA_Q = 7.5, 0.2     # m: passo e precisione (a 7,5 m l'errore sul DTM è 0,22 m, a 15 m 0,51)
 FASCIA_LARGA = (100, 145)             # m dal torrente o dal fondo della valletta: piena fino a, zero oltre
 VALLETTA = (-790, 1700)               # un punto del rio della valletta nord (linea CTR «fiume non rappresentabile in scala»)
 CANALE_PESCARA = [(-1443, 2020), (-1325, 1750)]   # capi del tratto a monte, che OSM non ha: da qui si cercano le sponde CTR
 ALVEO_FINE = (-500, 800)              # l'asse CTR arriva qui; da qui a valle il torrente del centro storico resta quello di prima
+ALVEO_SUD = -205                      # m di nord: da qui in giù, fino al bordo della zolla, di nuovo le sponde della CTR (comincia dove il fondo è ancora quello piano disegnato a mano: CONFIG.terrain.sud)
 
 
 def asse_ctr(river):
     """
     Asse e mezza larghezza del torrente dalle due sponde della CTR (linee «fiume», 1:5.000), dalla testa della zolla nord-ovest
-    all'ansa sotto lo stadio: di traverso all'asse OSM si cercano le due sponde, si prende il mezzo, e si ripete sull'asse
-    trovato. A valle resta l'asse di prima, punto per punto. Restituisce (linea, mezze larghezze; 0 = tratto di prima).
+    all'ansa sotto lo stadio e, a sud, da San Michele al bordo della zolla: di traverso all'asse OSM si cercano le due sponde, si
+    prende il mezzo, e si ripete sull'asse trovato. Nel centro storico resta l'asse di prima, punto per punto. Restituisce
+    (linea, mezze larghezze; 0 = tratto di prima, (primo, ultimo + 1) dei vertici di prima che restano).
     """
-    linee = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume') if l.intersects(box(*[FASCIA[k] for k in (0, 2, 1, 3)]))]
+    linee = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume') if any(l.intersects(box(*[F[k] for k in (0, 2, 1, 3)])) for F in (FASCIA, FASCIA_SUD))]
     tree = shapely.STRtree(linee)
     vecchi = list(river.coords)
     giu = next(i for i, p in enumerate(vecchi) if p[0] > ALVEO_FINE[0] and p[1] < ALVEO_FINE[1])      # primo punto che resta
@@ -2150,41 +2156,53 @@ def asse_ctr(river):
                 u, v = min(coppie, key=lambda c: abs(c[0] + c[1]))
                 out.append((p.x + nx * (u + v) / 2, p.y + ny * (u + v) / 2, (v - u) / 2))
         return out
-    asse = LineString(CANALE_PESCARA + vecchi[su:giu + 1])
-    for reach in (16, 8, 8):
-        P = sponde(asse, reach)
-        asse = LineString([p[:2] for p in P]).simplify(0.5)
-    P = np.array([p for p in P if p[0] < ALVEO_FINE[0] or p[1] > ALVEO_FINE[1]])
-    asse = LineString(P[:, :2]).simplify(0.4)
-    largo = [float(np.median(P[np.argsort(np.hypot(P[:, 0] - x, P[:, 1] - y))[:3], 2])) for x, y in asse.coords]
-    print(f'  torrente dalle sponde CTR: {asse.length:.0f} m, {len(asse.coords)} punti, largo da {2 * min(largo):.1f} a {2 * max(largo):.1f} m')
-    return LineString(list(asse.coords) + vecchi[giu:]), largo + [0.0] * (len(vecchi) - giu)
+
+    def tratto(asse, tieni, dove):
+        for reach in (16, 8, 8):
+            P = sponde(asse, reach)
+            asse = LineString([p[:2] for p in P]).simplify(0.5)
+        P = np.array([p for p in P if tieni(p)])
+        asse = LineString(P[:, :2]).simplify(0.4)
+        largo = [float(np.median(P[np.argsort(np.hypot(P[:, 0] - x, P[:, 1] - y))[:3], 2])) for x, y in asse.coords]
+        print(f'  torrente dalle sponde CTR, {dove}: {asse.length:.0f} m, {len(asse.coords)} punti, largo da {2 * min(largo):.1f} a {2 * max(largo):.1f} m')
+        return list(asse.coords), largo
+    nord, ln = tratto(LineString(CANALE_PESCARA + vecchi[su:giu + 1]), lambda p: p[0] < ALVEO_FINE[0] or p[1] > ALVEO_FINE[1], 'a nord-ovest')
+    sud = next(i for i, p in enumerate(vecchi) if p[1] < ALVEO_SUD)                                  # primo punto da rifare a sud
+    (xa, ya), (xb, yb) = vecchi[-2:]                                                                 # oltre il bordo, per le sponde degli ultimi metri
+    valle, ls = tratto(LineString(vecchi[sud - 1:] + [(xb + (xb - xa) * 0.5, yb + (yb - ya) * 0.5)]), lambda p: yb < p[1] < ALVEO_SUD, 'a sud')
+    (xa, ya), (xc, yc) = valle[-2:]
+    valle.append((xc + (xc - xa) * (yb - yc) / (yc - ya), yb))                                       # fin sul bordo della zolla
+    return LineString(nord + vecchi[giu:sud] + valle), ln + [0.0] * (sud - giu) + ls + ls[-1:], (giu, sud)
 
 
 def letto_ctr(river, largo, prima, dtm_at):
     """
-    Quota dell'acqua nei vertici del torrente: nel tratto della CTR il minimo del DTM grezzo fra le sponde (e 4 m attorno),
-    smussato e reso sempre in discesa senza abbassarlo (media fra il minimo da monte e il massimo da valle); a valle `prima`.
+    Quota dell'acqua nei vertici del torrente: nei due tratti della CTR il minimo del DTM grezzo fra le sponde (e 4 m attorno),
+    smussato e reso sempre in discesa senza abbassarlo (media fra il minimo da monte e il massimo da valle); in mezzo `prima`.
     """
-    n = sum(w > 0 for w in largo)
-    P = np.array(river.coords)[:n]
-    asse = LineString(P)
-    S = np.arange(0, asse.length + 4, 5.0)
-    z = []
-    for s in S:
-        p, a, b = asse.interpolate(s), asse.interpolate(max(0, s - 5)), asse.interpolate(min(asse.length, s + 5))
-        l = math.hypot(b.x - a.x, b.y - a.y) or 1
-        o = np.arange(-6, 6.1, 2)
-        z.append(float(np.min(dtm_at(p.x - (b.y - a.y) / l * o, p.y + (b.x - a.x) / l * o))))
-    k = np.exp(-((S[:, None] - S[None]) / 15) ** 2)
-    z = k @ np.array(z) / k.sum(1)
-    z = np.maximum(z, prima[0])
-    z = (np.minimum.accumulate(z) + np.maximum.accumulate(z[::-1])[::-1]) / 2
-    print(f'  acqua del torrente: da {z[0]:.1f} a {z[-1]:.1f} m s.l.m., poi {prima[0]:.1f}')
-    return np.concatenate([np.interp([asse.project(Point(p)) for p in P], S, z), prima])
+    n, m = next(i for i, w in enumerate(largo) if not w), len(prima)
+
+    def letto(P, taglia):
+        asse = LineString(P)
+        S = np.arange(0, asse.length + 4, 5.0)
+        z = []
+        for s in S:
+            p, a, b = asse.interpolate(s), asse.interpolate(max(0, s - 5)), asse.interpolate(min(asse.length, s + 5))
+            l = math.hypot(b.x - a.x, b.y - a.y) or 1
+            o = np.arange(-6, 6.1, 2)
+            z.append(float(np.min(dtm_at(p.x - (b.y - a.y) / l * o, p.y + (b.x - a.x) / l * o))))
+        k = np.exp(-((S[:, None] - S[None]) / 15) ** 2)
+        z = taglia(k @ np.array(z) / k.sum(1))
+        z = (np.minimum.accumulate(z) + np.maximum.accumulate(z[::-1])[::-1]) / 2
+        return np.interp([asse.project(Point(p)) for p in P], S, z)
+    P = np.array(river.coords)
+    nord = letto(P[:n], lambda z: np.maximum(z, prima[0]))
+    sud = letto(P[n + m:], lambda z: np.minimum(z, prima[-1]))
+    print(f'  acqua del torrente: da {nord[0]:.1f} a {nord[-1]:.1f} m s.l.m., poi {prima[0]:.1f}…{prima[-1]:.1f}, a sud da {sud[0]:.1f} a {sud[-1]:.1f}')
+    return np.concatenate([nord, prima, sud])
 
 
-def quote_fascia(dtm_at, fini, river, edges):
+def quote_fascia(dtm_at, fini, river):
     """
     Scarti (m) del DTM grezzo dalle griglie fini nelle due fasce del canyon (a nord-ovest, con la valletta nord, e a sud), a
     FASCIA_PASSO m; sfumano a zero ai margini, e a sud anche verso la zolla compressa del bosco.
@@ -2199,13 +2217,12 @@ def quote_fascia(dtm_at, fini, river, edges):
         t = np.clip((d - FASCIA_LARGA[0]) / (FASCIA_LARGA[1] - FASCIA_LARGA[0]), 0, 1)
         w = (1 - t * t * (3 - 2 * t)) * peso_boschi(EE, NN)
         z = dtm_at(EE, NN)
-        via, profilo = RIPIANO_VIA
-        asse = [LineString(e['poly']) for e in edges if e['name'] == via]
-        if riquadro is FASCIA_SUD and asse:
+        for profilo, piano, fine_m in RIPIANI if riquadro is FASCIA_SUD else ():
             q = np.array(profilo)
-            a = np.clip((RIPIANO_LARGO[1] - shapely.distance(shapely.union_all(asse), shapely.points(EE, NN))) / (RIPIANO_LARGO[1] - RIPIANO_LARGO[0]), 0, 1)
-            a = np.where((NN >= q[0, 0]) & (NN <= q[-1, 0]), a, 0)
-            z = z * (1 - a) + np.interp(NN, q[:, 0], q[:, 1]) * a
+            asse, P = LineString(q[:, :2]), shapely.points(EE, NN)
+            lungo = [asse.project(Point(p)) for p in q[:, :2]]
+            a = np.clip((fine_m - shapely.distance(asse, P)) / (fine_m - piano), 0, 1)
+            z = z * (1 - a) + np.interp(shapely.line_locate_point(asse, P), lungo, q[:, 2]) * a
             w = np.maximum(w, a)
         s = np.zeros_like(z)
         for j, i in zip(*np.nonzero(w)):
@@ -4514,7 +4531,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'arches': [[nid(a['name']), a['width'], flat(a['poly'].exterior.coords[:-1])] for a in arches],
         'river': flat(feats['river'].coords),
         'riverY': [round(float(y) - ALT0, 1) for y in extra['riverY']],
-        **({'riverW': [round(w, 1) for w in extra['riverW'] if w]} if extra.get('riverW') else {}),
+        **({'riverW': [round(w, 1) for w in extra['riverW']]} if extra.get('riverW') else {}),
         'cliffs': [flat(c.coords) for c in feats['cliffs']],
         'walls': [flat(w.coords) for w in feats['walls'] if w.geom_type == 'LineString'],
         'views': [[round(g.centroid.x, 1), round(g.centroid.y, 1), nid(n)] for g, n in feats['views']],
@@ -4689,11 +4706,9 @@ def main():
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
     riverY, largo, fascia = river_bed(feats['river'], letto, 30 if dtm_at else 60), None, None
     if dtm_at is not None:
-        vecchio = len(feats['river'].coords)
-        feats['river'], largo = asse_ctr(feats['river'])
-        resta = sum(w == 0 for w in largo)
-        riverY = letto_ctr(feats['river'], largo, riverY[vecchio - resta:], dtm_at)
-        fascia = quote_fascia(dtm_at, fini, feats['river'], edges)
+        feats['river'], largo, (giu, sud) = asse_ctr(feats['river'])
+        riverY = letto_ctr(feats['river'], largo, riverY[giu:sud], dtm_at)
+        fascia = quote_fascia(dtm_at, fini, feats['river'])
     rails = build_rails(data)
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,

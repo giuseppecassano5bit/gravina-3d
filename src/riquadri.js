@@ -1086,8 +1086,8 @@ const Tiles = {
    * terreno; tra un campione e l'altro della via, La/Lb a sinistra e Ra/Rb a destra.
    */
   _ponteVia(tb, edge, a, b, La, Ra, Lb, Rb) {
-    const { c, r } = edge.ponte, S = edge.samples, dist = (i) => Math.hypot(S[i * 3] - c[0], -S[i * 3 + 2] - c[1]);
-    if (Math.min(dist(a), dist(b)) > r + 3) return;
+    const { c, r, spalle = 4, muretti = 3 } = edge.ponte, S = edge.samples, dist = (i) => Math.hypot(S[i * 3] - c[0], -S[i * 3 + 2] - c[1]);
+    if (Math.min(dist(a), dist(b)) > r + muretti) return;
     const pal = this._pvpal ??= { muro: new THREE.Color('#cfc3a6'), sotto: new THREE.Color('#a89c82') }, w = 0.35, alto = 0.85, giu = 0.75;
     const dx = Lb[0] - La[0], dz = Lb[2] - La[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
     const verso = (La[0] - Ra[0]) * nx + (La[2] - Ra[2]) * nz > 0 ? 1 : -1;      // da destra a sinistra
@@ -1101,8 +1101,8 @@ const Tiles = {
     }
     for (const [i, j, L, R] of [[a, b, La, Ra], [b, a, Lb, Rb]]) {               // spalle, dove la luce comincia, e testate dei muretti
       const fuori = dist(i) > dist(j) ? 1 : -1, o = [S[i * 3] - S[j * 3], 0, S[i * 3 + 2] - S[j * 3 + 2]];
-      if (fuori > 0 && dist(i) >= r && dist(j) < r) tb.quad(p(L, 1, w, -giu), p(R, -1, w, -giu), p(R, -1, w, -4), p(L, 1, w, -4), pal.muro, null, o.map((v) => -v));
-      if (fuori > 0 && dist(i) > r + 3) for (const [A, s] of [[L, 1], [R, -1]]) tb.quad(p(A, s, 0, -0.5), p(A, s, w, -0.5), p(A, s, w, alto), p(A, s, 0, alto), pal.muro, null, o);
+      if (fuori > 0 && dist(i) >= r && dist(j) < r) tb.quad(p(L, 1, w, -giu), p(R, -1, w, -giu), p(R, -1, w, -spalle), p(L, 1, w, -spalle), pal.muro, null, o.map((v) => -v));
+      if (fuori > 0 && dist(i) > r + muretti) for (const [A, s] of [[L, 1], [R, -1]]) tb.quad(p(A, s, 0, -0.5), p(A, s, w, -0.5), p(A, s, w, alto), p(A, s, 0, alto), pal.muro, null, o);
     }
   },
 

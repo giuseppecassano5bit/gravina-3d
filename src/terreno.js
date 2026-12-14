@@ -121,7 +121,10 @@ function terrace(t, steps) {
  * sempre la sponda della città (est) e "sinistra" quella di Botromagno.
  */
 const Ravine = (() => {
-  let river = null, eastRim = null, westRim = null, bedY = null, cum = null, larghi = null, sCtr = Infinity;
+  let river = null, eastRim = null, westRim = null, bedY = null, cum = null, larghi = null, tratti = [];
+  /** Metri dal bordo sud della zolla al primo punto del centro storico (est −135,6, nord −167,1) sull'asse di prima: le posizioni
+   *  lungo il torrente (GOLA) contano da lì, così non si spostano se cambia il tratto a sud. */
+  const S_CENTRO = 1096.66;
   /** Griglia (celle da 50 m) dei tratti di torrente vicini: il letto si cerca solo lì. */
   const near = new Map(), CELL = 50, REACH = 60;
   const key = (i, j) => i * 4099 + j;
@@ -134,8 +137,10 @@ const Ravine = (() => {
     larghi = Float32Array.from(ws);
     cum = new Float32Array(pts.length);                // metri lungo il torrente, da sud (blocco N5: la gola di Capotenda)
     for (let k = 1; k < pts.length; k++) cum[k] = cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
-    const k0 = ws.findIndex((w) => w > 0);
-    sCtr = k0 < 0 ? Infinity : cum[k0];
+    const centro = ws.findIndex((w) => !w), sposta = centro < 0 ? 0 : S_CENTRO - cum[centro];
+    for (let k = 0; k < pts.length; k++) cum[k] += sposta;
+    tratti = [];                                       // i tratti con le sponde della CTR (a sud di San Michele e a nord-ovest): primo e ultimo vertice
+    for (let k = 0; k < ws.length; k++) if (ws[k] > 0) { if (k && ws[k - 1] > 0) tratti[tratti.length - 1][1] = k; else tratti.push([k, k]); }
     eastRim = new Polyline2D(DATA.pairs(GEO.rims.east));
     westRim = new Polyline2D(DATA.pairs(GEO.rims.west));
     for (let k = 0; k + 1 < pts.length; k++) {
@@ -151,16 +156,13 @@ const Ravine = (() => {
   return {
     init,
     get river() { return river; },
-    /** Il tratto con le sponde della CTR (canyon a nord-ovest), da sud: punti, quota del letto, mezza larghezza e metri. */
-    get ctr() {
-      const k = larghi.findIndex((w) => w > 0);
-      return k < 0 ? [] : Array.from(larghi.subarray(k), (w, i) => ({ e: river.E[k + i], n: river.N[k + i], y: bedY[k + i], w, s: cum[k + i] }));
-    },
+    /** I tratti con le sponde della CTR (canyon a sud e a nord-ovest), da sud: punti, quota del letto, mezza larghezza e metri. */
+    get ctr() { return tratti.map(([a, b]) => Array.from(larghi.subarray(a, b + 1), (w, i) => ({ e: river.E[a + i], n: river.N[a + i], y: bedY[a + i], w, s: cum[a + i] }))); },
     /**
      * Letto reale del torrente vicino a (e, n), entro ~60 m: distanza, quota del letto
      * (dal DSM, sempre in discesa verso sud), sponda e metri lungo il torrente da sud (`s`);
-     * `w`: mezza larghezza fra le sponde CTR (0 a valle); `ctr` (0–1): quanto il punto sta nel tratto della CTR, dove la
-     * forma del canyon è quella del DTM e il letto non si incide a mano.
+     * `w`: mezza larghezza fra le sponde CTR (0 nel centro storico); `ctr` (0–1): quanto il punto sta in un tratto della CTR, dove
+     * la forma del canyon è quella del DTM e il letto non si incide a mano.
      * Oggetto riutilizzato; d = ∞ se lontano.
      */
     bed(e, n) {
@@ -174,7 +176,11 @@ const Ravine = (() => {
         const d = Math.hypot(E[k] + dx * t - e, N[k] + dn * t - n);
         if (d < bed.d) { bed.d = d; bed.y = lerp(bedY[k], bedY[k + 1], t); bed.side = dx * (n - N[k]) - dn * (e - E[k]) < 0 ? 1 : -1; bed.s = lerp(cum[k], cum[k + 1], t); bed.w = lerp(larghi[k], larghi[k + 1], t); }
       }
-      bed.ctr = smoothstep(sCtr, sCtr + 40, bed.s);
+      bed.ctr = 0;
+      for (const [a, b] of tratti) {                   // pieno dentro il tratto, sfuma in 40 m dove ricomincia il centro storico
+        const s0 = cum[a], s1 = cum[b];
+        if (bed.s >= s0 && bed.s <= s1) bed.ctr = Math.min(a ? smoothstep(s0, s0 + 40, bed.s) : 1, b < larghi.length - 1 ? 1 - smoothstep(s1 - 40, s1, bed.s) : 1);
+      }
       return bed;
     },
     /** Distanza dal ciglio più vicino (lato città o lato Botromagno). */
@@ -982,7 +988,7 @@ const Terrain = {
     return { y: lerp(r.y, p.y, w), zone: w > 0.5 ? p.zone : r.zone, rough: lerp(r.rough, p.rough, w), side: p.side };
   },
 
-  /** Quote reali; a valle del canyon (b.ctr < 1) col letto del torrente inciso nella valle, più a monte l'alveo lo ritaglia Alveo. */
+  /** Quote reali; nel centro storico (b.ctr < 1) col letto del torrente inciso nella valle, nei due tratti della CTR l'alveo lo ritaglia Alveo. */
   sampleReal(e, n) {
     let y = Relief.at(e, n);
     const b = Ravine.bed(e, n);

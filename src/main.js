@@ -110,7 +110,7 @@ async function main() {
   Terrain.conformer = new RoadConformer(World.conformerFeatures(network));
   network.conformerClearance = (e, n) => Terrain.conformer.clearance(e, n);
   MeshFit.fit(network);                  // blocco M1: la maglia larga non copre le vie né le lascia sospese
-  Alveo.init((e, n) => MeshFit.quota(e, n));   // canyon a nord-ovest: il torrente fra le sponde, ritagliato nella maglia definitiva
+  Alveo.init((e, n) => MeshFit.quota(e, n), (e, n) => Terrain.sample(e, n).y + 0.35);   // il torrente fra le sponde CTR, ritagliato nella maglia definitiva
   MeshFit.pulisci();
   Tiles.placeBuildings();
 

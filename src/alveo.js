@@ -1,4 +1,4 @@
-// L'alveo del torrente La Gravina nel canyon a nord-ovest (14/12/2026): letto, sponde e acqua dalle due sponde della CTR.
+// L'alveo del torrente La Gravina nel canyon a nord-ovest e a sud di San Michele (14/12/2026): letto, sponde e acqua dalle due sponde della CTR.
 import * as THREE from 'three';
 import { Plane, clamp, hash2, lerp } from './util.js';
 import { PALETTE } from './config.js';
@@ -15,7 +15,7 @@ const Alveo = {
   PASSO: 5,                 // m fra le sezioni lungo il torrente
   ACQUA: 2.4,               // m: mezza larghezza massima dell'acqua; dove le sponde sono più larghe (Canale La Pescara) la riva digrada
   SALTO: 0.25,              // m: l'acqua resta almeno così sotto il bordo del terreno
-  sezioni: [], quadri: [],
+  tratti: [], quadri: [],     // le sezioni di ogni tratto (Ravine.ctr: a sud di San Michele e a nord-ovest), da sud a nord
 
   /** Mezza larghezza del taglio a `s` metri da sud: le sponde CTR, di più nei laghetti e al guado. */
   mezza(w, s) {
@@ -23,11 +23,25 @@ const Alveo = {
     return Math.max(1, w, Gola.pool(s) - 0.4, g < 1 ? GOLA.guadoR * Math.sqrt(1 - g * g) : 0);
   },
 
-  /** Le sezioni, a maglia del terreno definitiva (dopo MeshFit.fit): `quota(e, n)` è la quota della maglia vicina nel punto. */
-  init(quota) {
-    const C = Ravine.ctr;
-    if (C.length < 2) return;
+  /**
+   * Le sezioni, a maglia del terreno definitiva (dopo MeshFit.fit): `quota(e, n)` è la quota della maglia vicina nel punto,
+   * `sopra(e, n)` quella dell'acqua del centro storico (World.buildRiver), sotto cui resta il tratto a sud.
+   */
+  init(quota, sopra) {
     this.sGuado = Ravine.bed(...GOLA.guado).s;
+    const C = Ravine.ctr, ultimo = Ravine.river.E.length - 1;
+    this.tratti = C.filter((c) => c.length > 1).map((c) => {
+      const b = c[c.length - 1], valle = b.e !== Ravine.river.E[ultimo] || b.n !== Ravine.river.N[ultimo];     // più a monte c'è il centro storico
+      return this._sezioni(c, quota, valle ? sopra(b.e, b.n) : Infinity);
+    });
+    this.quadri = this.tratti.flatMap((P) => P.slice(0, -1).map((a, i) => {
+      const b = P[i + 1], q = [a.D, b.D, b.S, a.S];
+      return { i, a, b, q: Plane.signedArea(q) < 0 ? q.reverse() : q, bb: Plane.bbox(q) };
+    }));
+  },
+
+  /** Le sezioni di un tratto; l'acqua comincia a monte non più in alto di `tetto`. */
+  _sezioni(C, quota, tetto) {
     const s0 = C[0].s, s1 = C[C.length - 1].s, m = Math.round((s1 - s0) / this.PASSO), P = [];
     for (let i = 0, k = 0; i <= m; i++) {
       const s = lerp(s0, s1, i / m);
@@ -42,12 +56,9 @@ const Alveo = {
     });
     // l'acqua sta sotto il bordo più basso del terreno, e non risale mai verso valle (le sezioni vanno da sud a nord)
     P.forEach((p) => { p.y = Math.min(p.y, quota(...p.S) - this.SALTO, quota(...p.D) - this.SALTO); });
+    P[m].y = Math.min(P[m].y, tetto);
     for (let i = m - 1; i >= 0; i--) P[i].y = Math.min(P[i].y, P[i + 1].y);
-    this.sezioni = P;
-    this.quadri = P.slice(0, -1).map((a, i) => {
-      const b = P[i + 1], q = [a.D, b.D, b.S, a.S];
-      return { i, a, b, q: Plane.signedArea(q) < 0 ? q.reverse() : q, bb: Plane.bbox(q) };
-    });
+    return P;
   },
 
   /** Quadrilateri da togliere dal terreno del riquadro t (stesso formato di Sottopassi.cutsFor). */
@@ -112,15 +123,17 @@ const Alveo = {
 
   /** L'acqua da lontano: tratti da 5 m, appoggiati alla maglia lontana (`sopra(x, z, y)`: la quota più alta fra y e la maglia). */
   buildLontano(t, tb, Tiles, sopra) {
-    const { acqua } = this.pal(), P = this.sezioni, k = 1;
-    for (let i = 0; i + 1 < P.length; i += k) {
-      const a = P[i], b = P[Math.min(i + k, P.length - 1)];
-      if (Tiles.at((a.e + b.e) / 2, (a.n + b.n) / 2) !== t) continue;
-      const V = (p, o) => {                              // da lontano almeno 2 m per parte
-        const f = clamp(p.w, 2, this.ACQUA + 1) / p.w, x = lerp(p.e, o[0], f), z = -lerp(p.n, o[1], f);
-        return [x, Math.max(sopra(x, z, p.y), sopra(p.e, -p.n, p.y)) + 0.3, z];
-      };
-      tb.quad(V(a, a.D), V(b, b.D), V(b, b.S), V(a, a.S), acqua, null, [0, 1, 0]);
+    const { acqua } = this.pal();
+    for (const P of this.tratti) {
+      for (let i = 0; i + 1 < P.length; i++) {
+        const a = P[i], b = P[i + 1];
+        if (Tiles.at((a.e + b.e) / 2, (a.n + b.n) / 2) !== t) continue;
+        const V = (p, o) => {                            // da lontano almeno 2 m per parte
+          const f = clamp(p.w, 2, this.ACQUA + 1) / p.w, x = lerp(p.e, o[0], f), z = -lerp(p.n, o[1], f);
+          return [x, Math.max(sopra(x, z, p.y), sopra(p.e, -p.n, p.y)) + 0.3, z];
+        };
+        tb.quad(V(a, a.D), V(b, b.D), V(b, b.S), V(a, a.S), acqua, null, [0, 1, 0]);
+      }
     }
   },
 };
