@@ -2131,18 +2131,18 @@ FASCIA_PASSO, FASCIA_Q = 7.5, 0.2     # m: passo e precisione (a 7,5 m l'errore 
 FASCIA_LARGA = (100, 145)             # m dal torrente o dal fondo della valletta: piena fino a, zero oltre
 VALLETTA = (-790, 1700)               # un punto del rio della valletta nord (linea CTR «fiume non rappresentabile in scala»)
 CANALE_PESCARA = [(-1443, 2020), (-1325, 1750)]   # capi del tratto a monte, che OSM non ha: da qui si cercano le sponde CTR
-ALVEO_FINE = (-500, 800)              # l'asse CTR arriva qui; da qui a valle il torrente del centro storico resta quello di prima
+ALVEO_FINE = (-500, 335)              # l'asse CTR arriva poco a monte del Ponte Acquedotto; da qui a valle il torrente del centro storico resta quello di prima
 ALVEO_SUD = -205                      # m di nord: da qui in giù, fino al bordo della zolla, di nuovo le sponde della CTR (comincia dove il fondo è ancora quello piano disegnato a mano: CONFIG.terrain.sud)
 
 
 def asse_ctr(river):
     """
     Asse e mezza larghezza del torrente dalle due sponde della CTR (linee «fiume», 1:5.000), dalla testa della zolla nord-ovest
-    all'ansa sotto lo stadio e, a sud, da San Michele al bordo della zolla: di traverso all'asse OSM si cercano le due sponde, si
+    al Ponte Acquedotto (dal 14/12/2026; prima si fermava sotto lo stadio) e, a sud, da San Michele al bordo della zolla: di traverso all'asse OSM si cercano le due sponde, si
     prende il mezzo, e si ripete sull'asse trovato. Nel centro storico resta l'asse di prima, punto per punto. Restituisce
     (linea, mezze larghezze; 0 = tratto di prima, (primo, ultimo + 1) dei vertici di prima che restano).
     """
-    linee = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume') if any(l.intersects(box(*[F[k] for k in (0, 2, 1, 3)])) for F in (FASCIA, FASCIA_SUD))]
+    linee = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume') if any(l.intersects(box(*[F[k] for k in (0, 2, 1, 3)])) for F in (FASCIA, FASCIA_SUD, *FASCE_PONTE))]
     tree = shapely.STRtree(linee)
     vecchi = list(river.coords)
     giu = next(i for i, p in enumerate(vecchi) if p[0] > ALVEO_FINE[0] and p[1] < ALVEO_FINE[1])      # primo punto che resta
@@ -2679,12 +2679,14 @@ def gerbido(grid, E, N):
             for q in [Polygon(r).buffer(0)] for p in getattr(q, 'geoms', [q]) if p.geom_type == 'Polygon']
     coltivi = [p for descr in CTR_SUOLO for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3
                for q in [Polygon(r).buffer(0)] for p in getattr(q, 'geoms', [q]) if p.geom_type == 'Polygon']
-    zona = raster([box(CANYON_NORD[0], CANYON_NORD[2], CANYON_NORD[1], CANYON_NORD[3])], E, N) & (grid == COVER['campagna'])
+    gola = Polygon(EAST_RIM_NORD + WEST_RIM_NORD[::-1])          # dal ponte allo stadio: fra i due cigli
+    zona = raster([box(CANYON_NORD[0], CANYON_NORD[2], CANYON_NORD[1], CANYON_NORD[3]), gola], E, N) & (grid == COVER['campagna'])
     linee = opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume')
-    acqua = shapely.union_all([l for l in linee if l.intersects(box(-1330, 780, -240, 1735))])
+    acqua = shapely.union_all([l for l in linee if l.intersects(box(-1330, 780, -240, 1735)) or l.intersects(gola)])
     EE, NN = np.meshgrid(E, N)
     P = shapely.points(EE, NN)
     g = zona & ~raster(nota, E, N) & (shapely.distance(acqua, P) < 260)
+    g |= zona & raster([gola], E, N) & ~raster(coltivi, E, N)      # fra i cigli gli incolti della CTR sono erba e macchia sul calcare, non campi (foto del committente)
     grid[g] = COVER['gerbido']
     rocce = shapely.union_all(opere.linee_ctr(fogli_puglia.zip_ctr(), 'linea roccia'))
     r = zona & ~raster(coltivi, E, N) & (shapely.distance(rocce, P) < ROCCIA_CTR)

@@ -637,26 +637,35 @@ const World = {
     let parte = !sud;
     const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river), half = 2.4;
     const ys = Array.from(E, (e, i) => Terrain.sample(e, N[i]).y + 0.35);
+    /** Verso «a sinistra» nel vertice i: la media dei due tratti, così nelle curve il nastro non si apre. */
+    const traverso = (i) => {
+      let x = 0, y = 0;
+      for (const k of [i - 1, i]) if (k >= 0 && k < E.length - 1) { const a = E[k + 1] - E[k], b = N[k + 1] - N[k], l = Math.hypot(a, b) || 1; x -= b / l; y += a / l; }
+      const l = Math.hypot(x, y) || 1;
+      return [x / l, y / l];
+    };
     for (let i = 0; i < E.length - 1; i++) {
       if (capo(monte, i)) break;
       if (!(parte ||= capo(sud, i))) continue;
       if (!this.inZolle(E[i], N[i]) && !this.inZolle(E[i + 1], N[i + 1])) continue;   // fuori dalle zolle niente torrente
-      const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1, ux = -tn / l, un = tx / l;
-      // il primo e l'ultimo tratto si attaccano all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno. A sud
-      // l'acqua passa dal nastro sul fondo all'alveo scavato con una soglia: un salto di mezzo metro, come il gradino del terreno
+      const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1, U = traverso(i), V = traverso(i + 1);
+      // il primo e l'ultimo tratto si attaccano all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno. Fra il
+      // nastro sul fondo e l'alveo scavato c'è una soglia: un salto di mezzo metro, come il gradino del terreno
       const su = capo(monte, i + 1) ? monte : null, giu = capo(sud, i) ? sud : null, raccordo = su || giu, k = raccordo ? Math.ceil(l / 5) : 1;
       const P = (q) => {
         const t = q / k, e = lerp(E[i], E[i + 1], t), n = lerp(N[i], N[i + 1], t);
         const a = su && q === k ? su : giu && q === 0 ? giu : null;
-        return [e, n, a && a === su ? a.y : raccordo ? Terrain.sample(e, n).y + 0.35 : ys[i + t], a ? a.w : half];
+        const h = a ? a.w : half, x = lerp(U[0], V[0], t) * h, z = lerp(U[1], V[1], t) * h;
+        return { e, n, x, z, y: raccordo ? Terrain.sample(e, n).y + 0.35 : ys[i + t] };
       };
-      if (giu) {
-        const [e0, n0, y0, h0] = P(0);
-        tb.quad([e0 + ux * h0, giu.y, -(n0 + un * h0)], [e0 - ux * h0, giu.y, -(n0 - un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e0 + ux * h0, y0, -(n0 + un * h0)], color, null, [-tx, 0, tn]);
+      for (const [a, q, v] of [[giu, 0, -1], [su, k, 1]]) {
+        if (!a) continue;
+        const { e, n, x, z, y } = P(q);
+        tb.quad([e + x, a.y, -(n + z)], [e - x, a.y, -(n - z)], [e - x, y, -(n - z)], [e + x, y, -(n + z)], color, null, [tx * v, 0, -tn * v]);
       }
       for (let q = 0; q < k; q++) {
-        const [e0, n0, y0, h0] = P(q), [e1, n1, y1, h1] = P(q + 1);
-        tb.quad([e0 + ux * h0, y0, -(n0 + un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e1 - ux * h1, y1, -(n1 - un * h1)], [e1 + ux * h1, y1, -(n1 + un * h1)], color);
+        const A = P(q), B = P(q + 1);
+        tb.quad([A.e + A.x, A.y, -(A.n + A.z)], [A.e - A.x, A.y, -(A.n - A.z)], [B.e - B.x, B.y, -(B.n - B.z)], [B.e + B.x, B.y, -(B.n + B.z)], color);
       }
     }
     const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide }));

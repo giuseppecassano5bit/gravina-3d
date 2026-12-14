@@ -254,11 +254,14 @@ const Gola = {
     }
     return best;
   },
+  /** I metri di GOLA sono contati da sud sull'asse di prima del 14/12/2026 (il guado a 3447,3): con l'asse della CTR fino al ponte il torrente è più lungo. */
+  get scarto() { return (this._scarto ??= Ravine.bed(...GOLA.guado).s - 3447.31); },
   /** Quanto è dentro la gola il punto del torrente a `s` metri da sud: 0 fuori, 1 nel tratto pieno. */
-  weight(s) { const [a, b, c, d] = GOLA.s; return smoothstep(a, b, s) * (1 - smoothstep(c, d, s)); },
+  weight(s) { s -= this.scarto; const [a, b, c, d] = GOLA.s; return smoothstep(a, b, s) * (1 - smoothstep(c, d, s)); },
   /** Mezza larghezza del laghetto (0 se non c'è) nel punto del torrente a `s` metri da sud. */
   pool(s) {
     let w = 0;
+    s -= this.scarto;
     for (const [s0, hl, hw] of GOLA.laghi) if (Math.abs(s - s0) < hl) w = Math.max(w, hw * Math.sqrt(1 - ((s - s0) / hl) ** 2));
     return w;
   },

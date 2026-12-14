@@ -1765,7 +1765,7 @@ const Tiles = {
       World.rockColor(c, ce, cn);                        // calcare chiaro, con la macchia a chiazze sulle facce meno ripide (Earth)
       if (slope > 0.7 && fbm(ce * 0.06, cn * 0.06, 2) > 0.12) c.lerp(pal.scrubDark, 0.5);
       roccia = true;
-    } else if (slope < (colto ? 0.6 : ctr ? this._ripido(ce, cn) : 0.8)) {
+    } else if (slope < (colto ? 0.6 : ctr || cn > 285 ? this._ripido(ce, cn) : 0.8)) {
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);        // strati di tufo, come nel canyon
       if (Relief.coverAt(ce, cn) === COVER.CAVA) { Cave.colore(c, ce, cn).multiplyScalar(0.95); roccia = true; }      // le scarpate fra una cava e l'altra
       else c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
