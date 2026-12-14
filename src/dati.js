@@ -40,6 +40,7 @@ import { Plane } from './util.js';
  *   dati/quote.json        GEO.dem, GEO.fini         tools/genera_dati.py (griglie delle quote: larga e fini per zolla, branch quote-dtm)
  *   dati/opere.json        GEO.rails, GEO.testate    tools/genera_dati.py con tools/opere.py (binari, ponti e rilevati, branch quote-dtm)
  *   dati/ctr.json          CTR_ALTEZZE, CTR_UNITA    tools/ctr_puglia.py (Regione Puglia, CTR 1:5000)
+ *   dati/case-foto.json    FOTO_CASE                 tools/foto_case.py (Foto 4 del committente: case del ponte e del Belvedere)
  *   dati/earth-tetti.json  EARTH_TETTI               tools/earth_tetti.py (viste zenitali di Google Earth 3D)
  *   dati/ctr-zone.json     CTR_ZONE                  a mano (zone della staffetta Earth), letto anche da ctr_puglia.py
  *   dati/edifici.json      EDIFICI                   a mano (edifici misurati uno per uno: gronda, tetto, quota)
@@ -47,9 +48,9 @@ import { Plane } from './util.js';
  * Prima di Dati.carica() le costanti sono vuote: nessun codice le legge mentre il modulo si valuta.
  */
 const GEO = {};
-const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
+const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [], FOTO_CASE = { zona: [0, 0, 0, 0], case: [], fronti: [], quote: [], aggiunte: [] };
 const Dati = {
-  file: { geo: 'dati/geo.json?v=d4820f6373', opere: 'dati/opere.json?v=0405601f6c', quote: 'dati/quote.json?v=31324b1f7b', ctr: 'dati/ctr.json?v=97ae6bb85c', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=60e7621826', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  file: { geo: 'dati/geo.json?v=d4820f6373', opere: 'dati/opere.json?v=0405601f6c', quote: 'dati/quote.json?v=31324b1f7b', ctr: 'dati/ctr.json?v=97ae6bb85c', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=60e7621826', edifici: 'dati/edifici.json?v=f8853c4a8c', foto: 'dati/case-foto.json?v=a22fab0bac', prospetti: 'dati/prospetti.json?v=30da18f240' },
   /** Dati divisi per zolla, caricati all'avvio (tools/zolle.py): l'elenco lo scrive tools/precarica.mjs da geo.json. */
   fileZolle: ['dati/zolle/citta.json?v=9f31f6f709', 'dati/zolle/pip.json?v=a9c841c3ff', 'dati/zolle/bosco.json?v=40fcd90d43', 'dati/zolle/vivaio.json?v=da6db339fb', 'dati/zolle/porta-est.json?v=8988872b00', 'dati/zolle/nord-ovest.json?v=b2128581cc'],
   _richiesta: null,
@@ -92,6 +93,7 @@ const Dati = {
     EARTH_TETTI.push(...d.tetti.tetti);
     CTR_ZONE.push(...d.zone.zone.map((z) => z.zona));
     EDIFICI.push(...d.edifici.edifici);
+    Object.assign(FOTO_CASE, d.foto);
     PROSPETTI.push(...d.prospetti.prospetti);
   },
 
@@ -575,4 +577,4 @@ const PRATO_STELLA = Plane.dbl([[-375, 520], [-361, 456], [-313, 336], [-277, 25
 let _setteCamere = null;
 const setteCamere = () => (_setteCamere ??= DATA.locate('Complesso rupestre delle Sette Camere') ?? [-190, -134]);
 
-export { CITY_LANDMARKS, CODEC, COVER, CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, Dati, EARTH_TETTI, EDIFICI, GEO, LANDMARKS, PRATO_STELLA, PROSPETTI, START, setteCamere };
+export { CITY_LANDMARKS, CODEC, COVER, CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, Dati, EARTH_TETTI, EDIFICI, FOTO_CASE, GEO, LANDMARKS, PRATO_STELLA, PROSPETTI, START, setteCamere };

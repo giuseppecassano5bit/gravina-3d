@@ -10,6 +10,7 @@ import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
 import { Parco } from './parco.js';
 import { Muri } from './muri.js';
+import { CanyonNord } from './canyon-nord.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { PONTI_VIE, Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
@@ -1296,6 +1297,7 @@ const Tiles = {
     Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
+    CanyonNord.build(t, tb, this);                     // muri lungo Via giudice Montea
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1317,6 +1319,7 @@ const Tiles = {
     Parco.build(t, tb, this, true);
     this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
+    CanyonNord.build(t, tb, this, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);
