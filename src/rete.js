@@ -740,9 +740,10 @@ const Sottopassi = {
 
   /**
    * Toglie dal triangolo (vertici [x, y, z] del mondo) le parti dentro le trincee: restituisce i
-   * poligoni convessi che restano, con la quota sul piano del triangolo (niente fessure coi vicini).
+   * poligoni convessi che restano, con la quota sul piano del triangolo (niente fessure coi vicini). I ritagli sotto
+   * `minimo` m² si buttano (per l'alveo quasi zero: da ogni ritaglio parte un pezzo di sponda).
    */
-  clip(A, B, C, cuts) {
+  clip(A, B, C, cuts, minimo = 0.01) {
     const bx0 = Math.min(A[0], B[0], C[0]), bx1 = Math.max(A[0], B[0], C[0]), bz0 = Math.min(-A[2], -B[2], -C[2]), bz1 = Math.max(-A[2], -B[2], -C[2]);
     let pieces = [[[A[0], -A[2]], [B[0], -B[2]], [C[0], -C[2]]]], hit = false;
     for (const { q, bb } of cuts) {
@@ -754,7 +755,7 @@ const Sottopassi = {
         for (let k = 0; k < 4 && rest.length >= 3; k++) {
           const a = q[k], b = q[(k + 1) % 4];
           const outside = this._half(rest, a, b, -1);
-          if (outside.length >= 3 && Math.abs(Plane.signedArea(outside)) > 0.01) next.push(outside);
+          if (outside.length >= 3 && Math.abs(Plane.signedArea(outside)) > minimo) next.push(outside);
           rest = this._half(rest, a, b, 1);
         }
       }

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { CONFIG } from './config.js';
 import { Emitter, Plane, clamp, damp, lerp, nextFrame, smoothstep } from './util.js';
 import { CITY_LANDMARKS, DATA, Dati, GEO, LANDMARKS, START } from './dati.js';
+import { Alveo } from './alveo.js';
 import { GOLA, Gola, Guida, Ravine, Relief, RoadConformer, ScalinataMarconi, SpondaOvest, Terrain, districtAt } from './terreno.js';
 import { Raddrizza, Sottopassi, TrackNetwork } from './rete.js';
 import { World } from './mondo.js';
@@ -107,6 +108,8 @@ async function main() {
   Terrain.conformer = new RoadConformer(World.conformerFeatures(network));
   network.conformerClearance = (e, n) => Terrain.conformer.clearance(e, n);
   MeshFit.fit(network);                  // blocco M1: la maglia larga non copre le vie né le lascia sospese
+  Alveo.init((e, n) => MeshFit.quota(e, n));   // canyon a nord-ovest: il torrente fra le sponde, ritagliato nella maglia definitiva
+  MeshFit.pulisci();
   Tiles.placeBuildings();
 
   // Aree reali (piazze pedonali, giardini) per colorare il suolo
@@ -1222,7 +1225,7 @@ async function main() {
     document.body.append(debugEl);
     window.gravina = {
       THREE, CONFIG, scene, camera, renderer, network, driver, walk, toggleWalk, rig, Terrain, Ravine, Relief, Guida, Tiles, Celle, TileBuilder, MeshFit, Botromagno, Stadio, Sottopassi, Buildings, Details, Scenery, DATA, GEO, Plane, problems, landmarks,
-      FACCIATE, SCUOLE, Landmark, Meninni, Corvi, Villette, Gola, GOLA, Capotenda, Scacchi, Sportland,
+      FACCIATE, SCUOLE, Landmark, Meninni, Corvi, Villette, Gola, GOLA, Alveo, Capotenda, Scacchi, Sportland,
       takePostcard, TOUR_STOPS,
       startTour: (idx = 0) => driver.startTour(TOUR_STOPS, idx),
       stopTour: () => driver.stopTour(),

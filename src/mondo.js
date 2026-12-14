@@ -4,7 +4,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, clamp, fbm, hash2, lerp, rng } from './util.js';
 import { COVER, DATA, GEO } from './dati.js';
-import { DirupoCattedrale, GOLA, Gola, PENDIO, Ravine, Relief, SpondaOvest, Terrain, ZONE } from './terreno.js';
+import { Alveo } from './alveo.js';
+import { DirupoCattedrale, Gola, PENDIO, Ravine, Relief, SpondaOvest, Terrain, ZONE } from './terreno.js';
 import { PONTI_VIE, Sottopassi } from './rete.js';
 import { Buildings } from './edifici.js';
 import { PAVING, SURF, Stadio, Tiles } from './riquadri.js';
@@ -613,31 +614,28 @@ const World = {
     return group;
   },
 
-  /** Letto del torrente: nastro sottile sul fondo della gravina, che scende verso sud con le quote reali. */
+  /**
+   * Il torrente del centro storico e della valle a sud: nastro sottile sul fondo della gravina, che scende con le quote reali.
+   * Nel canyon a nord-ovest (il tratto con le sponde della CTR) l'acqua sta nei riquadri: `Alveo`.
+   */
   buildRiver() {
-    const { E, N } = Ravine.river;
-    const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river);
-    const half = 2.4, [ga, gb, gc, gd] = GOLA.box;
+    const { E, N } = Ravine.river, monte = Alveo.sezioni[0];       // dove comincia Alveo, risalendo da sud
+    const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river), half = 2.4;
     const ys = Array.from(E, (e, i) => Terrain.sample(e, N[i]).y + 0.35);
     for (let i = 0; i < E.length - 1; i++) {
+      if (monte && Math.hypot(E[i] - monte.e, N[i] - monte.n) < 0.5) break;
       if (!this.inZolle(E[i], N[i]) && !this.inZolle(E[i + 1], N[i + 1])) continue;   // fuori dalle zolle niente torrente
-      const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1;
-      // Blocco N5: nella gola di Capotenda il nastro segue il letto ogni 3 m e si allarga nei laghetti
-      const gola = Math.max(E[i], E[i + 1]) > ga - 40 && Math.min(E[i], E[i + 1]) < gb + 40 && Math.max(N[i], N[i + 1]) > gc - 40 && Math.min(N[i], N[i + 1]) < gd + 40;
-      const k = gola ? Math.ceil(l / 3) : 1;
+      const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1, ux = -tn / l, un = tx / l;
+      // l'ultimo tratto sale fino all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno
+      const raccordo = monte && Math.hypot(E[i + 1] - monte.e, N[i + 1] - monte.n) < 0.5, k = raccordo ? Math.ceil(l / 5) : 1;
+      const P = (q) => {
+        const t = q / k, e = lerp(E[i], E[i + 1], t), n = lerp(N[i], N[i + 1], t);
+        return [e, n, !raccordo ? ys[i + t] : q === k ? monte.y : Terrain.sample(e, n).y + 0.35, raccordo && q === k ? monte.w : half];
+      };
       for (let q = 0; q < k; q++) {
-        const e0 = lerp(E[i], E[i + 1], q / k), n0 = lerp(N[i], N[i + 1], q / k), e1 = lerp(E[i], E[i + 1], (q + 1) / k), n1 = lerp(N[i], N[i + 1], (q + 1) / k);
-        const h0 = gola ? Math.max(half, Gola.pool(Ravine.bed(e0, n0).s) - 0.4) : half, h1 = gola ? Math.max(half, Gola.pool(Ravine.bed(e1, n1).s) - 0.4) : half;
-        const y0 = gola ? Terrain.sample(e0, n0).y + 0.35 : ys[i], y1 = gola ? Terrain.sample(e1, n1).y + 0.35 : ys[i + 1];
-        const ux = -tn / l, un = tx / l;
+        const [e0, n0, y0, h0] = P(q), [e1, n1, y1, h1] = P(q + 1);
         tb.quad([e0 + ux * h0, y0, -(n0 + un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e1 - ux * h1, y1, -(n1 - un * h1)], [e1 + ux * h1, y1, -(n1 + un * h1)], color);
       }
-    }
-    // Blocco N5: al guado di Capotenda l'acqua bassa si allarga attorno ai sassi
-    const [ge, gn] = GOLA.guado, gy = Terrain.sample(ge, gn).y + 0.3;
-    for (let k = 0; k < 12; k++) {
-      const a0 = (k / 12) * TAU, a1 = ((k + 1) / 12) * TAU, r = GOLA.guadoR;
-      tb.tri([ge, gy, -gn], [ge + Math.cos(a0) * r, gy, -(gn + Math.sin(a0) * r)], [ge + Math.cos(a1) * r, gy, -(gn + Math.sin(a1) * r)], color, null, [0, 1, 0]);
     }
     const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide }));
     mesh.receiveShadow = true;

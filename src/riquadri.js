@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
 import { COVER, DATA, Dati, GEO, setteCamere } from './dati.js';
+import { Alveo } from './alveo.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
@@ -1202,6 +1203,7 @@ const Tiles = {
     if (pre.vie) tb.append(pre.vie);
     Sottopassi.build(t, tb);                           // blocco M2: muri, marciapiedi e impalcati dei sottopassi (opere della via)
     Trincee.build(t, tb, this);
+    Alveo.build(t, tb, this);                          // canyon a nord-ovest: l'acqua del torrente fra le sponde
     ScalinataMarconi.buildDiscesa(t, tb);
     ScalinataMarconi.build(t, tb);                     // gradini e ringhiere del Passaggio pedonale di Via Marconi
     const s1 = tb.n;
@@ -1230,6 +1232,7 @@ const Tiles = {
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
+    Alveo.buildLontano(t, tb, this, (x, z, y) => this._sopra(t, tb, x, z, y));
     Sottopassi.build(t, tb);                           // anche da lontano: la trincea non resta un buco
     Trincee.build(t, tb, this);
     const s8 = tb.n;
@@ -1431,14 +1434,16 @@ const Tiles = {
     const col = new THREE.Color(), pal = this.pal ?? (this.pal = Object.fromEntries(Object.entries(PALETTE).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => new THREE.Color(x)) : new THREE.Color(v)])));
     const caveSpots = [], dwellSpots = [];
     // Blocco M2: nelle trincee dei sottopassi il terreno si ritaglia (restano i pezzi fuori, sullo stesso piano)
-    const cuts = [...Sottopassi.cutsFor(t), ...Trincee.cutsFor(t, this.railLines ?? [])];
+    // (e, solo da vicino, fra le sponde del torrente: Alveo)
+    const alveo = coarse ? [] : Alveo.cutsFor(t);
+    const cuts = [...Sottopassi.cutsFor(t), ...Trincee.cutsFor(t, this.railLines ?? []), ...alveo];
     // Blocco N1: Piazza Benedetto XIII (sagoma OSM in GEO.centro) lastricata a rombi dallo shader
     const piazza = this._piazza ??= GEO.centro?.piazza?.length ? DATA.pairs(GEO.centro.piazza) : [];
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
     let faceInfo = null;
     const campo = { campo: null, campi: false }, fi12 = new Array(12);
     const put = (A, B, D) => {
-      const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts) : null;
+      const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts, alveo.length ? 1e-5 : 0.01) : null;
       if (!pieces) {
         // estetica 2b: nei campi il peso è per vertice (sfuma ai margini senza salti fra le facce)
         if (faceInfo && faceInfo[0] === SURF.CAMPO) {
@@ -1447,7 +1452,11 @@ const Tiles = {
         } else tb.tri(A, B, D, col, faceInfo, [0, 1, 0]);
         return;
       }
-      for (const P of pieces) for (let k = 1; k + 1 < P.length; k++) tb.tri(P[0], P[k], P[k + 1], col, null, [0, 1, 0]);
+      const info = faceInfo && faceInfo[0] !== SURF.CAMPO ? faceInfo : null;
+      for (const P of pieces) {
+        for (let k = 1; k + 1 < P.length; k++) tb.tri(P[0], P[k], P[k + 1], col, info, [0, 1, 0]);
+        if (alveo.length) Alveo.sponde(tb, P, alveo);
+      }
     };
     const pushTri = (a, b, d) => {
       const A = [vE[a], vY[a], -vN[a]], B = [vE[b], vY[b], -vN[b]], D = [vE[d], vY[d], -vN[d]];
@@ -1636,6 +1645,25 @@ const Tiles = {
     return roccia;
   },
 
+  /** La quota più alta fra `y` e la maglia lontana del riquadro t in (x, z), cercata nelle celle attorno (t.farCells). */
+  _sopra(t, tb, x, z, y) {
+    const P = (t.farTb ?? tb).pos, F = t.farCells;      // blocco 8: il terreno lontano sta nel suo builder
+    if (!F) return y;
+    const i = Math.floor((x - t.e0) / F.c), j = Math.floor((-z - t.n0) / F.c);
+    if (i < 0 || j < 0 || i >= F.m || j >= F.m) return y;
+    for (let q = Math.max(0, j - 1) * F.m + Math.max(0, i - 1), last = Math.min(F.m - 1, j + 1) * F.m + Math.min(F.m - 1, i + 1); q <= last; q++) {
+      if (q % F.m < i - 1 || q % F.m > i + 1) continue;
+      for (let k = F.start[q]; k < F.start[q + 1]; k++) {
+        const p = k * 9, ax = P[p], az = P[p + 2], bx = P[p + 3], bz = P[p + 5], cx = P[p + 6], cz = P[p + 8];
+        const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+        if (Math.abs(d) < 1e-9) continue;
+        const l1 = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, l2 = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, l3 = 1 - l1 - l2;
+        if (l1 >= -1e-4 && l2 >= -1e-4 && l3 >= -1e-4) return Math.max(y, l1 * P[p + 1] + l2 * P[p + 4] + l3 * P[p + 7] + 0.15);
+      }
+    }
+    return y;
+  },
+
   /**
    * Nastri delle vie (asfalto, marciapiedi, sterrato: li disegna lo shader) e gli incroci.
    * Con `far` la versione lontana: tratti lunghi, un po' più alti sul terreno a maglia larga,
@@ -1647,22 +1675,7 @@ const Tiles = {
      * Versione lontana: la via resta sopra il terreno lontano del riquadro (maglia larga), cercato
      * nelle celle attorno al punto (t.farCells).
      */
-    const P = (far && t.farTb ? t.farTb : tb).pos, F = t.farCells;   // blocco 8: il terreno lontano sta nel suo builder
-    const above = (x, z, y) => {
-      const i = Math.floor((x - t.e0) / F.c), j = Math.floor((-z - t.n0) / F.c);
-      if (i < 0 || j < 0 || i >= F.m || j >= F.m) return y;
-      for (let q = Math.max(0, j - 1) * F.m + Math.max(0, i - 1), last = Math.min(F.m - 1, j + 1) * F.m + Math.min(F.m - 1, i + 1); q <= last; q++) {
-        if (q % F.m < i - 1 || q % F.m > i + 1) continue;
-        for (let k = F.start[q]; k < F.start[q + 1]; k++) {
-        const p = k * 9, ax = P[p], az = P[p + 2], bx = P[p + 3], bz = P[p + 5], cx = P[p + 6], cz = P[p + 8];
-        const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
-        if (Math.abs(d) < 1e-9) continue;
-        const l1 = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, l2 = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, l3 = 1 - l1 - l2;
-        if (l1 >= -1e-4 && l2 >= -1e-4 && l3 >= -1e-4) return Math.max(y, l1 * P[p + 1] + l2 * P[p + 4] + l3 * P[p + 7] + 0.15);
-        }
-      }
-      return y;
-    };
+    const above = (x, z, y) => this._sopra(t, tb, x, z, y);
     const pal = this.rpal ??= { paving: new THREE.Color(PALETTE.paving), foot: new THREE.Color('#d9cba8') };
     const L = [0, 0, 0], R = [0, 0, 0], plain = [SURF.PLAIN, 0, 0, 0];
     const kindOf = (edge) => (edge.dirt ? SURF.DIRT : edge.urban || edge.foot ? SURF.STREET : SURF.ROAD);
@@ -2024,7 +2037,7 @@ const Tiles = {
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
         const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
           : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 2.3 * s : 2.4 * s;
-        if (Terrain.conformer.clearance(e, n) < reach + 0.6 || Buildings.occupied(e, n) || Ravine.bed(e, n).d < 5) continue;
+        if (Terrain.conformer.clearance(e, n) < reach + 0.6 || Buildings.occupied(e, n) || Ravine.bed(e, n).d < 5 + Ravine.bed(e, n).w) continue;
         const g = Terrain.heightAt(e, n);
         if (code === COVER.CIMITERO) {                                            // cipresso
           put(shapes.trunk, bark, e, g - 0.2, n, 1, 1.2, 1, rot);
@@ -2232,6 +2245,14 @@ const MeshFit = {
     }
     return t._fy[k];
   },
+
+  /** Quota della maglia vicina definitiva nel punto (e, n), anche se il riquadro non è ancora costruito (dopo `fit`). */
+  quota(e, n) {
+    const t = Tiles.at(e, n), L = t && this.locate(t, e, n, this._q ??= { k: [0, 0, 0], l: [0, 0, 0] });
+    return L ? L.l[0] * this.base(t, L.k[0]) + L.l[1] * this.base(t, L.k[1]) + L.l[2] * this.base(t, L.k[2]) : Terrain.heightAt(e, n);
+  },
+  /** Libera le quote tenute da parte da `quota`. */
+  pulisci() { for (const t of Tiles.list) t._fy = t._side = null; },
 
   /**
    * Controlla la maglia lungo tutte le vie e sposta i vertici che servono. Dove la maglia larga
