@@ -2126,6 +2126,8 @@ RIPIANI = [
     ([(-27, -503, 326.6), (-24, -484, 327.2), (-20, -458, 328.9), (-16, -430, 330.6), (-15, -423, 331.1), (-14, -414, 331.7), (-10, -400, 332.7), (-7.5, -392, 333.9), (-7, -378, 336.8)], 11, 17),
     # SP 243, testata est del ponte sulla Gravina (linee «strada asf.»; il DTM dà 1–2 m in meno)
     ([(-296, -737.5, 302.7), (-286, -747, 303.4), (-279, -752.5, 304.1), (-268.5, -760.7, 305.0)], 9, 14),
+    # Fondo cieco di Via Federico Menini sopra la vallecola (linee «marciapiede» e «muro sostegno»: il DTM scende sotto la via del 47%)
+    ([(150, 484, 368.0), (143, 485.5, 367.5), (136, 488, 366.8), (131, 491, 366.5), (126, 491.5, 366.4)], 10, 15.5),
 ]
 FASCIA_PASSO, FASCIA_Q = 7.5, 0.2     # m: passo e precisione (a 7,5 m l'errore sul DTM è 0,22 m, a 15 m 0,51)
 FASCIA_LARGA = (100, 145)             # m dal torrente o dal fondo della valletta: piena fino a, zero oltre
@@ -2172,6 +2174,14 @@ def asse_ctr(river):
             asse = LineString([p[:2] for p in P]).simplify(0.5)
         P = np.array([p for p in P if tieni(p)])
         asse = LineString(P[:, :2]).simplify(0.4)
+        while True:                                            # una coppia di sponde sbagliata fa un gomito: via il vertice (a valle di Capotenda)
+            c = np.array(asse.coords)
+            u = np.diff(c, axis=0)
+            giro = np.abs((np.diff(np.unwrap(np.arctan2(u[:, 1], u[:, 0]))) + np.pi) % (2 * np.pi) - np.pi)
+            k = [i for i, g in enumerate(giro) if g > math.radians(62) and c[i + 1][0] > ALVEO_FINE[0] and c[i + 1][1] > ALVEO_FINE[1]]
+            if not k:
+                break
+            asse = LineString(np.delete(c, max(k, key=lambda i: giro[i]) + 1, axis=0))
         largo = [float(np.median(P[np.argsort(np.hypot(P[:, 0] - x, P[:, 1] - y))[:3], 2])) for x, y in asse.coords]
         print(f'  torrente dalle sponde CTR, {dove}: {asse.length:.0f} m, {len(asse.coords)} punti, largo da {2 * min(largo):.1f} a {2 * max(largo):.1f} m')
         return list(asse.coords), largo
@@ -2296,7 +2306,7 @@ def quote_fascia(dtm_at, fini, river):
         t = np.clip((d - FASCIA_LARGA[0]) / (FASCIA_LARGA[1] - FASCIA_LARGA[0]), 0, 1)
         w = (1 - t * t * (3 - 2 * t)) * peso_boschi(EE, NN)
         z = dtm_at(EE, NN)
-        for profilo, piano, fine_m in RIPIANI if riquadro is FASCIA_SUD else ():
+        for profilo, piano, fine_m in RIPIANI if riquadro is not FASCIA else ():
             q = np.array(profilo)
             asse, P = LineString(q[:, :2]), shapely.points(EE, NN)
             lungo = [asse.project(Point(p)) for p in q[:, :2]]

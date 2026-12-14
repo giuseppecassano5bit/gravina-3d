@@ -51,12 +51,15 @@ const metodiParchi = {
         const t0 = s / steps, t1 = (s + 1) / steps, e = lerp(A[0], B[0], (t0 + t1) / 2), n = lerp(A[1], B[1], (t0 + t1) / 2);
         const e0 = lerp(A[0], B[0], t0), n0 = lerp(A[1], B[1], t0), e1 = lerp(A[0], B[0], t1), n1 = lerp(A[1], B[1], t1);
         if (gates.some((g) => Math.hypot(g[0] - e, g[1] - n) < 2.6) || !this.free(e, n, 0.6) || !this.free(e0, n0, 0.6) || !this.free(e1, n1, 0.6)) continue;
-        const tb = this.near([e, n]), y = Terrain.heightAt(e, n), l = len / steps + 0.03;
-        tb.addGeometry(new THREE.BoxGeometry(l, 0.5, 0.32).rotateY(rot).translate(e, y + 0.2, -n), wall);
-        for (const hy of [0.62, 1.55]) tb.addGeometry(new THREE.BoxGeometry(l, 0.05, 0.05).rotateY(rot).translate(e, y + hy, -n), iron);
+        // 14/12/2026: col terreno vero il parco è in pendio: muretto e correnti seguono la pendenza; sulla scarpata della gravina niente cancellata
+        const y0 = Terrain.heightAt(e0, n0), y1 = Terrain.heightAt(e1, n1), pend = Math.atan2(y1 - y0, len / steps), y = (y0 + y1) / 2;
+        if (Math.abs(Math.tan(pend)) > 0.4) continue;
+        const tb = this.near([e, n]), l = (len / steps) / Math.cos(pend) + 0.03;
+        tb.addGeometry(new THREE.BoxGeometry(l, 0.7, 0.32).rotateZ(pend).rotateY(rot).translate(e, y + 0.1, -n), wall);
+        for (const hy of [0.62, 1.55]) tb.addGeometry(new THREE.BoxGeometry(l, 0.05, 0.05).rotateZ(pend).rotateY(rot).translate(e, y + hy, -n), iron);
         for (let b = 0; b < 4; b++) {
-          const tt = lerp(t0, t1, (b + 0.5) / 4), be = lerp(A[0], B[0], tt), bn = lerp(A[1], B[1], tt);
-          tb.addGeometry(new THREE.BoxGeometry(0.035, 1.05, 0.035).translate(be, y + 1.0, -bn), iron);
+          const tt = (b + 0.5) / 4, be = lerp(e0, e1, tt), bn = lerp(n0, n1, tt);
+          tb.addGeometry(new THREE.BoxGeometry(0.035, 1.05, 0.035).translate(be, lerp(y0, y1, tt) + 1.0, -bn), iron);
         }
       }
     }

@@ -60,8 +60,8 @@ const metodiBotromagno = {
           if (v < 0.17) continue;                                                   // breccia
           const h = v < 0.32 ? 0.12 + rnd() * 0.14 : 0.3 + ((v - 0.32) / 0.68) * 0.9;   // tratto crollato, oppure 0,3–1,2 m
           const e = lerp(P[0], Q[0], t) + inward[0] * th * 0.45, n = lerp(P[1], Q[1], t) + inward[1] * th * 0.45;
-          // blocco 6: 0,6 m dal bordo della via (era 0,3): col DTM un concio ai margini sporgeva sul Sentiero degli scavi
-          if (!this.free(e, n, 0.6)) continue;
+          // blocco 6: lontano dal bordo della via (0,9 m; prima 0,6 e 0,3): un concio ai margini sporgeva sul Sentiero degli scavi
+          if (!this.free(e, n, 0.9)) continue;
           const y = Terrain.heightAt(e, n) - 0.2, a = (rnd() - 0.5) * 0.14, uu = [u[0] * Math.cos(a) - u[1] * Math.sin(a), u[1] * Math.cos(a) + u[0] * Math.sin(a)];
           const tb = this.near([e, n]);
           tb.box(e, n, y, len / k + 0.08 + (rnd() - 0.4) * 0.16, h + 0.2, th * (0.85 + rnd() * 0.3), uu, col.stone[Math.floor(rnd() * 6)]);
@@ -76,6 +76,7 @@ const metodiBotromagno = {
       if (ruin.area > 5) {
         const tb = this.near(ruin.c), hy = pts.map(([e, n]) => Terrain.heightAt(e, n) + 0.05);
         for (const [x, y, z] of THREE.ShapeUtils.triangulateShape(pts.map(([e, n]) => new THREE.Vector2(e, n)), [])) {
+          if ([x, y, z].some((k) => !this.free(pts[k][0], pts[k][1], 0))) continue;      // il sentiero passa su un angolo della rovina
           const A = [pts[x][0], hy[x], -pts[x][1]], B = [pts[y][0], hy[y], -pts[y][1]], D = [pts[z][0], hy[z], -pts[z][1]];
           tb.tri(A, B, D, c.copy(col.earth).lerp(col.rockDark, hash2(ri, x) * 0.5), null, [0, 1, 0]);
         }
