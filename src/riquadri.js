@@ -5,6 +5,7 @@ import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
 import { COVER, DATA, Dati, GEO, setteCamere } from './dati.js';
 import { Alveo } from './alveo.js';
 import { Campi } from './campi.js';
+import { Cimitero } from './cimitero.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
@@ -36,7 +37,7 @@ import { Istanze, forma } from './istanze.js';
  * ═══════════════════════════════════════════════════════════════════════ */
 
 /** Tipi di superficie disegnati dallo shader della città (attributo aInfo.x). */
-const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21, CAMPO: 22 };
+const SURF = { PLAIN: 0, STREET: 1, ROAD: 2, DIRT: 3, FACADE: 4, SHED: 5, RAIL: 6, SKIRT: 7, OLD: 8, PAVE: 9, ASPH: 10, COBBLE: 11, EARTH: 12, ROMBI: 13, WIN: 14, CONCI: 15, SCUOLA: 16, VILLETTA: 17, RINGHIERA: 18, PARETE: 21, CAMPO: 22, CAPPELLA: 23 };
 /** Blocco N1: tipo di superficie dello shader per il codice OSM delle vie del centro storico (edge.surface). */
 const PAVING = [SURF.PAVE, SURF.PAVE, SURF.ASPH, SURF.COBBLE, SURF.EARTH, SURF.ROMBI];
 /** Blocco 4.5: quanto sballotta il mezzo su ogni superficie del centro storico (l'asfalto niente). */
@@ -78,6 +79,8 @@ const BARRIERE = [[-854, 975]];
  *  - ringhiere delle villette (18, blocco N4b): a = metri lungo la ringhiera, b = altezza da 0 a 1, c = tipo (0 sbarre
  *    di ferro scuro, 1 verdi, 2 bianche, 3 vetro, 4 muratura); il colore della faccia è il muro dietro, in ombra tra le sbarre
  *    (da 10 a 14 le recinzioni dei giardini: tra le sbarre il colore della faccia così com'è, il verde dietro).
+ *  - cappelle del cimitero (23): a = quota del suolo, b = quota della cima, c = metri dal centro del fronte (99: senza porta): porta
+ *    scura con la cornice, croce, zoccolo e cornicione.
  * Oltre una certa distanza i motivi si sfumano nel colore medio (niente sfarfallio).
  */
 /*
@@ -131,7 +134,7 @@ function cityMaterial() {
       vec3 c = diffuseColor.rgb;
       vec3 glow = vec3(0.0);
       // materia (fase 3, blocco D): strato dell'atlante per tipo di superficie
-      mStrato = cityKind > 21.5 ? -1.0 : cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
+      mStrato = cityKind > 22.5 ? ${MATERIA.TUFO}.0 : cityKind > 21.5 ? -1.0 : cityKind > 20.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 3.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 5.5 ? ${MATERIA.INTONACO}.0 : cityKind < 6.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 7.5 ? ${MATERIA.ROCCIA}.0 : cityKind < 8.5 ? ${MATERIA.TUFO}.0 : cityKind < 9.5 ? ${MATERIA.PIETRA}.0
         : cityKind < 10.5 ? ${MATERIA.ASFALTO}.0 : cityKind < 11.5 ? ${MATERIA.PIETRA}.0 : cityKind < 12.5 ? ${MATERIA.ASFALTO}.0
         : cityKind < 13.5 ? ${MATERIA.PIETRA}.0 : cityKind < 15.5 ? ${MATERIA.TUFO}.0 : ${MATERIA.INTONACO}.0;
@@ -295,6 +298,20 @@ function cityMaterial() {
           float rr = length(vec2(along - a0, lat));
           if (rr < 0.34) c = mix(c, rr > 0.29 ? ${v3('#3b3835')} : ${v3('#5a5651')} * (0.9 + 0.2 * step(0.5, fract((along - a0) * 6.0))), fade);   // tombino
         }
+      } else if (cityKind > 22.5) {
+        // Cappelle del cimitero: porta, cornice e croce al centro di ogni fronte, zoccolo e cornicione (indicativi).
+        float h = vWPos.y - vInfo.y, below = vInfo.z - vWPos.y, x = abs(vInfo.w), lod = 1.0 - smoothstep(0.15, 0.5, max(fwidth(vInfo.w), fwidth(vWPos.y)));
+        if (below < 0.26) c *= 1.09;
+        else if (below < 0.4) c *= mix(1.0, 0.8, lod);
+        else if (h < 0.35) c *= 0.84;
+        if (h > 0.0 && h < 2.3 && x < 0.78) c = mix(c, c * 1.12, lod);
+        if (h > 0.05 && h < 2.1 && x < 0.6) {
+          float anta = step(0.03, x) * step(x, 0.54) * step(0.12, h) * step(h, 2.02);
+          c = mix(c, mix(${v3('#6d675c')}, ${v3('#3b3c3a')}, anta * lod), 0.35 + 0.6 * lod);
+          mRilievo = 0.0;
+        }
+        float k = h - 2.75;
+        if (below > 0.45 && ((x < 0.045 && abs(k) < 0.28) || (abs(k - 0.1) < 0.045 && x < 0.17))) c = mix(c, c * 0.55, lod);
       } else if (cityKind > 21.5) {
         // Campi e uliveti a filari (estetica 2b): a = peso (0 ai margini con città, cigli e boschi, sfuma fra i vertici),
         // b = 1 nei filari degli uliveti (c = angolo dei filari in radianti). Appezzamenti: una griglia ruotata e sfalsata a
@@ -309,6 +326,11 @@ function cityMaterial() {
           // colture e tinte indicative. La faccia presta solo il chiaro e lo scuro (resta il low-poly).
           vec4 k = campoIn(en);
           if (k.x < 1.5) c *= 0.95 + 0.1 * cityNoise(en * 0.3);                   // incolto e margini: i colori della faccia
+          else if (k.x > 4.5) {                                                  // il cimitero: viali chiari e aiuole col cordolo
+            float grana = cityNoise(en * 0.35) * 0.6 + cityNoise(en * 1.7) * 0.4;
+            vec3 prato = mix(${v3('#7e8a4a')}, ${v3('#98995a')}, grana);
+            c = k.x < 5.5 ? ${v3('#cfc5b0')} * (0.95 + 0.08 * grana) : mix(${v3('#e2dac6')}, prato, smoothstep(0.12, 0.2, k.w));
+          }
           else {
             float vic = 1.0 - smoothstep(0.5, 3.0, px), luce = clamp(dot(c, vec3(0.3, 0.5, 0.2)) / vInfo.w, 0.9, 1.1);
             float chiazze = cityNoise(en * 0.045) * 0.6 + cityNoise(en * 0.21) * 0.4;
@@ -1256,6 +1278,7 @@ const Tiles = {
     if (prima) this._trees(t, tb, null);                  // solo istanze: restano anche a riquadro scaricato
     if (pre.alberi) tb.append(pre.alberi);
     this._uliviCampi(t, tb);
+    Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1273,6 +1296,7 @@ const Tiles = {
     const s6 = tb.n;
     if (prima) this._trees(t, null, tb);
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
+    Cimitero.build(t, tb, this, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);
@@ -1708,7 +1732,7 @@ const Tiles = {
         default: c.copy(fields()).lerp(pal.scrub, 0.18); campo = 1;
       }
       // estetica 2b: appezzamenti e filari disegnati dallo shader (tipo CAMPO), solo in piano
-      if (ctr && (code === COVER.GERBIDO || code === COVER.ROCCIA)) out.campo = vero;       // anche qui il confine del campo accanto è quello vero
+      if (ctr && (code === COVER.GERBIDO || code === COVER.ROCCIA || code === COVER.CIMITERO || Campi.at(ce, cn).tipo > 4)) out.campo = vero;       // anche qui il confine del campo accanto è quello vero
       if (out && campo) out.campo = campo === 1 ? [SURF.CAMPO, 1, 0, 0] : this._filari(ce, cn, campo === 3);
       if (slope < 0.9) c.lerp(pal.slope, 0.4);
     }
@@ -1913,6 +1937,7 @@ const Tiles = {
     });
     let { kind, rings, ground, base, top, seed } = b;
     if (kind === 7) return this._castle(tb, b, pal, far);
+    if (kind === 14) return Cimitero.building(tb, b, far, SURF.CAPPELLA);      // le file di cappelle del cimitero
     if (kind === 11) return;                          // tribune dello stadio: le disegna Details.stadio (blocco M1)
     if (kind === 12) {                                // blocco N4: ruderi del Casino di Meninni (Meninni, sezione 6d)
       if (far && b.name) (b.name === 'Casino Scacchi' ? Scacchi : Meninni).far(tb);   // da lontano il guscio; da vicino i dettagli (N5b: Casino Scacchi)
@@ -2000,7 +2025,7 @@ const Tiles = {
   },
 
   /**
-   * Alberi dei parchi e dei boschi reali, cipressi nel cimitero, ulivi e macchia in campagna.
+   * Alberi dei parchi e dei boschi reali, ulivi e macchia in campagna (i cipressi del cimitero: Cimitero).
    * Punti su una griglia sfalsata di 8 m, mai sulle vie né dentro le case. Vanno nella mesh
    * del riquadro: si tagliano fuori dalla vista insieme al resto.
    */
@@ -2132,7 +2157,7 @@ const Tiles = {
   _trees(t, near, far) {
     const shapes = this.treeShapes();
     const gruppi = new Map();
-    const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CIMITERO]: 0.14, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
+    const density = { [COVER.PARCO]: 0.3, [COVER.BOSCO]: 0.5, [COVER.QUERCE]: 0.42, [COVER.MACCHIA]: 0.22, [COVER.ULIVETO]: 0.45, [COVER.CAMPAGNA]: 0.018, [COVER.CAMPO]: 0.004, [COVER.CITTA]: 0.01, [COVER.PIAZZA]: 0.06, [COVER.BRUCIATO]: 0.35 };
     const bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let keepFar = false;
     const put = (geo, color, e, y, n, sx, sy, sz, rot, colore2 = null) => {
@@ -2150,14 +2175,11 @@ const Tiles = {
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
         // raggio della chioma sotto i 3,5 m d'altezza: deve restare fuori dalla carreggiata
-        const reach = code === COVER.CIMITERO || code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
+        const reach = code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5) ? 1
           : code === COVER.QUERCE ? 3.6 * s : code === COVER.BRUCIATO ? 1.2 : code === COVER.MACCHIA ? 1.4 * s : code === COVER.ULIVETO || code === COVER.CAMPAGNA || code === COVER.CAMPO ? 2.3 * s : 2.4 * s;
         if (Terrain.conformer.clearance(e, n) < reach + 0.6 || Buildings.occupied(e, n) || Ravine.bed(e, n).d < 5 + Ravine.bed(e, n).w) continue;
         const g = Terrain.heightAt(e, n);
-        if (code === COVER.CIMITERO) {                                            // cipresso
-          put(shapes.trunk, bark, e, g - 0.2, n, 1, 1.2, 1, rot);
-          put(shapes.cone, c.set('#3f5a32'), e, g + 4.2 * s, n, 0.9 * s, 7 * s, 0.9 * s, rot);
-        } else if (code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5)) { // pino d'Aleppo, chioma a ombrello
+        if (code === COVER.BOSCO || (code === COVER.PARCO && h1 < 0.5)) { // pino d'Aleppo, chioma a ombrello
           put(shapes.trunk, bark, e, g - 0.2, n, 1.2, 5.5 * s, 1.2, rot);
           put(shapes.round, c.set(h2 < 0.5 ? '#4f6b35' : '#5b7a3a'), e, g + 5.8 * s, n, 3 * s, 1.3 * s, 3 * s, rot);
         } else if (code === COVER.BRUCIATO && h1 < 0.75) {                     // quercia morta dopo gli incendi: tronco grigio e rami spogli

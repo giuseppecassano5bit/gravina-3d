@@ -2299,19 +2299,21 @@ CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vignet
 
 
 CAMPI_BOX = (-1800, -100, 733, 1980)  # m: dove i campi sono quelli della CTR, coi confini veri (733: bordo sud del foglio)
+CAMPI_SUD = (-252, 180, -804, -546)   # m: la seconda zona, a sud
 CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4}     # 0: vuoto dentro un altro poligono
 CAMPI_Q = 0.5                         # m: passo delle coordinate in GEO.campi
 CANYON_NORD = (-1330, -240, 800, 1735)     # m: dove il suolo non classificato lungo il torrente è gerbido e roccia
 ROCCIA_CTR = 14                       # m dalle linee «roccia affiorante» della CTR
 
 
-def campi_ctr():
+def campi_ctr(zona, sopra=()):
     """
-    Campi, uliveti, vigneti e incolti della CTR 1:5.000 (volo 2006) a nord-ovest, coi loro confini: [tipo, verso dei solchi in
-    gradi, anello], dal più grande al più piccolo (chi sta dentro un altro viene dopo). Il verso è quello del lato lungo.
+    Campi, uliveti, vigneti e incolti della CTR 1:5.000 (volo 2006) nel rettangolo `zona`, coi loro confini: [tipo, verso dei solchi
+    in gradi, anello], dal più grande al più piccolo (chi sta dentro un altro viene dopo). Il verso è quello del lato lungo.
+    `sopra`: altri [tipo, anello] da mettere per ultimi.
     """
     from ctr_puglia import ctr_layer
-    out, zona = [], box(CAMPI_BOX[0], CAMPI_BOX[2], CAMPI_BOX[1], CAMPI_BOX[3])
+    out, riquadro, zona = [], zona, box(zona[0], zona[2], zona[1], zona[3])
     for descr, tipo in CAMPI_TIPI.items():
         for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr):
             if len(r) < 4:
@@ -2329,8 +2331,62 @@ def campi_ctr():
                     a, b = max(zip(c, c[1:]), key=lambda s: math.dist(*s))
                     out.append((0 if buco else tipo, round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))) % 180, h))
     out.sort(key=lambda c: -c[2].area)
+    out += [(tipo, 0, p) for tipo, p in sopra]
     print(f'  campi dalla CTR: {len(out)} poligoni, {sum(len(c[2].exterior.coords) for c in out)} vertici')
-    return out
+    return riquadro, out
+
+
+# Il cimitero comunale (branch canyon-sud-cimitero, 14/12/2026) dalla CTR 454143 (volo 2006): cappelle, aiuole, alberi, muri di cinta e
+# fontana. La CTR dà l'ingombro delle file, non le singole cappelle né le altezze: 4 m e la divisione in cappelle sono INDICATIVE.
+CIMITERO = (-252, 180, -804, -546)
+CIMITERO_ALTE = 4.0
+CINTA = ('muro in calce', 'muro sostegno', 'strada asf. con muro', 'strada non asf. rapp. muro')       # le linee di muro della CTR
+CINTA_OVEST = [(-203, -611), (-217, -668), (-232, -729), (-179, -788), (-155, -787)]          # dove il muro sta lontano dalle cappelle
+
+
+def cimitero_ctr(city, edges):
+    """
+    Le cappelle della CTR al posto degli edifici OSM del cimitero: ogni edificio OSM prende la sagoma che copre di più (resta al suo posto
+    nell'elenco, che fa da seme alle altre case), le cappelle in più vanno in fondo. Mai sulla carreggiata. Restituisce (GEO.cimitero, suoli).
+    """
+    from ctr_puglia import ctr_layer, ctr_punti
+    zona, zips = box(CIMITERO[0], CIMITERO[2], CIMITERO[1], CIMITERO[3]), fogli_puglia.zip_ctr()
+    strati = lambda d: [p for r in ctr_layer(zips, 'pol', d) if len(r) > 3 for p in [Polygon(r).buffer(0)] if p.geom_type == 'Polygon' and p.within(zona)]
+    cappelle, aiuole = strati('cappella cimitero'), strati('area giardino non qualificato')
+    vie = shapely.union_all([g for e in edges if LineString(e['poly']).intersects(zona) for g in [LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + FACADE_GAP, quad_segs=6)] if g.intersects(zona)])
+    resto = [c.difference(vie) for c in cappelle]
+    cappelle = [max(getattr(c, 'geoms', [c]), key=lambda g: g.area).simplify(0.15) for c in resto if c.area > 2]
+    chiudi = lambda g, d: g.buffer(d, join_style='mitre').buffer(-d, join_style='mitre')
+    corpo = chiudi(shapely.union_all(cappelle + aiuole), 12)
+    linee = [l for d in CINTA for l in opere.linee_ctr(zips, d)]
+    fuori = shapely.union_all([corpo.boundary.buffer(5), LineString(CINTA_OVEST).buffer(3)])
+    dentro = corpo.buffer(-5).difference(shapely.union_all(aiuole).buffer(6))
+    dove = shapely.union_all([fuori, dentro]).difference(shapely.union_all(cappelle).buffer(0.4)).difference(vie)
+    muri = []
+    for l in linee:
+        m = shapely.force_2d(l).intersection(dove)
+        muri += [g.simplify(0.3) for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 2]
+    recinto = chiudi(shapely.union_all([corpo, *[m.buffer(0.2) for m in muri if m.distance(corpo.boundary) < 60]]), 20)
+    recinto = max(getattr(recinto, 'geoms', [recinto]), key=lambda g: g.area).difference(vie)
+    recinto = max(getattr(recinto, 'geoms', [recinto]), key=lambda g: g.area).simplify(0.5)
+    vecchi = [b for b in city if b['poly'].centroid.within(recinto)]
+    coppie = sorted(((b['poly'].intersection(c).area, i, k) for i, b in enumerate(vecchi) for k, c in enumerate(cappelle)), reverse=True)
+    preso, usata = {}, set()
+    for _, i, k in coppie:
+        if i not in preso and k not in usata:
+            preso[i] = k
+            usata.add(k)
+    assert len(preso) == len(vecchi), 'più edifici OSM che cappelle CTR'
+    for i, b in enumerate(vecchi):
+        b.update(poly=cappelle[preso[i]], kind=CITY_KIND['cappella'], height=CIMITERO_ALTE, name=None)
+    city += [{'poly': c, 'kind': CITY_KIND['cappella'], 'cls': 'cappella', 'name': None, 'height': CIMITERO_ALTE, 'level': 0} for k, c in enumerate(cappelle) if k not in usata]
+    alberi = [p[:2] for p in ctr_punti(zips, 'albero isolato') if recinto.contains(Point(p[:2]))]
+    fontana = strati('fontana rappresentabile')
+    print(f'  cimitero dalla CTR: {len(cappelle)} cappelle ({len(vecchi)} al posto di edifici OSM), {len(aiuole)} aiuole, {len(alberi)} alberi, '
+          f'muro di cinta {sum(m.length for m in muri):.0f} m, recinto {recinto.area / 1e4:.1f} ha')
+    geo = {'recinto': flat(recinto.exterior.coords[:-1]), 'muri': [flat(m.coords) for m in muri], 'alberi': flat(alberi),
+           'aiuole': [flat(a.simplify(0.3).exterior.coords[:-1]) for a in aiuole], 'fontana': flat(fontana[0].exterior.coords[:-1]) if fontana else []}
+    return geo, [(5, recinto), *[(6, a.simplify(0.3)) for a in aiuole]]
 
 
 def gerbido(grid, E, N):
@@ -2511,7 +2567,7 @@ def city_height(b, dense, industrial):
 
 
 CITY_KIND = {'house': 0, 'church': 1, 'shed': 3, 'apartments': 4, 'public': 5, 'industry': 6, 'castle': 7, 'school': 8, 'villa': 9, 'padiglione': 10, 'tribuna': 11,
-             'rudere': 12, 'villetta': 13}
+             'rudere': 12, 'villetta': 13, 'cappella': 14}
 
 
 def city_buildings(buildings, cover):
@@ -4552,7 +4608,9 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'villette': extra['villette'],
         'capotenda': extra['capotenda'],
         'uliveti': extra['uliveti'],
-        **({'campi': {'q': CAMPI_Q, 'box': list(CAMPI_BOX), 'dati': varint([v for tipo, ang, p in extra['campi'] for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}} if extra.get('campi') else {}),
+        **({'campi': [{'q': CAMPI_Q, 'box': list(zona), 'dati': varint([v for tipo, ang, p in campi for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}
+                      for zona, campi in extra['campi']]} if extra.get('campi') else {}),
+        **({'cimitero': extra['cimitero']} if extra.get('cimitero') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -4701,6 +4759,7 @@ def main():
     scacchi = casino_scacchi(city)
     sport_n5b = sportland(city)
     city = dopo_quelli_di_prima(city)
+    cimitero, suoli = cimitero_ctr(city, edges + deco) if dtm_at else (None, [])      # dopo: le cappelle in più stanno in fondo a tutti
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
@@ -4722,7 +4781,8 @@ def main():
         'villette': villette_dati(city),
         'capotenda': {'vigna': flat(vigna.exterior.coords[:-1])},
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
-        'campi': campi_ctr() if dtm_at else None,
+        'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
+        'cimitero': cimitero,
         'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
