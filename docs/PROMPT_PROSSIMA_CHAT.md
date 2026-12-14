@@ -1,19 +1,41 @@
-# Prompt per la prossima chat
+# Prompt per la prossima chat: `bosco-reale`
 
-Riprendi il branch `canyon-sud-cimitero` (cartella `gravina-3d`, partito da `main` dopo la PR #65). Rispondi in italiano, conciso.
-**Gli 8 passi del piano e la seconda passata (gola dalla CTR, cave squadrate, muri e bosco del Parco di Bruno, ponte ad arcate) sono committati in
-locale**, prove verdi, niente push. Leggi la cima di `docs/DA_FARE.md` (numeri, prove, cose non verificate) e
-`docs/DESIGN.md` 2b-bis (cimitero, cave, Tufara, Parco di Bruno).
+Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `canyon-sud-cimitero` è approvato; si passa a **`bosco-reale`**,
+ultima tappa della roadmap. Leggi `CLAUDE.md`, `docs/VINCOLI.md`, la cima di `docs/DA_FARE.md` (anche le righe su `bosco-reale`) e `docs/DESIGN.md` 1b
+(zolle e scarico) e la sezione «Bosco fitto».
 
-**Prossimo passo**: il committente guarda numeri e scatti (`tools/test/shots/cs2-prima-dopo-*.png`). Solo col suo sì: push, PR verso `main` e unione.
-Se chiede correzioni: un commit piccolo per correzione, poi `simula`, `rasoio`, `difetti`, `pages`, `prestazioni` e, se cambiano i riquadri, `scarico`.
+**1. Controlli iniziali, prima di tutto**
+- La PR di `canyon-sud-cimitero` è unita su `main`? (`gh pr list --state all --head canyon-sud-cimitero`). Se è ancora aperta, fermati e chiedi: non unirla da solo.
+- Dopo l'unione: `main` locale aggiornato, branch `canyon-sud-cimitero` eliminato in locale e su GitHub (solo quello), deploy di Pages riuscito
+  (`gh run list`), `npm run pages` verde e sito pubblico aperto senza errori. Poi `git switch -c bosco-reale` da `main`.
 
-**Dopo l'unione**: `bosco-reale` (primo requisito: rendere scaricabile il bosco fitto), oppure allargare la zolla a sud per finire la parete delle cave.
+**2. Numeri di partenza** (14/12/2026, da non peggiorare)
 
-**Vincoli**: «centro» telefono ≤ 360 000 triangoli, PC ≤ 500 000, ≤ 75 draw call (oggi 75, zero margine); memoria JS sotto 100 MB (oggi 87 / 83);
-vegetazione e maglie nuove solo nei riquadri scaricabili, mai istanze fisse; solo dati reali, il resto segnato «indicativo»; niente sulla
-carreggiata; una sessione di Chromium alla volta; non toccare i branch del 9 dicembre, i file non tracciati, né a mano `dati/`; cache Overture non
-riscaricabile (copia in `~/Documents/gravina-3d-backup-cache-2026-12-13`).
+| | PC | Telefono | Limite |
+|---|---|---|---|
+| Draw call, massimo («accelerata», «osprey-alto») | 75 | 49 | 75 (PC) |
+| Memoria JS dopo la pulizia (`prestazioni`) | 87 MB | 83 MB | 100 MB |
+| Triangoli «centro» | 456 888 | 348 054 | 500 000 / 360 000 |
+
+`scarico`: 161 riquadri rifatti identici, 49 fissi, 0 pixel diversi; nel giro la memoria JS arriva a 96 MB sul PC e 86 sul telefono.
+
+**3. Vincoli prioritari del piano**
+- **Prima `Forest` scaricabile, poi gli alberi.** Oggi si costruisce all'avvio e resta sempre in memoria e nella scena (192 000 triangoli sul PC,
+  104 000 sul telefono). Va caricato e scaricato a riquadri come la città, rifatto identico, misurato con `scarico.mjs` e `memoria.mjs`.
+  Finché non è fatto, nessun albero in più.
+- **Margine zero sulle 75 draw call del PC.** Vegetazione nuova solo nella mesh dei riquadri scaricabili, mai istanze fisse. `Forest` usa sei
+  `InstancedMesh`: dividerle per riquadro moltiplicherebbe le draw call, il piano deve dire come evitarlo. Hard-stop sopra i limiti della tabella.
+- **Fogli SIT Puglia a sud.** Oggi ci sono solo 454131, 454132, 454143 e 454144 (`tools/fogli_puglia.py`, zip nei Download). Verifica fin dove
+  arrivano verso sud e quali altri fogli CTR e DTM servono per il Bosco Difesa Grande vero, che nel diorama sta in zolle a scala compressa.
+  Dai al committente l'elenco esatto da scaricare: non inventare numeri di foglio né dati mancanti.
+
+**4. Primo passo**: verifica in sola lettura e mini-piano (scarico di `Forest`, fogli, zolle, budget), poi **fermati per l'approvazione**.
+
+**Regole solite**: solo dati reali, il resto «indicativo»; niente sulla carreggiata; `dati/*.json` mai a mano; commit piccoli in italiano; niente push né PR
+senza il sì del committente; una sessione di Chromium alla volta; non toccare i branch del 9 dicembre, i file non tracciati (`.claude/worktrees/`,
+`.codegraph/`, `.graphifyignore`) e `tools/.cache` (copia in `~/Documents/gravina-3d-backup-cache-2026-12-13`).
+
+**Rimasto fuori**: le fosse delle cave a est oltre nord −1140 (serve allargare la zolla della città a sud); la prova su un telefono vero.
 
 ## (Sospeso) Programma delle facciate
 
