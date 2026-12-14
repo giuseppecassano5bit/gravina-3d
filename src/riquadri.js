@@ -1274,7 +1274,8 @@ const Tiles = {
     // dai dati e non si scaricano mai. Nel canyon a nord-ovest (Capotenda) sono piccoli: si tengono in memoria (circa 1 MB in
     // tutto) e il riquadro si scarica e si rifà come gli altri.
     // Così anche i riquadri a maglia fine del Parco di Bruno (a sud) e fra il ponte e lo stadio (a nord): pochi triangoli preparati, niente case del centro.
-    const preparati = strati.reduce((s, q) => s + q.n, 0), nord = t.n0 >= 300 && t.n1 <= 790 && t.e0 < 225 && t.e1 > -345;
+    // (120, 540) resta fisso: la copia dei suoi strati pesa sulla memoria JS più di quanto lo scarico liberi.
+    const preparati = strati.reduce((s, q) => s + q.n, 0), nord = t.n0 >= 300 && t.n1 <= 790 && t.e1 <= 120 && t.e1 > -345;
     const tieni = strati.length > 0 && !t.seguaci?.length && (nord ? preparati < 8000 : Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && preparati < 6000)));
     if (tieni && prima) { t.preTenuti = pre; for (const s of strati) s.stringi(); }
     t.fisso = !tieni && (t.fine || !!t.seguaci?.length || strati.length > 0);
