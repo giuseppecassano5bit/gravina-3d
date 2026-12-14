@@ -14,7 +14,7 @@ import { CODEC, GEO } from './dati.js';
 const PASSO = 1.5;            // m: lato delle celle della griglia
 const Campi = {
   // 5 e 6: il suolo del cimitero (viali) e le sue aiuole, anche loro della CTR
-  TIPO: { VUOTO: 0, INCOLTO: 1, SEMINATIVO: 2, ULIVETO: 3, VIGNETO: 4, VIALI: 5, AIUOLA: 6 },
+  TIPO: { VUOTO: 0, INCOLTO: 1, SEMINATIVO: 2, ULIVETO: 3, VIGNETO: 4, VIALI: 5, AIUOLA: 6, FRUTTETO: 7 },
   RIGHE: 3, PASSO, NIENTE: { tipo: 0, ang: 0 },
   lista: [], zone: [],          // lista: tutti i campi, una zona dopo l'altra; zone: { e0, e1, n0, n1, nx, ny, id, lista, texture }
 
@@ -97,8 +97,8 @@ const Campi = {
     if (!z) return this.NIENTE;
     return z.lista[z.id[Math.min(z.ny - 1, Math.floor((n - z.n0) / PASSO)) * z.nx + Math.min(z.nx - 1, Math.floor((e - z.e0) / PASSO))]];
   },
-  /** Campo coltivato (seminativo, uliveto, vigneto) nel punto. */
-  coltivato(e, n) { const { tipo } = this.at(e, n); return tipo > 1 && tipo < 5; },
+  /** Campo coltivato (seminativo, uliveto, vigneto, frutteto) nel punto. */
+  coltivato(e, n) { const { tipo } = this.at(e, n); return (tipo > 1 && tipo < 5) || tipo === this.TIPO.FRUTTETO; },
 
   /** Uniform per lo shader della città: due zone (a nord-ovest e a sud). */
   uniforms(sh) {

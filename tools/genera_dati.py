@@ -2373,12 +2373,12 @@ def uliveti(segments):
 
 # Perimetro nord: nella zolla nord-ovest OSM non ha quasi uso del suolo; i campi vengono dalla CTR 1:5000 (volo 2006). Gli incolti restano
 # campagna; dei vigneti c'è solo la terra (i filari veri sono quelli della vigna di Botromagno, rilevata dal satellite).
-CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vigneti': 'vigna'}
+CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vigneti': 'vigna', 'area Frutteti': 'uliveto'}
 
 
 CAMPI_BOX = (-1800, -100, 733, 1980)  # m: dove i campi sono quelli della CTR, coi confini veri (733: bordo sud del foglio)
-CAMPI_SUD = (-252, 180, -804, -546)   # m: la seconda zona, a sud
-CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4}     # 0: vuoto dentro un altro poligono
+CAMPI_SUD = (-300, 180, -804, -330)   # m: la seconda zona, a sud: cimitero e Tufara
+CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4, 'area Frutteti': 7}     # 0: vuoto dentro un altro poligono; 5 e 6: il cimitero
 CAMPI_Q = 0.5                         # m: passo delle coordinate in GEO.campi
 CANYON_NORD = (-1330, -240, 800, 1735)     # m: dove il suolo non classificato lungo il torrente è gerbido e roccia
 ROCCIA_CTR = 14                       # m dalle linee «roccia affiorante» della CTR
@@ -2467,6 +2467,46 @@ def cimitero_ctr(city, edges):
     return geo, [(5, recinto), *[(6, a.simplify(0.3)) for a in aiuole]]
 
 
+# La Tufara e la gola a sud del centro (branch canyon-sud-cimitero, 14/12/2026) dalla CTR 454143 (volo 2006): edifici diroccati, linee
+# «roccia affiorante» e alberi isolati. I muri dei ruderi sono alti quanto le gronde della CTR; com'erano le facciate non si sa.
+TUFARA = (-310, 40, -800, -330)
+ROCCIA_SUD = 7                        # m dalle linee «roccia affiorante»
+RUDERE_ALTO = 3.0                     # m: i ruderi senza punti di gronda (INDICATIVO)
+
+
+def tufara_ctr(city, dtm_at, recinto):
+    """I ruderi della CTR al posto delle case generiche (tipo 15), e GEO.tufara: gradoni [est, nord, salto…] e alberi isolati [est, nord…]."""
+    from ctr_puglia import ctr_layer, ctr_points, ctr_punti
+    zips, zona = fogli_puglia.zip_ctr(), box(TUFARA[0], TUFARA[2], TUFARA[1], TUFARA[3])
+    rotti = shapely.union_all([p for r in ctr_layer(zips, 'pol', 'edificio diroccato') if len(r) > 3 for p in [Polygon(r).buffer(0)] if p.within(zona)])
+    gronda, piede = ctr_points(zips)
+    alti = []
+    for b in city:
+        if not b['poly'].intersects(rotti) or b['poly'].intersection(rotti).area < 0.6 * b['poly'].area:
+            continue
+        a, z = [p[2] for p in gronda if b['poly'].buffer(0.5).contains(Point(p[:2]))], [p[2] for p in piede if b['poly'].buffer(1.5).contains(Point(p[:2]))]
+        h = float(np.median(a)) - float(np.median(z)) if a and z else 0
+        b.update(kind=CITY_KIND['diroccato'], name=None, height=round(h, 1) if 1.5 <= h <= 9 else RUDERE_ALTO)
+        alti.append(b['height'])
+    gradoni = []
+    for l in opere.linee_ctr(zips, 'linea roccia'):
+        l = shapely.force_2d(l).intersection(zona)
+        for g in getattr(l, 'geoms', [l]):
+            if g.geom_type != 'LineString' or g.length < 8:
+                continue
+            m = max(1, round(g.length / 6))
+            P = np.array([g.interpolate(k / m, normalized=True).coords[0] for k in range(m + 1)])
+            T = np.gradient(P, axis=0)
+            T /= np.hypot(*T.T)[:, None]
+            V = np.column_stack([-T[:, 1], T[:, 0]])
+            z = [dtm_at(*(P + V * d).T) for d in (-2.5, 2.5)]
+            gradoni.append([round(float(v), 1) for q in zip(P[:, 0], P[:, 1], np.clip(np.nan_to_num(np.abs(z[1] - z[0])), 0.6, 3.0)) for v in q])
+    alberi = [p[:2] for p in ctr_punti(zips, 'albero isolato') if zona.contains(Point(p[:2])) and not recinto.buffer(2).contains(Point(p[:2]))]
+    print(f'  Tufara: {len(alti)} ruderi (muri {alti} m), {len(gradoni)} gradoni, salto mediano '
+          f'{np.median([v for g in gradoni for v in g[2::3]]):.1f} m, {len(alberi)} alberi isolati')
+    return {'gradoni': gradoni, 'alberi': flat(alberi)}
+
+
 def gerbido(grid, E, N):
     """
     Canyon a nord-ovest: dove la CTR non classifica il suolo (né campi né incolti) lungo il torrente e la valletta c'è il
@@ -2493,7 +2533,7 @@ def gerbido(grid, E, N):
 def suolo_ctr(grid, E, N):
     """Campi, uliveti e vigneti della CTR a nord-ovest, dove OSM non dice niente (celle ancora «campagna»)."""
     from ctr_puglia import ctr_layer
-    libera = (grid == COVER['campagna']) & raster([box(CAMPI_BOX[0], CAMPI_BOX[2], CAMPI_BOX[1], CAMPI_BOX[3])], E, N)
+    libera = (grid == COVER['campagna']) & raster([box(a, c, b, d) for a, b, c, d in (CAMPI_BOX, CAMPI_SUD)], E, N)
     conti = []
     for descr, kind in CTR_SUOLO.items():
         anelli = [Polygon(r).buffer(0) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3]
@@ -2502,7 +2542,12 @@ def suolo_ctr(grid, E, N):
         grid[m] = COVER[kind]
         conti.append(f'{descr[5:].lower()} {m.sum() * COVER_STEP ** 2 / 1e4:.0f} ha')
     gerbido(grid, E, N)
-    print('  suolo dalla CTR, a nord-ovest: ' + ', '.join(conti))
+    # a sud la roccia sta solo lungo le linee della CTR, fuori dai coltivi
+    EE, NN = np.meshgrid(E, N)
+    r = (grid == COVER['campagna']) & raster([box(TUFARA[0], TUFARA[2], TUFARA[1], TUFARA[3])], E, N)
+    r &= shapely.distance(shapely.union_all(opere.linee_ctr(fogli_puglia.zip_ctr(), 'linea roccia')), shapely.points(EE, NN)) < ROCCIA_SUD
+    grid[r] = COVER['roccia']
+    print('  suolo dalla CTR, a nord-ovest e a sud: ' + ', '.join(conti))
 
 
 CTR_NORD = 870          # m: da qui in su, in città, e in tutta la zolla nord-ovest le altezze sono quelle della CTR
@@ -2645,7 +2690,7 @@ def city_height(b, dense, industrial):
 
 
 CITY_KIND = {'house': 0, 'church': 1, 'shed': 3, 'apartments': 4, 'public': 5, 'industry': 6, 'castle': 7, 'school': 8, 'villa': 9, 'padiglione': 10, 'tribuna': 11,
-             'rudere': 12, 'villetta': 13, 'cappella': 14}
+             'rudere': 12, 'villetta': 13, 'cappella': 14, 'diroccato': 15}
 
 
 def city_buildings(buildings, cover):
@@ -4690,6 +4735,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
                       for zona, campi in extra['campi']]} if extra.get('campi') else {}),
         **({'cimitero': extra['cimitero']} if extra.get('cimitero') else {}),
         **({'cave': extra['cave']} if extra.get('cave') else {}),
+        **({'tufara': extra['tufara']} if extra.get('tufara') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -4841,6 +4887,7 @@ def main():
     sport_n5b = sportland(city)
     city = dopo_quelli_di_prima(city)
     cimitero, suoli = cimitero_ctr(city, edges + deco) if dtm_at else (None, [])      # dopo: le cappelle in più stanno in fondo a tutti
+    tufara = tufara_ctr(city, dtm_at, Polygon(list(zip(cimitero['recinto'][::2], cimitero['recinto'][1::2])))) if dtm_at else None
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
@@ -4864,7 +4911,7 @@ def main():
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
-        'scacchi': scacchi, 'sportland': sport_n5b,
+        'tufara': tufara, 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }

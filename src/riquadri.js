@@ -7,6 +7,7 @@ import { Alveo } from './alveo.js';
 import { Campi } from './campi.js';
 import { Cave } from './cave.js';
 import { Cimitero } from './cimitero.js';
+import { Tufara } from './tufara.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
@@ -327,7 +328,7 @@ function cityMaterial() {
           // colture e tinte indicative. La faccia presta solo il chiaro e lo scuro (resta il low-poly).
           vec4 k = campoIn(en);
           if (k.x < 1.5) c *= 0.95 + 0.1 * cityNoise(en * 0.3);                   // incolto e margini: i colori della faccia
-          else if (k.x > 4.5) {                                                  // il cimitero: viali chiari e aiuole col cordolo
+          else if (k.x > 4.5 && k.x < 6.5) {                                                  // il cimitero: viali chiari e aiuole col cordolo
             float grana = cityNoise(en * 0.35) * 0.6 + cityNoise(en * 1.7) * 0.4;
             vec3 prato = mix(${v3('#7e8a4a')}, ${v3('#98995a')}, grana);
             c = k.x < 5.5 ? ${v3('#cfc5b0')} * (0.95 + 0.08 * grana) : mix(${v3('#e2dac6')}, prato, smoothstep(0.12, 0.2, k.w));
@@ -344,9 +345,9 @@ function cityMaterial() {
               else t = mix(${v3('#ada566')}, ${v3('#a39a5c')}, smoothstep(0.35, 0.65, chiazze));                                                                   // maggese
               fine *= 1.0 - 0.07 * campoSolchi(en, k.y, 9.0, 0.06, 0.12);         // le passate del trattore
               t *= fine * (0.96 + 0.08 * chiazze);
-            } else if (k.x < 3.5) {                                               // uliveto: terra lavorata fra le file, ogni 8 m
-              float sv = dot(en, vec2(-sin(k.y), cos(k.y))) / 8.0, d = (0.5 - abs(fract(sv) - 0.5)) * 8.0;
-              t = mix(${v3('#8f9459')}, ${v3('#b39a6c')}, smoothstep(1.2, 1.9, d));
+            } else if (k.x < 3.5 || k.x > 6.5) {                                  // uliveto (file ogni 8 m) e frutteto (ogni 6): terra lavorata fra le file
+              float passo = k.x > 6.5 ? 6.0 : 8.0, sv = dot(en, vec2(-sin(k.y), cos(k.y))) / passo, d = (0.5 - abs(fract(sv) - 0.5)) * passo;
+              t = mix(k.x > 6.5 ? ${v3('#869a52')} : ${v3('#8f9459')}, ${v3('#b39a6c')}, smoothstep(1.2, 1.9, d));
             } else {                                                              // vigneto: filari ogni 2,5 m
               t = mix(${v3('#a98d63')}, ${v3('#63773a')}, campoSolchi(en, k.y, 2.5, 0.25, 0.4));
               t = mix(t, ${v3('#86834d')}, smoothstep(0.2, 0.7, px / 2.5));
@@ -1280,6 +1281,7 @@ const Tiles = {
     if (pre.alberi) tb.append(pre.alberi);
     this._uliviCampi(t, tb);
     Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
+    Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1298,6 +1300,7 @@ const Tiles = {
     if (prima) this._trees(t, null, tb);
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
     Cimitero.build(t, tb, this, true);
+    Tufara.build(t, tb, this, SURF.PARETE, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);
@@ -1685,7 +1688,7 @@ const Tiles = {
   _groundColor(c, pal, { cy, slope, zone, ce, cn }, out = null) {
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
     const fields = () => { const f = fbm(ce * 0.012, cn * 0.012, 2); return f > 0.12 ? pal.fieldOlive : f < -0.12 ? pal.fieldOchre : pal.fieldGold; };
-    const ctr = out && Campi.dentro(ce, cn), colto = ctr && Campi.coltivato(ce, cn);      // campi e suoli veri a nord-ovest
+    const ctr = out && Campi.dentro(ce, cn), colto = ctr && Campi.coltivato(ce, cn);      // campi e suoli veri a nord-ovest e a sud
     const gola = !colto && Gola.rock(ce, cn);          // blocco N5: nella gola di Capotenda calcare chiaro a strati
     let roccia = false;                                // estetica 1: parete di roccia a strati (tipo PARETE nello shader)
     if (gola && zone === ZONE.FLOOR) c.copy(GOLA.pal[0]).lerp(pal.scrub, r > 0.6 ? 0.55 : 0.12);
@@ -1705,7 +1708,7 @@ const Tiles = {
       else c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);
       if (fbm(ce * 0.035, cn * 0.035, 2) > 0.22) c.lerp(pal.scrubDark, roccia ? 0.25 : 0.55);   // blocco N5b: chiazze di macchia sulla roccia (satellite)
       else roccia = true;
-    } else if (!ctr && this._banks(ce, cn)) {
+    } else if ((!ctr || (cn < 0 && Campi.at(ce, cn).tipo === 0)) && this._banks(ce, cn)) {      // a sud la CTR non classifica le sponde
       // blocco N5b (richiesta del committente): le sponde della gravina tra i due cigli sono calcare grigio-bianco con la
       // macchia a chiazze (satellite: sotto lo stadio e lungo tutto il torrente), non campi
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);
@@ -1956,6 +1959,7 @@ const Tiles = {
     let { kind, rings, ground, base, top, seed } = b;
     if (kind === 7) return this._castle(tb, b, pal, far);
     if (kind === 14) return Cimitero.building(tb, b, far, SURF.CAPPELLA);      // le file di cappelle del cimitero
+    if (kind === 15) return Tufara.building(tb, b, far);                       // ruderi della CTR a sud
     if (kind === 11) return;                          // tribune dello stadio: le disegna Details.stadio (blocco M1)
     if (kind === 12) {                                // blocco N4: ruderi del Casino di Meninni (Meninni, sezione 6d)
       if (far && b.name) (b.name === 'Casino Scacchi' ? Scacchi : Meninni).far(tb);   // da lontano il guscio; da vicino i dettagli (N5b: Casino Scacchi)
@@ -2135,21 +2139,30 @@ const Tiles = {
     put(shapes.round, c.copy(sotto[(k + vecchio) % 3]), e, g + 2 * s, n, 1.9 * s * a, 1.15 * s * (0.9 + 0.2 * h2), 1.9 * s * (2 - a), rot, sopra[k]);
   },
 
-  /**
-   * Gli uliveti della CTR a nord-ovest (Campi): filari nel verso del campo, un ulivo ogni 8 m (sesto INDICATIVO: la CTR dà solo
-   * il contorno). Stanno nella mesh del riquadro, non fra le istanze: si scaricano con lui. 21 triangoli l'uno, solo da vicino.
-   */
-  _uliviCampi(t, tb) {
-    const S = this._olF ??= (() => {
+  /** Forme degli alberi che stanno nella mesh del riquadro: chioma (15 triangoli), tronco (6) e la chioma da lontano (4). */
+  formeCampo() {
+    return this._olF ??= (() => {
       const I = this.treeShapes().round, P = I.attributes.position, su = [];
       for (let i = 0; i < P.count; i += 3) if (P.getY(i) + P.getY(i + 1) + P.getY(i + 2) > -1.8) for (let q = 0; q < 3; q++) su.push(P.getX(i + q), P.getY(i + q), P.getZ(i + q));
       const tronco = new THREE.CylinderGeometry(0.13, 0.22, 1, 3, 1, true).translate(0, 0.5, 0).toNonIndexed();
-      return { chioma: new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(su, 3)), tronco };
+      const lontana = new THREE.ConeGeometry(1.15, 2.4, 4, 1, true).toNonIndexed();
+      return { chioma: new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(su, 3)), tronco, lontana };
     })();
-    const p = 8, sotto = this._olC ??= ['#4f5d32', '#5a6a3b', '#495530'].map((x) => new THREE.Color(x)), sopra = this._olD ??= ['#8e9c7a', '#88977a', '#97a283'].map((x) => new THREE.Color(x));
+  },
+
+  /**
+   * Gli uliveti e i frutteti della CTR (Campi): filari nel verso del campo, un ulivo ogni 8 m, un albero da frutto ogni 6 (sesto e
+   * specie INDICATIVI: la CTR dà solo il contorno). Stanno nella mesh del riquadro, non fra le istanze: si scaricano con lui.
+   * 21 triangoli l'uno, solo da vicino.
+   */
+  _uliviCampi(t, tb) {
+    const S = this.formeCampo(), colori = (L) => L.map((x) => new THREE.Color(x));
+    const ULIVI = this._olC ??= { p: 8, y: 2, sotto: colori(['#4f5d32', '#5a6a3b', '#495530']), sopra: colori(['#8e9c7a', '#88977a', '#97a283']) };
+    const FRUTTA = this._olD ??= { p: 6, y: 1.9, sotto: colori(['#4d6a2f', '#587536', '#5f7a3c']), sopra: colori(['#7f9c4a', '#8aa653', '#769344']) };
     const bark = this._olT ??= new THREE.Color('#6b5f4f');
     Campi.lista.forEach((C, id) => {
-      if (C.tipo !== 3 || C.bb[0] > t.e1 || C.bb[1] < t.e0 || C.bb[2] > t.n1 || C.bb[3] < t.n0) return;
+      if ((C.tipo !== 3 && C.tipo !== Campi.TIPO.FRUTTETO) || C.bb[0] > t.e1 || C.bb[1] < t.e0 || C.bb[2] > t.n1 || C.bb[3] < t.n0) return;
+      const { p, y, sotto, sopra } = C.tipo === 3 ? ULIVI : FRUTTA;
       const u = [Math.cos(C.ang), Math.sin(C.ang)], v = [-u[1], u[0]], X = [t.e0, t.e1, t.e1, t.e0], Y = [t.n0, t.n0, t.n1, t.n1];
       const pu = X.map((x, k) => x * u[0] + Y[k] * u[1]), pv = X.map((x, k) => x * v[0] + Y[k] * v[1]);
       for (let i = Math.floor(Math.min(...pu) / p); i <= Math.ceil(Math.max(...pu) / p); i++) {
@@ -2159,10 +2172,10 @@ const Tiles = {
           if (e < t.e0 || e >= t.e1 || n < t.n0 || n >= t.n1 || h1 < 0.06 || Campi.at(e, n) !== C) continue;             // qualche fallanza
           if (Campi.at(e + 2, n) !== C || Campi.at(e - 2, n) !== C || Campi.at(e, n + 2) !== C || Campi.at(e, n - 2) !== C) continue;
           const s = 0.75 + h2 * 0.4;
-          if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n)) continue;
+          if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n) || Tufara.suGradone(e, n)) continue;
           const g = Terrain.heightAt(e, n), k = Math.floor(h2 * 2.999), rot = h1 * TAU;
           this.put(tb, S.tronco, bark, e, g - 0.2, n, 1.5, 1.5, 1.5, rot);
-          this.put(tb, S.chioma, sotto[k], e, g + 2 * s, n, 1.9 * s, 1.15 * s, 1.8 * s, rot, sopra[k]);
+          this.put(tb, S.chioma, sotto[k], e, g + y * s, n, 1.9 * s, 1.15 * s, 1.8 * s, rot, sopra[k]);
         }
       }
     });
@@ -2187,7 +2200,7 @@ const Tiles = {
         const h1 = hash2(t.si * 97 + gi, t.sj * 89 + gj), h2 = hash2(t.si * 31 + gi * 7, t.sj * 17 + gj * 5);
         const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
-        if (code === COVER.ULIVETO && Campi.at(e, n).tipo === 3) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
+        if (code === COVER.ULIVETO && [3, Campi.TIPO.FRUTTETO].includes(Campi.at(e, n).tipo)) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
         if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.sj, gj * 5 + t.si) < 0.5;
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
