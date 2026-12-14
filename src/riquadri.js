@@ -1273,8 +1273,9 @@ const Tiles = {
     // Streaming: gli strati preparati si consumano qui, quindi questi riquadri (centro storico e luoghi) non si rifanno
     // dai dati e non si scaricano mai. Nel canyon a nord-ovest (Capotenda) sono piccoli: si tengono in memoria (circa 1 MB in
     // tutto) e il riquadro si scarica e si rifà come gli altri.
-    // Così anche il riquadro a maglia fine del Parco di Bruno (a sud): pochi triangoli preparati, niente case del centro.
-    const tieni = strati.length > 0 && !t.seguaci?.length && Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && strati.reduce((s, q) => s + q.n, 0) < 6000));
+    // Così anche i riquadri a maglia fine del Parco di Bruno (a sud) e fra il ponte e lo stadio (a nord): pochi triangoli preparati, niente case del centro.
+    const preparati = strati.reduce((s, q) => s + q.n, 0), nord = t.n0 >= 300 && t.n1 <= 790 && t.e0 < 225 && t.e1 > -345;
+    const tieni = strati.length > 0 && !t.seguaci?.length && (nord ? preparati < 8000 : Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && preparati < 6000)));
     if (tieni && prima) { t.preTenuti = pre; for (const s of strati) s.stringi(); }
     t.fisso = !tieni && (t.fine || !!t.seguaci?.length || strati.length > 0);
     this._corrente = t;                                    // per _meshY
@@ -1297,7 +1298,7 @@ const Tiles = {
     Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
-    CanyonNord.build(t, tb, this);                     // muri lungo Via giudice Montea
+    CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1319,7 +1320,7 @@ const Tiles = {
     Parco.build(t, tb, this, true);
     this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
-    CanyonNord.build(t, tb, this, true);
+    CanyonNord.build(t, tb, this, SURF.PARETE, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);

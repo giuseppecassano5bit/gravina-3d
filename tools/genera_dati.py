@@ -2614,6 +2614,24 @@ ROCCIA_SUD = 7                        # m dalle linee «roccia affiorante»
 RUDERE_ALTO = 3.0                     # m: i ruderi senza punti di gronda (INDICATIVO)
 
 
+def gradoni_ctr(zips, zona, dtm_at):
+    """Le linee «roccia affiorante» della CTR nella zona: [est, nord, salto del DTM…], un punto ogni 6 m."""
+    gradoni = []
+    for l in opere.linee_ctr(zips, 'linea roccia'):
+        l = shapely.force_2d(l).intersection(zona)
+        for g in getattr(l, 'geoms', [l]):
+            if g.geom_type != 'LineString' or g.length < 8:
+                continue
+            m = max(1, round(g.length / 6))
+            P = np.array([g.interpolate(k / m, normalized=True).coords[0] for k in range(m + 1)])
+            T = np.gradient(P, axis=0)
+            T /= np.hypot(*T.T)[:, None]
+            V = np.column_stack([-T[:, 1], T[:, 0]])
+            z = [dtm_at(*(P + V * d).T) for d in (-2.5, 2.5)]
+            gradoni.append([round(float(v), 1) for q in zip(P[:, 0], P[:, 1], np.clip(np.nan_to_num(np.abs(z[1] - z[0])), 0.6, 3.0)) for v in q])
+    return gradoni
+
+
 def tufara_ctr(city, dtm_at, recinto):
     """I ruderi della CTR al posto delle case generiche (tipo 15), e GEO.tufara: gradoni [est, nord, salto…] e alberi isolati [est, nord…]."""
     from ctr_puglia import ctr_layer, ctr_points, ctr_punti
@@ -2628,23 +2646,31 @@ def tufara_ctr(city, dtm_at, recinto):
         h = float(np.median(a)) - float(np.median(z)) if a and z else 0
         b.update(kind=CITY_KIND['diroccato'], name=None, height=round(h, 1) if 1.5 <= h <= 9 else RUDERE_ALTO)
         alti.append(b['height'])
-    gradoni = []
-    for l in opere.linee_ctr(zips, 'linea roccia'):
-        l = shapely.force_2d(l).intersection(zona)
-        for g in getattr(l, 'geoms', [l]):
-            if g.geom_type != 'LineString' or g.length < 8:
-                continue
-            m = max(1, round(g.length / 6))
-            P = np.array([g.interpolate(k / m, normalized=True).coords[0] for k in range(m + 1)])
-            T = np.gradient(P, axis=0)
-            T /= np.hypot(*T.T)[:, None]
-            V = np.column_stack([-T[:, 1], T[:, 0]])
-            z = [dtm_at(*(P + V * d).T) for d in (-2.5, 2.5)]
-            gradoni.append([round(float(v), 1) for q in zip(P[:, 0], P[:, 1], np.clip(np.nan_to_num(np.abs(z[1] - z[0])), 0.6, 3.0)) for v in q])
+    gradoni = gradoni_ctr(zips, zona, dtm_at)
     alberi = [p[:2] for p in ctr_punti(zips, 'albero isolato') if zona.contains(Point(p[:2])) and not recinto.buffer(2).contains(Point(p[:2]))]
     print(f'  Tufara: {len(alti)} ruderi (muri {alti} m), {len(gradoni)} gradoni, salto mediano '
           f'{np.median([v for g in gradoni for v in g[2::3]]):.1f} m, {len(alberi)} alberi isolati')
     return {'gradoni': gradoni, 'alberi': flat(alberi)}
+
+
+# Dal Ponte Acquedotto allo Stadio (branch canyon-nord-ponte, 14/12/2026), CTR 454132 e 454131: contorno dei boschi, alberi isolati (quasi
+# tutti nella Pineta di Parco Robinson) e linee «roccia affiorante». Passo e specie degli alberi stanno in src/canyon-nord.js (INDICATIVI).
+CANYON_PONTE = (-345, 225, 285, 790)
+
+
+def canyon_nord_ctr(dtm_at):
+    """GEO.canyon_nord: {conifere, latifoglie: [contorni], alberi: [est, nord…], gradoni}."""
+    from ctr_puglia import ctr_layer, ctr_punti
+    zips, zona = fogli_puglia.zip_ctr(), box(CANYON_PONTE[0], CANYON_PONTE[2], CANYON_PONTE[1], CANYON_PONTE[3])
+    def boschi(descr):
+        u = shapely.union_all([Polygon(r).buffer(0.4) for r in ctr_layer(zips, 'pol', descr) if len(r) > 3]).intersection(zona).buffer(-0.4)
+        return [g for g in getattr(u, 'geoms', [u]) if g.area > 150]
+    conifere, latifoglie = boschi('bosco di conifere'), boschi('bosco di latifoglie')
+    alberi = [p[:2] for p in ctr_punti(zips, 'albero isolato') if zona.contains(Point(p[:2]))]
+    gradoni = gradoni_ctr(zips, zona, dtm_at)
+    print(f'  dal ponte allo stadio: conifere {sum(g.area for g in conifere) / 1e4:.1f} ha, latifoglie {sum(g.area for g in latifoglie) / 1e4:.1f} ha, {len(alberi)} alberi isolati, {len(gradoni)} gradoni di roccia')
+    anelli = lambda L: [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in L]
+    return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni}
 
 
 # Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza
@@ -4914,6 +4940,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         **({'cimitero': extra['cimitero']} if extra.get('cimitero') else {}),
         **({'cave': extra['cave']} if extra.get('cave') else {}),
         **({'tufara': extra['tufara']} if extra.get('tufara') else {}),
+        **({'canyon_nord': extra['canyon_nord']} if extra.get('canyon_nord') else {}),
         **({'parco': extra['parco']} if extra.get('parco') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
@@ -5093,7 +5120,7 @@ def main():
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
-        'tufara': tufara, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
+        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at) if dtm_at else None, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }
