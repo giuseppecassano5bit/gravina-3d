@@ -17,6 +17,12 @@ Prima di tutto:
    fitto** (`Forest`, oggi costruito all'avvio e mai scaricato: 192 000 triangoli sul PC, 104 000 sul telefono), prima di aggiungere
    un solo albero. Stima il peso fisso e misura con `scarico.mjs` e `memoria.mjs`.
 
+Numeri di partenza (fine di `perimetro-nord`, 14/12/2026; «telefono» è il profilo emulato su Mac):
+- telefono «centro» 348 063 triangoli (tetto 360 000), PC «centro» 457 317 (tetto 500 000), massimo 75 draw call sul PC, 60 fps;
+- **memoria JS dopo la pulizia: 94 MB sul telefono, 93 sul PC** (tetto 150; prima di canyon e campi 84 e 86);
+- memoria della scheda nel giro: telefono 144–165 MB, PC 151–166; `scarico`: 210 riquadri, 159 rifatti identici, 51 fissi;
+- `simula` 0/0/0, `rasoio` 0 case, `difetti` sotto 28 e galleggia 7, `interazioni` 87/87.
+
 Regole: branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta; fermati per
 mostrare gli scatti prima di push e PR. Non toccare i branch del 9 dicembre né i file non tracciati (`.claude/worktrees/`,
 `.codegraph/`, `.graphifyignore`). `dati/geo.json`, `quote.json`, `opere.json` e `dati/zolle/` non si modificano a mano. La cache dei
