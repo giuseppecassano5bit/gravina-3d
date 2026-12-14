@@ -6,6 +6,7 @@
  {"zona": [202, 7, 249, 58], "nota": "Isolato fra Via Ingannamorte e Via Cassese: altezze CTR (fase 3, B2, 11/12/2026)"},
  {"zona": [101, -112, 177, -60], "nota": "Isolato di Via Marconi e Piazza Pellicciari: altezze CTR (fase 3, B2, 11/12/2026)"},
  {"zona": [189, -91, 278, -26], "nota": "Isolato fra Viale Orsini e Via Borgo: altezze CTR (fase 3, B2, 11/12/2026)"},
- {"zona": [294, -67, 330, -22], "nota": "Isolato fra Viale Orsini e Via Matteotti: altezze CTR (fase 3, B2, 11/12/2026)"}
+ {"zona": [294, -67, 330, -22], "nota": "Isolato fra Viale Orsini e Via Matteotti: altezze CTR (fase 3, B2, 11/12/2026)"},
+ {"zona": [-10, 165, 165, 345, true], "nota": "Case affacciate sul Ponte Acquedotto e sul Belvedere, dietro fino a Via Fontana la Stella (canyon-nord-ponte, 14/12/2026)"}
 ]
 }
