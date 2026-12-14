@@ -2550,6 +2550,15 @@ def cimitero_ctr(city, edges):
     recinto = chiudi(shapely.union_all([corpo, *[m.buffer(0.2) for m in muri if m.distance(corpo.boundary) < 60]]), 20)
     recinto = max(getattr(recinto, 'geoms', [recinto]), key=lambda g: g.area).difference(vie)
     recinto = max(getattr(recinto, 'geoms', [recinto]), key=lambda g: g.area).simplify(0.5)
+    # la cinta continua: la CTR spezza il muro in tratti; qui corre lungo tutto il confine del recinto (35 cm dentro, mai sulla carreggiata) e si
+    # ferma solo dove c'è la schiena di una cappella. Dei tratti della carta restano quelli interni, lontani dal confine.
+    veri = sum(m.length for m in muri)
+    orlo = recinto.buffer(-0.35, join_style='mitre').exterior
+    cinta = orlo.difference(shapely.union_all(cappelle).buffer(0.3))
+    cinta = shapely.line_merge(cinta) if cinta.geom_type == 'MultiLineString' else cinta
+    interni = [m.difference(recinto.exterior.buffer(4)) for m in muri]
+    muri = [g.simplify(0.15) for m in [cinta, *interni] for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 0.6]
+    print(f'  cimitero: cinta {cinta.length:.0f} m di muro su {orlo.length:.0f} m di recinto, il resto schiene di cappelle (nella CTR {veri:.0f} m)')
     vecchi = [b for b in city if b['poly'].centroid.within(recinto)]
     coppie = sorted(((b['poly'].intersection(c).area, i, k) for i, b in enumerate(vecchi) for k, c in enumerate(cappelle)), reverse=True)
     preso, usata = {}, set()
@@ -2608,6 +2617,38 @@ def tufara_ctr(city, dtm_at, recinto):
     print(f'  Tufara: {len(alti)} ruderi (muri {alti} m), {len(gradoni)} gradoni, salto mediano '
           f'{np.median([v for g in gradoni for v in g[2::3]]):.1f} m, {len(alberi)} alberi isolati')
     return {'gradoni': gradoni, 'alberi': flat(alberi)}
+
+
+# Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza
+# (le viste di Earth del committente mostrano il muro continuo). L'ingresso ad arco è la «tettoia» con la croce accanto al ponte, gronda
+# 306,3 m. Il contorno del bosco viene a occhio dalle stesse viste (INDICATIVO): la CTR è del 2006 e lì dà ancora uliveti.
+PARCO_MURI = [[(-277.8, -298.7), (-303.7, -309.1), (-356.5, -329.8), (-460, -356.5), (-469.3, -358.8), (-482.6, -400.6), (-497.1, -445.7), (-503.3, -465), (-507.2, -477.1),
+               (-512.6, -494.1), (-520.6, -519), (-522.9, -526.6), (-522.8, -530.6), (-521.8, -534.5), (-509, -545.2), (-498.3, -554.3), (-341.8, -687.8), (-333.2, -695), (-329.5, -697.9), (-328.2, -697.9)],
+              [(-322.2, -702.6), (-321.7, -704.8), (-316.9, -708.8)]]
+PARCO_ARCO = [(-328, -697.7), (-322.4, -702.4)]          # spostato di 2 m verso il vialetto, che in OSM passa un po' più a ovest
+PARCO_VIALETTO = 3.2                  # m: largo fra i due bordi nella CTR
+PARCO_ARCO_ALTO = 4.3
+PARCO_CIGLIO = [(-203.4, -363), (-212, -369), (-218, -375.5), (-226, -386.5), (-238, -411), (-244, -422), (-247, -437), (-248.5, -452), (-253, -471), (-260.5, -491), (-263, -500.5), (-268.5, -505), (-271, -519),
+                (-276.5, -537), (-278.5, -537), (-282, -549), (-290.5, -557), (-291, -562), (-290, -572), (-293, -589), (-298, -600), (-296.5, -659), (-300, -664), (-299.5, -671), (-304, -680), (-306, -681), (-313.8, -704.9)]
+PARCO_BOSCO = [(-467, -365), (-482, -408), (-497, -453), (-470, -485), (-458, -520), (-462, -552), (-430, -573), (-400, -594), (-368, -603), (-352, -583), (-331, -571), (-327, -520), (-320, -470), (-317, -428), (-303, -398),
+               (-318, -372), (-327, -331), (-356, -335), (-410, -349)]
+
+
+def parco_ctr(edges, deco):
+    """GEO.parco: muri lungo le vie, muretto sul ciglio della gola, ingresso [est, nord, est, nord, altezza] e contorno del bosco. Mai sulla carreggiata."""
+    zona = box(-560, -740, -190, -280)
+    for d in deco:
+        if LineString(d['poly']).intersects(LineString(PARCO_ARCO)):
+            d['width'] = PARCO_VIALETTO
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.6, quad_segs=6) for e in edges if LineString(e['poly']).intersects(zona)])
+    def libere(linee):
+        out = [LineString(l).difference(vie) for l in linee]
+        return [g for m in out for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 1]
+    muri, ciglio = libere(PARCO_MURI), libere([PARCO_CIGLIO])
+    tolti = sum(LineString(l).length for l in PARCO_MURI) - sum(m.length for m in muri)
+    print(f'  Parco di Bruno: muro {sum(m.length for m in muri):.0f} m in {len(muri)} tratti (tolti {tolti:.0f} m sulle vie), muretto sul ciglio {sum(m.length for m in ciglio):.0f} m, '
+          f'bosco {Polygon(PARCO_BOSCO).area / 1e4:.1f} ha, arco a {LineString(PARCO_ARCO).distance(vie):.1f} m dalla via')
+    return {'muri': [flat(m.coords) for m in muri], 'ciglio': [flat(m.coords) for m in ciglio], 'arco': [*flat(PARCO_ARCO), PARCO_ARCO_ALTO], 'bosco': flat(PARCO_BOSCO)}
 
 
 def gerbido(grid, E, N):
@@ -4839,6 +4880,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         **({'cimitero': extra['cimitero']} if extra.get('cimitero') else {}),
         **({'cave': extra['cave']} if extra.get('cave') else {}),
         **({'tufara': extra['tufara']} if extra.get('tufara') else {}),
+        **({'parco': extra['parco']} if extra.get('parco') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -4991,6 +5033,7 @@ def main():
     sport_n5b = sportland(city)
     city = dopo_quelli_di_prima(city)
     cimitero, suoli = cimitero_ctr(city, edges + deco) if dtm_at else (None, [])      # dopo: le cappelle in più stanno in fondo a tutti
+    parco = parco_ctr(edges + deco, deco) if dtm_at else None
     tufara = tufara_ctr(city, dtm_at, Polygon(list(zip(cimitero['recinto'][::2], cimitero['recinto'][1::2])))) if dtm_at else None
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
@@ -5016,7 +5059,7 @@ def main():
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
-        'tufara': tufara, 'scacchi': scacchi, 'sportland': sport_n5b,
+        'tufara': tufara, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }

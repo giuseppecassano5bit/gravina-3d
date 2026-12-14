@@ -8,6 +8,7 @@ import { Campi } from './campi.js';
 import { Cave } from './cave.js';
 import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
+import { Parco } from './parco.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
@@ -1282,6 +1283,7 @@ const Tiles = {
     if (pre.alberi) tb.append(pre.alberi);
     this._uliviCampi(t, tb);
     Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
+    Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
@@ -1301,6 +1303,7 @@ const Tiles = {
     if (prima) this._trees(t, null, tb);
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
     Cimitero.build(t, tb, this, true);
+    Parco.build(t, tb, this, true);
     this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
     const s7 = tb.n;
@@ -2223,7 +2226,7 @@ const Tiles = {
           if (e < t.e0 || e >= t.e1 || n < t.n0 || n >= t.n1 || h1 < 0.06 || (far && (i + j) & 1) || Campi.at(e, n) !== C) continue;             // qualche fallanza
           if (Campi.at(e + 2, n) !== C || Campi.at(e - 2, n) !== C || Campi.at(e, n + 2) !== C || Campi.at(e, n - 2) !== C) continue;
           const s = 0.75 + h2 * 0.4;
-          if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n) || Tufara.suGradone(e, n)) continue;
+          if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n) || Tufara.suGradone(e, n) || Parco.inBosco(e, n)) continue;
           // sulle ripe della gola (oltre 27°) c'è roccia, non uliveto
           if (this._inGola(e, n) && Math.hypot(Terrain.heightAt(e + 2, n) - Terrain.heightAt(e - 2, n), Terrain.heightAt(e, n + 2) - Terrain.heightAt(e, n - 2)) > 2) continue;
           const g = Terrain.heightAt(e, n), k = Math.floor(h2 * 2.999), rot = h1 * TAU;

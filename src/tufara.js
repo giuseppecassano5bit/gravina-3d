@@ -5,6 +5,7 @@ import { DATA, GEO } from './dati.js';
 import { Campi } from './campi.js';
 import { Terrain } from './terreno.js';
 import { Buildings } from './edifici.js';
+import { Parco } from './parco.js';
 import { World } from './mondo.js';
 
 /**
@@ -101,7 +102,7 @@ const Tufara = {
         const h1 = hash2(i * 11 + 5, j * 19 + 7), h2 = hash2(i * 3 + 23, j * 5 + 1), e = (i + (h1 - 0.5) * 0.8) * p, n = (j + (h2 - 0.5) * 0.8) * p;
         if (!(Tiles.at(e, n) === t) || (far && (i + 2 * j) % 3) || fbm(e * 0.05, n * 0.05, 2) + h1 * 0.5 < 0.18) continue;
         const s = 0.7 + 0.6 * h2, k = Math.floor(h1 * 2.99);
-        if (Campi.at(e, n).tipo !== Campi.TIPO.INCOLTO || Terrain.conformer.clearance(e, n) < 1.4 * s + 0.8 || Buildings.occupied(e, n) || this.suGradone(e, n)) continue;
+        if (Campi.at(e, n).tipo !== Campi.TIPO.INCOLTO || Terrain.conformer.clearance(e, n) < 1.4 * s + 0.8 || Buildings.occupied(e, n) || this.suGradone(e, n) || Parco.inBosco(e, n)) continue;
         Tiles.put(tb, far ? F.lontana : F.chioma, verdi[k], e, Terrain.heightAt(e, n) + 0.45 * s, n, 1.4 * s, (far ? 0.6 : 0.95) * s, 1.3 * s, h1 * 6, chiari[k]);
         if (!far) this.count.cespugli++;
       }

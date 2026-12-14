@@ -4,6 +4,7 @@ import { Plane, TAU, hash2 } from './util.js';
 import { DATA, GEO } from './dati.js';
 import { Terrain } from './terreno.js';
 import { Buildings } from './edifici.js';
+import { Muri } from './muri.js';
 
 /**
  * Le sagome delle file sono edifici di tipo 14 (dati/zolle/citta.json); viali e aiuole li disegna lo shader dei campi
@@ -141,26 +142,8 @@ const Cimitero = {
   build(t, tb, Tiles, far = false) {
     const G = GEO.cimitero;
     if (!G || t.e0 > 180 || t.e1 < -240 || t.n0 > -550 || t.n1 < -800) return;
-    const pal = this.pal(), S = 0.18;
-    for (const flat of G.muri) {
-      const P = DATA.pairs(flat);
-      for (let i = 0; i + 1 < P.length; i++) {
-        const A = P[i], B = P[i + 1], l = Math.hypot(B[0] - A[0], B[1] - A[1]), m = Math.max(1, Math.ceil(l / (far ? 15 : 5))), o = [(-(B[1] - A[1]) / l) * S, ((B[0] - A[0]) / l) * S];
-        const X = Array.from({ length: m + 1 }, (_, k) => {
-          const e = A[0] + ((B[0] - A[0]) * k) / m, n = A[1] + ((B[1] - A[1]) * k) / m, lati = [-1.2, 0, 1.2].map((d) => Terrain.heightAt(e + (o[0] / S) * d, n + (o[1] / S) * d));
-          return { s: [e + o[0], n + o[1]], d: [e - o[0], n - o[1]], g: Math.min(...lati) - 0.5, y: Math.max(...lati) + this.MURO };
-        });
-        for (let k = 0; k < m; k++) {
-          const a = X[k], b = X[k + 1];
-          if (Tiles.at((a.s[0] + b.d[0]) / 2, (a.s[1] + b.d[1]) / 2) !== t) continue;
-          const V = (p, y) => [p[0], y, -p[1]];
-          tb.quad(V(a.s, a.g), V(b.s, b.g), V(b.s, b.y), V(a.s, a.y), pal.cinta, null, [o[0], 0, -o[1]]);
-          tb.quad(V(a.d, a.g), V(b.d, b.g), V(b.d, b.y), V(a.d, a.y), pal.cinta, null, [-o[0], 0, o[1]]);
-          tb.quad(V(a.s, a.y), V(b.s, b.y), V(b.d, b.y), V(a.d, a.y), pal.cima, null, [0, 1, 0]);
-          for (const [x, out] of [[a, -1], [b, 1]]) if (!far && (out < 0 ? k === 0 : k === m - 1)) tb.quad(V(x.s, x.g), V(x.d, x.g), V(x.d, x.y), V(x.s, x.y), pal.cinta, null, [out * o[1], 0, out * o[0]]);
-        }
-      }
-    }
+    const pal = this.pal();
+    for (const flat of G.muri) Muri.muro(tb, DATA.pairs(flat), t, Tiles, far, { alto: this.MURO, colore: pal.cinta, cima: pal.cima });
     for (const [e, n, r] of this.alberi()) if (Tiles.at(e, n) === t) this._cipresso(tb, e, n, r, far);
     if (far || !G.fontana.length) return;
     const ring = DATA.pairs(G.fontana), [e, n] = Plane.centroid(ring);
