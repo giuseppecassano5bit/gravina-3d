@@ -1629,11 +1629,22 @@ const Tiles = {
       put(A, B, D, zone, lato);
     };
     // Versione lontana: primo triangolo di ogni cella, per ritrovare in fretta la quota (vie lontane)
+    const punto = (k) => [vE[k], vN[k], vY[k], vZone[k], vSide[k]], mezzo = (A, B) => { const e = (A[0] + B[0]) / 2, n = (A[1] + B[1]) / 2; return [e, n, H(e, n), Math.max(A[3], B[3]), A[4]]; };
     const cells = coarse ? (t.farCells = { m, c, start: new Int32Array(m * m + 1) }).start : null;
     for (let j = 0; j < m; j++) {
       for (let i = 0; i < m; i++) {
         const k00 = j * stride + i, k10 = k00 + 1, k01 = k00 + stride, k11 = k01 + 1;
         if (cells) cells[j * m + i] = tb.n;
+        // gola a sud: da vicino le celle lungo il torrente si dividono in quattro
+        const pezzi = coarse ? null : MeshFit.pezzi(t, i, j, punto, mezzo);
+        if (pezzi) {
+          for (const p of pezzi) {
+            const [A, B, D] = p.map((v) => [v[0], v[2], -v[1]]), zone = Math.max(p[0][3], p[1][3], p[2][3]);
+            tinta(A, B, D, zone, p[0][4]);
+            put(A, B, D, zone, p[0][4]);
+          }
+          continue;
+        }
         if ((i + j) & 1) { pushTri(k00, k10, k11); pushTri(k00, k11, k01); }
         else { pushTri(k00, k10, k01); pushTri(k10, k11, k01); }
       }
@@ -1714,6 +1725,9 @@ const Tiles = {
    */
   _ripido(e, n) { const k = Relief.coverAt(e, n); return k === COVER.GERBIDO || k === COVER.ROCCIA ? 0.915 : 0.8; },
 
+  /** Nella gola a sud, dove le ripe sono quelle della CTR (Relief.ripe)? Lì da 33° in su è roccia viva, anche accanto a un campo. */
+  _inGola(e, n) { const G = Relief.ripe[0]; return !!G && e > G.e0 && e < G.e1 && n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < 75; },
+
   /** Colore del suolo fuori dal centro storico: pareti di roccia, letto del torrente, uso del suolo reale. */
   _groundColor(c, pal, { cy, slope, zone, ce, cn }, out = null) {
     const r = hash2(Math.round(ce * 3), Math.round(cn * 3));
@@ -1732,6 +1746,10 @@ const Tiles = {
       if (slope < 0.9) c.lerp(pal.slope, 0.25);
     } else if (Sportland.gravel(ce, cn)) {
       c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
+    } else if (ctr && slope < 0.84 && this._inGola(ce, cn)) {
+      World.rockColor(c, ce, cn);                        // calcare chiaro, con la macchia a chiazze sulle facce meno ripide (Earth)
+      if (slope > 0.7 && fbm(ce * 0.06, cn * 0.06, 2) > 0.12) c.lerp(pal.scrubDark, 0.5);
+      roccia = true;
     } else if (slope < (colto ? 0.6 : ctr ? this._ripido(ce, cn) : 0.8)) {
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);        // strati di tufo, come nel canyon
       if (Relief.coverAt(ce, cn) === COVER.CAVA) { Cave.colore(c, ce, cn).multiplyScalar(0.95); roccia = true; }      // le scarpate fra una cava e l'altra
@@ -1904,7 +1922,8 @@ const Tiles = {
       else if (!c.vicini?.has(t)) vy = null;
     }
     const L = vy && MeshFit.locate(t, e, n, this._ml ??= { k: [0, 0, 0], l: [0, 0, 0] });
-    return L ? L.l[0] * vy[L.k[0]] + L.l[1] * vy[L.k[1]] + L.l[2] * vy[L.k[2]] : Terrain.heightAt(e, n);
+    if (!L) return Terrain.heightAt(e, n);
+    return MeshFit._fine(t, L.i, L.j, e, n, (k) => vy[k]) ?? L.l[0] * vy[L.k[0]] + L.l[1] * vy[L.k[1]] + L.l[2] * vy[L.k[2]];
   },
 
   /**
@@ -2204,6 +2223,8 @@ const Tiles = {
           if (Campi.at(e + 2, n) !== C || Campi.at(e - 2, n) !== C || Campi.at(e, n + 2) !== C || Campi.at(e, n - 2) !== C) continue;
           const s = 0.75 + h2 * 0.4;
           if (Terrain.conformer.clearance(e, n) < 2.2 * s + 0.6 || Buildings.occupied(e, n) || Tufara.suGradone(e, n)) continue;
+          // sulle ripe della gola (oltre 27°) c'è roccia, non uliveto
+          if (this._inGola(e, n) && Math.hypot(Terrain.heightAt(e + 2, n) - Terrain.heightAt(e - 2, n), Terrain.heightAt(e, n + 2) - Terrain.heightAt(e, n - 2)) > 2) continue;
           const g = Terrain.heightAt(e, n), k = Math.floor(h2 * 2.999), rot = h1 * TAU;
           if (far) { this.put(tb, S.lontana, sotto[k], e, g + 1.9 * s, n, 2.1 * s, 1.1 * s, 2 * s, rot, sopra[k]); continue; }
           this.put(tb, S.tronco, bark, e, g - 0.2, n, 1.5, 1.5, 1.5, rot);
@@ -2372,6 +2393,7 @@ const Tiles = {
  * serve: prima si abbassa (la via non va mai coperta), poi si alza. Gli scarti entrano in
  * Terrain.heightAt interpolati sul triangolo, così case, alberi e dettagli restano sulla maglia.
  */
+const GOLA_FINE = 45;        // m dal torrente: fin qui, nella gola a sud, la maglia è a metà passo
 const MeshFit = {
   ready: false,
 
@@ -2412,10 +2434,68 @@ const MeshFit = {
         const l1 = ((P[b + 1] - P[d + 1]) * (e - P[d]) + (P[d] - P[b]) * (n - P[d + 1])) / det;
         const l2 = ((P[d + 1] - P[a + 1]) * (e - P[d]) + (P[a] - P[d]) * (n - P[d + 1])) / det, l3 = 1 - l1 - l2;
         if (l1 >= -1e-6 && l2 >= -1e-6 && l3 >= -1e-6) {
-          out.k[0] = tris[h]; out.k[1] = tris[h + 1]; out.k[2] = tris[h + 2]; out.l[0] = l1; out.l[1] = l2; out.l[2] = l3;
+          out.k[0] = tris[h]; out.k[1] = tris[h + 1]; out.k[2] = tris[h + 2]; out.l[0] = l1; out.l[1] = l2; out.l[2] = l3; out.i = i; out.j = j;
           return out;
         }
       }
+    }
+    return null;
+  },
+
+  /**
+   * Le celle della gola a sud che si dividono in quattro (14/12/2026): a 7,5 m le ripe della CTR si perdono, a 3,75 no. Entro
+   * GOLA_FINE metri dal torrente, lontano dalle vie (lì i vertici li sceglie `fit`). Uint8Array m × m, o null se non ce ne sono.
+   */
+  fitte(t) {
+    if (t._fitte !== undefined) return t._fitte;
+    const c = t.cell, m = Math.round(Tiles.size / c), G = Relief.ripe[0];
+    if (!G || t.e1 <= G.e0 || t.e0 >= G.e1 || t.n1 <= G.n0 || t.n0 >= G.n1 || !Terrain.conformer) return (t._fitte = null);
+    const F = new Uint8Array(m * m);
+    let q = 0;
+    for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) {
+      const e = t.e0 + (i + 0.5) * c, n = t.n0 + (j + 0.5) * c;
+      if (n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < GOLA_FINE && Terrain.conformer.clearance(e, n) > 9) F[j * m + i] = 1, q++;
+    }
+    return (t._fitte = q ? F : null);
+  },
+
+  /**
+   * I triangoli della cella (i, j), se è fitta o tocca una cella fitta; null: i due di sempre. `V(k)` dà il vertice k della maglia e
+   * `mezzo(A, B)` quello a metà lato ([est, nord, quota]). Sui lati del riquadro niente vertici in più: il vicino non cambia.
+   * Una cella fitta è un ventaglio attorno al centro; una accanto divide solo i triangoli sui lati in comune (nessuna fessura).
+   */
+  pezzi(t, i, j, V, mezzo) {
+    const F = this.fitte(t);
+    if (!F) return null;
+    const m = Math.round(Tiles.size / t.cell), st = m + 1, f = (a, b) => a >= 0 && b >= 0 && a < m && b < m && F[b * m + a] === 1, io = f(i, j);
+    const rotto = [j > 0 && (io || f(i, j - 1)), i < m - 1 && (io || f(i + 1, j)), j < m - 1 && (io || f(i, j + 1)), i > 0 && (io || f(i - 1, j))];   // sud, est, nord, ovest
+    if (!io && !rotto.some(Boolean)) return null;
+    const k00 = j * st + i, C = [V(k00), V(k00 + 1), V(k00 + st + 1), V(k00 + st)], M = rotto.map((r, q) => (r ? mezzo(C[q], C[(q + 1) % 4]) : null)), out = [];
+    if (io) {
+      const A = C.flatMap((v, q) => (M[q] ? [v, M[q]] : [v])), o = mezzo(mezzo(C[0], C[2]), mezzo(C[1], C[3]));
+      A.forEach((v, q) => out.push([o, v, A[(q + 1) % A.length]]));
+      return out;
+    }
+    // la diagonale di sempre: ogni triangolo ha due lati della cella, con 0, 1 o 2 vertici a metà
+    for (const [a, b, d] of (i + j) & 1 ? [[0, 1, 2], [2, 3, 0]] : [[1, 2, 3], [3, 0, 1]]) {
+      const p = M[a], q = M[b], A = C[a], B = C[b], D = C[d];
+      if (p && q) out.push([p, B, q], [A, p, q], [A, q, D]);
+      else if (p) out.push([A, p, D], [p, B, D]);
+      else if (q) out.push([A, B, q], [A, q, D]);
+      else out.push([A, B, D]);
+    }
+    return out;
+  },
+
+  /** Quota di (e, n) nella cella (i, j) divisa da `pezzi`, con le quote dei vertici `vy(k)`; null se la cella è intera. */
+  _fine(t, i, j, e, n, vy) {
+    if (!this.fitte(t)) return null;
+    const { P } = this.grid(t), mezzo = (A, B) => { const x = (A[0] + B[0]) / 2, y = (A[1] + B[1]) / 2; return [x, y, Terrain.heightAt(x, y)]; };
+    for (const [A, B, D] of this.pezzi(t, i, j, (k) => [P[k * 2], P[k * 2 + 1], vy(k)], mezzo) ?? []) {
+      const det = (B[1] - D[1]) * (A[0] - D[0]) + (D[0] - B[0]) * (A[1] - D[1]);
+      if (Math.abs(det) < 1e-9) continue;
+      const l1 = ((B[1] - D[1]) * (e - D[0]) + (D[0] - B[0]) * (n - D[1])) / det, l2 = ((D[1] - A[1]) * (e - D[0]) + (A[0] - D[0]) * (n - D[1])) / det, l3 = 1 - l1 - l2;
+      if (l1 >= -1e-5 && l2 >= -1e-5 && l3 >= -1e-5) return l1 * A[2] + l2 * B[2] + l3 * D[2];
     }
     return null;
   },
@@ -2450,7 +2530,8 @@ const MeshFit = {
   /** Quota della maglia vicina definitiva nel punto (e, n), anche se il riquadro non è ancora costruito (dopo `fit`). */
   quota(e, n) {
     const t = Tiles.at(e, n), L = t && this.locate(t, e, n, this._q ??= { k: [0, 0, 0], l: [0, 0, 0] });
-    return L ? L.l[0] * this.base(t, L.k[0]) + L.l[1] * this.base(t, L.k[1]) + L.l[2] * this.base(t, L.k[2]) : Terrain.heightAt(e, n);
+    if (!L) return Terrain.heightAt(e, n);
+    return this._fine(t, L.i, L.j, e, n, (k) => this.base(t, k)) ?? L.l[0] * this.base(t, L.k[0]) + L.l[1] * this.base(t, L.k[1]) + L.l[2] * this.base(t, L.k[2]);
   },
   /** Libera le quote tenute da parte da `quota`. */
   pulisci() { for (const t of Tiles.list) t._fy = t._side = null; },

@@ -344,13 +344,16 @@ const Relief = {
     for (let k = 0; !rc.done;) { const code = rc.int(), run = rc.int(); cover.fill(code, k, k + run); k += run; }
     Object.assign(this, { cover, cstep: C.passo, cnx: C.nx, cny: C.ny });
     this.fasce = (GEO.fascia ?? []).map((F) => leggi(F, F.e0, F.n0));
+    this.ripe = GEO.ripe ? [leggi(GEO.ripe, GEO.ripe.e0, GEO.ripe.n0)] : [];
   },
   /**
    * Canyon a nord-ovest e a sud di San Michele: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la
    * valletta nord (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalle fasce, che non si sovrappongono.
+   * Nella gola a sud si aggiungono le ripe delle linee quotate della CTR, a 3,75 m (GEO.ripe, `quote_ripe`).
    */
-  scarto(e, n) {
-    for (const G of this.fasce) {
+  scarto(e, n) { return this._legge(this.fasce, e, n) + this._legge(this.ripe, e, n); },
+  _legge(griglie, e, n) {
+    for (const G of griglie) {
       if (e < G.e0 || e >= G.e1 || n < G.n0 || n >= G.n1) continue;
       const x = (e - G.e0) / G.step, y = (n - G.n0) / G.step, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * G.nx + i, h = G.h;
       return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + G.nx], h[k + G.nx + 1], fx), fy);

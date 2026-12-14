@@ -2182,7 +2182,7 @@ def letto_ctr(river, largo, prima, dtm_at):
     """
     n, m = next(i for i, w in enumerate(largo) if not w), len(prima)
 
-    def letto(P, taglia):
+    def letto(P, taglia, sponde=None):
         asse = LineString(P)
         S = np.arange(0, asse.length + 4, 5.0)
         z = []
@@ -2191,15 +2191,70 @@ def letto_ctr(river, largo, prima, dtm_at):
             l = math.hypot(b.x - a.x, b.y - a.y) or 1
             o = np.arange(-6, 6.1, 2)
             z.append(float(np.min(dtm_at(p.x - (b.y - a.y) / l * o, p.y + (b.x - a.x) / l * o))))
+            if sponde is not None:                             # a sud la sponda più bassa della CTR: il DTM a 8 m la dà 1–2 m più alta
+                d = np.hypot(sponde[:, 0] - p.x, sponde[:, 1] - p.y)
+                if d.min() < 12:
+                    z[-1] = float(sponde[d < 12, 2].min())
         k = np.exp(-((S[:, None] - S[None]) / 15) ** 2)
         z = taglia(k @ np.array(z) / k.sum(1))
         z = (np.minimum.accumulate(z) + np.maximum.accumulate(z[::-1])[::-1]) / 2
         return np.interp([asse.project(Point(p)) for p in P], S, z)
     P = np.array(river.coords)
     nord = letto(P[:n], lambda z: np.maximum(z, prima[0]))
-    sud = letto(P[n + m:], lambda z: np.minimum(z, prima[-1]))
+    sud = letto(P[n + m:], lambda z: np.minimum(z, prima[-1]), sponde_ctr())
     print(f'  acqua del torrente: da {nord[0]:.1f} a {nord[-1]:.1f} m s.l.m., poi {prima[0]:.1f}…{prima[-1]:.1f}, a sud da {sud[0]:.1f} a {sud[-1]:.1f}')
     return np.concatenate([nord, prima, sud])
+
+
+# Le ripe del canyon a sud (14/12/2026): il DTM a 8 m le liscia (in un quarto della gola sta a più di 2 m dalle linee quotate e non ha una
+# parete oltre i 45°). Qui la forma è quella delle linee 3D della CTR (curve a 1 m, sponde, roccia affiorante, muri a secco, scarpate),
+# unite in triangoli: il diorama le legge come scarto dalle altre griglie, a RIPE_PASSO m, e raffina la maglia fino a RIPE_MAGLIA dall'alveo.
+RIPE = (-420, -45, -870, -217.5)      # m: ingombro della griglia
+RIPE_PASSO = 3.75
+RIPE_LARGA = (62, 88)                 # m dal torrente: piena fino a, zero oltre
+RIPE_LINEE = ('curva di livello', 'fiume', 'linea roccia', 'ciglio', 'piede', 'scarpata', 'strada', 'bordo di campestre', 'muro a secco', 'limite di coltura', 'vialetto')
+
+
+def sponde_ctr():
+    """Le quote (est, nord, m s.l.m.) delle due sponde del torrente nella CTR, a sud."""
+    L = [l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume rappresentabile') if l.intersects(box(*[FASCIA_SUD[k] for k in (0, 2, 1, 3)]))]
+    return np.array([c for l in L for c in l.coords if c[2] > 200])
+
+
+def quote_ripe(fini, fascia, river):
+    """Scarti (m) delle linee quotate della CTR dalla quota che il diorama legge già (griglia fine + fascia), nella gola a sud."""
+    import matplotlib.tri as mtri                              # triangolazione delle linee (requirements.txt)
+    largo, zona = RIPE_LARGA[1] + 30, box(RIPE[0], RIPE[2], RIPE[1], RIPE[3])
+    asse, P = river.intersection(zona.buffer(60)), []
+    shapely.prepare(asse)
+    for d in RIPE_LINEE:
+        for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d):
+            if l.distance(asse) > largo:
+                continue
+            c = shapely.get_coordinates(shapely.segmentize(l, 3), include_z=True)
+            lontano = shapely.distance(asse, shapely.points(c[:, :2]))
+            # le vie che scavalcano la gola (il ponte della SP 243) non sono terreno
+            P.append(c[(c[:, 2] > 200) & (lontano < largo) & ((d != 'strada') | (lontano > 18))])
+    P = np.concatenate(P)
+    P = P[np.unique(P[:, :2].round(1), axis=0, return_index=True)[1]]
+    tri = mtri.LinearTriInterpolator(mtri.Triangulation(P[:, 0], P[:, 1]), P[:, 2])
+    E, N = np.arange(RIPE[0], RIPE[1] + 1, RIPE_PASSO), np.arange(RIPE[2], RIPE[3] + 1, RIPE_PASSO)
+    EE, NN = np.meshgrid(E, N)
+    Q = shapely.points(EE, NN)
+    t = np.clip((shapely.distance(asse, Q) - RIPE_LARGA[0]) / (RIPE_LARGA[1] - RIPE_LARGA[0]), 0, 1)
+    w = 1 - t * t * (3 - 2 * t)
+    for k, v in ((NN - RIPE[2], 45), (RIPE[3] - NN, 30)):     # ai due capi sfuma
+        w = w * np.clip(k / v, 0, 1)
+    for profilo, _, fine_m in RIPIANI:                         # dove il ripiano della via è già preso dalla CTR
+        w = w * np.clip((shapely.distance(LineString([p[:2] for p in profilo]), Q) - fine_m) / 8, 0, 1)
+    q = [{**F, 'z': np.round(F['z'] / FASCIA_Q) * FASCIA_Q} for F in fascia]
+    ora = griglia_diorama(None, [{**f, 'z': ALT0 + np.round((f['z'] - ALT0) / 0.25) * 0.25} for f in fini], q)
+    z, s = np.ma.filled(tri(EE, NN), np.nan), np.zeros_like(EE)
+    for j, i in zip(*np.nonzero((w > 0) & np.isfinite(z))):
+        s[j, i] = w[j, i] * (z[j, i] - ora(EE[j, i], NN[j, i]))
+    s = np.round(s / FASCIA_Q) * FASCIA_Q
+    print(f'  ripe del canyon a sud dalla CTR: {len(P)} punti quotati, griglia {E.size} × {N.size} ogni {RIPE_PASSO} m, {np.count_nonzero(s)} diversi, scarti da {s.min():.1f} a {s.max():.1f} m')
+    return {'e0': RIPE[0], 'n0': RIPE[2], 'z': s}
 
 
 def quote_fascia(dtm_at, fini, river):
@@ -4750,16 +4805,17 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
     quote = {
         '_nota': 'Generato da tools/genera_dati.py: non modificare a mano. Quote del terreno fuori dal centro storico, rispetto a meta.quota0 di geo.json: '
                  'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). `dem` è la griglia larga di tutta l\'area, `fini` quelle delle zolle coperte dal DTM '
-                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon, a nord-ovest e a sud. Dati.carica le mette in GEO.dem, GEO.fini e GEO.fascia.',
+                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon, a nord-ovest e a sud, e `ripe` quelli delle linee quotate della CTR, in più, nella gola a sud. Dati.carica le mette in GEO.dem, GEO.fini, GEO.fascia e GEO.ripe.',
         'dem': griglia(extra['ground'], DEM_STEP),
         'fini': [{'zolla': f['zolla'], 'e0': f['e0'], 'n0': f['n0'], **griglia(f['z'], FINE_STEP)} for f in extra['fini']],
     }
     if extra.get('fascia'):
-        def scarti(F):
+        def scarti(F, passo=FASCIA_PASSO):
             q = np.round(F['z'] / FASCIA_Q).astype(int)
-            return {'e0': F['e0'], 'n0': F['n0'], 'passo': FASCIA_PASSO, 'nx': q.shape[1], 'ny': q.shape[0], 'q': FASCIA_Q,
+            return {'e0': F['e0'], 'n0': F['n0'], 'passo': passo, 'nx': q.shape[1], 'ny': q.shape[0], 'q': FASCIA_Q,
                     'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
         quote['fascia'] = [scarti(F) for F in extra['fascia']]
+        quote['ripe'] = scarti(extra['ripe'], RIPE_PASSO)
     righe = lambda v: '[\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]' if v else '[]'
     opere_txt = '{\n' + ',\n'.join(f'  {dump(k)}: {righe(v) if isinstance(v, list) else dump(v)}' for k, v in extra['opere'].items()) + '\n}\n'
     return '{\n' + ',\n'.join(keys) + '\n}\n', opere_txt, '{\n' + ',\n'.join(f'  {dump(k)}: {dump(v)}' for k, v in quote.items()) + '\n}\n'
@@ -4891,17 +4947,18 @@ def main():
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
-    riverY, largo, fascia = river_bed(feats['river'], letto, 30 if dtm_at else 60), None, None
+    riverY, largo, fascia, ripe = river_bed(feats['river'], letto, 30 if dtm_at else 60), None, None, None
     if dtm_at is not None:
         feats['river'], largo, (giu, sud) = asse_ctr(feats['river'])
         riverY = letto_ctr(feats['river'], largo, riverY[giu:sud], dtm_at)
         fascia = quote_fascia(dtm_at, fini, feats['river'])
+        ripe = quote_ripe(fini, fascia, feats['river'])
     rails = build_rails(data)
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
                             lambda e: in_z0(e) or e['name'] == BRIDGE_ROUTE_NAME),
         'ground': ground, 'fini': fini, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
-        'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'rims': cigli_veri(rims),
+        'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'ripe': ripe, 'rims': cigli_veri(rims),
         'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
         'sport': sport, 'm2': luoghi_m2(osm_m2()),
