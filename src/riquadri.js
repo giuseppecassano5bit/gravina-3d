@@ -329,7 +329,7 @@ function cityMaterial() {
               t = mix(t, ${v3('#86834d')}, smoothstep(0.2, 0.7, px / 2.5));
             }
             // capezzagna d'erba sul confine (circa 1 m), da vicino
-            t = mix(t, ${v3('#8b8f52')}, (1.0 - smoothstep(0.6, 0.85, k.w)) * 0.75 * vic);
+            t = mix(t, ${v3('#8b8f52')}, (1.0 - smoothstep(0.25, 0.6, k.w)) * 0.75 * vic);
             c = t * luce;
           }
         } else if (vInfo.z > 0.5) {
@@ -1263,6 +1263,7 @@ const Tiles = {
     if (pre.alberiLontani) tb.append(pre.alberiLontani);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
+    this._rails(t, tb, true);
     Alveo.buildLontano(t, tb, this, (x, z, y) => this._sopra(t, tb, x, z, y));
     Sottopassi.build(t, tb);                           // anche da lontano: la trincea non resta un buco
     Trincee.build(t, tb, this);
@@ -1657,7 +1658,7 @@ const Tiles = {
     } else {
       let campo = 0;
       const code = Relief.coverAt(ce, cn), neutro = this._neutro ??= new THREE.Color('#ada468'), vero = [SURF.CAMPO, 1, 2, neutro.r * 0.3 + neutro.g * 0.5 + neutro.b * 0.2];
-      if (ctr && (code === COVER.CAMPAGNA || code === COVER.CAMPO || code === COVER.ULIVETO || (code === COVER.VIGNA && colto))) {
+      if (ctr && (code === COVER.CAMPAGNA || code === COVER.CAMPO || code === COVER.ULIVETO || (code === COVER.VIGNA && (colto || ce < -840)))) {
         // il colore del campo lo mette lo shader (Campi); qui il suolo di margine, e il chiaro-scuro della faccia
         const f = fbm(ce * 0.03, cn * 0.03, 2);
         c.copy(neutro).lerp(pal.scrub, f > 0.08 ? 0.75 : 0.2 * r).multiplyScalar(0.94 + r * 0.12);        // incolto: erba secca, a chiazze d'arbusti
@@ -1836,8 +1837,11 @@ const Tiles = {
     (t.walls ??= []).push([P[0], -P[2], Q[0], -Q[2], Math.min(ya, yb) - 0.25 - giu]);
   },
 
-  /** Binari: massicciata larga 3,2 m, traversine e rotaie disegnate dallo shader. */
-  _rails(t, tb) {
+  /**
+   * Binari: massicciata larga 3,2 m, traversine e rotaie disegnate dallo shader. Con `rialzo` (versione lontana) si ridisegnano
+   * solo i pezzi che la maglia larga coprirebbe: prima vicino a Via Madonna della Stella la FAL sembrava interrotta per 20 m.
+   */
+  _rails(t, tb, rialzo = false) {
     const white = new THREE.Color('#ffffff'), half = 1.6;
     for (const { line, i } of t.rails) {
       const P = line.pts, g = line.gauge ? 0.72 : 0.48;
@@ -1847,6 +1851,13 @@ const Tiles = {
         return [[P[k][0] + ne * half, y, -(P[k][1] + nn * half)], [P[k][0] - ne * half, y, -(P[k][1] - nn * half)]];
       };
       const [La, Ra] = at(i), [Lb, Rb] = at(i + 1), sa = i * 4, sb = (i + 1) * 4;
+      if (rialzo) {                                      // solo i pezzi che la maglia lontana copre, appoggiati sopra
+        if (line.bridge) continue;
+        const V = [La, Ra, Lb, Rb], su = [[La, Ra], [Lb, Rb]].map(([A, B]) => Math.max(...[0, 0.5, 1].map((k) => this._sopra(t, tb, lerp(A[0], B[0], k), lerp(A[2], B[2], k), A[1]))));
+        if (su[0] - La[1] < 0.16 && su[1] - Lb[1] < 0.16) continue;
+        V.forEach((v, k) => { v[1] = su[k >> 1] + 0.1; });
+        this.railAlzati = (this.railAlzati ?? 0) + 1;
+      }
       tb.quad(La, Ra, Rb, Lb, white, [SURF.RAIL, half, g, sa, SURF.RAIL, -half, g, sa, SURF.RAIL, -half, g, sb, SURF.RAIL, half, g, sb], [0, 1, 0]);
       if (line.bridge) this._viaduct(tb, line, i, La, Ra, Lb, Rb);
     }

@@ -4,21 +4,23 @@ import { Plane, hash2 } from './util.js';
 import { CODEC, GEO } from './dati.js';
 
 /**
- * I poligoni si dipingono una volta in una griglia da 1 m (un byte per cella: il numero del campo). La legge lo shader della
- * città (tipo CAMPO con b = 2): confini netti a qualunque distanza e senza triangoli in più, anche nella versione lontana. La
- * griglia sta in una sola texture da circa 2 MB, fatta qui dal codice. Le ultime righe dicono di ogni campo il tipo, il verso
- * dei solchi e un numero a caso (tinta e coltura sono INDICATIVE: la CTR dice solo «seminativo»).
+ * I poligoni si dipingono una volta in una griglia da PASSO m, due byte per cella: il numero del campo e quanto la cella è
+ * lontana dal confine (`_distanze`). La legge lo shader della città (tipo CAMPO con b = 2), quattro letture per pixel: confini
+ * netti a qualunque distanza e senza triangoli in più, anche nella versione lontana. È una sola texture da circa 2 MB, fatta
+ * qui dal codice. Le ultime righe dicono di ogni campo il tipo, il verso dei solchi e un numero a caso (tinta e coltura sono
+ * INDICATIVE: la CTR dice solo «seminativo»).
  * Numero 0: niente (strade, case, canyon); 1: incolto; da 2 in su un campo ciascuno.
  */
+const PASSO = 1.5;            // m: lato delle celle della griglia
 const Campi = {
   TIPO: { VUOTO: 0, INCOLTO: 1, SEMINATIVO: 2, ULIVETO: 3, VIGNETO: 4 },
-  RIGHE: 3,
+  RIGHE: 3, PASSO,
   lista: [], id: null,
 
   init() {
     const G = GEO.campi;
     if (!G) return;
-    const [e0, e1, n0, n1] = G.box, nx = e1 - e0, ny = n1 - n0, id = new Uint8Array(nx * (ny + this.RIGHE)), r = CODEC.reader(G.dati);
+    const [e0, e1, n0, n1] = G.box, nx = Math.floor((e1 - e0) / this.PASSO), ny = Math.floor((n1 - n0) / this.PASSO), id = new Uint8Array(nx * (ny + this.RIGHE)), r = CODEC.reader(G.dati);
     Object.assign(this, { e0, e1, n0, n1, nx, ny, id });
     this.lista = [{ tipo: 0, ang: 0 }, { tipo: 1, ang: 0 }];
     const [oe, , on] = GEO.meta.area;
@@ -35,16 +37,38 @@ const Campi = {
       id[(ny + 1) * nx + k] = Math.round((c.ang / Math.PI) * 180);
       id[(ny + 2) * nx + k] = Math.floor(hash2(k * 7 + 3, k * 13 + 5) * 255.99);
     });
-    const T = this.texture = new THREE.DataTexture(id, nx, ny + this.RIGHE, THREE.RedFormat, THREE.UnsignedByteType);
+    const T = this.texture = new THREE.DataTexture(this._distanze(), nx, ny + this.RIGHE, THREE.RGFormat, THREE.UnsignedByteType);
     T.unpackAlignment = 1;                               // filtro «nearest» e niente mipmap: sono numeri, non colori
+    T.onUpdate = () => { T.image.data = null; };         // già sulla scheda: la copia in memoria non serve più
     T.needsUpdate = true;
   },
 
-  /** Riempie l'anello a righe, sulla griglia da 1 m (centri delle celle). */
+  /**
+   * I due byte per cella: [numero, distanza dal confine]. La distanza (1–255) viene da quanto il numero della cella prevale nelle
+   * 5 × 5 attorno, pesate a campana: interpolata fra le celle passa per zero sul confine vero, non sulla scaletta della griglia.
+   */
+  _distanze() {
+    const { nx, ny, id } = this, out = new Uint8Array(id.length * 2), P = [];
+    let tot = 0;
+    for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const w = Math.exp(-(a * a + b * b) * 0.45); tot += w; P.push([b * nx + a, w]); }
+    for (let k = 0; k < id.length; k++) { out[k * 2] = id[k]; out[k * 2 + 1] = 255; }
+    for (let j = 2; j < ny - 2; j++) {
+      for (let i = 2, k = j * nx + 2; i < nx - 2; i++, k++) {
+        const v = id[k];
+        if (id[k - 2] === v && id[k + 2] === v && id[k - 2 * nx] === v && id[k + 2 * nx] === v && id[k - nx - 1] === v && id[k - nx + 1] === v && id[k + nx - 1] === v && id[k + nx + 1] === v) continue;
+        let g = 0;
+        for (const [d, w] of P) if (id[k + d] === v) g += w;
+        out[k * 2 + 1] = Math.max(6, Math.round((2 * g / tot - 1) * 255));
+      }
+    }
+    return out;
+  },
+
+  /** Riempie l'anello a righe, sulla griglia (centri delle celle). */
   _dipingi(ring, k) {
-    const { e0, n0, nx, ny, id } = this, bb = Plane.bbox(ring), xs = [];
-    for (let j = Math.max(0, Math.floor(bb[2] - n0)); j < Math.min(ny, bb[3] - n0 + 1); j++) {
-      const y = n0 + j + 0.5;
+    const { e0, n0, nx, ny, id, PASSO: p } = this, bb = Plane.bbox(ring), xs = [];
+    for (let j = Math.max(0, Math.floor((bb[2] - n0) / p)); j < Math.min(ny, (bb[3] - n0) / p + 1); j++) {
+      const y = n0 + (j + 0.5) * p;
       xs.length = 0;
       for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
         const [xa, ya] = ring[a], [xb, yb] = ring[b];
@@ -52,7 +76,7 @@ const Campi = {
       }
       xs.sort((p, q) => p - q);
       for (let q = 0; q + 1 < xs.length; q += 2) {
-        const i0 = Math.max(0, Math.ceil(xs[q] - e0 - 0.5)), i1 = Math.min(nx - 1, Math.floor(xs[q + 1] - e0 - 0.5));
+        const i0 = Math.max(0, Math.ceil((xs[q] - e0) / p - 0.5)), i1 = Math.min(nx - 1, Math.floor((xs[q + 1] - e0) / p - 0.5));
         if (i1 >= i0) id.fill(k, j * nx + i0, j * nx + i1 + 1);
       }
     }
@@ -61,7 +85,10 @@ const Campi = {
   /** Il punto sta nella zona coi campi della CTR? */
   dentro(e, n) { return !!this.id && e >= this.e0 && e < this.e1 && n >= this.n0 && n < this.n1; },
   /** Il campo nel punto: { tipo, ang, ring }, tipo 0 se non c'è niente. */
-  at(e, n) { return this.dentro(e, n) ? this.lista[this.id[Math.floor(n - this.n0) * this.nx + Math.floor(e - this.e0)]] : this.lista[0] ?? { tipo: 0 }; },
+  at(e, n) {
+    if (!this.dentro(e, n)) return this.lista[0] ?? { tipo: 0 };
+    return this.lista[this.id[Math.min(this.ny - 1, Math.floor((n - this.n0) / this.PASSO)) * this.nx + Math.min(this.nx - 1, Math.floor((e - this.e0) / this.PASSO))]];
+  },
   /** Campo coltivato (seminativo, uliveto, vigneto) nel punto. */
   coltivato(e, n) { return this.at(e, n).tipo > 1; },
 
@@ -71,37 +98,22 @@ const Campi = {
     sh.uniforms.uCampiBox = { value: new THREE.Vector4(this.e0 ?? 0, this.n0 ?? 0, this.nx ?? 0, this.ny ?? 0) };
   },
 
-  /** Dichiarazioni GLSL: `campoIn(en)` = vec4(tipo, verso in radianti, caso 0–1, nettezza: 0 sul confine, 1 dentro). */
+  /** Dichiarazioni GLSL: `campoIn(en)` = vec4(tipo, verso in radianti, caso 0–1, distanza dal confine: 0 sul confine, 1 dentro). */
   GLSL: `
     uniform highp sampler2D uCampi;
     uniform vec4 uCampiBox;
-    float campoId(ivec2 p) { return floor(texelFetch(uCampi, p, 0).r * 255.0 + 0.5); }
-    // Attorno al punto (5 × 5 celle, pesi a campana) vince il numero che pesa di più: il confine resta una linea netta e non una
-    // scaletta da 1 m. Dentro un campo, cioè quasi sempre, basta vedere che sono tutte uguali (9 letture).
+    vec2 campoCella(ivec2 p) { return floor(texelFetch(uCampi, p, 0).rg * 255.0 + 0.5); }
+    // Fra le quattro celle attorno vince il numero più «dentro» (distanza dal confine interpolata): linea netta, niente scaletta.
     vec4 campoIn(vec2 en) {
-      vec2 q = en - uCampiBox.xy, f = fract(q) - 0.5;
-      if (q.x < 2.0 || q.y < 2.0 || q.x >= uCampiBox.z - 2.0 || q.y >= uCampiBox.w - 2.0) return vec4(0.0, 0.0, 0.0, 1.0);
+      vec2 q = (en - uCampiBox.xy) / ${PASSO.toFixed(1)} - 0.5, f = fract(q);
+      if (q.x < 0.0 || q.y < 0.0 || q.x >= uCampiBox.z - 1.0 || q.y >= uCampiBox.w - 1.0) return vec4(0.0, 0.0, 0.0, 1.0);
       ivec2 b = ivec2(floor(q));
-      float id = campoId(b), m = 1.0;
-      bool uguali = true;
-      for (int i = 0; i < 9; i++) uguali = uguali && campoId(b + 2 * ivec2(i % 3 - 1, i / 3 - 1)) == id;
-      if (!uguali) {
-        float k[25], w[25], tot = 0.0;
-        for (int i = 0; i < 25; i++) {
-          ivec2 o = ivec2(i % 5 - 2, i / 5 - 2);
-          vec2 d = vec2(o) - f;
-          k[i] = campoId(b + o); w[i] = exp(-dot(d, d) * 0.55); tot += w[i];
-        }
-        m = 0.0;
-        for (int i = 6; i < 19; i++) {
-          float s = 0.0;
-          for (int j = 0; j < 25; j++) if (k[j] == k[i]) s += w[j];
-          if (s > m) { m = s; id = k[i]; }
-        }
-        m /= tot;
-      }
+      vec2 A = campoCella(b), B = campoCella(b + ivec2(1, 0)), C = campoCella(b + ivec2(0, 1)), D = campoCella(b + ivec2(1, 1));
+      vec4 k = vec4(A.x, B.x, C.x, D.x), w = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y) * vec4(A.y, B.y, C.y, D.y) / 255.0;
+      vec4 s = vec4(dot(w, vec4(equal(k, k.xxxx))), dot(w, vec4(equal(k, k.yyyy))), dot(w, vec4(equal(k, k.zzzz))), dot(w, vec4(equal(k, k.wwww))));
+      float m = max(max(s.x, s.y), max(s.z, s.w)), id = s.x >= m ? k.x : s.y >= m ? k.y : s.z >= m ? k.z : k.w;
       int c = int(id), r = int(uCampiBox.w);
-      return vec4(campoId(ivec2(c, r)), radians(campoId(ivec2(c, r + 1))), campoId(ivec2(c, r + 2)) / 255.0, m);
+      return vec4(campoCella(ivec2(c, r)).x, radians(campoCella(ivec2(c, r + 1)).x), campoCella(ivec2(c, r + 2)).x / 255.0, 2.0 * m - dot(w, vec4(1.0)));
     }
     // solchi o filari ogni "passo" m nel verso a: da 0 a 1, spenti con la distanza
     float campoSolchi(vec2 en, float a, float passo, float lo, float hi) {

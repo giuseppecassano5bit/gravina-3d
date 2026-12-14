@@ -110,15 +110,15 @@ const Alveo = {
     }
   },
 
-  /** L'acqua da lontano: tratti da 10 m, appoggiati alla maglia lontana (`sopra(x, z, y)`: la quota più alta fra y e la maglia). */
+  /** L'acqua da lontano: tratti da 5 m, appoggiati alla maglia lontana (`sopra(x, z, y)`: la quota più alta fra y e la maglia). */
   buildLontano(t, tb, Tiles, sopra) {
-    const { acqua } = this.pal(), P = this.sezioni, k = 2;
+    const { acqua } = this.pal(), P = this.sezioni, k = 1;
     for (let i = 0; i + 1 < P.length; i += k) {
       const a = P[i], b = P[Math.min(i + k, P.length - 1)];
       if (Tiles.at((a.e + b.e) / 2, (a.n + b.n) / 2) !== t) continue;
       const V = (p, o) => {                              // da lontano almeno 2 m per parte
         const f = clamp(p.w, 2, this.ACQUA + 1) / p.w, x = lerp(p.e, o[0], f), z = -lerp(p.n, o[1], f);
-        return [x, Math.max(sopra(x, z, p.y), sopra(p.e, -p.n, p.y)) + 0.1, z];
+        return [x, Math.max(sopra(x, z, p.y), sopra(p.e, -p.n, p.y)) + 0.3, z];
       };
       tb.quad(V(a, a.D), V(b, b.D), V(b, b.S), V(a, a.S), acqua, null, [0, 1, 0]);
     }
