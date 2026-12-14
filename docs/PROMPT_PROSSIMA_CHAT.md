@@ -1,7 +1,8 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
 
-**Branch `perimetro-nord` finito in locale il 14/12/2026, in attesa dell'ok del committente per push e PR**: anello attorno al paese
-chiuso (zolle `porta-est` e `nord-ovest`), ponte della provinciale, passaggio a livello FAL, altezze CTR a nord. Dettagli in
+**Branch `perimetro-nord` chiuso il 14/12/2026: PR verso `main`, la unisce il committente**: anello attorno al paese
+chiuso (zolle `porta-est` e `nord-ovest`), ponte della provinciale, passaggio a livello FAL, altezze CTR a nord; canyon, torrente e
+campi a nord-ovest dal DTM a 8 m e dalla CTR. Prima di unire va confermata la licenza dei dati CTR (README). Dettagli in
 `docs/DESIGN.md` 2b-bis e in cima a `docs/DA_FARE.md`.
 
 Roadmap approvata: ~~quote-dtm~~ → ~~zolle-streaming~~ → ~~perimetro-nord~~ → **bosco-reale**. Architettura approvata: `to_local`
@@ -9,7 +10,8 @@ fermo su Gravina, origine per zolla per le aree lontane future. Altamura, Poggio
 implementarli.
 
 Prima di tutto:
-1. `git fetch origin --prune`; controlla se `perimetro-nord` è pubblicato e se la sua PR è unita. Se non lo è, dimmelo e fermati. Se è
+1. `git fetch origin --prune`; controlla se la PR di `perimetro-nord` è unita. Se non lo è, dimmelo e fermati: le modifiche nuove vanno
+   su un branch dedicato, cavato da `main` dopo l'unione. Se è
    unita: `git switch main && git pull --ff-only`, deploy di Pages riuscito, `cd tools/test && npm run pages` verde.
 2. Proponimi il piano del branch `bosco-reale` senza toccare file, e aspetta il mio ok. **Primo requisito: rendere scaricabile il bosco
    fitto** (`Forest`, oggi costruito all'avvio e mai scaricato: 192 000 triangoli sul PC, 104 000 sul telefono), prima di aggiungere

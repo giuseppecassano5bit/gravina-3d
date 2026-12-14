@@ -66,7 +66,7 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
   `dispose` della geometria) ciò che non serve da 4 s ed è oltre 1 350 m; al massimo 60 riquadri scaricabili vivi. Il
   teletrasporto costruisce tutto il raggio sotto la dissolvenza (fino a circa 250 ms a freddo su Mac). Un riquadro rifatto è
   identico byte per byte; con `&copie` e `buildAll()` lo scarico è spento.
-- **Che cosa si scarica e che cosa no** (con `zolle-streaming` 189 riquadri: 130 «liberi», 59 fissi; con `perimetro-nord` 210). Fissi: centro storico (riquadri fini),
+- **Che cosa si scarica e che cosa no** (con `zolle-streaming` 189 riquadri: 130 «liberi», 59 fissi; con `perimetro-nord` 210: 159 e 51). Fissi: centro storico (riquadri fini),
   monumenti e tutto ciò che usa strati preparati (`builderAt`, `later`, giardini delle villette, piazze). Non si scaricano mai
   neppure le **celle da 60 m** (dettagli minori, circa 52 MB sulla scheda), le istanze di alberi, muretti e balconi, il bosco
   fitto, le cache dei riquadri (circa 15 MB di memoria JS) e i dati globali (`GEO`, rete, minimappa, griglia dei tetti).
@@ -300,6 +300,30 @@ Mondo identico: `impronta` uguale a `main` salvo il riassunto di `GEO` (le voci 
   349 edifici su 512, nella zolla nuova e in città a nord di 870 m. Contro le stime lo scarto mediano è 1,3 m, oltre 3 m in 75
   casi. Le tabelle curate (villette, piani verificati, scuole) vincono. Il volo è del 2006: le case più recenti restano stimate.
 
+### Canyon, torrente e campi a nord-ovest (14/12/2026)
+
+Il DSM a 30 m e la griglia a 15 m perdevano le forme; qui vengono dal DTM a 8 m e dalla CTR 1:5000 della Regione Puglia.
+
+* **Forma del canyon** (`quote_fascia` in `tools/genera_dati.py`, `GEO.fascia`, `Relief.scarto`): scarti fra DTM e griglia fine ogni
+  7,5 m, fino a 100–145 m dal torrente e nella valletta laterale; 7 436 punti, da −4,8 a +3,2 m, passo 0,2 m. I riquadri toccati
+  (`Relief.nelCanyon`) hanno da vicino la maglia di 7,5 m. Maglia − DTM: mediana 0,08–0,15 m (nella gola prima era 6–10 m troppo
+  bassa), da lontano 0,18–0,42 m. I riquadri del canyon con strati preparati, prima fissi,
+  ora si scaricano (`t.preTenuti` conserva gli strati): i fissi scendono da 59 a 51.
+* **Torrente** (`asse_ctr`, `letto_ctr`; `GEO.river`, `riverY`, `riverW`): asse, larghezza (1,7–14,4 m) e quota dell'acqua (da 340,0 a
+  322,4 m s.l.m.) dalle sponde della CTR, per 2 236 m. `src/alveo.js` ritaglia l'alveo nel terreno del riquadro e disegna sponde e
+  acqua con sezioni ogni 5 m; l'acqua sta almeno 0,25 m sotto il bordo e non risale mai verso valle. Dove le sponde distano più di
+  4,8 m la riva digrada: la larghezza dell'acqua in quei tratti è indicativa. Più a sud resta il nastro di prima, raccordato.
+* **Campi** (`campi_ctr`, `GEO.campi`, `src/campi.js`): 192 poligoni di seminativi, uliveti, vigneti e incolti. Si dipingono
+  all'avvio in una griglia da 1,5 m, con la distanza dal confine, in una texture da circa 2 MB fatta dal codice; lo shader della
+  città fa quattro letture per pixel. Confini netti a ogni distanza, nessun triangolo in più. **Coltura, tinta e verso dei solchi
+  sono indicativi**: la CTR dice solo il tipo. Lo stesso calcolo fatto nello shader (25 letture) portava il PC da 60 a 9 fps.
+* **Ulivi in filari** (`Tiles._uliviCampi`): ogni 8 m negli uliveti della CTR, solo da vicino e nella mesh del riquadro, quindi
+  scaricabili. Posizione dei singoli alberi indicativa.
+* **Roccia e incolto** (`gerbido`): roccia sulle due sponde, dalle linee «roccia affiorante» e dalla pendenza; attorno, erba secca
+  e macchia (classe 18).
+* **Binario FAL** (`Tiles._rails` con `rialzo`): da lontano la maglia larga copriva la FAL per 20 m vicino a (−855, 975). I tratti
+  coperti, 84 in tutta la mappa, si ridisegnano sopra il terreno.
+
 ## 2c. Le strade per il Bosco e il P.I.P. (fase 3.4, blocco F)
 
 **Zolle.** Il diorama non è più un rettangolo solo: è fatto di tre zolle (`ZOLLE` in
@@ -420,14 +444,10 @@ Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande�
   confermano la discesa ma vicino al ciglio «sbavano» nel canyon. Lungo la terrazza il raccordo del terreno coi sentieri è
   corto (2,5 m invece di 9), e sotto il ponticello il terreno non si appiana. Vie del mezzo, Piazzetta e Via San Vito
   Vecchio restano fuori; abitazioni rupestri invariate (21).
-* **La gola di Capotenda** (blocco N5, `GOLA` e `Gola` nella sezione 4). A nord-ovest, tra il belvedere del Padre Eterno e il
-  guado, il DSM a 30 m faceva della gravina una valle larga 250 m e profonda 20; la gola vera è stretta, tra rocce chiare a strati,
-  con le pozze nel letto. Lungo il torrente, tra 2 610 e 3 482 m da sud (`Ravine.bed` dà ora anche `s`), il letto scende di 7,5 m e
-  le pareti salgono a tre salti entro 18 m dal torrente; ai capi sfuma (al guado il sentiero arriva all'acqua). Il fondo si allarga
-  nei sette laghetti (posizioni indicative, `GOLA.laghi`) e il nastro del torrente lì segue il letto ogni 3 m e si allarga; al guado
-  un'acqua bassa di 4,6 m attorno ai sassi. Vicino ai sentieri a piedi la gola non scava (cengia di 4–10 m, `Gola.path`), e lì il
-  raccordo del terreno coi sentieri è corto (2,5 m). Pareti in calcare chiaro a strati di 2,2 m (`GOLA.pal`), letto chiaro con ciuffi
-  verdi; i riquadri della gola hanno da vicino la maglia di 7,5 m (da lontano resta quella di prima). Non alza mai il terreno.
+* **La gola di Capotenda** (blocco N5; dal 14/12/2026 alle quote vere). A nord-ovest, tra il belvedere del Padre Eterno e il guado,
+  l'incisione a mano del blocco N5 è sostituita dal DTM a 8 m (2b-bis): `GOLA` tiene i colori del calcare chiaro a strati
+  (`GOLA.pal`), i sette laghetti (posizioni indicative, `GOLA.laghi`), dove l'alveo si allarga, e il guado: acqua bassa per 4,6 m
+  attorno ai sassi, che sporgono circa 35 cm. Il raccordo del terreno coi sentieri resta corto (2,5 m).
 * Il canyon e i rioni sono disegnati a mano solo dentro `CONFIG.terrain.proc` (est −360…460,
   nord −380…600); fuori ci sono le quote reali Copernicus, con il letto del torrente inciso nella
   valle (`Ravine.bed`). Tra i due, una sfumatura di 110 m (`Terrain.procWeight`), di 220 m a sud

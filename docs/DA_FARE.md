@@ -14,14 +14,19 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
 - ~~**fogli nord** 454131 e 454144~~ (branch `quote-dtm`, qui sotto). Roadmap approvata il 13/12/2026: ~~quote-dtm~~ →
   ~~zolle-streaming~~ → ~~perimetro-nord~~ → bosco-reale.
 
-**Perimetro nord (14/12/2026, branch `perimetro-nord`, non pubblicato)**: dettagli in `docs/DESIGN.md` 2b-bis.
+**Perimetro nord (14/12/2026, branch `perimetro-nord`, PR verso `main`, da unire)**: dettagli in `docs/DESIGN.md` 2b-bis.
 - L'anello attorno al paese è chiuso (circa 12,6 km) con le zolle `porta-est` e `nord-ovest`; ponte vero della provinciale, passaggio a
   livello FAL con le sbarre, campi e altezze della CTR a nord.
-- Scatti: `tools/test/shots/pn-prima-dopo-anello.png` e `pn-prima-dopo-altezze.png`.
-- Prove: `simula` 0/0/0, `difetti` sotto 28 e galleggia 7 (come `main`), `rasoio` 0 case, `interazioni` 87/87, `pages`, `scarico` e
-  `richiesta` verdi. `prestazioni` (`prestazioni-pn-passo7`): telefono «centro» 349 059 triangoli (prima 350 469), PC «centro» 458 313,
-  «meninni» 59 draw call (prima 82), 60 fps, memoria JS 86 / 84 MB (prima 82 / 80). Memoria della scheda nel giro: PC 152–168 MB,
-  telefono 149–166, come prima.
+- **Canyon, torrente e campi a nord-ovest sui dati reali** (richiesta del 14/12/2026): forme dal DTM a 8 m, alveo fra le sponde della CTR,
+  192 campi coi confini veri, ulivi in filari dentro i riquadri, roccia sulle due sponde; binario FAL continuo anche da lontano.
+  Indicativi: colture e tinte, verso dei solchi, singoli ulivi, laghetti, larghezza dell'acqua dove le sponde sono larghe.
+- Scatti: `tools/test/shots/pn-canyon-alto.png`, `pn-canyon-ponte.png`, `pn-canyon-terra.png`, `pn-prima-dopo-anello.png` e `pn-prima-dopo-altezze.png`.
+- Prove finali: `simula` 0/0/0, `difetti` sotto 28 e galleggia 7 (come `main`), `rasoio` 0 case, `interazioni` 87/87, `pages` e
+  `richiesta` verdi; `scarico`: 159 riquadri rifatti identici, 51 fissi, 0 pixel diversi, geometrie ferme dal secondo giro.
+  `prestazioni`: telefono «centro» 348 063 triangoli (su `main` 350 469), PC «centro» 457 317, «meninni» 58 draw call (prima 82),
+  60 fps. Memoria della scheda nel giro: PC 151–166 MB, telefono 144–165, come prima.
+- **Memoria JS 93 / 94 MB** (PC / telefono; prima di canyon e campi 86 / 84, su `main` 82 / 80): sotto il tetto di 150, ma sopra la
+  stima di +1–1,5 MB. Da guardare se serve spazio: strati conservati dei riquadri del canyon e griglia dei campi.
 - **Copia della cache dei dati** (Overture di ottobre non è più scaricabile):
   `~/Documents/gravina-3d-backup-cache-2026-12-13/.cache`, 220 MB più la striscia ovest.
 - Non verificato: aspetto del ponte della provinciale, forma delle sbarre FAL, sbarre della RFI sulla provinciale. I due bracci est
