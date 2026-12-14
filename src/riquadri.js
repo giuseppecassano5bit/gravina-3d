@@ -9,8 +9,9 @@ import { Cave } from './cave.js';
 import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
 import { Parco } from './parco.js';
+import { Muri } from './muri.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
-import { Sottopassi } from './rete.js';
+import { PONTI_VIE, Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
 import { World } from './mondo.js';
 import { MATERIA, conMateria } from './materia.js';
@@ -1111,13 +1112,13 @@ const Tiles = {
    * terreno; tra un campione e l'altro della via, La/Lb a sinistra e Ra/Rb a destra.
    */
   _ponteVia(tb, edge, a, b, La, Ra, Lb, Rb) {
-    const { c, r, spalle = 4, muretti = 3 } = edge.ponte, S = edge.samples, dist = (i) => Math.hypot(S[i * 3] - c[0], -S[i * 3 + 2] - c[1]);
+    const { c, r, spalle = 4, muretti = 3, luci } = edge.ponte, S = edge.samples, dist = (i) => Math.hypot(S[i * 3] - c[0], -S[i * 3 + 2] - c[1]);
     if (Math.min(dist(a), dist(b)) > r + muretti) return;
     const pal = this._pvpal ??= { muro: new THREE.Color('#cfc3a6'), sotto: new THREE.Color('#a89c82') }, w = 0.35, alto = 0.85, giu = 0.75;
     const dx = Lb[0] - La[0], dz = Lb[2] - La[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
     const verso = (La[0] - Ra[0]) * nx + (La[2] - Ra[2]) * nz > 0 ? 1 : -1;      // da destra a sinistra
     const p = (A, s, o, h) => [A[0] + nx * verso * s * o, A[1] + h, A[2] + nz * verso * s * o];
-    tb.quad(p(La, 1, w, -giu), p(Lb, 1, w, -giu), p(Rb, -1, w, -giu), p(Ra, -1, w, -giu), pal.sotto, null, [0, -1, 0]);
+    if (!luci) tb.quad(p(La, 1, w, -giu), p(Lb, 1, w, -giu), p(Rb, -1, w, -giu), p(Ra, -1, w, -giu), pal.sotto, null, [0, -1, 0]);
     for (const [A, B, s] of [[La, Lb, 1], [Ra, Rb, -1]]) {
       const o = [nx * verso * s, 0, nz * verso * s];
       tb.quad(p(A, s, w, -giu), p(B, s, w, -giu), p(B, s, w, alto), p(A, s, w, alto), pal.muro, null, o);
@@ -1126,9 +1127,19 @@ const Tiles = {
     }
     for (const [i, j, L, R] of [[a, b, La, Ra], [b, a, Lb, Rb]]) {               // spalle, dove la luce comincia, e testate dei muretti
       const fuori = dist(i) > dist(j) ? 1 : -1, o = [S[i * 3] - S[j * 3], 0, S[i * 3 + 2] - S[j * 3 + 2]];
-      if (fuori > 0 && dist(i) >= r && dist(j) < r) tb.quad(p(L, 1, w, -giu), p(R, -1, w, -giu), p(R, -1, w, -spalle), p(L, 1, w, -spalle), pal.muro, null, o.map((v) => -v));
+      if (!luci && fuori > 0 && dist(i) >= r && dist(j) < r) tb.quad(p(L, 1, w, -giu), p(R, -1, w, -giu), p(R, -1, w, -spalle), p(L, 1, w, -spalle), pal.muro, null, o.map((v) => -v));
       if (fuori > 0 && dist(i) > r + muretti) for (const [A, s] of [[L, 1], [R, -1]]) tb.quad(p(A, s, 0, -0.5), p(A, s, w, -0.5), p(A, s, w, alto), p(A, s, 0, alto), pal.muro, null, o);
     }
+  },
+
+  /** Ponte ad arcate (PONTI_VIE con `luci`): pile, archi e timpani in pietra sotto i muretti di _ponteVia, una volta sola. */
+  _ponteArcate(t, tb, edge, far) {
+    const { c, luci, piede } = edge.ponte, S = edge.samples, P = (i) => [S[i * 3], -S[i * 3 + 2]];
+    if (this.at(...c) !== t) return;
+    const pal = this._pvpal ??= { muro: new THREE.Color('#cfc3a6'), sotto: new THREE.Color('#a89c82') };
+    const A = P(0), B = P(edge.count), L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
+    const sopra = (s) => { const q = Math.min(edge.count - 1e-6, (s / L) * edge.count), i = Math.floor(q); return lerp(S[i * 3 + 1], S[i * 3 + 4], q - i) - 0.55; };
+    Muri.arcata(tb, { o: A, u, L, w: edge.width / 2 + 0.35, sopra, sotto: () => piede, luci, lati: far ? 4 : 10, colore: pal.muro, dentro: pal.sotto });
   },
 
   /** Punti delle rotaie per l'adattatore del terreno (niente sui ponti, sugli impalcati dei sottopassi e nelle trincee). */
@@ -1876,6 +1887,7 @@ const Tiles = {
       if (edge.ponte) this._ponteVia(tb, edge, a, b, La, Ra, Lb, Rb);
       else if (!far) { this._wall(t, tb, La, Lb, S, a, b); this._wall(t, tb, Ra, Rb, S, a, b); }
     }
+    for (const edge of new Set(roads.map((q) => q.edge))) if (edge.ponte?.luci) this._ponteArcate(t, tb, edge, far);
     const spokes = far ? 6 : 14;
     for (const node of nodes) {
       const r = node.plaza || Math.max(...node.edges.map((e) => e.width)) / 2 + 0.2;
@@ -2448,7 +2460,7 @@ const MeshFit = {
 
   /**
    * Le celle della gola a sud che si dividono in quattro (14/12/2026): a 7,5 m le ripe della CTR si perdono, a 3,75 no. Entro
-   * GOLA_FINE metri dal torrente, lontano dalle vie (lì i vertici li sceglie `fit`). Uint8Array m × m, o null se non ce ne sono.
+   * GOLA_FINE metri dal torrente, lontano dalle vie (lì i vertici li sceglie `fit`) o sotto un ponte ad arcate. Uint8Array m × m, o null se non ce ne sono.
    */
   fitte(t) {
     if (t._fitte !== undefined) return t._fitte;
@@ -2458,7 +2470,7 @@ const MeshFit = {
     let q = 0;
     for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) {
       const e = t.e0 + (i + 0.5) * c, n = t.n0 + (j + 0.5) * c;
-      if (n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < GOLA_FINE && Terrain.conformer.clearance(e, n) > 9) F[j * m + i] = 1, q++;
+      if (n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < GOLA_FINE && (Terrain.conformer.clearance(e, n) > 9 || PONTI_VIE.some((P) => P.luci && Math.hypot(e - P.c[0], n - P.c[1]) < 18))) F[j * m + i] = 1, q++;
     }
     return (t._fitte = q ? F : null);
   },
