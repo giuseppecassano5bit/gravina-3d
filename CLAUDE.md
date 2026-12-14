@@ -38,6 +38,7 @@ moduli ES nativi in `src/`, i dati in `dati/` caricati con `fetch()`. Nessuna bu
 | `src/terreno.js`, `rete.js`, `mondo.js`, `edifici.js`, `paesaggio.js`, `riquadri.js`, `bosco.js` | il mondo (sezioni 4, 5, 6, 6b, 6c, 6e, 6f) |
 | `src/alveo.js`, `campi.js` | a nord-ovest e a sud: alveo e acqua del torrente fra le sponde della CTR; campi della CTR letti dallo shader (`docs/DESIGN.md` 2b-bis) |
 | `src/cimitero.js`, `cave.js`, `tufara.js` | a sud, dalla CTR: cappelle del cimitero; pareti delle cave di tufo; ruderi, gradoni e alberi della Tufara, macchia del Parco di Bruno (`docs/DESIGN.md` 2b-bis) |
+| `src/parco.js`, `muri.js` | Parco di Bruno: muro di cinta, ingresso ad arco, bosco fitto; attrezzi comuni per muri di cinta e arcate (anche cimitero e ponte della SP 243) |
 | `src/celle.js`, `istanze.js` | celle da 60 m dei dettagli solo da vicino (fase 4, blocco 2) e istanze dei pezzi molto ripetuti: balconi delle villette, alberi e ulivi dei riquadri (blocco 7) |
 | `src/details/` | i luoghi (6d): `index.js` è il nucleo di `Details` (build, prospetti, attrezzi comuni, tabelle condivise), un file per luogo (`chiese.js`, `villa.js`, `meninni.js`, `villette.js`…), `tutti.js` unisce i metodi dei luoghi a `Details` |
 | `src/mezzi/` | mezzi, mongolfiera, Osprey, figurina, conducente e volo (7, 8) |

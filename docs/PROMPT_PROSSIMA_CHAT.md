@@ -1,15 +1,16 @@
 # Prompt per la prossima chat
 
 Riprendi il branch `canyon-sud-cimitero` (cartella `gravina-3d`, partito da `main` dopo la PR #65). Rispondi in italiano, conciso.
-**Gli 8 passi del piano sono fatti e committati in locale**, niente push. Leggi la cima di `docs/DA_FARE.md` (numeri, prove, cose non verificate) e
+**Gli 8 passi del piano e la seconda passata (gola dalla CTR, cave squadrate, muri e bosco del Parco di Bruno, ponte ad arcate) sono committati in
+locale**, prove verdi, niente push. Leggi la cima di `docs/DA_FARE.md` (numeri, prove, cose non verificate) e
 `docs/DESIGN.md` 2b-bis (cimitero, cave, Tufara, Parco di Bruno).
 
-**Prossimo passo**: il committente guarda numeri e scatti (`tools/test/shots/cs-prima-dopo-*.png`). Solo col suo sì: push, PR verso `main` e unione.
+**Prossimo passo**: il committente guarda numeri e scatti (`tools/test/shots/cs2-prima-dopo-*.png`). Solo col suo sì: push, PR verso `main` e unione.
 Se chiede correzioni: un commit piccolo per correzione, poi `simula`, `rasoio`, `difetti`, `pages`, `prestazioni` e, se cambiano i riquadri, `scarico`.
 
 **Dopo l'unione**: `bosco-reale` (primo requisito: rendere scaricabile il bosco fitto), oppure allargare la zolla a sud per finire la parete delle cave.
 
-**Vincoli**: «centro» telefono ≤ 360 000 triangoli, PC ≤ 500 000, ≤ 75 draw call (oggi 75, zero margine); memoria JS sotto 100 MB (oggi 87 / 84);
+**Vincoli**: «centro» telefono ≤ 360 000 triangoli, PC ≤ 500 000, ≤ 75 draw call (oggi 75, zero margine); memoria JS sotto 100 MB (oggi 87 / 83);
 vegetazione e maglie nuove solo nei riquadri scaricabili, mai istanze fisse; solo dati reali, il resto segnato «indicativo»; niente sulla
 carreggiata; una sessione di Chromium alla volta; non toccare i branch del 9 dicembre, i file non tracciati, né a mano `dati/`; cache Overture non
 riscaricabile (copia in `~/Documents/gravina-3d-backup-cache-2026-12-13`).

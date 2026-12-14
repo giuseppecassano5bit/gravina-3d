@@ -329,21 +329,30 @@ Il DSM a 30 m e la griglia a 15 m perdevano le forme; qui vengono dal DTM a 8 m 
 Stesso metodo del nord-ovest, dalla CTR 454143 (volo 2006) e dal DTM. Tutto sta nella mesh dei riquadri: si scarica e si rifà con loro,
 nessuna istanza fissa e nessuna draw call in più.
 
-* **Canyon a sud di San Michele**: forme dal DTM grezzo a 7,5 m (`quote_fascia`), torrente fra le sponde della CTR (`Alveo.tratti`), ponte
-  della SP 243 aperto (`PONTI_VIE`). Dove il canyon a sud incontra il centro storico l'acqua scende di mezzo metro con una soglia. La CTR
-  dà due ponti affiancati sulla SP 243, nel diorama ce n'è uno.
-* **Cimitero** (`cimitero_ctr`, `src/cimitero.js`, edifici di tipo 14): 157 file di cappelle, 13 aiuole, 41 alberi e 411 m di muro di cinta.
+* **Canyon a sud di San Michele**: ripe dalle linee quotate della CTR, triangolate su una griglia a 3,75 m (`quote_ripe`, `GEO.ripe`,
+  `Relief.ripe`) sopra il DTM a 7,5 m; l'acqua sta alla quota delle sponde (`sponde_ctr`). Da vicino, entro 45 m dal torrente, le celle
+  della maglia si dividono in quattro (`MeshFit.fitte`, `pezzi`), senza vertici in più sui lati del riquadro. Scarto oltre 2 m fra maglia e
+  CTR: dal 27% al 2% della gola. Dove la gola incontra il centro storico l'acqua scende con una soglia.
+* **Ponte della SP 243** (`PONTI_VIE` con `luci`, `Tiles._ponteArcate`, `Muri.arcata`): nella CTR è un ponte solo, lungo 38 m e largo 6,6,
+  con l'acqua 10 m sotto la strada. Tre arcate in pietra come nella vista di Earth del committente; luci, imposte e terreno fra le pile
+  (`suolo`) sono **indicativi**.
+* **Cimitero** (`cimitero_ctr`, `src/cimitero.js`, edifici di tipo 14): 157 file di cappelle, 13 aiuole, 41 alberi. La cinta è continua: 578 m di muro
+  sul confine del recinto (1019 m), il resto sono schiene di cappelle. La CTR dà 411 m di muro a tratti e nessun cancello: non ce n'è uno.
   **Indicativi**: divisione in cappelle, altezze, colori, specie degli alberi, cipressi in più attorno alle aiuole a est.
-* **Cave di tufo** (`cave_ctr`, `GEO.cave`, `src/cave.js`): quattro pareti lungo le linee «muro sostegno», 843, 387, 121 e 107 m, salto
-  mediano 28, 21, 18 e 16 m, bordo e fondo dal DTM. Il terreno ha due valori sulla linea (`Cave.quota`) e i triangoli si dividono lungo
-  la parete (`Cave.taglia`), da vicino e da lontano. Fondo nudo, 4,4 ha, dove la CTR non classifica il suolo. Dove due muri corrono a
-  8 m l'uno dall'altro la parete è una sola. Colore del tufo e strati indicativi.
+* **Cave di tufo** (`cave_ctr`, `GEO.cave`, `src/cave.js`): otto linee di parete (`CAVE_PERCORSI`) fra gli spigoli veri della CTR, dritte
+  fra uno spigolo e l'altro: doppio gradone a nord col ripiano, setto di roccia e fossa rettangolare a est, e la piccola cava a nord del
+  Parco di Bruno (salto 5–23 m). Bordo e fondo di ogni lato stanno su una retta robusta per le quote della carta; ogni spigolo porta anche
+  la larghezza del ripiano. Il terreno ha due valori sulla linea (`Cave.quota`) e i triangoli si dividono lungo la parete
+  (`Cave.taglia`), da vicino e da lontano. Fondo nudo, 4,4 ha, dove la CTR non classifica il suolo. Colore del tufo e strati indicativi.
 * **Tufara** (`tufara_ctr`, `GEO.tufara`, `src/tufara.js`): 9 «edifici diroccati» della CTR come ruderi senza tetto (tipo 15; altezza
   3 m, profilo e varchi **indicativi**, la CTR non ha quote di gronda), 72 gradoni lungo le linee «roccia affiorante» col salto del DTM,
   33 alberi isolati. Uliveto e frutteto (tipo 7 dei campi, un albero ogni 6 m) dai contorni veri. Nessuna grotta o facciata rupestre
   inventata.
-* **Parco di Bruno**: gli ulivi nei campi della CTR e la macchia negli incolti (`Tufara._macchia`); da lontano un ulivo su due e un cespuglio
-  su tre, 4 triangoli l'uno. Specie, sesto e posizione delle singole piante **non verificati**. I due riquadri del Parco, (−360, −660) e
+* **Parco di Bruno** (`parco_ctr`, `GEO.parco`, `src/parco.js`, `src/muri.js`): 647 m di muro di cinta lungo le due vie, 374 m di muretto sul
+  ciglio e l'ingresso ad arco accanto al ponte (la «tettoia» con la croce della CTR, gronda 4,3 m sopra la strada). Bosco fitto, 3,6 ha, al
+  posto degli uliveti del 2006: contorno, passo e specie **indicativi**, dalle viste di Earth; l'arco è 2 m più a ovest che nella carta, sul
+  vialetto di OSM. Da lontano un albero su due, 4 triangoli l'uno. Fuori dal bosco restano gli ulivi
+  nei campi della CTR e la macchia negli incolti (`Tufara._macchia`); da lontano un ulivo su due e un cespuglio su tre, 4 triangoli l'uno. Specie, sesto e posizione delle singole piante **non verificati**. I due riquadri del Parco, (−360, −660) e
   (−360, −420), ora si scaricano; a maglia fine resta fisso chi ha le case del centro storico.
 * **Campi a sud** (`CAMPI_SUD`): seconda zona di `Campi`, est −600…180, nord −804…−330, 102 poligoni.
 
