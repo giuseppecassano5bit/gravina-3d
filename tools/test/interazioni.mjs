@@ -398,7 +398,7 @@ check('dall’elenco si arriva a Capotenda su Via Madonna della Stella', cp.phas
   `${cp.street} a [${cp.e.toFixed(0)}, ${cp.n.toFixed(0)}]`);
 const gu = await page.evaluate(() => {
   const g = window.gravina, N = g.network.edges, end = (e) => Math.hypot(e.b.e + 550.5, e.b.n - 1294.2) < 3 || Math.hypot(e.a.e + 550.5, e.a.n - 1294.2) < 3;
-  const passo = N.find((e) => e.wet), water = g.Ravine.bed(...g.GOLA.guado).y + 0.35;
+  const passo = N.find((e) => e.wet), water = g.Alveo.sezioni.reduce((a, b) => (Math.hypot(b.e - g.GOLA.guado[0], b.n - g.GOLA.guado[1]) < Math.hypot(a.e - g.GOLA.guado[0], a.n - g.GOLA.guado[1]) ? b : a)).y;
   const S = passo?.samples, sopra = !!passo && [...passo.wet].every((k, i) => !k || S[i * 3 + 1] > water + 0.1);
   return { passo: passo?.id, goccia: N.find((e) => e.walk && e.turn && end(e))?.id, sopra, sassi: g.Capotenda.count.sassi };
 });

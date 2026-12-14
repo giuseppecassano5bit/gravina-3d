@@ -49,9 +49,9 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [];
 const Dati = {
-  file: { geo: 'dati/geo.json?v=1034492f74', opere: 'dati/opere.json?v=e26fa87e05', quote: 'dati/quote.json?v=22a8ef48f0', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
+  file: { geo: 'dati/geo.json?v=c29d7969e3', opere: 'dati/opere.json?v=0761c8d29f', quote: 'dati/quote.json?v=c5f27dc2be', ctr: 'dati/ctr.json?v=eef7237c15', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=87d2d7084f', edifici: 'dati/edifici.json?v=f8853c4a8c', prospetti: 'dati/prospetti.json?v=30da18f240' },
   /** Dati divisi per zolla, caricati all'avvio (tools/zolle.py): l'elenco lo scrive tools/precarica.mjs da geo.json. */
-  fileZolle: ['dati/zolle/citta.json?v=afafa4c9da', 'dati/zolle/pip.json?v=f1a58ee37c', 'dati/zolle/bosco.json?v=1014e37e57', 'dati/zolle/vivaio.json?v=04e10c400e'],
+  fileZolle: ['dati/zolle/citta.json?v=c9d09fe95f', 'dati/zolle/pip.json?v=a9c841c3ff', 'dati/zolle/bosco.json?v=40fcd90d43', 'dati/zolle/vivaio.json?v=da6db339fb', 'dati/zolle/porta-est.json?v=8988872b00', 'dati/zolle/nord-ovest.json?v=b2128581cc'],
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {
@@ -75,6 +75,7 @@ const Dati = {
     const d = await this.richiedi();
     Object.assign(GEO, d.geo, {
       dem: d.quote.dem,
+      fascia: d.quote.fascia ?? null,          // canyon a nord-ovest: scarti del DTM grezzo a 7,5 m (Relief)
       rails: d.opere.binari.map((b) => [b.scartamento === 1435 ? 1 : 0, b.ponte ? 1 : 0, b.asse, b.profilo, b.trincea ?? null]),
       testate: d.opere.vie.flatMap((v) => v.testate),
     });
@@ -168,7 +169,7 @@ function decodificaGEO() {
 }
 
 /** Uso del suolo nella griglia `GEO.cover` (tools/genera_dati.py, COVER). */
-const COVER = { CAMPAGNA: 0, CITTA: 1, PARCO: 2, BOSCO: 3, CAMPO: 4, ULIVETO: 5, INDUSTRIA: 6, CIMITERO: 7, SPORT: 8, PIAZZA: 9, MACCHIA: 10, CAVA: 11, QUERCE: 12, BRUCIATO: 13, FITTO: 14, ROCCIA: 15, VIGNA: 16, FILARI: 17 };
+const COVER = { CAMPAGNA: 0, CITTA: 1, PARCO: 2, BOSCO: 3, CAMPO: 4, ULIVETO: 5, INDUSTRIA: 6, CIMITERO: 7, SPORT: 8, PIAZZA: 9, MACCHIA: 10, CAVA: 11, QUERCE: 12, BRUCIATO: 13, FITTO: 14, ROCCIA: 15, VIGNA: 16, FILARI: 17, GERBIDO: 18 };
 
 /** Accesso comodo ai dati generati. */
 const DATA = {

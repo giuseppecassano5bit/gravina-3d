@@ -1,25 +1,32 @@
 Riprendiamo il progetto Gravina 3D (cartella reverse enginering/gravina-3d). Rispondi sempre in italiano.
 
-**Branch `zolle-streaming` approvato il 13/12/2026, PR aperta e non unita** (https://github.com/giuseppecassano5bit/gravina-3d/pull/64): dati per zolla in `dati/zolle/`,
-scarico dei riquadri lontani e ricostruzione identica. Dettagli in `docs/DESIGN.md` 1b e in cima a `docs/DA_FARE.md`.
+**Branch `perimetro-nord` chiuso il 14/12/2026: PR verso `main`, la unisce il committente**: anello attorno al paese
+chiuso (zolle `porta-est` e `nord-ovest`), ponte della provinciale, passaggio a livello FAL, altezze CTR a nord; canyon, torrente e
+campi a nord-ovest dal DTM a 8 m e dalla CTR. Prima di unire va confermata la licenza dei dati CTR (README). Dettagli in
+`docs/DESIGN.md` 2b-bis e in cima a `docs/DA_FARE.md`.
 
-Roadmap approvata: ~~quote-dtm~~ → ~~zolle-streaming~~ → **perimetro-nord** → bosco-reale. Architettura approvata: `to_local`
+Roadmap approvata: ~~quote-dtm~~ → ~~zolle-streaming~~ → ~~perimetro-nord~~ → **bosco-reale**. Architettura approvata: `to_local`
 fermo su Gravina, origine per zolla per le aree lontane future. Altamura, Poggiorsini, treno e Bari sono visione futura: non
 implementarli.
 
 Prima di tutto:
-1. `git fetch origin --prune`; controlla se la PR di `zolle-streaming` è unita. Se non è ancora unita,
-   dimmelo e fermati. Se è unita: `git switch main && git pull --ff-only`, deploy di Pages riuscito,
-   `cd tools/test && npm run pages` verde.
-2. Proponimi il piano del branch `perimetro-nord` senza toccare file, e aspetta il mio ok. Tieni conto di due punti annotati
-   in cima a `docs/DA_FARE.md` e in `docs/DESIGN.md` 1b:
-   - non si scaricano celle da 60 m, istanze di alberi, muretti e balconi, bosco fitto e riquadri fissi: nel piano di
-     `perimetro-nord` stima quanto peso fisso aggiunge (conta soprattutto per `bosco-reale`, dopo);
-   - «meninni» sul PC è a 82 draw call su 90 (causa probabile, non verificata: invii a vuoto delle celle).
+1. `git fetch origin --prune`; controlla se la PR di `perimetro-nord` è unita. Se non lo è, dimmelo e fermati: le modifiche nuove vanno
+   su un branch dedicato, cavato da `main` dopo l'unione. Se è
+   unita: `git switch main && git pull --ff-only`, deploy di Pages riuscito, `cd tools/test && npm run pages` verde.
+2. Proponimi il piano del branch `bosco-reale` senza toccare file, e aspetta il mio ok. **Primo requisito: rendere scaricabile il bosco
+   fitto** (`Forest`, oggi costruito all'avvio e mai scaricato: 192 000 triangoli sul PC, 104 000 sul telefono), prima di aggiungere
+   un solo albero. Stima il peso fisso e misura con `scarico.mjs` e `memoria.mjs`.
+
+Numeri di partenza (fine di `perimetro-nord`, 14/12/2026; «telefono» è il profilo emulato su Mac):
+- telefono «centro» 348 063 triangoli (tetto 360 000), PC «centro» 457 317 (tetto 500 000), massimo 75 draw call sul PC, 60 fps;
+- **memoria JS dopo la pulizia: 94 MB sul telefono, 93 sul PC** (tetto 150; prima di canyon e campi 84 e 86);
+- memoria della scheda nel giro: telefono 144–165 MB, PC 151–166; `scarico`: 210 riquadri, 159 rifatti identici, 51 fissi;
+- `simula` 0/0/0, `rasoio` 0 case, `difetti` sotto 28 e galleggia 7, `interazioni` 87/87.
 
 Regole: branch da `main`, commit piccoli in italiano, niente push automatici, una sessione di Chromium alla volta; fermati per
 mostrare gli scatti prima di push e PR. Non toccare i branch del 9 dicembre né i file non tracciati (`.claude/worktrees/`,
-`.codegraph/`, `.graphifyignore`). `dati/geo.json`, `quote.json`, `opere.json` e `dati/zolle/` non si modificano a mano.
+`.codegraph/`, `.graphifyignore`). `dati/geo.json`, `quote.json`, `opere.json` e `dati/zolle/` non si modificano a mano. La cache dei
+dati (`tools/.cache`) non si può riscaricare: copia in `~/Documents/gravina-3d-backup-cache-2026-12-13`.
 
 ---
 

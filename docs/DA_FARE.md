@@ -12,9 +12,35 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
 - **nuove facciate** del centro storico (programma sospeso in `docs/PROMPT_PROSSIMA_CHAT.md`, skill `rileva-facciata`): ogni riga
   costa triangoli, da rimisurare con `prestazioni` contro il nuovo tetto;
 - ~~**fogli nord** 454131 e 454144~~ (branch `quote-dtm`, qui sotto). Roadmap approvata il 13/12/2026: ~~quote-dtm~~ →
-  zolle-streaming → perimetro-nord → bosco-reale.
+  ~~zolle-streaming~~ → ~~perimetro-nord~~ → bosco-reale.
 
-**Zolle e streaming (13/12/2026, branch `zolle-streaming`, non pubblicato)**: dettagli in `docs/DESIGN.md` 1b.
+**Perimetro nord (14/12/2026, branch `perimetro-nord`, PR verso `main`, da unire)**: dettagli in `docs/DESIGN.md` 2b-bis.
+- L'anello attorno al paese è chiuso (circa 12,6 km) con le zolle `porta-est` e `nord-ovest`; ponte vero della provinciale, passaggio a
+  livello FAL con le sbarre, campi e altezze della CTR a nord.
+- **Canyon, torrente e campi a nord-ovest sui dati reali** (richiesta del 14/12/2026): forme dal DTM a 8 m, alveo fra le sponde della CTR,
+  192 campi coi confini veri, ulivi in filari dentro i riquadri, roccia sulle due sponde; binario FAL continuo anche da lontano.
+  Indicativi: colture e tinte, verso dei solchi, singoli ulivi, laghetti, larghezza dell'acqua dove le sponde sono larghe.
+- Scatti: `tools/test/shots/pn-canyon-alto.png`, `pn-canyon-ponte.png`, `pn-canyon-terra.png`, `pn-prima-dopo-anello.png` e `pn-prima-dopo-altezze.png`.
+- Prove finali: `simula` 0/0/0, `difetti` sotto 28 e galleggia 7 (come `main`), `rasoio` 0 case, `interazioni` 87/87, `pages` e
+  `richiesta` verdi; `scarico`: 159 riquadri rifatti identici, 51 fissi, 0 pixel diversi, geometrie ferme dal secondo giro.
+  `prestazioni`: telefono «centro» 348 063 triangoli (su `main` 350 469), PC «centro» 457 317, «meninni» 58 draw call (prima 82),
+  60 fps. Memoria della scheda nel giro: PC 151–166 MB, telefono 144–165, come prima.
+- **Memoria JS 93 / 94 MB** (PC / telefono; prima di canyon e campi 86 / 84, su `main` 82 / 80): sotto il tetto di 150, ma sopra la
+  stima di +1–1,5 MB. Da guardare se serve spazio: strati conservati dei riquadri del canyon e griglia dei campi.
+- **Copia della cache dei dati** (Overture di ottobre non è più scaricabile):
+  `~/Documents/gravina-3d-backup-cache-2026-12-13/.cache`, 220 MB più la striscia ovest.
+- Non verificato: aspetto del ponte della provinciale, forma delle sbarre FAL, sbarre della RFI sulla provinciale. I due bracci est
+  della rotatoria finiscono con una goccia: oltre, le vie escono dalla zolla.
+- **Rimandato a branch futuri** (fuori dal piano, per scelta del committente):
+  - **P.I.P. est**: est 2760…3240 più il corridoio di Via Bari, 12 riquadri, +7,2 km di vie, circa 255 edifici e 0,6 MB di celle;
+  - **muretti a secco** a nord-ovest: 160 tratti nella CTR; sono istanze, quindi peso fisso;
+  - **altezze CTR della città a sud** di 870 m: 963 edifici su 1 327 hanno l'altezza, 450 cambierebbero di oltre 3 m;
+  - filari dei vigneti a nord-ovest (oggi solo la terra); ponte della SP243, che si può fare come quello della provinciale (`PONTI_VIE`).
+- **Primo requisito di `bosco-reale`: rendere scaricabile il bosco fitto.** Oggi `Forest` si costruisce all'avvio e resta sempre in
+  memoria e nella scena (192 000 triangoli sul PC, 104 000 sul telefono). Prima di aggiungere un solo albero: caricarlo e scaricarlo a
+  riquadri come la città, con la ricostruzione identica, misurato con `scarico.mjs` e `memoria.mjs`.
+
+**Zolle e streaming (13/12/2026, branch `zolle-streaming`, PR 64 unita)**: dettagli in `docs/DESIGN.md` 1b.
 - Dati per zolla in `dati/zolle/`; i riquadri lontani si scaricano dalla memoria della scheda e si rifanno identici.
 - Memoria della scheda (riquadri e celle), nel giro centro → Bosco → P.I.P. → centro: da 190 MB fissi a 153–168 MB sul PC, da
   188 a 149–166 sul telefono; geometrie ferme dal secondo giro, texture 6. Memoria JS (`prestazioni`): 88 → 82 / 80 MB.
@@ -23,9 +49,7 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   `difetti` 28 / 7, `rasoio` 0 case.
 - Resta: il teletrasporto a freddo blocca fino a circa 250 ms sotto la dissolvenza (su un telefono di più: da provare); la
   prova su un telefono vero.
-- **Da riguardare, draw call**: «meninni» sul PC passa da 59 a 82 (tetto 90) nella misura di `prestazioni`. Causa probabile,
-  non verificata: gli invii a vuoto (zero triangoli) delle celle nate avvicinandosi, `Celle._invia`, che Three.js conta
-  comunque. Se serve margine: meno invii per fotogramma (`INVIO`) e rimisurare.
+- ~~Draw call, «meninni» sul PC a 82~~: erano 50 vere più 32 invii a vuoto delle celle. Con 8 invii per fotogramma sono 58.
 - **Per 2b (perimetro-nord) e soprattutto 3 (bosco-reale)**: si scaricano solo i riquadri «liberi». Restano le celle da 60 m
   (dettagli minori, fra cui quelli delle villette), le istanze di alberi, muretti e balconi, il bosco fitto (costruito
   all'avvio) e i riquadri fissi. Un bosco fatto come `Forest` peserebbe tutto, sempre: nel piano di bosco-reale va previsto

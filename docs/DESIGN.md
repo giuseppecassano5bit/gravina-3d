@@ -52,7 +52,7 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
   `tools/precarica.mjs`): il codice vecchio in cache chiede i dati vecchi, il nuovo i nuovi. Il resto del rischio (moduli
   nuovi e vecchi mescolati per qualche minuto dopo un deploy) è accettato. `npm run pages` prova il sito come su Pages.
 - **Dati per zolla** (branch `zolle-streaming`, 13/12/2026): gli edifici e le griglie a 15 m stanno in
-  `dati/zolle/<id>.json` (`citta`, `pip`, `bosco`, `vivaio`; la zolla del vivaio sud non ha file), scritti da `tools/zolle.py`
+  `dati/zolle/<id>.json` (`citta`, `pip`, `bosco`, `vivaio`, `porta-est`, `nord-ovest`; la zolla del vivaio sud non ha file), scritti da `tools/zolle.py`
   (lo chiama `genera_dati.py`). Formato: `origine` (lat, lon), `quote.fini`, `edifici` con gli indici originali (l'indice è il
   seme dell'aspetto, va conservato); coordinate relative a `origine`, per le aree lontane future (`to_local` resta fermo su
   Gravina). La griglia a 30 m resta in `quote.json`, la rete e tutto il resto in `geo.json`. In `GEO.meta.elenco_zolle`,
@@ -66,7 +66,7 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
   `dispose` della geometria) ciò che non serve da 4 s ed è oltre 1 350 m; al massimo 60 riquadri scaricabili vivi. Il
   teletrasporto costruisce tutto il raggio sotto la dissolvenza (fino a circa 250 ms a freddo su Mac). Un riquadro rifatto è
   identico byte per byte; con `&copie` e `buildAll()` lo scarico è spento.
-- **Che cosa si scarica e che cosa no** (oggi 189 riquadri: 130 «liberi», 59 fissi). Fissi: centro storico (riquadri fini),
+- **Che cosa si scarica e che cosa no** (con `zolle-streaming` 189 riquadri: 130 «liberi», 59 fissi; con `perimetro-nord` 210: 159 e 51). Fissi: centro storico (riquadri fini),
   monumenti e tutto ciò che usa strati preparati (`builderAt`, `later`, giardini delle villette, piazze). Non si scaricano mai
   neppure le **celle da 60 m** (dettagli minori, circa 52 MB sulla scheda), le istanze di alberi, muretti e balconi, il bosco
   fitto, le cache dei riquadri (circa 15 MB di memoria JS) e i dati globali (`GEO`, rete, minimappa, griglia dei tetti).
@@ -161,18 +161,18 @@ Dalla fase 3.4 servono anche:
 
 | Voce | Valore |
 |---|---|
-| Vie percorribili | 1 433 tratti, 890 incroci, circa 86 km (nel centro storico 157 tratti, 9 km) |
-| Vie decorative (cieche, non percorribili) | 240 tratti |
+| Vie percorribili | 1 605 tratti, 1 012 incroci, 101,5 km (nel centro storico 157 tratti, 9 km) |
+| Vie decorative (cieche, non percorribili) | 224 tratti |
 | Larghezza delle vie | da 3,4 m (vicoli) a 8 m; 37 tratti ristretti al minimo |
-| Inversioni a goccia | 5 (la quinta in fondo alla strada del Bosco) |
+| Inversioni a goccia | 14 |
 | Edifici reali | 518 nel centro storico (dopo il ritaglio) e 2 038 in città (con il P.I.P. e il rifugio), nessuno sulla carreggiata |
 | Archi sulle vie | 5 |
 | Scalinate reali (solo decorative) | 7, 165 m |
 | Edifici con altezza reale | 1 (Museo Santomasi, 3 piani); le altre sono stimate per zona |
-| Area del diorama | tre zolle (`GEO.meta.zolle`): città 2,88 × 3,12 km (est −840…2040, nord −1140…1980), P.I.P. (est 2040…2760, nord 300…1260), Bosco (est 120…600, nord −1860…−1140); riquadro complessivo `GEO.meta.area` est −840…2760, nord −1860…1980 |
+| Area del diorama | sette zolle (`GEO.meta.elenco_zolle`): le tre di partenza, città 2,88 × 3,12 km (est −840…2040, nord −1140…1980), P.I.P. (est 2040…2760, nord 300…1260), Bosco (est 120…600, nord −1860…−1140), le due del vivaio a sud e, da `perimetro-nord`, porta-est (est 2040…2280, nord 60…300) e nord-ovest (est −1800…−840, nord 780…1980); riquadro complessivo `GEO.meta.area` est −1800…2760, nord −2580…1980 |
 | Centro storico (zona Z0) | 790 × 860 m (est −340…450, nord −320…540) |
-| Quote e uso del suolo | griglia di 97 × 105 quote ogni 30 m; 192 × 208 celle ogni 15 m |
-| Binari e luoghi OSM | 25 tratti di binario (FAL e RFI); 54 luoghi con nome |
+| Quote e uso del suolo | griglia di 153 × 153 quote ogni 30 m, più quelle a 15 m per zolla (3c); 304 × 304 celle ogni 15 m |
+| Binari e luoghi OSM | 27 tratti di binario (FAL e RFI), 11,1 km; 55 luoghi con nome |
 
 ### Sistema di coordinate
 
@@ -276,6 +276,53 @@ città. I fogli della Regione Puglia (CTR 1:5000 e DTM a 8 m) stanno in un posto
 moderna a nord e il P.I.P., sezione 3c); `GEO.meta.fogli` li elenca col loro stato. Per far entrare un foglio: stato
 `attivo`, una zolla nuova in `ELENCO_ZOLLE` (con l'ok del committente) e i suoi dati in `dati/zolle/<id>.json` (sezione 1b).
 Mondo identico: `impronta` uguale a `main` salvo il riassunto di `GEO` (le voci nuove `elenco_zolle` e `fogli`).
+
+## 2b-bis. Perimetro nord: l'anello attorno al paese (branch `perimetro-nord`, 14/12/2026)
+
+* **Due zolle a scala reale**, unite alla città: `porta-est` (1 riquadro: la rotatoria fra Via Bari e Via Falcone e Borsellino) e
+  `nord-ovest` (20 riquadri: Via Madonna della Stella, Contrada Sant'Angelo, la provinciale, Via Spinazzola). Il giro attorno al
+  paese è chiuso, circa 12,6 km; la rete sale da 97,4 a 101,5 km.
+* **Aggiungere una zolla senza cambiare il resto** (`tools/genera_dati.py`): va in `NUOVE` e in fondo a `ELENCO_ZOLLE`. I suoi edifici
+  vanno in fondo all'elenco (`dopo_quelli_di_prima`), perché l'indice è il seme dell'aspetto. Se l'area si allarga (`BOUND`): i semi
+  degli alberi si contano da `CONFIG.city.semi` e non dall'angolo dell'area, e le quote della città si calcolano nella finestra di
+  sempre (`_quote_lavorate`). Allargata l'area da −840 a −1800 senza zolle nuove, vie, edifici e vertici erano quelli di `main`.
+* **Fonti**: la release Overture di ottobre non arrivava a ovest di est −1548. La striscia mancante viene da quella di novembre, in
+  file a parte (`striscia_ovest`, `tools/.cache/*-ovest.json`). Overture tiene online solo le ultime due release: se l'elenco di una
+  release è vuoto lo script si ferma prima di toccare la cache. **La cache non si può riscaricare**: c'è una copia
+  fuori dal progetto, il percorso è nel resoconto di `docs/DA_FARE.md`.
+* **Ponte della provinciale sulla Gravina** (`PONTI_VIE` in `src/rete.js`, `Tiles._ponteVia`): la CTR dà circa 11 m di luce, 5–6 m fra
+  i parapetti e le sponde 3 m sotto la strada; sotto, il torrente passa. Aspetto (materiali, parapetti) non verificato.
+* **Passaggi a livello** (`Tiles._passaggi`): dove una via carrabile incrocia i binari in piano, il ferro si porta a filo della strada
+  (rampa del 2,5 %) e sulla carreggiata c'è la pedana con le rotaie. Sbarre (alzate) e croci di Sant'Andrea solo in `BARRIERE`: la FAL
+  su Via Madonna della Stella (−854, 975), confermata dal committente; forma indicativa. La RFI sulla provinciale
+  (−110, 1531) è a raso in OSM, sbarre non verificate.
+* **CTR a nord**: campi, uliveti e vigneti della zolla nuova (`suolo_ctr`, dove OSM tace) e altezze gronda − piede (`altezze_ctr`) per
+  349 edifici su 512, nella zolla nuova e in città a nord di 870 m. Contro le stime lo scarto mediano è 1,3 m, oltre 3 m in 75
+  casi. Le tabelle curate (villette, piani verificati, scuole) vincono. Il volo è del 2006: le case più recenti restano stimate.
+
+### Canyon, torrente e campi a nord-ovest (14/12/2026)
+
+Il DSM a 30 m e la griglia a 15 m perdevano le forme; qui vengono dal DTM a 8 m e dalla CTR 1:5000 della Regione Puglia.
+
+* **Forma del canyon** (`quote_fascia` in `tools/genera_dati.py`, `GEO.fascia`, `Relief.scarto`): scarti fra DTM e griglia fine ogni
+  7,5 m, fino a 100–145 m dal torrente e nella valletta laterale; 7 436 punti, da −4,8 a +3,2 m, passo 0,2 m. I riquadri toccati
+  (`Relief.nelCanyon`) hanno da vicino la maglia di 7,5 m. Maglia − DTM: mediana 0,08–0,15 m (nella gola prima era 6–10 m troppo
+  bassa), da lontano 0,18–0,42 m. I riquadri del canyon con strati preparati, prima fissi,
+  ora si scaricano (`t.preTenuti` conserva gli strati): i fissi scendono da 59 a 51.
+* **Torrente** (`asse_ctr`, `letto_ctr`; `GEO.river`, `riverY`, `riverW`): asse, larghezza (1,7–14,4 m) e quota dell'acqua (da 340,0 a
+  322,4 m s.l.m.) dalle sponde della CTR, per 2 236 m. `src/alveo.js` ritaglia l'alveo nel terreno del riquadro e disegna sponde e
+  acqua con sezioni ogni 5 m; l'acqua sta almeno 0,25 m sotto il bordo e non risale mai verso valle. Dove le sponde distano più di
+  4,8 m la riva digrada: la larghezza dell'acqua in quei tratti è indicativa. Più a sud resta il nastro di prima, raccordato.
+* **Campi** (`campi_ctr`, `GEO.campi`, `src/campi.js`): 192 poligoni di seminativi, uliveti, vigneti e incolti. Si dipingono
+  all'avvio in una griglia da 1,5 m, con la distanza dal confine, in una texture da circa 2 MB fatta dal codice; lo shader della
+  città fa quattro letture per pixel. Confini netti a ogni distanza, nessun triangolo in più. **Coltura, tinta e verso dei solchi
+  sono indicativi**: la CTR dice solo il tipo. Lo stesso calcolo fatto nello shader (25 letture) portava il PC da 60 a 9 fps.
+* **Ulivi in filari** (`Tiles._uliviCampi`): ogni 8 m negli uliveti della CTR, solo da vicino e nella mesh del riquadro, quindi
+  scaricabili. Posizione dei singoli alberi indicativa.
+* **Roccia e incolto** (`gerbido`): roccia sulle due sponde, dalle linee «roccia affiorante» e dalla pendenza; attorno, erba secca
+  e macchia (classe 18).
+* **Binario FAL** (`Tiles._rails` con `rialzo`): da lontano la maglia larga copriva la FAL per 20 m vicino a (−855, 975). I tratti
+  coperti, 84 in tutta la mappa, si ridisegnano sopra il terreno.
 
 ## 2c. Le strade per il Bosco e il P.I.P. (fase 3.4, blocco F)
 
@@ -397,14 +444,10 @@ Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande�
   confermano la discesa ma vicino al ciglio «sbavano» nel canyon. Lungo la terrazza il raccordo del terreno coi sentieri è
   corto (2,5 m invece di 9), e sotto il ponticello il terreno non si appiana. Vie del mezzo, Piazzetta e Via San Vito
   Vecchio restano fuori; abitazioni rupestri invariate (21).
-* **La gola di Capotenda** (blocco N5, `GOLA` e `Gola` nella sezione 4). A nord-ovest, tra il belvedere del Padre Eterno e il
-  guado, il DSM a 30 m faceva della gravina una valle larga 250 m e profonda 20; la gola vera è stretta, tra rocce chiare a strati,
-  con le pozze nel letto. Lungo il torrente, tra 2 610 e 3 482 m da sud (`Ravine.bed` dà ora anche `s`), il letto scende di 7,5 m e
-  le pareti salgono a tre salti entro 18 m dal torrente; ai capi sfuma (al guado il sentiero arriva all'acqua). Il fondo si allarga
-  nei sette laghetti (posizioni indicative, `GOLA.laghi`) e il nastro del torrente lì segue il letto ogni 3 m e si allarga; al guado
-  un'acqua bassa di 4,6 m attorno ai sassi. Vicino ai sentieri a piedi la gola non scava (cengia di 4–10 m, `Gola.path`), e lì il
-  raccordo del terreno coi sentieri è corto (2,5 m). Pareti in calcare chiaro a strati di 2,2 m (`GOLA.pal`), letto chiaro con ciuffi
-  verdi; i riquadri della gola hanno da vicino la maglia di 7,5 m (da lontano resta quella di prima). Non alza mai il terreno.
+* **La gola di Capotenda** (blocco N5; dal 14/12/2026 alle quote vere). A nord-ovest, tra il belvedere del Padre Eterno e il guado,
+  l'incisione a mano del blocco N5 è sostituita dal DTM a 8 m (2b-bis): `GOLA` tiene i colori del calcare chiaro a strati
+  (`GOLA.pal`), i sette laghetti (posizioni indicative, `GOLA.laghi`), dove l'alveo si allarga, e il guado: acqua bassa per 4,6 m
+  attorno ai sassi, che sporgono circa 35 cm. Il raccordo del terreno coi sentieri resta corto (2,5 m).
 * Il canyon e i rioni sono disegnati a mano solo dentro `CONFIG.terrain.proc` (est −360…460,
   nord −380…600); fuori ci sono le quote reali Copernicus, con il letto del torrente inciso nella
   valle (`Ravine.bed`). Tra i due, una sfumatura di 110 m (`Terrain.procWeight`), di 220 m a sud
@@ -1024,9 +1067,9 @@ dettagli 2, `GEO` meno di 1). Le texture (6, PMREM compresa) stanno sulla scheda
   attributo appena la geometria è sulla scheda. Con `&copie` le copie restano (prove che rileggono le geometrie). Dopo una perdita
   del contesto WebGL le geometrie non si possono rimandare: messaggio e ricarica della pagina (`main.js`).
 - **Passo 3**: una geometria va alla scheda solo quando è disegnata, e le celle spente (quasi tutte) tenevano la copia: 60–66 MB.
-  `Celle._invia` ne mostra fino a 32 per fotogramma con il drawRange vuoto e senza frustum culling (Three.js le carica senza
-  disegnare: nessuna draw call, nessun pixel), `_dopoInvio` le rispegne al fotogramma dopo; in poco più di 30 fotogrammi sono tutte
-  sulla scheda.
+  `Celle._invia` ne mostra alcune per fotogramma con il drawRange vuoto e senza frustum culling (Three.js le carica senza
+  disegnare un pixel), `_dopoInvio` le rispegne al fotogramma dopo. Ogni invio conta però come una draw call: dal branch
+  `perimetro-nord` sono 8 per fotogramma (`INVIO`) e non 32, e «meninni» sul PC scende da 82 a 58 draw call.
 
 | Memoria JavaScript dopo la pulizia (`prestazioni`) | prima | passo 2 | passo 3 |
 |---|---|---|---|

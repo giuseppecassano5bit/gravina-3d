@@ -121,17 +121,21 @@ function terrace(t, steps) {
  * sempre la sponda della città (est) e "sinistra" quella di Botromagno.
  */
 const Ravine = (() => {
-  let river = null, eastRim = null, westRim = null, bedY = null, cum = null;
+  let river = null, eastRim = null, westRim = null, bedY = null, cum = null, larghi = null, sCtr = Infinity;
   /** Griglia (celle da 50 m) dei tratti di torrente vicini: il letto si cerca solo lì. */
   const near = new Map(), CELL = 50, REACH = 60;
   const key = (i, j) => i * 4099 + j;
   const init = () => {
     let pts = DATA.pairs(GEO.river), ys = [...(GEO.riverY ?? pts.map(() => CONFIG.terrain.floorY))];
-    if (pts[0][1] > pts[pts.length - 1][1]) { pts = pts.reverse(); ys = ys.reverse(); }
+    let ws = pts.map((_, k) => GEO.riverW?.[k] ?? 0);      // mezza larghezza dalle sponde CTR (0: tratto del centro storico, inciso a mano)
+    if (pts[0][1] > pts[pts.length - 1][1]) { pts = pts.reverse(); ys = ys.reverse(); ws = ws.reverse(); }
     river = new Polyline2D(pts);
     bedY = Float32Array.from(ys);
+    larghi = Float32Array.from(ws);
     cum = new Float32Array(pts.length);                // metri lungo il torrente, da sud (blocco N5: la gola di Capotenda)
     for (let k = 1; k < pts.length; k++) cum[k] = cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+    const k0 = ws.findIndex((w) => w > 0);
+    sCtr = k0 < 0 ? Infinity : cum[k0];
     eastRim = new Polyline2D(DATA.pairs(GEO.rims.east));
     westRim = new Polyline2D(DATA.pairs(GEO.rims.west));
     for (let k = 0; k + 1 < pts.length; k++) {
@@ -143,13 +147,20 @@ const Ravine = (() => {
       }
     }
   };
-  const bed = { d: Infinity, y: 0, side: 1, s: 0 };
+  const bed = { d: Infinity, y: 0, side: 1, s: 0, w: 0, ctr: 0 };
   return {
     init,
     get river() { return river; },
+    /** Il tratto con le sponde della CTR (canyon a nord-ovest), da sud: punti, quota del letto, mezza larghezza e metri. */
+    get ctr() {
+      const k = larghi.findIndex((w) => w > 0);
+      return k < 0 ? [] : Array.from(larghi.subarray(k), (w, i) => ({ e: river.E[k + i], n: river.N[k + i], y: bedY[k + i], w, s: cum[k + i] }));
+    },
     /**
      * Letto reale del torrente vicino a (e, n), entro ~60 m: distanza, quota del letto
-     * (dal DSM, sempre in discesa verso sud), sponda e metri lungo il torrente da sud (`s`).
+     * (dal DSM, sempre in discesa verso sud), sponda e metri lungo il torrente da sud (`s`);
+     * `w`: mezza larghezza fra le sponde CTR (0 a valle); `ctr` (0–1): quanto il punto sta nel tratto della CTR, dove la
+     * forma del canyon è quella del DTM e il letto non si incide a mano.
      * Oggetto riutilizzato; d = ∞ se lontano.
      */
     bed(e, n) {
@@ -161,8 +172,9 @@ const Ravine = (() => {
         const dx = E[k + 1] - E[k], dn = N[k + 1] - N[k];
         const t = clamp(((e - E[k]) * dx + (n - N[k]) * dn) / (dx * dx + dn * dn || 1), 0, 1);
         const d = Math.hypot(E[k] + dx * t - e, N[k] + dn * t - n);
-        if (d < bed.d) { bed.d = d; bed.y = lerp(bedY[k], bedY[k + 1], t); bed.side = dx * (n - N[k]) - dn * (e - E[k]) < 0 ? 1 : -1; bed.s = lerp(cum[k], cum[k + 1], t); }
+        if (d < bed.d) { bed.d = d; bed.y = lerp(bedY[k], bedY[k + 1], t); bed.side = dx * (n - N[k]) - dn * (e - E[k]) < 0 ? 1 : -1; bed.s = lerp(cum[k], cum[k + 1], t); bed.w = lerp(larghi[k], larghi[k + 1], t); }
       }
+      bed.ctr = smoothstep(sCtr, sCtr + 40, bed.s);
       return bed;
     },
     /** Distanza dal ciglio più vicino (lato città o lato Botromagno). */
@@ -194,21 +206,21 @@ const Ravine = (() => {
 
 /**
  * LA GOLA DI CAPOTENDA (blocco N5, piano approvato dal committente il 14/10/2026). Tra il belvedere del Padre Eterno e il
- * guado il DSM a 30 m fa una valle larga 250 m e profonda 20; la gola vera è stretta, tra rocce chiare a strati, con le
- * pozze nel letto (satellite e foto di utenti su Google Maps, solo come riferimento). Lungo il torrente, tra i metri `s`
- * (da sud, `Ravine.bed`) il letto scende fino a `depth` e le pareti salgono ripide, a tre salti, entro `wall` m dal
- * torrente; ai capi tutto sfuma (al guado il sentiero arriva al torrente). Non alza mai il terreno.
+ * guado il torrente passa in una gola tra rocce chiare a strati, con le pozze nel letto (satellite e foto di utenti su Google
+ * Maps, solo come riferimento). Dal 14/12/2026 la FORMA è quella del DTM a 8 m (Relief, GEO.fascia): lo scavo disegnato a
+ * mano, 6–10 m più profondo del vero, non c'è più. Qui restano il tratto (`s`, metri da sud, `Ravine.bed`), i laghetti e il
+ * guado (li disegna Alveo), la roccia chiara e i sentieri vicini.
  */
 const GOLA = {
-  s: [2610, 2705, 3395, 3482], depth: 7.5, wall: 18, floor: 3, box: [-700, -360, 720, 1320],
+  s: [2609, 2703, 3362, 3446], wall: 18, box: [-700, -360, 720, 1320],
   pal: ['#e8e1cd', '#d8cfb6', '#cec3a6', '#e0d6bd'].map((c) => new THREE.Color(c)),
   // laghetti nel letto (posizioni indicative, dalle foto di utenti: pozze in catena e un laghetto più grande con le canne):
   // metri lungo il torrente, mezza lunghezza, mezza larghezza
-  laghi: [[2770, 8, 3.6], [2925, 6, 3.4], [2945, 7, 4], [2968, 6, 3.6], [2992, 8, 4.2], [3150, 9, 4.6], [3298, 17, 7.5]],
+  laghi: [[2768, 8, 3.6], [2919, 6, 3.4], [2939, 7, 4], [2963, 6, 3.6], [2985, 8, 4.2], [3139, 9, 4.6], [3282, 17, 7.5]],
   guado: [-561.3, 1287.2], guadoR: 4.6,   // dove il guado di Capotenda attraversa il torrente, e il raggio dell'acqua bassa
 };
 const Gola = {
-  /** Blocco N5: i sentieri a piedi vicini alla gola (griglia da 20 m): lì la gola non scava sotto il sentiero. */
+  /** Blocco N5: i sentieri a piedi vicini alla gola (griglia da 20 m): lì niente roccia né cespugli. */
   init() {
     const [a, b, c, d] = GOLA.box, cell = (this.cell = 20), grid = (this.grid = new Map());
     for (const [, , , , flags, flat] of GEO.edges) {
@@ -235,7 +247,7 @@ const Gola = {
     }
     return best;
   },
-  /** Quanto è incisa la gola nel punto del torrente a `s` metri da sud: 0 fuori, 1 nel tratto pieno. */
+  /** Quanto è dentro la gola il punto del torrente a `s` metri da sud: 0 fuori, 1 nel tratto pieno. */
   weight(s) { const [a, b, c, d] = GOLA.s; return smoothstep(a, b, s) * (1 - smoothstep(c, d, s)); },
   /** Mezza larghezza del laghetto (0 se non c'è) nel punto del torrente a `s` metri da sud. */
   pool(s) {
@@ -243,34 +255,18 @@ const Gola = {
     for (const [s0, hl, hw] of GOLA.laghi) if (Math.abs(s - s0) < hl) w = Math.max(w, hw * Math.sqrt(1 - ((s - s0) / hl) ** 2));
     return w;
   },
-  /** Sul guado, sopra l'acqua: la quota della cima dei sassi (con `ramp` m di raccordo sulle sponde, 0,4 m più giù); altrimenti 0. */
+  /** Sul guado, sopra l'acqua: la quota della cima dei sassi (con `ramp` m di raccordo sulle sponde, 0,2 m più giù); altrimenti 0. */
   ford(e, n, ramp) {
     const [ge, gn] = GOLA.guado, d = Math.hypot(e - ge, n - gn) - GOLA.guadoR;
     if (d > ramp) return ramp ? -Infinity : 0;
-    return (this._fordY ??= Ravine.bed(ge, gn).y) + 0.55 - 0.4 * clamp(d / (ramp || 1), 0, 1);
+    return (this._fordY ??= Ravine.bed(ge, gn).y) + 0.2 - 0.2 * clamp(d / (ramp || 1), 0, 1);   // circa 0,35 m sopra l'acqua di Alveo
   },
-  /** Il riquadro tocca la gola? (maglia vicina a 7,5 m) */
-  touches(t) { const [a, b, c, d] = GOLA.box; return t.e0 < b && t.e1 > a && t.n0 < d && t.n1 > c; },
   _out(e, n) { const [a, b, c, d] = GOLA.box; return e < a - 60 || e > b + 60 || n < c - 60 || n > d + 60; },
   /** Faccia di roccia della gola (per il colore): vicino al torrente, nel tratto inciso. */
   rock(e, n) {
     if (this._out(e, n)) return false;
     const q = Ravine.bed(e, n);
     return q.d < GOLA.wall + 2 && this.weight(q.s) > 0.35 && this.path(e, n) > 3;
-  },
-  /**
-   * Quota del terreno nella gola (`null` se il punto è fuori): `y` è quella di prima (DSM col letto inciso), `b` il letto.
-   * Il profilo va dal letto (largo `floor`, di più nei laghetti) alla quota di prima a `wall` m, a tre salti; vicino ai
-   * sentieri a piedi non scava (resta una cengia per il sentiero). Restituisce { y, zone, w }.
-   */
-  at(e, n, y, b) {
-    if (b.d >= GOLA.wall || this._out(e, n)) return null;
-    const w = this.weight(b.s) * smoothstep(4, 10, this.path(e, n));
-    if (w <= 0) return null;
-    const floor = Math.max(GOLA.floor, this.pool(b.s)), bed = b.y - GOLA.depth;
-    const u = (b.d - floor) / (GOLA.wall - floor);
-    const g = u <= 0 ? bed : bed + (y - bed) * terrace(Math.pow(u, 0.8), 3);
-    return { y: lerp(y, Math.min(y, g), w), zone: u <= 0.05 ? ZONE.FLOOR : ZONE.WALL, w };
   },
 };
 
@@ -340,9 +336,31 @@ const Relief = {
     const C = GEO.cover, rc = CODEC.reader(C.dati), cover = new Uint8Array(C.nx * C.ny);
     for (let k = 0; !rc.done;) { const code = rc.int(), run = rc.int(); cover.fill(code, k, k + run); k += run; }
     Object.assign(this, { cover, cstep: C.passo, cnx: C.nx, cny: C.ny });
+    this.fascia = GEO.fascia ? leggi(GEO.fascia, GEO.fascia.e0, GEO.fascia.n0) : null;
   },
-  /** Quota reale smussata (m, rispetto allo zero del diorama). */
-  at(e, n) {
+  /**
+   * Canyon a nord-ovest: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la valletta nord
+   * (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalla fascia.
+   */
+  scarto(e, n) {
+    const G = this.fascia;
+    if (!G || e < G.e0 || e >= G.e1 || n < G.n0 || n >= G.n1) return 0;
+    const x = (e - G.e0) / G.step, y = (n - G.n0) / G.step, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, k = j * G.nx + i, h = G.h;
+    return lerp(lerp(h[k], h[k + 1], fx), lerp(h[k + G.nx], h[k + G.nx + 1], fx), fy);
+  },
+  /** Il rettangolo prende dentro il canyon? (almeno `min` punti della fascia che si scostano di mezzo metro dalla griglia fine) */
+  nelCanyon({ e0, e1, n0, n1 }, min = 12) {
+    const G = this.fascia;
+    if (!G) return false;
+    let c = 0;
+    for (let j = Math.max(0, Math.ceil((n0 - G.n0) / G.step)); j < G.ny && G.n0 + j * G.step <= n1; j++) {
+      for (let i = Math.max(0, Math.ceil((e0 - G.e0) / G.step)); i < G.nx && G.e0 + i * G.step <= e1; i++) if (Math.abs(G.h[j * G.nx + i]) > 0.5 && ++c >= min) return true;
+    }
+    return false;
+  },
+  /** Quota reale (m, rispetto allo zero del diorama): smussata, e nel canyon a nord-ovest quella del DTM grezzo. */
+  at(e, n) { return this.base(e, n) + this.scarto(e, n); },
+  base(e, n) {
     let G = this.larga;
     for (const F of this.fini) if (e >= F.e0 && e <= F.e1 && n >= F.n0 && n <= F.n1) { G = F; break; }
     const x = clamp((e - G.e0) / G.step, 0, G.nx - 1.001), y = clamp((n - G.n0) / G.step, 0, G.ny - 1.001);
@@ -957,18 +975,15 @@ const Terrain = {
     return { y: lerp(r.y, p.y, w), zone: w > 0.5 ? p.zone : r.zone, rough: lerp(r.rough, p.rough, w), side: p.side };
   },
 
-  /** Quote reali, con il letto del torrente inciso nella valle (il DSM a 30 m lo smussa). */
+  /** Quote reali; a valle del canyon (b.ctr < 1) col letto del torrente inciso nella valle, più a monte l'alveo lo ritaglia Alveo. */
   sampleReal(e, n) {
     let y = Relief.at(e, n);
     const b = Ravine.bed(e, n);
-    if (b.d < 4) y = b.y;
-    else if (b.d < 60) y = Math.min(y, b.y + (b.d - 4) * 0.7);
-    const g = Gola.at(e, n, y, b);                  // blocco N5: la gola di Capotenda, stretta e a strati
-    if (g) return { y: g.y, zone: g.zone, rough: g.zone === ZONE.FLOOR ? 0.15 : 0.25 + 0.5 * g.w, side: b.side };
-    if (b.d < 4) return { y, zone: ZONE.FLOOR, rough: 0.4, side: b.side };
+    if (b.d < 60 && b.ctr < 1) y = lerp(b.d < 4 ? b.y : Math.min(y, b.y + (b.d - 4) * 0.7), y, b.ctr);
+    if (b.d < 4) return { y, zone: ZONE.FLOOR, rough: lerp(0.4, 0.1, b.ctr), side: b.side };
     const m = Meninni.ground(e, n, y);              // blocco N4: il ripiano del Casino di Meninni e lo spazio piano dietro
     if (m) return { y: m.y, zone: ZONE.BANK, rough: 0.35 * (1 - m.w), side: 1 };
-    return { y, zone: ZONE.BANK, rough: 0.35, side: b.d < 60 ? b.side : 1 };
+    return { y, zone: ZONE.BANK, rough: b.d < 60 ? lerp(0.35, 0.15, b.ctr) : 0.35, side: b.d < 60 ? b.side : 1 };
   },
 
   /** Il canyon e i rioni disegnati a mano, col dirupo dietro la Cattedrale (lavoro-mappa). */

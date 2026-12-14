@@ -4,8 +4,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, clamp, fbm, hash2, lerp, rng } from './util.js';
 import { COVER, DATA, GEO } from './dati.js';
-import { DirupoCattedrale, GOLA, Gola, PENDIO, Ravine, Relief, SpondaOvest, Terrain, ZONE } from './terreno.js';
-import { Sottopassi } from './rete.js';
+import { Alveo } from './alveo.js';
+import { DirupoCattedrale, Gola, PENDIO, Ravine, Relief, SpondaOvest, Terrain, ZONE } from './terreno.js';
+import { PONTI_VIE, Sottopassi } from './rete.js';
 import { Buildings } from './edifici.js';
 import { PAVING, SURF, Stadio, Tiles } from './riquadri.js';
 import { conMateria } from './materia.js';
@@ -109,9 +110,14 @@ const World = {
       for (let i = 0; i <= edge.count; i += stride) {
         const k = i * 3, d = edge.depth?.[i] ?? 0, e = edge.samples[k], n = -edge.samples[k + 2];
         // nella trincea dei sottopassi (blocco M2) il terreno attorno resta al piano stradale: lì si ritaglia
+        const P = edge.ponte, sotto = P && Math.hypot(e - P.c[0], n - P.c[1]);
+        if (P && sotto < P.r + edge.width / 2) continue;   // perimetro-nord: sotto la luce del ponte il terreno resta nell'alveo
         if (edge.wet?.[i]) continue;                    // blocco N5: sui sassi del guado il terreno resta il letto del torrente
-        features.push({ e, n, y: edge.samples[k + 1] + (d > 0.3 ? d : 0), r: edge.width / 2, b: (edge.walk && (terrazza(e, n) || Gola.rock(e, n))) || DirupoCattedrale.vicino(e, n) ? 2.5 : undefined });
+        features.push({ e, n, y: edge.samples[k + 1] + (d > 0.3 ? d : 0), r: edge.width / 2, b: (edge.walk && (terrazza(e, n) || Gola.rock(e, n))) || DirupoCattedrale.vicino(e, n) || PONTI_VIE.some((P) => Math.hypot(e - P.c[0], n - P.c[1]) < P.r + 14) ? 2.5 : undefined });
       }
+    }
+    for (const { c, r, alveo, corso } of PONTI_VIE) {
+      for (const d of [-5, 0, 5]) features.push({ e: c[0] + corso[0] * d, n: c[1] + corso[1] * d, y: alveo, r: r - 3, b: 2.5 });   // l'alveo continua sotto
     }
     for (const node of network.nodes) if (node.plaza) features.push({ e: node.e, n: node.n, y: node.y, r: node.plaza, b: terrazza(node.e, node.n) || DirupoCattedrale.vicino(node.e, node.n) ? 2.5 : undefined });
     features.push(...Stadio.platform());   // blocco M1: lo stadio sta su un terrapieno piano
@@ -121,7 +127,7 @@ const World = {
       const { r, spokes, ys } = Tiles.discRim(node);
       for (let k = 0; k < spokes; k += 2) {
         const a = (k / spokes) * TAU, x = node.pos.x + Math.cos(a) * r * 0.85, z = node.pos.z + Math.sin(a) * r * 0.85;
-        features.push({ e: x, n: -z, y: ys[k], r: 1 });
+        features.push({ e: x, n: -z, y: ys[k], r: 1, b: PONTI_VIE.some((P) => Math.hypot(x - P.c[0], -z - P.c[1]) < P.r + 14) ? 2.5 : undefined });
       }
     }
     return features.concat(Tiles.railFeatures());
@@ -608,31 +614,28 @@ const World = {
     return group;
   },
 
-  /** Letto del torrente: nastro sottile sul fondo della gravina, che scende verso sud con le quote reali. */
+  /**
+   * Il torrente del centro storico e della valle a sud: nastro sottile sul fondo della gravina, che scende con le quote reali.
+   * Nel canyon a nord-ovest (il tratto con le sponde della CTR) l'acqua sta nei riquadri: `Alveo`.
+   */
   buildRiver() {
-    const { E, N } = Ravine.river;
-    const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river);
-    const half = 2.4, [a, b, c, d] = GEO.meta.area, [ga, gb, gc, gd] = GOLA.box;
+    const { E, N } = Ravine.river, monte = Alveo.sezioni[0];       // dove comincia Alveo, risalendo da sud
+    const tb = new TriBuilder(), color = new THREE.Color(PALETTE.river), half = 2.4;
     const ys = Array.from(E, (e, i) => Terrain.sample(e, N[i]).y + 0.35);
     for (let i = 0; i < E.length - 1; i++) {
-      if ((E[i] < a || E[i] > b || N[i] < c || N[i] > d) && (E[i + 1] < a || E[i + 1] > b || N[i + 1] < c || N[i + 1] > d)) continue;
-      const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1;
-      // Blocco N5: nella gola di Capotenda il nastro segue il letto ogni 3 m e si allarga nei laghetti
-      const gola = Math.max(E[i], E[i + 1]) > ga - 40 && Math.min(E[i], E[i + 1]) < gb + 40 && Math.max(N[i], N[i + 1]) > gc - 40 && Math.min(N[i], N[i + 1]) < gd + 40;
-      const k = gola ? Math.ceil(l / 3) : 1;
+      if (monte && Math.hypot(E[i] - monte.e, N[i] - monte.n) < 0.5) break;
+      if (!this.inZolle(E[i], N[i]) && !this.inZolle(E[i + 1], N[i + 1])) continue;   // fuori dalle zolle niente torrente
+      const tx = E[i + 1] - E[i], tn = N[i + 1] - N[i], l = Math.hypot(tx, tn) || 1, ux = -tn / l, un = tx / l;
+      // l'ultimo tratto sale fino all'acqua di Alveo, a passi: lì il letto è ancora quello inciso nel terreno
+      const raccordo = monte && Math.hypot(E[i + 1] - monte.e, N[i + 1] - monte.n) < 0.5, k = raccordo ? Math.ceil(l / 5) : 1;
+      const P = (q) => {
+        const t = q / k, e = lerp(E[i], E[i + 1], t), n = lerp(N[i], N[i + 1], t);
+        return [e, n, !raccordo ? ys[i + t] : q === k ? monte.y : Terrain.sample(e, n).y + 0.35, raccordo && q === k ? monte.w : half];
+      };
       for (let q = 0; q < k; q++) {
-        const e0 = lerp(E[i], E[i + 1], q / k), n0 = lerp(N[i], N[i + 1], q / k), e1 = lerp(E[i], E[i + 1], (q + 1) / k), n1 = lerp(N[i], N[i + 1], (q + 1) / k);
-        const h0 = gola ? Math.max(half, Gola.pool(Ravine.bed(e0, n0).s) - 0.4) : half, h1 = gola ? Math.max(half, Gola.pool(Ravine.bed(e1, n1).s) - 0.4) : half;
-        const y0 = gola ? Terrain.sample(e0, n0).y + 0.35 : ys[i], y1 = gola ? Terrain.sample(e1, n1).y + 0.35 : ys[i + 1];
-        const ux = -tn / l, un = tx / l;
+        const [e0, n0, y0, h0] = P(q), [e1, n1, y1, h1] = P(q + 1);
         tb.quad([e0 + ux * h0, y0, -(n0 + un * h0)], [e0 - ux * h0, y0, -(n0 - un * h0)], [e1 - ux * h1, y1, -(n1 - un * h1)], [e1 + ux * h1, y1, -(n1 + un * h1)], color);
       }
-    }
-    // Blocco N5: al guado di Capotenda l'acqua bassa si allarga attorno ai sassi
-    const [ge, gn] = GOLA.guado, gy = Terrain.sample(ge, gn).y + 0.3;
-    for (let k = 0; k < 12; k++) {
-      const a0 = (k / 12) * TAU, a1 = ((k + 1) / 12) * TAU, r = GOLA.guadoR;
-      tb.tri([ge, gy, -gn], [ge + Math.cos(a0) * r, gy, -(gn + Math.sin(a0) * r)], [ge + Math.cos(a1) * r, gy, -(gn + Math.sin(a1) * r)], color, null, [0, 1, 0]);
     }
     const mesh = new THREE.Mesh(tb.build(), vertexColorMaterial({ roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide }));
     mesh.receiveShadow = true;

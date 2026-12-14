@@ -62,6 +62,7 @@ const CONFIG = {
 
   /** Città moderna a riquadri (zona Z1) e campagna attorno (Z2). */
   city: {
+    semi: [-840, -2580],     // perimetro-nord: angolo fisso da cui si contano i riquadri quando fanno da seme (alberi)
     cells: [5, 15, 30],      // lato della griglia del terreno (m): centro storico, città, campagna
     fogNear: 420, fogFar: 1100, far: 1250,   // la nebbia chiude la vista prima della fine della camera
     buildBudget: 7,          // ms per fotogramma dedicati a costruire i riquadri in sottofondo

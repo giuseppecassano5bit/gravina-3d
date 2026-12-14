@@ -83,7 +83,10 @@
   Fiera di San Giorgio e fino alla Base Scout non sono in OSM (`PERCORSI` in `genera_dati.py`) e si
   disegnano solo perché chiudono un anello con vie reali; Villa Comunale e Piazza della Repubblica sono
   pedonali anche dove OSM segna `residential`; due vie cieche reali si percorrono fino al luogo, con la
-  goccia (`VIE_CIECHE`): la strada della Fiera fino al parcheggio dello stadio, Via Bari fino alla Cola Cola.
+  goccia (`VIE_CIECHE`): la strada della Fiera fino al parcheggio dello stadio, Via Bari fino alla Cola Cola (dal 14/12/2026
+  Via Bari prosegue fino alla rotatoria e non è più cieca).
+- **Passaggi a livello** (decisione del committente, 13/12/2026): la FAL su Via Madonna della Stella si incrocia a raso, con le
+  sbarre; niente sottopasso né cavalcavia. Sbarre solo dove sono confermate (`BARRIERE` in `src/riquadri.js`).
 - **Casino di Meninni (blocco N4, piano approvato dal committente il 14/10/2026)**: lo sterrato «Ingresso del
   Casino di Meninni» (`STRADA_MENINNI`, 18 m, non in OSM: punti scelti su satellite e Street View) lascia la SP201
   e finisce con la goccia del mezzo nello spiazzo davanti al cancello; la goccia di prima in mezzo alla SP201 non
@@ -161,9 +164,9 @@
 - **Guado di Capotenda (blocco N5, piano approvato dal committente il 14/10/2026)**: i sentieri e le carrarecce OSM di Capotenda
   (`WALK_OSM`) si percorrono a piedi fino al guado, e la figurina passa sui sassi (OSM w578916734–35, `ford=stepping_stones`, più i
   primi 9 m di w578916733) fino alla **goccia della figurina** sul greto dell'altra sponda (`GOCCE_PIEDI`), come il ponticello di San
-  Michele: il tratto esce dalla zolla in Overture e i suoi punti OSM sono nella costante `GUADO`. Nel terreno la gola stretta tra il
-  belvedere e il guado (`GOLA` e `Gola`, sezione 4) è incisa a mano sulle quote reali (non alza mai il terreno; vicino ai sentieri
-  lascia la cengia); la vigna di Botromagno è la classe `vigna` (16) dell'uso del suolo.
+  Michele: il tratto esce dalla zolla in Overture e i suoi punti OSM sono nella costante `GUADO`. La gola tra il
+  belvedere e il guado segue le quote del DTM (piano approvato il 14/12/2026, al posto dell'incisione a mano), con sentiero, guado,
+  passerella e laghetti; la vigna di Botromagno è la classe `vigna` (16) dell'uso del suolo.
 - **SP201 fino a Sportland (blocco N5b, piano approvato dal committente il 14/10/2026)**: la SP201 torna percorribile oltre lo
   sterrato del Casino di Meninni fino al bivio di via Guardialto Alto (OSM w1158532123, `highway=service`: entra nella rete per id,
   `SERVIZIO_OSM`), e questa fino al piazzale sterrato davanti ai campi di Sportland, con la goccia del mezzo (`VIE_CIECHE`), fuori dal
