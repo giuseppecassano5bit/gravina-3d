@@ -9,6 +9,7 @@ import { Cave } from './cave.js';
 import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
 import { Stazione } from './stazione.js';
+import { PontiFerro } from './ponti-ferro.js';
 import { Parco } from './parco.js';
 import { Muri } from './muri.js';
 import { CanyonNord } from './canyon-nord.js';
@@ -1978,6 +1979,7 @@ const Tiles = {
    * solo i pezzi che la maglia larga coprirebbe: prima vicino a Via Madonna della Stella la FAL sembrava interrotta per 20 m.
    */
   _rails(t, tb, rialzo = false) {
+    if (!rialzo) PontiFerro.build(t, tb, this);          // le arcate (da vicino e da lontano le stesse)
     const white = new THREE.Color('#ffffff'), half = 1.6;
     for (const { line, i } of t.rails) {
       const P = line.pts, g = line.gauge ? 0.72 : 0.48;
@@ -2010,12 +2012,13 @@ const Tiles = {
     const grow = (A, s) => [A[0] + nx * w * s, A[1], A[2] + nz * w * s];
     const L0 = grow(La, 1), L1 = grow(Lb, 1), R0 = grow(Ra, -1), R1 = grow(Rb, -1), d = 0.85;
     const low = (A) => [A[0], A[1] - d, A[2]];
-    tb.quad(low(L0), low(L1), low(R1), low(R0), pal.slab, null, [0, -1, 0]);                  // intradosso
+    const archi = PontiFerro.di(line);                                                       // ponte ad arcate: niente soletta né pile
+    if (!archi) tb.quad(low(L0), low(L1), low(R1), low(R0), pal.slab, null, [0, -1, 0]);     // intradosso
     for (const [A, B, s] of [[L0, L1, 1], [R0, R1, -1]]) {
       tb.quad(low(A), low(B), [B[0], B[1] + 0.55, B[2]], [A[0], A[1] + 0.55, A[2]], pal.wall, null, [nx * s, 0, nz * s]);   // fianco e muretto
       tb.quad(low(A), low(B), [B[0], B[1] + 0.55, B[2]], [A[0], A[1] + 0.55, A[2]], pal.wall, null, [-nx * s, 0, -nz * s]);
     }
-    if (i % 4 !== 2) return;
+    if (archi || i % 4 !== 2) return;
     const e = P[i][0], n = P[i][1], top = line.ys[i] + 0.15 - d, ground = Terrain.heightAt(e, n);
     if (top - ground < 1.5 || Terrain.conformer.clearance(e, n) < 2.2) return;
     tb.box(e, n, ground - 0.4, 1.1, top - ground + 0.4, 3.6, [dx / l, -dz / l], pal.pier);

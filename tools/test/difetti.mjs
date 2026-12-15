@@ -44,7 +44,7 @@ const out = await page.evaluate(() => {
       // normale verticale?
       const ux = bx - ax, uy = P[p + 4] - P[p + 1], uz = bz - az, wx = cx - ax, wy = P[p + 7] - P[p + 1], wz = cz - az;
       const ny = uz * wx - ux * wz, nl = Math.hypot(uy * wz - uz * wy, ny, ux * wy - uy * wx) || 1;
-      out.push({ y: l1 * P[p + 1] + l2 * P[p + 4] + l3 * P[p + 7], type: Math.round(t._I[f * 12]), up: Math.abs(ny) / nl });
+      out.push({ y: l1 * P[p + 1] + l2 * P[p + 4] + l3 * P[p + 7], type: Math.round(t._I[f * 12]), up: Math.abs(ny) / nl, giu: ny < 0 });
     }
     return out;
   };
@@ -64,7 +64,7 @@ const out = await page.evaluate(() => {
       let te = S[i1] - S[i0], tn = -(S[i1 + 2] - S[i0 + 2]); const l = Math.hypot(te, tn) || 1; te /= l; tn /= l;
       const occ = g.Buildings.occupied?.(e, n);
       // 1. terreno sopra la via (al centro)
-      const ground = hits(e, n).filter((h) => terra(h.type) && h.up > 0.3);
+      const ground = hits(e, n).filter((h) => terra(h.type) && h.up > 0.3 && !h.giu);      // rivolte in giù: l'intradosso di un ponte ad arcate, non il terreno
       const top = Math.max(-1e9, ...ground.map((h) => h.y));
       if (!occ && top > yr + 0.12) R.sotto.push({ e: +e.toFixed(1), n: +n.toFixed(1), d: +(top - yr).toFixed(2), via: edge.name, deco });
       // 2. ai lati: galleggia (terreno sotto il bordo) o scarpata (terreno sopra)
