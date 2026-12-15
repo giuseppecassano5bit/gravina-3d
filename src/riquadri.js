@@ -29,6 +29,7 @@ import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
 import { Celle } from './celle.js';
 import { Istanze, forma } from './istanze.js';
+import { Forest } from './bosco.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6e. LA CITTÀ A RIQUADRI
@@ -1298,6 +1299,7 @@ const Tiles = {
     const s2 = tb.n;
     if (prima) this._trees(t, tb, null);                  // solo istanze: restano anche a riquadro scaricato
     if (pre.alberi) tb.append(pre.alberi);
+    Forest.riempi(t);                                  // bosco fitto: istanze che nascono e se ne vanno col riquadro (bosco-reale)
     this._uliviCampi(t, tb);
     Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
@@ -1379,13 +1381,14 @@ const Tiles = {
 
   /**
    * Streaming: toglie il riquadro dalla scena e libera la sua geometria (anche sulla scheda); `build` lo rifà identico dai
-   * dati. Le istanze (alberi, muretti) restano e si spengono da sé; le celle da 60 m restano. Falso se il riquadro non c'è o
+   * dati. Le istanze (alberi, muretti) restano e si spengono da sé, tranne quelle del bosco fitto, che si liberano (`Forest.svuota`); le celle da 60 m restano. Falso se il riquadro non c'è o
    * è fisso (vedi `_finish`).
    */
   scarica(t) {
     if (!t.mesh || t.fisso) return false;
     this.group.remove(t.mesh);
     t.mesh.geometry.dispose();
+    Forest.svuota(t);
     t.mesh = t.lod = t.ranges = t.far = null;
     t.built = false;
     t.walls = null;                                      // l'elenco dei muretti (lo legge difetti.mjs) si rifà con la mesh

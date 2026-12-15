@@ -196,7 +196,7 @@ async function main() {
   scene.add(Cascata.build());              // blocco N2: il filo d'acqua sotto il ponticello di San Michele
   const corvi = Corvi.build();             // blocco N4: i corvi sopra il Casino di Meninni (una draw call, solo vicino)
   if (corvi) scene.add(corvi);
-  scene.add(Forest.build(network, mobile));
+  Forest.init(network, mobile);              // bosco fitto: le istanze le fa ogni riquadro
   Buildings.placeWindows();
   scene.add(Balconi.build(mobile));          // blocco N1: balconi, ringhiere e vasi (solo vicino alla camera)
   Buildings.liberaElenchi();

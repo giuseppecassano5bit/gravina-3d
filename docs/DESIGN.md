@@ -476,6 +476,10 @@ bruciate, arbusti, tronchi caduti, sassi e foglie a terra di cinque colori. Sei 
 (una draw call ciascuna, solo in vista), ombre delle querce solo su PC (le macchie di luce).
 Gli alberi tra la camera e la figura si abbassano in 0,3 s e tornano quando la vista è libera.
 Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande».
+**bosco-reale, passo 2**: non sono più mesh fisse ma istanze del riquadro (insieme «scaricabile» di `src/istanze.js`): nascono in
+`Tiles._finish`, se ne vanno in `Tiles.scarica` (con l'ultimo gruppo anche i buffer) e tornano identiche. Un gruppo per cella da
+60 m: oltre 130 m (80 sul telefono) querce, querce morte e arbusti hanno una forma semplice (104 → 46, 52 → 6, 40 → 20 triangoli);
+tronchi, sassi e foglie non si disegnano. Al bosco circa 140 000 triangoli in meno sul PC, 34-84 000 sul telefono.
 
 ---
 

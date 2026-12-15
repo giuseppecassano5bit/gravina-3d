@@ -22,6 +22,8 @@ import * as THREE from 'three';
  *     - Nel passaggio delle ombre le istanze dei gruppi che non fanno ombra (per esempio i
  *       riquadri lontani o, sul telefono, fuori dal centro storico) escono dal tronco della luce
  *       (`aOmbra` = 0 nel materiale di profondità).
+ *     - Un insieme **scaricabile** (bosco-reale: il bosco fitto) tiene le istanze nel gruppo e non nelle sorgenti comuni:
+ *       `togli` le libera col loro riquadro, e con l'ultimo gruppo se ne vanno anche i buffer sulla scheda.
  * ═══════════════════════════════════════════════════════════════════════ */
 
 /**
@@ -45,7 +47,7 @@ function forma(geo, { faccia = true, info = null, asse = null, offZ = null, tint
 
 /** Array tipizzati che crescono da soli: le istanze di una forma, in ordine di gruppo. */
 class Sorgente {
-  constructor() { this.n = 0; this.cap = 0; this.#alloca(256); }
+  constructor(cap = 256) { this.n = 0; this.cap = 0; this.#alloca(cap); }
   #alloca(cap) {
     const nuovo = (C, k, vecchio) => { const a = new C(cap * k); if (vecchio) a.set(vecchio.subarray(0, this.n * k)); return a; };
     this.M = nuovo(Float32Array, 16, this.M); this.A = nuovo(Float32Array, 3, this.A); this.B = nuovo(Float32Array, 4, this.B);
@@ -78,15 +80,19 @@ function materialeOmbra() {
 
 /**
  * Un insieme di istanze con una o più forme (per esempio tronco, chioma e cono degli alberi) che condividono i gruppi.
- * `stato(g, ctx)` dice a ogni fotogramma il livello del gruppo: 0 spento, 1 solo la parte lontana, 2 tutto, +4 se fa ombra.
+ * `stato(g, ctx)` dice a ogni fotogramma il livello del gruppo: 0 spento, 1 solo la parte lontana, 2 tutto, 3 tutto tranne la
+ * parte lontana (quando da lontano si usano altre forme), +4 se fa ombra. Una forma può avere le sue opzioni: [nome, geometria,
+ * { ombra, riceve }].
  */
 class Insieme {
-  constructor(nome, forme, material, stato, { ombra = true } = {}) {
+  constructor(nome, forme, material, stato, { ombra = true, scaricabile = false } = {}) {
     this.nome = nome;
     this.material = material;
     this.stato = stato;
     this.ombra = ombra;
-    this.parti = forme.map(([n, geo]) => ({ nome: `ist-${n}`, geo, s: new Sorgente(), mesh: null, cap: 0, main: 0, tot: 0 }));
+    this.scaricabile = scaricabile;
+    this.prossimo = 0;
+    this.parti = forme.map(([n, geo, o]) => ({ nome: `ist-${n}`, geo, fa: o?.ombra ?? true, riceve: o?.riceve ?? true, s: scaricabile ? { n: 0 } : new Sorgente(), mesh: null, cap: 0, main: 0, tot: 0 }));
     this.gruppi = [];
     this.group = new THREE.Group();
     this.group.name = `istanze-${nome}`;
@@ -105,27 +111,47 @@ class Insieme {
 
   /** Chiude il gruppo: le istanze vanno nelle sorgenti (prima le lontane), con la sfera che le contiene tutte. */
   chiudi(g) {
-    if (Istanze.ripetizione) return null;             // riquadro rifatto dopo lo scarico: le sue istanze ci sono già
+    if (Istanze.ripetizione && !this.scaricabile) return null;             // riquadro rifatto dopo lo scarico: le sue istanze ci sono già
     const centri = [];
     g.parti = this.parti.map((P, p) => {
-      const L = g.attesa[p], a = P.s.n;
+      const L = g.attesa[p], S = this.scaricabile ? new Sorgente(L.length) : P.s, a = S.n;
+      if (this.scaricabile) { (g.s ??= [])[p] = S; P.s.n += L.length; }
       const ord = [...L.filter((r) => r.lontano), ...L.filter((r) => !r.lontano)];
       const bs = P.geo.boundingSphere, v = new THREE.Vector3(), M = new THREE.Matrix4();
       for (const r of ord) {
-        P.s.push(r);
+        S.push(r);
         M.fromArray(r.m);
         v.copy(bs.center).applyMatrix4(M);
         centri.push([v.x, v.y, v.z, bs.radius * M.getMaxScaleOnAxis()]);
       }
-      return [a, a + L.filter((r) => r.lontano).length, P.s.n];
+      return [a, a + L.filter((r) => r.lontano).length, S.n];
     });
     g.attesa = null;
     if (!centri.length) return null;
     const c = centri.reduce((s, q) => [s[0] + q[0] / centri.length, s[1] + q[1] / centri.length, s[2] + q[2] / centri.length], [0, 0, 0]);
     g.sfera = new THREE.Sphere(new THREE.Vector3(...c), Math.max(...centri.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]) + q[3])));
-    g.id = this.gruppi.length;
+    g.id = this.prossimo++;
     this.gruppi.push(g);
     return g;
+  }
+
+  /** Insieme scaricabile: via il gruppo con le sue istanze; con l'ultimo anche le mesh e i loro buffer. */
+  togli(g) {
+    const k = this.gruppi.indexOf(g);
+    if (k < 0) return;
+    this.gruppi.splice(k, 1);
+    this.parti.forEach((P, p) => { P.s.n -= g.s[p].n; });
+    g.s = null;
+    this.scelti.length = 0;
+    this.lung = -1;
+    if (this.gruppi.length) return;
+    for (const P of this.parti) {
+      if (!P.mesh) continue;
+      this.group.remove(P.mesh);
+      P.mesh.geometry.dispose();
+      P.mesh.dispose();
+      Object.assign(P, { mesh: null, cap: 0, main: 0, tot: 0 });
+    }
   }
 
   /** La mesh della parte `P` con almeno `need` posti (cresce raddoppiando; la vecchia si libera). */
@@ -150,7 +176,7 @@ class Insieme {
     mesh.instanceColor = ist('instanceColor', 3);
     mesh.name = P.nome;
     mesh.frustumCulled = false;                       // la sfera di tutte le istanze è la mappa intera: si scartano i gruppi qui
-    mesh.receiveShadow = true;
+    mesh.receiveShadow = P.riceve;
     mesh.castShadow = false;
     mesh.customDepthMaterial = Istanze.ombra ??= materialeOmbra();
     mesh.count = 0;
@@ -166,6 +192,7 @@ class Insieme {
 
   /** A ogni fotogramma (vedi la testa del file). Con `tutte` ogni gruppo per intero e in vista (prove: simula). */
   update(ctx, tutte = false) {
+    if (!this.gruppi.length) return;
     const F = ctx.frustum, scelti = this.scelti, fuori = [];
     scelti.length = 0;
     let k = 0, ombra = false;
@@ -189,13 +216,15 @@ class Insieme {
     this.lung = k;
     this.parti.forEach((P, p) => {
       let need = 0;
-      for (let i = 0; i < scelti.length; i += 3) { const [a, f, b] = scelti[i].parti[p]; need += (scelti[i + 1] === 2 ? b : f) - a; }
-      const mesh = this.#mesh(P, need), S = P.s, G = mesh.geometry;
+      const tratto = (i) => { const [a, f, b] = scelti[i].parti[p], liv = scelti[i + 1]; return [liv === 3 ? f : a, liv === 1 ? f : b]; };
+      for (let i = 0; i < scelti.length; i += 3) { const [a, z] = tratto(i); need += z - a; }
+      if (this.scaricabile && !need && !P.mesh) return;
+      const mesh = this.#mesh(P, need), G = mesh.geometry;
       const IM = mesh.instanceMatrix.array, IC = mesh.instanceColor.array, IB = G.attributes.aColoreB.array, IS = G.attributes.aSeme.array;
       const IO = G.attributes.aOmbra.array;
       let n = 0, nMain = 0;
       for (let i = 0; i < scelti.length; i += 3) {
-        const [a, f, b] = scelti[i].parti[p], z = scelti[i + 1] === 2 ? b : f, m = z - a;
+        const [a, z] = tratto(i), m = z - a, S = scelti[i].s?.[p] ?? P.s;
         if (m > 0) {
           IM.set(S.M.subarray(a * 16, z * 16), n * 16);
           IC.set(S.A.subarray(a * 3, z * 3), n * 3);
@@ -210,7 +239,7 @@ class Insieme {
       P.main = nMain; P.tot = n;
       mesh.count = nMain;
       mesh.visible = n > 0;
-      mesh.castShadow = ombra && n > 0;
+      mesh.castShadow = ombra && P.fa && n > 0;
       for (const at of [mesh.instanceMatrix, mesh.instanceColor, G.attributes.aColoreB, G.attributes.aSeme, G.attributes.aOmbra]) {
         at.clearUpdateRanges();
         at.addUpdateRange(0, Math.max(1, n) * at.itemSize);
