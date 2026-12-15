@@ -52,7 +52,7 @@ const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI
 const Dati = {
   file: { geo: 'dati/geo.json?v=3a24780d85', opere: 'dati/opere.json?v=0405601f6c', quote: 'dati/quote.json?v=31324b1f7b', ctr: 'dati/ctr.json?v=e827128472', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=d35237d04c', edifici: 'dati/edifici.json?v=f8853c4a8c', foto: 'dati/case-foto.json?v=a22fab0bac', prospetti: 'dati/prospetti.json?v=30da18f240' },
   /** Dati divisi per zolla, caricati all'avvio (tools/zolle.py): l'elenco lo scrive tools/precarica.mjs da geo.json. */
-  fileZolle: ['dati/zolle/citta.json?v=127be43006', 'dati/zolle/pip.json?v=a9c841c3ff', 'dati/zolle/bosco.json?v=40fcd90d43', 'dati/zolle/vivaio.json?v=da6db339fb', 'dati/zolle/porta-est.json?v=8988872b00', 'dati/zolle/nord-ovest.json?v=b2128581cc'],
+  fileZolle: ['dati/zolle/citta.json?v=a5b6946d01', 'dati/zolle/pip.json?v=a9c841c3ff', 'dati/zolle/bosco.json?v=40fcd90d43', 'dati/zolle/vivaio.json?v=da6db339fb', 'dati/zolle/porta-est.json?v=8988872b00', 'dati/zolle/nord-ovest.json?v=b2128581cc'],
   _richiesta: null,
   /** Fa partire le richieste, tutte insieme e una volta sola. */
   richiedi() {

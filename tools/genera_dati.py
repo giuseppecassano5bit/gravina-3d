@@ -2867,6 +2867,86 @@ def altezze_ctr(city):
           f'oltre 3 m in {sum(s > 3 for s in scarti)}')
 
 
+ISOLATO_SALTO, ISOLATO_MIN = 1.5, 25        # m di gronda che separano due corpi, m² del corpo più piccolo
+
+
+def isolati_ctr(city):
+    """
+    Gli isolati della FASCIA_STADIO che in OSM sono una sagoma sola, divisi lungo le linee «dividente edificio civile» della CTR
+    (come CTR_UNITA nel centro storico): ogni corpo ha la sua gronda. I corpi vicini con meno di ISOLATO_SALTO di differenza, quelli
+    senza punti di gronda e quelli minuscoli si uniscono al vicino, così i triangoli crescono solo dove il profilo cambia davvero.
+    Il corpo più grande tiene il posto dell'isolato; gli altri si restituiscono e vanno in fondo all'elenco (il posto è il seme dell'aspetto).
+    """
+    from shapely.strtree import STRtree
+    from ctr_puglia import ctr_layer, ctr_points
+    zps = fogli_puglia.zip_ctr()
+    gronda, piede = ctr_points(zps)
+    linee = [l for l in ctr_layer(zps, 'lin', 'dividente edificio civile') if any(inside(q[:2], FASCIA_STADIO) for q in l)]
+    def allungata(l, m=2.5):                               # i capi toccano il contorno CTR, non quello OSM: si allungano
+        l = [tuple(q[:2]) for q in l]
+        oltre = lambda a, b: (a[0] + (a[0] - b[0]) / (math.dist(a, b) or 1) * m, a[1] + (a[1] - b[1]) / (math.dist(a, b) or 1) * m)
+        return LineString([oltre(l[0], l[1]), *l[1:-1], oltre(l[-1], l[-2])])
+    # anche i contorni degli edifici CTR: cortili e rientranze che la sagoma OSM non ha
+    segni = [allungata(l) for l in linee if len(l) > 1] + [LineString([q[:2] for q in r]) for r in ctr_layer(zps, 'pol', 'edificio civile')
+                                                          if len(r) > 3 and inside(r[0][:2], FASCIA_STADIO)]
+    G, P, L = STRtree([Point(q[:2]) for q in gronda]), STRtree([Point(q[:2]) for q in piede]), STRtree(segni)
+    nuovi, divisi = [], 0
+    for b in city:
+        c, poly = b['poly'].centroid, b['poly']
+        if not inside((c.x, c.y), FASCIA_STADIO) or b['kind'] not in (CITY_KIND['house'], CITY_KIND['apartments']) or b.get('visto') or poly.area < 120:
+            continue
+        z = [piede[i][2] for i in P.query(poly.buffer(1.5), predicate='contains')]
+        a = [q for q in (gronda[i][2] for i in G.query(poly, predicate='contains')) if z and min(z) + 2 < q < max(z) + 30]
+        if len(a) < 2 or max(a) - min(a) < ISOLATO_SALTO:
+            continue
+        righe = [segni[i].intersection(poly) for i in L.query(poly, predicate='intersects')]
+        corpi = []
+        for q in shapely.ops.polygonize(shapely.union_all([poly.boundary, *righe])):
+            if q.area < 0.3 or not poly.contains(q.representative_point()):
+                continue
+            g = [gronda[i][2] for i in G.query(q, predicate='contains') if min(z) + 2 < gronda[i][2] < max(z) + 30]
+            corpi.append([q, float(np.median(g)) if g else None])
+        while len(corpi) > 1:                              # unisce finché resta un corpo da unire, dal più piccolo
+            fatto = False
+            for k in sorted(range(len(corpi)), key=lambda k: corpi[k][0].area):
+                q, g = corpi[k]
+                vicini = []
+                for j, (r, h) in enumerate(corpi):
+                    lato = q.buffer(0.1).intersection(r).area / 0.1 if j != k else 0
+                    if lato > min(1, 0.1 * q.length) and q.union(r).buffer(0.05).buffer(-0.05).geom_type == 'Polygon':
+                        vicini.append((lato, j, abs(g - h) if g is not None and h is not None else None))
+                piccolo = g is None or q.area < ISOLATO_MIN
+                vicini = [v for v in vicini if piccolo or v[2] is None or v[2] < ISOLATO_SALTO]
+                if not vicini:
+                    continue
+                _, j, _ = max(vicini)
+                r, h = corpi[j]
+                uno = q.union(r).buffer(0.05, join_style=2).buffer(-0.05, join_style=2)
+                grande = h if h is not None and (g is None or r.area >= q.area) else g
+                corpi = [x for i, x in enumerate(corpi) if i not in (j, k)] + [[uno, grande]]
+                fatto = True
+                break
+            if not fatto:
+                break
+        corpi = [x for x in corpi if x[1] is not None]
+        if len(corpi) < 2 or abs(sum(q.area for q, _ in corpi) - poly.area) > 0.03 * poly.area:
+            continue
+        divisi += 1
+        corpi.sort(key=lambda x: -x[0].area)
+        for k, (q, g) in enumerate(corpi):
+            vz = [piede[i][2] for i in P.query(q.buffer(1.5), predicate='contains')]
+            vg = [gronda[i][2] for i in G.query(q, predicate='contains') if min(z) + 2 < gronda[i][2] < max(z) + 30]
+            g = float(np.median(vg)) if vg else g          # dopo le unioni: la mediana dei punti del corpo intero
+            h = round(max(2.5, g - (max(vz) if vz else max(z))), 1)
+            q = Polygon(q.exterior, [r for r in q.interiors if Polygon(r).area > 4]).simplify(0.2)
+            if k == 0:
+                b['poly'], b['height'] = q, h
+            else:
+                nuovi.append({**b, 'poly': q, 'height': h, 'name': None})
+    print(f'  isolati divisi con la CTR: {divisi}, {len(nuovi)} corpi in più')
+    return nuovi
+
+
 def land_cover(data, buildings, bosco_osm, rock=None, vigna=None, filari=()):
     """
     Uso del suolo su una griglia di COVER_STEP m (centri delle celle): colori del terreno e alberi nella città moderna.
@@ -4455,6 +4535,7 @@ def livelli(old, city):
             if SERIE in fonte and (b.get('ctr') or casotto):
                 done['ctr'] += 1
                 continue
+            b['visto'] = SERIE not in fonte
             if id(b) in in_city:
                 if b['kind'] not in (CITY_KIND['house'], CITY_KIND['apartments'], CITY_KIND['villetta'], CITY_KIND['public'], CITY_KIND['school']) or piani <= 0:
                     sys.exit(f'LIVELLI: in ({e}, {n}) l\'edificio della città non è una casa o scuola (tipo {b["kind"]}) o i piani sono «almeno» [{fonte}]')
@@ -5187,6 +5268,7 @@ def main():
     cimitero, suoli = cimitero_ctr(city, edges + deco) if dtm_at else (None, [])      # dopo: le cappelle in più stanno in fondo a tutti
     parco = parco_ctr(edges + deco, deco) if dtm_at else None
     tufara = tufara_ctr(city, dtm_at, Polygon(list(zip(cimitero['recinto'][::2], cimitero['recinto'][1::2])))) if dtm_at else None
+    city += isolati_ctr(city)                   # in fondo a tutti: il posto degli altri non cambia
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
