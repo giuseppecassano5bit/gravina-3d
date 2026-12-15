@@ -37,6 +37,10 @@ export const VIEWS = {
   // costruisce riquadri in più e porta la memoria JS da 93 a 98–100 MB sullo stesso codice; prestazioni.mjs la legge prima e dopo.
   'volo-sud': { osprey: [-215, -215, 88], yaw: -0.15, dopo: true },
   'viale-cimitero': { mezzo: 'car', at: [60, -636], heading: [-0.7, 0.75], dopo: true },
+  // Bosco dall'alto (bosco-reale): 120 m sopra la strada compressa verso sud, tutte e due le zone a scala reale in vista, e la zona
+  // del vivaio da nord-est. In coda come le due qui sopra.
+  'bosco-alto': { osprey: [150, -1250, 120], yaw: 0, dopo: true },
+  'vivaio-alto': { mezzo: 'car', camera: [-100, -1900, 90], look: [-350, -2150, 0], above: true, dopo: true },
 };
 
 /** Porta il diorama nella vista `v` (una voce di VIEWS, null per la partenza): mezzo, camera, pausa. */
@@ -59,7 +63,9 @@ await page.evaluate(async (v) => {
     }
     if (v.balloon) { g.useVehicle('balloon'); g.flight.place(v.balloon, true); g.rig.balloon(); g.rig.spin = v.spin; g.rig.pending = true; g.advance(0.5); return; }
     if (v.foot) {
-      const d = g.driver, walks = g.network.edges.filter((e) => e.walk && e.dirt);
+      // solo i sentieri del bosco (bosco-reale): da quando ce ne sono anche in città il primo della rete era quello di Capotenda
+      const nelBosco = (x) => g.DATA.tipoZolla(x.e, x.n) === 'bosco';
+      const d = g.driver, walks = g.network.edges.filter((e) => e.walk && e.dirt && nelBosco(e.a) && nelBosco(e.b));
       const node = walks.flatMap((w) => [w.a, w.b]).find((x) => x.edges.some((e) => !e.walk && !e.turn));
       const car = node.edges.find((e) => !e.walk && !e.turn), dir = car.b === node ? 1 : -1;
       d.place(car, dir, Math.max(0, car.length - 30)); d.start(); g.rig.mode = 'drive'; g.rig.snap(d);
