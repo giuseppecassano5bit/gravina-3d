@@ -25,7 +25,7 @@ const CanyonNord = {
 
   pal() {
     const C = (h) => new THREE.Color(h);
-    return this._pal ??= { muro: C('#e0d7c0'), cima: C('#ece5d2'), tronco: C('#6b4a33'),
+    return this._pal ??= { muro: C('#e0d7c0'), cima: C('#ece5d2'), tronco: C('#6b4a33'), secco: C('#c9bfa6'), ghiaia: C('#d9cba9'),
       pino: ['#3f5a30', '#4a6536', '#45602f'].map(C), pinoSu: ['#6a8248', '#74894c', '#627b44'].map(C), cipresso: ['#2c4029', '#32482d', '#2a3d2b'].map(C), cipressoSu: ['#4b6340', '#546c44', '#475d40'].map(C),
       foglia: ['#56702f', '#627a38', '#4f6a34'].map(C), fogliaSu: ['#88a04c', '#94a856', '#7f984a'].map(C) };
   },
@@ -64,13 +64,35 @@ const CanyonNord = {
   /** Un albero: pino a ombrello, cipresso o latifoglia. Da lontano la sola chioma di 4 triangoli. */
   _albero(t, tb, Tiles, F, specie, e, n, h1, h2, far) {
     const pal = this.pal(), s = 0.85 + 0.4 * h2, k = Math.floor(h1 * 2.99), raggio = specie === 'cipresso' ? 1.1 * s : specie === 'pino' ? 3 * s : 2.7 * s;
-    if (Tiles.at(e, n) !== t || Terrain.conformer.clearance(e, n) < raggio + 0.7 || Buildings.occupied(e, n)) return;
+    if (Tiles.at(e, n) !== t || Terrain.conformer.clearance(e, n) < raggio + 0.7 || Buildings.occupied(e, n) || this._daiMuri(e, n) < (specie === 'cipresso' ? 1.1 : 1.5)) return;
     const g = Terrain.heightAt(e, n), rot = h1 * 6;
     const [sotto, sopra, y, w, h, tr] = specie === 'cipresso' ? [pal.cipresso, pal.cipressoSu, 6.6 * s, 1.35 * s, 6.2 * s, 1.2 * s] : specie === 'pino' ? [pal.pino, pal.pinoSu, 6.6 * s, 3 * s, 1.9 * s, 6 * s] : [pal.foglia, pal.fogliaSu, 3.6 * s, 2.7 * s, 2.3 * s, 2.4 * s];
     if (far) { Tiles.put(tb, F.lontana, sotto[k], e, g + y, n, w * 1.15, h * 0.85, w * 1.15, rot, sopra[k]); return; }
     Tiles.put(tb, F.tronco, pal.tronco, e, g - 0.3, n, 1.4, tr + 0.3, 1.4, rot);
     Tiles.put(tb, specie === 'cipresso' ? Tiles.treeShapes().round : F.chioma, sotto[k], e, g + y, n, w, h, w, rot, sopra[k]);
     this.count.alberi++;
+  },
+
+  /** Distanza di (e, n) dal sentiero terrazzato e dai suoi muretti (Infinity lontano dal ponte): lì niente alberi. */
+  _daiMuri(e, n) {
+    if (e < -32 || e > 86 || n < 213 || n > 337) return Infinity;
+    const L = this._linee ??= [...GEO.canyon_nord.muri.map((m) => m[1]), GEO.canyon_nord.sentiero].flatMap((f) => { const p = DATA.pairs(f); return p.slice(1).map((q, i) => [p[i], q]); });
+    let d = Infinity;
+    for (const [[ae, an], [be, bn]] of L) {
+      const u = be - ae, v = bn - an, k = Math.min(1, Math.max(0, ((e - ae) * u + (n - an) * v) / (u * u + v * v || 1)));
+      d = Math.min(d, Math.hypot(e - ae - u * k, n - an - v * k));
+    }
+    return d;
+  },
+
+  /**
+   * Muri della CTR attorno al ponte e il sentiero terrazzato sotto la strada (Foto 1 del 15/12/2026). Il sentiero è una soletta bassa
+   * che spiana il pendio; INDICATIVI altezze e larghezza (1,4 m). Da lontano solo i muri lungo la strada.
+   */
+  _terrazzi(t, tb, Tiles, far) {
+    const pal = this.pal(), STILE = [{ alto: 0.45, spess: 0.22, colore: pal.secco, cima: pal.secco }, { alto: 0.75, spess: 0.2, colore: pal.muro, cima: pal.cima }, { alto: 0.9, spess: 0.16, colore: pal.muro, cima: pal.cima }];
+    for (const [tipo, f] of GEO.canyon_nord.muri) if (!far || tipo) Muri.muro(tb, DATA.pairs(f), t, Tiles, far, { ...STILE[tipo], passo: 4 });
+    if (!far) Muri.muro(tb, DATA.pairs(GEO.canyon_nord.sentiero), t, Tiles, far, { alto: 0.07, spess: 0.7, colore: pal.secco, cima: pal.ghiaia, passo: 3 });
   },
 
   /** I boschi del riquadro: griglia scomposta, più gli alberi isolati della CTR. Sul telefono due su tre; da lontano uno su due. */
@@ -103,6 +125,7 @@ const CanyonNord = {
       if (!far) this.count.gradoni += Tufara.rocce(t, tb, Tiles, PARETE, GEO.canyon_nord.gradoni);
       this._piante(t, tb, Tiles, far);
     }
+    if (GEO.canyon_nord && t.e0 < 86 && t.e1 > -32 && t.n0 < 337 && t.n1 > 213) this._terrazzi(t, tb, Tiles, far);
     if (t.e0 > 60 || t.e1 < 0 || t.n0 > 300 || t.n1 < 165) return;
     const pal = this.pal();
     for (const P of this._parapetto(Tiles.net)) Muri.muro(tb, P, t, Tiles, far, { alto: 0.9, spess: 0.2, colore: pal.muro, cima: pal.cima, passo: 4 });

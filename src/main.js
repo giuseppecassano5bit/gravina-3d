@@ -197,6 +197,7 @@ async function main() {
   scene.add(Forest.build(network, mobile));
   Buildings.placeWindows();
   scene.add(Balconi.build(mobile));          // blocco N1: balconi, ringhiere e vasi (solo vicino alla camera)
+  Buildings.liberaElenchi();
   for (const t of fineTiles) Tiles._finish(t);
 
   // Mezzo, conducente, camera, mappe

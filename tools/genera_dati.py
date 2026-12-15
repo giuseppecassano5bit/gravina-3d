@@ -2658,7 +2658,29 @@ def tufara_ctr(city, dtm_at, recinto):
 CANYON_PONTE = (-345, 225, 285, 790)
 
 
-def canyon_nord_ctr(dtm_at):
+# Muri e sentiero attorno al Ponte Acquedotto (15/12/2026), a nord fino al Belvedere e a sud sui terrazzi: fuori dalle case e dalle vie.
+PONTE_TERRAZZI = [(-30, 215), (14, 215), (19, 262), (20, 285), (19.4, 293.8), (22, 293), (26, 296.5), (35, 299.5), (44, 305), (76, 325.5), (84, 331), (82, 335), (52, 335), (-30, 335)]
+PONTE_MURI = {'muro a secco': 0, 'muro sostegno': 1, 'muro in calce': 2}
+# mezzeria del «vialetto pedonale» (la CTR ne dà i due bordi, 1–1,6 m); fra i due tronchi la carta lascia 4 m, qui uniti
+PONTE_SENTIERO = [(4.5, 250), (5.2, 260), (3.3, 269.9), (-2.2, 276.2), (-9, 283), (-12.2, 287.6), (-12.3, 291.2), (-10.4, 296.2), (-7.2, 299), (-6.2, 302.5), (-4, 305.2), (3.5, 304.6), (6.6, 310.6), (14.6, 312.4), (16.6, 311.3),
+                  (18.7, 308.4), (25.6, 309.6), (28, 310.6), (35.4, 316), (39.5, 313), (33, 305.5)]
+
+
+def muri_ponte(edges):
+    """[tipo (0 a secco, 1 sostegno, 2 calce), [est, nord…]] dalla CTR, tolti i tratti a meno di 0,7 m dalla carreggiata."""
+    zips, zona = fogli_puglia.zip_ctr(), Polygon(PONTE_TERRAZZI)
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.7, quad_segs=6) for e in edges if LineString(e['poly']).intersects(zona)]
+                            + [LineString([(27, 287.5), (-71, 306)]).buffer(5)])           # le spalle del ponte le ha già World.buildBridge
+    out = []
+    for descr, tipo in PONTE_MURI.items():
+        L = [g for l in opere.linee_ctr(zips, descr) for m in [shapely.force_2d(l).intersection(zona).difference(vie)] for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 0.1]
+        u = shapely.line_merge(shapely.union_all(L))
+        out += [[tipo, flat(g.simplify(0.3).coords)] for g in getattr(u, 'geoms', [u]) if g.length > 3]
+    print(f'  muri attorno al ponte: {len(out)} tratti, {sum(LineString(list(zip(p[::2], p[1::2]))).length for _, p in out):.0f} m')
+    return out
+
+
+def canyon_nord_ctr(dtm_at, edges):
     """GEO.canyon_nord: {conifere, latifoglie: [contorni], alberi: [est, nord…], gradoni}."""
     from ctr_puglia import ctr_layer, ctr_punti
     zips, zona = fogli_puglia.zip_ctr(), box(CANYON_PONTE[0], CANYON_PONTE[2], CANYON_PONTE[1], CANYON_PONTE[3])
@@ -2670,7 +2692,7 @@ def canyon_nord_ctr(dtm_at):
     gradoni = gradoni_ctr(zips, zona, dtm_at)
     print(f'  dal ponte allo stadio: conifere {sum(g.area for g in conifere) / 1e4:.1f} ha, latifoglie {sum(g.area for g in latifoglie) / 1e4:.1f} ha, {len(alberi)} alberi isolati, {len(gradoni)} gradoni di roccia')
     anelli = lambda L: [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in L]
-    return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni}
+    return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni, 'muri': muri_ponte(edges), 'sentiero': flat(PONTE_SENTIERO)}
 
 
 # Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza
@@ -5120,7 +5142,7 @@ def main():
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
-        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at) if dtm_at else None, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
+        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }

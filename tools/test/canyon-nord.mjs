@@ -20,6 +20,12 @@ const VISTE = {
   foto2: orbita(62, 500.4, -15.9, 469.5, 74.9, 59.2),                  // Parco Robinson e il canyon
   foto3: orbita(10.2, 357.9, -26.7, 222.5, 94.9, 59.2),                // Roccia dell'amore, ansa, versante a nord del ponte
   foto4: orbita(32, 225, -7, 150, 102, 48),                            // le case sul ponte e sul Belvedere
+  // le tre viste del 15/12/2026 (Scrivania del committente): ponte e terrazzi, sponda ovest, Parco Robinson e conca
+  nuova1: orbita(17, 285, -9, 105, 97, 30),
+  nuova2: orbita(-101, 323.8, -4.8, 287.2, -74.6, 60),
+  nuova3: orbita(89.7, 474.5, -13.8, 397.5, 106.5, 50),
+  rampa: orbita(-86, 318, -8, 95, -60, 50),                             // il tornante da vicino
+  conca: orbita(125, 435, -12, 170, 100, 50),
   stadio: orbita(-190, 720, -25, 330, 60, 62),                         // raccordo con lo Stadio e perimetro-nord
   ponte: orbita(40, 340, -15, 170, 200, 62),                           // raccordo del terreno col ponte, da nord
 };

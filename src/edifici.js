@@ -1430,6 +1430,14 @@ const Buildings = {
   },
 
   /**
+   * Dopo l'avvio nessuno rilegge gli elenchi di finestre, balconi e vasi (canyon-nord-ponte, 15/12/2026): le finestre sono già negli
+   * strati dei riquadri, che chi si scarica tiene in `preTenuti`, e i balconi nelle istanze. Con `&copie` restano (profilo-purgatorio.mjs).
+   */
+  liberaElenchi() {
+    if (Tiles.scarico) this.windowList = this.balconyList = this.potList = null;
+  },
+
+  /**
    * Gradini davanti a una porta più alta della strada (blocco N1): alzate uguali dalla strada alla soglia,
    * pedate da 30 cm più il pianerottolo davanti alla porta; i fianchi e il fronte di ogni gradino, niente
    * faccia di sotto né quella contro il muro. Il posto fuori dalla carreggiata lo controlla Buildings.build.
