@@ -1366,6 +1366,8 @@ const Tiles = {
     this.group.add(mesh);
     this.daInviare.push(mesh);
     Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
+    this._pesoCache?.clear();                          // memoria: serve solo mentre il riquadro si costruisce (i valori non cambiano)
+    if (t.fisso) t.roads = t.roadsFar = null;          // un riquadro fisso non si rifà mai
     this._corrente = null;
   },
 
@@ -1716,14 +1718,14 @@ const Tiles = {
   _pesoCampo(e, n) {
     const k = Math.round(e * 2) * 131071 + Math.round(n * 2), cache = (this._pesoCache ??= new Map());
     let w = cache.get(k);
-    if (w !== undefined) return w;
+    if (w !== undefined) return w / 100;                 // in centesimi: un intero piccolo pesa meno di un decimale
     const ok = (x, y) => { const c = Relief.coverAt(x, y); return c === COVER.CAMPAGNA || c === COVER.CAMPO || c === COVER.FILARI || c === COVER.ULIVETO || c === COVER.VIGNA ? 1 : 0; };
     w = (2 * ok(e, n) + ok(e + 22, n) + ok(e - 22, n) + ok(e, n + 22) + ok(e, n - 22)) / 6;
     w = Math.max(0, (w - 0.35) / 0.65);
     if (w > 0) w *= Math.min(1, Math.max(0, (Ravine.bed(e, n).d - 25) / 30));
     if (cache.size > 400000) cache.clear();
-    cache.set(k, (w = Math.round(w * 100) / 100));
-    return w;
+    cache.set(k, (w = Math.round(w * 100)));
+    return w / 100;
   },
 
   /** Estetica 2b: info dei filari nella faccia di (e, n): angolo dell'uliveto di GEO.uliveti che la contiene, o un campo semplice (null con `solo`). */
