@@ -286,12 +286,23 @@ const Gola = {
  * Usa una griglia spaziale per interrogare solo i campioni vicini.
  */
 class RoadConformer {
+  // I punti stanno in un solo Float64Array (e, n, y, r, raccordo, terrapieno), cella per cella: come oggetti pesavano circa 5 MB.
   constructor(features, { cell = 24, margin = 1.2, blend = 9 } = {}) {
-    Object.assign(this, { cell, margin, blend, grid: new Map(), reach: 0 });
+    Object.assign(this, { cell, margin, blend, reach: 0 });
+    const celle = new Map();
     for (const f of features) {
       this.reach = Math.max(this.reach, f.r + margin + blend);
       const key = this.#key(Math.floor(f.e / cell), Math.floor(f.n / cell));
-      (this.grid.get(key) ?? this.grid.set(key, []).get(key)).push(f);
+      (celle.get(key) ?? celle.set(key, []).get(key)).push(f);
+    }
+    this.punti = new Float64Array(features.length * 6);
+    this.grid = new Map();                              // cella → primo numero in `punti`; la cella finisce a `fine`
+    this.fine = new Map();
+    let k = 0;
+    for (const [key, lista] of celle) {
+      this.grid.set(key, k);
+      for (const f of lista) { this.punti.set([f.e, f.n, f.y, f.r, f.b ?? blend, f.flat ? 1 : 0], k); k += 6; }
+      this.fine.set(key, k);
     }
   }
   #key(i, j) { return i * 100003 + j; }
@@ -300,7 +311,8 @@ class RoadConformer {
     const ci = Math.floor(e / this.cell), cj = Math.floor(n / this.cell);
     let best = Infinity;
     for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
-      for (const f of this.grid.get(this.#key(i, j)) ?? []) if (!f.flat) best = Math.min(best, Math.hypot(f.e - e, f.n - n) - f.r);   // i terrapieni non sono vie
+      const key = this.#key(i, j), P = this.punti, fine = this.fine.get(key) ?? 0;
+      for (let k = this.grid.get(key) ?? 0; k < fine; k += 6) if (!P[k + 5]) best = Math.min(best, Math.hypot(P[k] - e, P[k + 1] - n) - P[k + 3]);   // i terrapieni non sono vie
     }
     return best;
   }
@@ -311,12 +323,11 @@ class RoadConformer {
     let bestW = 0, bestY = 0, bestD = Infinity;
     for (let i = ci - R; i <= ci + R; i++) {
       for (let j = cj - R; j <= cj + R; j++) {
-        const list = this.grid.get(this.#key(i, j));
-        if (!list) continue;
-        for (const f of list) {
-          const d = Math.hypot(f.e - e, f.n - n) - f.r - this.margin;
-          const w = d <= 0 ? 1 : 1 - smoothstep(0, f.b ?? this.blend, d);     // f.b: raccordo più corto (blocco N2)
-          if (w > bestW + 1e-6 || (Math.abs(w - bestW) <= 1e-6 && d < bestD)) { bestW = w; bestY = f.y; bestD = d; }
+        const key = this.#key(i, j), P = this.punti, fine = this.fine.get(key) ?? 0;
+        for (let k = this.grid.get(key) ?? 0; k < fine; k += 6) {
+          const d = Math.hypot(P[k] - e, P[k + 1] - n) - P[k + 3] - this.margin;
+          const w = d <= 0 ? 1 : 1 - smoothstep(0, P[k + 4], d);     // raccordo più corto dove serve (blocco N2)
+          if (w > bestW + 1e-6 || (Math.abs(w - bestW) <= 1e-6 && d < bestD)) { bestW = w; bestY = P[k + 2]; bestD = d; }
         }
       }
     }

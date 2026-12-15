@@ -393,6 +393,26 @@ solo riferimento visivo). Tutto nella mesh dei riquadri: nessuna istanza fissa e
 * **Prove**: `canyon-nord.mjs` (le quattro angolazioni, due raccordi, le tre viste del 15/12/2026, la rampa e la conca) e `giunture.mjs`
   (fessure fra riquadri vicini).
 
+### Stadio, due ponti, Pineta Vecchia e Grottesolagne (branch `stadio-ponti-grottesolagne`, 15/12/2026)
+
+Fascia est −420…1160, nord 740…1520. Fonti: CTR 1:5000 (volo 2006), DTM a 8 m, otto viste di Google Earth del committente (giugno 2024) con la
+camera nell'indirizzo: proiettando le sagome OSM su quelle viste lo scarto è circa un metro, quindi si misura sulla foto.
+
+- **Altezze degli edifici** (`altezze_ctr`, `FASCIA_STADIO`): la gronda della CTR prende il posto delle righe in serie del blocco 4.8c (piani messi a
+  intervalli di numeri civici). Restano le righe viste davvero su Street View (`b['visto']`). Edifici fuori di oltre 2 m: da 81 a 5.
+- **Isolati divisi** (`isolati_ctr`): una sagoma OSM che copre più corpi con gronde diverse (salto oltre 1,5 m) si divide sulle linee «dividente
+  edificio civile». I corpi nuovi vanno in fondo all'elenco: il posto è il seme dell'aspetto, e gli altri non cambiano.
+- **Fiera e stazione** (`src/stazione.js`, `corpi_earth`): spiazzi come terreno tagliato sul contorno, tinte e tetti dalle foto.
+- **Terreno** (`RIPE_ALTRE` in `genera_dati.py`): tre griglie a 3,75 m dalle linee quotate (gola sotto lo Stadio, lama dei due ponti, parete nord di
+  Grottesolagne), sfumate ai bordi. Nella lama il fondo era 2 m troppo alto. Sotto i ponti passa un affluente, non il torrente Gravina.
+- **Ponti ferroviari** (`src/ponti-ferro.js`): ferro dalla CTR, arcate misurate sulla vista 3. RFI cinque luci da 13,5 m (l'ultima su Via Spinazzola), FAL
+  sette da 11 m. Una campata dritta per arcata, nella mesh del riquadro dove cade il suo mezzo.
+- **Boschi e parchi** (`src/pinete.js`, `GEO.pinete`): contorni «bosco di conifere», rete del campo, muro e vialetti di Villa Margherita. Alberi
+  nella mesh dei riquadri: 21 triangoli da vicino, uno su due a 4 triangoli da lontano, uno su quattro oltre 900 m. Dentro quei contorni le
+  istanze di `Tiles._trees` non si mettono più.
+- **Memoria**: `RoadConformer` tiene i punti delle vie in un solo `Float64Array`; `_pesoCache` si svuota a fine riquadro.
+- **`difetti`**: il caso «sotto» ignora le facce rivolte in giù (intradosso di un arco); le «scarpate» contano anche le chiome nella mesh.
+
 ## 2c. Le strade per il Bosco e il P.I.P. (fase 3.4, blocco F)
 
 **Zolle.** Il diorama non è più un rettangolo solo: è fatto di tre zolle (`ZOLLE` in

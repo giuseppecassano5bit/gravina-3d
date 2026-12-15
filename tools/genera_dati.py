@@ -2260,23 +2260,36 @@ def linee_quotate(attorno, descr, salta=None, grana=0.1):
 RIPE_PONTE = (-345, 225, 285, 720)    # m: la seconda griglia, dal Ponte Acquedotto alla pineta; più a nord DTM e CTR coincidono
 
 
-def quote_ripe(fini, fascia, river, RIPE=RIPE, nome='a sud'):
+# stadio-ponti-grottesolagne (15/12/2026): tre riquadri in più, che non si toccano con gli altri (il diorama ne legge uno solo per punto).
+# [nome, riquadro, asse (None = il torrente), m dall'asse: piena fino a, zero oltre, m di sfumatura ai bordi del riquadro]
+RIPE_ALTRE = [
+    ('sotto lo Stadio', (-420, -60, 720, 1005), None, (70, 100), 30),
+    # l'affluente che passa sotto i due ponti ferroviari (linee «fiume» della CTR): col DTM grezzo il fondo era 2 m troppo alto
+    ('dei due ponti', (-300, 285, 1005, 1290), [(-320, 1058), (-290, 1075), (-259, 1093), (-211, 1113), (-191, 1102), (-160, 1096), (-137, 1120), (-118, 1138), (-85, 1154), (-57, 1142), (-43, 1117),
+                                              (0, 1110), (33, 1125), (62, 1141), (90, 1156), (140, 1165), (185, 1184), (212, 1195), (230, 1177), (256, 1161), (290, 1156)], (45, 70), 20),
+    # la parete di circa 10 m a nord di Parco Grottesolagne (curve 28, 33 e 38 quasi sovrapposte)
+    ('a nord di Grottesolagne', (375, 660, 1290, 1440), [(395, 1350), (430, 1375), (460, 1395), (490, 1385), (515, 1370), (560, 1358), (600, 1345), (625, 1330)], (32, 48), 15),
+]
+
+
+def quote_ripe(fini, fascia, river, RIPE=RIPE, nome='a sud', asse=None, larga=RIPE_LARGA, sfuma=None):
     """
     Scarti (m) delle linee quotate della CTR dalla quota che il diorama legge già (griglia fine + fascia), nel riquadro `RIPE`: la gola a sud,
     o quella dal ponte alla pineta.
     """
-    asse = river.intersection(box(RIPE[0], RIPE[2], RIPE[1], RIPE[3]).buffer(60))
+    asse = LineString(asse) if asse else river.intersection(box(RIPE[0], RIPE[2], RIPE[1], RIPE[3]).buffer(60))
     if RIPE is RIPE_PONTE:
         asse = shapely.union_all([asse, LineString(VALLECOLA)])
     shapely.prepare(asse)
     # le vie che scavalcano la gola (il ponte della SP 243) non sono terreno
-    P, tri = linee_quotate(asse.buffer(RIPE_LARGA[1] + 30), RIPE_LINEE, lambda d, c: (d == 'strada') & (shapely.distance(asse, shapely.points(c[:, :2])) < 18))
+    P, tri = linee_quotate(asse.buffer(larga[1] + 30), RIPE_LINEE, lambda d, c: (d == 'strada') & (shapely.distance(asse, shapely.points(c[:, :2])) < 18) & (sfuma is None))
     E, N = np.arange(RIPE[0], RIPE[1] + 1, RIPE_PASSO), np.arange(RIPE[2], RIPE[3] + 1, RIPE_PASSO)
     EE, NN = np.meshgrid(E, N)
     Q = shapely.points(EE, NN)
-    t = np.clip((shapely.distance(asse, Q) - RIPE_LARGA[0]) / (RIPE_LARGA[1] - RIPE_LARGA[0]), 0, 1)
+    t = np.clip((shapely.distance(asse, Q) - larga[0]) / (larga[1] - larga[0]), 0, 1)
     w = 1 - t * t * (3 - 2 * t)
-    for k, v in ((NN - RIPE[2], 45 if nome == 'a sud' else 15), (RIPE[3] - NN, 30 if nome == 'a sud' else 90)):     # ai due capi sfuma
+    capi = ((NN - RIPE[2], 45 if nome == 'a sud' else 15), (RIPE[3] - NN, 30 if nome == 'a sud' else 90))     # ai due capi sfuma
+    for k, v in capi if sfuma is None else [(k, sfuma) for k in (NN - RIPE[2], RIPE[3] - NN, EE - RIPE[0], RIPE[1] - EE)]:
         w = w * np.clip(k / v, 0, 1)
     for profilo, _, fine_m in RIPIANI:                         # dove il ripiano della via è già preso dalla CTR
         w = w * np.clip((shapely.distance(LineString([p[:2] for p in profilo]), Q) - fine_m) / 8, 0, 1)
@@ -2750,6 +2763,29 @@ def canyon_nord_ctr(dtm_at, edges):
     return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni, 'muri': muri_ponte(edges), **dict(zip(('muri_ovest', 'sentieri_ovest'), muri_ovest(edges))), 'sentiero': flat(PONTE_SENTIERO), 'parco': parco_robinson(edges)}
 
 
+# Pineta Vecchia, Parco Grottesolagne e i boschi della lama (stadio-ponti-grottesolagne, 15/12/2026): contorni «bosco di conifere» della CTR
+# e la «rete metallica» attorno al campo in terra. A sud di n 790 ci pensa canyon_nord_ctr.
+PINETE = (-420, 1160, 790, 1520)
+VILLA_MARGHERITA = (670, 925, 868, 1135)     # est, nord, est, nord: dove si prende il «muro in calce» della CTR (810 m)
+# mezzeria dei «vialetti pedonali» (la CTR ne dà i due bordi, circa 2 m)
+VIALETTI_VILLA = [[(708, 970.5), (773, 944)], [(747, 1037.5), (761.5, 1012)], [(791, 1010.5), (773, 1025), (754, 1001.5)]]
+RETE_CAMPO = [(544.2, 1166.8), (572.7, 1284.3), (648.4, 1266.4), (619.8, 1148.8)]
+
+
+def pinete_ctr(edges):
+    """GEO.pinete: {boschi: [[contorno, buchi…]], rete, muri, vialetti}; muri e vialetti di Villa Margherita."""
+    from ctr_puglia import ctr_layer
+    zona, villa = box(PINETE[0], PINETE[2], PINETE[1], PINETE[3]), box(*VILLA_MARGHERITA)
+    u = shapely.union_all([Polygon(r).buffer(0.4) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', 'bosco di conifere') if len(r) > 3]).intersection(zona).buffer(-0.4)
+    boschi = [g for g in getattr(u, 'geoms', [u]) if g.area > 150]
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.7, quad_segs=6) for e in edges if LineString(e['poly']).intersects(villa)])
+    u = shapely.line_merge(shapely.union_all([shapely.force_2d(l) for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'muro in calce') if l.intersects(villa)]).intersection(villa).difference(vie))
+    muri = [g.simplify(0.3) for g in getattr(u, 'geoms', [u]) if g.geom_type == 'LineString' and g.length > 3]
+    print(f'  pinete a nord dello stadio: {len(boschi)} boschi, {sum(g.area for g in boschi) / 1e4:.1f} ha; muro di Villa Margherita {sum(g.length for g in muri):.0f} m')
+    return {'boschi': [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in boschi], 'rete': flat(RETE_CAMPO),
+            'muri': [flat(g.coords) for g in muri], 'vialetti': [flat(v) for v in VIALETTI_VILLA]}
+
+
 # Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza
 # (le viste di Earth del committente mostrano il muro continuo). L'ingresso ad arco è la «tettoia» con la croce accanto al ponte, gronda
 # 306,3 m. Il contorno del bosco viene a occhio dalle stesse viste (INDICATIVO): la CTR è del 2006 e lì dà ancora uliveti.
@@ -2827,6 +2863,7 @@ def suolo_ctr(grid, E, N):
     print('  suolo dalla CTR, a nord-ovest e a sud: ' + ', '.join(conti))
 
 
+FASCIA_STADIO = (-420, 1160, 740, 1520)      # stadio-ponti-grottesolagne: Stadio, Fiera, stazione, Pineta Vecchia, Grottesolagne, Villa Margherita
 CTR_NORD = 870          # m: da qui in su, in città, e in tutta la zolla nord-ovest le altezze sono quelle della CTR
 
 
@@ -2836,6 +2873,8 @@ def altezze_ctr(city):
     sagoma meno il piede più alto (dentro o entro 1,5 m), come in tools/ctr_puglia.py. Solo a nord (CTR_NORD). Si chiama prima
     delle tabelle curate (villette, piani verificati, scuole, stadio), che quindi vincono. Dove la CTR non ha punti (case più recenti,
     tettoie attaccate a un palazzo) resta la stima.
+    Nella FASCIA_STADIO la CTR vale anche sotto CTR_NORD, e l'edificio si segna (`ctr`): lì `livelli` non le passa sopra con le righe
+    in serie del blocco 4.8c. I punti di gronda più bassi del piede sono errori della carta e non si contano.
     """
     from shapely.strtree import STRtree
     from ctr_puglia import ctr_points
@@ -2845,19 +2884,103 @@ def altezze_ctr(city):
     scarti = []
     for b in city:
         c = b['poly'].centroid
-        if not (inside((c.x, c.y), NORD_OVEST) or (inside((c.x, c.y), AREA) and c.y > CTR_NORD)) or b['cls'] == 'castle':
+        fascia = inside((c.x, c.y), FASCIA_STADIO)
+        if not (fascia or inside((c.x, c.y), NORD_OVEST) or (inside((c.x, c.y), AREA) and c.y > CTR_NORD)) or b['cls'] == 'castle':
             continue
         tutti += 1
         a = [gronda[i][2] for i in G.query(b['poly'], predicate='contains')]
         z = [piede[i][2] for i in P.query(b['poly'].buffer(1.5), predicate='contains')]
+        if fascia and z:
+            a = [q for q in a if q > min(z) + 1.5]
         h = float(np.median(a)) - max(z) if a and z else 0
         if not 2 <= h <= (7 if b['kind'] == CITY_KIND['shed'] else 30):      # una tettoia più alta di 7 m prende la gronda del palazzo accanto
             continue
         cambi += 1
         scarti.append(abs(h - b['height']))
         b['height'] = round(h, 1)
+        b['ctr'] = fascia
     print(f'  altezze dalla CTR a nord: {cambi} edifici su {tutti}; contro le stime di prima, scarto mediano {np.median(scarti):.1f} m, '
           f'oltre 3 m in {sum(s > 3 for s in scarti)}')
+
+
+ISOLATO_SALTO, ISOLATO_MIN = 1.5, 25        # m di gronda che separano due corpi, m² del corpo più piccolo
+
+
+def isolati_ctr(city):
+    """
+    Gli isolati della FASCIA_STADIO che in OSM sono una sagoma sola, divisi lungo le linee «dividente edificio civile» della CTR
+    (come CTR_UNITA nel centro storico): ogni corpo ha la sua gronda. I corpi vicini con meno di ISOLATO_SALTO di differenza, quelli
+    senza punti di gronda e quelli minuscoli si uniscono al vicino, così i triangoli crescono solo dove il profilo cambia davvero.
+    Il corpo più grande tiene il posto dell'isolato; gli altri si restituiscono e vanno in fondo all'elenco (il posto è il seme dell'aspetto).
+    """
+    from shapely.strtree import STRtree
+    from ctr_puglia import ctr_layer, ctr_points
+    zps = fogli_puglia.zip_ctr()
+    gronda, piede = ctr_points(zps)
+    linee = [l for l in ctr_layer(zps, 'lin', 'dividente edificio civile') if any(inside(q[:2], FASCIA_STADIO) for q in l)]
+    def allungata(l, m=2.5):                               # i capi toccano il contorno CTR, non quello OSM: si allungano
+        l = [tuple(q[:2]) for q in l]
+        oltre = lambda a, b: (a[0] + (a[0] - b[0]) / (math.dist(a, b) or 1) * m, a[1] + (a[1] - b[1]) / (math.dist(a, b) or 1) * m)
+        return LineString([oltre(l[0], l[1]), *l[1:-1], oltre(l[-1], l[-2])])
+    # anche i contorni degli edifici CTR: cortili e rientranze che la sagoma OSM non ha
+    segni = [allungata(l) for l in linee if len(l) > 1] + [LineString([q[:2] for q in r]) for r in ctr_layer(zps, 'pol', 'edificio civile')
+                                                          if len(r) > 3 and inside(r[0][:2], FASCIA_STADIO)]
+    G, P, L = STRtree([Point(q[:2]) for q in gronda]), STRtree([Point(q[:2]) for q in piede]), STRtree(segni)
+    nuovi, divisi = [], 0
+    for b in city:
+        c, poly = b['poly'].centroid, b['poly']
+        if not inside((c.x, c.y), FASCIA_STADIO) or b['kind'] not in (CITY_KIND['house'], CITY_KIND['apartments']) or b.get('visto') or poly.area < 120:
+            continue
+        z = [piede[i][2] for i in P.query(poly.buffer(1.5), predicate='contains')]
+        a = [q for q in (gronda[i][2] for i in G.query(poly, predicate='contains')) if z and min(z) + 2 < q < max(z) + 30]
+        if len(a) < 2 or max(a) - min(a) < ISOLATO_SALTO:
+            continue
+        righe = [segni[i].intersection(poly) for i in L.query(poly, predicate='intersects')]
+        corpi = []
+        for q in shapely.ops.polygonize(shapely.union_all([poly.boundary, *righe])):
+            if q.area < 0.3 or not poly.contains(q.representative_point()):
+                continue
+            g = [gronda[i][2] for i in G.query(q, predicate='contains') if min(z) + 2 < gronda[i][2] < max(z) + 30]
+            corpi.append([q, float(np.median(g)) if g else None])
+        while len(corpi) > 1:                              # unisce finché resta un corpo da unire, dal più piccolo
+            fatto = False
+            for k in sorted(range(len(corpi)), key=lambda k: corpi[k][0].area):
+                q, g = corpi[k]
+                vicini = []
+                for j, (r, h) in enumerate(corpi):
+                    lato = q.buffer(0.1).intersection(r).area / 0.1 if j != k else 0
+                    if lato > min(1, 0.1 * q.length) and q.union(r).buffer(0.05).buffer(-0.05).geom_type == 'Polygon':
+                        vicini.append((lato, j, abs(g - h) if g is not None and h is not None else None))
+                piccolo = g is None or q.area < ISOLATO_MIN
+                vicini = [v for v in vicini if piccolo or v[2] is None or v[2] < ISOLATO_SALTO]
+                if not vicini:
+                    continue
+                _, j, _ = max(vicini)
+                r, h = corpi[j]
+                uno = q.union(r).buffer(0.05, join_style=2).buffer(-0.05, join_style=2)
+                grande = h if h is not None and (g is None or r.area >= q.area) else g
+                corpi = [x for i, x in enumerate(corpi) if i not in (j, k)] + [[uno, grande]]
+                fatto = True
+                break
+            if not fatto:
+                break
+        corpi = [x for x in corpi if x[1] is not None]
+        if len(corpi) < 2 or abs(sum(q.area for q, _ in corpi) - poly.area) > 0.03 * poly.area:
+            continue
+        divisi += 1
+        corpi.sort(key=lambda x: -x[0].area)
+        for k, (q, g) in enumerate(corpi):
+            vz = [piede[i][2] for i in P.query(q.buffer(1.5), predicate='contains')]
+            vg = [gronda[i][2] for i in G.query(q, predicate='contains') if min(z) + 2 < gronda[i][2] < max(z) + 30]
+            g = float(np.median(vg)) if vg else g          # dopo le unioni: la mediana dei punti del corpo intero
+            h = round(max(2.5, g - (max(vz) if vz else max(z))), 1)
+            q = Polygon(q.exterior, [r for r in q.interiors if Polygon(r).area > 4]).simplify(0.2)
+            if k == 0:
+                b['poly'], b['height'] = q, h
+            else:
+                nuovi.append({**b, 'poly': q, 'height': h, 'name': None})
+    print(f'  isolati divisi con la CTR: {divisi}, {len(nuovi)} corpi in più')
+    return nuovi
 
 
 def land_cover(data, buildings, bosco_osm, rock=None, vigna=None, filari=()):
@@ -4426,6 +4549,9 @@ LIVELLI = [
 ]
 
 
+SERIE = 'blocco 4.8c'    # righe scritte in serie, non case viste una per una su Street View: dove c'è la CTR vince lei (FASCIA_STADIO)
+
+
 def livelli(old, city):
     """Altezza delle case dai piani verificati (LIVELLI): 3,3 m per piano più 0,6 m di parapetto; per le villette della
     città (blocco N4b) 3 m per piano più il parapetto della terrazza."""
@@ -4441,6 +4567,11 @@ def livelli(old, city):
             b = every[hit[0]]
             if osm and b.get('osm') != osm:
                 sys.exit(f'LIVELLI: in ({e}, {n}) c\'è w{b.get("osm")} invece di w{osm} [{fonte}]')
+            casotto = inside((e, n), FASCIA_STADIO) and b['poly'].area < 60      # tre piani su 50 m²: riga in serie, vale la stima
+            if SERIE in fonte and (b.get('ctr') or casotto):
+                done['ctr'] += 1
+                continue
+            b['visto'] = SERIE not in fonte
             if id(b) in in_city:
                 if b['kind'] not in (CITY_KIND['house'], CITY_KIND['apartments'], CITY_KIND['villetta'], CITY_KIND['public'], CITY_KIND['school']) or piani <= 0:
                     sys.exit(f'LIVELLI: in ({e}, {n}) l\'edificio della città non è una casa o scuola (tipo {b["kind"]}) o i piani sono «almeno» [{fonte}]')
@@ -4454,7 +4585,7 @@ def livelli(old, city):
             # e il diorama prende il più alto tra il minimo e la regola (Buildings.height)
             b['height'] = round(abs(piani) * FLOOR_H + 0.6, 1) + (100 if piani < 0 else 0)
             done['centro'] += 1
-    print(f'  piani verificati: {done["centro"]} case di {len(old)} edifici del centro storico, {done["città"]} edifici della città')
+    print(f'  piani verificati: {done["centro"]} case di {len(old)} edifici del centro storico, {done["città"]} edifici della città; {done["ctr"]} righe in serie lasciate alla CTR o alla stima (casotti)')
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -4488,12 +4619,45 @@ def stadio_fiera(elements, city):
             b['kind'], b['height'] = CITY_KIND['tribuna'], 6.0
             gone += 1
         elif any(i in geo and over(b, geo[i]) for i in PADIGLIONI):
-            b['kind'], b['height'] = CITY_KIND['padiglione'], 8.5
+            b['kind'], b['height'] = CITY_KIND['padiglione'], b['height'] if b.get('ctr') else 8.5
             pav += 1
     ring = lambda i: flat(geo[i].exterior.coords[:-1]) if i in geo else []
     print(f'  stadio e Fiera: {gone} tribune (diventano gradinate), {pav} padiglioni')
     return city, {'stadio': ring(STADIO), 'campo': ring(CAMPO), 'tribuna': ring(TRIBUNA_EST), 'anello': ring(ANELLO),
                   'fiera': ring(FIERA), 'cancello': gate}
+
+
+# stadio-ponti-grottesolagne: volumi letti sulle viste di Google Earth del committente (06/06/2024; stessa camera, sagome OSM combacianti a
+# meno di 1 m). Il capannone nuovo della Fiera non c'è né nella CTR del 2006 né in OSM: sagoma dalle foto, altezza INDICATIVA. Ha preso il
+# posto di sei edifici demoliti: i corpi nuovi ne tengono il posto nell'elenco (chi sta dopo non cambia aspetto).
+# [punto dell'edificio di prima, nome, tipo, altezza o (edificio di riferimento, m in più), sagoma]
+PALAZZO_BIANCO, CORTE, CAPANNONE_FIERA = 'Palazzo bianco', 'Fabbricato a corte', 'Capannone della Fiera'
+CORPI_EARTH = [
+    ((7, 930), CAPANNONE_FIERA, 'padiglione', 5.5, [(-1, 996), (53, 984), (33.5, 902), (-20.5, 914)]),
+    ((36, 909), CAPANNONE_FIERA, 'padiglione', 4.5, [(45.5, 923.7), (66.5, 919.5), (61, 895), (39.8, 900.3)]),
+    ((48, 937), None, 'industry', 3.5, [(52, 976), (62, 974), (54, 926), (41, 929)]),
+    ((55, 967), PALAZZO_BIANCO, 'house', 4, [(110.2, 988), (107, 981.9), (109.6, 981), (111.5, 987)]),
+    ((50, 952), PALAZZO_BIANCO, 'house', 4, [(117.8, 985.7), (115.8, 979.8), (126.8, 976.5), (128.7, 982.5)]),
+    ((41, 933), PALAZZO_BIANCO, 'house', 4, [(133.5, 981.3), (132.4, 976), (135, 975.3), (136.4, 980.8)]),
+]
+TORRE_BIANCA = [(106, 1005), (102, 982), (136, 973), (140, 996.5)]          # il corpo alto; la sagoma OSM comprende il basamento
+VUOTO_CORTE = [(182.5, 969.9), (175.7, 946.7), (171.1, 948.3), (177.7, 971.1)]
+
+
+def corpi_earth(city):
+    """Il capannone nuovo della Fiera, il palazzo bianco coi tre volumi arretrati e il vuoto del fabbricato a corte (CORPI_EARTH)."""
+    def in_punto(p):
+        b = min(city, key=lambda b: b['poly'].centroid.distance(Point(p)))
+        return b if b['poly'].centroid.distance(Point(p)) < 4 else sys.exit(f'CORPI_EARTH: nessun edificio in {p}')
+    bianco, corte = in_punto((122, 990)), in_punto((175, 961))
+    bianco.update(poly=Polygon(TORRE_BIANCA), name=PALAZZO_BIANCO, kind=CITY_KIND['house'], visto=True)
+    corte.update(poly=Polygon(corte['poly'].exterior, [VUOTO_CORTE]), name=CORTE, visto=True)
+    trovati = [in_punto(r[0]) for r in CORPI_EARTH]
+    if len({id(b) for b in trovati}) != len(trovati):
+        sys.exit('CORPI_EARTH: due righe sullo stesso edificio')
+    for b, (_, nome, tipo, alto, sagoma) in zip(trovati, CORPI_EARTH):
+        b.update(poly=Polygon(sagoma), name=nome, kind=CITY_KIND[tipo], visto=True, height=alto + (bianco['height'] if nome == PALAZZO_BIANCO else 0))
+    print(f'  dalle viste di Earth: {len(trovati)} corpi al posto di edifici demoliti, palazzo bianco {bianco["height"]} m, corte {corte["height"]} m')
 
 
 def name_places(old, city):
@@ -5019,6 +5183,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         **({'tufara': extra['tufara']} if extra.get('tufara') else {}),
         **({'canyon_nord': extra['canyon_nord']} if extra.get('canyon_nord') else {}),
         **({'parco': extra['parco']} if extra.get('parco') else {}),
+        **({'pinete': extra['pinete']} if extra.get('pinete') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -5165,6 +5330,7 @@ def main():
     villette(city)                              # blocco N4b: prima dei piani, che per le villette sono da 3 m
     livelli(old, city)
     city, sport = stadio_fiera(overpass_cached('stadio_fiera', STADIO_FIERA_OVERPASS), city)
+    corpi_earth(city)
     name_places(old, city)
     meninni_ruderi(city)
     scacchi = casino_scacchi(city)
@@ -5173,6 +5339,7 @@ def main():
     cimitero, suoli = cimitero_ctr(city, edges + deco) if dtm_at else (None, [])      # dopo: le cappelle in più stanno in fondo a tutti
     parco = parco_ctr(edges + deco, deco) if dtm_at else None
     tufara = tufara_ctr(city, dtm_at, Polygon(list(zip(cimitero['recinto'][::2], cimitero['recinto'][1::2])))) if dtm_at else None
+    city += isolati_ctr(city)                   # in fondo a tutti: il posto degli altri non cambia
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
@@ -5181,7 +5348,8 @@ def main():
         feats['river'], largo, (giu, sud) = asse_ctr(feats['river'])
         riverY = letto_ctr(feats['river'], largo, riverY[giu:sud], dtm_at)
         fascia = quote_fascia(dtm_at, fini, feats['river'])
-        ripe = [quote_ripe(fini, fascia, feats['river']), quote_ripe(fini, fascia, feats['river'], RIPE_PONTE, 'a nord del ponte')]
+        ripe = [quote_ripe(fini, fascia, feats['river']), quote_ripe(fini, fascia, feats['river'], RIPE_PONTE, 'a nord del ponte'),
+                *(quote_ripe(fini, fascia, feats['river'], riquadro, nome, asse, larga, sfuma) for nome, riquadro, asse, larga, sfuma in RIPE_ALTRE)]
     rails = build_rails(data)
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
@@ -5197,7 +5365,7 @@ def main():
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
-        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
+        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'pinete': pinete_ctr(edges + deco), 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }

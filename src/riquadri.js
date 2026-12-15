@@ -8,6 +8,9 @@ import { Campi } from './campi.js';
 import { Cave } from './cave.js';
 import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
+import { Stazione } from './stazione.js';
+import { PontiFerro } from './ponti-ferro.js';
+import { Pinete } from './pinete.js';
 import { Parco } from './parco.js';
 import { Muri } from './muri.js';
 import { CanyonNord } from './canyon-nord.js';
@@ -1300,6 +1303,7 @@ const Tiles = {
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
+    Pinete.build(t, tb, this);                         // Pineta Vecchia, Grottesolagne e boschi della lama
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1322,6 +1326,7 @@ const Tiles = {
     this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
     CanyonNord.build(t, tb, this, SURF.PARETE, true);
+    Pinete.build(t, tb, this, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);
@@ -1337,6 +1342,7 @@ const Tiles = {
     const molto = this._molto(t, pre);
     if (molto) {
       for (const b of t.buildings) this._building(tb, b, 'molto');
+      Pinete.build(t, tb, this, 'molto');
       this._rails(t, tb);
     }
     const s10 = tb.n;
@@ -1366,6 +1372,8 @@ const Tiles = {
     this.group.add(mesh);
     this.daInviare.push(mesh);
     Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
+    this._pesoCache?.clear();                          // memoria: serve solo mentre il riquadro si costruisce (i valori non cambiano)
+    if (t.fisso) t.roads = t.roadsFar = null;          // un riquadro fisso non si rifà mai
     this._corrente = null;
   },
 
@@ -1564,9 +1572,11 @@ const Tiles = {
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
     let faceInfo = null;
     const campo = { campo: null, campi: false }, fi12 = new Array(12);
-    const cave = Cave.tocca(t), parete = new THREE.Color();
+    const cave = Cave.tocca(t), parete = new THREE.Color(), spiazzi = Stazione.tocca(t);
     /** Un triangolo del terreno: dove passa una parete di cava si divide, e ogni pezzo prende il colore della sua pendenza. */
     const put = (A, B, D, zone, side) => {
+      const S = spiazzi && Stazione.taglia(A, B, D);
+      if (S) { for (const P of S) { tinta(...P, zone, side); posa(...P); } return; }
       const K = cave && Cave.taglia(A, B, D, H);
       if (!K) { posa(A, B, D); return; }
       for (const P of K.pezzi) { tinta(...P, zone, side); posa(...P); }
@@ -1716,14 +1726,14 @@ const Tiles = {
   _pesoCampo(e, n) {
     const k = Math.round(e * 2) * 131071 + Math.round(n * 2), cache = (this._pesoCache ??= new Map());
     let w = cache.get(k);
-    if (w !== undefined) return w;
+    if (w !== undefined) return w / 100;                 // in centesimi: un intero piccolo pesa meno di un decimale
     const ok = (x, y) => { const c = Relief.coverAt(x, y); return c === COVER.CAMPAGNA || c === COVER.CAMPO || c === COVER.FILARI || c === COVER.ULIVETO || c === COVER.VIGNA ? 1 : 0; };
     w = (2 * ok(e, n) + ok(e + 22, n) + ok(e - 22, n) + ok(e, n + 22) + ok(e, n - 22)) / 6;
     w = Math.max(0, (w - 0.35) / 0.65);
     if (w > 0) w *= Math.min(1, Math.max(0, (Ravine.bed(e, n).d - 25) / 30));
     if (cache.size > 400000) cache.clear();
-    cache.set(k, (w = Math.round(w * 100) / 100));
-    return w;
+    cache.set(k, (w = Math.round(w * 100)));
+    return w / 100;
   },
 
   /** Estetica 2b: info dei filari nella faccia di (e, n): angolo dell'uliveto di GEO.uliveti che la contiene, o un campo semplice (null con `solo`). */
@@ -1764,6 +1774,8 @@ const Tiles = {
     } else if (Meninni.inside(ce, cn)) {
       c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.3 + r * 0.25).multiplyScalar(0.8);   // blocco N4: aghi e ombra sotto i pini del Casino
       if (slope < 0.9) c.lerp(pal.slope, 0.25);
+    } else if (slope > 0.85 && Stazione.suolo(ce, cn)) {
+      c.copy(Stazione.suolo(ce, cn)).multiplyScalar(0.97 + r * 0.06);      // piazzale sterrato, parcheggi e cantiere (Earth)
     } else if (Sportland.gravel(ce, cn)) {
       c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
     } else if ((ctr || cn > 0) && slope < 0.84 && this._inGola(ce, cn)) {
@@ -1971,6 +1983,7 @@ const Tiles = {
    * solo i pezzi che la maglia larga coprirebbe: prima vicino a Via Madonna della Stella la FAL sembrava interrotta per 20 m.
    */
   _rails(t, tb, rialzo = false) {
+    if (!rialzo) PontiFerro.build(t, tb, this);          // le arcate (da vicino e da lontano le stesse)
     const white = new THREE.Color('#ffffff'), half = 1.6;
     for (const { line, i } of t.rails) {
       const P = line.pts, g = line.gauge ? 0.72 : 0.48;
@@ -2003,12 +2016,13 @@ const Tiles = {
     const grow = (A, s) => [A[0] + nx * w * s, A[1], A[2] + nz * w * s];
     const L0 = grow(La, 1), L1 = grow(Lb, 1), R0 = grow(Ra, -1), R1 = grow(Rb, -1), d = 0.85;
     const low = (A) => [A[0], A[1] - d, A[2]];
-    tb.quad(low(L0), low(L1), low(R1), low(R0), pal.slab, null, [0, -1, 0]);                  // intradosso
+    const archi = PontiFerro.di(line);                                                       // ponte ad arcate: niente soletta né pile
+    if (!archi) tb.quad(low(L0), low(L1), low(R1), low(R0), pal.slab, null, [0, -1, 0]);     // intradosso
     for (const [A, B, s] of [[L0, L1, 1], [R0, R1, -1]]) {
       tb.quad(low(A), low(B), [B[0], B[1] + 0.55, B[2]], [A[0], A[1] + 0.55, A[2]], pal.wall, null, [nx * s, 0, nz * s]);   // fianco e muretto
       tb.quad(low(A), low(B), [B[0], B[1] + 0.55, B[2]], [A[0], A[1] + 0.55, A[2]], pal.wall, null, [-nx * s, 0, -nz * s]);
     }
-    if (i % 4 !== 2) return;
+    if (archi || i % 4 !== 2) return;
     const e = P[i][0], n = P[i][1], top = line.ys[i] + 0.15 - d, ground = Terrain.heightAt(e, n);
     if (top - ground < 1.5 || Terrain.conformer.clearance(e, n) < 2.2) return;
     tb.box(e, n, ground - 0.4, 1.1, top - ground + 0.4, 3.6, [dx / l, -dz / l], pal.pier);
@@ -2051,10 +2065,11 @@ const Tiles = {
     // (Street View) restano palazzi, con l'etichetta
     const sc = kind === 8 ? SCUOLE[b.name] : null;
     const church = kind === 1, pav = kind === 10, shed = kind === 6 || pav, canopy = kind === 3, school = kind === 8 && !sc?.palazzo, villa = kind === 9;
-    const wall = b.facade?.muro ? (b.facade._muro ??= new THREE.Color(b.facade.muro)) : sc?.muro ? (sc._muro ??= new THREE.Color(sc.muro))
+    const tinta = Stazione.tinta(b);
+    const wall = tinta ? new THREE.Color(tinta[0]) : b.facade?.muro ? (b.facade._muro ??= new THREE.Color(b.facade.muro)) : sc?.muro ? (sc._muro ??= new THREE.Color(sc.muro))
       : pav ? (pal.pav ??= new THREE.Color('#d9cbaa')) : church || villa ? pal.stone : shed ? pal.shed : canopy ? pal.canopy : school ? pal.school[Math.floor(seed * 2)]
       : b.name === 'Case rosa' ? pal.rosa : pal.walls[Math.floor(seed * 6) % 6];
-    const roof = shed ? pal.shedRoof : church ? pal.stone : school ? pal.schoolRoof : pal.roofs[Math.floor(seed * 11) % 4];
+    const roof = tinta ? new THREE.Color(tinta[1]) : pav && b.name !== 'Padiglione Tobia Granieri' ? pal.canopyBianco ?? (pal.canopyBianco = new THREE.Color('#dcdcd8')) : shed ? pal.shedRoof : church ? pal.stone : school ? pal.schoolRoof : pal.roofs[Math.floor(seed * 11) % 4];
     const surf = church || canopy ? SURF.PLAIN : shed ? SURF.SHED : school && sc?.finestre !== undefined ? SURF.SCUOLA : b.height >= 6 ? SURF.FACADE : SURF.PLAIN;
     const c = new THREE.Color();
     rings.forEach((ring, r) => {
@@ -2083,6 +2098,7 @@ const Tiles = {
     const all = rings.flat();
     c.copy(b.facade?.tetto === 'piano' ? pal.roofs[1] : roof).multiplyScalar(0.97 + seed * 0.05);
     for (const [i, j, k] of tris) tb.tri([all[i][0], top, -all[i][1]], [all[j][0], top, -all[j][1]], [all[k][0], top, -all[k][1]], c, null, [0, 1, 0]);
+    if (tinta || (pav && b.name !== 'Padiglione Tobia Granieri')) { Stazione.tetto(tb, b, far); return; }
     // Torrini delle scale sulle palazzine (non sul profilo leggero)
     if (!far && !this.light && surf === SURF.FACADE && b.height > 9 && Math.abs(Plane.signedArea(rings[0])) > 120 && seed > 0.35) {
       const rect = Plane.orientedRect(rings[0]), a = (seed - 0.5) * rect.hl, [ce, cn] = [rect.c[0] + rect.u[0] * a, rect.c[1] + rect.u[1] * a];
@@ -2275,7 +2291,7 @@ const Tiles = {
         const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
         if (code === COVER.ULIVETO && [3, Campi.TIPO.FRUTTETO].includes(Campi.at(e, n).tipo)) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
-        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
+        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n) || Pinete.inBosco(e, n) || Stazione.suolo(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.sj, gj * 5 + t.si) < 0.5;
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;

@@ -1,3 +1,22 @@
+**Stadio, due ponti, Pineta Vecchia e Grottesolagne (15/12/2026, branch `stadio-ponti-grottesolagne`, approvato dal committente, PR verso `main` da unire)**:
+dettagli in `docs/DESIGN.md` 2b-bis.
+- Prove finali: `simula` 0 mancanti, `rasoio` uguale a `main`, `difetti` sotto 26 (decorative 2) e galleggia 18 come `main`, `giunture` 379 lati e 0 m di
+  fessure, `interazioni`, `pages` e `richiesta` verdi, `scarico` con 0 pixel diversi nelle viste alte e nessun buco in volo.
+- `prestazioni` (PC / telefono): «centro» 454 482 / 354 373 triangoli, «alta» 479 754 / 306 078; massimo 75 / 50 draw call («osprey-alto»); memoria JS
+  86 / 81 MB dopo la pulizia, **nel giro di `scarico` 91–93 / 83–85** (prima 95–97 / 86–88).
+- Scatti: `tools/test/shots/spg-prima-dopo-1-4.jpg` e `spg-prima-dopo-5-8.jpg` (foto, `main`, branch).
+- **Indicativi**: le tre arcate FAL coperte dagli alberi e lo spessore dei due ponti; altezza del capannone nuovo della Fiera e confini degli spiazzi;
+  passo, altezza e specie degli alberi; altezza di rete, porte e muro di Villa Margherita (2 m).
+- **Righe in serie del 4.8c fuori dalla fascia**: ne restano 177 nei quartieri a sud di nord 740, con lo stesso difetto corretto qui (altezze dai piani messi
+  in serie invece che dalla CTR). Si correggono allargando `FASCIA_STADIO` in `genera_dati.py`, con gli stessi controlli.
+- **Edifici ancora fuori di oltre 2 m dalla CTR**: 5 nella fascia, quasi tutti tettoie attaccate a un palazzo, più l'isolato 1790 (gronde molto diverse,
+  nessuna linea interna nella carta).
+- **Terreno che resta lontano dalla CTR**: alla parete nord di Grottesolagne il 31% dei punti delle curve è oltre 2 m (prima 52%), sotto lo Stadio il 26% dei
+  punti «linea roccia» (prima 21%): pareti quasi verticali che la maglia da 7,5 m non segue.
+- **Via Spinazzola sotto l'arcata RFI**: un lembo di terreno alto 17–19 cm copre il bordo della carreggiata a (107, 1130). C'era già su `main`.
+- **`difetti`, 194 «scarpate» in più di `main`** (15 691 contro 15 497): sono le chiome dei boschi nuovi, 7–9 m sopra la via, che la prova scambia
+  per terreno. Controllate fino a Pineta Vecchia e Grottesolagne; le ultime 41, arrivate con Villa Margherita, non sono state guardate una per una.
+
 **Dal Ponte Acquedotto allo Stadio (15/12/2026, branch `canyon-nord-ponte`, finito in locale: né push né PR)**: dettagli in `docs/DESIGN.md` 2b-bis.
 - Passi 1–7 del piano (terreno e torrente dal DTM e dalla CTR, Via Menini al 18%, case e facciate della Foto 4, boschi e gradoni), poi `3c4382b`
   ((120, 540) di nuovo fisso) e i tre ritocchi del 15/12/2026: `d21f4d0` muri e sentiero terrazzato a nord del ponte, `f9c0292` rampa e pianoro
