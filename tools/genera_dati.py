@@ -2260,23 +2260,36 @@ def linee_quotate(attorno, descr, salta=None, grana=0.1):
 RIPE_PONTE = (-345, 225, 285, 720)    # m: la seconda griglia, dal Ponte Acquedotto alla pineta; più a nord DTM e CTR coincidono
 
 
-def quote_ripe(fini, fascia, river, RIPE=RIPE, nome='a sud'):
+# stadio-ponti-grottesolagne (15/12/2026): tre riquadri in più, che non si toccano con gli altri (il diorama ne legge uno solo per punto).
+# [nome, riquadro, asse (None = il torrente), m dall'asse: piena fino a, zero oltre, m di sfumatura ai bordi del riquadro]
+RIPE_ALTRE = [
+    ('sotto lo Stadio', (-420, -60, 720, 1005), None, (70, 100), 30),
+    # l'affluente che passa sotto i due ponti ferroviari (linee «fiume» della CTR): col DTM grezzo il fondo era 2 m troppo alto
+    ('dei due ponti', (-300, 285, 1005, 1290), [(-320, 1058), (-290, 1075), (-259, 1093), (-211, 1113), (-191, 1102), (-160, 1096), (-137, 1120), (-118, 1138), (-85, 1154), (-57, 1142), (-43, 1117),
+                                              (0, 1110), (33, 1125), (62, 1141), (90, 1156), (140, 1165), (185, 1184), (212, 1195), (230, 1177), (256, 1161), (290, 1156)], (45, 70), 20),
+    # la parete di circa 10 m a nord di Parco Grottesolagne (curve 28, 33 e 38 quasi sovrapposte)
+    ('a nord di Grottesolagne', (375, 660, 1290, 1440), [(395, 1350), (430, 1375), (460, 1395), (490, 1385), (515, 1370), (560, 1358), (600, 1345), (625, 1330)], (32, 48), 15),
+]
+
+
+def quote_ripe(fini, fascia, river, RIPE=RIPE, nome='a sud', asse=None, larga=RIPE_LARGA, sfuma=None):
     """
     Scarti (m) delle linee quotate della CTR dalla quota che il diorama legge già (griglia fine + fascia), nel riquadro `RIPE`: la gola a sud,
     o quella dal ponte alla pineta.
     """
-    asse = river.intersection(box(RIPE[0], RIPE[2], RIPE[1], RIPE[3]).buffer(60))
+    asse = LineString(asse) if asse else river.intersection(box(RIPE[0], RIPE[2], RIPE[1], RIPE[3]).buffer(60))
     if RIPE is RIPE_PONTE:
         asse = shapely.union_all([asse, LineString(VALLECOLA)])
     shapely.prepare(asse)
     # le vie che scavalcano la gola (il ponte della SP 243) non sono terreno
-    P, tri = linee_quotate(asse.buffer(RIPE_LARGA[1] + 30), RIPE_LINEE, lambda d, c: (d == 'strada') & (shapely.distance(asse, shapely.points(c[:, :2])) < 18))
+    P, tri = linee_quotate(asse.buffer(larga[1] + 30), RIPE_LINEE, lambda d, c: (d == 'strada') & (shapely.distance(asse, shapely.points(c[:, :2])) < 18) & (sfuma is None))
     E, N = np.arange(RIPE[0], RIPE[1] + 1, RIPE_PASSO), np.arange(RIPE[2], RIPE[3] + 1, RIPE_PASSO)
     EE, NN = np.meshgrid(E, N)
     Q = shapely.points(EE, NN)
-    t = np.clip((shapely.distance(asse, Q) - RIPE_LARGA[0]) / (RIPE_LARGA[1] - RIPE_LARGA[0]), 0, 1)
+    t = np.clip((shapely.distance(asse, Q) - larga[0]) / (larga[1] - larga[0]), 0, 1)
     w = 1 - t * t * (3 - 2 * t)
-    for k, v in ((NN - RIPE[2], 45 if nome == 'a sud' else 15), (RIPE[3] - NN, 30 if nome == 'a sud' else 90)):     # ai due capi sfuma
+    capi = ((NN - RIPE[2], 45 if nome == 'a sud' else 15), (RIPE[3] - NN, 30 if nome == 'a sud' else 90))     # ai due capi sfuma
+    for k, v in capi if sfuma is None else [(k, sfuma) for k in (NN - RIPE[2], RIPE[3] - NN, EE - RIPE[0], RIPE[1] - EE)]:
         w = w * np.clip(k / v, 0, 1)
     for profilo, _, fine_m in RIPIANI:                         # dove il ripiano della via è già preso dalla CTR
         w = w * np.clip((shapely.distance(LineString([p[:2] for p in profilo]), Q) - fine_m) / 8, 0, 1)
@@ -5311,7 +5324,8 @@ def main():
         feats['river'], largo, (giu, sud) = asse_ctr(feats['river'])
         riverY = letto_ctr(feats['river'], largo, riverY[giu:sud], dtm_at)
         fascia = quote_fascia(dtm_at, fini, feats['river'])
-        ripe = [quote_ripe(fini, fascia, feats['river']), quote_ripe(fini, fascia, feats['river'], RIPE_PONTE, 'a nord del ponte')]
+        ripe = [quote_ripe(fini, fascia, feats['river']), quote_ripe(fini, fascia, feats['river'], RIPE_PONTE, 'a nord del ponte'),
+                *(quote_ripe(fini, fascia, feats['river'], riquadro, nome, asse, larga, sfuma) for nome, riquadro, asse, larga, sfuma in RIPE_ALTRE)]
     rails = build_rails(data)
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
