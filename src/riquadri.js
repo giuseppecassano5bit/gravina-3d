@@ -30,6 +30,7 @@ import { SCUOLE } from './details/scuole.js';
 import { Celle } from './celle.js';
 import { Istanze, forma } from './istanze.js';
 import { Forest } from './bosco.js';
+import { LuoghiBosco } from './luoghi-bosco.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6e. LA CITTÀ A RIQUADRI
@@ -330,10 +331,23 @@ function cityMaterial() {
         vec2 en = vec2(vWPos.x, -vWPos.z);
         float w = clamp(vInfo.y, 0.0, 1.0), px = length(fwidth(en));
         float lod = 1.0 - smoothstep(0.12, 0.45, px), tinta = w * (0.3 + 0.4 * (1.0 - smoothstep(0.5, 3.0, px)));
-        if (vInfo.z > 1.5) {
+        vec4 k = vInfo.z > 1.5 ? campoIn(en) : vec4(0.0);
+        bool veri = vInfo.z > 1.5 && (vInfo.z < 2.5 || k.x > 0.5);                  // nel bosco (b = 3), fuori dai poligoni, resta il suolo di prima
+        if (veri && vInfo.z > 2.5 && (k.x < 1.5 || k.x > 7.5)) {
+          // bosco-reale: i suoli della CTR attorno all'area Quercus, alla masseria e al vivaio (src/campi.js, tipi 8–13)
+          float grana = cityNoise(en * 0.35) * 0.6 + cityNoise(en * 1.7) * 0.4, macchie = cityNoise(en * 0.06) * 0.6 + cityNoise(en * 0.23) * 0.4, luce = clamp(dot(c, vec3(0.3, 0.5, 0.2)) / vInfo.w, 0.88, 1.12);
+          vec3 t;
+          if (k.x < 1.5) t = mix(${v3('#a39c5e')}, ${v3('#7f8a48')}, macchie);                        // incolto
+          else if (k.x < 8.5) t = ${v3('#ddd3bd')} * (0.94 + 0.1 * grana);                           // ghiaia chiara
+          else if (k.x < 9.5) t = mix(${v3('#c2a97f')}, ${v3('#ad946c')}, grana);                    // terra battuta e sterrati
+          else if (k.x < 10.5) t = mix(${v3('#87964c')}, ${v3('#6f8541')}, grana);                   // prato
+          else if (k.x < 11.5) t = ${v3('#b9b6ae')} * (0.96 + 0.07 * grana);                         // pista
+          else if (k.x < 12.5) t = mix(${v3('#6f6a42')}, ${v3('#85764a')}, macchie);                 // sottobosco
+          else t = mix(${v3('#5f7a3c')}, ${v3('#7c8c48')}, macchie);                                 // fascia verde del torrente
+          c = k.x > 11.5 && k.x < 12.5 ? mix(t * luce, c, 0.55) : t * luce;         // nel bosco il colore della faccia resta a metà (incendi, foglie)
+        } else if (veri) {
           // a nord-ovest i campi veri della CTR (src/campi.js): confini netti, un colore e un verso dei solchi per campo;
           // colture e tinte indicative. La faccia presta solo il chiaro e lo scuro (resta il low-poly).
-          vec4 k = campoIn(en);
           if (k.x < 1.5) c *= 0.95 + 0.1 * cityNoise(en * 0.3);                   // incolto e margini: i colori della faccia
           else if (k.x > 4.5 && k.x < 6.5) {                                                  // il cimitero: viali chiari e aiuole col cordolo
             float grana = cityNoise(en * 0.35) * 0.6 + cityNoise(en * 1.7) * 0.4;
@@ -363,7 +377,7 @@ function cityMaterial() {
             t = mix(t, ${v3('#8b8f52')}, (1.0 - smoothstep(0.25, 0.6, k.w)) * 0.75 * vic);
             c = t * luce;
           }
-        } else if (vInfo.z > 0.5) {
+        } else if (vInfo.z > 0.5 && vInfo.z < 1.5) {
           // filari: strisce di terra lavorata fra le file (ogni 7 m), erba sotto gli ulivi
           float a = vInfo.w, sv = dot(en, vec2(-sin(a), cos(a))) / 7.0, d = (0.5 - abs(fract(sv) - 0.5)) * 7.0;   // metri dal filare
           float terra = smoothstep(1.2, 1.9, d);
@@ -1307,6 +1321,7 @@ const Tiles = {
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
+    LuoghiBosco.build(t, tb, this);                    // area Quercus, masseria e Torrente Pentecchia
     Pinete.build(t, tb, this);                         // Pineta Vecchia, Grottesolagne e boschi della lama
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
@@ -1330,6 +1345,7 @@ const Tiles = {
     this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
     CanyonNord.build(t, tb, this, SURF.PARETE, true);
+    LuoghiBosco.build(t, tb, this, true);
     Pinete.build(t, tb, this, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
@@ -1597,13 +1613,13 @@ const Tiles = {
       const pieces = cuts.length ? Sottopassi.clip(A, B, D, cuts, alveo.length ? 1e-5 : 0.01) : null;
       if (!pieces) {
         // estetica 2b: nei campi il peso è per vertice (sfuma ai margini senza salti fra le facce)
-        if (faceInfo && faceInfo[0] === SURF.CAMPO && faceInfo[2] < 2) {
+        if (faceInfo && faceInfo[0] === SURF.CAMPO && faceInfo[2] !== 2) {
           [A, B, D].forEach((V, k) => { fi12[k * 4] = SURF.CAMPO; fi12[k * 4 + 1] = this._pesoCampo(V[0], -V[2]); fi12[k * 4 + 2] = faceInfo[2]; fi12[k * 4 + 3] = faceInfo[3]; });
           tb.tri(A, B, D, col, fi12, [0, 1, 0]);
         } else tb.tri(A, B, D, col, faceInfo, [0, 1, 0]);
         return;
       }
-      const info = faceInfo && (faceInfo[0] !== SURF.CAMPO || faceInfo[2] === 2) ? faceInfo : null;
+      const info = faceInfo && (faceInfo[0] !== SURF.CAMPO || faceInfo[2] >= 2) ? (faceInfo[2] === 3 && faceInfo[0] === SURF.CAMPO ? [SURF.CAMPO, 0, 3, faceInfo[3]] : faceInfo) : null;
       for (const P of pieces) {
         for (let k = 1; k + 1 < P.length; k++) tb.tri(P[0], P[k], P[k + 1], col, info, [0, 1, 0]);
         if (alveo.length) Alveo.sponde(tb, P, alveo);
@@ -1843,6 +1859,8 @@ const Tiles = {
       if (ctr && (code === COVER.GERBIDO || code === COVER.ROCCIA || code === COVER.CIMITERO || Campi.at(ce, cn).tipo > 4)) out.campo = vero;       // anche qui il confine del campo accanto è quello vero
       if (out && campo) out.campo = campo === 1 ? [SURF.CAMPO, 1, 0, 0] : this._filari(ce, cn, campo === 3);
       if (slope < 0.9) c.lerp(pal.slope, 0.4);
+      // bosco-reale: attorno a Quercus, masseria e vivaio i suoli della CTR li mette lo shader sopra questo colore
+      if (out && Campi.nelBosco(ce, cn)) out.campo = [SURF.CAMPO, 1, 3, c.r * 0.3 + c.g * 0.5 + c.b * 0.2];
     }
     c.multiplyScalar(0.95 + r * 0.1);
     return roccia;
@@ -2072,7 +2090,7 @@ const Tiles = {
     // (Street View) restano palazzi, con l'etichetta
     const sc = kind === 8 ? SCUOLE[b.name] : null;
     const church = kind === 1, pav = kind === 10, shed = kind === 6 || pav, canopy = kind === 3, school = kind === 8 && !sc?.palazzo, villa = kind === 9;
-    const tinta = Stazione.tinta(b);
+    const stazione = Stazione.tinta(b), tinta = stazione ?? LuoghiBosco.TINTE[b.name];
     const wall = tinta ? new THREE.Color(tinta[0]) : b.facade?.muro ? (b.facade._muro ??= new THREE.Color(b.facade.muro)) : sc?.muro ? (sc._muro ??= new THREE.Color(sc.muro))
       : pav ? (pal.pav ??= new THREE.Color('#d9cbaa')) : church || villa ? pal.stone : shed ? pal.shed : canopy ? pal.canopy : school ? pal.school[Math.floor(seed * 2)]
       : b.name === 'Case rosa' ? pal.rosa : pal.walls[Math.floor(seed * 6) % 6];
@@ -2098,14 +2116,14 @@ const Tiles = {
     });
     if ((church || villa) && rings.length === 1 && b.facade?.tetto !== 'piano') {
       const rect = Plane.orientedRect(rings[0]);
-      Buildings.gableOnFootprint(tb, rings[0], rect, top, b.facade?.falda ?? Math.min(villa ? 2.6 : 4.5, rect.hw * 0.7), pal.tiles[Math.floor(seed * 4) % 4], wall);
+      Buildings.gableOnFootprint(tb, rings[0], rect, top, b.facade?.falda ?? Math.min(villa ? 2.6 : 4.5, rect.hw * 0.7), tinta ? roof : pal.tiles[Math.floor(seed * 4) % 4], wall);
       return;
     }
     const tris = THREE.ShapeUtils.triangulateShape(rings[0].map(([e, n]) => new THREE.Vector2(e, n)), rings.slice(1).map((h) => h.map(([e, n]) => new THREE.Vector2(e, n))));
     const all = rings.flat();
     c.copy(b.facade?.tetto === 'piano' ? pal.roofs[1] : roof).multiplyScalar(0.97 + seed * 0.05);
     for (const [i, j, k] of tris) tb.tri([all[i][0], top, -all[i][1]], [all[j][0], top, -all[j][1]], [all[k][0], top, -all[k][1]], c, null, [0, 1, 0]);
-    if (tinta || (pav && b.name !== 'Padiglione Tobia Granieri')) { Stazione.tetto(tb, b, far); return; }
+    if (stazione || (pav && b.name !== 'Padiglione Tobia Granieri')) { Stazione.tetto(tb, b, far); return; }
     // Torrini delle scale sulle palazzine (non sul profilo leggero)
     if (!far && !this.light && surf === SURF.FACADE && b.height > 9 && Math.abs(Plane.signedArea(rings[0])) > 120 && seed > 0.35) {
       const rect = Plane.orientedRect(rings[0]), a = (seed - 0.5) * rect.hl, [ce, cn] = [rect.c[0] + rect.u[0] * a, rect.c[1] + rect.u[1] * a];
@@ -2298,7 +2316,7 @@ const Tiles = {
         const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
         if (code === COVER.ULIVETO && [3, Campi.TIPO.FRUTTETO].includes(Campi.at(e, n).tipo)) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
-        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n) || Pinete.inBosco(e, n) || Stazione.suolo(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
+        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n) || Campi.radura(e, n) || Pinete.inBosco(e, n) || Stazione.suolo(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.sj, gj * 5 + t.si) < 0.5;
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;

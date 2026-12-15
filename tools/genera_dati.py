@@ -70,6 +70,8 @@ import numpy as np
 import requests
 import pyarrow.parquet as pq
 import shapely
+import shapely.affinity
+import shapely.ops
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -796,6 +798,7 @@ ZONA_V = (-3470, -2955, -7800, -7290)     # vivaio, Base Scout, area pic-nic, a 
 # Sentieri reali attorno all'area Quercus (OSM highway=path) che chiudono anelli con la via di servizio
 # w647001048: circa 490 m a scala reale, lontano dalla strada del vivaio (anello nord).
 QUERCUS_SERVIZIO = 647001048
+QUERCUS_USCITA = 'bosco:quercus-est'      # l'altro capo della via di servizio, 190 m prima sulla strada: ingresso e uscita dell'area
 QUERCUS_SENTIERI = {647001042, 647001043, 647001044, 647001046, 647001047, 759847416, 773874702}
 BOSCO_BRUCIATO = [(-950, -825, -5665, -5540), (-745, -612, -5760, -5662)]   # alberi morti grigi (satellite, solo riferimento visivo)
 # Punti senza dati OSM (solo riferimento visivo dal satellite e indicazioni del committente), in metri reali.
@@ -911,11 +914,13 @@ def bosco_ways(elements, anchors, pos, ids=None, junction=None, jid='bosco:querc
     (anello V2), a scala reale. `junction` è il punto reale dell'incrocio con la strada, che diventa il nodo `jid`.
     """
     K = lambda g: (round(g['lon'], 7), round(g['lat'], 7))
-    ids = ids or QUERCUS_SENTIERI | {QUERCUS_SERVIZIO}
+    ids, fine = ids or QUERCUS_SENTIERI | {QUERCUS_SERVIZIO}, None
     ways = {el['id']: el for el in elements if el.get('type') == 'way' and el['id'] in ids}
     count = collections.Counter(K(g) for w in ways.values() for g in w['geometry'])
     if junction is None:
-        jkey = K(ways[QUERCUS_SERVIZIO]['geometry'][0])       # il primo punto della via di servizio è l'incrocio
+        g = ways[QUERCUS_SERVIZIO]['geometry']
+        jkey, fine = K(g[0]), K(g[-1])                        # la via di servizio parte dall'incrocio e torna sulla strada: un anello
+        count[fine] += 1
     else:
         jkey = min((K(g) for w in ways.values() for g in w['geometry']), key=lambda k: math.dist(to_local(*k), junction))
     count[jkey] += 1
@@ -931,7 +936,7 @@ def bosco_ways(elements, anchors, pos, ids=None, junction=None, jid='bosco:querc
                 if all(count[k] > 1 for k in ends) and ends[0] != ends[1]:
                     nids = []
                     for k, gp in zip(ends, (cur[0], cur[-1])):
-                        nid = jid if k == jkey else names.setdefault(k, f'bosco:{prefix}{len(names)}')
+                        nid = jid if k == jkey else QUERCUS_USCITA if k == fine else names.setdefault(k, f'bosco:{prefix}{len(names)}')
                         pos.setdefault(nid, bosco_map(to_local(gp['lon'], gp['lat']), anchors))
                         nids.append(nid)
                     poly = [bosco_map(to_local(q['lon'], q['lat']), anchors) for q in cur]
@@ -957,6 +962,12 @@ def bosco_road(core, pos, elements):
     real = length(BOSCO_ROUTE[:QUERCUS_A + 2]) + length(VIVAIO_ROUTE)
     print(f'  strada del bosco: {length(a) + length(b) + length(c):.0f} m (tracciato reale {real:.0f} m, scala {BOSCO_SCALA}; '
           f'fino all\'area Quercus {length(a) + length(b):.0f} m, poi {length(c):.0f} m fino al vivaio)')
+    q = to_local(*[(g['lon'], g['lat']) for el in elements if el.get('id') == QUERCUS_SERVIZIO for g in el['geometry'][-1:]][0])
+    lb = LineString(b)
+    taglio = lb.project(Point(bosco_map(q, anchors)))
+    pos[QUERCUS_USCITA] = lb.interpolate(taglio).coords[0]
+    b1, b2 = (list(shapely.ops.substring(lb, *x).coords) for x in ((0, taglio), (taglio, lb.length)))
+    b1[-1] = b2[0] = pos[QUERCUS_USCITA]
     paths = bosco_ways(elements, anchors, pos)
     print(f'  area Quercus: via di servizio {sum(length(e["poly"]) for e in paths if not e["walk"]):.0f} m, '
           f'sentieri {sum(length(e["poly"]) for e in paths if e["walk"]):.0f} m a scala reale')
@@ -974,7 +985,8 @@ def bosco_road(core, pos, elements):
                 deco.append({**base, 'a': None, 'b': None, 'poly': keep, 'cls': 'unclassified', 'name': None})
     base = {**base, 'osm': set(), 'tunnel': False, 'walk': False}
     road = [{**base, 'a': start, 'b': 'bosco:svolta', 'poly': a, 'cls': 'secondary', 'name': BOSCO_PROVINCIALE},
-            {**base, 'a': 'bosco:svolta', 'b': 'bosco:quercus', 'poly': b, 'cls': 'tertiary', 'name': None},
+            {**base, 'a': 'bosco:svolta', 'b': QUERCUS_USCITA, 'poly': b1, 'cls': 'tertiary', 'name': None},
+            {**base, 'a': QUERCUS_USCITA, 'b': 'bosco:quercus', 'poly': b2, 'cls': 'tertiary', 'name': None},
             {**base, 'a': 'bosco:quercus', 'b': 'bosco:vivaio', 'poly': c, 'cls': 'tertiary', 'name': None, 'vivaio': True}]
     for name, where, parts in PERCORSI:
         if where == 'vivaio':
@@ -1863,15 +1875,16 @@ def load_dem():
     return at
 
 
-def load_dtm():
+def load_dtm(zips=None):
     """
     DTM della Regione Puglia (fogli 454132 e 454143, griglia a 8 m, solo terreno; licenza IODL 2.0, attribuzione nel README e
     nel diorama). Gli zip restano nei Download del committente, fuori dal repository. Restituisce la quota (m s.l.m.) nei
     punti (e, n) del diorama, NaN fuori dai fogli; None se mancano gli zip (allora restano le quote Copernicus).
     """
-    zips = [p for p in DTM_ZIP if p.is_file()]
-    if len(zips) < len(DTM_ZIP):
-        print(f'  DTM Regione Puglia: mancano {[str(p) for p in DTM_ZIP if not p.is_file()]}; restano le quote Copernicus')
+    chiesti = zips or DTM_ZIP
+    zips = [p for p in chiesti if p.is_file()]
+    if len(zips) < len(chiesti):
+        print(f'  DTM Regione Puglia: mancano {[str(p) for p in chiesti if not p.is_file()]}; restano le quote Copernicus')
         return None
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from dtm_puglia import leggi_fogli                  # stessa lettura dello strumento del blocco 5
@@ -2089,6 +2102,44 @@ def quote_fini(dtm_at, grid):
         out.append({'zolla': zid, 'e0': e0, 'n0': n0, 'z': Z})
         print(f'  quote fini: zolla {zid}, griglia {Z.shape[1]} × {Z.shape[0]} ogni {FINE_STEP} m, da {Z.min():.0f} a {Z.max():.0f} m s.l.m.')
     return out
+
+
+# Il rilievo vero del bosco (bosco-reale, 15/12/2026): nelle due zone a scala reale il DTM a 8 m dà la FORMA, non la quota assoluta: il
+# tracciato fra città e bosco è accorciato otto volte, e le quote vere vi farebbero una rampa. Ogni zona è spostata in verticale
+# (RILIEVO_GIU) così da stare sul terreno di prima; attorno lo scarto sfuma fino a zero ai margini della città (soluzione di Laplace, niente gradini).
+RILIEVO_BOSCO = (-900, 660, -2640, -1140)     # m: ingombro della griglia (60 m oltre il bordo del mondo, dove nessuno legge)
+RILIEVO_GIU = {'Q': 75, 'V': 45}               # m: di quanto scende ogni zona (scelti sulle pendenze della strada fra le due)
+RILIEVO_STACCO = 130                          # m: più vicino di così all'area Quercus il vivaio non tiene il DTM (nel vero sono 3 km)
+RILIEVO_FERMO = -1200                         # m nord: di qui in su il terreno resta quello di prima
+
+
+def rilievo_bosco(grid, giu=RILIEVO_GIU):
+    """Scarti (m) dalla griglia larga, ogni FINE_STEP m, che danno alle zone Quercus e vivaio il rilievo del DTM: GEO.boschi."""
+    dtm = load_dtm(fogli_puglia.zip_dtm(fogli_puglia.BOSCO))
+    if dtm is None:
+        return None
+    anchors, ora = bosco_chain()[3], griglia_diorama(grid, [])
+    E, N = np.arange(RILIEVO_BOSCO[0], RILIEVO_BOSCO[1] + 1, FINE_STEP, dtype=float), np.arange(RILIEVO_BOSCO[2], RILIEVO_BOSCO[3] + 1, FINE_STEP, dtype=float)
+    EE, NN = np.meshgrid(E, N)
+    s, fisso = np.zeros_like(EE), NN >= RILIEVO_FERMO
+    prima = np.vectorize(ora)(EE, NN)
+    for key, zona in (('Q', ZONA_Q), ('V', ZONA_V)):
+        A, d = anchors[key]
+        R, S = EE - d[0] + A[0], NN - d[1] + A[1]
+        dentro = (R >= zona[0]) & (R <= zona[1]) & (S >= zona[2]) & (S <= zona[3])
+        vero = np.mean([dtm(R + x, S + y) for x in (-5, 0, 5) for y in (-5, 0, 5)], axis=0)      # media su 15 m, contro l'aliasing
+        if key == 'V':
+            (Aq, dq), z = anchors['Q'], ZONA_Q
+            q = [z[0] + dq[0] - Aq[0], z[1] + dq[0] - Aq[0], z[2] + dq[1] - Aq[1], z[3] + dq[1] - Aq[1]]
+            dentro &= np.hypot(np.maximum(0, np.maximum(q[0] - EE, EE - q[1])), np.maximum(0, np.maximum(q[2] - NN, NN - q[3]))) > RILIEVO_STACCO
+        s[dentro] = (vero - giu[key] - prima)[dentro]
+        fisso |= dentro
+        print(f'  rilievo del bosco, zona {key}: DTM da {vero[dentro].min():.0f} a {vero[dentro].max():.0f} m s.l.m., abbassato di {giu[key]} m, '
+              f'scarti da {s[dentro].min():+.1f} a {s[dentro].max():+.1f} m')
+    for _ in range(6000):
+        P = np.pad(s, 1, mode='edge')
+        s = np.where(fisso, s, (P[:-2, 1:-1] + P[2:, 1:-1] + P[1:-1, :-2] + P[1:-1, 2:]) / 4)
+    return {'e0': RILIEVO_BOSCO[0], 'n0': RILIEVO_BOSCO[2], 'z': s}
 
 
 def river_bed(river, dem_light, smooth=60):
@@ -3476,8 +3527,143 @@ def bosco_features(elements):
     e, n, ang = BOSCO_PUNTI['scritta']
     out['scritta'] = [*map(lambda v: round(v, 1), m((e, n))), ang]
     out['aiuole'] = [round(v, 1) for v in m(BOSCO_PUNTI['aiuole'])]
+    out['luoghi'] = bosco_luoghi()
     out['quercus'] = [round(v, 1) for v in m((-780, -5657))]    # parco «Rifugio Bosco Difesa Grande» (OSM w477739267)
     return out
+
+
+# La masseria all'ingresso del bosco (branch bosco-reale, 15/12/2026): ingombri della CTR 472012 (volo 2006), tranne il capannone
+# grande a nord-est, più nuovo, preso a occhio da Earth (giugno 2024). Altezze e colori INDICATIVI (stesso scatto, dall'alto).
+# [nome, tipo, altezza, sagoma in metri reali]
+MASSERIA_O, MASSERIA_DIR = (-108, -4868), (-97, -167)          # dove la strada le passa accanto, e il suo verso (bordi «strada asf.»)
+MASSERIA = [
+    ('Masseria', 'villa', 6.4, [(-49, -4866), (-52, -4877), (-84, -4866), (-81, -4856)]),
+    ('Capannone della masseria', 'industry', 4.8, [(-34, -4902), (-36, -4908), (-62, -4899), (-60, -4893)]),
+    ('Capannone della masseria', 'shed', 4.2, [(-14, -4904), (-18, -4914), (-36, -4908), (-34, -4902), (-33, -4897)]),
+    ('Capannone della masseria', 'industry', 5.6, [(-30, -4864), (-19, -4834), (-4, -4840), (-15, -4870)]),
+    ('Masseria a corte', 'house', 6.2, [(-123, -4846), (-136, -4846), (-136.5, -4830), (-123, -4829)]),
+    ('Masseria a corte', 'house', 6, [(-189, -4881), (-195, -4875), (-201, -4880), (-205, -4876), (-194, -4865), (-184, -4876)]),
+]
+MASSERIA_SPIAZZI = [                          # [tipo del suolo, contorno]: 9 terra battuta, 10 prato, 3 uliveto (accorciato: nel vero arriva a 160 m)
+    (9, [(-107, -4873), (-76, -4839), (-31, -4860), (-30, -4853), (-19, -4830), (0, -4838), (-1, -4861), (-12, -4899), (-9, -4912), (-18, -4916), (-60, -4901)]),
+    (10, [(-112, -4866), (-78, -4829), (-92, -4812), (-137, -4808), (-138, -4850), (-194, -4848), (-210, -4872), (-209, -4893), (-165, -4892), (-141, -4884), (-124, -4864)]),
+    (9, [(-118, -4856), (-122, -4848), (-122, -4808), (-137, -4808), (-138, -4850), (-128, -4862)]),
+    (9, [(-175, -4889), (-188, -4881), (-201, -4880), (-206, -4875), (-200, -4868), (-180, -4872)]),
+    (9, [(-106, -4886), (-64, -4898), (-82, -4934), (-125, -4921)]),
+    (3, [(-120, -4878), (-150, -4897), (-195, -4900), (-200, -4925), (-160, -4950)]),
+]
+# Torrente Pentecchia: passa sotto la strada fra la provinciale e la masseria (Earth, scatti 10 e 12 del 15/12/2026). Nel paesaggio
+# compresso il punto di passaggio è quello vero ridotto come la strada; l'andamento ai lati e la larghezza della fascia sono INDICATIVI.
+PENTECCHIA = [(-119, -1392), (-60, -1418), (10, -1432), (80, -1458), (150, -1456), (225, -1480), (290, -1492), (345, -1522), (377, -1545), (430, -1528), (480, -1536), (540, -1512), (599, -1520)]
+BOSCO_SUOLI = ((-120, 600, -1884, -1390), (-665, -150, -2417, -1907))      # m del diorama: le due zone dipinte (area Quercus con la masseria, vivaio)
+BOSCO_SPECIE = {'bosco di latifoglie': 0, 'bosco macchia mediterranea': 1, 'bosco di conifere': 2, 'bosco misto': 3}     # nel verso dei tipi 12
+
+
+def masseria_posto():
+    """Metri reali della masseria → diorama: scala reale, girata quanto basta a stare lungo la strada compressa, dove la incontra."""
+    b = LineString(bosco_chain()[1])
+    o = BOSCO_ROUTE[0]
+    s = b.project(Point(o[0] + (MASSERIA_O[0] - o[0]) * BOSCO_SCALA, o[1] + (MASSERIA_O[1] - o[1]) * BOSCO_SCALA)) - 8
+    P, p0, p1 = (b.interpolate(x).coords[0] for x in (s, s - 45, s + 35))
+    g = math.atan2(p1[1] - p0[1], p1[0] - p0[0]) - math.atan2(MASSERIA_DIR[1], MASSERIA_DIR[0])
+    c, z = math.cos(g), math.sin(g)
+    return lambda q: (P[0] + (q[0] - MASSERIA_O[0]) * c - (q[1] - MASSERIA_O[1]) * z, P[1] + (q[0] - MASSERIA_O[0]) * z + (q[1] - MASSERIA_O[1]) * c)
+
+
+def masseria_edifici(edges):
+    """Gli edifici della masseria, già nel diorama: in fondo all'elenco, così gli altri tengono il loro aspetto."""
+    m, out = masseria_posto(), []
+    vie = shapely.union_all([LineString(e['poly']).buffer(5) for e in edges if LineString(e['poly']).distance(Point(*m(MASSERIA_O))) < 200])
+    for nome, tipo, h, sagoma in MASSERIA:
+        p = Polygon([m(q) for q in sagoma]).buffer(0)
+        if p.intersects(vie):
+            print(f'  ATTENZIONE: {nome} tocca la strada')
+            continue
+        out.append({'poly': p, 'kind': CITY_KIND[tipo], 'cls': tipo, 'name': nome, 'height': h, 'level': 0})
+    print(f'  masseria: {len(out)} edifici lungo la strada del bosco, attorno a ({m(MASSERIA_O)[0]:.0f}, {m(MASSERIA_O)[1]:.0f})')
+    return out
+
+
+def bosco_ctr():
+    """Boschi, colture, sterrati e incolti della CTR nelle due zone reali, in metri del diorama: {zona: [[tipo, verso, poligono]…]}."""
+    from ctr_puglia import ctr_layer
+    if bosco_ctr.fatto is not None:
+        return bosco_ctr.fatto
+    zips, anchors, out = fogli_puglia.zip_ctr(fogli_puglia.BOSCO), bosco_chain()[3], {}
+    if not zips:
+        return {}
+    for key, zona in (('Q', ZONA_Q), ('V', ZONA_V)):
+        A, d = anchors[key]
+        Z, L = box(zona[0], zona[2], zona[1], zona[3]), []
+        pezzi = lambda g: [x for x in getattr(g, 'geoms', [g]) if x.geom_type == 'Polygon']
+
+        def metti(tipo, ang, g, minimo=60):
+            for x in pezzi(g.intersection(Z)):
+                x = x.simplify(0.5)
+                if x.area >= minimo and x.geom_type == 'Polygon':
+                    L.append([tipo, ang, shapely.affinity.translate(x, d[0] - A[0], d[1] - A[1])])
+        for descr, tipo in [*CAMPI_TIPI.items(), *((k, 12) for k in BOSCO_SPECIE)]:
+            for r in ctr_layer(zips, 'pol', descr):
+                if len(r) < 4 or not LineString(r).intersects(Z):
+                    continue
+                p = Polygon(r).buffer(0)
+                c = list(p.minimum_rotated_rectangle.exterior.coords)
+                a, b = max(zip(c, c[1:]), key=lambda s: math.dist(*s))
+                ang = BOSCO_SPECIE[descr] if tipo == 12 else round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))) % 180
+                metti(0 if shapely.is_ccw(shapely.linearrings(r)) else tipo, ang, p)
+        L.sort(key=lambda c: -c[2].area)
+        # gli sterrati: la CTR ne dà i due bordi, la striscia è ciò che sta in mezzo
+        bordi = shapely.union_all([LineString(r) for x in ('strada non asf. rappresentabile', 'strada non asf. non rappres.') for r in ctr_layer(zips, 'lin', x)
+                                   if len(r) > 1 and LineString(r).intersects(Z)])
+        metti(9, 0, bordi.buffer(2.8).buffer(-2.0), 40)
+        out[key] = L
+    bosco_ctr.fatto = out
+    return out
+
+
+bosco_ctr.fatto = None
+# L'area Quercus nel vero (metri reali; CTR 472012 e scatti 1–9 del 15/12/2026)
+QUERCUS_PRATO = [(-763, -5685), (-760, -5680), (-759, -5676), (-760, -5672), (-764, -5666), (-752, -5663), (-752, -5658), (-773, -5637), (-771, -5636), (-760, -5624),
+                 (-746, -5612), (-741, -5607), (-730, -5602), (-726, -5604), (-723, -5612), (-722, -5620), (-723, -5641), (-718, -5652), (-720, -5656), (-750, -5684), (-756, -5687)]
+QUERCUS_GHIAIA = [(-748, -5663), (-749, -5657), (-769, -5637), (-757, -5625), (-744, -5614), (-734, -5607), (-729, -5608), (-727, -5614), (-727, -5642), (-723, -5652), (-736, -5664)]
+QUERCUS_PISTA = [(-764, -5665), (-774, -5657), (-777, -5653), (-778, -5649), (-777, -5644), (-773, -5639), (-762, -5650), (-756, -5656), (-753, -5659), (-753, -5662), (-756, -5664)]
+QUERCUS_CORTE = [(-769, -5671), (-770, -5682), (-777, -5690), (-797, -5708), (-824, -5679), (-809, -5665), (-797, -5655), (-784, -5652), (-776, -5661)]
+QUERCUS_MURI = [[(-803, -5649), (-797, -5655), (-808, -5664), (-825, -5678), (-818, -5686), (-798, -5709)], [(-855, -5703), (-828, -5679), (-800, -5711)]]
+QUERCUS_SIEPI = [[(-771.5, -5638), (-759, -5626), (-746, -5614.5), (-735, -5607)], [(-751, -5664.5), (-758, -5668), (-758, -5679), (-761.5, -5685)],
+                 [(-800, -5711), (-826, -5735), (-828, -5735), (-855, -5703)]]
+QUERCUS_ALBERI = [(-799, -5697), (-780, -5682), (-765, -5634), (-754, -5624), (-746, -5615), (-735, -5609), (-763, -5603), (-748, -5596), (-741, -5595)]     # «albero isolato»
+
+
+def bosco_suoli(edges):
+    """GEO.campi del bosco: le due zone coi suoli veri (CTR), l'area Quercus, la masseria e la fascia verde del torrente."""
+    ctr = bosco_ctr()
+    if not ctr:
+        return []
+    anchors, m = bosco_chain()[3], masseria_posto()
+    q = lambda P: Polygon([bosco_map(x, anchors, (-785, -5650)) for x in P]).buffer(0)
+    Q = ctr['Q'] + [[10, 0, q(QUERCUS_PRATO)], [8, 0, q(QUERCUS_GHIAIA).union(q(QUERCUS_PISTA)).buffer(6).buffer(-5)], [8, 0, q(QUERCUS_CORTE)], [11, 0, q(QUERCUS_PISTA)]]
+    Q = [[13, 0, LineString(PENTECCHIA).buffer(8)]] + Q + [[t, round(math.degrees(math.atan2(*reversed([b - a for a, b in zip(m((0, 0)), m((0.94, -0.34)))])))) % 180 if t == 3 else 0,
+                                                          Polygon([m(x) for x in P]).buffer(0)] for t, P in MASSERIA_SPIAZZI]
+    # prato dell'area pic-nic e della scritta (committente; la CTR del 2006 ci vede ancora bosco), senza toccare strade e campi
+    prato = [Point(*bosco_map(BOSCO_PUNTI[k][:2], anchors)).buffer(r) for k, r in (('picnic', 34), ('scritta', 20))]
+    prato = shapely.union_all(prato).intersection(shapely.union_all([p for k, _, p in ctr['V'] if k == 12])).buffer(-0.5)
+    V = ctr['V'] + [[10, 0, p.simplify(0.8)] for p in getattr(prato, 'geoms', [prato]) if p.area > 100]
+    for L in (Q, V):
+        print(f'  suoli del bosco: {len(L)} poligoni, {sum(len(c[2].exterior.coords) for c in L)} vertici')
+    return [(BOSCO_SUOLI[0], Q), (BOSCO_SUOLI[1], V)]
+
+
+def bosco_luoghi():
+    """Linee e punti dell'area Quercus e della masseria per src/luoghi-bosco.js, in metri del diorama."""
+    anchors, m = bosco_chain()[3], masseria_posto()
+    q = lambda x: bosco_map(x, anchors, (-785, -5650))
+    F = lambda f, P: flat([f(x) for x in P])
+    u = [b - a for a, b in zip(m((0, 0)), m((1, 0)))]
+    return {'muri': [F(q, P) for P in QUERCUS_MURI], 'siepi': [F(q, P) for P in QUERCUS_SIEPI], 'alberi': F(q, QUERCUS_ALBERI), 'pista': F(q, QUERCUS_PISTA),
+            'masseria': {'o': [round(v, 1) for v in m(MASSERIA_O)], 'ang': round(math.degrees(math.atan2(u[1], u[0])), 1),
+                         'cipressi': [F(m, P) for P in ([(-192, -4846), (-139, -4853)], [(-210, -4872), (-194, -4848)], [(-139, -4806), (-100, -4810)], [(-143, -4880), (-163, -4890), (-200, -4892)])],
+                         'muri': [F(m, P) for P in ([(-78, -4838), (-72, -4838), (-34, -4857)], [(0, -4840), (-1, -4861), (-12, -4897)], [(-123, -4828), (-123, -4809), (-137, -4809), (-137, -4829)])]},
+            'torrente': flat(PENTECCHIA)}
 
 
 def bosco_cover(grid, E, N, elements):
@@ -3512,6 +3698,10 @@ def bosco_cover(grid, E, N, elements):
     near_path = shapely.union_all([p.buffer(42) for p in paths_d]) if paths_d else None
     burned = [box(x0, y0, x1, y1) for x0, x1, y0, y1 in BOSCO_BRUCIATO]
     counts = collections.Counter()
+    # nelle due zone reali il margine del bosco è quello della CTR (boschi e colture veri), non il poligono largo di OSM
+    veri = {k: [shapely.union_all([p for t, _, p in L if t in tipi]) for tipi in ((12,), (1, 2, 4, 9), (3,))] for k, L in bosco_ctr().items()}
+    for g in (x for v in veri.values() for x in v):
+        shapely.prepare(g)
     for j, n in enumerate(N):
         for i, e in enumerate(E):
             if not any(inside((e, n), z) for z in BOSCHI):
@@ -3522,7 +3712,10 @@ def bosco_cover(grid, E, N, elements):
             if code == COVER['querce'] and any(bx.contains(pt) for bx in burned):
                 code = COVER['bruciato']
             d = Point(e, n)
-            if code != COVER['campo'] and near_path is not None and near_path.contains(d):
+            vero = next((v for k, v in veri.items() if inside(r, ZONA_Q if k == 'Q' else ZONA_V)), None)
+            if vero is not None and code != COVER['bruciato']:
+                code = COVER['querce'] if vero[0].contains(d) else COVER['uliveto'] if vero[2].contains(d) else COVER['campo'] if vero[1].contains(d) else code
+            if code not in (COVER['campo'], COVER['uliveto']) and near_path is not None and near_path.contains(d):
                 code = COVER['fitto']
             if clear_q.contains(d) or park.contains(d) or clear_v.contains(d):
                 code = COVER['cava'] if park.contains(d) else COVER['sport']      # radure (prato) e parcheggio sterrato
@@ -5198,7 +5391,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
     quote = {
         '_nota': 'Generato da tools/genera_dati.py: non modificare a mano. Quote del terreno fuori dal centro storico, rispetto a meta.quota0 di geo.json: '
                  'righe da sud a nord, differenze lungo la riga in unità di q metri (CODEC). `dem` è la griglia larga di tutta l\'area, `fini` quelle delle zolle coperte dal DTM '
-                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon, a nord-ovest, a sud e a nord del Ponte Acquedotto, e `ripe` quelli delle linee quotate della CTR, in più, nella gola a sud e dal ponte alla pineta. Dati.carica le mette in GEO.dem, GEO.fini, GEO.fascia e GEO.ripe.',
+                 '(dove c\'è, vale la fine); `fascia` sono gli scarti del DTM grezzo a 7,5 m nel canyon, a nord-ovest, a sud e a nord del Ponte Acquedotto, e `ripe` quelli delle linee quotate della CTR, in più, nella gola a sud e dal ponte alla pineta; `boschi` gli scarti che danno alle zone Quercus e vivaio il rilievo del DTM. Dati.carica le mette in GEO.dem, GEO.fini, GEO.fascia e GEO.ripe.',
         'dem': griglia(extra['ground'], DEM_STEP),
         'fini': [{'zolla': f['zolla'], 'e0': f['e0'], 'n0': f['n0'], **griglia(f['z'], FINE_STEP)} for f in extra['fini']],
     }
@@ -5209,6 +5402,8 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
                     'dati': varint([int(v) for row in q for v in (row[0], *np.diff(row))])}
         quote['fascia'] = [scarti(F) for F in extra['fascia']]
         quote['ripe'] = [scarti(R, RIPE_PASSO) for R in extra['ripe']]
+        if extra.get('boschi'):
+            quote['boschi'] = [scarti(extra['boschi'], FINE_STEP)]
     righe = lambda v: '[\n' + ',\n'.join(f'    {dump(x)}' for x in v) + '\n  ]' if v else '[]'
     opere_txt = '{\n' + ',\n'.join(f'  {dump(k)}: {righe(v) if isinstance(v, list) else dump(v)}' for k, v in extra['opere'].items()) + '\n}\n'
     return '{\n' + ',\n'.join(keys) + '\n}\n', opere_txt, '{\n' + ',\n'.join(f'  {dump(k)}: {dump(v)}' for k, v in quote.items()) + '\n}\n'
@@ -5340,6 +5535,7 @@ def main():
     parco = parco_ctr(edges + deco, deco) if dtm_at else None
     tufara = tufara_ctr(city, dtm_at, Polygon(list(zip(cimitero['recinto'][::2], cimitero['recinto'][1::2])))) if dtm_at else None
     city += isolati_ctr(city)                   # in fondo a tutti: il posto degli altri non cambia
+    city += masseria_edifici(edges)
     # Branch quote-dtm: le quote di binari, ponti e rilevati, che il DTM non può dare (tools/opere.py)
     fini = quote_fini(dtm_at, ground)
     # Canyon a nord-ovest: asse e acqua del torrente dalla CTR, forme dal DTM grezzo (dopo i cigli e Botromagno, che restano quelli di prima)
@@ -5354,7 +5550,7 @@ def main():
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
                             lambda e: in_z0(e) or e['name'] == BRIDGE_ROUTE_NAME),
-        'ground': ground, 'fini': fini, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
+        'ground': ground, 'fini': fini, 'boschi': rilievo_bosco(ground) if dtm_at else None, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
         'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'ripe': ripe, 'rims': cigli_veri(rims),
         'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
@@ -5363,7 +5559,7 @@ def main():
         'villette': villette_dati(city),
         'capotenda': {'vigna': flat(vigna.exterior.coords[:-1])},
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
-        'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
+        'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli), *bosco_suoli(edges)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
         'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'pinete': pinete_ctr(edges + deco), 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],

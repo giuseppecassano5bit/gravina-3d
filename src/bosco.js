@@ -5,6 +5,7 @@ import { COVER, DATA } from './dati.js';
 import { Relief, Terrain } from './terreno.js';
 import { vertexColorMaterial } from './mondo.js';
 import { Buildings } from './edifici.js';
+import { Campi } from './campi.js';
 import { Istanze } from './istanze.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -109,7 +110,7 @@ const Forest = {
       const h1 = hash2(Math.round(e * 7), Math.round(n * 7)), h2 = hash2(Math.round(n * 5), Math.round(e * 3));
       const pe = e + (h1 - 0.5) * step, pn = n + (h2 - 0.5) * step;
       if (pe < t.e0 || pe >= t.e1 || pn < t.n0 || pn >= t.n1) continue;      // di un altro riquadro
-      if (Relief.coverAt(pe, pn) !== COVER.FITTO || Buildings.occupied(pe, pn)) continue;
+      if (Relief.coverAt(pe, pn) !== COVER.FITTO || Buildings.occupied(pe, pn) || Campi.radura(pe, pn)) continue;
       const gap = Terrain.conformer.clearance(pe, pn), y = Terrain.heightAt(pe, pn), r = hash2(Math.round(pe * 13), Math.round(pn * 11)), rot = h1 * TAU;
       const fire = burned(pe, pn);
       if (gap > 2.2 && r < (fire ? 0.1 : 0.2)) put('oak', pe, y, pn, 0.55 + h2 * 0.75, rot, h1);               // tre età: giovane, adulta, vecchia
