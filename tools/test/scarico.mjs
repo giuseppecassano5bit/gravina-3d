@@ -226,7 +226,7 @@ async function misura(profile) {
       await cdp.send('HeapProfiler.collectGarbage');
       await page.waitForTimeout(300);
       const r = await page.evaluate(conta);
-      r.jsMb = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1048576));
+      r.jsMb = await page.evaluate(() => +(performance.memory.usedJSHeapSize / 1048576).toFixed(1));
       righe.push({ giro, tappa: nome, ...r });
     }
   }

@@ -41,6 +41,9 @@ export const VIEWS = {
   // del vivaio da nord-est. In coda come le due qui sopra.
   'bosco-alto': { osprey: [150, -1250, 120], yaw: 0, dopo: true },
   'vivaio-alto': { mezzo: 'car', camera: [-100, -1900, 90], look: [-350, -2150, 0], above: true, dopo: true },
+  // Area Quercus e masseria da vicino (bosco-reale, passo 5)
+  quercus: { mezzo: 'car', camera: [165, -1660, 45], look: [115, -1775, 0], above: true, dopo: true },
+  masseria: { mezzo: 'car', camera: [300, -1520, 55], look: [370, -1595, 0], above: true, dopo: true },
 };
 
 /** Porta il diorama nella vista `v` (una voce di VIEWS, null per la partenza): mezzo, camera, pausa. */
