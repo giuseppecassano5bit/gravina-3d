@@ -72,6 +72,7 @@ async function identita() {
       istanze: g.Istanze.insiemi.map((I) => `${I.nome}:${I.gruppi.length}:${I.parti.map((p) => p.s.n).join('+')}`).join(' '),
       // bosco-reale: le istanze del bosco fitto se ne vanno col riquadro: rifatte, devono essere le stesse una per una
       bosco: T.list.filter((t) => t.bosco).map((t) => `${t.i},${t.j}:${t.bosco.alberi.length}:${t.bosco.gruppi.reduce((h, x) => x.s.reduce((k, q) => fnv(new Uint8Array(q.A.buffer), fnv(new Uint8Array(q.M.buffer), k)), h), 0x811c9dc5)}`).join(' '),
+      querceto: T.list.filter((t) => t.querceto).map((t) => `${t.i},${t.j}:${t.querceto.reduce((n, x) => n + x.n, 0)}:${t.querceto.reduce((h, x) => fnv(x.T, fnv(new Uint8Array(x.P.buffer), h)), 0x811c9dc5)}`).join(' '),
       celle: g.Celle.lista.length, strati: JSON.stringify(T.stats),
     });
     const liberi = T.list.filter((t) => !t.fisso);
@@ -81,7 +82,7 @@ async function identita() {
     const rimasti = T.list.filter((t) => t.mesh).length;
     // zero residui: a riquadri scaricati restano solo le istanze del bosco dei riquadri fissi
     const B = g.Forest.insieme, vivi = T.list.filter((t) => t.bosco), residui = { riquadri: vivi.filter((t) => !t.mesh).length,
-      gruppi: B.gruppi.length - vivi.reduce((n, t) => n + t.bosco.gruppi.length, 0), alberi: [...g.Forest.grid.values()].flat().length - vivi.reduce((n, t) => n + t.bosco.alberi.length, 0),
+      gruppi: B.gruppi.length - vivi.reduce((n, t) => n + t.bosco.gruppi.length, 0), querceto: (g.Querceto?.gruppi.length ?? 0) - T.list.reduce((n, t) => n + (t.querceto?.length ?? 0), 0), alberi: [...g.Forest.grid.values()].flat().length - vivi.reduce((n, t) => n + t.bosco.alberi.length, 0),
       buffer: B.gruppi.length ? 0 : B.parti.filter((p) => p.mesh).length, gruppiFissi: B.gruppi.length };
     g.buildAll();
     const b = liberi.map(impronta), s1 = stato();
@@ -90,7 +91,7 @@ async function identita() {
   });
   const ok = report(logs);
   await browser.close();
-  return r && { ...r, ok: ok && !r.diversi.length && !r.residui.riquadri && !r.residui.gruppi && !r.residui.alberi && !r.residui.buffer && JSON.stringify(r.stato0) === JSON.stringify(r.stato1) };
+  return r && { ...r, ok: ok && !r.diversi.length && !r.residui.riquadri && !r.residui.querceto && !r.residui.gruppi && !r.residui.alberi && !r.residui.buffer && JSON.stringify(r.stato0) === JSON.stringify(r.stato1) };
 }
 
 /** Le viste rialzate: lì il raggio in pianta non basta, contano anche gli angoli dell'inquadratura. */

@@ -31,6 +31,7 @@ import { Celle } from './celle.js';
 import { Istanze, forma } from './istanze.js';
 import { Forest } from './bosco.js';
 import { LuoghiBosco } from './luoghi-bosco.js';
+import { Querceto } from './querceto.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6e. LA CITTÀ A RIQUADRI
@@ -1316,6 +1317,7 @@ const Tiles = {
     if (prima) this._trees(t, tb, null);                  // solo istanze: restano anche a riquadro scaricato
     if (pre.alberi) tb.append(pre.alberi);
     Forest.riempi(t);                                  // bosco fitto: istanze che nascono e se ne vanno col riquadro (bosco-reale)
+    Querceto.riempi(t);                                // il resto del bosco di Difesa Grande, istanze compatte scaricabili
     this._uliviCampi(t, tb);
     Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
@@ -1409,6 +1411,7 @@ const Tiles = {
     this.group.remove(t.mesh);
     t.mesh.geometry.dispose();
     Forest.svuota(t);
+    Querceto.svuota(t);
     t.mesh = t.lod = t.ranges = t.far = null;
     t.built = false;
     t.walls = null;                                      // l'elenco dei muretti (lo legge difetti.mjs) si rifà con la mesh
@@ -2316,7 +2319,7 @@ const Tiles = {
         const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
         if (code === COVER.ULIVETO && [3, Campi.TIPO.FRUTTETO].includes(Campi.at(e, n).tipo)) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
-        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n) || Campi.radura(e, n) || Pinete.inBosco(e, n) || Stazione.suolo(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
+        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n) || Campi.radura(e, n) || (code === COVER.QUERCE && Querceto.suo(e, n)) || Pinete.inBosco(e, n) || Stazione.suolo(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.sj, gj * 5 + t.si) < 0.5;
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;
