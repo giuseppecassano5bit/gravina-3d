@@ -94,9 +94,10 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   - **muretti a secco** a nord-ovest: 160 tratti nella CTR; sono istanze, quindi peso fisso;
   - **altezze CTR della città a sud** di 870 m: 963 edifici su 1 327 hanno l'altezza, 450 cambierebbero di oltre 3 m;
   - filari dei vigneti a nord-ovest (oggi solo la terra); ponte della SP243, che si può fare come quello della provinciale (`PONTI_VIE`).
-- **Primo requisito di `bosco-reale`: rendere scaricabile il bosco fitto.** Oggi `Forest` si costruisce all'avvio e resta sempre in
-  memoria e nella scena (192 000 triangoli sul PC, 104 000 sul telefono). Prima di aggiungere un solo albero: caricarlo e scaricarlo a
-  riquadri come la città, con la ricostruzione identica, misurato con `scarico.mjs` e `memoria.mjs`.
+- ~~Primo requisito di `bosco-reale`: rendere scaricabile il bosco fitto~~: fatto (branch `bosco-reale`, passi 0-3). `Forest` nasce e se ne va
+  col riquadro, i 4 riquadri del bosco con i dettagli da vicino si scaricano (169 scaricabili, 41 fissi), il V-22 è passato da 18 mesh a 4.
+- **Micro-branch dopo `bosco-reale`: cave a sud.** Nei riquadri (−120, −1380) e (120, −1380), solo campi e senza la strada compressa, manca
+  il pezzo di parete descritto sotto «Parete sud delle cave tagliata». Va fatto a parte, non dentro `bosco-reale`.
 
 **Zolle e streaming (13/12/2026, branch `zolle-streaming`, PR 64 unita)**: dettagli in `docs/DESIGN.md` 1b.
 - Dati per zolla in `dati/zolle/`; i riquadri lontani si scaricano dalla memoria della scheda e si rifanno identici.

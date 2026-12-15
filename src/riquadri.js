@@ -1280,7 +1280,9 @@ const Tiles = {
     // Così anche i riquadri a maglia fine del Parco di Bruno (a sud) e fra il ponte e lo stadio (a nord): pochi triangoli preparati, niente case del centro.
     // (120, 540) resta fisso: la copia dei suoi strati pesa sulla memoria JS più di quanto lo scarico liberi.
     const preparati = strati.reduce((s, q) => s + q.n, 0), nord = t.n0 >= 300 && t.n1 <= 790 && t.e1 <= 120 && t.e1 > -345;
-    const tieni = strati.length > 0 && !t.seguaci?.length && (nord ? preparati < 8000 : Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && preparati < 6000)));
+    // bosco-reale: anche i 4 riquadri del bosco con i dettagli da vicino (recinti, area Quercus, vivaio), circa 1 MB in tutto.
+    const bosco = DATA.tipoZolla((t.e0 + t.e1) / 2, (t.n0 + t.n1) / 2) === 'bosco';
+    const tieni = strati.length > 0 && !t.seguaci?.length && (bosco || (nord ? preparati < 8000 : Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && preparati < 6000))));
     if (tieni && prima) { t.preTenuti = pre; for (const s of strati) s.stringi(); }
     t.fisso = !tieni && (t.fine || !!t.seguaci?.length || strati.length > 0);
     this._corrente = t;                                    // per _meshY

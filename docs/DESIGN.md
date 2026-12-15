@@ -73,8 +73,9 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
 - **Nota per 2b (perimetro-nord) e 3 (bosco-reale)**: edifici generici e terreno nuovi finiscono nei riquadri liberi e pesano
   solo quando sono vicini o inquadrati. Ma **non tutto**: le case disegnate come villette (tipo 13) mettono balconi,
   terrazze e giardini nelle celle e nelle istanze, che restano; alberi e muretti restano come istanze; ogni facciata o luogo
-  curato rende fisso il suo riquadro; un bosco fatto come `Forest` si costruisce all'avvio e resta tutto. Quindi sul telefono:
-  le zone nuove di sole case generiche costano poco; villette e bosco fitto aggiungono peso fisso, da misurare
+  curato rende fisso il suo riquadro; il bosco fitto (`Forest`) invece da `bosco-reale` si
+  scarica col riquadro. Quindi sul telefono:
+  le zone nuove di sole case generiche costano poco; le villette aggiungono peso fisso, da misurare
   (`scarico.mjs`, `memoria.mjs`) e, se serve, da rendere a loro volta scaricabile prima di estenderli.
 - **In locale** serve un server (`npm run serve` in `tools/test`); da `file://` la pagina lo dice.
 - **Peso**: 59 file, 1 802 KB (647 KB compressi file per file come li serve Pages) contro 1 756 KB (603 KB compressi) del
