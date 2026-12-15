@@ -10,6 +10,7 @@ import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
 import { Stazione } from './stazione.js';
 import { PontiFerro } from './ponti-ferro.js';
+import { Pinete } from './pinete.js';
 import { Parco } from './parco.js';
 import { Muri } from './muri.js';
 import { CanyonNord } from './canyon-nord.js';
@@ -1302,6 +1303,7 @@ const Tiles = {
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
+    Pinete.build(t, tb, this);                         // Pineta Vecchia, Grottesolagne e boschi della lama
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1324,6 +1326,7 @@ const Tiles = {
     this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
     CanyonNord.build(t, tb, this, SURF.PARETE, true);
+    Pinete.build(t, tb, this, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);
@@ -1339,6 +1342,7 @@ const Tiles = {
     const molto = this._molto(t, pre);
     if (molto) {
       for (const b of t.buildings) this._building(tb, b, 'molto');
+      Pinete.build(t, tb, this, 'molto');
       this._rails(t, tb);
     }
     const s10 = tb.n;
@@ -2061,7 +2065,7 @@ const Tiles = {
     // (Street View) restano palazzi, con l'etichetta
     const sc = kind === 8 ? SCUOLE[b.name] : null;
     const church = kind === 1, pav = kind === 10, shed = kind === 6 || pav, canopy = kind === 3, school = kind === 8 && !sc?.palazzo, villa = kind === 9;
-    const tinta = Stazione.TINTE[b.name];
+    const tinta = Stazione.tinta(b);
     const wall = tinta ? new THREE.Color(tinta[0]) : b.facade?.muro ? (b.facade._muro ??= new THREE.Color(b.facade.muro)) : sc?.muro ? (sc._muro ??= new THREE.Color(sc.muro))
       : pav ? (pal.pav ??= new THREE.Color('#d9cbaa')) : church || villa ? pal.stone : shed ? pal.shed : canopy ? pal.canopy : school ? pal.school[Math.floor(seed * 2)]
       : b.name === 'Case rosa' ? pal.rosa : pal.walls[Math.floor(seed * 6) % 6];
@@ -2287,7 +2291,7 @@ const Tiles = {
         const e = t.e0 + (gi + h1) * step, n = t.n0 + (gj + h2) * step;
         const code = Relief.coverAt(e, n), p = (density[code] ?? 0) * dens;
         if (code === COVER.ULIVETO && [3, Campi.TIPO.FRUTTETO].includes(Campi.at(e, n).tipo)) continue;       // uliveti della CTR: filari nella mesh del riquadro (_uliviCampi)
-        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
+        if (hash2(gi * 13 + t.si, gj * 11 + t.sj) > p || Terrain.procWeight(e, n) > 0.2 || Meninni.inside(e, n) || Villette.inside(e, n) || Scacchi.inside(e, n) || Details.insidePitch?.(e, n) || Pinete.inBosco(e, n) || Stazione.suolo(e, n)) continue;   // blocco N4: lì i pini del Casino; N4b: i cedri delle piazzette
         keepFar = hash2(gi * 7 + t.sj, gj * 5 + t.si) < 0.5;
         if (!near) continue;                                                   // fase 4, blocco 7: istanze fatte col passaggio `near`
         const rot = h1 * TAU, s = 0.8 + h2 * 0.6;

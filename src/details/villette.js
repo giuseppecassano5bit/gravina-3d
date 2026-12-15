@@ -60,7 +60,7 @@ const Villette = {
   shouldPrepare(b) {
     if (b.kind === 13) return true;
     if (b.kind === 1 || b.kind === 7 || b.kind === 11 || b.kind === 12 || b.kind === 14 || b.kind === 15 || b.facade) return false;
-    if (b.name === 'Scuola media Santomasi' || b.kind === 10 || Stazione.TINTE[b.name]) return false;      // i padiglioni della Fiera non sono case
+    if (b.name === 'Scuola media Santomasi' || b.kind === 10 || Stazione.tinta(b)) return false;      // i padiglioni della Fiera non sono case
     const z = this.zone(b);
     return this.activeZones.has(z);
   },

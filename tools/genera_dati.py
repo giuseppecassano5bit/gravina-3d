@@ -2763,6 +2763,23 @@ def canyon_nord_ctr(dtm_at, edges):
     return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni, 'muri': muri_ponte(edges), **dict(zip(('muri_ovest', 'sentieri_ovest'), muri_ovest(edges))), 'sentiero': flat(PONTE_SENTIERO), 'parco': parco_robinson(edges)}
 
 
+# Pineta Vecchia, Parco Grottesolagne e i boschi della lama (stadio-ponti-grottesolagne, 15/12/2026): contorni «bosco di conifere» della CTR
+# e la «rete metallica» attorno al campo in terra. A sud di n 790 ci pensa canyon_nord_ctr.
+PINETE = (-420, 1160, 790, 1520)
+VILLA_MARGHERITA = (670, 920, 870, 1130)     # est, nord, est, nord: i boschi della villa
+RETE_CAMPO = [(544.2, 1166.8), (572.7, 1284.3), (648.4, 1266.4), (619.8, 1148.8)]
+
+
+def pinete_ctr():
+    """GEO.pinete: {boschi: [[contorno, buchi…]], rete}."""
+    from ctr_puglia import ctr_layer
+    zona, villa = box(PINETE[0], PINETE[2], PINETE[1], PINETE[3]), box(*VILLA_MARGHERITA)
+    u = shapely.union_all([Polygon(r).buffer(0.4) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', 'bosco di conifere') if len(r) > 3]).intersection(zona).buffer(-0.4)
+    boschi = [g for g in getattr(u, 'geoms', [u]) if g.area > 150 and not villa.contains(g.centroid)]
+    print(f'  pinete a nord dello stadio: {len(boschi)} boschi, {sum(g.area for g in boschi) / 1e4:.1f} ha')
+    return {'boschi': [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in boschi], 'rete': flat(RETE_CAMPO)}
+
+
 # Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza
 # (le viste di Earth del committente mostrano il muro continuo). L'ingresso ad arco è la «tettoia» con la croce accanto al ponte, gronda
 # 306,3 m. Il contorno del bosco viene a occhio dalle stesse viste (INDICATIVO): la CTR è del 2006 e lì dà ancora uliveti.
@@ -5160,6 +5177,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         **({'tufara': extra['tufara']} if extra.get('tufara') else {}),
         **({'canyon_nord': extra['canyon_nord']} if extra.get('canyon_nord') else {}),
         **({'parco': extra['parco']} if extra.get('parco') else {}),
+        **({'pinete': extra['pinete']} if extra.get('pinete') else {}),
         'scacchi': extra['scacchi'],
         'sportland': extra['sportland'],
     }
@@ -5341,7 +5359,7 @@ def main():
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
-        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'scacchi': scacchi, 'sportland': sport_n5b,
+        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'pinete': pinete_ctr(), 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }

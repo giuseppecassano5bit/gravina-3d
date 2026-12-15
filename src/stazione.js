@@ -13,9 +13,20 @@ const Stazione = {
     { c: '#8d8c8a', p: [[148.5, 1058.9], [130.1, 1021], [183.6, 998.4], [219.1, 984.1], [225.1, 1021.8]] },       // parcheggio a nord del fabbricato a corte
     { c: '#8d8c8a', p: [[144.3, 965.2], [142.4, 940.7], [119.2, 943], [106.9, 954.3], [115.6, 969.5]] },          // parcheggio a sud
     { c: '#ddd0b3', p: [[128, 1062], [101.8, 1059], [90.6, 1017.8], [85.8, 994.7], [91.1, 975.9], [103.3, 965], [130, 1020.5]] },   // cantiere del palazzo bianco
+    // Parco Grottesolagne: campo in terra (angoli della CTR, 1,5 m oltre le righe), vialetti e prato attorno (Earth, vista dall'alto)
+    { c: '#d8cfb6', p: [[547.2, 1168.5], [611.8, 1152.8], [637.2, 1258.9], [572, 1274.5]] },
+    { c: '#d3c8ac', p: [[552.4, 1219], [555.2, 1224.4], [566.9, 1274.2], [569.6, 1279.2], [576.6, 1281.2], [638, 1265], [641, 1260.4], [628.9, 1212], [631.5, 1209.5], [634, 1212.5], [643.8, 1261.2], [640, 1267.6], [576.4, 1284.2], [567.6, 1281.4], [564.4, 1273.6], [552.9, 1225.4], [549.6, 1220.6]] },
+    { c: '#d3c8ac', p: [[612.4, 1188.6], [638.6, 1186.6], [639.2, 1189.2], [613, 1191.2]] },
+    { c: '#6f8a4a', p: [[589.5, 1283], [594.7, 1287.5], [617.1, 1295.8], [632.4, 1291.3], [630.5, 1271.5]] },
   ],
   /** Edifici riconoscibili dalle foto: [muri, tetto]. */
   TINTE: { 'Palazzo bianco': ['#f1efe9', '#dcdad5'], 'Fabbricato a corte': ['#eee3cb', '#9d9a97'], 'Capannone della Fiera': ['#ece7da', '#a7a499'] },
+
+  /** [muri, tetto] dell'edificio, o undefined. Il capannone a sud del campo di Grottesolagne non ha nome: si riconosce dal posto. */
+  tinta(b) {
+    if (b.kind === 6 && Math.hypot(b.c[0] - 677.5, b.c[1] - 1173.6) < 4) return ['#d9d4c8', '#565b70'];
+    return this.TINTE[b.name];
+  },
 
   init() {
     for (const s of this.SPIAZZI) {
