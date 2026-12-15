@@ -5226,7 +5226,7 @@ CLASS_CODE = {'secondary': 0, 'tertiary': 1, 'residential': 2, 'unclassified': 2
 
 COPERNICUS = ('produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 '
               'provided under COPERNICUS by the European Union and ESA; all rights reserved')
-DTM_PUGLIA = f'DTM © Regione Puglia, SIT Puglia ({fogli_puglia.elenco()}, 2008), licenza IODL 2.0'
+DTM_PUGLIA = f'DTM © Regione Puglia, SIT Puglia ({fogli_puglia.elenco()}; per il bosco {', '.join(fogli_puglia.BOSCO)}; 2008), licenza IODL 2.0'
 ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 
 
