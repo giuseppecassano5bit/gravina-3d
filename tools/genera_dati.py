@@ -2827,6 +2827,7 @@ def suolo_ctr(grid, E, N):
     print('  suolo dalla CTR, a nord-ovest e a sud: ' + ', '.join(conti))
 
 
+FASCIA_STADIO = (-420, 1160, 740, 1520)      # stadio-ponti-grottesolagne: Stadio, Fiera, stazione, Pineta Vecchia, Grottesolagne, Villa Margherita
 CTR_NORD = 870          # m: da qui in su, in città, e in tutta la zolla nord-ovest le altezze sono quelle della CTR
 
 
@@ -2836,6 +2837,8 @@ def altezze_ctr(city):
     sagoma meno il piede più alto (dentro o entro 1,5 m), come in tools/ctr_puglia.py. Solo a nord (CTR_NORD). Si chiama prima
     delle tabelle curate (villette, piani verificati, scuole, stadio), che quindi vincono. Dove la CTR non ha punti (case più recenti,
     tettoie attaccate a un palazzo) resta la stima.
+    Nella FASCIA_STADIO la CTR vale anche sotto CTR_NORD, e l'edificio si segna (`ctr`): lì `livelli` non le passa sopra con le righe
+    in serie del blocco 4.8c. I punti di gronda più bassi del piede sono errori della carta e non si contano.
     """
     from shapely.strtree import STRtree
     from ctr_puglia import ctr_points
@@ -2845,17 +2848,21 @@ def altezze_ctr(city):
     scarti = []
     for b in city:
         c = b['poly'].centroid
-        if not (inside((c.x, c.y), NORD_OVEST) or (inside((c.x, c.y), AREA) and c.y > CTR_NORD)) or b['cls'] == 'castle':
+        fascia = inside((c.x, c.y), FASCIA_STADIO)
+        if not (fascia or inside((c.x, c.y), NORD_OVEST) or (inside((c.x, c.y), AREA) and c.y > CTR_NORD)) or b['cls'] == 'castle':
             continue
         tutti += 1
         a = [gronda[i][2] for i in G.query(b['poly'], predicate='contains')]
         z = [piede[i][2] for i in P.query(b['poly'].buffer(1.5), predicate='contains')]
+        if fascia and z:
+            a = [q for q in a if q > min(z) + 1.5]
         h = float(np.median(a)) - max(z) if a and z else 0
         if not 2 <= h <= (7 if b['kind'] == CITY_KIND['shed'] else 30):      # una tettoia più alta di 7 m prende la gronda del palazzo accanto
             continue
         cambi += 1
         scarti.append(abs(h - b['height']))
         b['height'] = round(h, 1)
+        b['ctr'] = fascia
     print(f'  altezze dalla CTR a nord: {cambi} edifici su {tutti}; contro le stime di prima, scarto mediano {np.median(scarti):.1f} m, '
           f'oltre 3 m in {sum(s > 3 for s in scarti)}')
 
@@ -4426,6 +4433,9 @@ LIVELLI = [
 ]
 
 
+SERIE = 'blocco 4.8c'    # righe scritte in serie, non case viste una per una su Street View: dove c'è la CTR vince lei (FASCIA_STADIO)
+
+
 def livelli(old, city):
     """Altezza delle case dai piani verificati (LIVELLI): 3,3 m per piano più 0,6 m di parapetto; per le villette della
     città (blocco N4b) 3 m per piano più il parapetto della terrazza."""
@@ -4441,6 +4451,10 @@ def livelli(old, city):
             b = every[hit[0]]
             if osm and b.get('osm') != osm:
                 sys.exit(f'LIVELLI: in ({e}, {n}) c\'è w{b.get("osm")} invece di w{osm} [{fonte}]')
+            casotto = inside((e, n), FASCIA_STADIO) and b['poly'].area < 60      # tre piani su 50 m²: riga in serie, vale la stima
+            if SERIE in fonte and (b.get('ctr') or casotto):
+                done['ctr'] += 1
+                continue
             if id(b) in in_city:
                 if b['kind'] not in (CITY_KIND['house'], CITY_KIND['apartments'], CITY_KIND['villetta'], CITY_KIND['public'], CITY_KIND['school']) or piani <= 0:
                     sys.exit(f'LIVELLI: in ({e}, {n}) l\'edificio della città non è una casa o scuola (tipo {b["kind"]}) o i piani sono «almeno» [{fonte}]')
@@ -4454,7 +4468,7 @@ def livelli(old, city):
             # e il diorama prende il più alto tra il minimo e la regola (Buildings.height)
             b['height'] = round(abs(piani) * FLOOR_H + 0.6, 1) + (100 if piani < 0 else 0)
             done['centro'] += 1
-    print(f'  piani verificati: {done["centro"]} case di {len(old)} edifici del centro storico, {done["città"]} edifici della città')
+    print(f'  piani verificati: {done["centro"]} case di {len(old)} edifici del centro storico, {done["città"]} edifici della città; {done["ctr"]} righe in serie lasciate alla CTR o alla stima (casotti)')
 
 
 # ─────────────────────────────────────────────────────────────────────────────
