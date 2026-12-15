@@ -209,6 +209,11 @@
   vetrine e archi, **mai finestre dove non ci sono**. Niente generato a caso e niente muri ciechi per comodità: un muro resta
   cieco solo se né Earth né Street View lo mostrano, e allora si scrive «non verificato» con la via e la data. Le fonti
   (panorama di Street View con indirizzo e data, vista di Earth) si annotano nel commento della tabella e nel README.
+  **Eccezione approvata il 14/12/2026 (`canyon-nord-ponte`)**: per le sole case su Ponte Acquedotto e Belvedere (`dati/case-foto.json`) i lati
+  che la Foto 4 del committente non mostra hanno un ritmo di finestre **indicativo**; i lati visti seguono la foto, ciechi compresi.
+  **Estesa il 15/12/2026** alle case sulla conca a nord del Belvedere (`Buildings.CONCA`, zona `[110, 343, 215, 485]`): nella Foto 3 le
+  aperture sono troppo piccole per contarle una per una, quindi su tutti i lati il ritmo è **indicativo**, con un balcone su circa
+  metà delle porte-finestre, come la foto le mostra a grandi linee; sagome e altezze sono quelle della CTR.
 - Niente sulla carreggiata, nemmeno sui tratti a piedi: `npm run simula` deve dare
   `casesullastrada = 0` e `dettaglisullastrada` vuoto.
 - Il giro continua all'infinito senza vicoli ciechi: `TrackNetwork.validate()` e

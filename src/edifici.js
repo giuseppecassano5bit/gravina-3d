@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, clamp, fract, hash2, lerp, rng, valueNoise } from './util.js';
-import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, EDIFICI, GEO } from './dati.js';
+import { CTR_ALTEZZE, CTR_UNITA, CTR_ZONE, DATA, EARTH_TETTI, EDIFICI, FOTO_CASE, GEO } from './dati.js';
 import { DirupoCattedrale, Ravine, SpondaOvest, Terrain, rioneDrop } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { SURF, TileBuilder, Tiles } from './riquadri.js';
@@ -233,6 +233,8 @@ const Buildings = {
       if (ritocco?.cortile) holes.push(ritocco.cortile);   // chiostro
       // lavoro-mappa (08/12/2026, segnalazione committente + Google Earth 3D): la casetta OSM b44 davanti al Belvedere Sulla Gravina non esiste
       if (kind === 0 && Math.hypot(ce - 2.1, cn - 163.2) < 4) return;
+      // canyon-nord-ponte (15/12/2026): il casotto OSM di 18 m² sul ciglio della conca non c'è né nella CTR né nella Foto 3 del committente
+      if (Math.hypot(ce - 192, cn - 372) < 3 && area < 30) return;
       const seed = hash2(index, 1092);
       const tb = Tiles.builderAt(ce, cn, 'edifici');
       let gMin = Infinity, gMax = -Infinity;
@@ -391,7 +393,7 @@ const Buildings = {
 
       for (const piece of pieces) {
         const pRise = piece.rise ?? rise, pWall = piece.wall ?? wall, pRoof = piece.roof ?? roof, pTiled = piece.tiled ?? tiled;
-        this.roofs.push({ pts: piece.poly, top: piece.top + Math.max(pRise, 1.5) + (kind === 1 ? 4 : 0), wall: piece.top, base: piece.base, i: index });
+        this.roofs.push({ pts: piece.poly, top: piece.top + Math.max(pRise, 1.5) + (kind === 1 ? 4 : 0), wall: piece.top, base: piece.base, i: index, ctr: !!unita });
         const pHoles = piece.holes ?? (strips ? [] : holes);
         this.prism(tb, piece.poly, pHoles, piece.base, piece.top, pWall, pTiled ? pWall : pRoof, seed, index, kind === 1 ? SURF.PLAIN : SURF.OLD, zoccolo);
         if (pTiled && !pHoles.length && earthEd?.tetto === 'padiglione') {
@@ -502,6 +504,14 @@ const Buildings = {
     });
 
     this.earthFacciate(windows);
+    // case-foto.json: fabbricati che OSM e la CTR non hanno (pianta dai muri della CTR, quota dalla foto: indicativi)
+    for (const [f, alto, tetto, muro] of FOTO_CASE.aggiunte) {
+      const p = Array.from({ length: f.length / 2 }, (_, i) => [f[i * 2], f[i * 2 + 1]]), poly = Plane.signedArea(p) < 0 ? [...p].reverse() : p, [ce, cn] = Plane.centroid(poly), h = p.map(([e, n]) => Terrain.heightAt(e, n));
+      const base = Math.min(...h) - 0.8, top = h[0] + alto;
+      this.roofs.push({ pts: poly, top: top + 1.5, wall: top, base, i: -1, ctr: true });
+      this.prism(Tiles.builderAt(ce, cn, 'edifici'), poly, [], base, top, new THREE.Color(muro), new THREE.Color(tetto), 0.5, 0, SURF.OLD, null);
+    }
+    this.fotoCase(windows);
     this.windowList = windows.slice(0, CONFIG.buildings.maxWindows);
     return { tops, windowCount: this.windowList.length };
   },
@@ -537,6 +547,13 @@ const Buildings = {
       return { poly, holes: inner.map(P), g: g ?? EARTH_QUOTE_TETTI.find(([e, n]) => Plane.contains(poly, e, n))?.[2] ?? null };
     });
     const mid = (v) => (v.sort((a, b) => a - b), v.length ? v[v.length >> 1] : null);
+    // case-foto.json: corpi che nella foto hanno due altezze, divisi lungo una retta
+    for (const [pe, pn, [ae, an, be, bn], q] of FOTO_CASE.quote) {
+      const i = list.findIndex((u) => Plane.contains(u.poly, pe, pn));
+      if (i < 0) continue;
+      const u = list[i], lato = ([e, n]) => (be - ae) * (n - an) - (bn - an) * (e - ae);
+      list.splice(i, 1, ...[1, -1].map((s, k) => ({ poly: Plane.clipHalfPlane(u.poly, (p) => s * lato(p)), holes: [], g: q[k] ?? u.g })).filter((x) => x.poly.length > 2 && Math.abs(Plane.signedArea(x.poly)) > 2));
+    }
     const med = mid(list.filter((u) => u.g !== null).map((u) => u.g));
     const touch = (a, b) => a.poly.some(([x, y]) => b.poly.some(([p, q]) => Math.abs(x - p) < 0.2 && Math.abs(y - q) < 0.2));
     for (const u of list) if (u.g === null) u.gv = mid(list.filter((w) => w !== u && w.g !== null && touch(u, w)).map((w) => w.g)) ?? med;
@@ -545,12 +562,12 @@ const Buildings = {
       for (const [e, n] of u.poly) { const t = Terrain.heightAt(e, n); gMin = Math.min(gMin, t); gMax = Math.max(gMax, t); }
       const g = u.g ?? u.gv, top = g === null ? gMax + 6 : Math.max(g + delta, gMax + 2.6);
       const r = Plane.orientedRect(u.poly), h = hash2(index * 53 + k * 7, 811);
-      const tetto = EARTH_TETTI.find(([e, n]) => Plane.contains(u.poly, e, n));
+      const foto = FOTO_CASE.case.find(([e, n]) => Plane.contains(u.poly, e, n)), tetto = foto?.[2] ? foto : EARTH_TETTI.find(([e, n]) => Plane.contains(u.poly, e, n));
       const tiled = !!tetto?.[3] && !u.holes.length;
       const roof = tetto ? new THREE.Color(tetto[2]) : (tiled ? roofTiles : roofFlat)[Math.floor(h * 4) % 4];
       return {
         poly: u.poly, holes: u.holes, base: gMin - 0.8, top, tiled, roof,
-        wall: muro ?? walls[Math.floor(hash2(index * 47 + k * 11, 719) * walls.length)],
+        wall: foto ? new THREE.Color(foto[4]) : muro ?? walls[Math.floor(hash2(index * 47 + k * 11, 719) * walls.length)],
         rise: tiled ? Math.min(2, r.hw * 0.5) : 0, gable: { c: r.c, u: r.u, v: r.v, hl: r.hl, hw: r.hw },
       };
     });
@@ -601,6 +618,64 @@ const Buildings = {
       tb.tri(A, B, R, color);
       if (Math.hypot(R[0] - T[0], R[2] - T[2]) > 0.01) tb.tri(A, R, T, color);
     }
+  },
+
+  /**
+   * CASE DEL PONTE E DEL BELVEDERE (FOTO_CASE, dati/case-foto.json, tools/foto_case.py; 14/12/2026): le aperture contate sulla Foto 4
+   * del committente, a metri sotto la gronda; i lati visti senza aperture restano ciechi. I lati che nella foto non si vedono
+   * prendono un ritmo INDICATIVO (deroga approvata col piano di canyon-nord-ponte): una colonna ogni 3,4 m, file contate dalla gronda,
+   * una porta per lato dove la strada è vicina. I pannelli sono gli stessi del resto del centro storico (placeWindows).
+   */
+  /** Le case sulla conca a nord del Belvedere (zona CTR del 15/12/2026): aperture indicative sul ritmo di `fotoCase` (deroga in docs/VINCOLI.md). */
+  CONCA: [110, 343, 215, 485],
+
+  fotoCase(windows) {
+    const { zona: [e0, n0, e1, n1], fronti, aggiunte } = FOTO_CASE, misura = { f: 0.675, b: 1.2, p: 1.2, g: 1.2 };
+    const visto = (a, b) => fronti.some(([ae, an, be, bn]) => Math.hypot(ae - a[0], an - a[1]) < 0.3 && Math.hypot(be - b[0], bn - b[1]) < 0.3);
+    const muri = this.roofs.filter((r) => r.ctr), zona = this.roofs.filter((r) => r.wall !== undefined && r.pts[0][0] > e0 - 30 && r.pts[0][0] < Math.max(e1, this.CONCA[2]) + 30 && r.pts[0][1] > n0 - 30 && r.pts[0][1] < Math.max(n1, this.CONCA[3]) + 30).map((r) => ({ r, bb: Plane.bbox(r.pts) }));
+    for (const [ae, an, be, bn, apri] of fronti) {
+      const L = Math.hypot(be - ae, bn - an), t = [(be - ae) / L, (bn - an) / L], o = [t[1], -t[0]];
+      for (const [x, d, w, h, tipo, tinta] of apri) {
+        const e = ae + t[0] * x + o[0] * 0.05, n = an + t[1] * x + o[1] * 0.05, casa = muri.find((r) => Plane.contains(r.pts, e - o[0] * 0.5, n - o[1] * 0.5));
+        if (!casa) continue;
+        const door = tipo === 'p' || tipo === 'g', street = Terrain.heightAt(e + o[0] * 1.2, n + o[1] * 1.2), tall = !door && h > 1.5;
+        const y = door ? street + h / 2 : casa.wall - d;
+        if (!door && y - h / 2 < street + 0.3) continue;
+        const hh = door || tall ? 1.2 : 0.675;
+        const f = { e, n, y: door ? y - 0.05 : y, yaw: Math.atan2(o[0], -o[1]), door, tall, c: tipo === 'g' ? 0.03 : 0.12 + 0.8 * hash2(Math.round(e * 10), Math.round((n + d) * 10)), sx: w / (door ? 1.2 : 0.95), sy: h / 2 / hh, tinta };
+        windows.push(f);
+        // niente lastra sopra la carreggiata più bassa di 3,4 m (il terreno del centro storico qui è più alto del vero): resta la porta-finestra
+        const bassa = y - h / 2 - 0.45 < street + 3.4 && [-1, 0, 1].some((k) => Terrain.conformer.clearance(e + o[0] * 0.8 + t[0] * k, n + o[1] * 0.8 + t[1] * k) < 0.35);
+        if (tipo === 'b' && !bassa) this.balconyList.push({ e, n, ox: o[0], on: o[1], y: y - h / 2, w: Math.max(1.5, w + 0.6), pots: 1, wins: [f] });
+      }
+    }
+    muri.forEach((r, ri) => {
+      const P = r.pts, [ce, cn] = Plane.centroid(P), [c0, c1, c2, c3] = this.CONCA;
+      const conca = ce > c0 && ce < c2 && cn > c1 && cn < c3;              // 15/12/2026: case sulla conca, tutti i lati indicativi
+      if (!(ce > e0 && ce < e1 && cn > n0 && cn < n1) && !conca) return;
+      const ccw = Plane.signedArea(P) > 0, B = Plane.bbox(P);
+      const accanto = zona.filter(({ r: q, bb }) => q !== r && bb[0] < B[1] + 2 && bb[1] > B[0] - 2 && bb[2] < B[3] + 2 && bb[3] > B[2] - 2);
+      P.forEach((p, i) => {
+        const a = ccw ? p : P[(i + 1) % P.length], b = ccw ? P[(i + 1) % P.length] : p, L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (L < 2.6 || visto(a, b)) return;
+        const t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], o = [t[1], -t[0]], cols = Math.max(1, Math.floor((L - 0.6) / 3.4));
+        const porta = Math.floor(hash2(ri, i) * cols);
+        for (let k = 0; k < cols; k++) {
+          const x = (L * (k + 0.5)) / cols, e = a[0] + t[0] * x + o[0] * 0.05, n = a[1] + t[1] * x + o[1] * 0.05;
+          const libero = accanto.reduce((m, { r: q }) => (q.wall > m && Plane.contains(q.pts, e + o[0] * 1.5, n + o[1] * 1.5) ? q.wall : m), -999);               // la casa di fronte, se è a meno di 1,5 m
+          const street = Math.max(Terrain.heightAt(e + o[0] * 1.2, n + o[1] * 1.2), libero), yaw = Math.atan2(o[0], -o[1]);
+          const via = k === porta && !(libero > -900) && Terrain.conformer.clearance(e + o[0], n + o[1]) < 3.5;
+          if (via) windows.push({ e, n, y: street + 1.15, yaw, door: true, c: hash2(ri * 7 + i, k) });
+          for (let y = r.wall - 1.8, f = 0; f < 7 && y > street + (via ? 3.4 : 1.5); y -= 3.2, f++) {
+            if (hash2(ri * 13 + i, k * 11 + f) < 0.22) continue;
+            const tall = hash2(ri + i, k + f * 3) < (conca ? 0.5 : 0.25), w = { e, n, y, yaw, door: false, c: hash2(ri + k, i * 7 + f), tall };
+            windows.push(w);
+            // Foto 3: le case sulla conca hanno un balcone quasi a ogni porta-finestra (ritmo indicativo), mai sopra la carreggiata
+            if (conca && tall && y - 1.65 > street + 2.5 && Terrain.conformer.clearance(e + o[0] * 0.8, n + o[1] * 0.8) > 0.35) this.balconyList.push({ e, n, ox: o[0], on: o[1], y: y - 1.2, w: 1.8, pots: hash2(ri, k + f) < 0.4 ? 1 : 0, wins: [w] });
+          }
+        }
+      });
+    });
   },
 
   /**
@@ -1329,6 +1404,7 @@ const Buildings = {
    */
   placeWindows() {
     const shutters = PALETTE.shutters.map((h) => new THREE.Color(h)), woods = ['#5b3f2a', '#6b4a33', '#47331f', '#3f4d3c'].map((h) => new THREE.Color(h));
+    const tinte = {};
     this.hiddenWindows = 0;
     const perLandmark = {};               // landmark-3: id → raccoglitore delle aperture che vanno nel gruppo del landmark
     for (const w of this.windowList ?? []) {
@@ -1342,10 +1418,10 @@ const Buildings = {
       const arch = w.door && fract(w.c * 3.7) < 0.3, open = !w.door && !w.tall && fract(w.c * 7.3) < 0.18;
       const code = (w.door ? 1 : 0) + (arch ? 2 : 0) + (open ? 4 : 0) + (w.tall ? 8 : 0) + 16 * Math.floor(w.c * 63);
       const yc = w.y + H - hh;                                          // le porte (alte 2,3) restano con la soglia dov'era
-      const X0 = -hw - fr, X1 = hw + fr, Y0 = -H - sill, Y1 = H + fr, te = -on, tn = ox;
-      const P = (x, y) => [w.e + x * te, yc + y, -(w.n + x * tn)];
+      const X0 = -hw - fr, X1 = hw + fr, Y0 = -H - sill, Y1 = H + fr, te = -on, tn = ox, sx = w.sx ?? 1, sy = w.sy ?? 1;   // sx, sy: misure vere (fotoCase)
+      const P = (x, y) => [w.e + x * sx * te, yc + y * sy, -(w.n + x * sx * tn)];
       const tb = w.landmark ? (perLandmark[w.landmark] ??= new TileBuilder(256)) : Tiles.builderAt(w.e, w.n, 'dettagli');
-      tb.quad(P(X0, Y0), P(X1, Y0), P(X1, Y1), P(X0, Y1), w.door ? woods[Math.floor(fract(w.c * 5.1) * woods.length)] : shutters[Math.floor(w.c * shutters.length)],
+      tb.quad(P(X0, Y0), P(X1, Y0), P(X1, Y1), P(X0, Y1), w.door ? woods[Math.floor(fract(w.c * 5.1) * woods.length)] : w.tinta ? (tinte[w.tinta] ??= new THREE.Color(w.tinta)) : shutters[Math.floor(w.c * shutters.length)],
         [SURF.WIN, X0, Y0, code, SURF.WIN, X1, Y0, code, SURF.WIN, X1, Y1, code, SURF.WIN, X0, Y1, code], [ox, 0, -on]);
       if (w.steps) this.doorSteps(Celle.at(w.e, w.n, 'minori') ?? tb, w, ox, on);   // fase 4, blocco 2: i gradini nella cella
     }
@@ -1360,6 +1436,14 @@ const Buildings = {
       lm.mesh.add(mesh);
       lm.triangoli += tb.n;
     }
+  },
+
+  /**
+   * Dopo l'avvio nessuno rilegge gli elenchi di finestre, balconi e vasi (canyon-nord-ponte, 15/12/2026): le finestre sono già negli
+   * strati dei riquadri, che chi si scarica tiene in `preTenuti`, e i balconi nelle istanze. Con `&copie` restano (profilo-purgatorio.mjs).
+   */
+  liberaElenchi() {
+    if (Tiles.scarico) this.windowList = this.balconyList = this.potList = null;
   },
 
   /**

@@ -60,8 +60,8 @@ const Tufara = {
   },
 
   /** Gradoni: [ [est, nord, quota del piede, quota della cima, est e nord dove la cima rientra nel pendio] … ] per ogni linea. */
-  _gradoni(H) {
-    return GEO.tufara.gradoni.map((flat) => {
+  _gradoni(H, linee) {
+    return linee.map((flat) => {
       const P = [];
       for (let i = 0; i < flat.length; i += 3) P.push(flat.slice(i, i + 3));
       const dir = P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
@@ -109,25 +109,30 @@ const Tufara = {
     }
   },
 
+  /** I gradoni di roccia del riquadro t lungo le `linee` della CTR (anche quelle di CanyonNord); restituisce quanti pezzi ha fatto. */
+  rocce(t, tb, Tiles, PARETE, linee) {
+    const c = new THREE.Color();
+    let fatti = 0;
+    for (const L of this._gradoni((e, n) => Tiles._meshY(e, n), linee)) {
+      for (let i = 0; i + 1 < L.length; i++) {
+        const a = L[i], b = L[i + 1], me = (a.e + b.e) / 2, mn = (a.n + b.n) / 2;
+        if (Tiles.at(me, mn) !== t || a.su - a.g + b.su - b.g < 0.5 || [a, b].some((p) => Terrain.conformer.clearance(p.e, p.n) < 1.5 || Terrain.conformer.clearance(p.E, p.N) < 1.5)) continue;
+        World.rockColor(c, me, mn);
+        const fuori = [-(a.x + b.x) / 2, 0, (a.y + b.y) / 2], piede = Math.min(a.g, b.g), cima = Math.max(a.su, b.su);
+        tb.quad([a.e, a.g - 0.6, -a.n], [b.e, b.g - 0.6, -b.n], [b.e, b.su, -b.n], [a.e, a.su, -a.n], c, [PARETE, piede, cima, 0, PARETE, piede, cima, 0, PARETE, piede, cima, 0, PARETE, piede, cima, 0], fuori);
+        tb.quad([a.e, a.su, -a.n], [b.e, b.su, -b.n], [b.E, b.su - 0.1, -b.N], [a.E, a.su - 0.1, -a.N], c.multiplyScalar(0.97), null, [0, 1, 0]);
+        fatti++;
+      }
+    }
+    return fatti;
+  },
+
   /** Gradoni e alberi isolati del riquadro t. `PARETE`: il tipo di superficie della roccia. */
   build(t, tb, Tiles, PARETE, far = false) {
     const G = GEO.tufara;
     if (!G || t.e0 > 60 || t.e1 < -510 || t.n0 > -320 || t.n1 < -810) return;
     const pal = this.pal(), mio = (e, n) => Tiles.at(e, n) === t;
-    if (!far) {
-      const c = new THREE.Color();
-      for (const L of this._gradoni((e, n) => Tiles._meshY(e, n))) {
-        for (let i = 0; i + 1 < L.length; i++) {
-          const a = L[i], b = L[i + 1], me = (a.e + b.e) / 2, mn = (a.n + b.n) / 2;
-          if (!mio(me, mn) || a.su - a.g + b.su - b.g < 0.5 || [a, b].some((p) => Terrain.conformer.clearance(p.e, p.n) < 1.5 || Terrain.conformer.clearance(p.E, p.N) < 1.5)) continue;
-          World.rockColor(c, me, mn);
-          const fuori = [-(a.x + b.x) / 2, 0, (a.y + b.y) / 2], piede = Math.min(a.g, b.g), cima = Math.max(a.su, b.su);
-          tb.quad([a.e, a.g - 0.6, -a.n], [b.e, b.g - 0.6, -b.n], [b.e, b.su, -b.n], [a.e, a.su, -a.n], c, [PARETE, piede, cima, 0, PARETE, piede, cima, 0, PARETE, piede, cima, 0, PARETE, piede, cima, 0], fuori);
-          tb.quad([a.e, a.su, -a.n], [b.e, b.su, -b.n], [b.E, b.su - 0.1, -b.N], [a.E, a.su - 0.1, -a.N], c.multiplyScalar(0.97), null, [0, 1, 0]);
-          this.count.gradoni++;
-        }
-      }
-    }
+    if (!far) this.count.gradoni += this.rocce(t, tb, Tiles, PARETE, G.gradoni);
     const F = Tiles.formeCampo();
     this._macchia(t, tb, Tiles, F, far);
     for (const [e, n] of DATA.pairs(G.alberi)) {

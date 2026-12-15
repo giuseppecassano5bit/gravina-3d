@@ -10,6 +10,7 @@ import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
 import { Parco } from './parco.js';
 import { Muri } from './muri.js';
+import { CanyonNord } from './canyon-nord.js';
 import { GOLA, Gola, Ravine, Relief, ScalinataMarconi, Terrain, ZONE } from './terreno.js';
 import { PONTI_VIE, Sottopassi } from './rete.js';
 import { Trincee } from './trincee.js';
@@ -1272,8 +1273,10 @@ const Tiles = {
     // Streaming: gli strati preparati si consumano qui, quindi questi riquadri (centro storico e luoghi) non si rifanno
     // dai dati e non si scaricano mai. Nel canyon a nord-ovest (Capotenda) sono piccoli: si tengono in memoria (circa 1 MB in
     // tutto) e il riquadro si scarica e si rifà come gli altri.
-    // Così anche il riquadro a maglia fine del Parco di Bruno (a sud): pochi triangoli preparati, niente case del centro.
-    const tieni = strati.length > 0 && !t.seguaci?.length && Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && strati.reduce((s, q) => s + q.n, 0) < 6000));
+    // Così anche i riquadri a maglia fine del Parco di Bruno (a sud) e fra il ponte e lo stadio (a nord): pochi triangoli preparati, niente case del centro.
+    // (120, 540) resta fisso: la copia dei suoi strati pesa sulla memoria JS più di quanto lo scarico liberi.
+    const preparati = strati.reduce((s, q) => s + q.n, 0), nord = t.n0 >= 300 && t.n1 <= 790 && t.e1 <= 120 && t.e1 > -345;
+    const tieni = strati.length > 0 && !t.seguaci?.length && (nord ? preparati < 8000 : Relief.nelCanyon(t) && (!t.fine || (t.n1 < 0 && preparati < 6000)));
     if (tieni && prima) { t.preTenuti = pre; for (const s of strati) s.stringi(); }
     t.fisso = !tieni && (t.fine || !!t.seguaci?.length || strati.length > 0);
     this._corrente = t;                                    // per _meshY
@@ -1296,6 +1299,7 @@ const Tiles = {
     Cimitero.build(t, tb, this);                       // muro di cinta, cipressi e fontana del cimitero
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
+    CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
     const s3 = tb.n;                                   // da qui: parti comuni
     if (pre.edifici) tb.append(pre.edifici);
     const s4 = tb.n;
@@ -1317,6 +1321,7 @@ const Tiles = {
     Parco.build(t, tb, this, true);
     this._uliviCampi(t, tb, true);
     Tufara.build(t, tb, this, SURF.PARETE, true);
+    CanyonNord.build(t, tb, this, SURF.PARETE, true);
     const s7 = tb.n;
     this._roads(t, tb, t.roadsFar, t.nodes.concat(t.nodesZ0 ?? []), true);
     this._rails(t, tb, true);
@@ -1740,8 +1745,8 @@ const Tiles = {
    */
   _ripido(e, n) { const k = Relief.coverAt(e, n); return k === COVER.GERBIDO || k === COVER.ROCCIA ? 0.915 : 0.8; },
 
-  /** Nella gola a sud, dove le ripe sono quelle della CTR (Relief.ripe)? Lì da 33° in su è roccia viva, anche accanto a un campo. */
-  _inGola(e, n) { const G = Relief.ripe[0]; return !!G && e > G.e0 && e < G.e1 && n > G.n0 && n < G.n1 && Ravine.bed(e, n).d < 75; },
+  /** Nella gola (a sud, o dal Ponte Acquedotto alla pineta), dove le ripe sono quelle della CTR (Relief.ripe)? Lì da 33° in su è roccia viva, anche accanto a un campo. */
+  _inGola(e, n) { return Relief.ripe.some((G) => e > G.e0 && e < G.e1 && n > G.n0 && n < G.n1) && Ravine.bed(e, n).d < 75; },
 
   /** Colore del suolo fuori dal centro storico: pareti di roccia, letto del torrente, uso del suolo reale. */
   _groundColor(c, pal, { cy, slope, zone, ce, cn }, out = null) {
@@ -1761,11 +1766,11 @@ const Tiles = {
       if (slope < 0.9) c.lerp(pal.slope, 0.25);
     } else if (Sportland.gravel(ce, cn)) {
       c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
-    } else if (ctr && slope < 0.84 && this._inGola(ce, cn)) {
+    } else if ((ctr || cn > 0) && slope < 0.84 && this._inGola(ce, cn)) {
       World.rockColor(c, ce, cn);                        // calcare chiaro, con la macchia a chiazze sulle facce meno ripide (Earth)
       if (slope > 0.7 && fbm(ce * 0.06, cn * 0.06, 2) > 0.12) c.lerp(pal.scrubDark, 0.5);
       roccia = true;
-    } else if (slope < (colto ? 0.6 : ctr ? this._ripido(ce, cn) : 0.8)) {
+    } else if (slope < (colto ? 0.6 : ctr || cn > 285 ? this._ripido(ce, cn) : 0.8)) {
       const band = Math.floor((cy - CONFIG.terrain.floorY) / 3.2);        // strati di tufo, come nel canyon
       if (Relief.coverAt(ce, cn) === COVER.CAVA) { Cave.colore(c, ce, cn).multiplyScalar(0.95); roccia = true; }      // le scarpate fra una cava e l'altra
       else c.copy(pal.strata[((band % 4) + 4) % 4]).lerp(pal.scrub, slope > 0.7 ? 0.35 : 0);

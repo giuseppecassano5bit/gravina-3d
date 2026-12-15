@@ -58,6 +58,7 @@ const CONFIG = {
      */
     proc: [-360, 460, -380, 600], band: 230, bandSouth: 220,   // blocco E: a nord e a est da 110 a 230 m, per vie entro il 18%
     sud: { n: [-212, -252], e: [40, 110] },   // canyon a sud: da nord −212 a −252 il terreno a mano lascia il posto al DTM, a ovest di est 40–110
+    nord: [[-50, 372], [10, 305]], bandNord: 40,   // canyon a nord del ponte: oltre questa linea (a ovest e a est dei due punti resta alla loro quota nord) il DTM, in 40 m
     relief: 1,               // blocco N1: esagerazione della guida delle quote del centro storico (×1; ×1,5 di riserva)
   },
 

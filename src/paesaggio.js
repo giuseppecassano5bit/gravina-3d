@@ -7,6 +7,7 @@ import { Ravine, Relief, Terrain } from './terreno.js';
 import { TriBuilder, vertexColorMaterial, wallFrame } from './mondo.js';
 import { Buildings } from './edifici.js';
 import { Botromagno, Tiles } from './riquadri.js';
+import { CanyonNord } from './canyon-nord.js';
 
 /* ═══════════════════════════════════════════════════════════════════════
  * 6c. DETTAGLI DEL PAESAGGIO: grotte nel tufo, alberi e ulivi
@@ -109,24 +110,13 @@ const Scenery = {
         if (Plane.contains(a.pts, e, n) && free(e, n, Math.max(1.5, s + 0.6))) spots.push({ e, n, s, tone });
       }
     }
-    // Blocco M2: la Pineta Parco Robinson, pini d'Aleppo a ombrello (tronco alto, chioma larga e piatta),
-    // lontani da vialetti, giochi e busto (GEO.m2)
-    const M2 = GEO.m2 ?? {}, clearings = [[M2.giochi, 11], [M2.busto?.length ? Plane.centroid(DATA.pairs(M2.busto)) : null, 6], [M2.fontanella, 3], [M2.riparo, 4]].filter(([p]) => p);
-    for (const a of areas.filter((x) => x.pine)) {
-      const [e0, e1, n0, n1] = a.bb;
-      for (let k = 0, got = 0; k < (e1 - e0) * (n1 - n0) / 70 && got < 420; k++) {
-        const e = lerp(e0, e1, r()), n = lerp(n0, n1, r()), s = 2.6 + r() * 1.4, tone = r() < 0.5 ? '#4f6b35' : '#5b7a3a';
-        if (!Plane.contains(a.pts, e, n) || !free(e, n, 2.2) || clearings.some(([p, d]) => Math.hypot(p[0] - e, p[1] - n) < d)) continue;
-        spots.push({ e, n, s, tone, pine: true });
-        got++;
-      }
-    }
+    // La Pineta di Parco Robinson (blocco M2) e i boschi fra il ponte e lo stadio stanno in src/canyon-nord.js
     // Ulivi e macchia sull'altopiano di Botromagno e nel canyon
     for (let k = 0; k < 2600 && spots.length < 1400; k++) {
       const r = rng(174300 + k);                       // ogni tentativo ha il suo caso: se il terreno o i cigli cambiano in un posto, gli alberi altrove restano
       const e = lerp(B.minX + 8, B.maxX - 8, r()), n = lerp(B.minN + 8, B.maxN - 8, r());
       const L = Ravine.locate(e, n);
-      if (L.side > 0 && L.t >= 1) continue;
+      if ((L.side > 0 && L.t >= 1) || CanyonNord.bosco(e, n)) continue;
       const olive = L.side < 0 && L.t >= 1;
       if (olive && fbm(e * 0.02, n * 0.02) < -0.05) continue;
       if (olive && (Relief.coverAt(e, n) === COVER.ROCCIA || Botromagno.nearRuin(e, n, 3))) continue;   // blocco M1: roccia e rovine
@@ -140,9 +130,8 @@ const Scenery = {
       const i = t.id ?? posto;
       if (Tiles.light && hash2(i, 31) < 0.5) return;
       const g = Terrain.heightAt(t.e, t.n), rot = hash2(i, 5) * TAU, tb = Tiles.builderAt(t.e, t.n, 'alberi');
-      // il pino a ombrello: tronco alto e chioma larga e schiacciata in cima (sopra i 5 m: fuori dalla carreggiata)
-      const [th, cy, cw, ch] = t.pine ? [t.s * 2.1, t.s * 2.4, t.s * 1.25, t.s * 0.45] : [t.s * 0.7, t.s * 0.95, t.s, t.s * 0.8];
-      Tiles.put(tb, t.olive ? shapes.trunkOlivo : shapes.trunk, t.olive ? (this._olT ??= new THREE.Color('#6b5f4f')) : bark, t.e, g - 0.2, t.n, t.pine ? 1.3 : 1.15, th, t.pine ? 1.3 : 1.15, rot);   // estetica 2b: tronco storto
+      const [th, cy, cw, ch] = [t.s * 0.7, t.s * 0.95, t.s, t.s * 0.8];
+      Tiles.put(tb, t.olive ? shapes.trunkOlivo : shapes.trunk, t.olive ? (this._olT ??= new THREE.Color('#6b5f4f')) : bark, t.e, g - 0.2, t.n, 1.15, th, 1.15, rot);   // estetica 2b: tronco storto
       // estetica 2b: ulivi verde scuro sotto e verde-argento sopra, chioma un po' asimmetrica
       const argento = t.olive ? (this._argento ??= new THREE.Color('#8e9c7a')) : null, a = t.olive ? 0.88 + 0.24 * hash2(i, 13) : 1;
       Tiles.put(tb, shapes.round, c.set(t.tone).multiplyScalar(0.9 + hash2(i, 9) * 0.2), t.e, g + cy, t.n, cw * a, ch, cw * (2 - a), rot, argento);

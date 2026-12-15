@@ -1,3 +1,21 @@
+**Dal Ponte Acquedotto allo Stadio (15/12/2026, branch `canyon-nord-ponte`, finito in locale: né push né PR)**: dettagli in `docs/DESIGN.md` 2b-bis.
+- Passi 1–7 del piano (terreno e torrente dal DTM e dalla CTR, Via Menini al 18%, case e facciate della Foto 4, boschi e gradoni), poi `3c4382b`
+  ((120, 540) di nuovo fisso) e i tre ritocchi del 15/12/2026: `d21f4d0` muri e sentiero terrazzato a nord del ponte, `f9c0292` rampa e pianoro
+  della sponda ovest, `7b604e5` Parco Robinson, conca e case.
+- Prove finali: `simula` 0/0/0 (0 mancanti), `rasoio` 1 524 corpi, 0 case, `difetti` sotto 26 (decorative 2) e galleggia 18 (su `main` 7: 9 punti
+  del Sentiero degli scavi e 8 del vialetto della Pineta, dove il terreno ora è quello vero), `giunture` 379 lati, 0 m di fessure,
+  `interazioni` 87/87, `pages` e `richiesta` verdi. `scarico`: 165 riquadri rifatti identici, 45 fissi, 0 pixel diversi, console pulita.
+- `prestazioni` (PC / telefono): «centro» 454 482 / 354 373 triangoli, 37 / 34 draw call; massimo 75 draw call sul PC («osprey-alto»), al limite;
+  58–60 fps. **Memoria JS 88 / 84 MB** dopo la pulizia; **nel giro di `scarico` 95–97 / 86–88** (limite del committente 98, lasciato margine per
+  `bosco-reale`).
+- Scatti: `tools/test/shots/cn-prima-dopo.png` (foglio: 4 viste delle foto, le 3 del 15/12, rampa, conca, raccordi).
+- **Indicativi**: altezze dei muri e del sentiero, passo e specie degli alberi (alberi della conca compresi), contorno della Roccia dell'amore,
+  aperture dei lati nascosti delle case del ponte e di tutte le case sulla conca, tinte delle case non viste, posizione della torre (rudere CTR).
+- **Non verificato**: stato di oggi dei muri e dei ruderi (CTR del 2006); siepi del Parco Robinson (la CTR dà le aiuole, non le siepi).
+- **Ritocchi minori rimasti**: 11 punti «galleggia» di `difetti` in più rispetto a `main` (18 contro 7): 9 sul Sentiero degli scavi e 8 sul
+  vialetto della Pineta di Parco Robinson (fra i due tratti ne sparivano 6 di prima). Il terreno lì ora è quello vero del DTM e della CTR e la
+  via, a piedi, resta qualche decimetro sopra; da raccordare quando si ripassa sulla zona (MeshFit o quota della via), non urgente.
+
 **Canyon a sud, cimitero, cave, Tufara e Parco di Bruno (14/12/2026, branch `canyon-sud-cimitero`, finito in locale: né push né PR)**:
 dettagli in `docs/DESIGN.md` 2b-bis.
 - **Seconda passata** (commit `f2b4fe5`, `793d59b`, `b5d561f`, `6974e0e`): gola incisa dalle linee quotate della CTR, cave squadrate con la piccola

@@ -1,4 +1,4 @@
-// L'alveo del torrente La Gravina nel canyon a nord-ovest e a sud di San Michele (14/12/2026): letto, sponde e acqua dalle due sponde della CTR.
+// L'alveo del torrente La Gravina dal Ponte Acquedotto a nord-ovest e a sud di San Michele (14/12/2026): letto, sponde e acqua dalle due sponde della CTR.
 import * as THREE from 'three';
 import { Plane, clamp, hash2, lerp } from './util.js';
 import { PALETTE } from './config.js';

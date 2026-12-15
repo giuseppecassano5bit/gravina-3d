@@ -4,5 +4,7 @@ requests>=2.31
 tifffile>=2024.1
 # blocco 6: DTM della Regione Puglia (UTM 33N → coordinate del diorama)
 pyproj>=3.6
+# tools/foto_case.py
+pillow>=10
 # facoltativo, solo per --anteprima
 matplotlib>=3.8
