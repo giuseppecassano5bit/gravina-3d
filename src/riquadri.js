@@ -8,6 +8,7 @@ import { Campi } from './campi.js';
 import { Cave } from './cave.js';
 import { Cimitero } from './cimitero.js';
 import { Tufara } from './tufara.js';
+import { Stazione } from './stazione.js';
 import { Parco } from './parco.js';
 import { Muri } from './muri.js';
 import { CanyonNord } from './canyon-nord.js';
@@ -1566,9 +1567,11 @@ const Tiles = {
     const pbb = this._piazzaBB ??= piazza.length ? Plane.bbox(piazza) : [0, -1, 0, -1], rombi = [SURF.ROMBI, 0, -1, 0];
     let faceInfo = null;
     const campo = { campo: null, campi: false }, fi12 = new Array(12);
-    const cave = Cave.tocca(t), parete = new THREE.Color();
+    const cave = Cave.tocca(t), parete = new THREE.Color(), spiazzi = Stazione.tocca(t);
     /** Un triangolo del terreno: dove passa una parete di cava si divide, e ogni pezzo prende il colore della sua pendenza. */
     const put = (A, B, D, zone, side) => {
+      const S = spiazzi && Stazione.taglia(A, B, D);
+      if (S) { for (const P of S) { tinta(...P, zone, side); posa(...P); } return; }
       const K = cave && Cave.taglia(A, B, D, H);
       if (!K) { posa(A, B, D); return; }
       for (const P of K.pezzi) { tinta(...P, zone, side); posa(...P); }
@@ -1766,6 +1769,8 @@ const Tiles = {
     } else if (Meninni.inside(ce, cn)) {
       c.copy(pal.scrubDark).lerp(pal.fieldOchre, 0.3 + r * 0.25).multiplyScalar(0.8);   // blocco N4: aghi e ombra sotto i pini del Casino
       if (slope < 0.9) c.lerp(pal.slope, 0.25);
+    } else if (slope > 0.85 && Stazione.suolo(ce, cn)) {
+      c.copy(Stazione.suolo(ce, cn)).multiplyScalar(0.97 + r * 0.06);      // piazzale sterrato, parcheggi e cantiere (Earth)
     } else if (Sportland.gravel(ce, cn)) {
       c.set('#d9d1bd').lerp(pal.townGround, r * 0.3);                     // blocco N5b: il piazzale sterrato davanti ai campi di Sportland
     } else if ((ctr || cn > 0) && slope < 0.84 && this._inGola(ce, cn)) {
@@ -2053,10 +2058,11 @@ const Tiles = {
     // (Street View) restano palazzi, con l'etichetta
     const sc = kind === 8 ? SCUOLE[b.name] : null;
     const church = kind === 1, pav = kind === 10, shed = kind === 6 || pav, canopy = kind === 3, school = kind === 8 && !sc?.palazzo, villa = kind === 9;
-    const wall = b.facade?.muro ? (b.facade._muro ??= new THREE.Color(b.facade.muro)) : sc?.muro ? (sc._muro ??= new THREE.Color(sc.muro))
+    const tinta = Stazione.TINTE[b.name];
+    const wall = tinta ? new THREE.Color(tinta[0]) : b.facade?.muro ? (b.facade._muro ??= new THREE.Color(b.facade.muro)) : sc?.muro ? (sc._muro ??= new THREE.Color(sc.muro))
       : pav ? (pal.pav ??= new THREE.Color('#d9cbaa')) : church || villa ? pal.stone : shed ? pal.shed : canopy ? pal.canopy : school ? pal.school[Math.floor(seed * 2)]
       : b.name === 'Case rosa' ? pal.rosa : pal.walls[Math.floor(seed * 6) % 6];
-    const roof = shed ? pal.shedRoof : church ? pal.stone : school ? pal.schoolRoof : pal.roofs[Math.floor(seed * 11) % 4];
+    const roof = tinta ? new THREE.Color(tinta[1]) : pav && b.name !== 'Padiglione Tobia Granieri' ? pal.canopyBianco ?? (pal.canopyBianco = new THREE.Color('#dcdcd8')) : shed ? pal.shedRoof : church ? pal.stone : school ? pal.schoolRoof : pal.roofs[Math.floor(seed * 11) % 4];
     const surf = church || canopy ? SURF.PLAIN : shed ? SURF.SHED : school && sc?.finestre !== undefined ? SURF.SCUOLA : b.height >= 6 ? SURF.FACADE : SURF.PLAIN;
     const c = new THREE.Color();
     rings.forEach((ring, r) => {
@@ -2085,6 +2091,7 @@ const Tiles = {
     const all = rings.flat();
     c.copy(b.facade?.tetto === 'piano' ? pal.roofs[1] : roof).multiplyScalar(0.97 + seed * 0.05);
     for (const [i, j, k] of tris) tb.tri([all[i][0], top, -all[i][1]], [all[j][0], top, -all[j][1]], [all[k][0], top, -all[k][1]], c, null, [0, 1, 0]);
+    if (tinta || (pav && b.name !== 'Padiglione Tobia Granieri')) { Stazione.tetto(tb, b, far); return; }
     // Torrini delle scale sulle palazzine (non sul profilo leggero)
     if (!far && !this.light && surf === SURF.FACADE && b.height > 9 && Math.abs(Plane.signedArea(rings[0])) > 120 && seed > 0.35) {
       const rect = Plane.orientedRect(rings[0]), a = (seed - 0.5) * rect.hl, [ce, cn] = [rect.c[0] + rect.u[0] * a, rect.c[1] + rect.u[1] * a];

@@ -10,6 +10,7 @@ import { TileBuilder, Tiles } from '../riquadri.js';
 import { Celle } from '../celle.js';
 import { Istanze, forma } from '../istanze.js';
 import { Details } from './index.js';
+import { Stazione } from '../stazione.js';
 
 /**
  * VILLETTE DEL LICEO TARANTINO (blocco N4b, piano approvato dal committente il 14/10/2026): tutto il triangolo tra Via
@@ -59,7 +60,7 @@ const Villette = {
   shouldPrepare(b) {
     if (b.kind === 13) return true;
     if (b.kind === 1 || b.kind === 7 || b.kind === 11 || b.kind === 12 || b.kind === 14 || b.kind === 15 || b.facade) return false;
-    if (b.name === 'Scuola media Santomasi') return false;
+    if (b.name === 'Scuola media Santomasi' || b.kind === 10 || Stazione.TINTE[b.name]) return false;      // i padiglioni della Fiera non sono case
     const z = this.zone(b);
     return this.activeZones.has(z);
   },

@@ -4583,12 +4583,45 @@ def stadio_fiera(elements, city):
             b['kind'], b['height'] = CITY_KIND['tribuna'], 6.0
             gone += 1
         elif any(i in geo and over(b, geo[i]) for i in PADIGLIONI):
-            b['kind'], b['height'] = CITY_KIND['padiglione'], 8.5
+            b['kind'], b['height'] = CITY_KIND['padiglione'], b['height'] if b.get('ctr') else 8.5
             pav += 1
     ring = lambda i: flat(geo[i].exterior.coords[:-1]) if i in geo else []
     print(f'  stadio e Fiera: {gone} tribune (diventano gradinate), {pav} padiglioni')
     return city, {'stadio': ring(STADIO), 'campo': ring(CAMPO), 'tribuna': ring(TRIBUNA_EST), 'anello': ring(ANELLO),
                   'fiera': ring(FIERA), 'cancello': gate}
+
+
+# stadio-ponti-grottesolagne: volumi letti sulle viste di Google Earth del committente (06/06/2024; stessa camera, sagome OSM combacianti a
+# meno di 1 m). Il capannone nuovo della Fiera non c'è né nella CTR del 2006 né in OSM: sagoma dalle foto, altezza INDICATIVA. Ha preso il
+# posto di sei edifici demoliti: i corpi nuovi ne tengono il posto nell'elenco (chi sta dopo non cambia aspetto).
+# [punto dell'edificio di prima, nome, tipo, altezza o (edificio di riferimento, m in più), sagoma]
+PALAZZO_BIANCO, CORTE, CAPANNONE_FIERA = 'Palazzo bianco', 'Fabbricato a corte', 'Capannone della Fiera'
+CORPI_EARTH = [
+    ((7, 930), CAPANNONE_FIERA, 'padiglione', 5.5, [(-1, 996), (53, 984), (33.5, 902), (-20.5, 914)]),
+    ((36, 909), CAPANNONE_FIERA, 'padiglione', 4.5, [(45.5, 923.7), (66.5, 919.5), (61, 895), (39.8, 900.3)]),
+    ((48, 937), None, 'industry', 3.5, [(52, 976), (62, 974), (54, 926), (41, 929)]),
+    ((55, 967), PALAZZO_BIANCO, 'house', 4, [(110.2, 988), (107, 981.9), (109.6, 981), (111.5, 987)]),
+    ((50, 952), PALAZZO_BIANCO, 'house', 4, [(117.8, 985.7), (115.8, 979.8), (126.8, 976.5), (128.7, 982.5)]),
+    ((41, 933), PALAZZO_BIANCO, 'house', 4, [(133.5, 981.3), (132.4, 976), (135, 975.3), (136.4, 980.8)]),
+]
+TORRE_BIANCA = [(106, 1005), (102, 982), (136, 973), (140, 996.5)]          # il corpo alto; la sagoma OSM comprende il basamento
+VUOTO_CORTE = [(182.5, 969.9), (175.7, 946.7), (171.1, 948.3), (177.7, 971.1)]
+
+
+def corpi_earth(city):
+    """Il capannone nuovo della Fiera, il palazzo bianco coi tre volumi arretrati e il vuoto del fabbricato a corte (CORPI_EARTH)."""
+    def in_punto(p):
+        b = min(city, key=lambda b: b['poly'].centroid.distance(Point(p)))
+        return b if b['poly'].centroid.distance(Point(p)) < 4 else sys.exit(f'CORPI_EARTH: nessun edificio in {p}')
+    bianco, corte = in_punto((122, 990)), in_punto((175, 961))
+    bianco.update(poly=Polygon(TORRE_BIANCA), name=PALAZZO_BIANCO, kind=CITY_KIND['house'], visto=True)
+    corte.update(poly=Polygon(corte['poly'].exterior, [VUOTO_CORTE]), name=CORTE, visto=True)
+    trovati = [in_punto(r[0]) for r in CORPI_EARTH]
+    if len({id(b) for b in trovati}) != len(trovati):
+        sys.exit('CORPI_EARTH: due righe sullo stesso edificio')
+    for b, (_, nome, tipo, alto, sagoma) in zip(trovati, CORPI_EARTH):
+        b.update(poly=Polygon(sagoma), name=nome, kind=CITY_KIND[tipo], visto=True, height=alto + (bianco['height'] if nome == PALAZZO_BIANCO else 0))
+    print(f'  dalle viste di Earth: {len(trovati)} corpi al posto di edifici demoliti, palazzo bianco {bianco["height"]} m, corte {corte["height"]} m')
 
 
 def name_places(old, city):
@@ -5260,6 +5293,7 @@ def main():
     villette(city)                              # blocco N4b: prima dei piani, che per le villette sono da 3 m
     livelli(old, city)
     city, sport = stadio_fiera(overpass_cached('stadio_fiera', STADIO_FIERA_OVERPASS), city)
+    corpi_earth(city)
     name_places(old, city)
     meninni_ruderi(city)
     scacchi = casino_scacchi(city)
