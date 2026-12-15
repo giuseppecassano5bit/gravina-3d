@@ -10,7 +10,7 @@ sulla foto, si scartano quelle nascoste (z-buffer) e si leggono:
     e sotto la gronda; posizioni entro circa mezzo metro, misure indicative (la foto ha un pixel ogni 8 cm);
   - i muri visti senza aperture, che restano ciechi come nella foto.
 Le case che nella foto non si vedono prendono la tinta della casa vista più vicina (indicativo); i lati nascosti hanno un ritmo
-di finestre indicativo, messo dal diorama (Buildings.ritmo). QUOTE e AGGIUNTE: tre volumi che nella foto del 2024 sono diversi
+di finestre indicativo, messo dal diorama (Buildings.fotoCase). QUOTE e AGGIUNTE: tre volumi che nella foto del 2024 sono diversi
 dalla CTR del 2006, con la quota letta dalla foto (indicativa).
 
 Scrive dati/case-foto.json. Serve riferimenti/foto_ponte/foto4.webp (fuori da git) e Pillow:

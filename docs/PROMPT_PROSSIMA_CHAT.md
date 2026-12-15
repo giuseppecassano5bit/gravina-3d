@@ -1,3 +1,18 @@
+# Prompt per la prossima chat: chiusura di `canyon-nord-ponte`
+
+Progetto Gravina 3D, cartella `gravina-3d`, branch `canyon-nord-ponte` (locale, né push né PR). Rispondi in italiano, conciso. Passi 1–8 fatti:
+dopo `3c4382b` i tre ritocchi approvati il 15/12/2026 sono nei commit `d21f4d0` (muri e sentiero a nord del ponte, elenchi di finestre e balconi
+liberati dopo l'avvio), `f9c0292` (rampa e pianoro della sponda ovest), `7b604e5` (Parco Robinson, conca e case). Documenti in `docs/DESIGN.md`,
+`DA_FARE.md`, `VINCOLI.md` (deroga estesa alle case sulla conca), README e CLAUDE.md.
+
+- **Limiti del committente**, rispettati dopo ogni commit: 98 MB di memoria JS nel giro di `scarico` (ora 95–97 PC, 86–88 telefono), 75 draw call
+  PC (ora 75), 360 000 triangoli telefono «centro» (ora 354 373; paracadute non servito).
+- **In attesa**: l'ok del committente a push e PR verso `main` (numeri finali e scatti prima/dopo in `docs/DA_FARE.md`). Dopo: `bosco-reale`.
+
+---
+
+(Dopo `canyon-nord-ponte`)
+
 # Prompt per la prossima chat: `bosco-reale`
 
 Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `canyon-sud-cimitero` è approvato; si passa a **`bosco-reale`**,

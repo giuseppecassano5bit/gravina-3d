@@ -356,6 +356,43 @@ nessuna istanza fissa e nessuna draw call in più.
   (−360, −420), ora si scaricano; a maglia fine resta fisso chi ha le case del centro storico.
 * **Campi a sud** (`CAMPI_SUD`): seconda zona di `Campi`, est −600…180, nord −804…−330, 102 poligoni.
 
+### Dal Ponte Acquedotto allo Stadio (branch `canyon-nord-ponte`, 14/12/2026)
+
+Stesso metodo, dalla CTR (fogli 454132 e 454131) e dal DTM, confrontato con quattro viste di Google Earth del committente (6 giugno 2024,
+solo riferimento visivo). Tutto nella mesh dei riquadri: nessuna istanza fissa e nessuna draw call in più.
+
+* **Terreno e torrente**: gola dal DTM e dalle linee quotate della CTR, acqua fra le sponde della carta. Il finto muro di roccia con le grotte
+  a nord del ponte non c'è più. Il centro storico (maglia 5 m) resta com'era: dietro le case del ponte il suo terreno arriva a 7 m sotto il vero.
+* **Via Menini** (`RIPIANI` in `genera_dati.py`): pendenza massima 18% (prima 46%), con un ripiano al posto del salto.
+* **Case su ponte e Belvedere** (zona `[-10, 165, 165, 345]` di `dati/ctr-zone.json`): sagome e altezze della CTR, casa per casa.
+* **Facciate dalla Foto 4** (`tools/foto_case.py` → `dati/case-foto.json` → `Buildings.fotoCase`): la foto obliqua è stata calibrata su 13 spigoli
+  della CTR; se ne leggono tinte, tetti e aperture, contate a mano. 91 lati visti: 86 aperture, 58 lati ciechi come nella foto.
+  Posizioni entro mezzo metro, misure a grandi linee. **Indicativi**: ritmo delle finestre sui lati nascosti, tinta delle case non visibili,
+  altezza di tre volumi cambiati dopo il 2006. Un balcone contato resta senza lastra se sporgerebbe sulla carreggiata.
+* **`src/canyon-nord.js`**: parapetto a valle e muro dell'orto di Via giudice Montea (altezze **indicative**, 0,9 e 2 m); boschi dentro i contorni
+  della CTR (`GEO.canyon_nord`: 7,6 ha di conifere, 1,8 di latifoglie), Pineta di Parco Robinson, alberi isolati e 95 gradoni di roccia
+  (`Tufara.rocce`, in comune col sud). Passo, altezza e specie **indicativi**: vicino al ponte quasi solo cipressi, più pini verso lo Stadio. La Roccia
+  dell'amore è nuda come nella foto, anche se la carta del 2006 la dà a conifere; il suo contorno (`ROCCIA`) è a occhio.
+* **Scarico**: fra il ponte e lo Stadio si tengono gli strati preparati dei riquadri con meno di 8 000 triangoli, che così si scaricano:
+  (−360, 300), (−120, 300), (−360, 540) e (−120, 540). Restano fissi quelli con le case: (−120, 60), (120, 60), (120, 300) e (120, 540)
+  (quest'ultimo scaricabile costava 1–2 MB oltre il limite di 98 MB nel giro: decisione del committente del 15/12/2026).
+* **Memoria**: dopo l'avvio `Buildings.liberaElenchi()` butta gli elenchi di finestre, balconi e vasi (circa 2 MB), che stanno già negli strati
+  dei riquadri e nelle istanze; con `&copie` restano, per `profilo-purgatorio.mjs`.
+* **Ritocchi del 15/12/2026** (tre viste di Earth del committente, solo riferimento visivo):
+  * *A nord del ponte* (`GEO.canyon_nord.muri`, `sentiero`): 30 tratti di muro della CTR (a secco, di sostegno, in calce; 537 m) e il
+    «vialetto pedonale» che scende a tornanti sotto la strada e passa sotto il ponte. Altezze **indicative** (0,45, 0,75 e 0,9 m).
+  * *Sponda ovest* (`SpondaOvest`): via i due blocchi piatti di roccia; la via sale con una pendenza sola (circa 13%) dall'impalcato (−12) alla
+    quota del DTM sul pianoro (−1,2), tornante compreso (prima 45%); il «muro sostegno» CTR fra i due bracci fatto a strati con le grotte alla
+    base; i muri della CTR lungo rampa, ciglio e prato (`muri_ovest`, 580 m) e le «strada non asf.» del margine del pianoro (`sentieri_ovest`,
+    590 m); la torre sul piccolo rudere CTR a (−92, 268), che non si disegna più come rovina.
+  * *Parco Robinson e conca* (`GEO.canyon_nord.parco`): le «aiuola» della CTR come siepi basse (1 236 m), le terrazze dai muri in calce e di
+    sostegno (636 m), la piazzetta semicircolare lastricata dal «marciapiede» CTR attorno a (135, 566); lì e fra le aiuole niente alberi.
+    Nella conca (`CONCA`) alberi **indicativi**, fitti sui bordi e radi al centro, dove nella Foto 3 c'è roccia nuda. Le case sulla conca
+    hanno sagome e gronde della CTR (zona `[110, 343, 215, 485]`) e aperture indicative (`docs/VINCOLI.md`); tolto il casotto OSM di 18 m²
+    a (192, 372), che non c'è né nella CTR né nella foto.
+* **Prove**: `canyon-nord.mjs` (le quattro angolazioni, due raccordi, le tre viste del 15/12/2026, la rampa e la conca) e `giunture.mjs`
+  (fessure fra riquadri vicini).
+
 ## 2c. Le strade per il Bosco e il P.I.P. (fase 3.4, blocco F)
 
 **Zolle.** Il diorama non è più un rettangolo solo: è fatto di tre zolle (`ZOLLE` in
