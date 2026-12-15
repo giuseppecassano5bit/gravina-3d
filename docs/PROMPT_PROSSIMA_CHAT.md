@@ -1,6 +1,6 @@
 # Prompt per la prossima chat: `bosco-reale`
 
-Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `stadio-ponti-grottesolagne` è finito in locale (15/12/2026), in attesa del sì del committente per push e PR; poi si passa a **`bosco-reale`**,
+Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `stadio-ponti-grottesolagne` è approvato (15/12/2026) e ha una PR verso `main`; dopo l'unione si passa a **`bosco-reale`**,
 ultima tappa della roadmap. Leggi `CLAUDE.md`, `docs/VINCOLI.md`, la cima di `docs/DA_FARE.md` (anche le righe su `bosco-reale`) e `docs/DESIGN.md` 1b
 (zolle e scarico) e la sezione «Bosco fitto».
 
@@ -14,13 +14,14 @@ ultima tappa della roadmap. Leggi `CLAUDE.md`, `docs/VINCOLI.md`, la cima di `do
 | | PC | Telefono | Limite |
 |---|---|---|---|
 | Draw call, massimo («osprey-alto») | 75 (margine zero) | 50 | 75 (PC) |
-| Memoria JS dopo la pulizia (`prestazioni`) | 86 MB | 81 MB | 150 MB (budget) |
+| Memoria JS dopo la pulizia (`prestazioni`) | 86 MB | 80–81 MB | 150 MB (budget) |
 | Memoria JS nel giro di `scarico` | 91–93 MB | 83–85 MB | 98 MB (limite del committente) |
 | Triangoli «centro» | 454 482 | 354 373 | 500 000 / 360 000 |
 | Triangoli «alta» | 479 754 | 306 078 | 500 000 / 360 000 |
 
 `scarico`: 165 riquadri scaricabili, rifatti identici, 45 fissi, 0 pixel diversi. Restano 5–7 MB prima dei 98 nel giro: il bosco nuovo deve
-liberare memoria (scarico di `Forest`) prima di aggiungerne. `difetti`: sotto 26, galleggia 18 (11 punti noti, `docs/DA_FARE.md`).
+liberare memoria (scarico di `Forest`) prima di aggiungerne. `difetti`: sotto 26, galleggia 18 (11 punti noti, `docs/DA_FARE.md`),
+scarpate 15 691 (le chiome dei boschi contano come terreno).
 
 **3. Vincoli prioritari del piano**
 - **Prima `Forest` scaricabile, poi gli alberi.** Oggi si costruisce all'avvio e resta sempre in memoria e nella scena (192 000 triangoli sul PC,

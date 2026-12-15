@@ -1,4 +1,4 @@
-**Stadio, due ponti, Pineta Vecchia e Grottesolagne (15/12/2026, branch `stadio-ponti-grottesolagne`, finito in locale: né push né PR)**:
+**Stadio, due ponti, Pineta Vecchia e Grottesolagne (15/12/2026, branch `stadio-ponti-grottesolagne`, approvato dal committente, PR verso `main` da unire)**:
 dettagli in `docs/DESIGN.md` 2b-bis.
 - Prove finali: `simula` 0 mancanti, `rasoio` uguale a `main`, `difetti` sotto 26 (decorative 2) e galleggia 18 come `main`, `giunture` 379 lati e 0 m di
   fessure, `interazioni`, `pages` e `richiesta` verdi, `scarico` con 0 pixel diversi nelle viste alte e nessun buco in volo.
@@ -14,6 +14,8 @@ dettagli in `docs/DESIGN.md` 2b-bis.
 - **Terreno che resta lontano dalla CTR**: alla parete nord di Grottesolagne il 31% dei punti delle curve è oltre 2 m (prima 52%), sotto lo Stadio il 26% dei
   punti «linea roccia» (prima 21%): pareti quasi verticali che la maglia da 7,5 m non segue.
 - **Via Spinazzola sotto l'arcata RFI**: un lembo di terreno alto 17–19 cm copre il bordo della carreggiata a (107, 1130). C'era già su `main`.
+- **`difetti`, 194 «scarpate» in più di `main`** (15 691 contro 15 497): sono le chiome dei boschi nuovi, 7–9 m sopra la via, che la prova scambia
+  per terreno. Controllate fino a Pineta Vecchia e Grottesolagne; le ultime 41, arrivate con Villa Margherita, non sono state guardate una per una.
 
 **Dal Ponte Acquedotto allo Stadio (15/12/2026, branch `canyon-nord-ponte`, finito in locale: né push né PR)**: dettagli in `docs/DESIGN.md` 2b-bis.
 - Passi 1–7 del piano (terreno e torrente dal DTM e dalla CTR, Via Menini al 18%, case e facciate della Foto 4, boschi e gradoni), poi `3c4382b`
