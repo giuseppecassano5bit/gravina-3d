@@ -34,12 +34,31 @@ const LuoghiBosco = {
 
   _libero: (e, n, gap) => Terrain.conformer.clearance(e, n) > gap,
 
+  /** La linea a tratti, senza i pezzi a meno di `gap` m da strade e sentieri (dove il sentiero passa, il muro si apre). */
+  _tratti(flat, gap = 0.9) {
+    const cache = this._linee ??= new Map();
+    if (cache.has(flat)) return cache.get(flat);
+    const out = [], P = DATA.pairs(flat);
+    let corre = null;
+    for (let i = 0; i + 1 < P.length; i++) {
+      const [A, B] = [P[i], P[i + 1]], m = Math.max(1, Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1]) / 1.5)), q = (k) => [A[0] + ((B[0] - A[0]) * k) / m, A[1] + ((B[1] - A[1]) * k) / m];
+      for (let k = 0; k < m; k++) {
+        const a = q(k), b = q(k + 1);
+        if (![a, b, q(k + 0.5)].every((x) => this._libero(...x, gap))) { corre = null; continue; }
+        if (!corre) out.push(corre = [a, b]);
+        else if (k) corre[corre.length - 1] = b; else corre.push(b);
+      }
+    }
+    cache.set(flat, out);
+    return out;
+  },
+
   _quercus(t, tb, Tiles, far, L) {
     const p = this.pal(), P = (f) => DATA.pairs(f), F = Tiles.formeCampo(), qui = (e, n) => Tiles.at(e, n) === t;
     // assi dell'area: u lungo l'edificio, verso il piazzale (nord-est); v verso la strada dell'anello (nord-ovest)
     const u = [0.735, 0.678], v = [-0.678, 0.735], at = (o, a, b) => [o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b];
-    for (const m of L.muri) Muri.muro(tb, P(m), t, Tiles, far, { alto: 0.9, spess: 0.15, colore: p.muro, cima: p.cima, passo: 6 });
-    for (const m of L.siepi) Muri.muro(tb, P(m), t, Tiles, far, { alto: 0.95, spess: 0.45, colore: p.siepe, cima: p.siepeSu, passo: 6 });
+    for (const m of L.muri.flatMap((f) => this._tratti(f))) Muri.muro(tb, m, t, Tiles, far, { alto: 0.9, spess: 0.15, colore: p.muro, cima: p.cima, passo: 6 });
+    for (const m of L.siepi.flatMap((f) => this._tratti(f, 1.1))) Muri.muro(tb, m, t, Tiles, far, { alto: 0.95, spess: 0.45, colore: p.siepe, cima: p.siepeSu, passo: 6 });
     for (const [x, y] of DATA.pairs(L.alberi)) CanyonNord._albero(t, tb, Tiles, F, 'pino', x, y, hash2(x * 7, y * 3), hash2(x * 3, y * 5), far);
     // cipressi e pini fra il cortile dell'edificio e la strada, e dietro la struttura coi teloni
     const pista = P(L.pista), o = Plane.centroid(pista), E = [105.1, -1795.4];        // centro della pista e dell'edificio
@@ -58,8 +77,7 @@ const LuoghiBosco = {
     if (far) return;
     this._facciate(t, tb, Tiles);
     // ringhiera sui muri dei campetti
-    for (const m of L.muri) {
-      const R = P(m);
+    for (const R of L.muri.flatMap((f) => this._tratti(f))) {
       for (let i = 0; i + 1 < R.length; i++) {
         const A = R[i], B = R[i + 1], l = Math.hypot(B[0] - A[0], B[1] - A[1]), k = Math.max(1, Math.round(l / 6));
         for (let q = 0; q < k; q++) {
@@ -122,7 +140,7 @@ const LuoghiBosco = {
 
   _masseria(t, tb, Tiles, far, M) {
     const p = this.pal(), F = Tiles.formeCampo();
-    for (const m of M.muri) Muri.muro(tb, DATA.pairs(m), t, Tiles, far, { alto: 1.1, spess: 0.2, colore: p.secco, cima: p.cima, passo: 7 });
+    for (const m of M.muri.flatMap((f) => this._tratti(f))) Muri.muro(tb, m, t, Tiles, far, { alto: 1.1, spess: 0.2, colore: p.secco, cima: p.cima, passo: 7 });
     // barriera di cipressi attorno al complesso a corte e lungo la strada
     M.cipressi.forEach((f, r) => {
       const R = DATA.pairs(f);
