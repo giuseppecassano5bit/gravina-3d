@@ -742,9 +742,12 @@ const DirupoCattedrale = {
  * muretti e torre li costruisce World.buildBridge.
  */
 const SpondaOvest = {
-  // blocco 6: impalcato a −12 (DTM −13,7 / −12,3 alle testate, Earth −11); in cima alla tagliata −7 (DTM −8,4 al tornante):
-  // la rampa a piedi sale del 12 % come prima; il pianoro, più alto, resta quello del DTM (TOP alza solo i punti più bassi)
-  END: [-74.6, 306.7], DECK: -12, TOP: -7,
+  // impalcato a −12 (DTM −13,7 / −12,3 alle testate, Earth −11); la salita finisce a −1,2, la quota del DTM sul pianoro
+  END: [-74.6, 306.7], DECK: -12, FINE: -1.2,
+  /** Il «muro sostegno» della CTR fra i due bracci della rampa, [est, nord, quota della cima] (454132: 343,5 e 343,1 m). */
+  DIVISORIO: [[-84.5, 306.7, -8.5], [-87.8, 329.2, -8.9], [-89.6, 338, -8.8]],
+  /** La torre: il piccolo «edificio diroccato» della CTR (3,5 × 3,5 m), dove la vista di Earth del 2024 mostra il campanile. */
+  TORRE: [-92, 268.3],
   /** Il pianoro (contorno indicativo dalla foto, attorno al tracciato OSM). */
   PLAT: [[-69, 314], [-66, 352], [-100, 364], [-116, 332], [-110, 296], [-98, 291], [-88, 296], [-86, 299]],
   /** Lo slargo lastricato alla quota del ponte, oltre la testata. */
@@ -770,16 +773,26 @@ const SpondaOvest = {
     this._ramp = best.map((p, j) => { if (j) acc += Math.hypot(p[0] - best[j - 1][0], p[1] - best[j - 1][1]); return [p[0], p[1], acc]; });
     return this._ramp;
   },
-  /** Distanza dalla rampa e quota della carreggiata in quel punto: { d, y, s, t } (t = frazione 0–1 della salita). */
-  onRamp(e, n) {
-    const R = this.ramp();
+  /**
+   * La salita intera: rampa, tornante e ritorno fino a (−92, 298), dove la via è alla quota del pianoro. Dal 15/12/2026 sale con una
+   * pendenza sola (13%, come le quote dei bordi nella CTR); prima la rampa finiva a −7 e il tornante faceva 3,4 m in 8.
+   */
+  salita() {
+    if (this._salita) return this._salita;
+    const R = this.ramp(), P = R.map(([e, n]) => [e, n]);
+    for (const p of this.returnPath().slice(1)) { if (p[1] < 298) break; P.push(p); }
+    let acc = 0;
+    return (this._salita = P.map((p, j) => { if (j) acc += Math.hypot(p[0] - P[j - 1][0], p[1] - P[j - 1][1]); return [p[0], p[1], acc]; }));
+  },
+  /** Distanza dalla salita e quota della carreggiata in quel punto: { d, y, s, t } (t = frazione 0–1 della salita). */
+  onRamp(e, n, R = this.salita()) {
     let best = { d: Infinity, y: this.DECK, s: 0, t: 0 };
     if (R.length < 2) return best;
-    const len = R[R.length - 1][2];
+    const S = this.salita(), len = S[S.length - 1][2];
     for (let i = 0; i + 1 < R.length; i++) {
       const [ae, an, as] = R[i], [be, bn, bs] = R[i + 1], ve = be - ae, vn = bn - an, l2 = ve * ve + vn * vn || 1;
       const u = clamp(((e - ae) * ve + (n - an) * vn) / l2, 0, 1), d = Math.hypot(e - ae - ve * u, n - an - vn * u);
-      if (d < best.d) { const sAt = lerp(as, bs, u), t = clamp(sAt / len, 0, 1); best = { d, s: sAt, t, y: lerp(this.DECK, this.TOP, t) }; }   // pendenza costante, entro il 18%
+      if (d < best.d) { const sAt = lerp(as, bs, u), t = clamp(sAt / len, 0, 1); best = { d, s: sAt, t, y: lerp(this.DECK, this.FINE, t) }; }
     }
     return best;
   },
@@ -796,8 +809,7 @@ const SpondaOvest = {
     return 1 - smoothstep(0, n < 292 && e < -88 ? 44 : 10, d);
   },
   /**
-   * Pareti di roccia della tagliata e dello slargo (strati di calcarenite con le cenge e le bocche delle grotte alla base),
-   * muretti a secco lungo la via sul pianoro e la torre sopra la Madonna della Stella (foto da drone; la torre non è in OSM:
+   * Il muro di sostegno fra i due bracci della rampa (strati di calcarenite, bocche delle grotte alla base) e la torre sopra la Madonna della Stella (foto da drone; la torre non è in OSM:
    * posizione indicativa). Nel TriBuilder del ponte: nessuna draw call in più. Tutto fuori dalle carreggiate.
    */
   build(tb, network) {
@@ -831,29 +843,6 @@ const SpondaOvest = {
         }
       }
     };
-    /** Un blocco di roccia: la sagoma (e, n) estrusa da y0 a y1, coi fianchi chiari e il pianoro sopra a lastre ed erba. */
-    const block = (pts, y0, y1) => {
-      if (pts.length < 3) return;
-      const sh = new THREE.Shape(pts.map(([e, n]) => new THREE.Vector2(e, n)));
-      const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, y0, 0);
-      tb.addGeometry(g, rock[3]);
-      const topG = new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2).translate(0, y1 + 0.03, 0);
-      tb.addGeometry(topG, new THREE.Color('#d6d0c1'));
-      // chiazze d'erba sul pianoro (foto da drone)
-      const bb = Plane.bbox(pts);
-      for (let k = 0; k < 14; k++) {
-        const e = lerp(bb[0], bb[1], rr()), n = lerp(bb[2], bb[3], rr());
-        if (!Plane.contains(pts, e, n)) continue;
-        const tuft = new THREE.CircleGeometry(0.8 + rr() * 1.4, 6).rotateX(-Math.PI / 2).translate(e, y1 + 0.06, -n);
-        tb.addGeometry(tuft, rr() < 0.5 ? new THREE.Color('#8a9654') : new THREE.Color('#77834a'));
-      }
-      this.roofs.push({ pts, top: y1 + 0.5, wall: y1 });
-    };
-    /** Il ritorno (o la rampa) spostato di lato di `off` metri: [[e, n]]. */
-    const offset = (P, off) => P.map((p, i) => {
-      const q = P[Math.min(i + 1, P.length - 1)], o = P[Math.max(i - 1, 0)], te = q[0] - o[0], tn = q[1] - o[1], l = Math.hypot(te, tn) || 1;
-      return [p[0] + (tn / l) * off, p[1] - (te / l) * off];
-    });
     const resample = (P, step) => {
       const out = [P[0]];
       for (let i = 0; i + 1 < P.length; i++) {
@@ -862,47 +851,20 @@ const SpondaOvest = {
       }
       return out;
     };
-    this.roofs = [];
-    const len = R[R.length - 1][2], ramp = resample(R.filter(([, , sAt]) => sAt <= len).map(([e, n]) => [e, n]), 2);
-    const rampS = (k) => { let acc = 0; for (let i = 1; i <= k; i++) acc += Math.hypot(ramp[i][0] - ramp[i - 1][0], ramp[i][1] - ramp[i - 1][1]); return acc; };
-    const back = resample(this.returnPath().map(([e, n]) => [e, n]), 2);
-    const top = this.TOP + 0.1, foot = this.DECK - 1.2;
-    // da che parte della rampa sta il ritorno (a ovest): il segno del lato
-    const mid = ramp[Math.floor(ramp.length / 2)], nx = ramp[Math.floor(ramp.length / 2) + 1];
-    /** +1 se `to` sta a destra di P (nel verso di P), −1 se a sinistra: offset(P, d * lato) va verso `to`. */
-    const lato = (P, to) => { const k = Math.floor(P.length / 2), [ae, an] = P[k], [be, bn] = P[Math.min(k + 1, P.length - 1)]; return Math.sign((bn - an) * (to[0] - ae) - (be - ae) * (to[1] - an)) || 1; };
-    const sideW = lato(ramp, back[Math.floor(back.length / 2)]), sideB = lato(back, ramp[Math.floor(ramp.length / 2)]);
-    const first = ramp.findIndex((p, k) => rampS(k) > 6), last = ramp.length - 3;
-    // 1. il blocco tra la rampa e la via in alto (lato ovest), fino allo slargo
-    const wRamp = offset(ramp, 2.4 * sideW).slice(first, last + 1);
-    const wBack = offset(back, 2.3 * sideB).filter(([e, n]) => n > this.LANDING[5][1] + 1);
-    const A = [...wRamp, ...wBack, [this.LANDING[4][0] - 0.6, this.LANDING[4][1]], [this.LANDING[3][0] - 0.6, this.LANDING[3][1] + 1.5]];
-    block(A, foot, top);
-    // 2. il blocco dall'altra parte della rampa, verso la gravina (la grande rupe a destra nella foto)
-    const eRamp = offset(ramp, -2.4 * sideW).slice(first, last + 1), eOut = offset(ramp, -11 * sideW).slice(first, last + 1).reverse();
-    const lowB = Math.min(foot - 2, ...eOut.map(([e, n]) => Terrain.heightAt(e, n) - 1.5));
-    block([...eRamp, ...eOut], lowB, top);
-    // il fianco esterno della rupe, verso la gravina: strati e grotte anche qui
-    const outer = [...eOut].reverse();
-    for (let k = 0; k + 1 < outer.length; k++) {
-      const [ae, an] = outer[k], [be, bn] = outer[k + 1], l = Math.hypot(be - ae, bn - an);
-      if (l < 0.05) continue;
-      const te = (be - ae) / l, tn = (bn - an) / l, oe = -sideW * tn, on = sideW * te;
-      const e = (ae + be) / 2 + oe * 0.02, n = (an + bn) / 2 + on * 0.02;
-      if (!free(e, n, 0.6)) continue;
-      face(e, n, te, tn, oe, on, l, Math.max(lowB, Terrain.heightAt(e + oe * 1.5, n + on * 1.5)), top, true);
-    }
-    // 3. le pareti a strati sui due fianchi della tagliata, con le grotte alla base
-    for (let k = first; k < last; k++) {
-      const [ae, an] = ramp[k], [be, bn] = ramp[k + 1], l = Math.hypot(be - ae, bn - an);
-      if (l < 0.05) continue;
-      const te = (be - ae) / l, tn = (bn - an) / l, sAt = rampS(k) + l / 2, f = lerp(this.DECK, this.TOP, clamp(sAt / len, 0, 1));
-      for (const side of [-1, 1]) {
-        const oe = tn * side, on = -te * side, e = (ae + be) / 2 - oe * 2.45, n = (an + bn) / 2 - on * 2.45;   // (oe, on) guarda verso la via
+    // 1. il muro di sostegno fra i due bracci: a strati, dalla via in basso alla quota della CTR (o del terreno dietro, se più alto),
+    //    con le bocche delle grotte alla base
+    const D = this.DIVISORIO;
+    for (let i = 0; i + 1 < D.length; i++) {
+      const P = resample([D[i], D[i + 1]].map(([e, n]) => [e, n]), 2);
+      for (let k = 0; k + 1 < P.length; k++) {
+        const [ae, an] = P[k], [be, bn] = P[k + 1], l = Math.hypot(be - ae, bn - an), te = (be - ae) / l, tn = (bn - an) / l;
+        const e = (ae + be) / 2, n = (an + bn) / 2, top = lerp(D[i][2], D[i + 1][2], (k + 0.5) / (P.length - 1)), basso = this.onRamp(e, n, R);
         if (!free(e, n, 0.6)) continue;
-        face(e, n, te, tn, oe, on, l, f, top, true);
+        const dietro = Terrain.heightAt(e - tn * 1.5, n + te * 1.5);                       // il braccio alto, dietro il muro
+        face(e, n, te, tn, tn, -te, l, Math.min(basso.y, top - 1), Math.max(top, dietro + 0.3), true);   // guarda a est, verso la via in basso
       }
     }
+    // 2. i muri lungo la rampa, il ciglio e il prato stanno nei riquadri (CanyonNord, GEO.canyon_nord.muri_ovest)
     // 3. i muretti a secco lungo la via sul pianoro, dal tornante verso la Madonna della Stella (foto da drone)
     const ret = this.returnPath();
     for (let i = 0; i + 1 < ret.length; i++) {
@@ -919,8 +881,8 @@ const SpondaOvest = {
       }
     }
     // 4. la torre sopra la chiesa rupestre (campanile della Madonna della Stella nelle foto dal ponte; non in OSM)
-    const [te0, tn0] = [-88.5, 284];
-    if (free(te0, tn0, 2.6)) {
+    const [te0, tn0] = this.TORRE;
+    if (free(te0, tn0, 2.2)) {
       const g = Terrain.heightAt(te0, tn0) - 0.4, st = new THREE.Color('#d9d0bc'), dk = new THREE.Color('#cfc5ae');
       slab(te0, tn0, 1, 0, 2.8, 2.8, g, g + 8.4, st);
       slab(te0, tn0, 1, 0, 3.1, 3.1, g + 8.4, g + 8.7, cap);
@@ -948,7 +910,7 @@ const SpondaOvest = {
   ground(e, n, y) {
     const w = this.plateau(e, n);
     if (w <= 0) return y;
-    let out = lerp(y, Math.max(y, this.TOP), w);
+    let out = Canyon.ok ? lerp(y, Canyon.at(e, n), w) : y;                     // 15/12/2026: il DTM com'è, senza il gradone a −7
     if (this.inLanding(e, n)) return this.DECK;
     const r = this.onRamp(e, n);
     if (r.d < 6) out = lerp(r.y, out, smoothstep(2.6, 4.4, r.d));

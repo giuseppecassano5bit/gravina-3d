@@ -2680,6 +2680,37 @@ def muri_ponte(edges):
     return out
 
 
+# Sponda ovest (Foto 2 del 15/12/2026): muri di sostegno e in calce della CTR attorno alla rampa, al pianoro e al ciglio sopra Sant'Arcangelo.
+# Il muro fra i due bracci della rampa lo costruisce SpondaOvest.build; quello lungo il prato (RAMPA_PRATO) sta sul confine «area incolto»
+# della CTR, dove la foto mostra il muro continuo (INDICATIVO).
+RAMPA_OVEST = box(-125, 190, -62, 352)
+RAMPA_DIVISORIO = [(-84.5, 306.7), (-87.8, 329.2), (-90.3, 340.9)]
+RAMPA_PRATO = [(-125, 260.7), (-140, 254), (-158, 246.5), (-176, 239.5), (-197, 233.5), (-213, 230.2), (-247, 226.2)]
+
+
+def muri_ovest(edges):
+    """Come muri_ponte, per la sponda ovest."""
+    zips = fogli_puglia.zip_ctr()
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.6, quad_segs=6) for e in edges if LineString(e['poly']).intersects(RAMPA_OVEST.buffer(130))]
+                            + [LineString(RAMPA_DIVISORIO).buffer(1.5), LineString([(27, 287.5), (-71, 306)]).buffer(5)])
+    out = []
+    for descr, tipo in (('muro sostegno', 1), ('muro in calce', 2)):
+        L = [g for l in opere.linee_ctr(zips, descr) for m in [shapely.force_2d(l).intersection(RAMPA_OVEST).difference(vie)] for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 0.1]
+        if tipo == 2:
+            m = LineString(RAMPA_PRATO).difference(vie)
+            L += list(getattr(m, 'geoms', [m]))
+        u = shapely.line_merge(shapely.union_all(L))
+        out += [[tipo, flat(g.simplify(0.3).coords)] for g in getattr(u, 'geoms', [u]) if g.length > 2.5]
+    # i sentieri sul margine del pianoro: le «strada non asf.» della CTR lontane dalle vie del diorama
+    lontane = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 2.5) for e in edges if LineString(e['poly']).intersects(RAMPA_OVEST.buffer(130))])
+    S = [g for l in opere.linee_ctr(zips, 'strada non asf') for m in [shapely.force_2d(l).intersection(RAMPA_OVEST.buffer(60)).difference(lontane)] for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString']
+    u = shapely.line_merge(shapely.union_all(S)) if S else None
+    sentieri = [flat(g.simplify(0.3).coords) for g in (getattr(u, 'geoms', [u]) if u else []) if g.length > 8]
+    print(f'  sentieri della sponda ovest: {len(sentieri)} tratti, {sum(LineString(list(zip(p[::2], p[1::2]))).length for p in sentieri):.0f} m')
+    print(f'  muri della sponda ovest: {len(out)} tratti, {sum(LineString(list(zip(p[::2], p[1::2]))).length for _, p in out):.0f} m')
+    return out, sentieri
+
+
 def canyon_nord_ctr(dtm_at, edges):
     """GEO.canyon_nord: {conifere, latifoglie: [contorni], alberi: [est, nord…], gradoni}."""
     from ctr_puglia import ctr_layer, ctr_punti
@@ -2692,7 +2723,7 @@ def canyon_nord_ctr(dtm_at, edges):
     gradoni = gradoni_ctr(zips, zona, dtm_at)
     print(f'  dal ponte allo stadio: conifere {sum(g.area for g in conifere) / 1e4:.1f} ha, latifoglie {sum(g.area for g in latifoglie) / 1e4:.1f} ha, {len(alberi)} alberi isolati, {len(gradoni)} gradoni di roccia')
     anelli = lambda L: [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in L]
-    return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni, 'muri': muri_ponte(edges), 'sentiero': flat(PONTE_SENTIERO)}
+    return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni, 'muri': muri_ponte(edges), **dict(zip(('muri_ovest', 'sentieri_ovest'), muri_ovest(edges))), 'sentiero': flat(PONTE_SENTIERO)}
 
 
 # Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza

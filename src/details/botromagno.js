@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Plane, TAU, clamp, hash2, lerp, rng, valueNoise } from '../util.js';
 import { COVER } from '../dati.js';
-import { Relief, Terrain } from '../terreno.js';
+import { Relief, SpondaOvest, Terrain } from '../terreno.js';
 import { Botromagno, Tiles } from '../riquadri.js';
 
 /** Metodi di Details per questo luogo: li aggiunge details/tutti.js. */
@@ -47,6 +47,7 @@ const metodiBotromagno = {
 
     // ── Rovine: muri a secco sul contorno reale ──
     ruins.forEach((ruin, ri) => {
+      if (Plane.contains(ruin.pts, ...SpondaOvest.TORRE)) return;      // 15/12/2026: lì c'è la torre (SpondaOvest.build)
       const pts = ruin.pts, rnd = rng(9001 + ri), ccw = Plane.signedArea(pts) > 0;
       const th = clamp(Math.sqrt(ruin.area) * 0.12 + 0.25, 0.3, 0.6);
       let along = 0;

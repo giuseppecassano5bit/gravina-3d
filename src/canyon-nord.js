@@ -89,10 +89,11 @@ const CanyonNord = {
    * Muri della CTR attorno al ponte e il sentiero terrazzato sotto la strada (Foto 1 del 15/12/2026). Il sentiero è una soletta bassa
    * che spiana il pendio; INDICATIVI altezze e larghezza (1,4 m). Da lontano solo i muri lungo la strada.
    */
-  _terrazzi(t, tb, Tiles, far) {
+  _terrazzi(t, tb, Tiles, far, ovest = false) {
     const pal = this.pal(), STILE = [{ alto: 0.45, spess: 0.22, colore: pal.secco, cima: pal.secco }, { alto: 0.75, spess: 0.2, colore: pal.muro, cima: pal.cima }, { alto: 0.9, spess: 0.16, colore: pal.muro, cima: pal.cima }];
-    for (const [tipo, f] of GEO.canyon_nord.muri) if (!far || tipo) Muri.muro(tb, DATA.pairs(f), t, Tiles, far, { ...STILE[tipo], passo: 4 });
-    if (!far) Muri.muro(tb, DATA.pairs(GEO.canyon_nord.sentiero), t, Tiles, far, { alto: 0.07, spess: 0.7, colore: pal.secco, cima: pal.ghiaia, passo: 3 });
+    for (const [tipo, f] of ovest ? GEO.canyon_nord.muri_ovest : GEO.canyon_nord.muri) if (!far || tipo) Muri.muro(tb, DATA.pairs(f), t, Tiles, far, { ...STILE[tipo], passo: 4 });
+    if (!far && ovest) for (const f of GEO.canyon_nord.sentieri_ovest ?? []) Muri.muro(tb, DATA.pairs(f), t, Tiles, far, { alto: 0.06, spess: 0.6, colore: pal.secco, cima: pal.ghiaia, passo: 3 });
+    if (!far && !ovest) Muri.muro(tb, DATA.pairs(GEO.canyon_nord.sentiero), t, Tiles, far, { alto: 0.07, spess: 0.7, colore: pal.secco, cima: pal.ghiaia, passo: 3 });
   },
 
   /** I boschi del riquadro: griglia scomposta, più gli alberi isolati della CTR. Sul telefono due su tre; da lontano uno su due. */
@@ -126,6 +127,7 @@ const CanyonNord = {
       this._piante(t, tb, Tiles, far);
     }
     if (GEO.canyon_nord && t.e0 < 86 && t.e1 > -32 && t.n0 < 337 && t.n1 > 213) this._terrazzi(t, tb, Tiles, far);
+    if (GEO.canyon_nord && t.e0 < -62 && t.e1 > -250 && t.n0 < 352 && t.n1 > 190) this._terrazzi(t, tb, Tiles, far, true);   // la sponda ovest
     if (t.e0 > 60 || t.e1 < 0 || t.n0 > 300 || t.n1 < 165) return;
     const pal = this.pal();
     for (const P of this._parapetto(Tiles.net)) Muri.muro(tb, P, t, Tiles, far, { alto: 0.9, spess: 0.2, colore: pal.muro, cima: pal.cima, passo: 4 });
