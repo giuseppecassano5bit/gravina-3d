@@ -10,6 +10,36 @@ import { VehicleFactory } from './mezzi.js';
  * con doppie derive verticali e ali alte con due gondole motore (nacelles) orientabili e due grandi rotori
  * tripala controrotanti che girano veloci in volo.
  */
+
+/** Più pezzi in una geometria sola: [geometria, colore, ruvidezza, metallo]; ruvidezza e metallo restano quelli di ogni pezzo (`aFin`). */
+function fondi(pezzi) {
+  const pos = [], nor = [], col = [], fin = [], c = new THREE.Color();
+  for (const [geo, hex, ruvido, metallo] of pezzi) {
+    const g = geo.toNonIndexed(), n = g.attributes.position.count;
+    c.set(hex);
+    for (const x of g.attributes.position.array) pos.push(x);
+    for (const x of g.attributes.normal.array) nor.push(x);
+    for (let i = 0; i < n; i++) { col.push(c.r, c.g, c.b); fin.push(ruvido, metallo); }
+  }
+  const out = new THREE.BufferGeometry();
+  for (const [nome, a, k] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['aFin', fin, 2]]) out.setAttribute(nome, new THREE.Float32BufferAttribute(a, k));
+  return out;
+}
+
+/** Materiale di gondole e rotori: colore, ruvidezza e metallo per vertice. */
+function materialeFuso() {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, flatShading: true });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin;\nvarying vec2 vFin;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFin = aFin;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vFin;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor *= vFin.x;')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= vFin.y;');
+  };
+  m.customProgramCacheKey = () => 'gravina-osprey';
+  return m;
+}
+
 VehicleFactory.register('osprey', () => {
   const { Shop, F, fin, M4 } = VehicleFactory;
   const k = new Shop('osprey');
@@ -78,57 +108,33 @@ VehicleFactory.register('osprey', () => {
   k.box(0.12, 0.08, 0.2, F.blinkR, [7.6, 2.95, 0.5]);  // Destra verde
   k.box(0.12, 0.15, 0.15, F.drl, [-3.4, 5.8, -9.6]);   // Stroboscopica bianca
 
-  // 8. Gondole motore basculanti (Nacelles) e rotori mobili
-  const nacelles = [], rotors = [];
+  // 8. Gondole motore basculanti (Nacelles) e rotori mobili. Due mesh per lato (bosco-reale): erano nove, 18 draw call in tutto
+  const nacelles = [], rotors = [], materiale = materialeFuso();
   const makeNacelle = (side) => {
     const nacRoot = new THREE.Group();
     nacRoot.position.set(7.6 * side, 2.95, 0.5);
 
-    // Corpo della gondola cilindrico aerodinamico
-    const nacMat = new THREE.MeshStandardMaterial({ color: 0x43494f, roughness: 0.72, metalness: 0.25, flatShading: true });
-    const nacGeom = new THREE.CylinderGeometry(0.56, 0.56, 3.8, 10);
-    nacGeom.rotateX(Math.PI / 2);
-    const nacMesh = new THREE.Mesh(nacGeom, nacMat);
-    nacMesh.position.set(0, 0, 0.3);
-    nacMesh.castShadow = true;
-    nacRoot.add(nacMesh);
+    // Corpo della gondola, presa d'aria frontale e mozzo ogivale: una mesh sola
+    const gondola = new THREE.Mesh(fondi([
+      [new THREE.CylinderGeometry(0.56, 0.56, 3.8, 10).rotateX(Math.PI / 2).translate(0, 0, 0.3), 0x43494f, 0.72, 0.25],
+      [new THREE.TorusGeometry(0.52, 0.08, 4, 10).translate(0, 0, 2.2), 0x222528, 0.8, 0],
+      [new THREE.CylinderGeometry(0.12, 0.46, 1.1, 8).rotateX(Math.PI / 2).translate(0, 0, 2.65), 0x1a1c1e, 0.6, 0.4],
+    ]), materiale);
+    gondola.name = 'gondola';
+    gondola.castShadow = true;
+    nacRoot.add(gondola);
 
-    // Presa d'aria frontale
-    const rimGeom = new THREE.TorusGeometry(0.52, 0.08, 4, 10);
-    const rimMesh = new THREE.Mesh(rimGeom, new THREE.MeshStandardMaterial({ color: 0x222528, roughness: 0.8, flatShading: true }));
-    rimMesh.position.set(0, 0, 2.2);
-    nacRoot.add(rimMesh);
-
-    // Mozzo centrale ogivale del rotore
-    const hubGeom = new THREE.CylinderGeometry(0.12, 0.46, 1.1, 8);
-    hubGeom.rotateX(Math.PI / 2);
-    const hubMesh = new THREE.Mesh(hubGeom, new THREE.MeshStandardMaterial({ color: 0x1a1c1e, roughness: 0.6, metalness: 0.4, flatShading: true }));
-    hubMesh.position.set(0, 0, 2.65);
-    nacRoot.add(hubMesh);
-
-    // Gruppo rotore tripala
-    const rotorGroup = new THREE.Group();
-    rotorGroup.position.set(0, 0, 2.85);
-
-    const bladeMat = new THREE.MeshStandardMaterial({ color: 0x181a1d, roughness: 0.7, flatShading: true });
-    const tipMat = new THREE.MeshStandardMaterial({ color: 0xc49a2a, roughness: 0.5, flatShading: true });
+    // Rotore tripala: le tre pale con le punte gialle in una mesh, che gira attorno al proprio asse z
+    const pale = [];
     for (let i = 0; i < 3; i++) {
-      const bladeArm = new THREE.Group();
-      bladeArm.rotation.z = (i / 3) * TAU;
-
-      const bladeGeom = new THREE.BoxGeometry(0.48, 5.2, 0.05);
-      bladeGeom.translate(0, 2.7, 0);
-      const bladeMesh = new THREE.Mesh(bladeGeom, bladeMat);
-      bladeMesh.castShadow = true;
-      bladeArm.add(bladeMesh);
-
-      const tipGeom = new THREE.BoxGeometry(0.48, 0.5, 0.06);
-      tipGeom.translate(0, 5.2, 0);
-      const tipMesh = new THREE.Mesh(tipGeom, tipMat);
-      bladeArm.add(tipMesh);
-
-      rotorGroup.add(bladeArm);
+      const a = (i / 3) * TAU;
+      pale.push([new THREE.BoxGeometry(0.48, 5.2, 0.05).translate(0, 2.7, 0).rotateZ(a), 0x181a1d, 0.7, 0],
+        [new THREE.BoxGeometry(0.48, 0.5, 0.06).translate(0, 5.2, 0).rotateZ(a), 0xc49a2a, 0.5, 0]);
     }
+    const rotorGroup = new THREE.Mesh(fondi(pale), materiale);
+    rotorGroup.name = 'rotore';
+    rotorGroup.castShadow = true;
+    rotorGroup.position.set(0, 0, 2.85);
     nacRoot.add(rotorGroup);
 
     k.extra.push(nacRoot);
