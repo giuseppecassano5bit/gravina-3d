@@ -2766,18 +2766,24 @@ def canyon_nord_ctr(dtm_at, edges):
 # Pineta Vecchia, Parco Grottesolagne e i boschi della lama (stadio-ponti-grottesolagne, 15/12/2026): contorni «bosco di conifere» della CTR
 # e la «rete metallica» attorno al campo in terra. A sud di n 790 ci pensa canyon_nord_ctr.
 PINETE = (-420, 1160, 790, 1520)
-VILLA_MARGHERITA = (670, 920, 870, 1130)     # est, nord, est, nord: i boschi della villa
+VILLA_MARGHERITA = (670, 925, 868, 1135)     # est, nord, est, nord: dove si prende il «muro in calce» della CTR (810 m)
+# mezzeria dei «vialetti pedonali» (la CTR ne dà i due bordi, circa 2 m)
+VIALETTI_VILLA = [[(708, 970.5), (773, 944)], [(747, 1037.5), (761.5, 1012)], [(791, 1010.5), (773, 1025), (754, 1001.5)]]
 RETE_CAMPO = [(544.2, 1166.8), (572.7, 1284.3), (648.4, 1266.4), (619.8, 1148.8)]
 
 
-def pinete_ctr():
-    """GEO.pinete: {boschi: [[contorno, buchi…]], rete}."""
+def pinete_ctr(edges):
+    """GEO.pinete: {boschi: [[contorno, buchi…]], rete, muri, vialetti}; muri e vialetti di Villa Margherita."""
     from ctr_puglia import ctr_layer
     zona, villa = box(PINETE[0], PINETE[2], PINETE[1], PINETE[3]), box(*VILLA_MARGHERITA)
     u = shapely.union_all([Polygon(r).buffer(0.4) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', 'bosco di conifere') if len(r) > 3]).intersection(zona).buffer(-0.4)
-    boschi = [g for g in getattr(u, 'geoms', [u]) if g.area > 150 and not villa.contains(g.centroid)]
-    print(f'  pinete a nord dello stadio: {len(boschi)} boschi, {sum(g.area for g in boschi) / 1e4:.1f} ha')
-    return {'boschi': [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in boschi], 'rete': flat(RETE_CAMPO)}
+    boschi = [g for g in getattr(u, 'geoms', [u]) if g.area > 150]
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.7, quad_segs=6) for e in edges if LineString(e['poly']).intersects(villa)])
+    u = shapely.line_merge(shapely.union_all([shapely.force_2d(l) for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'muro in calce') if l.intersects(villa)]).intersection(villa).difference(vie))
+    muri = [g.simplify(0.3) for g in getattr(u, 'geoms', [u]) if g.geom_type == 'LineString' and g.length > 3]
+    print(f'  pinete a nord dello stadio: {len(boschi)} boschi, {sum(g.area for g in boschi) / 1e4:.1f} ha; muro di Villa Margherita {sum(g.length for g in muri):.0f} m')
+    return {'boschi': [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in boschi], 'rete': flat(RETE_CAMPO),
+            'muri': [flat(g.coords) for g in muri], 'vialetti': [flat(v) for v in VIALETTI_VILLA]}
 
 
 # Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza
@@ -5359,7 +5365,7 @@ def main():
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
-        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'pinete': pinete_ctr(), 'scacchi': scacchi, 'sportland': sport_n5b,
+        'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'pinete': pinete_ctr(edges + deco), 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},
     }

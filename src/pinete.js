@@ -1,15 +1,17 @@
-// Pineta Vecchia, Parco Grottesolagne e i boschi della lama (15/12/2026, branch stadio-ponti-grottesolagne).
+// Pineta Vecchia, Parco Grottesolagne, Villa Margherita e i boschi della lama (15/12/2026, branch stadio-ponti-grottesolagne).
 import * as THREE from 'three';
 import { Plane, hash2 } from './util.js';
 import { DATA, GEO } from './dati.js';
 import { Terrain } from './terreno.js';
 import { CanyonNord } from './canyon-nord.js';
 import { Stazione } from './stazione.js';
+import { Muri } from './muri.js';
 
 /**
- * Da GEO.pinete (CTR 1:5000, volo 2006): contorno dei boschi di conifere e «rete metallica» attorno al campo. Sulle viste di Earth del
+ * Da GEO.pinete (CTR 1:5000, volo 2006): contorno dei boschi di conifere e «rete metallica» attorno al campo; di Villa Margherita
+ * anche il «muro in calce» e i vialetti. Sulle viste di Earth del
  * committente (giugno 2024) i boschi hanno ancora quel contorno e gli angoli del campo combaciano entro 1,5 m. INDICATIVI: passo, altezza
- * e specie degli alberi, altezza della rete e delle porte. Tutto nella mesh dei riquadri (niente istanze): si scarica e si rifà con loro;
+ * e specie degli alberi, altezza di muro (2 m), rete e porte. Tutto nella mesh dei riquadri (niente istanze): si scarica e si rifà con loro;
  * da lontano un albero su due, di 4 triangoli, senza rete né porte; oltre i 900 m (`far` = 'molto') uno su quattro.
  */
 const Pinete = {
@@ -31,11 +33,26 @@ const Pinete = {
         const h1 = hash2(i * 13 + 7, j * 29 + 5), h2 = hash2(i * 5 + 31, j * 11 + 3);
         if (h1 > 0.95 || (far === 'molto' ? (i | j) & 1 : far && (i + j) & 1) || (!far && Tiles.light && (i + 2 * j) % 3 === 0)) continue;      // sul telefono due su tre
         const e = (i + (h1 - 0.5) * 0.75) * p, n = (j + (h2 - 0.5) * 0.75) * p;
-        if (Tiles.at(e, n) !== t || !this.inBosco(e, n) || Stazione.suolo(e, n) || this._sottoPonte(Tiles, e, n)) continue;
+        if (Tiles.at(e, n) !== t || !this.inBosco(e, n) || Stazione.suolo(e, n) || this._sottoPonte(Tiles, e, n) || this._vialetto(e, n)) continue;
         CanyonNord._albero(t, tb, Tiles, F, hash2(i * 3 + 1, j * 7 + 13) < 0.12 ? 'cipresso' : 'pino', e, n, h1, h2, far);
       }
     }
+    if (far !== 'molto' && GEO.pinete && t.e0 < 870 && t.e1 > 670 && t.n0 < 1137 && t.n1 > 920) {                  // Villa Margherita
+      const C = this._cv ??= { muro: new THREE.Color('#e0d7c0'), cima: new THREE.Color('#ece5d2'), ghiaia: new THREE.Color('#d9cba9') };
+      for (const f of GEO.pinete.muri) Muri.muro(tb, DATA.pairs(f), t, Tiles, far, { alto: 2, spess: 0.2, colore: C.muro, cima: C.cima, passo: 5 });
+      if (!far) for (const f of GEO.pinete.vialetti) Muri.muro(tb, DATA.pairs(f), t, Tiles, far, { alto: 0.07, spess: 2, colore: C.ghiaia, cima: C.ghiaia, passo: 4 });
+    }
     if (!far) this._campo(t, tb, Tiles);
+  },
+
+  /** Su un vialetto della villa o a meno di 1,8 m dal suo asse: lì niente tronchi. */
+  _vialetto(e, n) {
+    if (e < 700 || e > 800 || n < 935 || n > 1045) return false;
+    return (GEO.pinete.vialetti ?? []).some((f) => DATA.pairs(f).some(([a, b], i, P) => {
+      if (!i) return false;
+      const [x, y] = P[i - 1], u = a - x, v = b - y, k = Math.min(1, Math.max(0, ((e - x) * u + (n - y) * v) / (u * u + v * v)));
+      return Math.hypot(e - x - u * k, n - y - v * k) < 1.8;
+    }));
   },
 
   /** A meno di 6 m dall'asse dei binari (ponti compresi): gola e arcate restano libere. */
