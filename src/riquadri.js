@@ -1344,9 +1344,11 @@ const Tiles = {
     // qui sopra, gli edifici con la sagoma più semplice e i binari; niente alberi. Solo nei riquadri senza monumenti né
     // case del centro storico (`_molto`): lì la skyline resta quella del livello lontano.
     const molto = this._molto(t, pre);
+    let s9b = s9;
     if (molto) {
       for (const b of t.buildings) this._building(tb, b, 'molto');
       Pinete.build(t, tb, this, 'molto');
+      s9b = tb.n;
       this._rails(t, tb);
     }
     const s10 = tb.n;
@@ -1358,7 +1360,7 @@ const Tiles = {
     // `controllo`, di tutti e due i livelli), non le superfici.
     t.ranges = {
       terreno: [0, s0], vie: [s0, s1], edifici: [s1, s2], dettagli: [s1d, s2], alberi: [s2, s3], comuni: [s3, s5], lontano: [s5, s9], edificiLontani: [s5, s6], alberiLontani: [s6, s7], vieLontane: [s7, s8], terrenoLontano: [s8, s9],
-      molto: [s9, s10], controllo: [[s1, s3], [s3, s4], [s5, s7], [s9, s10]],
+      molto: [s9, s10], controllo: [[s1, s3], [s3, s4], [s5, s7], [s9, s9b]], binari: [s4, s5],
     };
     t.lod = { near: [0, s5], far: [s3, s9], molto: molto ? [s7, s10] : null };
     if (tb.runs) t.fonti = tb.runs;                    // fase 4, blocco 1: fonti dei triangoli (solo con ?debug&fonti)

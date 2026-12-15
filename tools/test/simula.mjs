@@ -56,10 +56,10 @@ const r = await page.evaluate(() => {
       (grid.get(k) ?? grid.set(k, []).get(k)).push([e, n, S[i * 3 + 1], edge.width / 2 - 0.2]);
     }
   }
-  const onRoad = (e, n, y) => {
+  const onRoad = (e, n, y, mezza = Infinity, luce = 3.2) => {
     const ci = Math.floor(e / C), cj = Math.floor(n / C);
     for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
-      for (const [se, sn, sy, h] of grid.get(i * 10007 + j) ?? []) if (y > sy + 0.3 && y < sy + 3.2 && Math.hypot(se - e, sn - n) < h) return true;
+      for (const [se, sn, sy, h] of grid.get(i * 10007 + j) ?? []) if (y > sy + 0.3 && y < sy + luce && Math.hypot(se - e, sn - n) < Math.min(h, mezza)) return true;
     }
     return false;
   };
@@ -75,6 +75,8 @@ const r = await page.evaluate(() => {
   // e binari sono superfici.
   const tiles = new Map(g.Tiles.list.map((t) => [t.mesh, t.ranges]));
   // (di tutti e due i livelli di dettaglio: t.ranges.controllo)
+  // Ponti ferroviari (bosco-reale): i binari sono superfici, ma sulla mezzeria (1,6 m per parte) il mezzo deve avere 3 m di luce.
+  const suiBinari = (o, i) => { const r = tiles.get(o)?.binari, t = Math.floor(i / 3); return !!r && t >= r[0] && t < r[1]; };
   const checked = (o, i) => { const r = tiles.get(o); if (!r) return true; const t = Math.floor(i / 3); return r.controllo.some(([a, b]) => t >= a && t < b); };
   g.scene.traverse((o) => {
     if (!o.isMesh || esclusa(o)) return;
@@ -82,9 +84,10 @@ const r = await page.evaluate(() => {
     for (let k = 0; k < count; k++) {
       if (o.isInstancedMesh) { o.getMatrixAt(k, m); m.premultiply(o.matrixWorld); } else m.copy(o.matrixWorld);
       for (let i = 0; i < P.count; i++) {
-        if (!checked(o, i)) continue;
+        const ferro = suiBinari(o, i);
+        if (!ferro && !checked(o, i)) continue;
         v.fromBufferAttribute(P, i).applyMatrix4(m);
-        if (onRoad(v.x, -v.z, v.y)) {
+        if (ferro ? onRoad(v.x, -v.z, v.y, 1.6, 3) : onRoad(v.x, -v.z, v.y)) {
           const key = `${o.name || o.parent?.name || '?'} vicino a ${Math.round(v.x / 5) * 5} ${Math.round(-v.z / 5) * 5}`;
           dettagli[key] = (dettagli[key] ?? 0) + 1;
         }
