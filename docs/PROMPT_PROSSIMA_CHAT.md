@@ -1,24 +1,25 @@
 # Prompt per la prossima chat: `bosco-reale`
 
-Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `canyon-nord-ponte` è approvato (15/12/2026); si passa a **`bosco-reale`**,
+Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `stadio-ponti-grottesolagne` è finito in locale (15/12/2026), in attesa del sì del committente per push e PR; poi si passa a **`bosco-reale`**,
 ultima tappa della roadmap. Leggi `CLAUDE.md`, `docs/VINCOLI.md`, la cima di `docs/DA_FARE.md` (anche le righe su `bosco-reale`) e `docs/DESIGN.md` 1b
 (zolle e scarico) e la sezione «Bosco fitto».
 
 **1. Controlli iniziali, prima di tutto**
-- La PR di `canyon-nord-ponte` è unita su `main`? (`gh pr list --state all --head canyon-nord-ponte`). Se è ancora aperta, fermati e chiedi: non unirla da solo.
-- Dopo l'unione: `main` locale aggiornato, branch `canyon-nord-ponte` eliminato in locale e su GitHub (solo quello), deploy di Pages riuscito
+- La PR di `stadio-ponti-grottesolagne` è unita su `main`? (`gh pr list --state all --head stadio-ponti-grottesolagne`). Se manca o è ancora aperta, fermati e chiedi: non aprirla né unirla da solo.
+- Dopo l'unione: `main` locale aggiornato, branch `stadio-ponti-grottesolagne` eliminato in locale e su GitHub (solo quello), deploy di Pages riuscito
   (`gh run list`), `npm run pages` verde e sito pubblico aperto senza errori. Poi `git switch -c bosco-reale` da `main`.
 
-**2. Numeri di partenza** (15/12/2026, fine di `canyon-nord-ponte`, da non peggiorare)
+**2. Numeri di partenza** (15/12/2026, fine di `stadio-ponti-grottesolagne`, da non peggiorare)
 
 | | PC | Telefono | Limite |
 |---|---|---|---|
 | Draw call, massimo («osprey-alto») | 75 (margine zero) | 50 | 75 (PC) |
-| Memoria JS dopo la pulizia (`prestazioni`) | 88 MB | 84 MB | 150 MB (budget) |
-| Memoria JS nel giro di `scarico` | 95–97 MB | 86–88 MB | 98 MB (limite del committente) |
+| Memoria JS dopo la pulizia (`prestazioni`) | 86 MB | 81 MB | 150 MB (budget) |
+| Memoria JS nel giro di `scarico` | 91–93 MB | 83–85 MB | 98 MB (limite del committente) |
 | Triangoli «centro» | 454 482 | 354 373 | 500 000 / 360 000 |
+| Triangoli «alta» | 479 754 | 306 078 | 500 000 / 360 000 |
 
-`scarico`: 165 riquadri scaricabili, rifatti identici, 45 fissi, 0 pixel diversi. Restano 1–3 MB prima dei 98 nel giro: il bosco nuovo deve
+`scarico`: 165 riquadri scaricabili, rifatti identici, 45 fissi, 0 pixel diversi. Restano 5–7 MB prima dei 98 nel giro: il bosco nuovo deve
 liberare memoria (scarico di `Forest`) prima di aggiungerne. `difetti`: sotto 26, galleggia 18 (11 punti noti, `docs/DA_FARE.md`).
 
 **3. Vincoli prioritari del piano**
