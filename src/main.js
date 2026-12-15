@@ -126,6 +126,8 @@ async function main() {
   areas.forEach((a) => { if (a.kind === 'green' && Plane.contains(a.pts, 139.2, -131.2)) a.kind = 'paved'; });
   // Blocco M2: la Pineta Parco Robinson (OSM w473031981) sta nel terreno disegnato a mano: prato e pini da qui
   if (GEO.m2?.robinson?.length) { const pts = DATA.pairs(GEO.m2.robinson); areas.push({ kind: 'green', pine: true, pts, bb: Plane.bbox(pts) }); }
+  // 15/12/2026: la piazzetta semicircolare del Parco Robinson (il «marciapiede» della CTR), lastricata, prima del prato
+  if (GEO.canyon_nord?.parco) { const pts = DATA.pairs(GEO.canyon_nord.parco.piazzetta); areas.unshift({ kind: 'paved', pts, bb: Plane.bbox(pts) }); }
 
   // Mondo: prima il centro storico, la città arriva dopo (riquadri in sottofondo)
   ui.setStatus('Terreno, case e monumenti…');

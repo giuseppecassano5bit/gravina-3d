@@ -2711,6 +2711,30 @@ def muri_ovest(edges):
     return out, sentieri
 
 
+# Parco Robinson (Foto 3 del 15/12/2026): le «aiuola» della CTR diventano siepi basse, i «muro in calce» e «muro sostegno» le terrazze;
+# la piazzetta semicircolare è il «marciapiede» della CTR attorno a (135, 566). Lì e fra le aiuole niente alberi (`libero`).
+PARCO = box(25, 495, 245, 620)
+PIAZZETTA = [(135.5, 553.0), (130.4, 554.3), (127.6, 555.2), (125.2, 556.9), (123.1, 559.0), (121.7, 561.5), (120.9, 564.3), (120.8, 567.3), (121.5, 570.5), (123.0, 573.4),
+             (125.3, 575.8), (128.1, 577.5), (131.3, 578.4), (137, 578.4), (139, 571), (138, 560)]
+# la conca sotto le case di Via Menini e del Belvedere: «area incolto» della CTR, alberi e macchia indicativi (Foto 3)
+CONCA = [(82, 470), (95, 482), (128, 486), (160, 482), (178, 470), (176, 440), (168, 410), (160, 390), (140, 378), (110, 380), (90, 395), (80, 425)]
+
+
+def parco_robinson(edges):
+    zips = fogli_puglia.zip_ctr()
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.6, quad_segs=6) for e in edges if LineString(e['poly']).intersects(PARCO)])
+    def linee(descr, zona=PARCO, minimo=2):
+        L = [g for l in opere.linee_ctr(zips, descr) for m in [shapely.force_2d(l).intersection(zona).difference(vie)] for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 0.1]
+        u = shapely.line_merge(shapely.union_all(L)) if L else None
+        return [g for g in (getattr(u, 'geoms', [u]) if u else []) if g.length > minimo]
+    siepi, muri = linee('aiuola'), linee('muro in calce', box(30, 505, 180, 610)) + linee('muro sostegno', box(30, 505, 180, 610))
+    libero = shapely.union_all([g.buffer(3.5) for g in siepi] + [Polygon(PIAZZETTA).buffer(2)]).buffer(1.5).buffer(-1.5)
+    libero = [p for p in getattr(libero, 'geoms', [libero]) if p.area > 30]
+    print(f'  Parco Robinson dalla CTR: {sum(g.length for g in siepi):.0f} m di siepi, {sum(g.length for g in muri):.0f} m di muri, {sum(p.area for p in libero):.0f} m² senza alberi')
+    return {'siepi': [flat(g.simplify(0.3).coords) for g in siepi], 'muri': [flat(g.simplify(0.3).coords) for g in muri],
+            'libero': [flat(p.exterior.simplify(0.5).coords) for p in libero], 'piazzetta': flat(PIAZZETTA), 'conca': flat(CONCA)}
+
+
 def canyon_nord_ctr(dtm_at, edges):
     """GEO.canyon_nord: {conifere, latifoglie: [contorni], alberi: [est, nord…], gradoni}."""
     from ctr_puglia import ctr_layer, ctr_punti
@@ -2723,7 +2747,7 @@ def canyon_nord_ctr(dtm_at, edges):
     gradoni = gradoni_ctr(zips, zona, dtm_at)
     print(f'  dal ponte allo stadio: conifere {sum(g.area for g in conifere) / 1e4:.1f} ha, latifoglie {sum(g.area for g in latifoglie) / 1e4:.1f} ha, {len(alberi)} alberi isolati, {len(gradoni)} gradoni di roccia')
     anelli = lambda L: [[flat(c.simplify(0.8).coords[:-1]) for c in (g.exterior, *g.interiors) if c.length > 20] for g in L]
-    return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni, 'muri': muri_ponte(edges), **dict(zip(('muri_ovest', 'sentieri_ovest'), muri_ovest(edges))), 'sentiero': flat(PONTE_SENTIERO)}
+    return {'conifere': anelli(conifere), 'latifoglie': anelli(latifoglie), 'alberi': flat(alberi), 'gradoni': gradoni, 'muri': muri_ponte(edges), **dict(zip(('muri_ovest', 'sentieri_ovest'), muri_ovest(edges))), 'sentiero': flat(PONTE_SENTIERO), 'parco': parco_robinson(edges)}
 
 
 # Il Parco di Bruno: i vertici sono quelli delle linee «muro in calce» e «muro a secco» della CTR 454143, uniti dove la carta li spezza

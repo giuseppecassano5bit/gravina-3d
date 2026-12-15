@@ -25,7 +25,7 @@ const CanyonNord = {
 
   pal() {
     const C = (h) => new THREE.Color(h);
-    return this._pal ??= { muro: C('#e0d7c0'), cima: C('#ece5d2'), tronco: C('#6b4a33'), secco: C('#c9bfa6'), ghiaia: C('#d9cba9'),
+    return this._pal ??= { muro: C('#e0d7c0'), cima: C('#ece5d2'), tronco: C('#6b4a33'), secco: C('#c9bfa6'), siepe: C('#3d5a2c'), siepeSu: C('#567a3a'), ghiaia: C('#d9cba9'),
       pino: ['#3f5a30', '#4a6536', '#45602f'].map(C), pinoSu: ['#6a8248', '#74894c', '#627b44'].map(C), cipresso: ['#2c4029', '#32482d', '#2a3d2b'].map(C), cipressoSu: ['#4b6340', '#546c44', '#475d40'].map(C),
       foglia: ['#56702f', '#627a38', '#4f6a34'].map(C), fogliaSu: ['#88a04c', '#94a856', '#7f984a'].map(C) };
   },
@@ -96,11 +96,69 @@ const CanyonNord = {
     if (!far && !ovest) Muri.muro(tb, DATA.pairs(GEO.canyon_nord.sentiero), t, Tiles, far, { alto: 0.07, spess: 0.7, colore: pal.secco, cima: pal.ghiaia, passo: 3 });
   },
 
+  /** Il Parco Robinson della CTR: [siepi, muri, poligoni senza alberi, piazzetta, conca], con gli ingombri. */
+  _parco() {
+    return this._p ??= (() => {
+      const P = GEO.canyon_nord?.parco;
+      if (!P) return null;
+      const anelli = P.libero.map((f) => { const r = DATA.pairs(f); return { r, bb: Plane.bbox(r) }; });
+      const seg = [...P.muri, ...P.siepi].flatMap((f) => { const p = DATA.pairs(f); return p.slice(1).map((q, i) => [p[i], q]); });
+      const conca = DATA.pairs(P.conca);
+      return { siepi: P.siepi.map((f) => DATA.pairs(f)), muri: P.muri.map((f) => DATA.pairs(f)), anelli, seg, conca, concaBB: Plane.bbox(conca) };
+    })();
+  },
+  /** Vero se in (e, n) nel parco non va un albero: piazzetta, aiuole, a meno di 1,5 m da siepi e muri delle terrazze. */
+  _nelGiardino(e, n) {
+    const P = this._parco();
+    if (!P || e < 25 || e > 245 || n < 495 || n > 620) return false;
+    if (P.anelli.some(({ r, bb }) => e > bb[0] && e < bb[1] && n > bb[2] && n < bb[3] && Plane.contains(r, e, n))) return true;
+    return P.seg.some(([[ae, an], [be, bn]]) => {
+      const u = be - ae, v = bn - an, k = Math.min(1, Math.max(0, ((e - ae) * u + (n - an) * v) / (u * u + v * v || 1)));
+      return Math.hypot(e - ae - u * k, n - an - v * k) < 1.5;
+    });
+  },
+  /**
+   * Siepi delle aiuole e muri delle terrazze del Parco Robinson (CTR). INDICATIVE le altezze: siepe 0,55 m, muro 0,9 m. Da lontano
+   * solo i muri.
+   */
+  _giardino(t, tb, Tiles, far) {
+    const P = this._parco(), pal = this.pal();
+    if (!P) return;
+    if (!far) for (const L of P.siepi) Muri.muro(tb, L, t, Tiles, far, { alto: 0.55, spess: 0.3, colore: pal.siepe, cima: pal.siepeSu, passo: 4 });
+    for (const L of P.muri) Muri.muro(tb, L, t, Tiles, far, { alto: 0.9, spess: 0.18, colore: pal.muro, cima: pal.cima, passo: 4 });
+  },
+
+  /**
+   * La conca sotto le case di Via Menini (CTR: area incolto, tre alberi soli nel 2006). Nella Foto 3 la roccia nuda al centro, alberi
+   * e macchia sui bordi e al piede delle pareti e delle case: un albero ogni 9 m circa, più fitti verso il contorno. INDICATIVO.
+   */
+  _conca(t, tb, Tiles, far) {
+    const P = this._parco(), F = Tiles.formeCampo();
+    if (!P) return;
+    const [a, b, c, d] = P.concaBB, p = 6;
+    for (let j = Math.floor(Math.max(c, t.n0) / p); j * p < Math.min(d, t.n1); j++) {
+      for (let i = Math.floor(Math.max(a, t.e0) / p); i * p < Math.min(b, t.e1); i++) {
+        const h1 = hash2(i * 17 + 3, j * 23 + 9), h2 = hash2(i * 7 + 19, j * 3 + 41);
+        const e = (i + 0.5 + (h1 - 0.5) * 0.8) * p, n = (j + 0.5 + (h2 - 0.5) * 0.8) * p;
+        if (Tiles.at(e, n) !== t || !Plane.contains(P.conca, e, n) || this.bosco(e, n)) continue;
+        let bordo = Infinity;
+        for (let k = 0; k < P.conca.length; k++) {
+          const [ae, an] = P.conca[k], [be, bn] = P.conca[(k + 1) % P.conca.length], u = be - ae, v = bn - an, q = Math.min(1, Math.max(0, ((e - ae) * u + (n - an) * v) / (u * u + v * v)));
+          bordo = Math.min(bordo, Math.hypot(e - ae - u * q, n - an - v * q));
+        }
+        const prob = bordo < 12 ? 0.55 : 0.12;                                    // al centro la roccia nuda
+        if (hash2(i * 5 + 1, j * 13 + 7) > prob || (far && (i + j) & 1) || (!far && Tiles.light && (i + 2 * j) % 3 === 0)) continue;
+        const s = hash2(i * 3 + 11, j * 5 + 2);
+        this._albero(t, tb, Tiles, F, s < 0.35 ? 'cipresso' : s < 0.6 ? 'pino' : 'foglia', e, n, h1, h2, far);
+      }
+    }
+  },
+
   /** I boschi del riquadro: griglia scomposta, più gli alberi isolati della CTR. Sul telefono due su tre; da lontano uno su due. */
   _piante(t, tb, Tiles, far) {
     const p = this.PASSO, [a, b, c, d] = this.ZONA, F = Tiles.formeCampo(), M = GEO.m2 ?? {};
     const radure = [[M.giochi, 11], [M.busto?.length ? Plane.centroid(DATA.pairs(M.busto)) : null, 7], [M.fontanella, 4], [M.riparo, 5]].filter(([q]) => q);
-    const libero = (e, n) => !radure.some(([q, r]) => Math.hypot(q[0] - e, q[1] - n) < r);
+    const libero = (e, n) => !radure.some(([q, r]) => Math.hypot(q[0] - e, q[1] - n) < r) && !this._nelGiardino(e, n);
     for (let j = Math.floor(Math.max(c, t.n0) / p) - 1; j * p < Math.min(d, t.n1) + p; j++) {
       for (let i = Math.floor(Math.max(a, t.e0) / p) - 1; i * p < Math.min(b, t.e1) + p; i++) {
         const h1 = hash2(i * 13 + 7, j * 29 + 5), h2 = hash2(i * 5 + 31, j * 11 + 3);
@@ -126,6 +184,7 @@ const CanyonNord = {
       if (!far) this.count.gradoni += Tufara.rocce(t, tb, Tiles, PARETE, GEO.canyon_nord.gradoni);
       this._piante(t, tb, Tiles, far);
     }
+    if (GEO.canyon_nord && t.e0 < 245 && t.e1 > 25 && t.n0 < 620 && t.n1 > 378) { this._giardino(t, tb, Tiles, far); this._conca(t, tb, Tiles, far); }
     if (GEO.canyon_nord && t.e0 < 86 && t.e1 > -32 && t.n0 < 337 && t.n1 > 213) this._terrazzi(t, tb, Tiles, far);
     if (GEO.canyon_nord && t.e0 < -62 && t.e1 > -250 && t.n0 < 352 && t.n1 > 190) this._terrazzi(t, tb, Tiles, far, true);   // la sponda ovest
     if (t.e0 > 60 || t.e1 < 0 || t.n0 > 300 || t.n1 < 165) return;

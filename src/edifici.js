@@ -233,6 +233,8 @@ const Buildings = {
       if (ritocco?.cortile) holes.push(ritocco.cortile);   // chiostro
       // lavoro-mappa (08/12/2026, segnalazione committente + Google Earth 3D): la casetta OSM b44 davanti al Belvedere Sulla Gravina non esiste
       if (kind === 0 && Math.hypot(ce - 2.1, cn - 163.2) < 4) return;
+      // canyon-nord-ponte (15/12/2026): il casotto OSM di 18 m² sul ciglio della conca non c'è né nella CTR né nella Foto 3 del committente
+      if (Math.hypot(ce - 192, cn - 372) < 3 && area < 30) return;
       const seed = hash2(index, 1092);
       const tb = Tiles.builderAt(ce, cn, 'edifici');
       let gMin = Infinity, gMax = -Infinity;
@@ -624,10 +626,13 @@ const Buildings = {
    * prendono un ritmo INDICATIVO (deroga approvata col piano di canyon-nord-ponte): una colonna ogni 3,4 m, file contate dalla gronda,
    * una porta per lato dove la strada è vicina. I pannelli sono gli stessi del resto del centro storico (placeWindows).
    */
+  /** Le case sulla conca a nord del Belvedere (zona CTR del 15/12/2026): aperture indicative sul ritmo di `fotoCase` (deroga in docs/VINCOLI.md). */
+  CONCA: [110, 343, 215, 485],
+
   fotoCase(windows) {
     const { zona: [e0, n0, e1, n1], fronti, aggiunte } = FOTO_CASE, misura = { f: 0.675, b: 1.2, p: 1.2, g: 1.2 };
     const visto = (a, b) => fronti.some(([ae, an, be, bn]) => Math.hypot(ae - a[0], an - a[1]) < 0.3 && Math.hypot(be - b[0], bn - b[1]) < 0.3);
-    const muri = this.roofs.filter((r) => r.ctr), zona = this.roofs.filter((r) => r.wall !== undefined && r.pts[0][0] > e0 - 30 && r.pts[0][0] < e1 + 30 && r.pts[0][1] > n0 - 30 && r.pts[0][1] < n1 + 30).map((r) => ({ r, bb: Plane.bbox(r.pts) }));
+    const muri = this.roofs.filter((r) => r.ctr), zona = this.roofs.filter((r) => r.wall !== undefined && r.pts[0][0] > e0 - 30 && r.pts[0][0] < Math.max(e1, this.CONCA[2]) + 30 && r.pts[0][1] > n0 - 30 && r.pts[0][1] < Math.max(n1, this.CONCA[3]) + 30).map((r) => ({ r, bb: Plane.bbox(r.pts) }));
     for (const [ae, an, be, bn, apri] of fronti) {
       const L = Math.hypot(be - ae, bn - an), t = [(be - ae) / L, (bn - an) / L], o = [t[1], -t[0]];
       for (const [x, d, w, h, tipo, tinta] of apri) {
@@ -645,8 +650,9 @@ const Buildings = {
       }
     }
     muri.forEach((r, ri) => {
-      const P = r.pts, [ce, cn] = Plane.centroid(P);
-      if (!(ce > e0 && ce < e1 && cn > n0 && cn < n1)) return;
+      const P = r.pts, [ce, cn] = Plane.centroid(P), [c0, c1, c2, c3] = this.CONCA;
+      const conca = ce > c0 && ce < c2 && cn > c1 && cn < c3;              // 15/12/2026: case sulla conca, tutti i lati indicativi
+      if (!(ce > e0 && ce < e1 && cn > n0 && cn < n1) && !conca) return;
       const ccw = Plane.signedArea(P) > 0, B = Plane.bbox(P);
       const accanto = zona.filter(({ r: q, bb }) => q !== r && bb[0] < B[1] + 2 && bb[1] > B[0] - 2 && bb[2] < B[3] + 2 && bb[3] > B[2] - 2);
       P.forEach((p, i) => {
@@ -662,7 +668,10 @@ const Buildings = {
           if (via) windows.push({ e, n, y: street + 1.15, yaw, door: true, c: hash2(ri * 7 + i, k) });
           for (let y = r.wall - 1.8, f = 0; f < 7 && y > street + (via ? 3.4 : 1.5); y -= 3.2, f++) {
             if (hash2(ri * 13 + i, k * 11 + f) < 0.22) continue;
-            windows.push({ e, n, y, yaw, door: false, c: hash2(ri + k, i * 7 + f), tall: hash2(ri + i, k + f * 3) < 0.25 });
+            const tall = hash2(ri + i, k + f * 3) < (conca ? 0.5 : 0.25), w = { e, n, y, yaw, door: false, c: hash2(ri + k, i * 7 + f), tall };
+            windows.push(w);
+            // Foto 3: le case sulla conca hanno un balcone quasi a ogni porta-finestra (ritmo indicativo), mai sopra la carreggiata
+            if (conca && tall && y - 1.65 > street + 2.5 && Terrain.conformer.clearance(e + o[0] * 0.8, n + o[1] * 0.8) > 0.35) this.balconyList.push({ e, n, ox: o[0], on: o[1], y: y - 1.2, w: 1.8, pots: hash2(ri, k + f) < 0.4 ? 1 : 0, wins: [w] });
           }
         }
       });
