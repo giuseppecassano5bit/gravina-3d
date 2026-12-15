@@ -1,38 +1,25 @@
-# Prompt per la prossima chat: chiusura di `canyon-nord-ponte`
-
-Progetto Gravina 3D, cartella `gravina-3d`, branch `canyon-nord-ponte` (locale, né push né PR). Rispondi in italiano, conciso. Passi 1–8 fatti:
-dopo `3c4382b` i tre ritocchi approvati il 15/12/2026 sono nei commit `d21f4d0` (muri e sentiero a nord del ponte, elenchi di finestre e balconi
-liberati dopo l'avvio), `f9c0292` (rampa e pianoro della sponda ovest), `7b604e5` (Parco Robinson, conca e case). Documenti in `docs/DESIGN.md`,
-`DA_FARE.md`, `VINCOLI.md` (deroga estesa alle case sulla conca), README e CLAUDE.md.
-
-- **Limiti del committente**, rispettati dopo ogni commit: 98 MB di memoria JS nel giro di `scarico` (ora 95–97 PC, 86–88 telefono), 75 draw call
-  PC (ora 75), 360 000 triangoli telefono «centro» (ora 354 373; paracadute non servito).
-- **In attesa**: l'ok del committente a push e PR verso `main` (numeri finali e scatti prima/dopo in `docs/DA_FARE.md`). Dopo: `bosco-reale`.
-
----
-
-(Dopo `canyon-nord-ponte`)
-
 # Prompt per la prossima chat: `bosco-reale`
 
-Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `canyon-sud-cimitero` è approvato; si passa a **`bosco-reale`**,
+Progetto Gravina 3D, cartella `gravina-3d`. Rispondi in italiano, conciso. Il branch `canyon-nord-ponte` è approvato (15/12/2026); si passa a **`bosco-reale`**,
 ultima tappa della roadmap. Leggi `CLAUDE.md`, `docs/VINCOLI.md`, la cima di `docs/DA_FARE.md` (anche le righe su `bosco-reale`) e `docs/DESIGN.md` 1b
 (zolle e scarico) e la sezione «Bosco fitto».
 
 **1. Controlli iniziali, prima di tutto**
-- La PR di `canyon-sud-cimitero` è unita su `main`? (`gh pr list --state all --head canyon-sud-cimitero`). Se è ancora aperta, fermati e chiedi: non unirla da solo.
-- Dopo l'unione: `main` locale aggiornato, branch `canyon-sud-cimitero` eliminato in locale e su GitHub (solo quello), deploy di Pages riuscito
+- La PR di `canyon-nord-ponte` è unita su `main`? (`gh pr list --state all --head canyon-nord-ponte`). Se è ancora aperta, fermati e chiedi: non unirla da solo.
+- Dopo l'unione: `main` locale aggiornato, branch `canyon-nord-ponte` eliminato in locale e su GitHub (solo quello), deploy di Pages riuscito
   (`gh run list`), `npm run pages` verde e sito pubblico aperto senza errori. Poi `git switch -c bosco-reale` da `main`.
 
-**2. Numeri di partenza** (14/12/2026, da non peggiorare)
+**2. Numeri di partenza** (15/12/2026, fine di `canyon-nord-ponte`, da non peggiorare)
 
 | | PC | Telefono | Limite |
 |---|---|---|---|
-| Draw call, massimo («accelerata», «osprey-alto») | 75 | 49 | 75 (PC) |
-| Memoria JS dopo la pulizia (`prestazioni`) | 87 MB | 83 MB | 100 MB |
-| Triangoli «centro» | 456 888 | 348 054 | 500 000 / 360 000 |
+| Draw call, massimo («osprey-alto») | 75 (margine zero) | 50 | 75 (PC) |
+| Memoria JS dopo la pulizia (`prestazioni`) | 88 MB | 84 MB | 150 MB (budget) |
+| Memoria JS nel giro di `scarico` | 95–97 MB | 86–88 MB | 98 MB (limite del committente) |
+| Triangoli «centro» | 454 482 | 354 373 | 500 000 / 360 000 |
 
-`scarico`: 161 riquadri rifatti identici, 49 fissi, 0 pixel diversi; nel giro la memoria JS arriva a 96 MB sul PC e 86 sul telefono.
+`scarico`: 165 riquadri scaricabili, rifatti identici, 45 fissi, 0 pixel diversi. Restano 1–3 MB prima dei 98 nel giro: il bosco nuovo deve
+liberare memoria (scarico di `Forest`) prima di aggiungerne. `difetti`: sotto 26, galleggia 18 (11 punti noti, `docs/DA_FARE.md`).
 
 **3. Vincoli prioritari del piano**
 - **Prima `Forest` scaricabile, poi gli alberi.** Oggi si costruisce all'avvio e resta sempre in memoria e nella scena (192 000 triangoli sul PC,

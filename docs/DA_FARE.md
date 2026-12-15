@@ -12,6 +12,9 @@
 - **Indicativi**: altezze dei muri e del sentiero, passo e specie degli alberi (alberi della conca compresi), contorno della Roccia dell'amore,
   aperture dei lati nascosti delle case del ponte e di tutte le case sulla conca, tinte delle case non viste, posizione della torre (rudere CTR).
 - **Non verificato**: stato di oggi dei muri e dei ruderi (CTR del 2006); siepi del Parco Robinson (la CTR dà le aiuole, non le siepi).
+- **Ritocchi minori rimasti**: 11 punti «galleggia» di `difetti` in più rispetto a `main` (18 contro 7): 9 sul Sentiero degli scavi e 8 sul
+  vialetto della Pineta di Parco Robinson (fra i due tratti ne sparivano 6 di prima). Il terreno lì ora è quello vero del DTM e della CTR e la
+  via, a piedi, resta qualche decimetro sopra; da raccordare quando si ripassa sulla zona (MeshFit o quota della via), non urgente.
 
 **Canyon a sud, cimitero, cave, Tufara e Parco di Bruno (14/12/2026, branch `canyon-sud-cimitero`, finito in locale: né push né PR)**:
 dettagli in `docs/DESIGN.md` 2b-bis.
