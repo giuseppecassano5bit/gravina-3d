@@ -1,3 +1,16 @@
+**Bosco reale (16/12/2026, branch `bosco-reale`, finito in locale: né push né PR)**: dettagli in `docs/DESIGN.md`, «Il bosco reale».
+- Prove finali: `simula` 0/0/0, `giunture` 379 lati e 0 m di fessure, `rasoio`, `interazioni`, `pages` e `richiesta` verdi, `scarico` con 169 riquadri
+  rifatti identici (41 fissi), 0 residui, 0 pixel diversi, nessun buco in volo. `difetti` sotto 26 (decorative 2), galleggia 19 (`main` 18).
+- `prestazioni` (PC / telefono): «centro» 454 482 / 354 373 triangoli, «alta» 479 754 / 306 078; massimo 73 / 41 draw call; memoria JS 86 / 82 MB dopo
+  la pulizia. **Nel giro di `scarico` fino a 96,0 MB sul PC** (limite 96, margine zero) e 86 sul telefono.
+- **6 018 alberi e non di più**: in media al bosco non spostano la memoria (94,8 MB con e senza), ma il massimo tocca il limite.
+- Scatti: `tools/test/shots/bosco-reale-prima-dopo.jpg` (`main` a sinistra, branch a destra).
+- **Indicativi**: altezze, passo e specie degli alberi; aperture degli edifici; posto di teloni e lampioni; della masseria tutto tranne le sagome (il
+  capannone a nord-est non è nella CTR del 2006); corso del Pentecchia ai lati della strada; sterrati della CTR, visibili ma non percorribili.
+- **Da raccordare**: un punto «galleggia» nuovo a (262, −1724), «Strada nel bosco», 0,77 m sopra il terreno.
+- **`difetti`, 5 «scarpate» in più di `main`**: i punti nuovi sono sull'anello di Quercus, 7-10 m sopra la via (altezza da chiome); non guardati uno per uno.
+- Escluso il complesso rurale più a sud (cadrebbe dentro il bosco di Quercus, per via della strada compressa); l'uliveto della masseria è accorciato.
+
 **Stadio, due ponti, Pineta Vecchia e Grottesolagne (15/12/2026, branch `stadio-ponti-grottesolagne`, approvato dal committente, PR verso `main` da unire)**:
 dettagli in `docs/DESIGN.md` 2b-bis.
 - Prove finali: `simula` 0 mancanti, `rasoio` uguale a `main`, `difetti` sotto 26 (decorative 2) e galleggia 18 come `main`, `giunture` 379 lati e 0 m di
