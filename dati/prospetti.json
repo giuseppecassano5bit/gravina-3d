@@ -4438,6 +4438,157 @@
       {"t":"f","x":[3.4],"y":5,"w":1.35,"h":2.2,"c":"#cdbb97","fr":0.24,"p":"#7a432c","tim":"triangolo"},
       {"t":"porta","x":[3.5],"y":0,"w":1.4,"h":3,"c":"#cdbb97","fr":0.24,"p":"#6f7466"}
     ]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (casa gialla)",
+    "nota": "Via Borgo n. 1-2, fianco della casa gialla all'angolo con Via Matteotti (SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg 40.8171427,16.4157179). Si vede: scala esterna in ferro battuto che sale al pianerottolo (2,9 m) con la porta di legno; sotto, porta di bottega in cornice di pietra; marcapiano chiaro a 7,6 m; finestra con persiane marroni a 8,8 m; pluviale; cornice in cima a 12,2 m. Non modellato: la scala (solo il pianerottolo con la ringhiera), la lapide, l'oculo e i cavi.",
+    "a": [198.9,-25.7],
+    "b": [198.2,-30.6],
+    "alto": 12.9,
+    "muro": "#e6c57d",
+    "chiaro": 0.15,
+    "cornici": [
+      [7.55,0.14,0.06,"#f0e8d4"],
+      [12.2,0.7,0.18,"#f0e8d4"]
+    ],
+    "lesene": [[1.4,3.2,11.7,0.12,"#6b4a3c"]],
+    "apri": [
+      {"t":"vetrina","x":[4],"y":0,"w":1.3,"h":1.85,"c":"#dcd0b2"},
+      {"t":"porta","x":[3.85],"y":2.9,"w":1,"h":2.1,"c":"#e4d9bc","p":"#8c5b34"},
+      {"t":"f","x":[2.65],"y":8.8,"w":0.9,"h":1.4,"c":"#efe9da","p":"#6a3f30"}
+    ],
+    "balconi": [[3.2,4.9,2.9,0.4,"#dccfae","#6b4a36",[]]]
+  },
+  {
+    "fonte": "SV 2-4 Via Borgo, mag 2025 (casa bianca)",
+    "nota": "Via Borgo n. 3-7, casa bianca (SV 2 e 4 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg e zNZUQ2gW7F3ilwxm86mzpQ 40.8170554,16.4156808). Si vede, da nord: portone ad arco del n. 3 con la lunetta in ferro, grande finestra ad arco vetrata e oculo sopra; porta ad arco del n. 5, porta vetrata, porta di legno del n. 7, zoccolo di conci chiari; al primo piano due portefinestre a grata con balconi a ringhiera panciuta e pluviale rosa in mezzo; al secondo due balconi (uno coi vasi). Cima: cornice a 13,2 m; l'attico è nella riga seguente. Non modellato: scritte e targa, vasi dei balconi, cavi. La portafinestra del balcone del secondo piano a sud è non verificata.",
+    "a": [198.1,-30.55],
+    "b": [192.79,-40.95],
+    "alto": 13.4,
+    "muro": "#eae5d7",
+    "chiaro": 0.2,
+    "cornici": [[12.9,0.45,0.16,"#d9d0b8"]],
+    "lesene": [
+      [5.15,0,2.35,1.4,"#d8ccb0"],
+      [7.6,0,2.35,1,"#d8ccb0"],
+      [10.15,0,2.35,0.2,"#d8ccb0"],
+      [11.4,0,2.35,0.5,"#d8ccb0"],
+      [7.65,3,9.8,0.14,"#c98f7e"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":1.5,"h":3.2,"c":"#dcd4bf","p":"#d9d0bc"},
+      {"t":"arco","x":[6.45],"y":0,"w":0.9,"h":2.55,"c":"#dcd4bf","p":"#4d5a5c"},
+      {"t":"vetrina","x":[9.1],"y":0,"w":1.7,"h":2.3,"c":"#d8ccb0"},
+      {"t":"porta","x":[10.7],"y":0,"w":0.85,"h":2.4,"c":"#e4ddca","p":"#5a3825"},
+      {"t":"arco","x":[1.85],"y":5.55,"w":1.9,"h":4.1,"c":"#e0d6bc","p":"#7c90a6"},
+      {"t":"arco","x":[1.85],"y":10.5,"w":1.15,"h":0.95,"c":"#e0d6bc","p":"#6b665c","cieca":true},
+      {"t":"pf","x":[6.25,9],"y":3.5,"w":1,"h":2.6,"c":"#ece8dd","p":"#55585a"},
+      {"t":"pf","x":[6.3],"y":6.6,"w":1,"h":2.6,"c":"#ece8dd","p":"#7a5038"},
+      {"t":"pf","x":[9],"y":6.6,"w":1,"h":2.5,"c":"#ece8dd","p":"#5a4a40"}
+    ],
+    "balconi": [
+      [5.25,7.3,3.5,0.55,"#e6e1d4","#5d5e62",[]],
+      [7.98,10.05,3.5,0.55,"#e6e1d4","#5d5e62",[]],
+      [5,7.2,6.6,0.6,"#e6e1d4","#54504c",[]],
+      [8.2,10.3,6.6,0.55,"#e6e1d4","#54504c",[]]
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (attico della casa bianca)",
+    "nota": "Via Borgo n. 3-5, attico arretrato sopra la casa bianca (SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg, pitch 55): grande arco cieco e ringhiera della terrazza sopra il marcapiano; cima a 16,6 m (CTR 17,1). Fianchi e retro non verificati.",
+    "a": [196.29,-34.1],
+    "b": [194.47,-37.66],
+    "da": 13.3,
+    "alto": 16.6,
+    "muro": "#eae5d7",
+    "chiaro": 0.2,
+    "cornici": [[16.2,0.4,0.14,"#d9d0b8"]],
+    "apri": [{"t":"arco","x":[2],"y":13.4,"w":2.6,"h":2.3,"c":"#e4ddc9","p":"#ddd4bd","cieca":true}],
+    "balconi": [[0.4,3.6,13.4,0.1,"#e6e1d4","#6a6a6c",[]]]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (casa gialla, lato ovest)",
+    "nota": "Via Borgo, casa gialla di fronte al n. 2-3 (lato ovest, SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg 40.8171427,16.4157179, heading 265). Si vede: muro giallo con sfiati in basso, finestrella con persiana a listelli a 5,2 m, unità del condizionatore; sopra gli 8,8 m la parte bianca con una finestrella stretta; in cima il cornicione sporgente con la ringhiera della terrazza. Non modellato: cavi, lampione (c'è quello generato), rete da cantiere. La casa con la veranda è nella riga seguente.",
+    "a": [189.3,-33.7],
+    "b": [192.4,-25.9],
+    "alto": 11.7,
+    "muro": "#ece6d6",
+    "base": [8.8,"#e3c787"],
+    "chiaro": 0.12,
+    "cornici": [[11,0.5,0.35,"#e8dfc8"]],
+    "lesene": [[5.1,3,3.85,1.2,"#cfcdc4"]],
+    "apri": [
+      {"t":"cieca","x":[2.2,5.2],"y":1.45,"w":0.45,"h":0.5,"c":"#8a6a4a","p":"#4a3020","fr":0.05},
+      {"t":"cieca","x":[1.85],"y":5.2,"w":0.95,"h":1.2,"c":"#6a3b25","p":"#4e2c1c","fr":0.07},
+      {"t":"f","x":[3.05],"y":9,"w":0.5,"h":1.35,"c":"#d9d1bd","p":"#b5ac9a"}
+    ],
+    "balconi": [[0.15,8.25,11.45,0.1,"#ddd2b4","#4a443e",[]]]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (casa con la veranda)",
+    "nota": "Via Borgo, casa gialla con la veranda (lato ovest, SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg, heading 225): portone di legno rosso, serranda, balcone in ferro con sopra la veranda chiusa a vetri. In OSM il palazzo ocra accanto sporge di 1,8 m: la facciata è disegnata sul risvolto di 2 m (lì il filo non è come nel vero). Non modellato: cartello «vendesi», citofoni.",
+    "a": [191.1,-34.5],
+    "b": [189.3,-33.7],
+    "alto": 11.5,
+    "muro": "#e3c787",
+    "chiaro": 0.12,
+    "cornici": [[11,0.45,0.2,"#e8dfc8"]],
+    "lesene": [
+      [0.12,3.45,7.6,0.1,"#6e6a64"],
+      [0.98,3.45,7.6,0.08,"#6e6a64"],
+      [1.84,3.45,7.6,0.1,"#6e6a64"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.55],"y":0,"w":0.85,"h":2.9,"c":"#d7ccb0","p":"#6e241c"},
+      {"t":"garage","x":[1.5],"y":0,"w":0.65,"h":2.75,"c":"#d7ccb0","p":"#6b655c"},
+      {"t":"vetrina","x":[0.98],"y":3.45,"w":1.65,"h":4.1,"c":"#8a857c"},
+      {"t":"f","x":[0.98],"y":8.4,"w":0.6,"h":1.2,"c":"#ece6d4","p":"#8a5a3a"}
+    ],
+    "balconi": [[0.03,1.94,3.4,0.55,"#e6e1d4","#4a4440",[]]]
+  },
+  {
+    "fonte": "SV 4-15 Via Borgo, mag 2025 (casa ocra)",
+    "nota": "Via Borgo, casa ocra di fronte al n. 5-9 (lato ovest, SV 4 e 15 Via Borgo, mag 2025, pano zNZUQ2gW7F3ilwxm86mzpQ 40.8170554,16.4156808 e 2RN6b5re1O_iqLGcDQwXcw 40.8169791,16.4156326). Si vede: portone ad arco a sud, finestra con l'inferriata, lungo balcone al primo piano con il grande vano in cornice bianca, portafinestra stretta con la ringhiera; sopra due balconi (uno coi vasi) al secondo piano e una finestrella in alto. Cima: la gronda CTR (14,4 m); le quote oltre i 10 m sono indicative. Non modellato: tubi, cavi, vasi.",
+    "a": [186.6,-44.3],
+    "b": [191.1,-34.5],
+    "alto": 14.3,
+    "muro": "#d4a579",
+    "chiaro": 0.08,
+    "cornici": [[13.8,0.45,0.18,"#dcc7a4"]],
+    "lesene": [
+      [0.6,0,0.95,1.2,"#8c8478"],
+      [3.4,0,0.95,1.7,"#8c8478"],
+      [7.05,0,11,0.13,"#b09578"],
+      [7.4,3.2,11,0.08,"#b09578"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.9],"y":0,"w":1.15,"h":3,"c":"#e4ded0","p":"#6b6a66"},
+      {"t":"f","x":[5.55],"y":2.95,"w":0.75,"h":1.15,"c":"#cfa47c","p":"#3a3632"},
+      {"t":"pf","x":[4.55],"y":4.6,"w":3,"h":3.4,"c":"#e6e2da","p":"#d3ccba"},
+      {"t":"pf","x":[8.2],"y":4.9,"w":0.95,"h":2.9,"c":"#e4dccb","p":"#cfc7b4"},
+      {"t":"pf","x":[1.8],"y":7.6,"w":0.95,"h":2.1,"c":"#e4dccb","p":"#8a6a50"},
+      {"t":"pf","x":[8.3],"y":7.85,"w":0.95,"h":2,"c":"#e4dccb","p":"#8a6a50"},
+      {"t":"f","x":[3.6],"y":10.4,"w":0.85,"h":1.3,"c":"#e4dccb","p":"#c9bfa8"}
+    ],
+    "balconi": [
+      [2.1,7.2,4.6,0.75,"#ddd5c4","#6a6660",[]],
+      [7.7,8.7,5,0.12,"#ddd5c4","#4a443e",[]],
+      [0.8,2.8,7.6,0.6,"#ddd5c4","#54504c",[]],
+      [7.5,9.1,7.85,0.6,"#ddd5c4","#54504c",[]]
+    ]
+  },
+  {
+    "fonte": "SV 15 Via Borgo, mag 2025 (serranda ocra)",
+    "nota": "Via Borgo, risvolto della casa ocra verso l'arco (SV 15 Via Borgo, mag 2025, pano 2RN6b5re1O_iqLGcDQwXcw, heading 295): serranda in vano di pietra e, sopra, un balconcino con la portafinestra. Le parti alte non sono verificate.",
+    "a": [185.1,-48.5],
+    "b": [186.6,-44.3],
+    "muro": "#d4a579",
+    "chiaro": 0.08,
+    "apri": [
+      {"t":"garage","x":[1.75],"y":0,"w":1.4,"h":2.6,"c":"#cfa47c","p":"#6b655c"},
+      {"t":"pf","x":[1.75],"y":4.2,"w":1.05,"h":2.6,"c":"#e4dccb","p":"#8a6a50"}
+    ],
+    "balconi": [[0.85,2.7,4.2,0.5,"#e0d8c6","#54504c",[]]]
   }
 ]
 }
