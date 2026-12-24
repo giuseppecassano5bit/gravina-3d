@@ -5393,9 +5393,9 @@
   },
   {
     "fonte": "SV 47 Corso Aldo Moro, ott 2025",
-    "nota": "Corso Aldo Moro 47, basamento del palazzo moderno (SV «47 Corso Aldo Moro», ott 2025, pano PjIr2NfCu1EXAb-BE-ktuw 40.822155,16.4178651, heading 285, pitch 22): due grandi serrande grigie e l’ingresso di legno a vetri, rivestimento chiaro, ringhiera del terrazzo sopra. Insegne non modellate. Quote indicative.",
+    "nota": "Corso Aldo Moro 47, basamento del palazzo moderno (SV «47 Corso Aldo Moro», ott 2025, pano PjIr2NfCu1EXAb-BE-ktuw 40.822155,16.4178651, heading 285, pitch 22): due grandi serrande grigie e l’ingresso di legno a vetri, rivestimento chiaro, ringhiera del terrazzo sopra. A nord (verso il 76) il garage col cancello a griglia, serranda beige (SV «76», pano 1TDoiDiYGrzpPkx9uhgtHw 40.8222452,16.4178962, heading 283). Insegne non modellate. Quote indicative.",
     "a": [370.2,527],
-    "b": [373.3,540],
+    "b": [373.9,542],
     "alto": 5.5,
     "muro": "#e2dac8",
     "base": [0.5,"#c7bea9"],
@@ -5405,7 +5405,9 @@
     ],
     "apri": [
       {"t":"garage","x":[1.9,5.6],"y":0,"w":2.25,"h":3.75,"c":"#cfc6b2","fr":0.1,"p":"#9aa0a2"},
-      {"t":"vetrina","x":[8.95],"y":0,"w":2.3,"h":3.45,"c":"#cfc6b2","fr":0.15}
+      {"t":"vetrina","x":[8.95],"y":0,"w":2.3,"h":3.45,"c":"#cfc6b2","fr":0.15},
+      {"t":"garage","x":[13.45],"y":0,"w":2.3,"h":1.85,"c":"#cfc6b2","fr":0.1,"p":"#d5cab4"},
+      {"t":"garage","x":[13.45],"y":1.9,"w":2.3,"h":1.15,"c":"#cfc6b2","fr":0.1,"p":"#4c4a45"}
     ],
     "lesene": [
       [8.2,0,3.3,0.07,"#86502a"],
@@ -5417,7 +5419,7 @@
       [8.95,2.3,2.37,2.3,"#86502a"],
       [8.95,3,3.07,2.3,"#86502a"]
     ],
-    "balconi": [[0,13.36,5.55,0.12,"#d8d2c2","#c9c7c0"]]
+    "balconi": [[0,15.45,5.55,0.12,"#d8d2c2","#c9c7c0"]]
   },
   {
     "fonte": "SV 47 Corso Aldo Moro, ott 2025 (corpo arretrato)",
@@ -5564,6 +5566,61 @@
       [3.1,6.6,6.65,0.75,"#d9d2c2","#57616a",[3.55,6.15]],
       [7.8,13.6,6.65,0.75,"#d9d2c2","#57616a",[8.3,13.1]],
       [14.8,18.3,6.65,0.75,"#d9d2c2","#57616a",[15.25,17.85]]
+    ]
+  },
+  {
+    "fonte": "SV 76 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 76, condominio moderno color beige all'angolo nord (SV «76 Corso Aldo Moro», ott 2025, pano w0f_n5I6IfVHXQQJQhySJQ 40.8223323,16.4179254, heading 235/283/330, pitch 18–62): piano terra di lastre chiare con vetrine e una serranda sotto la fascia scura, fila di grate sopra la fascia; cinque piani con la colonna centrale di finestre a persiane e i balconi a sbalzo ai due lati (a destra a dente di sega), colonna di mattoni a traliccio sullo spigolo sud, cornicione. Porte-finestre dietro i balconi INDICATIVE (nascoste dai balconi); dente di sega semplificato in due tratti. Insegne, manifesti in vetrina e fioriere non modellati.",
+    "a": [373.9,542],
+    "b": [378.2,560.3],
+    "alto": 23.6,
+    "muro": "#b59a7e",
+    "base": [5,"#c9baa2"],
+    "corpo": [10,"#9d968a",9],
+    "cornici": [
+      [4.4,0.6,0.08,"#4a5258"],
+      [5.55,0.1,0.06,"#d5cbb9"],
+      [23.2,0.4,0.3,"#a5907a"]
+    ],
+    "lesene": [
+      [0.35,5.6,23.2,0.7,"#9c4e3c"],
+      [3.95,0,4.4,1.1,"#cdbfa9"],
+      [7.45,0,4.4,1.4,"#cdbfa9"],
+      [11.5,0,4.4,1.7,"#cdbfa9"],
+      [15.6,0,4.4,1.5,"#cdbfa9"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.25,5.65,9.4],"y":1,"w":2.2,"h":3.35,"c":"#5b6166","fr":0.1},
+      {"t":"garage","x":[13.6],"y":0.05,"w":2.25,"h":4.3,"c":"#5b6166","fr":0.06,"p":"#9aa0a2"},
+      {"t":"vetrina","x":[17.55],"y":1,"w":2,"h":3.35,"c":"#5b6166","fr":0.1},
+      {"t":"garage","x":[2.25,5.65,9.4,13.6],"y":5.05,"w":2.2,"h":0.42,"c":"#d5cbb9","fr":0.06,"p":"#565650"},
+      {"t":"f","x":[9.35],"y":7,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#8a5c44"},
+      {"t":"f","x":[9.35],"y":10.3,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#e8e6e0"},
+      {"t":"f","x":[9.35],"y":13.6,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#9a8a7a"},
+      {"t":"f","x":[9.35],"y":16.9,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#8a5c44"},
+      {"t":"f","x":[9.35],"y":20.2,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#6e5446"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":6.05,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":9.350000000000001,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":12.65,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":15.950000000000001,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":19.25,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"}
+    ],
+    "balconi": [
+      [0.3,7.2,6,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,6,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,6,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,9.3,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,9.3,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,9.3,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,12.6,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,12.6,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,12.6,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,15.9,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,15.9,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,15.9,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,19.2,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,19.2,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,19.2,0.7,"#7b8388","#3b3f42"]
     ]
   }
 ]
