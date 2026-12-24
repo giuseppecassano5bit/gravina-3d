@@ -5830,6 +5830,39 @@
       [1.2,6.6,26.15,0.9,"#d6d3cc","#eceae4"],
       [10.6,16.6,26.15,0.9,"#d6d3cc","#eceae4"]
     ]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (palazzo di fronte, civici 59-61)",
+    "nota": "Via Garibaldi 59–61, lato ovest, di fronte alla casa salmone: palazzo d'epoca color crema: a terra la serranda con la cornice di pietra, i contatori, il grande portale ad arco vetrato del 61 con la lunetta a raggiera, le cassette della posta e una porta scura; al primo piano tre balconi in ferro battuto con le porte-finestre, al secondo tre finestre sui davanzali modanati (con le fioriere), in cima il cornicione (SV 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 230, pitch 25). Cavi, tubi, cartelli e fioriere non modellati. Il muro OSM è leggermente curvo: la riga sta sulla corda, poco avanti.",
+    "a": [357.9,251.1],
+    "b": [349.4,262.1],
+    "alto": 11.2,
+    "muro": "#d8c8a2",
+    "base": [1.3,"#c8bca4"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.25,0.2,0.14,"#cbbb98"],
+      [10.9,0.3,0.3,"#d4c6a4"]
+    ],
+    "lesene": [
+      [0.3,1.3,10.9,0.5,"#cdbc94"],
+      [2.35,7.55,7.75,1.6,"#cbbb98"],
+      [6.75,7.55,7.75,1.6,"#cbbb98"],
+      [10.35,7.55,7.75,1.6,"#cbbb98"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.7],"y":0,"w":1.6,"h":2.6,"p":"#6d716c","c":"#e0d8c2","fr":0.28},
+      {"t":"arco","x":[6.5],"y":0,"w":1.6,"h":3.45,"c":"#d5ccb4","p":"#8a7a4a"},
+      {"t":"porta","x":[11.3],"y":0,"w":0.95,"h":2.3,"p":"#4a3428","c":"#d5ccb4"},
+      {"t":"f","x":[3.9],"y":0.2,"w":0.55,"h":0.75,"c":"#c8bca4","p":"#3a342c"},
+      {"t":"pf","x":[2.35,6.75,10.35],"y":4.6,"w":1.1,"h":2.45,"c":"#e4dcc6","p":"#8d8a76"},
+      {"t":"f","x":[2.4,6.8,10.4],"y":7.8,"w":1,"h":1.75,"c":"#e4dcc6","p":"#8a6f55"}
+    ],
+    "balconi": [
+      [0.75,3.9,4.6,0.65,"#bdb19a","#3c3a36"],
+      [5.2,8.35,4.6,0.75,"#bdb19a","#3c3a36"],
+      [8.95,11.95,4.6,0.6,"#bdb19a","#3c3a36"]
+    ]
   }
 ]
 }
