@@ -5289,6 +5289,61 @@
       {"t":"f","x":[7.3],"y":10.1,"w":0.95,"h":1.4,"c":"#d3ccba","p":"#4a7a8a"}
     ],
     "balconi": [[6.4,8.55,4.95,0.45,"#c4bca8","#c9c6bc",[]]]
+  },
+  {
+    "fonte": "SV 14 Via N. Ingannamorte, mag 2025 (n. 12-16)",
+    "nota": "Via Nunzio Ingannamorte n. 12-16 (lato est; SV 14 Via Nunzio Ingannamorte, mag 2025, pano tz4OQVCPjbPFBgL0ZS4Ecg 40.8176848,16.4157552, heading 95). Si vede: n. 16 arco con la serranda rossiccia; n. 14 porta di legno in pietra con la feritoia sopra; n. 12 portale ad arco con la lunetta; balcone sulle mensole sopra il 12 con la portafinestra; balconcino con la tapparella marrone allo spigolo nord; al secondo piano due balconi sulle mensole. Non modellato: cavi, nastri, cassette.",
+    "a": [199.9,34.5],
+    "b": [201.1,26.4],
+    "alto": 13.8,
+    "muro": "#e6ddc4",
+    "chiaro": 0.1,
+    "cornici": [[13.35,0.4,0.2,"#d8cdb0"]],
+    "lesene": [
+      [1.65,4.2,4.75,0.45,"#cbbd9c"],
+      [1.8,0.3,0.35,1.1,"#4a2a20"],
+      [1.8,0.64,0.69,1.1,"#4a2a20"],
+      [1.8,0.98,1.03,1.1,"#4a2a20"],
+      [1.8,1.32,1.37,1.1,"#4a2a20"],
+      [1.8,1.66,1.71,1.1,"#4a2a20"],
+      [1.8,2,2.05,1.1,"#4a2a20"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.8],"y":0,"w":1.15,"h":2.95,"c":"#e0d6bc","p":"#7a3e30","cieca":true},
+      {"t":"porta","x":[3.8],"y":0,"w":1.4,"h":2.4,"c":"#d6cbb0","p":"#5a2e20","fr":0.22},
+      {"t":"cieca","x":[3.75],"y":2.8,"w":0.3,"h":0.45,"c":"#cfc4a8","p":"#3a342a","fr":0.05},
+      {"t":"arco","x":[6.85],"y":0,"w":1.45,"h":3.1,"c":"#e0d6bc","p":"#5a3626"},
+      {"t":"pf","x":[6.4],"y":4.75,"w":1.3,"h":3,"c":"#e9e2ce","p":"#d9d6cc"},
+      {"t":"pf","x":[0.6],"y":3.15,"w":0.85,"h":1.95,"c":"#d6cbb0","p":"#8a4636"},
+      {"t":"pf","x":[6.2],"y":10.25,"w":1.1,"h":2.4,"c":"#e9e2ce","p":"#8a8272"},
+      {"t":"pf","x":[0.8],"y":9.35,"w":0.95,"h":2.3,"c":"#e9e2ce","p":"#8a4636"}
+    ],
+    "balconi": [
+      [5,8.15,4.7,0.85,"#d8cdb0","#4a463e",[5.5,7.6]],
+      [0.05,1.3,3.1,0.4,"#d8cdb0","#4a2a20",[]],
+      [4.6,8,10.2,0.8,"#d8cdb0","#4a5a7a",[5,7.6]],
+      [0.1,1.9,9.3,0.65,"#d8cdb0","#4a463e",[]]
+    ]
+  },
+  {
+    "fonte": "SV 14 Via N. Ingannamorte, mag 2025 (casa bianca, due balconcini)",
+    "nota": "Via Nunzio Ingannamorte, casa bianca di fronte al n. 12-16 (lato ovest; SV 14 Via Nunzio Ingannamorte, mag 2025, pano tz4OQVCPjbPFBgL0ZS4Ecg, heading 275). Si vede: porta scura, due portafinestre con la tapparella grigia e il balconcino di ferro, una coi vasi; sopra un grande balcone sporgente al secondo piano (le porte dietro non si vedono: non disegnate). Cima non verificata.",
+    "a": [196.3,30.5],
+    "b": [194.4,40.2],
+    "alto": 12,
+    "muro": "#ded9cd",
+    "chiaro": 0.12,
+    "lesene": [[0.45,0,12,0.8,"#cfc3a6"]],
+    "apri": [
+      {"t":"porta","x":[2.3],"y":0,"w":1,"h":2.3,"c":"#cfc9bb","p":"#33302c"},
+      {"t":"pf","x":[2.3],"y":2.85,"w":1,"h":2.2,"c":"#cfc9bb","p":"#b9b6ae"},
+      {"t":"pf","x":[7.9],"y":2.9,"w":1.05,"h":2.25,"c":"#cfc9bb","p":"#b9b6ae"}
+    ],
+    "balconi": [
+      [1.5,3.45,2.8,0.45,"#d9d4c6","#3c3a36",[]],
+      [7,9.6,2.85,0.45,"#d9d4c6","#3c3a36",[]],
+      [2.2,9,8.3,0.9,"#e2ded4","#54504a",[]]
+    ]
   }
 ]
 }
