@@ -5548,6 +5548,49 @@
       {"t":"f","x":[1.2],"y":7.9,"w":0.7,"h":1.2,"c":"#c9c1b0","p":"#8e2a28"},
       {"t":"f","x":[1.2],"y":11,"w":0.65,"h":1.1,"c":"#c9c1b0","p":"#8e2a28"}
     ]
+  },
+  {
+    "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo salmone allo slargo di Via Giardini)",
+    "nota": "Palazzo salmone allo slargo di Via Giardini, fronte su Via Garibaldi: stretto e alto, tre piani con lesene d'angolo chiare: a terra il portale di pietra ad arco con la serranda grigia e due bocche di lupo ad arco nel basamento, al primo piano la porta-finestra col balcone, al secondo la porta-finestra col timpano e il balcone, cornici fra i piani e cornicione in cima; imposte verdi (SV 73 Via G. Garibaldi, ott 2025, pano S4mU7zO2uY3OQC9eERxPOw 40.8199204,16.4174131, heading 100, pitch 25). Intonaco rappezzato e cavi non modellati.",
+    "a": [348.6,285],
+    "b": [348.4,278.2],
+    "alto": 14,
+    "muro": "#d98f6c",
+    "base": [1.15,"#cfc6b4"],
+    "corpo": [6,"#b0795a"],
+    "cornici": [
+      [3.45,0.22,0.16,"#e6e2d8"],
+      [7.6,0.28,0.2,"#e6e2d8"],
+      [13.45,0.5,0.35,"#e6e2d8"]
+    ],
+    "lesene": [
+      [0.22,1.15,13.45,0.34,"#e6e2d8"],
+      [6.58,1.15,13.45,0.34,"#e6e2d8"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.15],"y":0,"w":1.6,"h":3.25,"c":"#d6cfbf","p":"#6e767e","cieca":true},
+      {"t":"arco","x":[1.35,4.55],"y":0.15,"w":0.55,"h":0.65,"c":"#d6cfbf","p":"#3a332c","cieca":true},
+      {"t":"pf","x":[3.1],"y":3.65,"w":1.05,"h":2.8,"c":"#e6e2d8","p":"#2f4a3a"},
+      {"t":"pf","x":[2.95],"y":8.45,"w":1,"h":2.6,"c":"#e6e2d8","p":"#2f4a3a","tim":"triangolo"}
+    ],
+    "balconi": [
+      [1.65,4.45,3.65,0.75,"#ddd6c8","#2b2723"],
+      [1.7,4.2,8.45,0.65,"#ddd6c8","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo salmone, fianco nord)",
+    "nota": "Palazzo salmone allo slargo di Via Giardini, fronte su Via Garibaldi: stretto e alto, tre piani con lesene d'angolo chiare: a terra il portale di pietra ad arco con la serranda grigia e due bocche di lupo ad arco nel basamento, al primo piano la porta-finestra col balcone, al secondo la porta-finestra col timpano e il balcone, cornici fra i piani e cornicione in cima; imposte verdi (SV 73 Via G. Garibaldi, ott 2025, pano S4mU7zO2uY3OQC9eERxPOw 40.8199204,16.4174131, heading 100, pitch 25). Intonaco rappezzato e cavi non modellati.",
+    "a": [357,284.75],
+    "b": [348.6,285],
+    "alto": 14,
+    "muro": "#b9674a",
+    "base": [1.15,"#c4bba8"],
+    "cornici": [[13.45,0.5,0.3,"#e6e2d8"]],
+    "apri": [
+      {"t":"f","x":[6.9],"y":9.2,"w":0.7,"h":0.95,"c":"#d6cfbf","p":"#3a3128"},
+      {"t":"f","x":[6.9],"y":11.6,"w":0.6,"h":0.65,"c":"#d6cfbf","p":"#3a3128"}
+    ]
   }
 ]
 }
