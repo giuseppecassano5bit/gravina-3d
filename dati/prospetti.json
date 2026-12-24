@@ -5622,6 +5622,162 @@
       [10.8,14.8,18.6,1.2,"#7b8388","#3b3f42"],
       [14.8,17.9,18.6,0.7,"#7b8388","#3b3f42"]
     ]
+  },
+  {
+    "fonte": "SV 56 Corso Aldo Moro, ott 2025 (palazzo grigio)",
+    "nota": "Corso Aldo Moro, lato est all’angolo col vicolo sud: palazzo grigio con le serrande e la vetrina (SV «56 Corso Aldo Moro», ott 2025, pano gKLdrcNvKIDVwdnwjycOZQ 40.8218007,16.4177517, heading 106, pitch 22/45, e «37 Corso Aldo Moro», pano 2G9N3rNQVBcg9Dr0iIqAjQ, heading 60): al piano terra in rivestimento chiaro due vetrine, portoncino bruno, porta a vetri e serranda; al centro tre balconi lunghi con ringhiera blu (l’ultimo all’attico) e le porte-finestre; ai lati le finestre con le tapparelle. Muro vero arretrato di circa 4,6 m rispetto al filo OSM; posizioni indicative (±0,5 m); piano terra dietro le auto e la finestra destra del primo piano dietro l’albero (vista dal secondo scatto). Insegne, bandiera e fanali non modellati; il fianco sul vicolo non è rilevato.",
+    "a": [373.95,498.04],
+    "b": [368.61,479.29],
+    "alto": 12.4,
+    "muro": "#bfc2c4",
+    "base": [3.8,"#d4cec1"],
+    "corpo": [7,"#9d968a",8],
+    "cornici": [
+      [3.75,0.2,0.12,"#b9b6ac"],
+      [11.9,0.45,0.25,"#d0d0cc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.05],"y":0,"w":2.2,"h":3.15,"c":"#3a4a3f","fr":0.14},
+      {"t":"vetrina","x":[6.65],"y":0,"w":1.55,"h":3,"c":"#8b8a84","fr":0.1},
+      {"t":"porta","x":[9.25],"y":0,"w":0.95,"h":2.75,"c":"#c4bdae","fr":0.1,"p":"#5b3b28"},
+      {"t":"porta","x":[10.75],"y":0,"w":0.8,"h":2.75,"c":"#c4bdae","fr":0.08,"p":"#49606a"},
+      {"t":"garage","x":[14.5],"y":0,"w":1.95,"h":2.6,"c":"#c4bdae","fr":0.12,"p":"#9aa0a2"},
+      {"t":"f","x":[2.15],"y":5,"w":1.5,"h":1.45,"c":"#d6d6d2","fr":0.08,"p":"#b7b8b4"},
+      {"t":"f","x":[2.15],"y":8.3,"w":1.5,"h":1.5,"c":"#d6d6d2","fr":0.08,"p":"#e8e8e4"},
+      {"t":"pf","x":[6.1,10.25],"y":4.15,"w":1.45,"h":2.6,"c":"#d6d6d2","fr":0.08},
+      {"t":"pf","x":[6.1,10.25],"y":7.45,"w":1.45,"h":2.4,"c":"#d6d6d2","fr":0.08,"p":"#e2e2de"},
+      {"t":"pf","x":[6.1,10.25],"y":10.75,"w":1.3,"h":1.5,"c":"#d6d6d2","fr":0.08,"p":"#e2e2de"},
+      {"t":"f","x":[15],"y":4.6,"w":1.55,"h":1.9,"c":"#d6d6d2","fr":0.08,"p":"#e2e2de"},
+      {"t":"pf","x":[15],"y":7.65,"w":1.55,"h":2.45,"c":"#d6d6d2","fr":0.08,"p":"#e8e8e4"}
+    ],
+    "balconi": [
+      [3.4,12,4.1,1.1,"#c9c9c5","#34404c"],
+      [3.4,12,7.4,1.1,"#c9c9c5","#34404c"],
+      [3.4,12,10.7,1.1,"#c9c9c5","#34404c"],
+      [14.1,15.9,7.6,0.18,"#c9c9c5","#34404c"]
+    ]
+  },
+  {
+    "fonte": "SV 62 Corso Aldo Moro, ott 2025 (palazzetto crema)",
+    "nota": "Corso Aldo Moro, lato est: palazzetto crema stretto a due assi (SV «62 Corso Aldo Moro», ott 2025, pano JfD77quz7w3J7DfLWBbkjA 40.8219807,16.4178078, heading 106, pitch 22/45): cancello verde e serranda scura al piano terra, due piani con balcone a tutta larghezza e due porte-finestre con le persiane brune, terrazzo in alto con la ringhiera. Posizione e quote indicative (muro vero arretrato di circa 4,6 m rispetto al filo OSM). Condizionatore e pluviali non modellati.",
+    "a": [376.18,505.83],
+    "b": [373.95,498.04],
+    "alto": 11.9,
+    "muro": "#e8e3d4",
+    "base": [3.8,"#dad3c4"],
+    "corpo": [6,"#9d968a",7],
+    "cornici": [
+      [3.75,0.2,0.12,"#cbc5b5"],
+      [11.45,0.45,0.35,"#c9c6bc"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.05],"y":0,"w":1.95,"h":3.15,"c":"#cdc6b6","fr":0.15,"p":"#2f4a38"},
+      {"t":"garage","x":[5.85],"y":0,"w":2.05,"h":3.15,"c":"#cdc6b6","fr":0.12,"p":"#3c3f40"},
+      {"t":"pf","x":[2.05,5.9],"y":4.35,"w":1.1,"h":2.6,"c":"#d9d4c6","fr":0.1,"p":"#6e4530"},
+      {"t":"pf","x":[2.05,5.9],"y":8.05,"w":1.1,"h":2.6,"c":"#d9d4c6","fr":0.1,"p":"#6e4530"}
+    ],
+    "balconi": [
+      [0.4,7.8,4.3,1,"#c9c6bc","#2e2c30"],
+      [0.4,7.8,8,1,"#c9c6bc","#2e2c30"],
+      [0.3,7.9,11.9,0.85,"#c9c6bc","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 47-62 Corso Aldo Moro, ott 2025 (palazzo bianco)",
+    "nota": "Corso Aldo Moro, lato est: palazzo bianco lungo a tre piani (SV «47» e «62 Corso Aldo Moro», ott 2025, pano PjIr2NfCu1EXAb-BE-ktuw 40.822155,16.4178651 e JfD77quz7w3J7DfLWBbkjA 40.8219807,16.4178078, heading 106, pitch 22/45): al piano terra quattro serrande grigie e due porte brune in rivestimento chiaro; due piani con quattro balconi ciascuno e le porte-finestre con le persiane brune, grande gronda grigia sporgente. Il muro vero è arretrato di circa 4,6 m rispetto al filo OSM (qui sta sul filo del dato); posizioni e quote INDICATIVE (±1 m). Il portone grande all’estremo nord appartiene al palazzo accanto. Insegne, distributore e condizionatori non modellati.",
+    "a": [383.5,531.5],
+    "b": [376.18,505.83],
+    "alto": 12.3,
+    "muro": "#dbd7cd",
+    "base": [3.9,"#d3ccbe"],
+    "corpo": [7,"#9d968a",8],
+    "cornici": [
+      [3.85,0.18,0.1,"#c9c3b6"],
+      [7.45,0.3,0.2,"#c4c0b4"],
+      [11,1.1,0.75,"#9e9e99"],
+      [12.1,0.2,0.3,"#b9b8b2"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.35],"y":0,"w":2.2,"h":3.35,"c":"#c6bfb0","fr":0.12,"p":"#8e9396"},
+      {"t":"porta","x":[5.1],"y":0,"w":1,"h":2.6,"c":"#c6bfb0","fr":0.1,"p":"#7b4a2c"},
+      {"t":"garage","x":[8.45,17.75,22.85],"y":0,"w":2.4,"h":3.45,"c":"#c6bfb0","fr":0.12,"p":"#8e9396"},
+      {"t":"porta","x":[13.2],"y":0,"w":1.45,"h":3,"c":"#c6bfb0","fr":0.15,"p":"#7b4a2c"},
+      {"t":"pf","x":[2.7,8.4,17.2,22.7],"y":4.65,"w":1.45,"h":2.55,"c":"#e6e2d8","fr":0.08,"p":"#7b4a2c"},
+      {"t":"pf","x":[2.7,8.4,17.2,22.7],"y":8.15,"w":1.45,"h":2.5,"c":"#e6e2d8","fr":0.08,"p":"#7b4a2c"}
+    ],
+    "balconi": [
+      [0.9,4.5,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [6.5,10.3,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [15,19.4,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [20.8,24.6,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [0.9,4.5,8.1,0.95,"#bdbbb4","#2e2c30"],
+      [6.5,10.3,8.1,0.95,"#bdbbb4","#2e2c30"],
+      [15,19.4,8.1,0.95,"#bdbbb4","#2e2c30"],
+      [20.8,24.6,8.1,0.95,"#bdbbb4","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 76 Corso Aldo Moro, ott 2025 (palazzo alto a est)",
+    "nota": "Corso Aldo Moro, lato est di fronte al 76: palazzo alto color ocra a sette piani (SV «76 Corso Aldo Moro», ott 2025, pano w0f_n5I6IfVHXQQJQhySJQ 40.8223323,16.4179254, heading 103, pitch 22/55): piano terra di lastre chiare con due vetrine, ingresso a vetri e ingresso della banca sotto la fascia grigia, grate in alto; al centro la colonna di finestre fra due lesene grigie, ai lati balconi lunghi a sbalzo su sei piani con le porte-finestre brune. Il muro vero è arretrato di circa 4,6 m rispetto al filo OSM (qui sta sul filo del dato); posizioni e quote INDICATIVE. Porte-finestre dei piani alti e lato destro dietro le ringhiere indicativi; attico arretrato, tende verdi, insegne non modellati.",
+    "a": [387.5,557.9],
+    "b": [383.4,534.5],
+    "alto": 24.3,
+    "muro": "#d29b6d",
+    "base": [4.5,"#d8d4ca"],
+    "corpo": [14,"#9d968a",9.5],
+    "cornici": [
+      [4.45,0.22,0.12,"#b9bbbc"],
+      [7.6499999999999995,0.22,0.12,"#b9bbbc"],
+      [10.850000000000001,0.22,0.12,"#b9bbbc"],
+      [14.05,0.22,0.12,"#b9bbbc"],
+      [17.25,0.22,0.12,"#b9bbbc"],
+      [20.45,0.22,0.12,"#b9bbbc"],
+      [3.35,0.55,0.08,"#9aa0a3"],
+      [23.8,0.5,0.5,"#a77f5c"]
+    ],
+    "lesene": [
+      [12.1,4.5,23.8,0.35,"#b9bbbc"],
+      [15.75,4.5,23.8,0.35,"#b9bbbc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[4.05],"y":0.7,"w":2.3,"h":2.55,"c":"#46535a","fr":0.12},
+      {"t":"vetrina","x":[9.1],"y":0.7,"w":2.6,"h":2.55,"c":"#46535a","fr":0.12},
+      {"t":"vetrina","x":[14],"y":0,"w":2.35,"h":3.3,"c":"#2f4a48","fr":0.15},
+      {"t":"vetrina","x":[19.75],"y":0,"w":2.85,"h":3.3,"c":"#2f4a48","fr":0.15},
+      {"t":"garage","x":[4.05,9.1,14,19.75],"y":3.95,"w":2.5,"h":0.35,"c":"#c9c6bd","fr":0.05,"p":"#4a4b46"},
+      {"t":"f","x":[13.95],"y":5.9,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":4.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":4.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":9.1,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":8.15,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":8.15,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":12.3,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":11.350000000000001,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":11.350000000000001,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":15.5,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":14.55,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":14.55,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":18.7,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":17.75,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":17.75,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":21.9,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":20.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":20.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"}
+    ],
+    "balconi": [
+      [1.2,11.9,4.9,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,4.9,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,8.1,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,8.1,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,11.3,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,11.3,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,14.5,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,14.5,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,17.7,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,17.7,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,20.9,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,20.9,1.1,"#c6c8c8","#4a4f55"]
+    ]
   }
 ]
 }
