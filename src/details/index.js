@@ -308,7 +308,7 @@ const Details = {
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
       if (F.corpo) {   // il fronte è più alto della sagoma sotto: il corpo dietro, col suo tetto
-        const [d, roof] = F.corpo, y0 = F.da ? low : top - Math.min(alto - 2, 4);
+        const [d, roof, quota] = F.corpo, y0 = quota ? g0 + quota : F.da ? low : top - Math.min(alto - 2, 4);   // quota: da dove parte il corpo
         far.box(L, top - 0.2 - y0, d, C(F.muro), 0, y0, -d / 2);
         far.box(L, 0.25, d, C(roof), 0, top - 0.25, -d / 2);
       }

@@ -28,6 +28,9 @@
  {"at": [316.8, -24.4], "r": 1.2, "tetto": "piano", "colore": "#b3aea4", "nota": "Via Matteotti 28–46, palazzo (Earth 3D, vista del 06/06/2024, pacchetto C6): copertura piana grigia, nessuna falda sopra il cornicione; altezza dalla CTR"},
  {"at": [328.1, -33.5], "r": 1.2, "tetto": "piano", "colore": "#b3aea4", "nota": "Via Matteotti 28–46, palazzo (Earth 3D, vista del 06/06/2024, pacchetto C6): copertura piana grigia, nessuna falda sopra il cornicione; altezza dalla CTR"},
  {"at": [339.3, -32.8], "r": 1.2, "tetto": "piano", "colore": "#b3aea4", "nota": "Via Matteotti 28–46, palazzo (Earth 3D, vista del 06/06/2024, pacchetto C6): copertura piana grigia, nessuna falda sopra il cornicione; altezza dalla CTR"},
- {"at": [276.5, -36.3], "r": 1.2, "alto": 13.8, "nota": "Scuola Benedetto XIII (SV Via Libertà, mag 2025): cornicione del corpo a circa 13,5–14 m; la torretta d'angolo più alta è nelle righe dei prospetti"}
+ {"at": [276.5, -36.3], "r": 1.2, "alto": 13.8, "nota": "Scuola Benedetto XIII (SV Via Libertà, mag 2025): cornicione del corpo a circa 13,5–14 m; la torretta d'angolo più alta è nelle righe dei prospetti"},
+ {"at": [307, -39.5], "r": 1.2, "alto": 5, "tetto": "piano", "nota": "Via Libertà 3–9 (SV mag 2025): davanti un solo piano con terrazzo; la casa bianca arretrata e quella del 7–9 sono nelle righe dei prospetti"},
+ {"at": [361.8, 375.3], "r": 1.2, "alto": 18.6, "tetto": "piano", "nota": "Corso Aldo Moro 11 (SV ott 2025): palazzo neoclassico alto circa 19 m"},
+ {"at": [348.3, 341.9], "r": 1.2, "alto": 10, "tetto": "piano", "nota": "Corso Aldo Moro 2–8 (SV ott 2025): palazzo a due piani alti, circa 12 m"}
 ]
 }
