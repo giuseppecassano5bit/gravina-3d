@@ -4500,6 +4500,191 @@
       [0.5,3.4,9.55,0.65,"#d8ccb0","#d6ccb2",[0.8,3.05],"fasce"],
       [4.7,8,9.55,0.65,"#d8ccb0","#d6ccb2",[5.05,7.7],"fasce"]
     ]
+  },
+  {
+    "fonte": "SV 7 Via Libertà, mag 2025",
+    "nota": "Via Libertà 1–9, scuola media «Benedetto XIII», ala sud (SV «7 Via Libertà», mag 2025, pano AFz7vVVvZK2tcQLJnOiz5g 40.8170237,16.4168582, heading 274, pitch 18/45): corpo con due campate fra lesene piatte, tre piani di grandi finestre di legno a vetri piccoli (al primo e secondo piano porte-finestre con la ringhiera di ferro), piano terra con due finestroni con la grata, zoccolo chiaro, cornicione. Quote dai pixel dello scatto sul muro OSM. Non modellati: pluviale, cavi, lampione, cartelli di sosta.",
+    "a": [283.3,-55.7],
+    "b": [283.39,-44.3],
+    "alto": 14.6,
+    "muro": "#ebdcb4",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [
+      [4,0.25,0.12,"#e3d3a9"],
+      [14.1,0.45,0.28,"#e3d3a9"]
+    ],
+    "lesene": [
+      [3.9,1.05,14.1,0.6,"#f0e4c2"],
+      [6.98,1.05,14.1,0.8,"#f0e4c2"],
+      [10.6,1.05,14.1,0.7,"#f0e4c2"],
+      [4.83,1.3,3.5,0.08,"#8c8a80"],
+      [5.3,1.3,3.5,0.08,"#8c8a80"],
+      [5.77,1.3,3.5,0.08,"#8c8a80"],
+      [5.3,2.75,2.83,1.9,"#8c8a80"],
+      [8.18,1.3,3.5,0.08,"#8c8a80"],
+      [8.65,1.3,3.5,0.08,"#8c8a80"],
+      [9.12,1.3,3.5,0.08,"#8c8a80"],
+      [8.65,2.75,2.83,1.9,"#8c8a80"],
+      [4.84,4.55,7.65,0.08,"#8a4a30"],
+      [5.3,4.55,7.65,0.08,"#8a4a30"],
+      [5.76,4.55,7.65,0.08,"#8a4a30"],
+      [5.3,6.6,6.68,1.85,"#8a4a30"],
+      [8.19,4.55,7.65,0.08,"#8a4a30"],
+      [8.65,4.55,7.65,0.08,"#8a4a30"],
+      [9.11,4.55,7.65,0.08,"#8a4a30"],
+      [8.65,6.6,6.68,1.85,"#8a4a30"],
+      [4.84,8.8,11.55,0.08,"#8a4a30"],
+      [5.3,8.8,11.55,0.08,"#8a4a30"],
+      [5.76,8.8,11.55,0.08,"#8a4a30"],
+      [5.3,10.62,10.7,1.85,"#8a4a30"],
+      [8.19,8.8,11.55,0.08,"#8a4a30"],
+      [8.65,8.8,11.55,0.08,"#8a4a30"],
+      [9.11,8.8,11.55,0.08,"#8a4a30"],
+      [8.65,10.62,10.7,1.85,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"f","x":[5.3,8.65],"y":1.3,"w":1.9,"h":2.2,"c":"#d9cdab","fr":0.1},
+      {"t":"pf","x":[5.3,8.65],"y":4.55,"w":1.85,"h":3.1,"c":"#8a4a30","fr":0.1},
+      {"t":"pf","x":[5.3,8.65],"y":8.8,"w":1.85,"h":2.75,"c":"#8a4a30","fr":0.1}
+    ],
+    "balconi": [
+      [4.3,6.3,4.5,0.12,"#d9cdab","#3a3330"],
+      [7.65,9.65,4.5,0.12,"#d9cdab","#3a3330"],
+      [4.3,6.3,8.75,0.12,"#d9cdab","#3a3330"],
+      [7.65,9.65,8.75,0.12,"#d9cdab","#3a3330"]
+    ]
+  },
+  {
+    "fonte": "SV 7 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», corpo centrale (stesso pano, heading 274): tre piani di quattro finestre di legno a vetri, al piano terra tre finestroni con la grata e, sotto la pensilina piatta, il portone di legno; fasce marcapiano e cornicione. Non modellati: targa e scritte (niente scritte), condizionatori, pluviali.",
+    "a": [283.39,-44.3],
+    "b": [283.5,-29.8],
+    "alto": 14,
+    "muro": "#ebdcb4",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [
+      [4.05,0.35,0.18,"#e0cfa4"],
+      [9.05,0.3,0.1,"#e3d3a9"],
+      [13.5,0.4,0.3,"#e3d3a9"]
+    ],
+    "lesene": [
+      [1.48,1.3,3.45,0.08,"#8c8a80"],
+      [2,1.3,3.45,0.08,"#8c8a80"],
+      [2.52,1.3,3.45,0.08,"#8c8a80"],
+      [2,2.72,2.8,2.1,"#8c8a80"],
+      [4.57,1.3,3.45,0.08,"#8c8a80"],
+      [5.1,1.3,3.45,0.08,"#8c8a80"],
+      [5.62,1.3,3.45,0.08,"#8c8a80"],
+      [5.1,2.72,2.8,2.1,"#8c8a80"],
+      [7.67,1.3,3.45,0.08,"#8c8a80"],
+      [8.2,1.3,3.45,0.08,"#8c8a80"],
+      [8.72,1.3,3.45,0.08,"#8c8a80"],
+      [8.2,2.72,2.8,2.1,"#8c8a80"],
+      [1.48,5.4,7.75,0.08,"#8a4a30"],
+      [2,5.4,7.75,0.08,"#8a4a30"],
+      [2.52,5.4,7.75,0.08,"#8a4a30"],
+      [2,6.95,7.03,2.1,"#8a4a30"],
+      [4.57,5.4,7.75,0.08,"#8a4a30"],
+      [5.1,5.4,7.75,0.08,"#8a4a30"],
+      [5.62,5.4,7.75,0.08,"#8a4a30"],
+      [5.1,6.95,7.03,2.1,"#8a4a30"],
+      [7.67,5.4,7.75,0.08,"#8a4a30"],
+      [8.2,5.4,7.75,0.08,"#8a4a30"],
+      [8.72,5.4,7.75,0.08,"#8a4a30"],
+      [8.2,6.95,7.03,2.1,"#8a4a30"],
+      [10.78,5.4,7.75,0.08,"#8a4a30"],
+      [11.3,5.4,7.75,0.08,"#8a4a30"],
+      [11.83,5.4,7.75,0.08,"#8a4a30"],
+      [11.3,6.95,7.03,2.1,"#8a4a30"],
+      [1.48,9.7,11.9,0.08,"#8a4a30"],
+      [2,9.7,11.9,0.08,"#8a4a30"],
+      [2.52,9.7,11.9,0.08,"#8a4a30"],
+      [2,11.15,11.23,2.1,"#8a4a30"],
+      [4.57,9.7,11.9,0.08,"#8a4a30"],
+      [5.1,9.7,11.9,0.08,"#8a4a30"],
+      [5.62,9.7,11.9,0.08,"#8a4a30"],
+      [5.1,11.15,11.23,2.1,"#8a4a30"],
+      [7.67,9.7,11.9,0.08,"#8a4a30"],
+      [8.2,9.7,11.9,0.08,"#8a4a30"],
+      [8.72,9.7,11.9,0.08,"#8a4a30"],
+      [8.2,11.15,11.23,2.1,"#8a4a30"],
+      [10.78,9.7,11.9,0.08,"#8a4a30"],
+      [11.3,9.7,11.9,0.08,"#8a4a30"],
+      [11.83,9.7,11.9,0.08,"#8a4a30"],
+      [11.3,11.15,11.23,2.1,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"f","x":[2,5.1,8.2],"y":1.3,"w":2.1,"h":2.15,"c":"#d9cdab","fr":0.1},
+      {"t":"porta","x":[11.6],"y":0,"w":2.1,"h":2.95,"c":"#d9cdab","fr":0.1,"p":"#9a5a32"},
+      {"t":"f","x":[2,5.1,8.2,11.3],"y":5.4,"w":2.1,"h":2.35,"c":"#d9cdab","fr":0.1},
+      {"t":"f","x":[2,5.1,8.2,11.3],"y":9.7,"w":2.1,"h":2.2,"c":"#d9cdab","fr":0.1}
+    ],
+    "balconi": [[9.7,14.45,4.3,1,"#d9cdab","#d9cdab",null,"tettoia"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», torretta d’angolo con Via Matteotti, fronte est (SV «1 Via Libertà», mag 2025, pano aFsK-6s8Gpig2O7iw1xnng 40.8172132,16.416852, heading 240/274, pitch 22/30/45): finestrone con la grata al piano terra, balcone curvo di muratura che gira sull’angolo, sopra (nella riga sull’angolo) due finestre. Il balcone curvo è approssimato con tre tratti. Misure indicative dai pixel.",
+    "a": [284.2,-29.8],
+    "b": [284.4,-24.8],
+    "alto": 13.9,
+    "muro": "#e5d5ab",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [[4.05,0.35,0.18,"#dbc99e"]],
+    "lesene": [
+      [1.23,1.5,3.7,0.08,"#8c6a45"],
+      [1.75,1.5,3.7,0.08,"#8c6a45"],
+      [2.27,1.5,3.7,0.08,"#8c6a45"],
+      [1.75,2.95,3.03,2.1,"#8c6a45"]
+    ],
+    "apri": [{"t":"f","x":[1.75],"y":1.5,"w":2.1,"h":2.2,"c":"#cdbd93","fr":0.1}],
+    "balconi": [[2.3,5.05,4.5,0.9,"#d8cbab","#e2d6b6",null,"pieno"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», angolo curvo della torretta, primo tratto (stessi scatti): due finestre di legno a vetri sopra il balcone curvo di muratura; in alto liscio. Il manifesto al piano terra non si disegna.",
+    "a": [284.4,-24.8],
+    "b": [283.6,-23.4],
+    "alto": 21,
+    "muro": "#e5d5ab",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [[20.55,0.45,0.25,"#dbc99e"]],
+    "lesene": [
+      [0.46,6.1,8,0.08,"#8a4a30"],
+      [0.8,6.1,8,0.08,"#8a4a30"],
+      [1.14,6.1,8,0.08,"#8a4a30"],
+      [0.8,7.35,7.43,1.35,"#8a4a30"],
+      [0.48,9.15,11.7,0.08,"#8a4a30"],
+      [0.8,9.15,11.7,0.08,"#8a4a30"],
+      [1.12,9.15,11.7,0.08,"#8a4a30"],
+      [0.8,10.83,10.91,1.3,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"f","x":[0.8],"y":6.1,"w":1.35,"h":1.9,"c":"#cdbd93","fr":0.1},
+      {"t":"f","x":[0.8],"y":9.15,"w":1.3,"h":2.55,"c":"#cdbd93","fr":0.1}
+    ],
+    "balconi": [[0,1.62,4.5,0.9,"#d8cbab","#e2d6b6",null,"pieno"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», angolo curvo della torretta, secondo tratto verso Via Matteotti (stessi scatti): liscio, col balcone curvo. Le aperture al piano terra sul lato nord sono nella riga di Via Matteotti.",
+    "a": [283.6,-23.4],
+    "b": [282.5,-22.6],
+    "alto": 21,
+    "muro": "#e5d5ab",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [[20.55,0.45,0.25,"#dbc99e"]],
+    "balconi": [[0,1.36,4.5,0.8,"#d8cbab","#e2d6b6",null,"pieno"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», parte alta della torretta sopra il tetto (stessi scatti): blocco pieno di circa 7 m, liscio, col cornicione piatto; altezza indicativa (21 m, letta dai pixel). Bandiere non modellate.",
+    "a": [283.85,-29.8],
+    "b": [284.05,-24.8],
+    "alto": 21,
+    "da": 13.8,
+    "muro": "#e5d5ab",
+    "corpo": [3.2,"#c9bb96"],
+    "cornici": [[20.55,0.45,0.25,"#dbc99e"]]
   }
 ]
 }

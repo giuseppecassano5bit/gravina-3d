@@ -363,7 +363,7 @@ const Details = {
           }
         }
       }
-      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; mens: assi delle mensole; tipo 'fasce': parapetto a sbarre orizzontali
+      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; mens: assi delle mensole; tipo 'fasce': sbarre orizzontali, 'pieno': parapetto in muratura, 'tettoia': solo il solaio (pensilina)
         const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring) : iron;
         if (y > alto - 1.2) continue;
         if (d > 0.2) {
@@ -371,6 +371,12 @@ const Details = {
           if (mens) for (const k of mens) f.box(0.2, 0.55, d * 0.7, sl, X(k), yy - 0.69, 0.08 + d * 0.35);   // mensole alle quote date
           else for (let k = x0 + 0.2; k < x1 - 0.1; k += Math.max(1, w - 0.4)) f.box(0.16, 0.35, d * 0.6, sl, X(k), yy - 0.45, 0.08 + d * 0.3);   // mensole
           for (const sd of [-1, 1]) f.box(0.04, 0.05, d, rg, u + sd * (w / 2 - 0.03), yy + 0.95, 0.08 + d / 2);
+        }
+        if (tipo === 'tettoia') continue;
+        if (tipo === 'pieno') {   // parapetto in muratura (ringhiera = colore del parapetto)
+          f.box(w, 1.05, 0.14, rg, u, yy, 0.08 + d);
+          for (const sd of [-1, 1]) f.box(0.14, 1.05, d, rg, u + sd * (w / 2 - 0.07), yy, 0.08 + d / 2);
+          continue;
         }
         f.box(w, 0.06, 0.05, rg, u, yy + 0.95, 0.08 + d);
         if (tipo === 'fasce') {   // due sbarre orizzontali sotto il corrimano e pochi montanti (parapetti di cemento a doghe)
