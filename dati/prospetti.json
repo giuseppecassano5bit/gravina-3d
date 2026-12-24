@@ -4560,6 +4560,110 @@
     ]
   },
   {
+    "fonte": "SV 8 Via Giardini, ott 2025 (muro fra il 18 e l'8)",
+    "nota": "Via Giardini, lato est, fra il palazzo del civico 18 e la palazzina del civico 8: tratto di muro bianco di circa 3,5 m con un portoncino di legno (SV 8 Via Giardini, ott 2025, pano V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739, heading 100). La parte alta è vista di sbieco: altezza indicativa, nessuna apertura ai piani (non verificato).",
+    "a": [379.6,315.9],
+    "b": [377.1,313.5],
+    "alto": 8,
+    "muro": "#e8e4da",
+    "base": [0.8,"#cbc1ab"],
+    "cornici": [
+      [5.9,0.5,0.18,"#dbd2bf"],
+      [7.7,0.3,0.2,"#e2dac8"]
+    ],
+    "apri": [{"t":"porta","x":[2.2],"y":0,"w":1.15,"h":2.9,"p":"#7a4a2a","c":"#cbc1ab","fr":0.1}]
+  },
+  {
+    "fonte": "SV 25 Via Giardini, ott 2025 (casa gialla, tratto sud)",
+    "nota": "Via Giardini 23–25, lato ovest, a nord del palazzo giallo: casa bassa giallo pallido a bugne con i cantonali bianchi, il portone verde ad arco accanto a una porta scura con la grata sopra, marcapiano rosso, sopra il terrazzo con la pergola di legno (SV 25 Via Giardini, ott 2025, pano BLkTayaFuFVP-TjdsQi2nw 40.8208162,16.4182434, heading 286, pitch 15). Pergola resa con la copertura e due montanti; non modellati il muro cieco di cemento dietro, le bugne e le targhe.",
+    "a": [397.42,374.02],
+    "b": [399.82,382.38],
+    "alto": 6,
+    "muro": "#e8dcb4",
+    "base": [0.5,"#cfc6b0"],
+    "cornici": [[4.55,0.22,0.18,"#a8684e"]],
+    "lesene": [
+      [0.35,0.3,4.55,0.6,"#eeebe2"],
+      [0.35,4.75,6,0.6,"#eeebe2"],
+      [4.45,0.3,4.55,0.6,"#eeebe2"],
+      [4.45,4.75,6,0.6,"#eeebe2"],
+      [4.3,6,8.1,0.14,"#6a4a32"],
+      [6.4,6,8.1,0.14,"#6a4a32"],
+      [6,8.1,8.35,5.2,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.2],"y":0,"w":1.5,"h":2.75,"p":"#2b3437","c":"#e3ddcd","fr":0.22},
+      {"t":"f","x":[2.2],"y":2.95,"w":1.5,"h":0.75,"c":"#e3ddcd"},
+      {"t":"arco","x":[6.7],"y":0,"w":2.4,"h":4.25,"c":"#e8e2d2","p":"#2b4447"},
+      {"t":"cieca","x":[0.75,4],"y":0.15,"w":0.75,"h":0.4,"c":"#cfc6b0","p":"#3a3128"}
+    ]
+  },
+  {
+    "fonte": "SV 25 Via Giardini, ott 2025 (casa gialla, tratto nord)",
+    "nota": "Via Giardini 23–25, lato ovest, a nord del palazzo giallo: casa bassa giallo pallido a bugne con i cantonali bianchi, il portone verde ad arco accanto a una porta scura con la grata sopra, marcapiano rosso, sopra il terrazzo con la pergola di legno (SV 25 Via Giardini, ott 2025, pano BLkTayaFuFVP-TjdsQi2nw 40.8208162,16.4182434, heading 286, pitch 15). Pergola resa con la copertura e due montanti; non modellati il muro cieco di cemento dietro, le bugne e le targhe.",
+    "a": [399.82,382.38],
+    "b": [401.4,387.9],
+    "alto": 8.3,
+    "muro": "#e8dcb4",
+    "base": [0.5,"#cfc6b0"],
+    "corpo": [4,"#a8684e"],
+    "cornici": [
+      [4.55,0.22,0.18,"#a8684e"],
+      [8.1,0.2,0.2,"#a8684e"]
+    ],
+    "lesene": [
+      [0.35,4.75,8.1,0.6,"#eeebe2"],
+      [5.4,0.3,4.55,0.6,"#eeebe2"],
+      [5.4,4.75,8.1,0.6,"#eeebe2"],
+      [2.9,7.6,7.82,2.3,"#3f6b52"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.75],"y":0,"w":1.5,"h":2.75,"p":"#2b3437","c":"#e3ddcd","fr":0.22},
+      {"t":"f","x":[2.75],"y":2.95,"w":1.5,"h":0.75,"c":"#e3ddcd"},
+      {"t":"cieca","x":[1,4.3],"y":0.15,"w":0.75,"h":0.4,"c":"#cfc6b0","p":"#3a3128"},
+      {"t":"f","x":[2.85],"y":5.8,"w":1.15,"h":1.6,"c":"#e3ddcd","p":"#3f6b52"}
+    ]
+  },
+  {
+    "fonte": "SV 9–24 Via Giardini, ott 2025 (lato ovest)",
+    "nota": "Via Giardini, lato ovest, di fronte al civico 18: grande palazzo giallo ocra a due piani, simmetrico su sette assi (SV 9, 18 e 24 Via Giardini, ott 2025, pano PkPK80QCcup9ZTzzwN1JGA 40.8203367,16.4179099; rmquO_20zyE5VKVWL5a4Jg 40.8204124,16.4179799; 8j9JwRTA4ydCllHIRSU6Bw 40.8204873,16.418051; heading 305, pitch 20 e 45). Al centro il portone ad arco con l'inferriata (targa, non modellata), a sud la porta ad arco con la serranda e la tenda scura, a nord il portone ad arco di tavole; finestre con grata e finestrelle a filo marciapiede; al primo piano porte-finestre con persiane grigio-viola e cornici (timpano triangolare al centro e alle estremità), cinque balconi in ferro e due finestre senza; marcapiano, cornicione e pluviali. Alberi e auto coprono parte del piano terra: le aperture dietro sono dedotte dalla simmetria; le scanalature del bugnato non sono modellate.",
+    "a": [369.7,321.8],
+    "b": [392.4,354],
+    "alto": 12.3,
+    "muro": "#e9ce9c",
+    "base": [1.2,"#d6c8ab"],
+    "corpo": [8,"#a9774f"],
+    "cornici": [
+      [5.2,0.35,0.22,"#f0e4c8"],
+      [11.6,0.6,0.45,"#f0e4c8"]
+    ],
+    "lesene": [
+      [0.5,0,11.6,0.14,"#8a5a44"],
+      [13.4,0,11.6,0.12,"#8a5a44"],
+      [24.9,0,11.6,0.12,"#8a5a44"],
+      [38.6,0,11.6,0.14,"#8a5a44"],
+      [5.3,2.95,3.6,3,"#2f3b36"]
+    ],
+    "apri": [
+      {"t":"ghiera","x":[5.3],"y":0,"w":2.4,"h":4.5,"c":"#efe3c6"},
+      {"t":"garage","x":[5.3],"y":0,"w":2.2,"h":2.9,"p":"#8f8a80","c":"#d6c8ab","fr":0.1},
+      {"t":"arco","x":[19.1],"y":0,"w":2.2,"h":4.4,"c":"#f2ead6","p":"#6f5a50"},
+      {"t":"arco","x":[33.6],"y":0,"w":2.6,"h":4.7,"c":"#f2ead6","p":"#a46e4a"},
+      {"t":"f","x":[10.8,15.6,22.5,27.7],"y":2.1,"w":1.1,"h":2.2,"c":"#efe3c6"},
+      {"t":"cieca","x":[10.8,15.6,22.5,27.7],"y":0.15,"w":1.1,"h":0.55,"c":"#d6c8ab","p":"#3b332b"},
+      {"t":"pf","x":[5.3,19.1,33.2],"y":5.7,"w":1.25,"h":2.65,"c":"#f0e4c8","p":"#6d5e68","tim":"triangolo"},
+      {"t":"pf","x":[10.8,27.7],"y":5.7,"w":1.25,"h":2.65,"c":"#f0e4c8","p":"#6d5e68","tim":"cappello"},
+      {"t":"f","x":[15.6,22.5],"y":6.3,"w":1.2,"h":2,"c":"#f0e4c8","p":"#6d5e68","tim":"cappello"}
+    ],
+    "balconi": [
+      [3.7,6.9,5.7,0.75,"#e8d9ba","#2f2a26",[4.2,6.4]],
+      [9.3,12.4,5.7,0.75,"#e8d9ba","#2f2a26",[9.7,11.9]],
+      [17.55,20.65,5.7,0.75,"#e8d9ba","#2f2a26",[18,20.2]],
+      [26.2,29.2,5.7,0.75,"#e8d9ba","#2f2a26",[26.6,28.8]],
+      [31.6,34.8,5.7,0.75,"#e8d9ba","#2f2a26",[32.1,34.3]]
+    ]
+  },
+  {
     "fonte": "SV 8–10 Via Giardini, ott 2025",
     "nota": "Via Giardini 8–12, lato est: palazzina moderna chiara (SV 4 e 8 Via Giardini, ott 2025, pano V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739, heading 100 e 147, pitch 20–45). Tratto nord basso: una vetrina e un balcone al primo piano (insegne non modellate). Posizioni a grandi linee (±0,5 m); non verificati il retro e l'attico.",
     "a": [374.6,311.85],
@@ -4613,6 +4717,430 @@
       [2.9,5,5,0.7,"#e3dccd","#4a3d36"],
       [2.9,5,10.2,0.7,"#e3dccd","#4a3d36"]
     ]
+  },
+  {
+    "fonte": "SV 46 Via Giardini, ott 2025",
+    "nota": "Via Giardini 46, lato est, angolo con Via Federico Menna: casa stretta rosa pallido a due piani con la porta di garage color ocra, una finestra con le persiane verdi al primo piano, sopra una porta-finestra verde col balcone in ferro e una finestrella (SV 46 Via Giardini, ott 2025, pano NZDbA9twt_9uiqEWH8CZdg 40.8211097,16.4183635, heading 111, pitch 20 e 45). Il fianco su Via Menna non è modellato.",
+    "a": [426.6,413.7],
+    "b": [424.26,407.75],
+    "alto": 11.7,
+    "muro": "#e6cab4",
+    "base": [0.3,"#cfc2b0"],
+    "corpo": [6,"#b38466"],
+    "cornici": [
+      [5.55,0.25,0.2,"#e9d8c8"],
+      [11.3,0.35,0.3,"#e9d8c8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.15],"y":0,"w":2.3,"h":2.2,"p":"#b59437","c":"#e9d8c8","fr":0.14},
+      {"t":"cieca","x":[0.9,5.35],"y":0.35,"w":0.35,"h":0.35,"c":"#cfc2b0","p":"#55504a"},
+      {"t":"f","x":[3],"y":3,"w":1.25,"h":2,"c":"#e9d8c8","p":"#3a6352"},
+      {"t":"pf","x":[3.1],"y":6.8,"w":1.2,"h":2.2,"c":"#e9d8c8","p":"#3a6352","tim":"cappello"},
+      {"t":"f","x":[5.15],"y":7.6,"w":0.7,"h":0.55,"c":"#e9d8c8","p":"#3a6352"}
+    ],
+    "balconi": [[1.55,4.55,6.8,0.65,"#d9cbb9","#5a4d42",[1.9,4.2]]]
+  },
+  {
+    "fonte": "SV 37 Via Giardini, ott 2025 (palazzina di mattoni)",
+    "nota": "Via Giardini 46, lato est, angolo con Via Federico Menna: casa stretta rosa pallido a due piani con la porta di garage color ocra, una finestra con le persiane verdi al primo piano, sopra una porta-finestra verde col balcone in ferro e una finestrella (SV 46 Via Giardini, ott 2025, pano NZDbA9twt_9uiqEWH8CZdg 40.8211097,16.4183635, heading 111, pitch 20 e 45). Il fianco su Via Menna non è modellato.",
+    "a": [424.26,407.75],
+    "b": [420.78,398.91],
+    "alto": 12.6,
+    "muro": "#d8c59a",
+    "base": [3.2,"#d6cdbb"],
+    "corpo": [8,"#b0a48e"],
+    "apri": [
+      {"t":"porta","x":[1.35],"y":0,"w":1.2,"h":2.9,"p":"#8a5a36","c":"#d6cdbb","fr":0.15},
+      {"t":"vetrina","x":[4.3,7.3],"y":0,"w":2.5,"h":3,"c":"#bdb6a6"},
+      {"t":"pf","x":[1.9,5.2],"y":3.4,"w":1.1,"h":2.3,"c":"#d6cdbb","p":"#6d5744"},
+      {"t":"pf","x":[2.6,6.4],"y":6.55,"w":1.1,"h":2.3,"c":"#d6cdbb","p":"#6d5744"},
+      {"t":"pf","x":[2.6,6.4],"y":9.75,"w":1.1,"h":2.1,"c":"#d6cdbb","p":"#6d5744"}
+    ],
+    "balconi": [
+      [0.3,9.3,3.4,1.1,"#bcb3a0","=#bcb3a0"],
+      [0.4,8.8,6.55,1.1,"#bcb3a0","=#bcb3a0"],
+      [0.2,9,9.75,1,"#bcb3a0","=#bcb3a0"]
+    ]
+  },
+  {
+    "fonte": "SV 29 Via Giardini, ott 2025 (palazzo di marmo)",
+    "nota": "Via Giardini 46, lato est, angolo con Via Federico Menna: casa stretta rosa pallido a due piani con la porta di garage color ocra, una finestra con le persiane verdi al primo piano, sopra una porta-finestra verde col balcone in ferro e una finestrella (SV 46 Via Giardini, ott 2025, pano NZDbA9twt_9uiqEWH8CZdg 40.8211097,16.4183635, heading 111, pitch 20 e 45). Il fianco su Via Menna non è modellato.",
+    "a": [420.78,398.91],
+    "b": [415.5,385.5],
+    "alto": 17.8,
+    "muro": "#d9d6cf",
+    "base": [0.3,"#b8b4aa"],
+    "corpo": [9,"#a5a29b"],
+    "cornici": [
+      [4.15,0.45,0.3,"#bcbab3"],
+      [17.4,0.4,0.3,"#c9c7c0"]
+    ],
+    "lesene": [
+      [0.45,0,4.15,0.9,"#b9b0a4"],
+      [3.4,0,4.15,1.2,"#b9b0a4"],
+      [6.3,0,4.15,1.3,"#b9b0a4"],
+      [10.6,0,4.15,2.2,"#b9b0a4"],
+      [14,0,4.15,1,"#b9b0a4"],
+      [3.1,4.4,17.4,0.12,"#bfbdb4"],
+      [3.4,4.4,17.4,0.12,"#bfbdb4"],
+      [3.7,4.4,17.4,0.12,"#bfbdb4"],
+      [4,4.4,17.4,0.12,"#bfbdb4"],
+      [11.4,4.4,17.4,0.12,"#bfbdb4"],
+      [11.7,4.4,17.4,0.12,"#bfbdb4"],
+      [12,4.4,17.4,0.12,"#bfbdb4"],
+      [12.3,4.4,17.4,0.12,"#bfbdb4"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[1.9],"y":0,"w":1.9,"h":3.9,"c":"#cfc6a8"},
+      {"t":"vetrina","x":[4.85],"y":0,"w":1.6,"h":3.9,"c":"#cfc6a8"},
+      {"t":"vetrina","x":[8.3],"y":0,"w":2.4,"h":3.9,"c":"#cfc6a8"},
+      {"t":"vetrina","x":[12.6],"y":0,"w":1.7,"h":3.9,"c":"#cfc6a8"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":4.75,"w":1.3,"h":2.4,"c":"#bcbab3"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":7.9,"w":1.3,"h":2.4,"c":"#bcbab3"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":11.05,"w":1.3,"h":2.4,"c":"#bcbab3"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":14.2,"w":1.3,"h":2.4,"c":"#bcbab3"}
+    ],
+    "balconi": [
+      [0.3,6.7,4.75,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,4.75,1.2,"#cfccc4","=#a9bdc4"],
+      [0.3,6.7,7.9,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,7.9,1.2,"#cfccc4","=#a9bdc4"],
+      [0.3,6.7,11.05,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,11.05,1.2,"#cfccc4","=#a9bdc4"],
+      [0.3,6.7,14.2,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,14.2,1.2,"#cfccc4","=#a9bdc4"]
+    ]
+  },
+  {
+    "fonte": "SV 32 Via Giardini, ott 2025",
+    "nota": "Via Giardini 30–34, lato est, angolo con Via Silvestri: palazzina con il piano terra di travertino (serranda, grande portone grigio ad arco con la raggiera, porta grigia con il sopraluce a grata) e due piani intonacati di bianco con i balconi in ferro (quello sopra il portone bombato), in cima il terrazzo (SV 25 e 32 Via Giardini, ott 2025, pano tGT2nYnfW1giD5y27QKP9Q 40.8207315,16.4182005 e BLkTayaFuFVP-TjdsQi2nw). La bombatura del balcone è resa con un secondo aggetto; l'attico arretrato non è modellato.",
+    "a": [412.8,378.4],
+    "b": [407.5,364.7],
+    "alto": 11.2,
+    "muro": "#e8e6df",
+    "base": [4.35,"#d9d2c2"],
+    "corpo": [6,"#b0a898"],
+    "cornici": [
+      [4.3,0.25,0.2,"#d5cebf"],
+      [10.95,0.3,0.25,"#d5cebf"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.4],"y":0,"w":1.5,"h":2.75,"p":"#a9aeb2","c":"#e4dfd2","fr":0.2},
+      {"t":"arco","x":[7.3],"y":0,"w":2.85,"h":4.1,"c":"#e8e3d8","p":"#b7bdc2"},
+      {"t":"porta","x":[12.3],"y":0,"w":1.3,"h":2.6,"p":"#c3c8cc","c":"#e8e3d8","fr":0.15},
+      {"t":"f","x":[12.3],"y":2.75,"w":1.2,"h":0.65,"c":"#e8e3d8"},
+      {"t":"pf","x":[4.6],"y":4.65,"w":1.1,"h":2.3,"c":"#d5cebf"},
+      {"t":"pf","x":[8.1,12.1],"y":4.65,"w":1.2,"h":2.3,"c":"#d5cebf","p":"#8d6448"},
+      {"t":"pf","x":[4.6,8.4,12.1],"y":7.8,"w":1.2,"h":2.3,"c":"#d5cebf","p":"#8d6448"}
+    ],
+    "balconi": [
+      [1.3,10.1,4.65,0.95,"#c9c6bd","#9aa0a4"],
+      [5.9,8.6,4.66,1.3,"#c9c6bd","#9aa0a4"],
+      [10.6,14.6,4.65,1,"#c9c6bd","#33363a"],
+      [0.2,10.1,7.8,0.95,"#c9c6bd","#6f7377"],
+      [10.6,14.6,7.8,1,"#c9c6bd","#33363a"]
+    ]
+  },
+  {
+    "fonte": "SV 48 Via Giardini, ott 2025 (casa di tufo)",
+    "nota": "Via Giardini 41–45, lato ovest, angolo con la traversa: casa di tufo a due piani con quattro finestre dagli scuri arancio al primo piano, a terra la finestra con la serranda, il portone di legno e la serranda a destra (SV 47 e 48 Via Giardini, ott 2025, pano TT3XM1lvdPzFcgJZbyxguQ 40.8212109,16.4184528, heading 293, pitch 20). Gli alberi coprono in parte le finestre: posizioni a grandi linee. Il fianco non è modellato.",
+    "a": [418.6,426.9],
+    "b": [424.39,440.73],
+    "alto": 9.2,
+    "muro": "#cbb691",
+    "base": [1,"#b9a582"],
+    "corpo": [6,"#9a8566"],
+    "cornici": [
+      [4,0.2,0.15,"#d8c7a5"],
+      [8.6,0.35,0.3,"#d8c7a5"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.2],"y":1,"w":2,"h":1.65,"c":"#d8c7a5","p":"#6f716d"},
+      {"t":"porta","x":[9.4],"y":0,"w":1.4,"h":2.8,"p":"#8a5030","c":"#d8c7a5","fr":0.2},
+      {"t":"garage","x":[12.8],"y":0,"w":1.9,"h":2.8,"p":"#4f524e","c":"#d8c7a5"},
+      {"t":"f","x":[2.1,5.6,9,12.5],"y":4.9,"w":1.15,"h":1.8,"c":"#d8c7a5","p":"#b56a3c"}
+    ]
+  },
+  {
+    "fonte": "SV 47 Via Giardini, ott 2025",
+    "nota": "Via Giardini 41–45, lato ovest, angolo con la traversa: casa di tufo a due piani con quattro finestre dagli scuri arancio al primo piano, a terra la finestra con la serranda, il portone di legno e la serranda a destra (SV 47 e 48 Via Giardini, ott 2025, pano TT3XM1lvdPzFcgJZbyxguQ 40.8212109,16.4184528, heading 293, pitch 20). Gli alberi coprono in parte le finestre: posizioni a grandi linee. Il fianco non è modellato.",
+    "a": [424.39,440.73],
+    "b": [430.7,455.8],
+    "alto": 15.4,
+    "muro": "#e9e6dc",
+    "base": [1.6,"#d3c6ab"],
+    "corpo": [8,"#b0a898"],
+    "cornici": [
+      [4.05,0.2,0.2,"#d8d2c2"],
+      [15.1,0.3,0.25,"#d8d2c2"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.25],"y":0,"w":2.9,"h":3.2,"p":"#b9b6ab","c":"#d8d2c2"},
+      {"t":"f","x":[5.7,8.7],"y":1.35,"w":1.15,"h":1.6,"c":"#c9c2b0"},
+      {"t":"porta","x":[14],"y":0,"w":1.1,"h":2.9,"p":"#8d8a80","c":"#c9c2b0"},
+      {"t":"f","x":[5.5],"y":5,"w":1.15,"h":1.5,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"f","x":[5.5],"y":7.9,"w":1.15,"h":1.5,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"f","x":[5.5],"y":10.8,"w":1.15,"h":1.3,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":4.25,"w":1.2,"h":2.4,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":7.15,"w":1.2,"h":2.4,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":10.05,"w":1.2,"h":2.3,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":12.85,"w":1.2,"h":2,"c":"#d8d2c2","p":"#b86a3e"}
+    ],
+    "balconi": [
+      [0.2,3.7,4.25,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,4.25,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,4.25,1,"#d4ccbc","#c4363a"],
+      [0.2,3.7,7.15,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,7.15,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,7.15,1,"#d4ccbc","#c4363a"],
+      [0.2,3.7,10.05,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,10.05,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,10.05,1,"#d4ccbc","#c4363a"],
+      [0.2,3.7,12.85,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,12.85,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,12.85,1,"#d4ccbc","#c4363a"]
+    ]
+  },
+  {
+    "fonte": "SV 53 Via Giardini, ott 2025",
+    "nota": "Via Giardini 53, lato ovest: palazzina chiara di cinque piani con due grandi serrande ai lati, al centro la serranda piccola e la porta di ferro; ai piani finestre con la serranda salmone ai lati e una colonna di balconi con le tende a righe (SV 53 Via Giardini, ott 2025, pano FDOJSZYBLe2lSih7GRLeuw 40.8216545,16.4186007, heading 272, pitch 22). La sagoma OSM è a dente di sega: la riga sta sul filo del punto più sporgente. Piani alti visti dal basso: altezza indicativa; vasi e tende piatti.",
+    "a": [433.4,465.9],
+    "b": [433.4,482.6],
+    "alto": 15.8,
+    "muro": "#e8e2d4",
+    "base": [1,"#d9d0bf"],
+    "corpo": [2.5,"#b0a898"],
+    "cornici": [[15.4,0.35,0.25,"#d7d0bf"]],
+    "lesene": [
+      [7.9,5.25,5.75,4.5,"#c98a85"],
+      [7.9,8.35,8.85,4.5,"#c98a85"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.3],"y":0,"w":2.7,"h":2.75,"p":"#7d4f45","c":"#e0d9c9"},
+      {"t":"garage","x":[6.9],"y":0,"w":1.4,"h":2.2,"p":"#7d4f45","c":"#e0d9c9"},
+      {"t":"porta","x":[8.8],"y":0,"w":1.35,"h":2.75,"p":"#4f4a40","c":"#e0d9c9","fr":0.1},
+      {"t":"garage","x":[12.1],"y":0,"w":2.9,"h":2.75,"p":"#7d4f45","c":"#e0d9c9"},
+      {"t":"f","x":[3.4,12],"y":3.75,"w":1.7,"h":1.8,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"f","x":[3.4,12],"y":6.85,"w":1.7,"h":1.8,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"f","x":[3.4,12],"y":9.95,"w":1.7,"h":1.8,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"f","x":[3.4,12],"y":13.05,"w":1.7,"h":1.6,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"pf","x":[7.9],"y":3.25,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"},
+      {"t":"pf","x":[7.9],"y":6.35,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"},
+      {"t":"pf","x":[7.9],"y":9.45,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"},
+      {"t":"pf","x":[7.9],"y":12.55,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"}
+    ],
+    "balconi": [
+      [5.6,10.3,3.25,1,"#dad3c3","#4a3528"],
+      [5.6,10.3,6.35,1,"#dad3c3","#4a3528"],
+      [5.6,10.3,9.45,1,"#dad3c3","#4a3528"],
+      [5.6,10.3,12.55,1,"#dad3c3","#4a3528"]
+    ]
+  },
+  {
+    "fonte": "SV 57 Via Giardini, ott 2025 (balconi pesca, civico 59)",
+    "nota": "Via Giardini 57, lato ovest: palazzina moderna con la porta arancio, la serranda grigia a destra e quattro piani di balconi a parapetto chiaro con le tende a righe (SV 57 e 68 Via Giardini, ott 2025, pano BZnJToiygaD7IpRbbYVSLQ 40.8217465,16.4186088, heading 272, pitch 22). Piani alti visti dal basso: altezza indicativa; tende, vasi e panni non modellati. La facciata vera sta circa 1,5 m dietro la sagoma OSM.",
+    "a": [433.63,490.6],
+    "b": [433.92,500.79],
+    "alto": 16.8,
+    "muro": "#e8ddc4",
+    "base": [4,"#d3c3a8"],
+    "corpo": [6,"#b0a898"],
+    "cornici": [[16.45,0.35,0.3,"#d8d0bd"]],
+    "apri": [
+      {"t":"porta","x":[2.5],"y":0,"w":1.75,"h":3,"p":"#7c3a2a","c":"#d8cdb8","fr":0.12},
+      {"t":"f","x":[2.5],"y":3.1,"w":1.75,"h":0.55,"c":"#d8cdb8"},
+      {"t":"garage","x":[7.9],"y":0,"w":3.1,"h":3.3,"p":"#84564a","c":"#d8cdb8"},
+      {"t":"pf","x":[2.2,8],"y":4.3,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c5a3c"},
+      {"t":"pf","x":[2.2,8],"y":7.5,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c5a3c"},
+      {"t":"pf","x":[2.2,8],"y":10.7,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c5a3c"},
+      {"t":"pf","x":[2.2,8],"y":13.9,"w":1.3,"h":2.2,"c":"#d8d0bd","p":"#9c5a3c"}
+    ],
+    "balconi": [
+      [0.5,9.8,4.3,0.95,"#c6c1b6"],
+      [3.5,6.5,4.31,1.35,"#c6c1b6","=#dda67e"],
+      [0.5,9.8,7.5,0.95,"#c6c1b6"],
+      [3.5,6.5,7.51,1.35,"#c6c1b6","=#dda67e"],
+      [0.5,9.8,10.7,0.95,"#c6c1b6"],
+      [3.5,6.5,10.71,1.35,"#c6c1b6","=#dda67e"],
+      [0.5,9.8,13.9,0.95,"#c6c1b6"],
+      [3.5,6.5,13.91,1.35,"#c6c1b6","=#dda67e"]
+    ]
+  },
+  {
+    "fonte": "SV 59–61 Via Giardini, ott 2025 (palazzo delle logge)",
+    "nota": "Via Giardini 61, lato ovest: palazzo moderno in intonaco chiaro a tre piani con tre corpi di logge a due campate (ringhiere in ferro, tende chiare nel corpo centrale); a terra le due serrande a sinistra, il passo carraio al centro e gli ingressi colorati a destra (scritte non modellate). SV 59 e 61 Via Giardini, ott 2025, pano hOAZpKplRE88DFUIRICOtA, EFVR8V6ZsY53XE4ERS1zYw 40.8220417,16.4186281, 4PXoo_nUCpXukoEAbm0r5g. Le logge sono resi come vani scuri (non incassati); posizioni lungo il muro indicative (±1 m); la facciata vera sta circa 1,5 m dietro la sagoma OSM; il pergolato sul tetto non è modellato.",
+    "a": [433.92,500.79],
+    "b": [434.62,525.58],
+    "alto": 12.6,
+    "muro": "#e4ded0",
+    "base": [2,"#d5cfc0"],
+    "corpo": [8,"#b0a898"],
+    "cornici": [[12.3,0.3,0.2,"#d8d2c2"]],
+    "apri": [
+      {"t":"garage","x":[3.9,6.1],"y":0,"w":1.6,"h":3.4,"p":"#cfcabb","c":"#d8d2c2"},
+      {"t":"cieca","x":[13.2],"y":0,"w":3.6,"h":4,"c":"#d8d2c2","p":"#3f3a31"},
+      {"t":"porta","x":[20.5,22.5],"y":0,"w":1.6,"h":3.3,"p":"#3a2f36","c":"#d8d2c2","fr":0.12},
+      {"t":"cieca","x":[3.85,6.15,12.05,14.35,20.35,22.65],"y":4.7,"w":2.05,"h":2.65,"c":"#d8d2c2","p":"#8f8774"},
+      {"t":"cieca","x":[3.85,6.15,12.05,14.35,20.35,22.65],"y":8,"w":2.05,"h":2.8,"c":"#d8d2c2","p":"#8f8774"}
+    ],
+    "lesene": [
+      [12.05,6,7.3,1.9,"#c9d3c4"],
+      [14.35,6,7.3,1.9,"#c9d3c4"]
+    ],
+    "balconi": [
+      [2.7,7.3,4.65,0.3,"#d8d2c2"],
+      [10.9,15.5,4.65,0.3,"#d8d2c2"],
+      [19.2,23.8,4.65,0.3,"#d8d2c2"],
+      [2.7,7.3,7.95,0.3,"#d8d2c2"],
+      [10.9,15.5,7.95,0.3,"#d8d2c2"],
+      [19.2,23.8,7.95,0.3,"#d8d2c2"]
+    ]
+  },
+  {
+    "fonte": "SV 61 Via Giardini, ott 2025 (palazzo bianco)",
+    "nota": "Via Giardini 61, lato ovest: palazzo moderno in intonaco chiaro a tre piani con tre corpi di logge a due campate (ringhiere in ferro, tende chiare nel corpo centrale); a terra le due serrande a sinistra, il passo carraio al centro e gli ingressi colorati a destra (scritte non modellate). SV 59 e 61 Via Giardini, ott 2025, pano hOAZpKplRE88DFUIRICOtA, EFVR8V6ZsY53XE4ERS1zYw 40.8220417,16.4186281, 4PXoo_nUCpXukoEAbm0r5g. Le logge sono resi come vani scuri (non incassati); posizioni lungo il muro indicative (±1 m); la facciata vera sta circa 1,5 m dietro la sagoma OSM; il pergolato sul tetto non è modellato.",
+    "a": [434.62,525.58],
+    "b": [435.4,553],
+    "alto": 12.4,
+    "muro": "#ebe7da",
+    "base": [3.1,"#ddd8ca"],
+    "corpo": [8,"#b0a898"],
+    "cornici": [[12.05,0.35,0.3,"#ded9c9"]],
+    "lesene": [
+      [7.6,0,11.6,0.16,"#6b625a"],
+      [22,0,11.6,0.16,"#6b625a"]
+    ],
+    "apri": [
+      {"t":"porta","x":[9.5],"y":0,"w":2.4,"h":3,"p":"#2e3836","c":"#ddd8ca"},
+      {"t":"f","x":[16.5],"y":4,"w":0.8,"h":0.6,"c":"#ddd8ca"},
+      {"t":"pf","x":[4.3,10.9,17.7,24.4],"y":6.05,"w":1.35,"h":2.7,"c":"#e2ddcd","tim":"cappello"}
+    ],
+    "balconi": [
+      [3.3,5.3,6.05,0.3,"#ddd8ca"],
+      [9.9,11.9,6.05,0.3,"#ddd8ca"],
+      [16.7,18.7,6.05,0.3,"#ddd8ca"],
+      [23.4,25.4,6.05,0.3,"#ddd8ca"]
+    ]
+  },
+  {
+    "fonte": "SV Via San Matteo / V. Vittorio Veneto, ott 2025 (civico 10)",
+    "nota": "In testa a Via San Matteo (slargo con Via Vittorio Veneto), lato ovest, civico 10: casa bianca a un piano con il piano terra crema: porta ad arco di un ufficio (insegna non modellata), portone di legno ad arco, finestrella ad arco con la grata, due porte ad arco scure; al primo piano cinque aperture con le persiane verdi (due porte-finestre aperte con la ringhiera) e le cimase; sopra il terrazzo con la ringhiera e le piante (SV 33 Via Vittorio Veneto, ott 2025, pano sX0UP9LxsEB7Cr9voOjLPA 40.819713,16.4169022, heading 296, pitch 20). Vasi, lampioni e pluviale non modellati tutti.",
+    "a": [288.12,254.53],
+    "b": [294.7,268.1],
+    "alto": 6.6,
+    "muro": "#efebe0",
+    "base": [2.55,"#ddd3bb"],
+    "corpo": [6,"#b0764e"],
+    "cornici": [[6.35,0.25,0.2,"#e8e2d2"]],
+    "lesene": [[9.3,0.2,6.3,0.14,"#7a6a58"]],
+    "apri": [
+      {"t":"arco","x":[2.8],"y":0,"w":1.45,"h":2.35,"c":"#e6dfcb","p":"#8a4a2e"},
+      {"t":"arco","x":[4.7],"y":0,"w":1.1,"h":2.45,"c":"#e6dfcb","p":"#a86b36"},
+      {"t":"arco","x":[6.4],"y":0.4,"w":0.65,"h":1.15,"c":"#d9cfb6","p":"#35302a","cieca":true},
+      {"t":"arco","x":[10.4],"y":0,"w":1.55,"h":2.45,"c":"#e6dfcb","p":"#3b4654"},
+      {"t":"arco","x":[12],"y":0,"w":1,"h":2.2,"c":"#e6dfcb","p":"#4a4038"},
+      {"t":"pf","x":[2.95,4.65],"y":2.9,"w":1.05,"h":2.15,"c":"#e2dccb","p":"#2f7a50","tim":"cappello"},
+      {"t":"pf","x":[6.55,9.15],"y":2.9,"w":1.3,"h":2.15,"c":"#e2dccb","tim":"cappello"},
+      {"t":"pf","x":[12.85],"y":2.9,"w":1.3,"h":2.15,"c":"#e2dccb","p":"#2f7a50","tim":"cappello"}
+    ],
+    "balconi": [
+      [5.9,7.2,2.9,0],
+      [8.5,9.8,2.9,0],
+      [0.6,14.9,6.6,0]
+    ]
+  },
+  {
+    "fonte": "SV 33 Via Vittorio Veneto, ott 2025 (civico 12)",
+    "nota": "Via San Matteo / Via Vittorio Veneto, civico 12 (angolo col convento): casa bianca alta e stretta, con la porta vetrata a due luci, il balcone lungo al primo piano, poi due piani di finestrelle, marcapiano e cornicione (SV 33 Via Vittorio Veneto, ott 2025, pano 4_eTZnqs3DvaO1o2ewv9qA 40.8196292,16.4168526, heading 296, pitch 30). Cartelli e condizionatori non modellati; il fianco sull'angolo non è modellato.",
+    "a": [284.8,247.7],
+    "b": [288.12,254.53],
+    "alto": 15.3,
+    "muro": "#efeadd",
+    "base": [0.8,"#cbbfa8"],
+    "corpo": [5,"#b0764e"],
+    "cornici": [
+      [8.1,0.3,0.25,"#e8e2d2"],
+      [15,0.35,0.3,"#e8e2d2"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.75],"y":0,"w":1.5,"h":3,"c":"#d9d2c2"},
+      {"t":"f","x":[4],"y":0.95,"w":0.6,"h":2.05,"c":"#d9d2c2"},
+      {"t":"pf","x":[2.7],"y":4.15,"w":1.15,"h":2.55,"c":"#e2dccb"},
+      {"t":"f","x":[2.7,6],"y":9.4,"w":0.95,"h":1.2,"c":"#e2dccb"},
+      {"t":"f","x":[2.7,6],"y":12.5,"w":0.95,"h":1.3,"c":"#e2dccb"}
+    ],
+    "balconi": [[0.1,5.1,4.15,0.95,"#e2dccd","#2b2723"]]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (porta di legno)",
+    "nota": "Via San Matteo 23, lato ovest, tratto nel vicolo: casa bianca e intonaco rovinato, primo pezzo con la porta di legno ad arco (angolo sud), SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 215–310. Vicolo di circa 2 m: misure indicative (±0,4 m); il balcone lungo sopra ha la soletta spessa; il piano superiore arretrato è indicativo.",
+    "a": [296.2,198.8],
+    "b": [297.1,201.9],
+    "alto": 7.6,
+    "muro": "#ddd4c0",
+    "base": [0.4,"#c6baa2"],
+    "apri": [{"t":"arco","x":[2.45],"y":0,"w":1.1,"h":2.35,"c":"#cfc5b0","p":"#5c4a38"}],
+    "balconi": [[0,3.2,3.9,0.7,"#d8cfbb","#7a3f30"]]
+  },
+  {
+    "fonte": "SV 33 Via Vittorio Veneto, ott 2025 (casa sullo slargo)",
+    "nota": "Di fronte allo slargo in testa a Via San Matteo (lato Via Vittorio Veneto): casa color crema a due piani sopra uno zoccolo a corsi, con finestrelle e la porta a terra, al primo piano quattro finestre con gli scuri marroni, al secondo quattro aperture (una col balconcino e la cimasa, una col balcone piccolo), due pluviali scuri (SV 33 Via Vittorio Veneto, ott 2025, pano sX0UP9LxsEB7Cr9voOjLPA 40.819713,16.4169022, heading 111, pitch 22). Le auto coprono parte del piano terra; non modellati l'attico e i condizionatori.",
+    "a": [308.6,266.1],
+    "b": [302.7,251],
+    "alto": 9.7,
+    "muro": "#ddd6c3",
+    "base": [2.6,"#d3cab2"],
+    "corpo": [6,"#b0764e"],
+    "cornici": [
+      [5.3,0.14,0.1,"#cfc6b0"],
+      [9.45,0.25,0.15,"#5a4a40"]
+    ],
+    "lesene": [
+      [5,0,9.45,0.14,"#4e382c"],
+      [14.2,0,9.45,0.14,"#4e382c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.6],"y":0,"w":1.1,"h":2.5,"p":"#4e382c","c":"#cfc6b0"},
+      {"t":"f","x":[3.6,7.9],"y":0.8,"w":0.6,"h":0.8,"c":"#cfc6b0"},
+      {"t":"f","x":[3.3,8,15.3],"y":2.9,"w":1.2,"h":1.75,"c":"#e6e0cf","p":"#5a3d2e"},
+      {"t":"f","x":[12.3],"y":2.9,"w":1.2,"h":1.75,"c":"#e6e0cf","p":"#7a5540"},
+      {"t":"f","x":[3.2],"y":6.6,"w":1,"h":1.65,"c":"#e6e0cf"},
+      {"t":"pf","x":[7.7],"y":6.5,"w":1.15,"h":1.95,"c":"#e6e0cf","p":"#5a3d2e","tim":"lunetta"},
+      {"t":"f","x":[12.4,15.2],"y":6.6,"w":1.2,"h":1.7,"c":"#e6e0cf","p":"#5a3d2e"}
+    ],
+    "balconi": [
+      [2.6,3.9,6.55,0.2,"#d3cab2"],
+      [6.8,8.65,6.45,0.55,"#d3cab2"]
+    ]
+  },
+  {
+    "fonte": "SV 33 Via Vittorio Veneto, ott 2025 (terrazzo a destra)",
+    "nota": "Di fronte allo slargo in testa a Via San Matteo (lato Via Vittorio Veneto): casa color crema a due piani sopra uno zoccolo a corsi, con finestrelle e la porta a terra, al primo piano quattro finestre con gli scuri marroni, al secondo quattro aperture (una col balconcino e la cimasa, una col balcone piccolo), due pluviali scuri (SV 33 Via Vittorio Veneto, ott 2025, pano sX0UP9LxsEB7Cr9voOjLPA 40.819713,16.4169022, heading 111, pitch 22). Le auto coprono parte del piano terra; non modellati l'attico e i condizionatori.",
+    "a": [302.7,251],
+    "b": [301.8,248.7],
+    "alto": 6.8,
+    "muro": "#ddd6c3",
+    "base": [2.6,"#d3cab2"],
+    "apri": [{"t":"f","x":[0.6],"y":2.9,"w":1,"h":1.75,"c":"#e6e0cf","p":"#5a3d2e"}],
+    "balconi": [[0.1,2.4,6.75,0]]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 23)",
+    "nota": "Via San Matteo 23, lato ovest, tratto nel vicolo: casa bianca e intonaco rovinato, primo pezzo con la porta di legno ad arco (angolo sud), SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 215–310. Vicolo di circa 2 m: misure indicative (±0,4 m); il balcone lungo sopra ha la soletta spessa; il piano superiore arretrato è indicativo.",
+    "a": [297.1,201.9],
+    "b": [296.93,210.9],
+    "alto": 7.6,
+    "muro": "#e2d9c5",
+    "base": [0.4,"#c6baa2"],
+    "apri": [
+      {"t":"arco","x":[4.15],"y":0,"w":1.2,"h":2.45,"c":"#cfc5ae","p":"#767a74"},
+      {"t":"oculo","x":[4.15],"y":2.75,"w":0.45,"h":0.45,"c":"#cfc5ae"},
+      {"t":"f","x":[5.75],"y":2.25,"w":0.9,"h":1.35,"c":"#cfc5ae"},
+      {"t":"arco","x":[8.1],"y":0,"w":0.95,"h":2.4,"c":"#d6cdb8","p":"#8d9089"},
+      {"t":"pf","x":[0.5],"y":4,"w":0.9,"h":2.2,"c":"#d8cfbb"},
+      {"t":"f","x":[6.1],"y":4.7,"w":0.9,"h":1.2,"c":"#d8cfbb"}
+    ],
+    "balconi": [[0,8.8,3.9,0.7,"#d8cfbb","#7a3f30"]]
   }
 ]
 }

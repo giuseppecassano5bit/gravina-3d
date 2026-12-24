@@ -371,8 +371,15 @@ const Details = {
         }
       }
       for (const [x0, x1, y, d = 0.6, solaio, ring, mens] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; mens: assi delle mensole
-        const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring) : iron;
+        const pieno = ring?.startsWith('=');   // ringhiera «=#colore»: parapetto pieno (muretto o vetro) alto 1 m
+        const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring.replace('=', '')) : iron;
         if (y > alto - 1.2) continue;
+        if (pieno) {
+          f.box(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
+          f.box(w, 1.0, 0.08, rg, u, yy, 0.08 + d - 0.04);
+          for (const sd of [-1, 1]) f.box(0.08, 1.0, d, rg, u + sd * (w / 2 - 0.04), yy, 0.08 + d / 2);
+          continue;
+        }
         if (d > 0.2) {
           f.box(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
           if (mens) for (const k of mens) f.box(0.2, 0.55, d * 0.7, sl, X(k), yy - 0.69, 0.08 + d * 0.35);   // mensole alle quote date
