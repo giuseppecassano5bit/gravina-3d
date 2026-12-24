@@ -4579,28 +4579,46 @@
   },
   {
     "fonte": "SV 15 Via Borgo, mag 2025 (serranda ocra)",
-    "nota": "Via Borgo, risvolto della casa ocra verso l'arco (SV 15 Via Borgo, mag 2025, pano 2RN6b5re1O_iqLGcDQwXcw, heading 295): serranda in vano di pietra e, sopra, un balconcino con la portafinestra. Le parti alte non sono verificate.",
+    "nota": "Via Borgo n. 15 circa, stessa casa alta color pesca (metà nord; SV 15 Via Borgo, mag 2025, pano 2RN6b5re1O_iqLGcDQwXcw 40.8169791,16.4156326 e pano AQKAQgS9QEd4pmKyys--Sw). Si vede: finestra bassa con la serranda e il davanzale di pietra, secondo balcone con la portafinestra in cornice chiara, al secondo piano un balcone coi fiori, terrazza in cima. Non modellato: vasi, cavi, lampione, intonaco scrostato.",
     "a": [185.1,-48.5],
     "b": [186.6,-44.3],
-    "muro": "#d4a579",
-    "chiaro": 0.08,
+    "alto": 12.6,
+    "muro": "#e3b487",
+    "chiaro": 0.1,
+    "base": [1,"#8f8a78"],
+    "cornici": [[12.25,0.35,0.18,"#e9e0cc"]],
+    "lesene": [[1.6,0.83,0.95,1.45,"#d9c3a2"]],
     "apri": [
-      {"t":"garage","x":[1.75],"y":0,"w":1.4,"h":2.6,"c":"#cfa47c","p":"#6b655c"},
-      {"t":"pf","x":[1.75],"y":4.2,"w":1.05,"h":2.6,"c":"#e4dccb","p":"#8a6a50"}
+      {"t":"garage","x":[1.6],"y":0.95,"w":1.05,"h":1.65,"c":"#d9c3a2","p":"#6b655c","fr":0.2},
+      {"t":"pf","x":[1.3],"y":4.5,"w":1.05,"h":2.55,"c":"#ece6d8","p":"#54504a"},
+      {"t":"pf","x":[1.45],"y":8.5,"w":0.95,"h":2.1,"c":"#ece6d8","p":"#5a4a3a"}
     ],
-    "balconi": [[0.85,2.7,4.2,0.5,"#e0d8c6","#54504c",[]]]
+    "balconi": [
+      [0.35,2.35,4.4,0.6,"#e6dfce","#34322e",[]],
+      [0.55,2.45,8.45,0.6,"#e6dfce","#34322e",[]],
+      [0,4.4,12.65,0.1,"#e6dfce","#3a3832",[]]
+    ]
   },
   {
     "fonte": "SV 25 Via Corrado, mag 2025 (arco sul vicolo)",
-    "nota": "Via Borgo / Via Meucci, pilastro dell'arco (SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw 40.8168945,16.4155869): spalla dell'arco che scavalca Via Meucci, intonaco pesca col cornicione bianco. La sagoma OSM è un blocco di 11,4 m (CTR): nel vero è un corpo basso col cielo sopra.",
+    "nota": "Via Borgo / Via Meucci, casa alta color pesca accanto all'arco (lato ovest; SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw 40.8168945,16.4155869 e SV 15 Via Borgo, pano 2RN6b5re1O_iqLGcDQwXcw), metà verso l'arco. Si vede: pluviale sulla spalla dell'arco, contatore, porta a serranda grigia in cornice chiara col gradino, zoccolo grigio, primo balcone (coi vasi) con la portafinestra, in alto una finestrella e la terrazza coi fiori. Non modellato: vasi, cavi, lampione. Misure a grandi linee (pano a 3 m dal muro).",
     "a": [182.8,-52.1],
     "b": [185.1,-48.5],
-    "alto": 6.2,
-    "muro": "#e0b68a",
-    "chiaro": 0.12,
-    "cornici": [
-      [4.95,0.3,0.32,"#ece7dc"],
-      [6,0.2,0.14,"#ddc3a0"]
+    "alto": 12.6,
+    "muro": "#e3b487",
+    "chiaro": 0.1,
+    "base": [1,"#8f8a78"],
+    "cornici": [[12.25,0.35,0.18,"#e9e0cc"]],
+    "lesene": [[0.3,0,12.3,0.16,"#c9956a"]],
+    "apri": [
+      {"t":"cieca","x":[1.1],"y":1.3,"w":0.22,"h":0.36,"c":"#cfc7b4","p":"#8a8a84","fr":0.04},
+      {"t":"garage","x":[2.55],"y":0.2,"w":1.15,"h":2.65,"c":"#ece6d8","p":"#8b8a86","fr":0.24},
+      {"t":"pf","x":[2.8],"y":4.4,"w":0.95,"h":2.4,"c":"#ece6d8","p":"#4e4a44"},
+      {"t":"f","x":[2.4],"y":10.3,"w":0.6,"h":1.1,"c":"#ece6d8","p":"#6a5a48"}
+    ],
+    "balconi": [
+      [1.6,4.3,4.35,0.8,"#e6dfce","#34322e",[]],
+      [0.2,4.3,12.65,0.1,"#e6dfce","#3a3832",[]]
     ]
   },
   {
@@ -5045,6 +5063,48 @@
     "chiaro": 0.1,
     "cornici": [[11.55,0.4,0.14,"#cfc4a8"]],
     "lesene": [[0.3,0,11.5,0.1,"#bcb6a4"]]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (fianco su Via Meucci della casa alta)",
+    "nota": "Via Meucci, fianco sud della casa alta color pesca, sotto l'arco (SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 298-330). Si vede: zoccolo grigio, porta con la lunetta a grata in cornice chiara, finestrella quadrata con l'inferriata, balcone con la portafinestra; sopra l'arco il muro pieno, con una striscia bianca allo spigolo. Non verificato: il tratto oltre la porta verso ovest.",
+    "a": [177.9,-49.4],
+    "b": [182.8,-52.1],
+    "alto": 12.6,
+    "muro": "#e3b487",
+    "chiaro": 0.08,
+    "base": [1.3,"#8f8a78"],
+    "cornici": [[12.25,0.35,0.18,"#e9e0cc"]],
+    "lesene": [[5.25,5.8,12.25,0.5,"#e2ded2"]],
+    "apri": [
+      {"t":"arco","x":[3.15],"y":0.15,"w":1,"h":2.75,"c":"#ece6d8","p":"#8b8d88"},
+      {"t":"cieca","x":[5],"y":2.2,"w":0.55,"h":0.65,"c":"#cfae86","p":"#5a4a3c","fr":0.07},
+      {"t":"pf","x":[3.1],"y":3.65,"w":0.9,"h":1.9,"c":"#ece6d8","p":"#6a6258"}
+    ],
+    "balconi": [[1.8,4.35,3.6,0.55,"#d9d1bc","#54504c",[]]]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (casa rosa sotto l arco)",
+    "nota": "Via Meucci, casa rosa di fondo vista sotto l'arco (SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 298). Si vede: piano terra rivestito di pietre irregolari chiare, finestrella con l'inferriata, porta a due ante a vetri, al primo piano balcone con la portafinestra dalle persiane verdi, pluviali rossi, rientranza con la scala e una porta scura. Sopra i 6,5 m nascosta dall'arco: non verificata (gronda CTR). Non modellato: panni stesi, lampada, cassette.",
+    "a": [175,-51.8],
+    "b": [177.5,-45.7],
+    "muro": "#eccab4",
+    "chiaro": 0.12,
+    "base": [2.9,"#dcd5c8"],
+    "cornici": [[2.9,0.1,0.06,"#d2c9ba"]],
+    "lesene": [
+      [0.1,0,7.5,0.12,"#a9443c"],
+      [4.1,0,7.5,0.12,"#a9443c"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.1],"y":1.65,"w":0.55,"h":0.8,"c":"#cfc7b6","p":"#77746c","fr":0.07},
+      {"t":"vetrina","x":[2.75],"y":0,"w":1.4,"h":2.35,"c":"#e6e2da","fr":0.1},
+      {"t":"pf","x":[2.85],"y":3.65,"w":1.15,"h":2.5,"c":"#e6dfd2","p":"#2f5a44"},
+      {"t":"porta","x":[4.85],"y":0.9,"w":0.85,"h":2,"c":"#c9a89a","p":"#5a2620","fr":0.1}
+    ],
+    "balconi": [
+      [1.95,3.95,3.6,0.55,"#d9d1c2","#3f3b36",[]],
+      [4.25,5.6,0.9,0.12,"#cfc6b6","#54504c",[]]
+    ]
   }
 ]
 }
