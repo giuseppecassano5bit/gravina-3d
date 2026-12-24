@@ -5654,6 +5654,23 @@
     ]
   },
   {
+    "fonte": "SV 42 Via Ponticelli, lug 2022 (parete di tufo su Via S. Matteo)",
+    "nota": "Via San Matteo, testata sud all'angolo con Via Seminario Vecchio: la parete di tufo alta e cieca (nessuna apertura vista), con due cornici di pietra fra i piani e le colature verdi (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 30 e 330). Altezza indicativa; lampione e cavi non modellati. La faccia sud-est, coi balconi e il portale ad arco, guarda Via Seminario Vecchio.",
+    "a": [299.4,181.4],
+    "b": [303.8,176.6],
+    "alto": 13.6,
+    "muro": "#cfb58a",
+    "base": [0.6,"#c3b39a"],
+    "cornici": [
+      [4.2,0.2,0.14,"#bba47c"],
+      [7.8,0.22,0.16,"#bba47c"]
+    ],
+    "lesene": [
+      [2,0.6,4.2,0.35,"#b8a476"],
+      [4.6,4.4,7.8,0.3,"#b3a072"]
+    ]
+  },
+  {
     "fonte": "SV 42 Via Ponticelli, lug 2022 (casa della nicchia ad arco)",
     "nota": "Via Seminario Vecchio, di fronte allo sbocco di Via San Matteo: casa di tufo a conci con la grande nicchia ad arco che raccoglie due porte di legno, il balcone lungo in ferro al primo piano con la porta-finestra a persiane e in cima il balconcino con la finestra; tetto a capanna reso piatto (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 75, pitch 35). Vasi, lampada e conci non modellati.",
     "a": [311.4,179],
