@@ -5732,6 +5732,104 @@
       [1.2,3.8,4.6,0.6,"#d6c8a6","#5a4636"],
       [1.25,3.75,9.2,0.5,"#d6c8a6","#5a4636"]
     ]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (muro bianco con la balaustrata)",
+    "nota": "Via Garibaldi, lato est, muro basso bianco a nord-est dello slargo: zoccolo di pietra, la serranda verso lo slargo, la porticina ad arco e due pluviali; sopra, a destra, la balaustrata di pietra del terrazzo. La casa salmone dietro (arretrata, con le due finestre) è resa sul filo del muro (SV 73 e 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 355 e 50). Sopra gli 8 m restano i corpi del diorama (le altezze dell'isolato non si correggono qui).",
+    "a": [348.4,278.2],
+    "b": [360.16,264.31],
+    "alto": 7.8,
+    "muro": "#e09c78",
+    "base": [3.9,"#e8e5de"],
+    "cornici": [
+      [0,0.9,0.06,"#cbbda2"],
+      [3.85,0.18,0.14,"#d8d3c8"],
+      [7.55,0.25,0.2,"#e8e2d8"]
+    ],
+    "lesene": [
+      [8.5,0.9,3.8,0.12,"#3a3732"],
+      [13.45,0.9,3.8,0.12,"#3a3732"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.3],"y":0,"w":2.4,"h":2.7,"p":"#9aa0a2","c":"#dcd7cc"},
+      {"t":"arco","x":[10.7],"y":0,"w":1.3,"h":3,"c":"#dcd7cc","p":"#2f3b34"},
+      {"t":"f","x":[13.8],"y":4.9,"w":1.3,"h":1.4,"c":"#e8e2d8","p":"#2f4a3a"},
+      {"t":"f","x":[16.8],"y":4.6,"w":1,"h":1,"c":"#e8e2d8","p":"#2f4a3a"}
+    ],
+    "balconi": [[13.3,18.2,3.9,0.12,"#ded9ce","#e4e0d6"]]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (casa salmone col portone di legno)",
+    "nota": "Via Garibaldi, lato est, muro basso bianco a nord-est dello slargo: zoccolo di pietra, la serranda verso lo slargo, la porticina ad arco e due pluviali; sopra, a destra, la balaustrata di pietra del terrazzo. La casa salmone dietro (arretrata, con le due finestre) è resa sul filo del muro (SV 73 e 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 355 e 50). Sopra gli 8 m restano i corpi del diorama (le altezze dell'isolato non si correggono qui).",
+    "a": [360.16,264.31],
+    "b": [365.26,258.28],
+    "alto": 14.8,
+    "muro": "#dd9573",
+    "base": [3.95,"#e8e5de"],
+    "corpo": [5,"#a8765a"],
+    "cornici": [
+      [0,0.9,0.06,"#cbbda2"],
+      [14.55,0.25,0.2,"#e6e2d8"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.65],"y":0,"w":2.2,"h":3.65,"c":"#dcd7cc","p":"#7a4628"},
+      {"t":"f","x":[3.65],"y":4.25,"w":1.05,"h":1.95,"c":"#e4ded2","p":"#2f4a3a","tim":"cappello"},
+      {"t":"pf","x":[3.6],"y":8.4,"w":1.1,"h":2.2,"c":"#e4ded2","p":"#2f4a3a"},
+      {"t":"f","x":[5.9],"y":8.6,"w":0.65,"h":0.75,"c":"#e4ded2","p":"#2f4a3a"},
+      {"t":"f","x":[3.6],"y":12.1,"w":0.75,"h":0.95,"c":"#e4ded2"}
+    ],
+    "balconi": [[2.35,4.9,8.4,0.7,"#b9ad9c","#2b2723"]]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (palazzo bianco alto)",
+    "nota": "Via Garibaldi, lato est, muro basso bianco a nord-est dello slargo: zoccolo di pietra, la serranda verso lo slargo, la porticina ad arco e due pluviali; sopra, a destra, la balaustrata di pietra del terrazzo. La casa salmone dietro (arretrata, con le due finestre) è resa sul filo del muro (SV 73 e 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 355 e 50). Sopra gli 8 m restano i corpi del diorama (le altezze dell'isolato non si correggono qui).",
+    "a": [365.26,258.28],
+    "b": [376.5,245],
+    "alto": 29.5,
+    "muro": "#e6e4de",
+    "base": [3.9,"#cfcdc6"],
+    "corpo": [7,"#b0aca2"],
+    "cornici": [
+      [3.75,0.3,0.25,"#d6d3cc"],
+      [29.2,0.3,0.2,"#d6d3cc"]
+    ],
+    "lesene": [
+      [0.3,0,3.8,0.5,"#d8d4ca"],
+      [6,0,3.8,0.6,"#d8d4ca"],
+      [11.2,0,3.8,0.6,"#d8d4ca"],
+      [17.1,0,3.8,0.5,"#d8d4ca"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.1],"y":0,"w":4.6,"h":3.5,"p":"#a7aaa8","c":"#d8d4ca"},
+      {"t":"garage","x":[8.6],"y":0,"w":4,"h":3.5,"p":"#a7aaa8","c":"#d8d4ca"},
+      {"t":"garage","x":[14.2],"y":0,"w":4.6,"h":3.5,"p":"#a7aaa8","c":"#d8d4ca"},
+      {"t":"pf","x":[3.6,13.6],"y":4.1,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":7.25,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":10.4,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":13.55,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":16.7,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":19.85,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":23,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":26.15,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"}
+    ],
+    "balconi": [
+      [1.2,6.6,4.1,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,4.1,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,7.25,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,7.25,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,10.4,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,10.4,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,13.55,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,13.55,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,16.7,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,16.7,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,19.85,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,19.85,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,23,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,23,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,26.15,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,26.15,0.9,"#d6d3cc","#eceae4"]
+    ]
   }
 ]
 }
