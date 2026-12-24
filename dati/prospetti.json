@@ -5186,6 +5186,109 @@
       {"t":"f","x":[3],"y":1.2,"w":0.55,"h":0.9,"c":"#c9bea6","p":"#5a4a3a"},
       {"t":"f","x":[3],"y":4.4,"w":0.55,"h":1.2,"c":"#c9bea6","p":"#5a4a3a"}
     ]
+  },
+  {
+    "fonte": "SV 11 Via N. Ingannamorte, mag 2025 (palazzo con le ringhiere azzurre)",
+    "nota": "Via Nunzio Ingannamorte, palazzo con le ringhiere verde-azzurro (lato ovest, n. 1 circa; SV 11 Via Nunzio Ingannamorte, mag 2025, pano z3FzNxoSDEaoBCI0kiX99Q 40.8173944,16.4158511 e SV 3, pano 9kwA0vHwWiVJfVvkSV1-Uw). Si vede: serranda ad arco ribassato, primo balcone con la portafinestra dalle persiane verdi in cornice bianca, vetrata a piano terra con il secondo balcone sopra, finestre al secondo piano, cornicione. Visto quasi di taglio: posizioni indicative, cima non verificata.",
+    "a": [204.4,-2.6],
+    "b": [202.3,3.4],
+    "alto": 11.5,
+    "muro": "#e8ddc6",
+    "chiaro": 0.1,
+    "cornici": [
+      [3.95,0.14,0.1,"#dccfb4"],
+      [11,0.45,0.22,"#dfd4bc"]
+    ],
+    "lesene": [[3.4,0,11,0.35,"#e3d6bc"]],
+    "apri": [
+      {"t":"arco","x":[1.4],"y":0,"w":2.1,"h":3,"c":"#e1d3b4","p":"#4e4038","cieca":true},
+      {"t":"pf","x":[1.55],"y":4.45,"w":1.4,"h":3.3,"c":"#f1ece0","p":"#3c7a52"},
+      {"t":"vetrina","x":[4.9],"y":0,"w":0.95,"h":2.7,"c":"#e1d3b4"},
+      {"t":"pf","x":[4.9],"y":4.45,"w":1.1,"h":3,"c":"#f1ece0","p":"#3c7a52"},
+      {"t":"f","x":[1.75,4.9],"y":8.9,"w":0.9,"h":1.3,"c":"#f1ece0","p":"#e9e4d6"}
+    ],
+    "balconi": [
+      [0.2,2.9,4.4,0.75,"#cfc4a8","#4d7c80",[]],
+      [4.1,5.75,4.4,0.55,"#cfc4a8","#4d7c80",[]]
+    ]
+  },
+  {
+    "fonte": "SV 11 Via N. Ingannamorte, mag 2025 (spigolo verso Via Matteotti)",
+    "nota": "Via Nunzio Ingannamorte, spigolo verso Via Matteotti del palazzo con le ringhiere verde-azzurro (lato ovest; SV 11, mag 2025, pano z3FzNxoSDEaoBCI0kiX99Q, heading 295). Si vede: muro liscio con la cassetta del contatore, cornicione. Niente aperture visibili in questo tratto.",
+    "a": [205.1,-6],
+    "b": [204.4,-2.6],
+    "alto": 11.5,
+    "muro": "#e8ddc6",
+    "chiaro": 0.1,
+    "cornici": [
+      [3.95,0.14,0.1,"#dccfb4"],
+      [11,0.45,0.22,"#dfd4bc"]
+    ],
+    "apri": [{"t":"cieca","x":[2.4],"y":2.6,"w":0.4,"h":0.5,"c":"#cfc6b0","p":"#d9d6cc","fr":0.06}]
+  },
+  {
+    "fonte": "SV 3 Via N. Ingannamorte, mag 2025 (n. 3 e portale ad arco)",
+    "nota": "Via Nunzio Ingannamorte n. 3 (lato ovest; SV 3 Via Nunzio Ingannamorte, mag 2025, pano 9kwA0vHwWiVJfVvkSV1-Uw 40.8175016,16.4158003, heading 225-270). Si vede: portafinestra con la tapparella marrone e il balconcino di ferro, serranda sotto, finestrella quadrata, portale ad arco in pietra con la serranda (insegna non modellata), sopra il balconcino, al secondo piano il lungo balcone sulle mensole. Visto da vicino (2 m): quote alte indicative. Non modellato: cavi, nastri della festa.",
+    "a": [199.9,7.6],
+    "b": [198.1,13.5],
+    "alto": 13.2,
+    "muro": "#e3ded2",
+    "chiaro": 0.1,
+    "base": [2.4,"#c4c0b6"],
+    "cornici": [[12.75,0.4,0.18,"#d8d2c2"]],
+    "lesene": [
+      [4.95,0.3,0.35,1.7,"#55514a"],
+      [4.95,0.64,0.69,1.7,"#55514a"],
+      [4.95,0.98,1.03,1.7,"#55514a"],
+      [4.95,1.32,1.37,1.7,"#55514a"],
+      [4.95,1.66,1.71,1.7,"#55514a"],
+      [4.95,2,2.05,1.7,"#55514a"],
+      [4.95,2.34,2.39,1.7,"#55514a"],
+      [4.95,2.68,2.73,1.7,"#55514a"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.75],"y":0,"w":1.15,"h":2.45,"c":"#cfc7b4","p":"#5a4a3c"},
+      {"t":"pf","x":[0.7],"y":3.25,"w":0.95,"h":3.1,"c":"#d9d2c2","p":"#9a5a44"},
+      {"t":"f","x":[2.35],"y":6.75,"w":0.45,"h":0.65,"c":"#d9d2c2","p":"#8a887e"},
+      {"t":"arco","x":[4.95],"y":0,"w":1.85,"h":4.35,"c":"#b8a582","p":"#8a857a","cieca":true},
+      {"t":"pf","x":[5.1],"y":6.05,"w":1,"h":2.4,"c":"#d9d2c2","p":"#d8d4ca"},
+      {"t":"pf","x":[2.1],"y":10.1,"w":1.05,"h":2.4,"c":"#d9d2c2","p":"#6a5a48"}
+    ],
+    "balconi": [
+      [0.15,1.3,3.2,0.18,"#bcb29c","#34302c",[]],
+      [4.3,6,6,0.55,"#d8d2c2","#d8d4ca",[]],
+      [0.15,4.4,10.05,0.75,"#c9b896","#d8d4ca",[0.45,1.35,2.25,3.15,4.05]]
+    ]
+  },
+  {
+    "fonte": "SV 8 Via N. Ingannamorte, mag 2025 (arco con la serranda e il balcone)",
+    "nota": "Via Nunzio Ingannamorte n. 6-8 (lato est; SV 8 Via Nunzio Ingannamorte, mag 2025, pano kdEISjiWUEGqJpcHvu-32Q 40.817593,16.4157742, heading 95-130). Si vede: intonaco macchiato di verde, finestrella stretta, grande pluviale chiaro, sfiato tondo, arco con la serranda, balcone con la portafinestra alta, finestrella con lo scuro, cassetta del contatore, porta ad arco verso sud; al secondo piano una finestra con le persiane azzurre. Quote alte indicative. Non modellato: cavi, lampione, nastri.",
+    "a": [201.1,26.4],
+    "b": [203.5,13.6],
+    "alto": 12,
+    "muro": "#d9d4c4",
+    "chiaro": 0.08,
+    "lesene": [
+      [3.75,2.3,10.5,0.22,"#b9bcc0"],
+      [6.55,4.35,4.45,12.9,"#5c554a"],
+      [7.4,0.3,0.35,1.8,"#55514a"],
+      [7.4,0.64,0.69,1.8,"#55514a"],
+      [7.4,0.98,1.03,1.8,"#55514a"],
+      [7.4,1.32,1.37,1.8,"#55514a"],
+      [7.4,1.66,1.71,1.8,"#55514a"],
+      [7.4,2,2.05,1.8,"#55514a"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.7],"y":6.2,"w":0.4,"h":0.85,"c":"#cfc9b8","p":"#3a362f","fr":0.06},
+      {"t":"cieca","x":[5.2],"y":2.85,"w":0.3,"h":0.3,"c":"#a89c80","p":"#5a5448","fr":0.05},
+      {"t":"arco","x":[7.4],"y":0,"w":1.95,"h":3,"c":"#d3ccba","p":"#77726a","cieca":true},
+      {"t":"pf","x":[7.3],"y":5,"w":1.35,"h":3.4,"c":"#d3ccba","p":"#e6e4dc"},
+      {"t":"f","x":[9.65],"y":6.3,"w":0.55,"h":0.95,"c":"#cfc9b8","p":"#7a5a3a","fr":0.07},
+      {"t":"cieca","x":[9.8],"y":1.7,"w":0.55,"h":0.75,"c":"#b9b4a4","p":"#a8a8a2","fr":0.05},
+      {"t":"arco","x":[11.55],"y":0,"w":1.15,"h":2.55,"c":"#cfc9b8","p":"#3a2c22"},
+      {"t":"f","x":[7.3],"y":10.1,"w":0.95,"h":1.4,"c":"#d3ccba","p":"#4a7a8a"}
+    ],
+    "balconi": [[6.4,8.55,4.95,0.45,"#c4bca8","#c9c6bc",[]]]
   }
 ]
 }
