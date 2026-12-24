@@ -4438,6 +4438,181 @@
       {"t":"f","x":[3.4],"y":5,"w":1.35,"h":2.2,"c":"#cdbb97","fr":0.24,"p":"#7a432c","tim":"triangolo"},
       {"t":"porta","x":[3.5],"y":0,"w":1.4,"h":3,"c":"#cdbb97","fr":0.24,"p":"#6f7466"}
     ]
+  },
+  {
+    "fonte": "SV 9–24 Via Giardini, ott 2025",
+    "nota": "Via Giardini 18, lato est: palazzo monumentale bianco e pietra (sul portale la scritta «Seminario diocesano», non modellata; a nord l'ingresso dell'asilo «Il Girotondo», insegne non modellate). SV 9, 18 e 24 Via Giardini, ott 2025 (pano rmquO_20zyE5VKVWL5a4Jg 40.8204124,16.4179799; PkPK80QCcup9ZTzzwN1JGA 40.8203367,16.4179099; 8j9JwRTA4ydCllHIRSU6Bw 40.8204873,16.418051; heading 125, pitch 20 e 45). Sette campate: ali laterali bianche con zoccolo di pietra, due per parte (a nord due porte ad arco in legno, a sud due finestre con l'inferriata dentro archi ciechi), al primo piano porte-finestre con il timpano sagomato e un balconcino ciascuna; corpo centrale di bugnato con il portale ad arco in legno fra due finestre con inferriata e lunetta, lungo balcone, loggia di quattro colonne (qui lesene) e tre porte-finestre con timpano triangolare, trabeazione; cantonali bugnati. Posizioni misurate sul piano del muro, a grandi linee (±0,4 m); colonne e trabeazione sono piatte (non sporgono); non verificati i fianchi e l'attico.",
+    "a": [399.6,344],
+    "b": [379.6,315.9],
+    "alto": 14.9,
+    "muro": "#e8e4da",
+    "base": [2.3,"#cbc1ab"],
+    "cornici": [
+      [5.9,0.6,0.22,"#dbd2bf"],
+      [14.1,0.6,0.35,"#e2dac8"]
+    ],
+    "lesene": [
+      [0.45,0,14.1,0.9,"#cfc4ab"],
+      [34.05,0,14.1,0.9,"#cfc4ab"],
+      [11.3,0,5.9,1.3,"#c9bda2"],
+      [15.1,0,5.9,1.2,"#c9bda2"],
+      [19.4,0,5.9,1.2,"#c9bda2"],
+      [23.2,0,5.9,1.3,"#c9bda2"],
+      [11.5,6.6,13.6,0.6,"#d3c8ae"],
+      [15.3,6.6,13.6,0.55,"#d3c8ae"],
+      [19.2,6.6,13.6,0.55,"#d3c8ae"],
+      [23,6.6,13.6,0.6,"#d3c8ae"],
+      [17.25,13.6,15.5,12.4,"#ded6c3"]
+    ],
+    "apri": [
+      {"t":"ghiera","x":[3.45,8.85],"y":0,"w":2.6,"h":5.3,"c":"#d8ceb6"},
+      {"t":"porta","x":[3.45,8.85],"y":0,"w":2.2,"h":3.6,"p":"#9a5a32","c":"#cbc1ab","fr":0.12},
+      {"t":"ghiera","x":[25.7,31.1],"y":0,"w":2.6,"h":5.3,"c":"#d8ceb6"},
+      {"t":"f","x":[25.7,31.1],"y":2.9,"w":1.25,"h":2.3,"c":"#d3c9b2"},
+      {"t":"cieca","x":[25.7,31.1],"y":0.8,"w":1.5,"h":0.75,"c":"#cbc1ab","p":"#bfb49d"},
+      {"t":"ghiera","x":[13,21.5],"y":0,"w":2.7,"h":5.8,"c":"#e2dac6"},
+      {"t":"f","x":[13,21.5],"y":2.2,"w":1.25,"h":2.3,"c":"#d3c9b2"},
+      {"t":"arco","x":[13,21.5],"y":4.75,"w":1.2,"h":0.6,"c":"#d3c9b2","p":"#4a453c","cieca":true},
+      {"t":"cieca","x":[13,21.5],"y":0.55,"w":1.4,"h":0.8,"c":"#e2dac6","p":"#35302a"},
+      {"t":"cieca","x":[1.4],"y":0.3,"w":0.9,"h":0.6,"c":"#cbc1ab","p":"#35302a"},
+      {"t":"arco","x":[17.25],"y":0,"w":2.8,"h":5.75,"c":"#e2dac6","p":"#9a5a32"},
+      {"t":"pf","x":[3.45,8.85,25.7,31.1],"y":6.6,"w":1.25,"h":3.2,"c":"#ded6c3","tim":"cappello"},
+      {"t":"pf","x":[13.2,17.25,21.3],"y":6.6,"w":1.25,"h":3.2,"c":"#ded6c3","tim":"triangolo"}
+    ],
+    "balconi": [
+      [1.85,5.05,6.6,0.9,"#d6ccb4","#35343a",[2.3,4.6]],
+      [7.25,10.45,6.6,0.9,"#d6ccb4","#35343a",[7.7,10]],
+      [24.1,27.3,6.6,0.9,"#d6ccb4","#35343a",[24.55,26.85]],
+      [29.5,32.7,6.6,0.9,"#d6ccb4","#35343a",[29.95,32.25]],
+      [10.7,23.8,6.6,1.05,"#d6ccb4","#35343a",[13,17.25,21.5]]
+    ]
+  },
+  {
+    "fonte": "SV 10–12 Via Giardini, ott 2025 (parte bassa a nord)",
+    "nota": "Via Giardini 8–12, lato est: palazzina moderna chiara (SV 4 e 8 Via Giardini, ott 2025, pano V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739, heading 100 e 147, pitch 20–45). Tratto nord basso: una vetrina e un balcone al primo piano (insegne non modellate). Posizioni a grandi linee (±0,5 m); non verificati il retro e l'attico.",
+    "a": [377.1,313.5],
+    "b": [374.6,311.85],
+    "alto": 8.2,
+    "muro": "#dfdacd",
+    "base": [0.6,"#bdb6a6"],
+    "cornici": [[7.9,0.3,0.2,"#cfc8b8"]],
+    "apri": [
+      {"t":"vetrina","x":[1.55],"y":0,"w":2.4,"h":3.5,"c":"#bdb6a6"},
+      {"t":"pf","x":[1.5],"y":4.55,"w":1.1,"h":2.5,"c":"#d6d0c0","p":"#96653c"}
+    ],
+    "balconi": [[0.15,2.85,4.55,0.9,"#c9c2b2","#8b8680"]]
+  },
+  {
+    "fonte": "SV 4 Via Giardini, ott 2025 (palazzo 2–6, corpo crema)",
+    "nota": "Via Giardini 2–6, lato est: un solo palazzo simmetrico (corpo crema fra due ali rosa, cantonali bianchi): questa riga è l'ala rosa nord (bottega del barbiere con la serranda, insegna non modellata). SV 2, 4 e 8 Via Giardini, ott 2025 (pano IX0HJbCdzjcB8PAMAAdxDQ 40.8201582,16.4176366; V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739; HlwSz9NC0_9o6ZU8lyEZAg 40.820111,16.4175357). Gli alberi coprono parte del piano terra e del primo piano: il balcone del primo piano di quest'ala è dedotto per simmetria con l'ala sud; misure a grandi linee (±0,5 m); non verificati i pluviali oltre i due visti.",
+    "a": [361.49,303.19],
+    "b": [354.06,298.28],
+    "alto": 14.8,
+    "muro": "#e6d8c0",
+    "base": [1,"#c3bcae"],
+    "corpo": [8,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#ece4d2"],
+      [9.45,0.3,0.18,"#ece4d2"],
+      [14.2,0.5,0.35,"#ece4d2"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4.25],"y":0,"w":2.2,"h":4.4,"c":"#cbc8bf","p":"#a7b2b6"},
+      {"t":"cieca","x":[1.55,7.35],"y":0.45,"w":0.8,"h":0.75,"c":"#c3bcae","p":"#453c34"},
+      {"t":"pf","x":[1.8,4.6,7.3],"y":5,"w":1.15,"h":3.1,"c":"#efe8da","tim":"cappello"},
+      {"t":"f","x":[1.8,7.3],"y":10.6,"w":1.1,"h":2,"c":"#efe8da","p":"#e4ddcf"},
+      {"t":"pf","x":[4.55],"y":10.2,"w":1.15,"h":2.5,"c":"#efe8da","p":"#4d6a55"}
+    ],
+    "balconi": [
+      [0.35,8.55,5,0.85,"#e3dccd","#4a3d36",[0.7,3.2,5.9,8.2]],
+      [3.55,5.55,10.2,0.75,"#e3dccd","#4a3d36"]
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Giardini, ott 2025 (palazzo 2–6, ala rosa sud)",
+    "nota": "Via Giardini 2–6, lato est: un solo palazzo simmetrico (corpo crema fra due ali rosa, cantonali bianchi): questa riga è l'ala rosa nord (bottega del barbiere con la serranda, insegna non modellata). SV 2, 4 e 8 Via Giardini, ott 2025 (pano IX0HJbCdzjcB8PAMAAdxDQ 40.8201582,16.4176366; V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739; HlwSz9NC0_9o6ZU8lyEZAg 40.820111,16.4175357). Gli alberi coprono parte del piano terra e del primo piano: il balcone del primo piano di quest'ala è dedotto per simmetria con l'ala sud; misure a grandi linee (±0,5 m); non verificati i pluviali oltre i due visti.",
+    "a": [354.06,298.28],
+    "b": [348.8,294.8],
+    "alto": 14.8,
+    "muro": "#dda897",
+    "base": [1,"#c3bcae"],
+    "corpo": [8,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#e6dfd2"],
+      [14.2,0.5,0.35,"#e6dfd2"]
+    ],
+    "lesene": [
+      [0.12,1,14.2,0.14,"#8d5a4a"],
+      [5.85,0,14.2,0.8,"#e8e2d6"],
+      [1.05,0,2.9,0.55,"#a9672f"],
+      [3.05,0,2.9,0.55,"#a9672f"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.05],"y":0,"w":1.45,"h":3.3,"c":"#e4ddcf","p":"#4e2f18"},
+      {"t":"oculo","x":[3.95],"y":3.2,"w":0.85,"h":0.85,"c":"#ede8dc"},
+      {"t":"cieca","x":[4],"y":0.2,"w":0.8,"h":0.8,"c":"#c3bcae","p":"#453c34"},
+      {"t":"pf","x":[1.75],"y":5,"w":1.15,"h":3,"c":"#e9e3d6","p":"#3f6651","tim":"triangolo"},
+      {"t":"pf","x":[1.75],"y":10.2,"w":1.15,"h":2.5,"c":"#e9e3d6","p":"#3f6651"}
+    ],
+    "balconi": [
+      [0.75,2.8,5,0.7,"#e3dccd","#4a3d36"],
+      [0.75,2.8,10.2,0.6,"#e3dccd","#4a3d36"]
+    ]
+  },
+  {
+    "fonte": "SV 8–10 Via Giardini, ott 2025",
+    "nota": "Via Giardini 8–12, lato est: palazzina moderna chiara (SV 4 e 8 Via Giardini, ott 2025, pano V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739, heading 100 e 147, pitch 20–45). Tratto nord basso: una vetrina e un balcone al primo piano (insegne non modellate). Posizioni a grandi linee (±0,5 m); non verificati il retro e l'attico.",
+    "a": [374.6,311.85],
+    "b": [366.24,306.34],
+    "alto": 14.3,
+    "muro": "#dfdacd",
+    "base": [0.6,"#bdb6a6"],
+    "corpo": [8,"#b9b0a0"],
+    "cornici": [[14,0.3,0.35,"#d0c9b9"]],
+    "apri": [
+      {"t":"vetrina","x":[3.05],"y":0,"w":3.3,"h":3.55,"c":"#bdb6a6"},
+      {"t":"porta","x":[7.7],"y":0,"w":2.2,"h":2.95,"p":"#b47f3f","c":"#c7c0b0","fr":0.25},
+      {"t":"f","x":[7.7],"y":3.05,"w":2.2,"h":0.95,"c":"#c7c0b0"},
+      {"t":"pf","x":[3.25,7.7],"y":4.55,"w":1.2,"h":2.5,"c":"#d6d0c0","p":"#96653c"},
+      {"t":"pf","x":[3.25,7.7],"y":7.75,"w":1.2,"h":2.5,"c":"#d6d0c0","p":"#96653c"},
+      {"t":"pf","x":[3.25,7.7],"y":10.95,"w":1.2,"h":2.45,"c":"#d6d0c0","p":"#96653c"}
+    ],
+    "balconi": [
+      [1,5.4,4.55,1,"#bbb5a8","#8b8680"],
+      [6,9.7,4.55,1,"#bbb5a8","#8b8680"],
+      [1.2,5.4,7.75,1,"#bbb5a8","#8b8680"],
+      [6,9.7,7.75,1,"#bbb5a8","#8b8680"],
+      [1.2,5.2,10.95,0.9,"#bbb5a8","#8b8680"],
+      [6,9.7,10.95,0.9,"#bbb5a8","#8b8680"],
+      [0.2,9.8,14.35,0.1,"#bbb5a8","#8b8680"]
+    ]
+  },
+  {
+    "fonte": "SV 6 Via Giardini, ott 2025 (palazzo 2–6, ala rosa nord)",
+    "nota": "Via Giardini 2–6, lato est: un solo palazzo simmetrico (corpo crema fra due ali rosa, cantonali bianchi): questa riga è l'ala rosa nord (bottega del barbiere con la serranda, insegna non modellata). SV 2, 4 e 8 Via Giardini, ott 2025 (pano IX0HJbCdzjcB8PAMAAdxDQ 40.8201582,16.4176366; V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739; HlwSz9NC0_9o6ZU8lyEZAg 40.820111,16.4175357). Gli alberi coprono parte del piano terra e del primo piano: il balcone del primo piano di quest'ala è dedotto per simmetria con l'ala sud; misure a grandi linee (±0,5 m); non verificati i pluviali oltre i due visti.",
+    "a": [366.24,306.34],
+    "b": [361.49,303.19],
+    "alto": 14.8,
+    "muro": "#dda897",
+    "base": [1,"#c3bcae"],
+    "corpo": [8,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#e6dfd2"],
+      [14.2,0.5,0.35,"#e6dfd2"]
+    ],
+    "lesene": [
+      [0.4,0,14.2,0.7,"#e8e2d6"],
+      [5.6,1,14.2,0.14,"#8d5a4a"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.6],"y":0,"w":1.3,"h":2.7,"c":"#dcd5c6","p":"#cfccc4","fr":0.25},
+      {"t":"pf","x":[3.95],"y":5,"w":1.15,"h":3,"c":"#e9e3d6","p":"#4d6a55","tim":"triangolo"},
+      {"t":"pf","x":[3.95],"y":10.2,"w":1.15,"h":2.5,"c":"#e9e3d6","p":"#4d6a55"}
+    ],
+    "balconi": [
+      [2.9,5,5,0.7,"#e3dccd","#4a3d36"],
+      [2.9,5,10.2,0.7,"#e3dccd","#4a3d36"]
+    ]
   }
 ]
 }
