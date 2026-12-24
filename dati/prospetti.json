@@ -5550,6 +5550,67 @@
     ]
   },
   {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (palazzo di tufo di fronte)",
+    "nota": "Via San Matteo, lato ovest, di fronte alla casa delle imposte rosse: palazzo di tufo consumato con il marcapiano fra i piani: a terra due porte di legno e uno sfiato, al primo piano una finestra stretta con le imposte verdi, una finestrella, la finestra col telaio chiaro sul davanzale modanato e il grande finestrone con le persiane grigie; in cima il cornicione (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 220, 250 e 300). Vicolo di circa 2 m: misure indicative (±0,5 m), piano alto non verificato. Lampione, cavi e macchie non modellati.",
+    "a": [297.3,217.2],
+    "b": [297.5,225.2],
+    "alto": 9,
+    "muro": "#c4ae8a",
+    "base": [2.45,"#b49d7a"],
+    "corpo": [3.5,"#a08468"],
+    "cornici": [
+      [2.45,0.25,0.14,"#a8916e"],
+      [6.15,0.3,0.2,"#b9a482"],
+      [8.7,0.3,0.3,"#b9a482"]
+    ],
+    "lesene": [[5.6,2.7,8.7,0.22,"#a89270"]],
+    "apri": [
+      {"t":"porta","x":[2.3],"y":0,"w":1,"h":2.15,"p":"#5c4a38","c":"#a8916e","fr":0.1},
+      {"t":"cieca","x":[4],"y":0.2,"w":0.4,"h":0.4,"c":"#a8916e","p":"#3d352c"},
+      {"t":"f","x":[1.85],"y":3.3,"w":0.65,"h":1.8,"c":"#a8916e","p":"#3e5a48"},
+      {"t":"f","x":[3.85],"y":4,"w":0.6,"h":0.65,"c":"#a8916e","p":"#3e5a48"},
+      {"t":"f","x":[7.05],"y":3.5,"w":0.95,"h":1.45,"c":"#cdbc9a","p":"#c9b89a"}
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (palazzo di tufo, finestrone)",
+    "nota": "Via San Matteo, lato ovest, di fronte alla casa delle imposte rosse: palazzo di tufo consumato con il marcapiano fra i piani: a terra due porte di legno e uno sfiato, al primo piano una finestra stretta con le imposte verdi, una finestrella, la finestra col telaio chiaro sul davanzale modanato e il grande finestrone con le persiane grigie; in cima il cornicione (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 220, 250 e 300). Vicolo di circa 2 m: misure indicative (±0,5 m), piano alto non verificato. Lampione, cavi e macchie non modellati.",
+    "a": [297.5,225.2],
+    "b": [296.9,228.1],
+    "alto": 9,
+    "muro": "#c4ae8a",
+    "base": [2.45,"#b49d7a"],
+    "corpo": [3.5,"#a08468"],
+    "cornici": [
+      [2.45,0.25,0.14,"#a8916e"],
+      [6.15,0.3,0.2,"#b9a482"],
+      [8.7,0.3,0.3,"#b9a482"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.9],"y":0,"w":0.9,"h":2.2,"p":"#8a7a62","c":"#a8916e","fr":0.1},
+      {"t":"f","x":[1.95],"y":3.55,"w":1.1,"h":2.3,"c":"#cdbc9a","p":"#6e665a","tim":"cappello"}
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (palazzo di tufo, tratto nord)",
+    "nota": "Via San Matteo, lato ovest, di fronte alla casa delle imposte rosse: palazzo di tufo consumato con il marcapiano fra i piani: a terra due porte di legno e uno sfiato, al primo piano una finestra stretta con le imposte verdi, una finestrella, la finestra col telaio chiaro sul davanzale modanato e il grande finestrone con le persiane grigie; in cima il cornicione (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 220, 250 e 300). Vicolo di circa 2 m: misure indicative (±0,5 m), piano alto non verificato. Lampione, cavi e macchie non modellati.",
+    "a": [296.9,228.1],
+    "b": [294.4,234.3],
+    "alto": 9,
+    "muro": "#c4ae8a",
+    "base": [2.45,"#b49d7a"],
+    "corpo": [3,"#a08468"],
+    "cornici": [
+      [2.45,0.25,0.14,"#a8916e"],
+      [6.15,0.3,0.2,"#b9a482"],
+      [8.7,0.3,0.3,"#b9a482"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1],"y":0,"w":0.9,"h":2.1,"p":"#5c4a38","c":"#a8916e","fr":0.1},
+      {"t":"f","x":[1.1],"y":3.5,"w":0.9,"h":1.6,"c":"#cdbc9a","p":"#6e665a"}
+    ]
+  },
+  {
     "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo salmone allo slargo di Via Giardini)",
     "nota": "Palazzo salmone allo slargo di Via Giardini, fronte su Via Garibaldi: stretto e alto, tre piani con lesene d'angolo chiare: a terra il portale di pietra ad arco con la serranda grigia e due bocche di lupo ad arco nel basamento, al primo piano la porta-finestra col balcone, al secondo la porta-finestra col timpano e il balcone, cornici fra i piani e cornicione in cima; imposte verdi (SV 73 Via G. Garibaldi, ott 2025, pano S4mU7zO2uY3OQC9eERxPOw 40.8199204,16.4174131, heading 100, pitch 25). Intonaco rappezzato e cavi non modellati.",
     "a": [348.6,285],
