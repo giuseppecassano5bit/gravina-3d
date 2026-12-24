@@ -5652,6 +5652,49 @@
       {"t":"f","x":[6.9],"y":9.2,"w":0.7,"h":0.95,"c":"#d6cfbf","p":"#3a3128"},
       {"t":"f","x":[6.9],"y":11.6,"w":0.6,"h":0.65,"c":"#d6cfbf","p":"#3a3128"}
     ]
+  },
+  {
+    "fonte": "SV 42 Via Ponticelli, lug 2022 (casa della nicchia ad arco)",
+    "nota": "Via Seminario Vecchio, di fronte allo sbocco di Via San Matteo: casa di tufo a conci con la grande nicchia ad arco che raccoglie due porte di legno, il balcone lungo in ferro al primo piano con la porta-finestra a persiane e in cima il balconcino con la finestra; tetto a capanna reso piatto (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 75, pitch 35). Vasi, lampada e conci non modellati.",
+    "a": [311.4,179],
+    "b": [312,174.4],
+    "alto": 11.3,
+    "muro": "#dccbA6",
+    "base": [1.8,"#c9aa76"],
+    "corpo": [3.5,"#a8876c"],
+    "cornici": [[11.05,0.25,0.18,"#cbb894"]],
+    "lesene": [
+      [1.6,0,2.95,0.8,"#9a6a3a"],
+      [3.4,0,2.9,0.95,"#7c3a24"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.5],"y":0,"w":2.75,"h":4.5,"c":"#cbb894","p":"#e6dcc2","cieca":true},
+      {"t":"pf","x":[1.5],"y":4.9,"w":0.95,"h":2.55,"c":"#cbb894","p":"#8a4a2c"},
+      {"t":"f","x":[3.9],"y":6,"w":0.6,"h":0.65,"c":"#cbb894"},
+      {"t":"pf","x":[1.5],"y":8.55,"w":0.95,"h":2.2,"c":"#cbb894","p":"#8a4a2c"}
+    ],
+    "balconi": [
+      [0.05,4.55,4.85,0.6,"#d3c3a0","#2b2723"],
+      [0.9,2.1,8.55,0.3,"#d3c3a0","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 42 Via Ponticelli, lug 2022 (casa col parapetto verde)",
+    "nota": "Via Seminario Vecchio, di fronte allo sbocco di Via San Matteo: casa di tufo a conci con la grande nicchia ad arco che raccoglie due porte di legno, il balcone lungo in ferro al primo piano con la porta-finestra a persiane e in cima il balconcino con la finestra; tetto a capanna reso piatto (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 75, pitch 35). Vasi, lampada e conci non modellati.",
+    "a": [309.9,173.7],
+    "b": [310.3,170.5],
+    "alto": 8.6,
+    "muro": "#d9ccb0",
+    "base": [0.5,"#bfb094"],
+    "corpo": [3,"#a8876c"],
+    "apri": [
+      {"t":"porta","x":[0.55],"y":0,"w":0.95,"h":2.4,"p":"#3c2e24","c":"#cbbc9a","fr":0.08},
+      {"t":"porta","x":[2.35],"y":0,"w":0.75,"h":2.35,"p":"#c9c4b6","c":"#cbbc9a","fr":0.08},
+      {"t":"f","x":[0.45],"y":4.2,"w":0.5,"h":0.6,"c":"#cbbc9a"},
+      {"t":"f","x":[1.55],"y":5.8,"w":0.55,"h":0.7,"c":"#cbbc9a"},
+      {"t":"f","x":[0.45],"y":6.5,"w":0.5,"h":0.6,"c":"#cbbc9a"}
+    ],
+    "balconi": [[1.9,3.15,3.5,0.55,"#cbbc9a","=#6f8f76"]]
   }
 ]
 }
