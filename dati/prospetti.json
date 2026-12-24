@@ -4776,11 +4776,11 @@
       [17.4,0.4,0.3,"#c9c7c0"]
     ],
     "lesene": [
-      [0.45,0,4.15,0.9,"#b9b0a4"],
-      [3.4,0,4.15,1.2,"#b9b0a4"],
-      [6.3,0,4.15,1.3,"#b9b0a4"],
-      [10.6,0,4.15,2.2,"#b9b0a4"],
-      [14,0,4.15,1,"#b9b0a4"],
+      [0.45,0,4.15,0.9,"#a29a90"],
+      [3.4,0,4.15,1.2,"#a29a90"],
+      [6.3,0,4.15,1.3,"#a29a90"],
+      [10.6,0,4.15,2.2,"#a29a90"],
+      [14,0,4.15,1,"#a29a90"],
       [3.1,4.4,17.4,0.12,"#bfbdb4"],
       [3.4,4.4,17.4,0.12,"#bfbdb4"],
       [3.7,4.4,17.4,0.12,"#bfbdb4"],
@@ -4934,6 +4934,32 @@
       [5.6,10.3,6.35,1,"#dad3c3","#4a3528"],
       [5.6,10.3,9.45,1,"#dad3c3","#4a3528"],
       [5.6,10.3,12.55,1,"#dad3c3","#4a3528"]
+    ]
+  },
+  {
+    "fonte": "SV 57 Via Giardini, ott 2025 (porta arancio)",
+    "nota": "Via Giardini 57, lato ovest: palazzina moderna con la porta arancio, la serranda grigia a destra e quattro piani di balconi a parapetto chiaro con le tende a righe (SV 57 e 68 Via Giardini, ott 2025, pano BZnJToiygaD7IpRbbYVSLQ 40.8217465,16.4186088, heading 272, pitch 22). Piani alti visti dal basso: altezza indicativa; tende, vasi e panni non modellati. La facciata vera sta circa 1,5 m dietro la sagoma OSM.",
+    "a": [433.4,482.6],
+    "b": [433.63,490.6],
+    "alto": 16.8,
+    "muro": "#e8e1d2",
+    "base": [4,"#d3c7b2"],
+    "corpo": [6,"#b0a898"],
+    "cornici": [[16.45,0.35,0.3,"#d8d0bd"]],
+    "apri": [
+      {"t":"porta","x":[1],"y":0,"w":1.45,"h":2.9,"p":"#c4622c","c":"#e0d6c2","fr":0.18},
+      {"t":"f","x":[1],"y":3,"w":1.45,"h":0.6,"c":"#e0d6c2"},
+      {"t":"garage","x":[5.55],"y":0,"w":2.7,"h":3.2,"p":"#8e8b84","c":"#d8cdb8"},
+      {"t":"pf","x":[2.2,5.6],"y":4.3,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c6a4c"},
+      {"t":"pf","x":[2.2,5.6],"y":7.5,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c6a4c"},
+      {"t":"pf","x":[2.2,5.6],"y":10.7,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c6a4c"},
+      {"t":"pf","x":[2.2,5.6],"y":13.9,"w":1.3,"h":2.2,"c":"#d8d0bd","p":"#9c6a4c"}
+    ],
+    "balconi": [
+      [0.4,7.7,4.3,1.1,"#cdc5b2","=#d9d4c6"],
+      [0.4,7.7,7.5,1.1,"#cdc5b2"],
+      [0.4,7.7,10.7,1.1,"#cdc5b2"],
+      [0.4,7.7,13.9,1,"#cdc5b2"]
     ]
   },
   {
@@ -5141,6 +5167,300 @@
       {"t":"f","x":[6.1],"y":4.7,"w":0.9,"h":1.2,"c":"#d8cfbb"}
     ],
     "balconi": [[0,8.8,3.9,0.7,"#d8cfbb","#7a3f30"]]
+  },
+  {
+    "fonte": "SV 29 Via S. Matteo, lug 2022",
+    "nota": "Via San Matteo 29, lato ovest: palazzo di tufo annerito con la porta verde a due battenti e la finestrella con l'inferriata a terra, sopra la marcapiano, la finestra con le persiane verdi su mensola di pietra e una seconda finestra più in alto, il pluviale rosa (SV 29 Via S. Matteo, lug 2022, pano e1t7rtu75TOaJYk4kW2VsQ 40.8193442,16.4169471, heading 215–310). La camera è a circa 1–2 m dal muro: posizioni e quote indicative (±0,8 m), numero dei piani non verificato.",
+    "a": [296.93,210.9],
+    "b": [297.3,217.2],
+    "alto": 9.2,
+    "muro": "#d6c9ad",
+    "base": [0.5,"#bfb197"],
+    "cornici": [
+      [2.55,0.18,0.12,"#bcae92"],
+      [8.9,0.3,0.25,"#cdbf9f"]
+    ],
+    "lesene": [[1.8,2.4,9,0.16,"#c9a88a"]],
+    "apri": [
+      {"t":"f","x":[3.2],"y":0.5,"w":0.8,"h":1,"c":"#c7b89b"},
+      {"t":"porta","x":[5.2],"y":0,"w":1.2,"h":1.95,"p":"#33533f","c":"#c7b89b"},
+      {"t":"f","x":[3.6],"y":3.45,"w":1,"h":1.7,"c":"#cdbf9f","p":"#1f6b50","tim":"cappello"},
+      {"t":"f","x":[5.1],"y":6.2,"w":0.9,"h":1.4,"c":"#cdbf9f","p":"#1f6b50"}
+    ]
+  },
+  {
+    "fonte": "SV 19 Via Giardini, ott 2025",
+    "nota": "Via Giardini 19–21, lato ovest: palazzo basso color crema a due piani, simmetrico, con il corpo centrale bombato e due torrette agli estremi. Al centro la grande serranda fra lesene doppie, a sinistra la porta di ferro arrugginita con l'oculo, a destra il garage grigio con il sopraluce a mezzaluna; sopra il balcone lungo tutto il fronte (più sporgente al centro) e tre grandi aperture (a sinistra un vano aperto, al centro e a destra finestroni verdi). SV 19 e 30 Via Giardini, ott 2025 (pano 454MkoVVs9wDmHrvuZMj2A 40.8206495,16.4181587, heading 284, pitch 20). Le curve del corpo centrale e le torrette sono piatte; cartelli non modellati. Misure a grandi linee (±0,5 m).",
+    "a": [393.03,353.84],
+    "b": [398.05,373.86],
+    "alto": 9.9,
+    "muro": "#e8d4aa",
+    "base": [0.7,"#d6cbb2"],
+    "corpo": [4,"#b58760"],
+    "cornici": [
+      [3.15,0.22,0.14,"#eee3c9"],
+      [4.85,0.35,0.3,"#eee3c9"],
+      [9.6,0.35,0.3,"#eee3c9"]
+    ],
+    "lesene": [
+      [0.35,0,4.85,0.7,"#e9dfc6"],
+      [20.3,0,4.85,0.7,"#e9dfc6"],
+      [6.6,0,4.85,0.6,"#eadfc4"],
+      [7.9,0,4.85,0.6,"#eadfc4"],
+      [12.3,0,4.85,0.6,"#eadfc4"],
+      [13.4,0,4.85,0.6,"#eadfc4"],
+      [7.25,0.1,2.5,0.16,"#33302c"],
+      [13.6,0.1,2.5,0.16,"#33302c"],
+      [10.1,9.9,10.75,8.2,"#e8d4aa"],
+      [10.1,10.75,10.95,8.5,"#eee3c9"],
+      [1.3,9.9,11.9,2.4,"#e8d4aa"],
+      [1.3,11.9,12.25,2.8,"#eee3c9"],
+      [19.35,9.9,11.9,2.4,"#e8d4aa"],
+      [19.35,11.9,12.25,2.8,"#eee3c9"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.1],"y":0,"w":1.6,"h":3,"p":"#9a6a45","c":"#e9dfc6","fr":0.3},
+      {"t":"oculo","x":[2.9],"y":3.55,"w":1,"h":1,"c":"#efe6d0"},
+      {"t":"garage","x":[10.1],"y":0,"w":3,"h":4.6,"p":"#b9bbb8","c":"#e9dfc6","fr":0.3},
+      {"t":"garage","x":[17.4],"y":0,"w":3.2,"h":3.1,"p":"#98a6b0","c":"#e9dfc6","fr":0.2},
+      {"t":"arco","x":[17.3],"y":3.55,"w":1.2,"h":0.6,"c":"#efe6d0","p":"#54524c","cieca":true},
+      {"t":"cieca","x":[3.6],"y":5.65,"w":2.4,"h":3.2,"c":"#eee3c9","p":"#9fbdd8"},
+      {"t":"pf","x":[10.1],"y":5.65,"w":2.7,"h":3.35,"c":"#eee3c9"},
+      {"t":"pf","x":[16.6],"y":5.65,"w":2.3,"h":2.85,"c":"#eee3c9"}
+    ],
+    "balconi": [
+      [0.4,5.9,5.65,0.7,"#e9dfc6"],
+      [14.3,20.25,5.65,0.7,"#e9dfc6"],
+      [5.9,14.3,5.65,1.15,"#e9dfc6","#2b2723",[6.6,8.1,12.1,13.6]]
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Giardini, ott 2025 (fianco rosa verso lo slargo)",
+    "nota": "Via Giardini 2, fianco del palazzo rosa verso lo slargo (angolo sud): portone di legno ad arco fra due finestrelle con la grata, porta-finestra verde con il timpano e il balcone al primo piano, balcone con le piante al secondo, cantonali bianchi ai due spigoli (SV 2 Via Giardini, ott 2025, pano pbq2T87GHbM8X1PBCG-ynA 40.8200501,16.4174459, heading 90, pitch 22). Stesse quote del fronte. Il cartello stradale non è modellato.",
+    "a": [348.8,294.8],
+    "b": [348.9,288.1],
+    "alto": 14.8,
+    "muro": "#dda897",
+    "base": [1,"#c3bcae"],
+    "corpo": [4,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#e6dfd2"],
+      [14.2,0.5,0.35,"#e6dfd2"]
+    ],
+    "lesene": [
+      [0.4,0,14.2,0.75,"#e8e2d6"],
+      [6.3,0,14.2,0.75,"#e8e2d6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.1],"y":0,"w":1.5,"h":2.75,"c":"#e4ddcf","p":"#8c7560"},
+      {"t":"cieca","x":[1.45,5],"y":0.45,"w":0.65,"h":0.9,"c":"#c3bcae","p":"#453c34"},
+      {"t":"pf","x":[3.4],"y":5,"w":1.15,"h":3,"c":"#e9e3d6","p":"#3f6651","tim":"triangolo"},
+      {"t":"pf","x":[3.4],"y":10.2,"w":1.15,"h":2.5,"c":"#e9e3d6","p":"#3f6651"}
+    ],
+    "balconi": [
+      [2.4,4.4,5,0.7,"#e3dccd","#4a3d36"],
+      [2.4,4.4,10.2,0.7,"#e3dccd","#4a3d36"]
+    ]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 26, lato est)",
+    "nota": "Via San Matteo 26, lato est (metà nord): casa color crema su tre livelli, balcone in ferro sulle mensole con la porta-finestra di legno, marcapiano modanato, finestrella in alto e il pluviale (SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 110, pitch 25). La strada scende con gradini e ringhiera (non modellati): quote dal piede stimato. Il fronte smussato del piano alto è reso piatto.",
+    "a": [304.3,206.8],
+    "b": [303.4,202.7],
+    "alto": 11.6,
+    "muro": "#eadfc6",
+    "base": [0.6,"#cfc3a8"],
+    "corpo": [4,"#b0764e"],
+    "cornici": [
+      [7.9,0.3,0.22,"#d8ccb0"],
+      [11.3,0.3,0.25,"#d8ccb0"]
+    ],
+    "lesene": [[0.35,0,7.9,0.14,"#2f2a26"]],
+    "apri": [
+      {"t":"pf","x":[2.7],"y":3.85,"w":1,"h":2.25,"c":"#dcd1b6","p":"#8c6540"},
+      {"t":"f","x":[2.7],"y":9,"w":0.75,"h":1,"c":"#dcd1b6"}
+    ],
+    "balconi": [[1.4,4,3.85,0.7,"#e0d5ba","#2b2723",[1.8,3.6]]]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 28, lato est)",
+    "nota": "Via San Matteo 26, lato est (metà nord): casa color crema su tre livelli, balcone in ferro sulle mensole con la porta-finestra di legno, marcapiano modanato, finestrella in alto e il pluviale (SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 110, pitch 25). La strada scende con gradini e ringhiera (non modellati): quote dal piede stimato. Il fronte smussato del piano alto è reso piatto.",
+    "a": [303.4,202.7],
+    "b": [303.7,198.4],
+    "alto": 11.6,
+    "muro": "#eadfc6",
+    "base": [0.6,"#cfc3a8"],
+    "corpo": [4,"#b0764e"],
+    "cornici": [
+      [7.9,0.3,0.22,"#d8ccb0"],
+      [11.3,0.3,0.25,"#d8ccb0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.4],"y":0,"w":1,"h":2.45,"p":"#6a2e24","c":"#d8ccb0"},
+      {"t":"f","x":[3.3],"y":0.9,"w":0.35,"h":1.1,"c":"#d8ccb0"},
+      {"t":"pf","x":[2.3],"y":3.85,"w":1,"h":2.25,"c":"#dcd1b6","p":"#8c6540"},
+      {"t":"f","x":[2.1],"y":9,"w":0.75,"h":1,"c":"#dcd1b6"}
+    ],
+    "balconi": [[1.5,3.6,3.85,0.7,"#e0d5ba","#2b2723",[1.8,3.3]]]
+  },
+  {
+    "fonte": "SV 29 Via Giardini, ott 2025 (palazzina chiara di fronte)",
+    "nota": "Via Giardini, lato ovest, a nord della casa gialla 23–25 (civico non letto): palazzina chiara di quattro piani con lo zoccolo beige. A terra due vetrine alte (insegna non modellata), al primo piano un balcone in ferro a destra, al secondo due balconi, sopra la cornice il parapetto dell'attico; a destra la fascia stretta con due finestrelle quadrate, più alta di un piano scarso, e il pluviale scuro all'estremità sinistra (SV 29 Via Giardini, ott 2025, pano N-kewcwJ_yRbXGmOt5u0zg 40.8209007,16.4182843, heading 290, pitch 14). Non modellati la struttura a lamelle sul tetto, la tenda, gli alberelli; il fianco sul vicolo non è verificato. Il contorno OSM ha un rientro che dalla strada non si vede: la riga sta sul filo dei due spigoli.",
+    "a": [401.4,387.9],
+    "b": [407.2,398],
+    "alto": 14.4,
+    "muro": "#e8e4d8",
+    "base": [1.2,"#d8c39c"],
+    "corpo": [5,"#b9b0a0"],
+    "cornici": [
+      [4.05,0.3,0.2,"#f0ece0"],
+      [12.3,0.35,0.3,"#f0ece0"]
+    ],
+    "lesene": [
+      [0.25,0,12.3,0.12,"#4a4440"],
+      [10.4,14.4,15.4,2.5,"#e8e4d8"],
+      [10.4,15.4,15.65,2.75,"#f0ece0"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.25],"y":0,"w":2.45,"h":3.1,"c":"#d8cdb8"},
+      {"t":"vetrina","x":[7.35],"y":0,"w":2.6,"h":3.4,"c":"#d8cdb8"},
+      {"t":"pf","x":[6.8],"y":4.7,"w":1.15,"h":2.6,"c":"#e2ddd0","p":"#8a5a3e"},
+      {"t":"pf","x":[2.15,6.8],"y":8.6,"w":1.15,"h":2.6,"c":"#e2ddd0","p":"#8a5a3e"},
+      {"t":"f","x":[10.1],"y":7.8,"w":0.85,"h":1.2,"c":"#d9d4c6"},
+      {"t":"f","x":[10.2],"y":11,"w":0.85,"h":1.2,"c":"#d9d4c6"}
+    ],
+    "balconi": [
+      [5.55,8.15,4.7,0.9,"#e6e1d3","#2b2723"],
+      [0.45,3.65,8.6,0.9,"#e6e1d3","#2b2723"],
+      [5.3,8.5,8.6,0.9,"#e6e1d3","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 24 Via S. Matteo, lug 2022",
+    "nota": "Via San Matteo 24, lato est: casa crema di due piani col terrazzo in cima: a terra la porta di legno con i vetri smerigliati e sopra la finestrella quadrata, al primo piano la porta-finestra col balcone in ferro a volute sulla soletta modanata, due pluviali marroni; a sinistra del primo pluviale un tratto di pietra grezza (non verificato) (SV 24 Via S. Matteo, lug 2022, pano p0e2jOP5rtRf0SoUaVngXQ 40.8191487,16.4169464, heading 97, pitch 20 e 55). Vicolo di circa 2 m: misure indicative (±0,4 m). Cavi, targa e lampione non modellati.",
+    "a": [300.4,198.4],
+    "b": [299.6,191.4],
+    "alto": 8.2,
+    "muro": "#ddd0ae",
+    "base": [0.3,"#c2b496"],
+    "corpo": [4,"#b09a7c"],
+    "cornici": [[7.9,0.3,0.2,"#d4c7a6"]],
+    "lesene": [
+      [0.9,0,3.4,1.7,"#a5937a"],
+      [1.85,0,8.1,0.14,"#6e3f2e"],
+      [6.9,0,8.1,0.14,"#6e3f2e"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.4],"y":0,"w":1.3,"h":2.3,"p":"#4a2c28","c":"#cdbf9c","fr":0.1},
+      {"t":"f","x":[4.4],"y":2.6,"w":0.45,"h":0.45,"c":"#d6c9a8"},
+      {"t":"pf","x":[4.35],"y":3.5,"w":1.05,"h":2.55,"c":"#e2d8ba","p":"#c4c6c4"}
+    ],
+    "balconi": [
+      [3.6,5.1,3.5,0.6,"#d8ccac","#2b2723"],
+      [1.95,7,8.2,0,"#c2b496","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civici 20-22)",
+    "nota": "Via San Matteo 20–22, lato est, tratto sud: casa alta di pietra intonacata e annerita. Al 20 il portone di legno ad arco, al 22 la porta grigia a due battenti e una finestrella con la grata; in mezzo il pluviale. Ai piani balconi in ferro arrugginito dentro nicchie ad arco (due sopra il 20, due verso il 22, col parapetto pieno al primo), una finestrella quadrata (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 90, pitch 20, 45 e 65). Il terzo piano e la cima si vedono solo di scorcio: altezza indicativa. Vicolo di circa 2 m: misure indicative (±0,5 m). Cavi e lampione non modellati.",
+    "a": [298.2,188.4],
+    "b": [297.7,181.8],
+    "alto": 10,
+    "muro": "#c4b69c",
+    "base": [0.35,"#ad9f86"],
+    "corpo": [4,"#a8907a"],
+    "cornici": [[9.75,0.25,0.18,"#c2b59a"]],
+    "lesene": [
+      [2.85,0,9.7,0.14,"#a89072"],
+      [4.72,3.8,6,0.46,"#c4a264"],
+      [5.24,3.8,6,0.46,"#c4a264"],
+      [4.95,6.85,8.8,0.46,"#8a6a48"],
+      [5.45,6.85,8.8,0.46,"#8a6a48"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.65],"y":0,"w":1,"h":2.45,"p":"#77807c","c":"#c2b59a","fr":0.08},
+      {"t":"f","x":[2.25],"y":1.2,"w":0.3,"h":0.7,"c":"#c2b59a"},
+      {"t":"arco","x":[4.75],"y":0,"w":1.05,"h":2.3,"c":"#d8cfbb","p":"#857768"},
+      {"t":"arco","x":[5],"y":3.8,"w":2,"h":2.7,"c":"#c8bca2","p":"#e0d9c8","cieca":true},
+      {"t":"arco","x":[5.2],"y":6.85,"w":1.8,"h":2.55,"c":"#c8bca2","p":"#e0d9c8","cieca":true},
+      {"t":"f","x":[2.3],"y":5.5,"w":0.45,"h":0.45,"c":"#c2b59a"},
+      {"t":"pf","x":[1.1],"y":3.9,"w":0.95,"h":2.2,"c":"#c8bca2","p":"#a88a5c"}
+    ],
+    "balconi": [
+      [3.9,6.6,3.8,0.65,"#c8bca2","#5a3b30"],
+      [4,6.45,6.85,0.6,"#c8bca2","#5a3b30"],
+      [0.05,2.6,3.9,0.6,"#c8bca2","=#c4b89e"],
+      [0.4,2.6,7.2,0.55,"#c8bca2","#5a3b30"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 22, testata nord)",
+    "nota": "Via San Matteo 20–22, lato est, tratto sud: casa alta di pietra intonacata e annerita. Al 20 il portone di legno ad arco, al 22 la porta grigia a due battenti e una finestrella con la grata; in mezzo il pluviale. Ai piani balconi in ferro arrugginito dentro nicchie ad arco (due sopra il 20, due verso il 22, col parapetto pieno al primo), una finestrella quadrata (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 90, pitch 20, 45 e 65). Il terzo piano e la cima si vedono solo di scorcio: altezza indicativa. Vicolo di circa 2 m: misure indicative (±0,5 m). Cavi e lampione non modellati.",
+    "a": [299.6,191.4],
+    "b": [298.2,188.4],
+    "alto": 10,
+    "muro": "#c4b69c",
+    "base": [0.35,"#ad9f86"],
+    "corpo": [4,"#a8907a"],
+    "cornici": [[9.75,0.25,0.18,"#c2b59a"]],
+    "apri": [{"t":"pf","x":[2.45],"y":3.9,"w":0.95,"h":2.2,"c":"#c8bca2","p":"#a88a5c"}],
+    "balconi": [[1.6,3.3,3.9,0.6,"#c8bca2","#5a3b30"]]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (casa bianca)",
+    "nota": "Via San Matteo, lato ovest (al bivio del vicolo), casa bianca accanto al civico 14: basamento di pietra chiara, a terra la finestra con le imposte marroni e lo sportellino del contatore, al primo piano due finestre con le persiane marroni, parapetto a gradoni (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 200, pitch 18). Vicolo stretto: misure indicative (±0,5 m). Il contorno OSM ha un risalto che la riga copre.",
+    "a": [300.2,174.6],
+    "b": [295.3,179.9],
+    "alto": 7.6,
+    "muro": "#eeeadf",
+    "base": [1.6,"#d8d0bd"],
+    "corpo": [3,"#b09a80"],
+    "cornici": [[7.45,0.15,0.12,"#e4ded0"]],
+    "lesene": [[6,7.6,8.2,2.4,"#eeeadf"]],
+    "apri": [
+      {"t":"f","x":[1.7],"y":3.6,"w":1,"h":1.55,"c":"#e4ded0","p":"#4a3426"},
+      {"t":"f","x":[4.9],"y":4,"w":0.9,"h":1.25,"c":"#e4ddd0","p":"#4a3426"},
+      {"t":"f","x":[6.55],"y":1.3,"w":0.8,"h":1.1,"c":"#d8d0bd","p":"#4a3426"},
+      {"t":"cieca","x":[4.3],"y":1,"w":0.45,"h":0.45,"c":"#cfc8b8","p":"#8b8e8c"}
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14)",
+    "nota": "Via San Matteo, lato ovest (al bivio del vicolo), casa bianca accanto al civico 14: basamento di pietra chiara, a terra la finestra con le imposte marroni e lo sportellino del contatore, al primo piano due finestre con le persiane marroni, parapetto a gradoni (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 200, pitch 18). Vicolo stretto: misure indicative (±0,5 m). Il contorno OSM ha un risalto che la riga copre.",
+    "a": [295.3,179.9],
+    "b": [293.85,181.85],
+    "alto": 10.8,
+    "muro": "#f0e9da",
+    "base": [5.9,"#e8993a"],
+    "corpo": [3,"#c9a27a"],
+    "cornici": [[10.55,0.25,0.15,"#e08a30"]],
+    "apri": [
+      {"t":"porta","x":[0.34],"y":0,"w":0.55,"h":2.3,"p":"#3a2a22","c":"#e8993a","fr":0.06},
+      {"t":"garage","x":[1.5],"y":0,"w":1.3,"h":2.55,"p":"#5c3a2c","c":"#e8993a","fr":0.08},
+      {"t":"pf","x":[1.2],"y":3.4,"w":0.95,"h":2.15,"c":"#e8dccc","p":"#f2f0ea"},
+      {"t":"pf","x":[1.2],"y":6.3,"w":0.9,"h":2.1,"c":"#e4d4c4","p":"#8c5a4c"},
+      {"t":"f","x":[1.2],"y":9.1,"w":0.7,"h":0.7,"c":"#e08a30"}
+    ],
+    "balconi": [
+      [0.2,2.2,3.4,0.6,"#e08a40","#2b2723"],
+      [0.1,2.35,6.3,0.6,"#e08a40","#2b2723"],
+      [0.05,2.38,10.8,0,"#e08a30","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14, fianco)",
+    "nota": "Via San Matteo, lato ovest (al bivio del vicolo), casa bianca accanto al civico 14: basamento di pietra chiara, a terra la finestra con le imposte marroni e lo sportellino del contatore, al primo piano due finestre con le persiane marroni, parapetto a gradoni (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 200, pitch 18). Vicolo stretto: misure indicative (±0,5 m). Il contorno OSM ha un risalto che la riga copre.",
+    "a": [293.9,181.9],
+    "b": [286.3,176.9],
+    "alto": 10.8,
+    "muro": "#f0e2c8",
+    "base": [5.9,"#e8993a"],
+    "corpo": [2.5,"#c9a27a"],
+    "apri": [
+      {"t":"porta","x":[1.4],"y":0,"w":0.9,"h":2.2,"p":"#6a3a2a","c":"#e8d8c0","fr":0.08},
+      {"t":"pf","x":[4.6],"y":3.4,"w":0.9,"h":2.2,"c":"#e8dccc","p":"#f2f0ea"}
+    ],
+    "balconi": [[3.7,5.5,3.4,0.55,"#e08a40","#2b2723"]]
   }
 ]
 }
