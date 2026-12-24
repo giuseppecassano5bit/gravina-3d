@@ -4438,6 +4438,68 @@
       {"t":"f","x":[3.4],"y":5,"w":1.35,"h":2.2,"c":"#cdbb97","fr":0.24,"p":"#7a432c","tim":"triangolo"},
       {"t":"porta","x":[3.5],"y":0,"w":1.4,"h":3,"c":"#cdbb97","fr":0.24,"p":"#6f7466"}
     ]
+  },
+  {
+    "fonte": "SV 15 Via Libertà, mag 2025",
+    "nota": "Via Libertà 15, palazzetto a due piani (SV «15 Via Libertà», mag 2025, pano XdUI2boO3TRO4n5yLRgCTg 40.8168388,16.4168482, heading 270 e 240): intonaco rosato a finto bugnato a fasce, cantonali di conci agli spigoli; al piano terra cinque aperture uguali in cornice di pietra, con la serranda sotto e la grata a rombi sopra; al primo piano cinque porte-finestre sugli stessi assi, le tre centrali su un balcone lungo di ferro con le mensole, le due estreme su un balconcino ciascuna (due tapparelle abbassate); marcapiano, cornicione sporgente e attico basso. Misure ricavate dai pixel dello scatto sul muro OSM (quote corrette per lo sporto dei balconi). Non modellati: la scritta dipinta sotto il balcone (niente scritte), la cassetta delle lettere, i cartelli stradali, il pluviale; il disegno a rombi delle grate. Fianco sud sul viale non verificato.",
+    "a": [282.7,-73.1],
+    "b": [283.3,-55.7],
+    "alto": 9.5,
+    "muro": "#e3c9b0",
+    "base": [0.5,"#cdb99a"],
+    "cornici": [
+      [1.15,0.04,0.02,"#c4a78c"],
+      [1.85,0.04,0.02,"#c4a78c"],
+      [2.55,0.04,0.02,"#c4a78c"],
+      [3.45,0.06,0.04,"#cdb299"],
+      [4.15,0.28,0.14,"#d8c4a4"],
+      [5.6,0.04,0.02,"#c4a78c"],
+      [6.5,0.04,0.02,"#c4a78c"],
+      [8,0.5,0.36,"#d9c6a6"],
+      [9.3,0.2,0.1,"#d9c6a6"]
+    ],
+    "lesene": [
+      [0.4,0,8,0.75,"#d5bd9c"],
+      [17,0,8,0.75,"#d5bd9c"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.33,6.47,9.63,12.8,16.05],"y":0,"w":1.36,"h":1.45,"c":"#cdb394","p":"#97866e","fr":0.16},
+      {"t":"vetrina","x":[3.33,6.47,9.63,12.8,16.05],"y":1.55,"w":1.36,"h":1.28,"c":"#cdb394","fr":0.16},
+      {"t":"pf","x":[3.45,9.65],"y":4.75,"w":1.05,"h":2.65,"c":"#cda88c","p":"#e3ded2"},
+      {"t":"pf","x":[6.55,12.75,15.9],"y":4.75,"w":1.05,"h":2.65,"c":"#cda88c"}
+    ],
+    "balconi": [
+      [5.3,13.9,4.75,0.85,"#cdb394","#8d8a82",[5.8,7.85,9.6,11.35,13.4]],
+      [2.75,4.15,4.75,0.35,"#cdb394","#8d8a82"],
+      [15.2,16.6,4.75,0.35,"#cdb394","#8d8a82"]
+    ]
+  },
+  {
+    "fonte": "SV 13 Via Libertà, mag 2025",
+    "nota": "Via Libertà 13, casa crema a tre piani (SV «13 Via Libertà», mag 2025, pano btgAFJZ_tbd8v5FqIJ-Cxg 40.8169306,16.4168551, heading 94, pitch 20/40/65): al piano terra una vetrina larga con la serranda alzata a metà, un tratto di muro bianco, il portone di legno 13 con la cassa della serranda sopra e l'oculo; al primo piano un balcone lungo su quattro mensole col parapetto a doghe orizzontali e due porte-finestre con le persiane brune; al secondo piano due balconcini, ciascuno su due mensole, dello stesso parapetto; cornicione. Misure ricavate dai pixel degli scatti sul muro OSM (quote corrette per lo sporto dei balconi). Indicativo: le porte-finestre del secondo piano (nascoste dai parapetti). Non modellati: insegna e manifesti della sede al piano terra, bandiere, lampione, cavi e tubi. La parte di destra dello stesso muro OSM è il fianco del palazzo moderno (riga a sé).",
+    "a": [294.4,-47.4],
+    "b": [294.1,-56],
+    "alto": 13.3,
+    "muro": "#efe4c8",
+    "base": [0.6,"#cfc3ab"],
+    "cornici": [
+      [4.95,0.12,0.06,"#e2d6ba"],
+      [12.55,0.5,0.35,"#e6dbc0"],
+      [13.05,0.25,0.14,"#d9cdb2"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.45],"y":0,"w":2.75,"h":3.9,"c":"#e2d6ba","p":"#b3a489","fr":0.1},
+      {"t":"porta","x":[6.05],"y":0,"w":1.45,"h":2.95,"c":"#e2d6ba","p":"#74341f","fr":0.1},
+      {"t":"garage","x":[6.05],"y":3,"w":1.45,"h":0.9,"c":"#e2d6ba","p":"#a9937a","fr":0.08},
+      {"t":"oculo","x":[6.2],"y":4.25,"w":0.75,"h":0.75,"c":"#e6dbc0"},
+      {"t":"pf","x":[1.25,5.9],"y":5.3,"w":1.55,"h":3,"c":"#e2d6ba","p":"#7c3a27"},
+      {"t":"pf","x":[2,6.35],"y":9.55,"w":1.2,"h":2.4,"c":"#e2d6ba","p":"#7c3a27"}
+    ],
+    "balconi": [
+      [0.05,7.8,5.25,0.95,"#d8ccb0","#cfc4aa",[0.35,3,5.15,7.1],"fasce"],
+      [0.5,3.4,9.55,0.65,"#d8ccb0","#d6ccb2",[0.8,3.05],"fasce"],
+      [4.7,8,9.55,0.65,"#d8ccb0","#d6ccb2",[5.05,7.7],"fasce"]
+    ]
   }
 ]
 }

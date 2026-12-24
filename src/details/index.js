@@ -363,7 +363,7 @@ const Details = {
           }
         }
       }
-      for (const [x0, x1, y, d = 0.6, solaio, ring, mens] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; mens: assi delle mensole
+      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; mens: assi delle mensole; tipo 'fasce': parapetto a sbarre orizzontali
         const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring) : iron;
         if (y > alto - 1.2) continue;
         if (d > 0.2) {
@@ -373,6 +373,11 @@ const Details = {
           for (const sd of [-1, 1]) f.box(0.04, 0.05, d, rg, u + sd * (w / 2 - 0.03), yy + 0.95, 0.08 + d / 2);
         }
         f.box(w, 0.06, 0.05, rg, u, yy + 0.95, 0.08 + d);
+        if (tipo === 'fasce') {   // due sbarre orizzontali sotto il corrimano e pochi montanti (parapetti di cemento a doghe)
+          for (const k of [0.3, 0.62]) f.box(w, 0.12, 0.05, rg, u, yy + k, 0.08 + d);
+          for (let k = 0, m = Math.max(2, Math.round(w / 1.2)); k <= m; k++) f.box(0.1, 0.95, 0.07, rg, u - w / 2 + 0.05 + (k * (w - 0.1)) / m, yy, 0.08 + d);
+          continue;
+        }
         const bars = Math.max(3, Math.round(w / 0.28));
         for (let k = 0; k <= bars; k++) f.box(0.035, 0.95, 0.035, rg, u - w / 2 + 0.02 + (k * (w - 0.04)) / bars, yy, 0.08 + d);
       }
