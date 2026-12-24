@@ -2915,6 +2915,7 @@ def suolo_ctr(grid, E, N):
 
 
 FASCIA_STADIO = (-420, 1160, 740, 1520)      # stadio-ponti-grottesolagne: Stadio, Fiera, stazione, Pineta Vecchia, Grottesolagne, Villa Margherita
+FASCIA_48C = (200, 1100, 40, 740)            # coda 05: le righe in serie del 4.8c nei quartieri a sud della fascia: anche lì vale la CTR (senza dividere gli isolati)
 CTR_NORD = 870          # m: da qui in su, in città, e in tutta la zolla nord-ovest le altezze sono quelle della CTR
 
 
@@ -2935,7 +2936,7 @@ def altezze_ctr(city):
     scarti = []
     for b in city:
         c = b['poly'].centroid
-        fascia = inside((c.x, c.y), FASCIA_STADIO)
+        fascia = inside((c.x, c.y), FASCIA_STADIO) or inside((c.x, c.y), FASCIA_48C)
         if not (fascia or inside((c.x, c.y), NORD_OVEST) or (inside((c.x, c.y), AREA) and c.y > CTR_NORD)) or b['cls'] == 'castle':
             continue
         tutti += 1
@@ -4760,7 +4761,7 @@ def livelli(old, city):
             b = every[hit[0]]
             if osm and b.get('osm') != osm:
                 sys.exit(f'LIVELLI: in ({e}, {n}) c\'è w{b.get("osm")} invece di w{osm} [{fonte}]')
-            casotto = inside((e, n), FASCIA_STADIO) and b['poly'].area < 60      # tre piani su 50 m²: riga in serie, vale la stima
+            casotto = (inside((e, n), FASCIA_STADIO) or inside((e, n), FASCIA_48C)) and b['poly'].area < 60      # tre piani su 50 m²: riga in serie, vale la stima
             if SERIE in fonte and (b.get('ctr') or casotto):
                 done['ctr'] += 1
                 continue
