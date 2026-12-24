@@ -4504,7 +4504,7 @@
   },
   {
     "fonte": "SV 4 Via Giardini, ott 2025 (palazzo 2–6, corpo crema)",
-    "nota": "Via Giardini 2–6, lato est: un solo palazzo simmetrico (corpo crema fra due ali rosa, cantonali bianchi): questa riga è l'ala rosa nord (bottega del barbiere con la serranda, insegna non modellata). SV 2, 4 e 8 Via Giardini, ott 2025 (pano IX0HJbCdzjcB8PAMAAdxDQ 40.8201582,16.4176366; V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739; HlwSz9NC0_9o6ZU8lyEZAg 40.820111,16.4175357). Gli alberi coprono parte del piano terra e del primo piano: il balcone del primo piano di quest'ala è dedotto per simmetria con l'ala sud; misure a grandi linee (±0,5 m); non verificati i pluviali oltre i due visti.",
+    "nota": "Via Giardini 4, corpo centrale crema del palazzo 2–6: portone grigio ad arco con la raggiera fra due finestrelle con la grata, al primo piano tre porte-finestre con la cornice piatta dietro un lungo balcone, al secondo una porta-finestra con balconcino fra due finestre chiuse.",
     "a": [361.49,303.19],
     "b": [354.06,298.28],
     "alto": 14.8,
@@ -4530,7 +4530,7 @@
   },
   {
     "fonte": "SV 2 Via Giardini, ott 2025 (palazzo 2–6, ala rosa sud)",
-    "nota": "Via Giardini 2–6, lato est: un solo palazzo simmetrico (corpo crema fra due ali rosa, cantonali bianchi): questa riga è l'ala rosa nord (bottega del barbiere con la serranda, insegna non modellata). SV 2, 4 e 8 Via Giardini, ott 2025 (pano IX0HJbCdzjcB8PAMAAdxDQ 40.8201582,16.4176366; V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739; HlwSz9NC0_9o6ZU8lyEZAg 40.820111,16.4175357). Gli alberi coprono parte del piano terra e del primo piano: il balcone del primo piano di quest'ala è dedotto per simmetria con l'ala sud; misure a grandi linee (±0,5 m); non verificati i pluviali oltre i due visti.",
+    "nota": "Via Giardini 2, ala rosa sud (angolo): portoncino ad arco con le ante di legno aperte e gradini, ovale con la cornice bianca, finestrella a filo marciapiede, porta-finestra con timpano e balcone al primo piano, porta-finestra con persiane verdi e balcone al secondo. Cantonale bianco. Il fianco sud (verso lo slargo) non è modellato.",
     "a": [354.06,298.28],
     "b": [348.8,294.8],
     "alto": 14.8,
@@ -4600,7 +4600,7 @@
   },
   {
     "fonte": "SV 25 Via Giardini, ott 2025 (casa gialla, tratto nord)",
-    "nota": "Via Giardini 23–25, lato ovest, a nord del palazzo giallo: casa bassa giallo pallido a bugne con i cantonali bianchi, il portone verde ad arco accanto a una porta scura con la grata sopra, marcapiano rosso, sopra il terrazzo con la pergola di legno (SV 25 Via Giardini, ott 2025, pano BLkTayaFuFVP-TjdsQi2nw 40.8208162,16.4182434, heading 286, pitch 15). Pergola resa con la copertura e due montanti; non modellati il muro cieco di cemento dietro, le bugne e le targhe.",
+    "nota": "Via Giardini 27, stessa casa, tratto nord più alto: porta scura con la grata, finestrella con persiana verde sotto una tettoia di coppi verdi, cantonali bianchi e marcapiano rosso.",
     "a": [399.82,382.38],
     "b": [401.4,387.9],
     "alto": 8.3,
@@ -4665,7 +4665,7 @@
   },
   {
     "fonte": "SV 8–10 Via Giardini, ott 2025",
-    "nota": "Via Giardini 8–12, lato est: palazzina moderna chiara (SV 4 e 8 Via Giardini, ott 2025, pano V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739, heading 100 e 147, pitch 20–45). Tratto nord basso: una vetrina e un balcone al primo piano (insegne non modellate). Posizioni a grandi linee (±0,5 m); non verificati il retro e l'attico.",
+    "nota": "Via Giardini 8–10, lato est: palazzina moderna di quattro livelli più terrazza; a terra la seconda vetrina e il portone di legno con il sopraluce al civico 8, ai piani due colonne di balconi (tre per colonna) con persiane di legno, in cima il terrazzo con la ringhiera. Non modellati insegne, telo verde e bandiera.",
     "a": [374.6,311.85],
     "b": [366.24,306.34],
     "alto": 14.3,
@@ -4742,7 +4742,7 @@
   },
   {
     "fonte": "SV 37 Via Giardini, ott 2025 (palazzina di mattoni)",
-    "nota": "Via Giardini 46, lato est, angolo con Via Federico Menna: casa stretta rosa pallido a due piani con la porta di garage color ocra, una finestra con le persiane verdi al primo piano, sopra una porta-finestra verde col balcone in ferro e una finestrella (SV 46 Via Giardini, ott 2025, pano NZDbA9twt_9uiqEWH8CZdg 40.8211097,16.4183635, heading 111, pitch 20 e 45). Il fianco su Via Menna non è modellato.",
+    "nota": "Via Giardini 37–44, lato est: palazzina in mattoni chiari con tre lunghi balconi a parapetto pieno color sabbia; a terra il portone di legno e due botteghe con le vetrine (insegne non modellate). SV 37 e 46 Via Giardini, ott 2025 (pano M_vrmfFPMMhSaNoitBWxRA 40.8210033,16.4183367; NZDbA9twt_9uiqEWH8CZdg). Posizioni delle porte-finestre dietro i balconi indicative.",
     "a": [424.26,407.75],
     "b": [420.78,398.91],
     "alto": 12.6,
@@ -4764,7 +4764,7 @@
   },
   {
     "fonte": "SV 29 Via Giardini, ott 2025 (palazzo di marmo)",
-    "nota": "Via Giardini 46, lato est, angolo con Via Federico Menna: casa stretta rosa pallido a due piani con la porta di garage color ocra, una finestra con le persiane verdi al primo piano, sopra una porta-finestra verde col balcone in ferro e una finestrella (SV 46 Via Giardini, ott 2025, pano NZDbA9twt_9uiqEWH8CZdg 40.8211097,16.4183635, heading 111, pitch 20 e 45). Il fianco su Via Menna non è modellato.",
+    "nota": "Via Giardini 29–37, lato est: palazzo nuovo rivestito di marmo chiaro, quattro piani di balconi con i parapetti di vetro in due colonne, due fasce di lamelle verticali chiare, al piano terra pilastri di marmo e vetrine (SV 29 e 37 Via Giardini, ott 2025, pano N-kewcwJ_yRbXGmOt5u0zg 40.8209007,16.4182843; M_vrmfFPMMhSaNoitBWxRA). Le lamelle sono piatte sul muro (quelle vere passano davanti ai balconi); altezze dei piani indicative (visti dal basso); attico non verificato.",
     "a": [420.78,398.91],
     "b": [415.5,385.5],
     "alto": 17.8,
@@ -4863,7 +4863,7 @@
   },
   {
     "fonte": "SV 47 Via Giardini, ott 2025",
-    "nota": "Via Giardini 41–45, lato ovest, angolo con la traversa: casa di tufo a due piani con quattro finestre dagli scuri arancio al primo piano, a terra la finestra con la serranda, il portone di legno e la serranda a destra (SV 47 e 48 Via Giardini, ott 2025, pano TT3XM1lvdPzFcgJZbyxguQ 40.8212109,16.4184528, heading 293, pitch 20). Gli alberi coprono in parte le finestre: posizioni a grandi linee. Il fianco non è modellato.",
+    "nota": "Via Giardini 47, lato ovest: palazzina moderna bianca di cinque piani con i balconi dalle ringhiere rosse in tre colonne, finestrelle al centro, la serranda del garage a sinistra, finestre al piano rialzato su uno zoccolo di pietra chiara (SV 47 Via Giardini, ott 2025, pano GXmX5coxX1DgTXgb6Xbbrw 40.8213823,16.4185352, heading 293, pitch 25). Il piano dell'attico è indicativo.",
     "a": [424.39,440.73],
     "b": [430.7,455.8],
     "alto": 15.4,
@@ -4964,7 +4964,7 @@
   },
   {
     "fonte": "SV 57 Via Giardini, ott 2025 (balconi pesca, civico 59)",
-    "nota": "Via Giardini 57, lato ovest: palazzina moderna con la porta arancio, la serranda grigia a destra e quattro piani di balconi a parapetto chiaro con le tende a righe (SV 57 e 68 Via Giardini, ott 2025, pano BZnJToiygaD7IpRbbYVSLQ 40.8217465,16.4186088, heading 272, pitch 22). Piani alti visti dal basso: altezza indicativa; tende, vasi e panni non modellati. La facciata vera sta circa 1,5 m dietro la sagoma OSM.",
+    "nota": "Via Giardini 59, lato ovest: palazzina con il portone di ferro, la serranda marrone a destra e quattro piani di balconi grigi con la bombatura color pesca al centro (SV 57 Via Giardini, ott 2025, pano Y-WJfxoJronK80TQ6S-nsA 40.8218427,16.4186149). La bombatura è un secondo aggetto a parapetto pieno; altezza indicativa.",
     "a": [433.63,490.6],
     "b": [433.92,500.79],
     "alto": 16.8,
@@ -5024,7 +5024,7 @@
   },
   {
     "fonte": "SV 61 Via Giardini, ott 2025 (palazzo bianco)",
-    "nota": "Via Giardini 61, lato ovest: palazzo moderno in intonaco chiaro a tre piani con tre corpi di logge a due campate (ringhiere in ferro, tende chiare nel corpo centrale); a terra le due serrande a sinistra, il passo carraio al centro e gli ingressi colorati a destra (scritte non modellate). SV 59 e 61 Via Giardini, ott 2025, pano hOAZpKplRE88DFUIRICOtA, EFVR8V6ZsY53XE4ERS1zYw 40.8220417,16.4186281, 4PXoo_nUCpXukoEAbm0r5g. Le logge sono resi come vani scuri (non incassati); posizioni lungo il muro indicative (±1 m); la facciata vera sta circa 1,5 m dietro la sagoma OSM; il pergolato sul tetto non è modellato.",
+    "nota": "Via Giardini 63–65, lato ovest: palazzo antico intonacato di bianco a un piano alto, con quattro finestre alte dal balconcino in ferro e la cimasa, due pluviali, la porta di un negozio (insegna non modellata) e il cornicione (SV 61 Via Giardini, ott 2025, pano NvIyBkLVeG5hN7dF8HW6EA 40.8222224,16.418641, heading 272, pitch 18). Gli alberi coprono in parte il piano terra: non verificate altre aperture; posizioni indicative.",
     "a": [434.62,525.58],
     "b": [435.4,553],
     "alto": 12.4,
@@ -5141,7 +5141,7 @@
   },
   {
     "fonte": "SV 33 Via Vittorio Veneto, ott 2025 (terrazzo a destra)",
-    "nota": "Di fronte allo slargo in testa a Via San Matteo (lato Via Vittorio Veneto): casa color crema a due piani sopra uno zoccolo a corsi, con finestrelle e la porta a terra, al primo piano quattro finestre con gli scuri marroni, al secondo quattro aperture (una col balconcino e la cimasa, una col balcone piccolo), due pluviali scuri (SV 33 Via Vittorio Veneto, ott 2025, pano sX0UP9LxsEB7Cr9voOjLPA 40.819713,16.4169022, heading 111, pitch 22). Le auto coprono parte del piano terra; non modellati l'attico e i condizionatori.",
+    "nota": "Stessa casa, l'ala bassa a destra con il terrazzo e la ringhiera (SV 33 Via Vittorio Veneto, ott 2025). Nessuna apertura visibile: la finestra resta dietro l'albero in vaso (non verificato).",
     "a": [302.7,251],
     "b": [301.8,248.7],
     "alto": 6.8,
@@ -5152,7 +5152,7 @@
   },
   {
     "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 23)",
-    "nota": "Via San Matteo 23, lato ovest, tratto nel vicolo: casa bianca e intonaco rovinato, primo pezzo con la porta di legno ad arco (angolo sud), SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 215–310. Vicolo di circa 2 m: misure indicative (±0,4 m); il balcone lungo sopra ha la soletta spessa; il piano superiore arretrato è indicativo.",
+    "nota": "Via San Matteo 23, lato ovest: porta grigia ad arco sotto il rosone tondo, finestra con l'inferriata a disegno, portoncino ad arco con la cornice; sopra il lungo balcone con la ringhiera e, arretrato, il piano superiore (SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g). Cavi, contatore e scritte non modellati.",
     "a": [297.1,201.9],
     "b": [296.93,210.9],
     "alto": 7.6,
@@ -5284,7 +5284,7 @@
   },
   {
     "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 28, lato est)",
-    "nota": "Via San Matteo 26, lato est (metà nord): casa color crema su tre livelli, balcone in ferro sulle mensole con la porta-finestra di legno, marcapiano modanato, finestrella in alto e il pluviale (SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 110, pitch 25). La strada scende con gradini e ringhiera (non modellati): quote dal piede stimato. Il fronte smussato del piano alto è reso piatto.",
+    "nota": "Via San Matteo 28, lato est (metà sud): il portone scuro col 28, la finestrella stretta accanto, il secondo balcone con la porta-finestra e la finestrella in alto (stesso panorama). La strada scende con gradini e ringhiera (non modellati): quote dal piede stimato.",
     "a": [303.4,202.7],
     "b": [303.7,198.4],
     "alto": 11.6,
@@ -5395,7 +5395,7 @@
   },
   {
     "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 22, testata nord)",
-    "nota": "Via San Matteo 20–22, lato est, tratto sud: casa alta di pietra intonacata e annerita. Al 20 il portone di legno ad arco, al 22 la porta grigia a due battenti e una finestrella con la grata; in mezzo il pluviale. Ai piani balconi in ferro arrugginito dentro nicchie ad arco (due sopra il 20, due verso il 22, col parapetto pieno al primo), una finestrella quadrata (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 90, pitch 20, 45 e 65). Il terzo piano e la cima si vedono solo di scorcio: altezza indicativa. Vicolo di circa 2 m: misure indicative (±0,5 m). Cavi e lampione non modellati.",
+    "nota": "Via San Matteo 22, lato est, la testata nord della stessa casa (oltre il risalto del muro): prosegue il balcone del primo piano con la porta-finestra (stesso panorama, vista di sbieco: posizioni indicative, piani alti non verificati).",
     "a": [299.6,191.4],
     "b": [298.2,188.4],
     "alto": 10,
@@ -5426,7 +5426,7 @@
   },
   {
     "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14)",
-    "nota": "Via San Matteo, lato ovest (al bivio del vicolo), casa bianca accanto al civico 14: basamento di pietra chiara, a terra la finestra con le imposte marroni e lo sportellino del contatore, al primo piano due finestre con le persiane marroni, parapetto a gradoni (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 200, pitch 18). Vicolo stretto: misure indicative (±0,5 m). Il contorno OSM ha un risalto che la riga copre.",
+    "nota": "Via San Matteo 14: casa alta e stretta arancione fino al secondo piano e bianca sopra: a terra la porta aperta coi gradini e la serranda marrone, al primo e al secondo piano un balcone in ferro con la porta-finestra (persiane bianche al primo), in alto una finestra piccola e il terrazzo (stesso panorama). Altezze dei piani indicative (visti dal basso, vicolo stretto).",
     "a": [295.3,179.9],
     "b": [293.85,181.85],
     "alto": 10.8,
@@ -5449,7 +5449,7 @@
   },
   {
     "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14, fianco)",
-    "nota": "Via San Matteo, lato ovest (al bivio del vicolo), casa bianca accanto al civico 14: basamento di pietra chiara, a terra la finestra con le imposte marroni e lo sportellino del contatore, al primo piano due finestre con le persiane marroni, parapetto a gradoni (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 200, pitch 18). Vicolo stretto: misure indicative (±0,5 m). Il contorno OSM ha un risalto che la riga copre.",
+    "nota": "Via San Matteo 14, fianco nord sul vicolo a scale (arancio): porta presso lo spigolo, al primo piano balcone con la porta-finestra; il resto del fianco si vede solo di sbieco: posizioni indicative, piani alti non verificati (stesso panorama).",
     "a": [293.9,181.9],
     "b": [286.3,176.9],
     "alto": 10.8,
@@ -5487,7 +5487,7 @@
   },
   {
     "fonte": "SV 401 Via S. Matteo, lug 2022 (a destra del civico 40)",
-    "nota": "Via San Matteo 40, lato est, con il passaggio ad arco verso il cortile: casa intonacata chiara. A sinistra il grande arco del passaggio, sopra il balcone in ferro bombato con la porta-finestra; al 40 il portone di legno con la pensilina di ferro e l'oculo, poco più a destra il balcone del primo piano e in alto due balconcini (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 90 pitch 45 e heading 145 pitch 22). Piani alti visti di scorcio: altezze indicative. Il passaggio è reso come vano scuro; cavi, targhe e piante non modellati.",
+    "nota": "Via San Matteo 38, lato est, a destra del 40: porticina ad arco, finestrella, sopra il balcone in ferro e in alto un balconcino (stesso panorama; vista di sbieco: posizioni indicative).",
     "a": [301.1,220.3],
     "b": [301.7,214.9],
     "alto": 11,
@@ -5532,7 +5532,7 @@
   },
   {
     "fonte": "SV 401 Via S. Matteo, lug 2022 (casa delle imposte rosse, lato nord)",
-    "nota": "Via San Matteo, lato est, a nord del passaggio del 40: casa alta a torre, intonaco chiaro consumato, imposte rosse: a terra la grande porta a persiana, al primo e al secondo piano una finestra, in cima una terza; unità esterna del condizionatore e pluviale a destra (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 30, pitch 28). Vista dal basso in un vicolo: altezze dei piani indicative. Tubo del gas e cavi non modellati.",
+    "nota": "Via San Matteo, lo sfaccettamento nord della stessa casa: tre finestrelle con le imposte rosse (stesso panorama, viste di sbieco: posizioni indicative).",
     "a": [298,236.3],
     "b": [299.8,232.2],
     "alto": 14.4,
@@ -5593,7 +5593,7 @@
   },
   {
     "fonte": "SV 401 Via S. Matteo, lug 2022 (palazzo di tufo, tratto nord)",
-    "nota": "Via San Matteo, lato ovest, di fronte alla casa delle imposte rosse: palazzo di tufo consumato con il marcapiano fra i piani: a terra due porte di legno e uno sfiato, al primo piano una finestra stretta con le imposte verdi, una finestrella, la finestra col telaio chiaro sul davanzale modanato e il grande finestrone con le persiane grigie; in cima il cornicione (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 220, 250 e 300). Vicolo di circa 2 m: misure indicative (±0,5 m), piano alto non verificato. Lampione, cavi e macchie non modellati.",
+    "nota": "Il tratto a nord dello stesso palazzo si vede solo di scorcio: una porta e una finestra, posizioni indicative.",
     "a": [296.9,228.1],
     "b": [294.4,234.3],
     "alto": 9,
@@ -5641,7 +5641,7 @@
   },
   {
     "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo salmone, fianco nord)",
-    "nota": "Palazzo salmone allo slargo di Via Giardini, fronte su Via Garibaldi: stretto e alto, tre piani con lesene d'angolo chiare: a terra il portale di pietra ad arco con la serranda grigia e due bocche di lupo ad arco nel basamento, al primo piano la porta-finestra col balcone, al secondo la porta-finestra col timpano e il balcone, cornici fra i piani e cornicione in cima; imposte verdi (SV 73 Via G. Garibaldi, ott 2025, pano S4mU7zO2uY3OQC9eERxPOw 40.8199204,16.4174131, heading 100, pitch 25). Intonaco rappezzato e cavi non modellati.",
+    "nota": "Lo stesso palazzo, fianco nord sul vicoletto chiuso dal cancello: intonaco più scuro e due finestrelle in alto (stesso panorama e SV 2 Via Giardini, pano pbq2T87GHbM8X1PBCG-ynA; il resto del fianco non è visibile: non verificato).",
     "a": [357,284.75],
     "b": [348.6,285],
     "alto": 14,
@@ -5697,7 +5697,7 @@
   },
   {
     "fonte": "SV 42 Via Ponticelli, lug 2022 (casa col parapetto verde)",
-    "nota": "Via Seminario Vecchio, di fronte allo sbocco di Via San Matteo: casa di tufo a conci con la grande nicchia ad arco che raccoglie due porte di legno, il balcone lungo in ferro al primo piano con la porta-finestra a persiane e in cima il balconcino con la finestra; tetto a capanna reso piatto (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 75, pitch 35). Vasi, lampada e conci non modellati.",
+    "nota": "Via Seminario Vecchio, la casa accanto (a destra): intonaco consumato, porta scura a terra e porta chiara sotto il balcone col parapetto verde, tre finestrelle quadrate (stesso panorama, vista di sbieco: posizioni indicative).",
     "a": [309.9,173.7],
     "b": [310.3,170.5],
     "alto": 8.6,
@@ -5760,7 +5760,7 @@
   },
   {
     "fonte": "SV 59 Via Garibaldi, ott 2025 (casa salmone col portone di legno)",
-    "nota": "Via Garibaldi, lato est, muro basso bianco a nord-est dello slargo: zoccolo di pietra, la serranda verso lo slargo, la porticina ad arco e due pluviali; sopra, a destra, la balaustrata di pietra del terrazzo. La casa salmone dietro (arretrata, con le due finestre) è resa sul filo del muro (SV 73 e 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 355 e 50). Sopra gli 8 m restano i corpi del diorama (le altezze dell'isolato non si correggono qui).",
+    "nota": "Via Garibaldi 59, lato est: casa stretta e alta salmone col piano terra bianco: grande portone di legno ad arco con la lunetta intagliata, al primo piano la finestra con le persiane verdi, al secondo la porta-finestra col balcone e una finestrella, in alto una finestrella (SV 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA, heading 50, pitch 25). Cavi e antenna non modellati.",
     "a": [360.16,264.31],
     "b": [365.26,258.28],
     "alto": 14.8,
@@ -5782,7 +5782,7 @@
   },
   {
     "fonte": "SV 59 Via Garibaldi, ott 2025 (palazzo bianco alto)",
-    "nota": "Via Garibaldi, lato est, muro basso bianco a nord-est dello slargo: zoccolo di pietra, la serranda verso lo slargo, la porticina ad arco e due pluviali; sopra, a destra, la balaustrata di pietra del terrazzo. La casa salmone dietro (arretrata, con le due finestre) è resa sul filo del muro (SV 73 e 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 355 e 50). Sopra gli 8 m restano i corpi del diorama (le altezze dell'isolato non si correggono qui).",
+    "nota": "Via Garibaldi, lato est, il palazzo bianco moderno a sinistra del 59 visto da sud: serrande grigie fra i pilastri di marmo e, sopra, otto piani di balconi con la ringhiera bianca e le porte-finestre marroni (SV 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA, heading 80, pitch 45). Forma dei balconi semplificata (due per piano); attico e numero dei piani alti visti di scorcio: indicativi.",
     "a": [365.26,258.28],
     "b": [376.5,245],
     "alto": 29.5,
