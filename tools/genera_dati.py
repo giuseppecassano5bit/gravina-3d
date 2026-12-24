@@ -2937,7 +2937,7 @@ def altezze_ctr(city):
     for b in city:
         c = b['poly'].centroid
         fascia = inside((c.x, c.y), FASCIA_STADIO) or inside((c.x, c.y), FASCIA_48C)
-        if not (fascia or inside((c.x, c.y), NORD_OVEST) or (inside((c.x, c.y), AREA) and c.y > CTR_NORD)) or b['cls'] == 'castle':
+        if not (fascia or inside((c.x, c.y), NORD_OVEST) or inside((c.x, c.y), AREA)) or b['cls'] == 'castle':      # coda 07: la CTR vale in tutta la città, anche a sud
             continue
         tutti += 1
         a = [gronda[i][2] for i in G.query(b['poly'], predicate='contains')]
