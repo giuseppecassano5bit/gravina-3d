@@ -5105,6 +5105,87 @@
       [1.95,3.95,3.6,0.55,"#d9d1c2","#3f3b36",[]],
       [4.25,5.6,0.9,0.12,"#cfc6b6","#54504c",[]]
     ]
+  },
+  {
+    "fonte": "SV 4 Via G. Marconi, ott 2025 (palazzo rosso, fianco su Via Meucci)",
+    "nota": "Via Antonio Meucci, fianco del palazzo rosso di Piazza Benedetto XIII / Via Marconi (lato nord; SV 4 Via Guglielmo Marconi, ott 2025, pano vLM-93mPubhafcGnh7oR9A 40.8170715,16.4149319, heading 100-135). Si vede: zoccolo di pietra basso, due assi di finestre (portafinestre con la ringhiera al piano nobile, finestre al secondo), portone ad arco con la serranda grigia più avanti, lampione. Piani come sul fronte di Via Marconi (riga «Piazza Benedetto XIII»). Visto solo di sbieco: posizioni indicative, sottotetto non verificato. Oltre i 14 m il vicolo continua senza foto: non verificato.",
+    "a": [132.6,-36.3],
+    "b": [142.5,-46.2],
+    "alto": 16.8,
+    "muro": "#98453f",
+    "base": [1.6,"#d9cdb0"],
+    "corpo": [7,"#a8704f"],
+    "cornici": [
+      [9.3,0.16,0.1],
+      [13.55,0.5,0.28],
+      [16.3,0.5,0.3]
+    ],
+    "apri": [
+      {"t":"pf","x":[2.8,8.6],"y":4.7,"w":1.15,"h":2.95,"c":"#e9dfc6"},
+      {"t":"f","x":[2.8,8.6],"y":10.45,"w":1.1,"h":1.8,"c":"#e9dfc6"},
+      {"t":"arco","x":[12.3],"y":0,"w":1.6,"h":3.2,"c":"#d9cdb0","p":"#7a7a78"}
+    ],
+    "balconi": [
+      [2,3.6,4.62,0.14],
+      [7.8,9.4,4.62,0.14]
+    ]
+  },
+  {
+    "fonte": "SV 4 Via G. Marconi, ott 2025 (casa bianca, fianco su Via Meucci ovest)",
+    "nota": "Via Antonio Meucci, casa bianca all'angolo con Via Marconi, fianco sul vicolo, metà ovest (lato sud; SV 4 Via Guglielmo Marconi, ott 2025, pano vLM-93mPubhafcGnh7oR9A, heading 135-165). Si vede: piano terra chiaro all'angolo, balcone al secondo piano con la portafinestra; al piano terra l'ombrellone del bar copre il muro (non verificato), il murale non è modellato. Visto di sbieco: posizioni indicative.",
+    "a": [135.2,-46.4],
+    "b": [131.3,-43.1],
+    "alto": 12.8,
+    "muro": "#ddd6c6",
+    "chiaro": 0.1,
+    "base": [3.2,"#e2dccd"],
+    "cornici": [[12.35,0.4,0.2,"#d6ceb8"]],
+    "apri": [
+      {"t":"pf","x":[2.6],"y":8.6,"w":0.95,"h":2.3,"c":"#e6dfcf","p":"#3f5a45"},
+      {"t":"cieca","x":[4.3],"y":1.9,"w":0.35,"h":0.45,"c":"#cfc7b4","p":"#4a4a46","fr":0.05}
+    ],
+    "balconi": [[1.2,4.1,8.55,0.8,"#d8cfbc","#4a5a4e",[]]]
+  },
+  {
+    "fonte": "SV 4 Via G. Marconi, ott 2025 (casa bianca, fianco su Via Meucci est)",
+    "nota": "Via Antonio Meucci, casa bianca, fianco sul vicolo, metà est (lato sud; SV 4 Via Guglielmo Marconi, ott 2025, pano vLM-93mPubhafcGnh7oR9A, heading 135-165). Si vede: porta scura al piano terra (dietro l'ombrellone), portafinestra con le persiane verdi e balcone al primo piano, balcone al secondo. Visto di sbieco: posizioni indicative, cima non verificata.",
+    "a": [139.1,-48.9],
+    "b": [135.2,-46.4],
+    "alto": 12.8,
+    "muro": "#ddd6c6",
+    "chiaro": 0.1,
+    "cornici": [[12.35,0.4,0.2,"#d6ceb8"]],
+    "apri": [
+      {"t":"porta","x":[3.4],"y":0,"w":1,"h":2.5,"c":"#cfc6b0","p":"#3a3630"},
+      {"t":"pf","x":[3.4],"y":3.7,"w":1.1,"h":2.7,"c":"#e6dfcf","p":"#2f5a3e"},
+      {"t":"pf","x":[1.7],"y":8.6,"w":0.95,"h":2.3,"c":"#e6dfcf","p":"#3f5a45"}
+    ],
+    "balconi": [
+      [2.55,4.3,3.65,0.55,"#d8cfbc","#3a3832",[]],
+      [0.3,3.2,8.55,0.75,"#d8cfbc","#4a5a4e",[]]
+    ]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (muro crema dopo l arco, porta)",
+    "nota": "Via Antonio Meucci, muro crema dopo l'arco (lato sud; SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 280, zoom). Visto quasi di taglio: porta vicino all'arco e tubi. Posizioni indicative.",
+    "a": [175.3,-56.1],
+    "b": [171.4,-55.4],
+    "muro": "#d9c8a6",
+    "chiaro": 0.06,
+    "lesene": [[2.6,0,5.5,0.09,"#9a9484"]],
+    "apri": [{"t":"porta","x":[1.5],"y":0,"w":0.9,"h":2.3,"c":"#c9bea6","p":"#8a8a80"}]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (muro crema dopo l arco, finestrelle)",
+    "nota": "Via Antonio Meucci, muro crema dopo l'arco, tratto oltre la porta (lato sud; SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 280, zoom). Visto quasi di taglio: due finestrelle strette (una sopra l'altra). Il resto del tratto (verso ovest) non è visibile: non verificato.",
+    "a": [171.4,-55.4],
+    "b": [159.2,-55.4],
+    "muro": "#d9c8a6",
+    "chiaro": 0.06,
+    "apri": [
+      {"t":"f","x":[3],"y":1.2,"w":0.55,"h":0.9,"c":"#c9bea6","p":"#5a4a3a"},
+      {"t":"f","x":[3],"y":4.4,"w":0.55,"h":1.2,"c":"#c9bea6","p":"#5a4a3a"}
+    ]
   }
 ]
 }
