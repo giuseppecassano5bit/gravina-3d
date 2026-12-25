@@ -9001,6 +9001,77 @@
     ],
     "balconi": [],
     "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 4-10 Via Piave, mag 2025 (palazzo di pietra, fianco)",
+    "nota": "Via Piave, lato sud: fianco del palazzo di pietra chiara all’angolo col Corso (SV «4» e «10 Via Piave», mag 2025, pano E8-L8QT3qjpiV3mo8s9cUw 40.8241628,16.4187257 e cgeVDKHZfS6LhakgtsfKQw 40.8241403,16.4188424, heading 13, pitch 22): a terra tre finestre con la grata in specchiature incorniciate e il portone grigio, al primo piano quattro aperture con la cornice (le due centrali su un balcone in ferro), cornicione a dentelli reso liscio. Posizioni indicative (±0,4 m); il muro vero è circa un metro davanti al filo del dato. L’attico arretrato con le finestrelle, pluviali e contatori non modellati.",
+    "alto": 11,
+    "muro": "#dcc99e",
+    "base": [0.9,"#d5cbb2"],
+    "cornici": [
+      [4.5,0.14,0.08,"#cdbf9b"],
+      [6.3,0.12,0.06,"#cdbf9b"],
+      [10.2,0.4,0.25,"#d5c9a8"],
+      [10.65,0.35,0.45,"#d5c9a8"]
+    ],
+    "a": [441.75,760.25],
+    "b": [462.15,755.28],
+    "apri": [
+      {"t":"f","x":[4.3,8.5,12.7],"y":2.65,"w":1.3,"h":0.9,"c":"#e6ddc8","fr":0.06,"p":"#4a3b30"},
+      {"t":"porta","x":[17],"y":0,"w":1.3,"h":3.4,"c":"#e6ddc8","fr":0.16,"p":"#6d7470"},
+      {"t":"pf","x":[8.5,12.7],"y":5.8,"w":1.15,"h":2.35,"c":"#e6ddc8","fr":0.22,"p":"#6a6a66","tim":"cappello"},
+      {"t":"f","x":[4.3,17],"y":6.45,"w":1.05,"h":1.7,"c":"#e6ddc8","fr":0.22,"p":"#6a6a66","tim":"cappello"}
+    ],
+    "lesene": [
+      [3.37,1,4.45,0.2,"#e6ddc8"],
+      [5.23,1,4.45,0.2,"#e6ddc8"],
+      [4.3,4.2,4.45,2.06,"#e6ddc8"],
+      [4.3,3.68,4.1,1.45,"#cfc5ae"],
+      [7.57,1,4.45,0.2,"#e6ddc8"],
+      [9.43,1,4.45,0.2,"#e6ddc8"],
+      [8.5,4.2,4.45,2.06,"#e6ddc8"],
+      [8.5,3.68,4.1,1.45,"#cfc5ae"],
+      [11.77,1,4.45,0.2,"#e6ddc8"],
+      [13.63,1,4.45,0.2,"#e6ddc8"],
+      [12.7,4.2,4.45,2.06,"#e6ddc8"],
+      [12.7,3.68,4.1,1.45,"#cfc5ae"],
+      [16.07,1,4.45,0.2,"#e6ddc8"],
+      [17.93,1,4.45,0.2,"#e6ddc8"],
+      [17,4.2,4.45,2.06,"#e6ddc8"],
+      [17,3.68,4.1,1.45,"#cfc5ae"],
+      [0.25,0,10.3,0.45,"#d5bf8f"],
+      [20.75,0,10.3,0.45,"#d5bf8f"]
+    ],
+    "balconi": [[6.8,15,5.8,0.75,"#d9d2c0","#4a4a48",[7.3,8.9,10.6,12.3,14.3]]],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 7 Via Piave, mag 2025 (casa bassa)",
+    "nota": "Via Piave, lato sud: casa bassa vecchia col tetto di coppi accanto al palazzo di pietra (SV «7 Via Piave», mag 2025, pano fKo00WUkID0jg6QhI_bfWg 40.8241184,16.4189632, heading 13, pitch 18): intonaco scrostato, due porte e due finestre alte incorniciate, sfiatatoi con le grate, gronda di coppi. Posizioni indicative (±0,5 m); gli ultimi metri a est sono fuori dallo scatto. Insegna sbiadita, pluviale e la pianta sul tetto non modellati.",
+    "alto": 4.8,
+    "muro": "#d5bd9c",
+    "cornici": [
+      [4.55,0.14,0.15,"#b79a78"],
+      [4.7,0.18,0.4,"#a5684a"]
+    ],
+    "corpo": [5,"#9a5f42",9],
+    "a": [462.15,755.28],
+    "b": [481.75,750.5],
+    "apri": [
+      {"t":"porta","x":[3.3],"y":0,"w":1.2,"h":3.2,"c":"#e4dccb","fr":0.2,"p":"#958b7d"},
+      {"t":"f","x":[7.8,12.3],"y":1.25,"w":1.4,"h":1.95,"c":"#e4dccb","fr":0.2,"p":"#5e4533"},
+      {"t":"porta","x":[16.8],"y":0,"w":1.25,"h":3.2,"c":"#e4dccb","fr":0.2,"p":"#8c7a62"},
+      {"t":"f","x":[1.4,10],"y":0.3,"w":0.65,"h":0.65,"c":"#c9b496","fr":0.05,"p":"#3f342a"}
+    ],
+    "lesene": [
+      [3.3,3.5,3.95,1.65,"#e4dccb"],
+      [7.8,3.5,3.95,1.65,"#e4dccb"],
+      [12.3,3.5,3.95,1.65,"#e4dccb"],
+      [16.8,3.5,3.95,1.65,"#e4dccb"],
+      [7.8,0,1.2,1.9,"#b79a78"],
+      [12.3,0,1.2,1.9,"#b79a78"]
+    ],
+    "balconi": []
   }
 ]
 }
