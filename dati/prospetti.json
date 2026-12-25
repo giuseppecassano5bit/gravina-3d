@@ -8664,6 +8664,44 @@
     "balconi": [[1.6,9.8,4.2,0.85,"#cfc5ab","#9a938a"]]
   },
   {
+    "fonte": "SV 25 Via N. Ingannamorte, gen 2012 (n. 32, balcone coi vasi)",
+    "nota": "Via Nunzio Ingannamorte n. 32, casa grigia d'angolo col Vico Monte San Nicola (lato est; SV 25 Via Nunzio Ingannamorte, gen 2012, pano _XXJVubovVAH8MWT5fqVgg 40.8179651,16.4157341, heading 18-80). Si vede: serranda, porta con le persiane di legno, portafinestra col balcone di ferro curvo coi vasi, al secondo piano il grande balcone sulle mensole, finestrella. Scatto del 2012, vista molto ravvicinata: posizioni indicative, cima non verificata.",
+    "a": [197.8,67.8],
+    "b": [197.8,62.9],
+    "alto": 9.8,
+    "muro": "#cbbfa4",
+    "chiaro": 0.06,
+    "cornici": [[9.4,0.35,0.18,"#bfb298"]],
+    "apri": [
+      {"t":"garage","x":[2],"y":0,"w":1.9,"h":2.35,"c":"#b8ad94","p":"#5a5650"},
+      {"t":"porta","x":[4],"y":0,"w":1.15,"h":2.3,"c":"#c6bb9f","p":"#7a4a2a"},
+      {"t":"pf","x":[1.9],"y":2.85,"w":1,"h":2.4,"c":"#c9bfa3","p":"#b9b4a6"},
+      {"t":"pf","x":[2.3],"y":5.8,"w":1,"h":2.4,"c":"#c9bfa3","p":"#c4bfb2"},
+      {"t":"f","x":[4.3],"y":4.3,"w":0.6,"h":0.65,"c":"#c6bb9f","p":"#8a7a62","fr":0.06}
+    ],
+    "balconi": [
+      [0.7,3.2,2.85,0.6,"#b9ae94","#5e6a68"],
+      [0.6,4.3,5.8,0.75,"#b0a48a","#4c4236",[1,1.75,2.5,3.25,4]]
+    ]
+  },
+  {
+    "fonte": "SV 33 Via N. Ingannamorte, gen 2012 (n. 42, balcone ondulato)",
+    "nota": "Via Nunzio Ingannamorte n. 42, casa color ocra col balcone dal riparo ondulato (lato est; SV 33 Via Nunzio Ingannamorte, gen 2012, pano iBZifSaTheMT7AZGDJd6mg 40.8181317,16.4157734, heading 70-150). Si vede: finestrella con le stecche gialle accanto al n. 42, portoncino ad arco, balcone sporgente chiuso davanti da lamiere ondulate, pluviale scuro, muro senza altre aperture fino in cima. Non modellato: sfiato tondo, tubi, panni. Cima indicativa.",
+    "a": [203.5,85],
+    "b": [200.9,78.4],
+    "alto": 10.6,
+    "muro": "#b99d72",
+    "chiaro": 0.06,
+    "cornici": [[10.3,0.3,0.2,"#8e3a2c"]],
+    "lesene": [[6.85,0,5.6,0.18,"#3e3a34"]],
+    "apri": [
+      {"t":"arco","x":[1.3],"y":0,"w":1.15,"h":2.15,"c":"#cfc2a6","p":"#4a3420"},
+      {"t":"f","x":[3.2],"y":2.45,"w":0.55,"h":0.85,"c":"#d6b86a","p":"#c8a654","fr":0.07},
+      {"t":"pf","x":[5.1],"y":4.35,"w":1.2,"h":2.6,"c":"#cbb892","p":"#7c6a4a"}
+    ],
+    "balconi": [[3.35,6.95,4.35,0.8,"#c3ad84","#b8ac8a"]]
+  },
+  {
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (casa crema con la scala)",
     "nota": "Via Nunzio Ingannamorte, casa crema con l'ingresso in cima alla scala (lato est, nello slargo; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ 40.8182224,16.4158154, heading 45-100). Si vede: porta rialzata sopra la scala, finestra col davanzale, nicchia, pluviale scuro, cornice marcapiano, finestra al secondo piano (col condizionatore, non modellato). La scala è resa a gradini sul muro. Quote indicative.",
     "a": [206.7,95.6],
