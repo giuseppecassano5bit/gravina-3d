@@ -9043,6 +9043,24 @@
       [1.05,3.75,5.35,0.8,"#d6c8b4","#2b2a28"],
       [6.5,9.2,5.35,0.8,"#d6c8b4","#2b2a28"]
     ]
+  },
+  {
+    "fonte": "SV Via Garibaldi, ott 2025 (corpo di tufo accanto al cancello)",
+    "nota": "Via Garibaldi, lato est, muro e corpo di tufo accanto al cancello: paramento a conci di tufo, porta nel vano rientrato e finestrella al piano alto. SV 35-37 Via G. Garibaldi, ott 2025: pano PkkA_TzMAsT-rzR0daEcWA (heading 70). Il cancello di ferro a nord del condominio e il muro di recinzione non sono modellati (non sono un fronte).",
+    "a": [411.6,188.5],
+    "b": [413.9,182.2],
+    "alto": 8.2,
+    "muro": "#b59c74",
+    "base": [1.2,"#a68c66"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.6,0.18,0.14,"#c0a880"],
+      [8,0.2,0.18,"#c0a880"]
+    ],
+    "apri": [
+      {"t":"porta","x":[5.6],"y":0,"w":1.2,"h":2.65,"c":"#a68c66","p":"#3a3830","fr":0.35},
+      {"t":"f","x":[3.1],"y":5.4,"w":0.8,"h":0.95,"c":"#c0a880","p":"#3a3630"}
+    ]
   }
 ]
 }
