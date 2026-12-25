@@ -8952,6 +8952,40 @@
     ]
   },
   {
+    "fonte": "SV 30 Via Fornaci, ott 2025 (casa bassa, serranda verde)",
+    "nota": "Via Fornaci, casa bassa bianca con la serranda dalla cornice verde (lato est; SV 30 Via Fornaci, ott 2025, pano hiKpbPFO5WhEH4EC3kVT-g, heading 180). Si vede: serranda grigia con cornice verde, muro bianco senza altre aperture, sopra il muro in blocchi a spiovente (non modellato). Indicativo.",
+    "a": [77.8,-268.1],
+    "b": [75.3,-272.5],
+    "alto": 4.6,
+    "muro": "#ece6d4",
+    "chiaro": 0.12,
+    "cornici": [[4.3,0.3,0.15,"#c4b294"]],
+    "apri": [{"t":"garage","x":[2.2],"y":0,"w":2.1,"h":2.75,"c":"#4f8a68","p":"#a9a49a"}]
+  },
+  {
+    "fonte": "SV 30 Via Fornaci, ott 2025 (palazzo crema, due serrande al 28a)",
+    "nota": "Via Fornaci nn. 28a-30, palazzo moderno color crema (lato ovest; SV 30 Via Fornaci, ott 2025, pano hiKpbPFO5WhEH4EC3kVT-g, heading 300). Si vede: ingresso rientrante del 30, due serrande (28a), pluviale al centro, balcone con la ringhiera di metallo sulla serranda sinistra, finestra con la tapparella, grande balcone continuo sopra. Cima non verificata.",
+    "a": [71.5,-268.7],
+    "b": [76.9,-256.3],
+    "alto": 11,
+    "muro": "#f0e6d0",
+    "chiaro": 0.14,
+    "cornici": [[10.6,0.4,0.25,"#e4d8bc"]],
+    "lesene": [[7,0,11,0.14,"#b9bcbc"]],
+    "apri": [
+      {"t":"porta","x":[3.3],"y":0,"w":0.95,"h":3.2,"c":"#d9cbb0","p":"#6a5a48"},
+      {"t":"garage","x":[5.25],"y":0,"w":2.3,"h":3.2,"c":"#e4d6b8","p":"#9c988c"},
+      {"t":"garage","x":[8.4],"y":0,"w":2,"h":3.2,"c":"#e4d6b8","p":"#9c988c"},
+      {"t":"pf","x":[5.3],"y":4.2,"w":1.15,"h":2.4,"c":"#e4d8bc","p":"#c8c0ac"},
+      {"t":"f","x":[9.3],"y":5,"w":1.45,"h":1.55,"c":"#f4ecd8","p":"#d9ccb0"},
+      {"t":"pf","x":[5.3,9.3],"y":7.55,"w":1.15,"h":2.4,"c":"#e4d8bc","p":"#c8c0ac"}
+    ],
+    "balconi": [
+      [3.2,7,4.15,0.95,"#f4ecd8","#b0b0ac"],
+      [1.4,11.6,7.5,1,"#f4ecd8","#8c8c88"]
+    ]
+  },
+  {
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
     "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
     "a": [202.5,95.2],
