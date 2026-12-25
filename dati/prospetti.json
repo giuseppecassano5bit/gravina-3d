@@ -8770,6 +8770,23 @@
       [12.35,14.75,12.2,0.6,"#8d857a","#2f2c2a"],
       [22.5,24.9,12.2,0.6,"#8d857a","#2f2c2a"]
     ]
+  },
+  {
+    "fonte": "SV 35 Via Garibaldi, ott 2025 (casa bassa color cotto)",
+    "nota": "Via Garibaldi 35, lato ovest, casa bassa color cotto a un solo piano: serranda nella cornice chiara, zoccolo di pietra, lesene e cornice grigie e in cima la ringhiera in ferro della terrazza. SV 35 Via G. Garibaldi, ott 2025: pano PkkA_TzMAsT-rzR0daEcWA (heading 250). Faro, cassette, pluviali non modellati; ciò che sta arretrato sopra la terrazza non è modellato.",
+    "a": [409.5,170.3],
+    "b": [406.32,178.93],
+    "alto": 7.7,
+    "muro": "#b97864",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [[7.3,0.4,0.2,"#9a98a0"]],
+    "lesene": [
+      [0.35,1.6,7.3,0.55,"#9a98a0"],
+      [8.9,1.6,7.3,0.5,"#9a98a0"]
+    ],
+    "apri": [{"t":"garage","x":[5.35],"y":0,"w":2.7,"h":4.1,"c":"#cfc9bb","p":"#8e9396","fr":0.4}],
+    "balconi": [[0.1,9.1,7.7,0.05,"#9a98a0","#3a3836",[],"cima"]]
   }
 ]
 }
