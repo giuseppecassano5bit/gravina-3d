@@ -9104,6 +9104,43 @@
       [0.3,7.1,14.9,1.2,"#cfc7ba","#3c332b"],
       [16.9,23.8,14.9,1.2,"#cfc7ba","#3c332b"]
     ]
+  },
+  {
+    "fonte": "SV 27 Piazza Scacchi (lato est di Via Garibaldi), ott 2025 (palazzo ocra dai cinque balconi)",
+    "nota": "Piazza Arcangelo Scacchi, lato est (sul tratto sud di Via Garibaldi): palazzo ocra a un piano alto con cinque campate: a terra la serranda ad arco, il portone di legno, il grande portale ad arco nel bugnato con la lunetta e il portone grigio, due porte di locali incorniciate di bianco; al piano nobile cinque balconi in ferro e le porte-finestre con la cornice bianca (timpano al centro); marcapiano chiaro, cornicione. SV 27 Piazza Scacchi, ott 2025: pano BFbs8xunzkRHB1CK6Z5aUA (heading 80, pitch 30). Insegne, striscioni, tende, faretti, antenne e climatizzatori non modellati.",
+    "a": [441.21,3.47],
+    "b": [434.71,-23.73],
+    "alto": 10.8,
+    "muro": "#d3b487",
+    "base": [5.3,"#cab28c"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.3,0.45,0.2,"#e6e0d2"],
+      [10.45,0.3,0.3,"#cdbfa2"]
+    ],
+    "lesene": [
+      [-0.1,0,10.45,0.55,"#d8d0bc"],
+      [27,0,10.45,0.55,"#d8d0bc"],
+      [11.2,0,5.3,0.55,"#d8d0bc"],
+      [15.9,0,5.3,0.55,"#d8d0bc"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3],"y":0,"w":1.65,"h":2.8,"c":"#d8d0bc","p":"#8d9196","fr":0.2},
+      {"t":"arco","x":[7.95],"y":0,"w":1.65,"h":2.85,"c":"#d8d0bc","p":"#7a4a2c","fr":0.2},
+      {"t":"arco","x":[13.55],"y":0,"w":2.2,"h":4.25,"c":"#ded6c4","p":"#7d8288","fr":0.55},
+      {"t":"porta","x":[19.2],"y":0,"w":1.7,"h":3,"c":"#ebe6da","p":"#2f3234","fr":0.25},
+      {"t":"porta","x":[24.15],"y":0,"w":1.7,"h":3,"c":"#ebe6da","p":"#2f3234","fr":0.25},
+      {"t":"pf","x":[2.9,7.95],"y":6,"w":1.3,"h":2.85,"c":"#ebe6da","p":"#7a4a2c","tim":"cappello"},
+      {"t":"pf","x":[13.55],"y":6,"w":1.35,"h":2.9,"c":"#ebe6da","p":"#9fb4c0","tim":"triangolo"},
+      {"t":"pf","x":[19.1,24.1],"y":6,"w":1.3,"h":2.85,"c":"#ebe6da","p":"#9fb4c0","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.8,5,6,0.7,"#cfc6b0","#2b2a28"],
+      [6.1,9.8,6,0.7,"#cfc6b0","#2b2a28"],
+      [11,16.1,6,0.75,"#cfc6b0","#2b2a28"],
+      [17.3,20.9,6,0.7,"#cfc6b0","#2b2a28"],
+      [22.3,26,6,0.7,"#cfc6b0","#2b2a28"]
+    ]
   }
 ]
 }
