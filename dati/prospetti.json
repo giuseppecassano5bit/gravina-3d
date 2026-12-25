@@ -8672,6 +8672,84 @@
     ]
   },
   {
+    "fonte": "SV 116 Corso Aldo Moro, ott 2025 (palazzo giallo e mattoni)",
+    "nota": "Corso Aldo Moro, lato est: palazzetto giallo con le lesene di mattoni rossi (SV «116» e «122 Corso Aldo Moro», ott 2025, pano RG8x8GLRYmMXXG0emSKo6w 40.8234037,16.4182673 e ZeImJ8XnCAlFvAXAEyB6nA, heading 104): a terra due serrande e il portone grigio-azzurro; al primo piano tre porte-finestre con persiane verdi su balconi in ferro, con la cornice in mattoni (timpano curvo al centro); cornicione a dentelli reso liscio. Posizioni indicative (±0,5 m). Pluviali, insegne e condizionatori non modellati; la porta-finestra di sinistra è dietro un albero: indicativa.",
+    "alto": 12.6,
+    "muro": "#e2b76c",
+    "base": [1,"#cfc3a6"],
+    "cornici": [
+      [4.6,0.2,0.15,"#a9604b"],
+      [5.3,0.15,0.1,"#c99a62"],
+      [10.9,0.35,0.3,"#a9604b"],
+      [11.55,0.45,0.45,"#c2935a"]
+    ],
+    "a": [423.81,683.74],
+    "b": [420.13,668.48],
+    "apri": [
+      {"t":"garage","x":[2.9],"y":0,"w":2.1,"h":3.4,"c":"#d9cdb5","fr":0.25,"p":"#8a8f93"},
+      {"t":"porta","x":[7.7],"y":0,"w":2.6,"h":3.5,"c":"#d9cdb5","fr":0.3,"p":"#4d6172"},
+      {"t":"garage","x":[12.2],"y":0,"w":1.9,"h":3.4,"c":"#d9cdb5","fr":0.25,"p":"#8a8f93"},
+      {"t":"pf","x":[2.9,12.7],"y":6.75,"w":1.3,"h":3,"c":"#a9604b","fr":0.16,"p":"#2f5e4c","tim":"cappello"},
+      {"t":"pf","x":[7.85],"y":6.75,"w":1.3,"h":3,"c":"#a9604b","fr":0.16,"p":"#2f5e4c","tim":"lunetta"}
+    ],
+    "lesene": [
+      [0.5,1,11,0.8,"#a9604b"],
+      [5.4,1,11,0.8,"#a9604b"],
+      [10.3,1,11,0.8,"#a9604b"],
+      [15.2,1,11,0.8,"#a9604b"]
+    ],
+    "balconi": [
+      [1.3,4.5,6.75,0.8,"#cfc2a6","#2f2a26"],
+      [6.3,9.5,6.75,0.8,"#cfc2a6","#2f2a26"],
+      [11.1,14.5,6.75,0.8,"#cfc2a6","#2f2a26"]
+    ],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 116 Corso Aldo Moro, ott 2025 (palazzo crema a lesene)",
+    "nota": "Corso Aldo Moro, lato est: palazzo color crema con le lesene bianche (SV «116 Corso Aldo Moro», ott 2025, pano RG8x8GLRYmMXXG0emSKo6w 40.8234037,16.4182673, heading 104, pitch 20/40): a terra zoccolo di pietra e intonaco a fasce, il portone ad arco in legno col lunotto al centro, due serrande (quella di sinistra col lunotto); al piano nobile tre porte-finestre con persiane verdi su balconi in ferro (al centro il timpano), cornicione e parapetto coi pilastrini. Posizioni indicative (±0,4 m). Insegne, targhe e vasi non modellati.",
+    "alto": 11.8,
+    "muro": "#efe5c2",
+    "base": [1.2,"#d8d0bd"],
+    "cornici": [
+      [4.75,0.2,0.15,"#ece9e0"],
+      [5.25,0.15,0.1,"#ece9e0"],
+      [10.45,0.2,0.1,"#ece9e0"],
+      [10.8,0.4,0.35,"#e0dcce"]
+    ],
+    "a": [420.13,668.48],
+    "b": [417.07,655.84],
+    "apri": [
+      {"t":"f","x":[0.95],"y":0.35,"w":0.8,"h":0.5,"c":"#d8d0bd","fr":0.06,"p":"#57534a"},
+      {"t":"garage","x":[2.6],"y":0,"w":1.35,"h":2.9,"c":"#ece9e0","fr":0.18,"p":"#8f969a"},
+      {"t":"arco","x":[2.6],"y":3,"w":1.35,"h":0.85,"c":"#ece9e0","p":"#3a4246","cieca":true},
+      {"t":"arco","x":[6.35],"y":0,"w":2.35,"h":4.4,"c":"#ece9e0","p":"#6b4530"},
+      {"t":"garage","x":[10.25],"y":0,"w":1.15,"h":3.1,"c":"#ece9e0","fr":0.18,"p":"#8f969a"},
+      {"t":"pf","x":[2.5,10.2],"y":5.65,"w":1.2,"h":3,"c":"#ece9e0","fr":0.16,"p":"#2f5b4a","tim":"cappello"},
+      {"t":"pf","x":[6.45],"y":5.65,"w":1.25,"h":3,"c":"#ece9e0","fr":0.16,"p":"#2f5b4a","tim":"triangolo"}
+    ],
+    "lesene": [
+      [0.6,5.25,10.5,0.6,"#ece9e0"],
+      [4.4,5.25,10.5,0.6,"#ece9e0"],
+      [8.5,5.25,10.5,0.6,"#ece9e0"],
+      [12.45,5.25,10.5,0.6,"#ece9e0"],
+      [0.6,1.2,4.75,0.6,"#e4dfd0"],
+      [4.4,1.2,4.75,0.6,"#e4dfd0"],
+      [8.5,1.2,4.75,0.6,"#e4dfd0"],
+      [12.45,1.2,4.75,0.6,"#e4dfd0"],
+      [0.6,11.8,12.4,0.8,"#ece9e0"],
+      [4.4,11.8,12.4,0.8,"#ece9e0"],
+      [8.5,11.8,12.4,0.8,"#ece9e0"],
+      [12.45,11.8,12.4,0.8,"#ece9e0"]
+    ],
+    "balconi": [
+      [1.3,3.8,5.6,0.7,"#dcd6c4","#3a3a38"],
+      [4.5,8.4,5.6,0.75,"#dcd6c4","#3a3a38"],
+      [8.8,11.7,5.6,0.7,"#dcd6c4","#3a3a38"]
+    ],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
     "fonte": "SV 53 Corso Aldo Moro, ott 2025 (palazzo di pietra con le colonne)",
     "nota": "Corso Aldo Moro, lato est: palazzo di pietra chiara con le colonne, all’angolo di Via Annibale Moles (SV «53 Corso Aldo Moro», ott 2025, pano jQF5u5mnaLxPU9n8nERVGg 40.8232279,16.4182105, heading 104, pitch 20/38): al centro il grande portone ad arco grigio, a sinistra la porta col cancello, a destra la finestra con la grata; al piano nobile tre porte-finestre con le imposte scure su balconi in ferro, coppie di colonne attorno al centro, cornicione e attico rialzato al centro. Posizioni indicative (±0,4 m). Condizionatore, pluviali e targhe non modellati.",
     "alto": 12.3,
