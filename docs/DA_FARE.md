@@ -1,3 +1,6 @@
+**Memoria JS (25/12/2026, blocco 02, branch `coda-2-memoria`)**: negli strati tenuti dei riquadri `aInfo` è a tabella, senza perdite (`impronta` identica).
+Nel giro di `scarico` il massimo sul PC scende da 96,0 a 93,8 MB (telefono 84). `simula`, `interazioni`, `pages`, `prestazioni` e `scarico` verdi.
+
 **Altezze dalla CTR fuori dalla fascia stadio (24-25/12/2026, blocchi 05 e 07 della coda, branch `coda-7-altezze-sud`)**: le righe in serie del 4.8c a sud di
 nord 740 (211 edifici, 148 di oltre 3 m) e la città a sud di 870 m (489 edifici cambiati, 148 di oltre 3 m) seguono l'altezza CTR (CTR del 2006: indicativa).
 Prove: `simula` 0/0/0, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC: «centro» 455 335 e «alta» 480 950 triangoli, massimo 74 draw call,
