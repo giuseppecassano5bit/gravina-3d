@@ -5344,6 +5344,103 @@
       [7,9.6,2.85,0.45,"#d9d4c6","#3c3a36",[]],
       [2.2,9,8.3,0.9,"#e2ded4","#54504a",[]]
     ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (casa bianca, persiane marroni)",
+    "nota": "Via Nunzio Ingannamorte, casa bianca a nord del n. 26 (lato est; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ 40.8178685,16.4157217, heading 95). Si vede: portale ad arco col portone di legno, piccola apertura scura, portafinestra con le persiane marroni e il balcone, finestrella, secondo piano con la stessa portafinestra e il balcone sulle mensole, finestrella, ringhiera della terrazza. Non modellato: cavi, targa. Cima indicativa.",
+    "a": [198.1,58.8],
+    "b": [199.3,53.2],
+    "alto": 11.6,
+    "muro": "#eeebe4",
+    "chiaro": 0.2,
+    "cornici": [[11,0.3,0.2,"#d9d4c8"]],
+    "apri": [
+      {"t":"arco","x":[5.15],"y":0,"w":0.95,"h":2.45,"c":"#c8ae82","p":"#8a4a22"},
+      {"t":"cieca","x":[2.9],"y":1.7,"w":0.7,"h":0.75,"c":"#d8d2c4","p":"#4a3a30","fr":0.05},
+      {"t":"pf","x":[2.6],"y":3.45,"w":1,"h":2.35,"c":"#d8d2c4","p":"#8a5030"},
+      {"t":"f","x":[5],"y":4.5,"w":0.45,"h":0.7,"c":"#c8ae82","p":"#7a5a3a","fr":0.09},
+      {"t":"pf","x":[2.7],"y":8.4,"w":1,"h":1.9,"c":"#d8d2c4","p":"#8a5030"},
+      {"t":"f","x":[5.3],"y":8.45,"w":0.4,"h":0.65,"c":"#c8ae82","p":"#6a5a4a","fr":0.09}
+    ],
+    "balconi": [
+      [1.2,3.8,3.4,0.65,"#d9d4c8","#3c3a36",[]],
+      [1.3,3.9,8.35,0.7,"#d9d4c8","#3c3a36",[1.7,3.5]],
+      [0.2,5.5,11.35,0.08,"#d9d4c8","#4a4a48",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (casa rosa del n. 26)",
+    "nota": "Via Nunzio Ingannamorte n. 26, casa rosa scrostata (lato est; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ 40.8178685,16.4157217, heading 95 e 140). Si vede: grande portone marrone a due ante ad arco con le grate, finestra alta con la tapparella e l'inferriata, portafinestra di legno col balconcino di ferro, finestrella, portale ad arco in pietra con la lunetta, al secondo piano il grande balcone con le finestre dietro (la tettoia di cannucce non è modellata), terrazza in cima. Non modellato: cassette della posta, cavi.",
+    "a": [199.3,53.2],
+    "b": [198.9,47.2],
+    "alto": 13.2,
+    "muro": "#d9a98e",
+    "chiaro": 0.06,
+    "base": [2.6,"#d8d0c2"],
+    "cornici": [
+      [6.55,0.12,0.08,"#c9a890"],
+      [12.75,0.4,0.2,"#d9c2a8"]
+    ],
+    "lesene": [[1.6,0,2.55,0.07,"#6a2a18"]],
+    "apri": [
+      {"t":"arco","x":[1.6],"y":0,"w":1.65,"h":2.6,"c":"#d6cec0","p":"#9a4024","cieca":true},
+      {"t":"cieca","x":[1.2,2],"y":1.5,"w":0.5,"h":0.35,"c":"#7a3018","p":"#2a2018","fr":0.04},
+      {"t":"pf","x":[1.75],"y":3,"w":0.85,"h":2.55,"c":"#d6cec0","p":"#b9b6ae"},
+      {"t":"pf","x":[3.35],"y":3,"w":1.15,"h":2.6,"c":"#c9a890","p":"#5a2e20"},
+      {"t":"f","x":[5.35],"y":4.8,"w":0.55,"h":1.05,"c":"#d0b49c","p":"#6a5a4a","fr":0.09},
+      {"t":"arco","x":[5.15],"y":0,"w":1.25,"h":2.8,"c":"#e2dccd","p":"#6a3c22"},
+      {"t":"f","x":[3,3.95],"y":8.55,"w":0.7,"h":1.2,"c":"#e2dccd","p":"#e9e6dc"}
+    ],
+    "balconi": [
+      [1.25,2.4,3,0.14,"#d0c6b0","#8a8a84",[]],
+      [2.45,4.45,3,0.6,"#cfc4ac","#34302c",[]],
+      [1.9,5.3,8.3,1,"#c9bfa6","#d8d6cc",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (casa rosa, balcone coi fiori)",
+    "nota": "Via Nunzio Ingannamorte, casa rosa a sud del n. 26 (lato est; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ 40.8178685,16.4157217, heading 140). Vista di sbieco: porta scura ad arco, portafinestra col balcone di ferro al primo piano, balcone coi fiori al secondo, pluviale sul confine. Posizioni indicative, cima non verificata.",
+    "a": [198.9,47.2],
+    "b": [199.9,42.5],
+    "alto": 12.6,
+    "muro": "#cf9880",
+    "chiaro": 0.05,
+    "cornici": [[12.15,0.35,0.18,"#d9c2a8"]],
+    "lesene": [[0.15,0,12.1,0.14,"#a9563c"]],
+    "apri": [
+      {"t":"arco","x":[2.7],"y":0,"w":0.95,"h":2.5,"c":"#cdb8a2","p":"#4a2a1c"},
+      {"t":"pf","x":[3.1],"y":3.05,"w":0.9,"h":2.5,"c":"#d6c2ac","p":"#6a4030"},
+      {"t":"pf","x":[3.2],"y":7.05,"w":0.9,"h":2.3,"c":"#d6c2ac","p":"#6a4030"}
+    ],
+    "balconi": [
+      [2.1,4.3,3,0.65,"#cfc0a8","#5a5650",[]],
+      [2.3,4.1,7,0.55,"#cfc0a8","#3c4a34",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (n. 19, balcone bombato)",
+    "nota": "Via Nunzio Ingannamorte n. 19, casa bianca di fronte al n. 26 (lato ovest; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ, heading 275). Si vede: portone di legno ad arco, balcone con la tenda di cannucce gialla e la finestra bianca sopra, finestra a persiana grigia al piano terra, balcone bombato in ferro con le persiane marroni, balcone alto sulle mensole, pluviale rosso. Non modellato: cavi, lampione, targa, edicola. Cima non verificata.",
+    "a": [193.2,47.8],
+    "b": [193.1,55.7],
+    "alto": 11.5,
+    "muro": "#e6e3da",
+    "chiaro": 0.18,
+    "lesene": [
+      [7.45,0,3,0.16,"#b23a2c"],
+      [2.05,3.45,4.75,2.7,"#c99f44"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":1.55,"h":2.5,"c":"#cdbf9e","p":"#8a5a34","cieca":true},
+      {"t":"f","x":[2.45],"y":5,"w":1.05,"h":0.95,"c":"#e6e3da","p":"#c9c6c8"},
+      {"t":"garage","x":[6.25],"y":1.55,"w":1.1,"h":1,"c":"#d6d2c6","p":"#8d918c","fr":0.07},
+      {"t":"pf","x":[6.15],"y":3.25,"w":0.95,"h":2,"c":"#d6d2c6","p":"#a8763a"},
+      {"t":"pf","x":[5.9],"y":7.3,"w":1,"h":2.3,"c":"#d6d2c6","p":"#8a8a82"}
+    ],
+    "balconi": [
+      [0.65,3.45,3.35,0.7,"#e2dfd6","#b8924a",[]],
+      [5.3,7.75,3.15,0.75,"#d9d4c6","#4a302a",[]],
+      [4.3,7.9,7.2,0.85,"#d9d4c6","#dcd9d0",[4.6,5.5,6.4,7.4]]
+    ]
   }
 ]
 }
