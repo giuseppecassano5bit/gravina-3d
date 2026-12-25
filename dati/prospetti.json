@@ -8667,7 +8667,7 @@
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
     "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
     "a": [202.5,95.2],
-    "b": [203.3,99.2],
+    "b": [202.85,97],
     "alto": 12,
     "muro": "#ddd4bd",
     "chiaro": 0.1,
@@ -8676,11 +8676,29 @@
       [3.75,0.45,0.55,"#d6ccb2"],
       [11.5,0.45,0.25,"#cfc5ab"]
     ],
+    "apri": [{"t":"porta","x":[0.95],"y":0,"w":0.7,"h":2.3,"c":"#c8c0aa","p":"#8c8a80"}],
+    "balconi": [[0,1.8,4.2,0.85,"#cfc5ab","#9a938a"]]
+  },
+  {
+    "fonte": "SV 64 Via N. Ingannamorte, gen 2012 (n. 43, casa col telo arancione)",
+    "nota": "Via Nunzio Ingannamorte n. 43, casa col tendone arancione (lato ovest; SV 58 e 64 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ heading 320 e 6LXgSq6ydW21N4H-Af5Fvw 40.8183009,16.4158372 heading 250). Si vede: portone ad arco, portafinestra col balcone (coperto da un telo), un secondo balcone più a nord, balcone al secondo piano. Visto di sbieco e da un metro e mezzo: posizioni indicative, cima non verificata.",
+    "a": [202.85,97],
+    "b": [204.6,105.9],
+    "alto": 10.8,
+    "muro": "#d4c9b2",
+    "chiaro": 0.08,
+    "cornici": [[10.45,0.35,0.2,"#c6bb9f"]],
     "apri": [
-      {"t":"porta","x":[1],"y":0,"w":0.7,"h":2.3,"c":"#c8c0aa","p":"#8c8a80"},
-      {"t":"f","x":[2],"y":9.5,"w":0.5,"h":0.9,"c":"#cfc5ab","p":"#3a342a"}
+      {"t":"arco","x":[1.75],"y":0,"w":1.7,"h":2.55,"c":"#cbbfa4","p":"#8a8a84"},
+      {"t":"pf","x":[1.75],"y":4.2,"w":1.1,"h":2.6,"c":"#cbbfa4","p":"#c9c2b4"},
+      {"t":"pf","x":[4.9],"y":6,"w":1,"h":2.3,"c":"#cbbfa4","p":"#7a6a54"},
+      {"t":"pf","x":[1.75],"y":7.9,"w":1,"h":2.2,"c":"#cbbfa4","p":"#7a6a54"}
     ],
-    "balconi": [[0,2.6,4.2,0.85,"#cfc5ab","#9a938a"]]
+    "balconi": [
+      [0.6,2.9,4.2,0.55,"#c2b89c","#55524c"],
+      [4,5.8,6,0.55,"#c2b89c","#e0ded6"],
+      [0.6,2.9,7.9,0.5,"#c2b89c","#55524c"]
+    ]
   }
 ]
 }
