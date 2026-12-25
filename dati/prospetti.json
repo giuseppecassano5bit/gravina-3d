@@ -8787,6 +8787,28 @@
     ],
     "apri": [{"t":"garage","x":[5.35],"y":0,"w":2.7,"h":4.1,"c":"#cfc9bb","p":"#8e9396","fr":0.4}],
     "balconi": [[0.1,9.1,7.7,0.05,"#9a98a0","#3a3836",[],"cima"]]
+  },
+  {
+    "fonte": "SV 37 Via Garibaldi, ott 2025 (palazzo cotto col balcone)",
+    "nota": "Via Garibaldi 37, lato ovest, palazzo color cotto: serranda nella cornice di pietra, finestrella con la grata sopra, due rosoni di pietra, zoccolo di pietra; al piano nobile il balcone in ferro battuto sulle mensole, sopra la finestra con le persiane. SV 37 Via G. Garibaldi, ott 2025: pano QbhatqpTHyfF9q_BDV8Ofg (heading 250). Il secondo piano è quasi nascosto dal balcone (indicativo). Faro, cavi e sportello non modellati.",
+    "a": [406.32,178.93],
+    "b": [403.76,185.88],
+    "alto": 15.5,
+    "muro": "#bb7f6c",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.95,0.35,0.18,"#9a98a0"],
+      [15.05,0.45,0.35,"#8a8890"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.6],"y":0,"w":1.9,"h":4,"c":"#c9bda4","p":"#8e9396","fr":0.45},
+      {"t":"f","x":[3.75],"y":4.95,"w":0.95,"h":0.65,"c":"#8d877d","p":"#3a3836"},
+      {"t":"cieca","x":[0.8,6.6],"y":1.9,"w":0.45,"h":0.45,"c":"#cfc4ac","p":"#cfc4ac"},
+      {"t":"pf","x":[3.6],"y":6.65,"w":1.2,"h":2.8,"c":"#d2ccc0","p":"#3e5a4a"},
+      {"t":"f","x":[3.6],"y":11.6,"w":1.1,"h":2.2,"c":"#d2ccc0","p":"#3e5a4a"}
+    ],
+    "balconi": [[1.9,5.3,6.6,0.9,"#b3a284","#2f2c2a"]]
   }
 ]
 }
