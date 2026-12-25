@@ -8885,6 +8885,63 @@
       [2,4.9,3,0.9,"#dba63a","#dba63a",null,"tettoia"]
     ],
     "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 85 Corso Aldo Moro, ott 2025 (palazzo rosa, lato ovest)",
+    "nota": "Corso Aldo Moro, lato ovest: palazzo rosa antico (SV «85 Corso Aldo Moro», ott 2025, pano qKu98OBbXYapZjPkKysndg 40.8243754,16.4185733, heading 284, pitch 22/45): a terra il portone ad arco, la serranda bordò e le finestrelle con la cornice, al primo piano tre porte-finestre con la cornice sopra un lungo balcone su mensole di pietra, in cima il piano basso con le finestrelle. Posizioni indicative (±0,4 m). Cavi, cassette e il dettaglio in ferro del balcone non modellati; la sinistra è dietro un albero.",
+    "alto": 12.2,
+    "muro": "#e9c1b3",
+    "base": [0.9,"#d8ccbb"],
+    "cornici": [
+      [9.9,0.3,0.18,"#e3dbcb"],
+      [12,0.2,0.2,"#e3dbcb"]
+    ],
+    "a": [426.75,763.75],
+    "b": [429.49,774.61],
+    "apri": [
+      {"t":"arco","x":[5.25],"y":0,"w":1.35,"h":3.3,"c":"#e3dbcb","p":"#8a3b2b"},
+      {"t":"garage","x":[8.55],"y":0,"w":1.9,"h":2.8,"c":"#e3dbcb","fr":0.16,"p":"#8a3f30"},
+      {"t":"f","x":[1.5,5],"y":3.65,"w":0.85,"h":0.85,"c":"#e3dbcb","fr":0.18,"p":"#6d5a50"},
+      {"t":"cieca","x":[8.45],"y":3.65,"w":0.9,"h":0.9,"c":"#e3dbcb","fr":0.18,"p":"#e7c0b2"},
+      {"t":"pf","x":[1.5,5.05,8.6],"y":5.1,"w":1.2,"h":3.35,"c":"#e3dbcb","fr":0.18,"p":"#5d7166","tim":"cappello"},
+      {"t":"f","x":[1.5,5.05],"y":10.85,"w":0.95,"h":0.7,"c":"#e3dbcb","fr":0.14,"p":"#6d6a62"}
+    ],
+    "lesene": [],
+    "balconi": [[0.35,10.2,5.05,0.85,"#ddcfc0","#6b3b38",[1,2.9,4.6,6.4,8.1,9.7]]],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 85 Corso Aldo Moro, ott 2025 (palazzo celeste, lato ovest)",
+    "nota": "Corso Aldo Moro, lato ovest: palazzo celeste con le cornici bianche (SV «85 Corso Aldo Moro», ott 2025, pano qKu98OBbXYapZjPkKysndg 40.8243754,16.4185733, heading 284, pitch 22/45): zoccolo di pietra alto, a terra la bottega, il portone scuro ad arco e un’altra bottega, al primo piano porte-finestre con la cornice su balconi in ferro, al secondo piano finestre con la cornice, fregio e cornicione. Posizioni indicative (±0,5 m); la metà destra è coperta dall’albero: INDICATIVA. Insegne e fioriere non modellate.",
+    "alto": 15.4,
+    "muro": "#bfc9da",
+    "base": [2.4,"#d9cbb3"],
+    "cornici": [
+      [2.4,0.14,0.08,"#e4e7ea"],
+      [10,0.5,0.14,"#e4e7ea"],
+      [13.9,0.2,0.1,"#e4e7ea"],
+      [15,0.35,0.35,"#e4e7ea"]
+    ],
+    "a": [429.49,774.61],
+    "b": [433,788.5],
+    "apri": [
+      {"t":"f","x":[1.8],"y":0.35,"w":0.75,"h":0.75,"c":"#d3c4ad","fr":0.06,"p":"#7a705f"},
+      {"t":"vetrina","x":[3.8],"y":0,"w":1.5,"h":3,"c":"#e2d6c0","fr":0.3},
+      {"t":"f","x":[3.8],"y":3.75,"w":0.85,"h":0.75,"c":"#e4e7ea","fr":0.2,"p":"#9a9288"},
+      {"t":"arco","x":[7.25],"y":0,"w":1.6,"h":3.5,"c":"#e2d6c0","p":"#1f2b2e"},
+      {"t":"vetrina","x":[11],"y":0,"w":1.5,"h":3,"c":"#e2d6c0","fr":0.3},
+      {"t":"pf","x":[3.8,7.35,10.9],"y":5.35,"w":1.25,"h":3,"c":"#e4e7ea","fr":0.22,"p":"#c9ccd0","tim":"cappello"},
+      {"t":"f","x":[3.8,7.35,10.9],"y":10.8,"w":1.15,"h":2.45,"c":"#e4e7ea","fr":0.22,"p":"#c9ccd0","tim":"cappello"}
+    ],
+    "lesene": [
+      [0.3,0,15.1,0.45,"#e4e7ea"],
+      [13.7,0,15.1,0.45,"#e4e7ea"]
+    ],
+    "balconi": [
+      [2.2,5.75,5.3,0.75,"#d9d9d6","#2a2a2c"],
+      [6.1,12.7,5.3,0.75,"#d9d9d6","#2a2a2c"]
+    ],
+    "corpo": [7,"#9d968a",9]
   }
 ]
 }
