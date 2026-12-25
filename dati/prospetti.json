@@ -8672,6 +8672,63 @@
     ]
   },
   {
+    "fonte": "SV 122 Corso Aldo Moro, ott 2025 (palazzo moderno con la banca)",
+    "nota": "Corso Aldo Moro, lato est: palazzo moderno rivestito in pietra chiara, con la banca al piano terra (SV «122 Corso Aldo Moro», ott 2025, pano ZeImJ8XnCAlFvAXAEyB6nA 40.8235936,16.4183284, heading 104, pitch 22/45): grande arco vetrato centrale fra due colonne, due vetrine con la finestra sopra ai lati; tre piani di balconi arrotondati (parapetti chiari con la ringhiera al centro), nel mezzo la fascia in travertino che sale fino all’arco in cima. Posizioni indicative (±0,5 m). Insegne della banca, gradini dell’ingresso e archi in cima resi semplificati o non modellati.",
+    "alto": 19,
+    "muro": "#e8e4db",
+    "base": [0.7,"#cfc8ba"],
+    "cornici": [
+      [7.6,0.25,0.15,"#d8d1c3"],
+      [18.6,0.3,0.25,"#d8d1c3"]
+    ],
+    "a": [427.5,699],
+    "b": [423.81,683.74],
+    "apri": [
+      {"t":"vetrina","x":[2.2,12.9],"y":0.7,"w":2.1,"h":3.1,"c":"#e6e1d6","fr":0.14},
+      {"t":"f","x":[2.2,12.9],"y":4.95,"w":2.1,"h":2.3,"c":"#e6e1d6","fr":0.14},
+      {"t":"arco","x":[7.55],"y":0.55,"w":4.7,"h":6.75,"c":"#e6e1d6","p":"#3b4a50"},
+      {"t":"pf","x":[2.2,13],"y":8.1,"w":1.4,"h":2.7,"c":"#e6e1d6","fr":0.1},
+      {"t":"pf","x":[2.2,13],"y":11.45,"w":1.4,"h":2.7,"c":"#e6e1d6","fr":0.1},
+      {"t":"pf","x":[7.4],"y":8.1,"w":1.7,"h":2.7,"c":"#e6e1d6","fr":0.1},
+      {"t":"pf","x":[7.4],"y":11.45,"w":1.7,"h":2.7,"c":"#e6e1d6","fr":0.1},
+      {"t":"pf","x":[9.7],"y":8.1,"w":0.8,"h":2.7,"c":"#e6e1d6","fr":0.08},
+      {"t":"pf","x":[9.7],"y":11.45,"w":0.8,"h":2.7,"c":"#e6e1d6","fr":0.08},
+      {"t":"pf","x":[7.4],"y":14.75,"w":1.7,"h":2.6,"c":"#e6e1d6","fr":0.1}
+    ],
+    "lesene": [
+      [4.3,0,7.8,0.65,"#e6e1d6"],
+      [10.9,0,7.8,0.65,"#e6e1d6"],
+      [4.3,7.8,20.2,0.65,"#c4a283"],
+      [10.75,7.8,20.2,0.65,"#c4a283"],
+      [7.52,19.3,20.3,6.5,"#c4a283"],
+      [7.55,4,4.7,4.7,"#cfc8ba"]
+    ],
+    "balconi": [
+      [0.35,1.35,8.1,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [1.35,2.95,8.1,1.1,"#ded7ca","#6a6660"],
+      [2.95,3.95,8.1,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [11.15,12.15,8.1,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [12.15,13.95,8.1,1.1,"#ded7ca","#6a6660"],
+      [13.95,14.95,8.1,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [4.2,5.2,8.1,1.35,"#ded7ca","#e6e1d6",null,"pieno"],
+      [5.2,9.7,8.1,1.35,"#ded7ca","#6a6660"],
+      [9.7,10.7,8.1,1.35,"#ded7ca","#e6e1d6",null,"pieno"],
+      [0.35,1.35,11.45,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [1.35,2.95,11.45,1.1,"#ded7ca","#6a6660"],
+      [2.95,3.95,11.45,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [11.15,12.15,11.45,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [12.15,13.95,11.45,1.1,"#ded7ca","#6a6660"],
+      [13.95,14.95,11.45,1.1,"#ded7ca","#e6e1d6",null,"pieno"],
+      [4.2,5.2,11.45,1.35,"#ded7ca","#e6e1d6",null,"pieno"],
+      [5.2,9.7,11.45,1.35,"#ded7ca","#6a6660"],
+      [9.7,10.7,11.45,1.35,"#ded7ca","#e6e1d6",null,"pieno"],
+      [4.2,5.3,14.75,1.35,"#ded7ca","#e6e1d6",null,"pieno"],
+      [5.3,9.6,14.75,1.35,"#ded7ca","#6a6660"],
+      [9.6,10.7,14.75,1.35,"#ded7ca","#e6e1d6",null,"pieno"]
+    ],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
     "fonte": "SV 116 Corso Aldo Moro, ott 2025 (palazzo giallo e mattoni)",
     "nota": "Corso Aldo Moro, lato est: palazzetto giallo con le lesene di mattoni rossi (SV «116» e «122 Corso Aldo Moro», ott 2025, pano RG8x8GLRYmMXXG0emSKo6w 40.8234037,16.4182673 e ZeImJ8XnCAlFvAXAEyB6nA, heading 104): a terra due serrande e il portone grigio-azzurro; al primo piano tre porte-finestre con persiane verdi su balconi in ferro, con la cornice in mattoni (timpano curvo al centro); cornicione a dentelli reso liscio. Posizioni indicative (±0,5 m). Pluviali, insegne e condizionatori non modellati; la porta-finestra di sinistra è dietro un albero: indicativa.",
     "alto": 12.6,
