@@ -5441,6 +5441,3077 @@
       [5.3,7.75,3.15,0.75,"#d9d4c6","#4a302a",[]],
       [4.3,7.9,7.2,0.85,"#d9d4c6","#dcd9d0",[4.6,5.5,6.4,7.4]]
     ]
+  },
+  {
+    "fonte": "SV 9–24 Via Giardini, ott 2025",
+    "nota": "Via Giardini 18, lato est: palazzo monumentale bianco e pietra (sul portale la scritta «Seminario diocesano», non modellata; a nord l'ingresso dell'asilo «Il Girotondo», insegne non modellate). SV 9, 18 e 24 Via Giardini, ott 2025 (pano rmquO_20zyE5VKVWL5a4Jg 40.8204124,16.4179799; PkPK80QCcup9ZTzzwN1JGA 40.8203367,16.4179099; 8j9JwRTA4ydCllHIRSU6Bw 40.8204873,16.418051; heading 125, pitch 20 e 45). Sette campate: ali laterali bianche con zoccolo di pietra, due per parte (a nord due porte ad arco in legno, a sud due finestre con l'inferriata dentro archi ciechi), al primo piano porte-finestre con il timpano sagomato e un balconcino ciascuna; corpo centrale di bugnato con il portale ad arco in legno fra due finestre con inferriata e lunetta, lungo balcone, loggia di quattro colonne (qui lesene) e tre porte-finestre con timpano triangolare, trabeazione; cantonali bugnati. Posizioni misurate sul piano del muro, a grandi linee (±0,4 m); colonne e trabeazione sono piatte (non sporgono); non verificati i fianchi e l'attico.",
+    "a": [399.6,344],
+    "b": [379.6,315.9],
+    "alto": 14.9,
+    "muro": "#e8e4da",
+    "base": [2.3,"#cbc1ab"],
+    "cornici": [
+      [5.9,0.6,0.22,"#dbd2bf"],
+      [14.1,0.6,0.35,"#e2dac8"]
+    ],
+    "lesene": [
+      [0.45,0,14.1,0.9,"#cfc4ab"],
+      [34.05,0,14.1,0.9,"#cfc4ab"],
+      [11.3,0,5.9,1.3,"#c9bda2"],
+      [15.1,0,5.9,1.2,"#c9bda2"],
+      [19.4,0,5.9,1.2,"#c9bda2"],
+      [23.2,0,5.9,1.3,"#c9bda2"],
+      [11.5,6.6,13.6,0.6,"#d3c8ae"],
+      [15.3,6.6,13.6,0.55,"#d3c8ae"],
+      [19.2,6.6,13.6,0.55,"#d3c8ae"],
+      [23,6.6,13.6,0.6,"#d3c8ae"],
+      [17.25,13.6,15.5,12.4,"#ded6c3"]
+    ],
+    "apri": [
+      {"t":"ghiera","x":[3.45,8.85],"y":0,"w":2.6,"h":5.3,"c":"#d8ceb6"},
+      {"t":"porta","x":[3.45,8.85],"y":0,"w":2.2,"h":3.6,"p":"#9a5a32","c":"#cbc1ab","fr":0.12},
+      {"t":"ghiera","x":[25.7,31.1],"y":0,"w":2.6,"h":5.3,"c":"#d8ceb6"},
+      {"t":"f","x":[25.7,31.1],"y":2.9,"w":1.25,"h":2.3,"c":"#d3c9b2"},
+      {"t":"cieca","x":[25.7,31.1],"y":0.8,"w":1.5,"h":0.75,"c":"#cbc1ab","p":"#bfb49d"},
+      {"t":"ghiera","x":[13,21.5],"y":0,"w":2.7,"h":5.8,"c":"#e2dac6"},
+      {"t":"f","x":[13,21.5],"y":2.2,"w":1.25,"h":2.3,"c":"#d3c9b2"},
+      {"t":"arco","x":[13,21.5],"y":4.75,"w":1.2,"h":0.6,"c":"#d3c9b2","p":"#4a453c","cieca":true},
+      {"t":"cieca","x":[13,21.5],"y":0.55,"w":1.4,"h":0.8,"c":"#e2dac6","p":"#35302a"},
+      {"t":"cieca","x":[1.4],"y":0.3,"w":0.9,"h":0.6,"c":"#cbc1ab","p":"#35302a"},
+      {"t":"arco","x":[17.25],"y":0,"w":2.8,"h":5.75,"c":"#e2dac6","p":"#9a5a32"},
+      {"t":"pf","x":[3.45,8.85,25.7,31.1],"y":6.6,"w":1.25,"h":3.2,"c":"#ded6c3","tim":"cappello"},
+      {"t":"pf","x":[13.2,17.25,21.3],"y":6.6,"w":1.25,"h":3.2,"c":"#ded6c3","tim":"triangolo"}
+    ],
+    "balconi": [
+      [1.85,5.05,6.6,0.9,"#d6ccb4","#35343a",[2.3,4.6]],
+      [7.25,10.45,6.6,0.9,"#d6ccb4","#35343a",[7.7,10]],
+      [24.1,27.3,6.6,0.9,"#d6ccb4","#35343a",[24.55,26.85]],
+      [29.5,32.7,6.6,0.9,"#d6ccb4","#35343a",[29.95,32.25]],
+      [10.7,23.8,6.6,1.05,"#d6ccb4","#35343a",[13,17.25,21.5]]
+    ]
+  },
+  {
+    "fonte": "SV 10–12 Via Giardini, ott 2025 (parte bassa a nord)",
+    "nota": "Via Giardini 8–12, lato est: palazzina moderna chiara (SV 4 e 8 Via Giardini, ott 2025, pano V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739, heading 100 e 147, pitch 20–45). Tratto nord basso: una vetrina e un balcone al primo piano (insegne non modellate). Posizioni a grandi linee (±0,5 m); non verificati il retro e l'attico.",
+    "a": [377.1,313.5],
+    "b": [374.6,311.85],
+    "alto": 8.2,
+    "muro": "#dfdacd",
+    "base": [0.6,"#bdb6a6"],
+    "cornici": [[7.9,0.3,0.2,"#cfc8b8"]],
+    "apri": [
+      {"t":"vetrina","x":[1.55],"y":0,"w":2.4,"h":3.5,"c":"#bdb6a6"},
+      {"t":"pf","x":[1.5],"y":4.55,"w":1.1,"h":2.5,"c":"#d6d0c0","p":"#96653c"}
+    ],
+    "balconi": [[0.15,2.85,4.55,0.9,"#c9c2b2","#8b8680"]]
+  },
+  {
+    "fonte": "SV 4 Via Giardini, ott 2025 (palazzo 2–6, corpo crema)",
+    "nota": "Via Giardini 4, corpo centrale crema del palazzo 2–6: portone grigio ad arco con la raggiera fra due finestrelle con la grata, al primo piano tre porte-finestre con la cornice piatta dietro un lungo balcone, al secondo una porta-finestra con balconcino fra due finestre chiuse.",
+    "a": [361.49,303.19],
+    "b": [354.06,298.28],
+    "alto": 14.8,
+    "muro": "#e6d8c0",
+    "base": [1,"#c3bcae"],
+    "corpo": [8,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#ece4d2"],
+      [9.45,0.3,0.18,"#ece4d2"],
+      [14.2,0.5,0.35,"#ece4d2"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4.25],"y":0,"w":2.2,"h":4.4,"c":"#cbc8bf","p":"#a7b2b6"},
+      {"t":"cieca","x":[1.55,7.35],"y":0.45,"w":0.8,"h":0.75,"c":"#c3bcae","p":"#453c34"},
+      {"t":"pf","x":[1.8,4.6,7.3],"y":5,"w":1.15,"h":3.1,"c":"#efe8da","tim":"cappello"},
+      {"t":"f","x":[1.8,7.3],"y":10.6,"w":1.1,"h":2,"c":"#efe8da","p":"#e4ddcf"},
+      {"t":"pf","x":[4.55],"y":10.2,"w":1.15,"h":2.5,"c":"#efe8da","p":"#4d6a55"}
+    ],
+    "balconi": [
+      [0.35,8.55,5,0.85,"#e3dccd","#4a3d36",[0.7,3.2,5.9,8.2]],
+      [3.55,5.55,10.2,0.75,"#e3dccd","#4a3d36"]
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Giardini, ott 2025 (palazzo 2–6, ala rosa sud)",
+    "nota": "Via Giardini 2, ala rosa sud (angolo): portoncino ad arco con le ante di legno aperte e gradini, ovale con la cornice bianca, finestrella a filo marciapiede, porta-finestra con timpano e balcone al primo piano, porta-finestra con persiane verdi e balcone al secondo. Cantonale bianco. Il fianco sud (verso lo slargo) non è modellato.",
+    "a": [354.06,298.28],
+    "b": [348.8,294.8],
+    "alto": 14.8,
+    "muro": "#dda897",
+    "base": [1,"#c3bcae"],
+    "corpo": [8,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#e6dfd2"],
+      [14.2,0.5,0.35,"#e6dfd2"]
+    ],
+    "lesene": [
+      [0.12,1,14.2,0.14,"#8d5a4a"],
+      [5.85,0,14.2,0.8,"#e8e2d6"],
+      [1.05,0,2.9,0.55,"#a9672f"],
+      [3.05,0,2.9,0.55,"#a9672f"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.05],"y":0,"w":1.45,"h":3.3,"c":"#e4ddcf","p":"#4e2f18"},
+      {"t":"oculo","x":[3.95],"y":3.2,"w":0.85,"h":0.85,"c":"#ede8dc"},
+      {"t":"cieca","x":[4],"y":0.2,"w":0.8,"h":0.8,"c":"#c3bcae","p":"#453c34"},
+      {"t":"pf","x":[1.75],"y":5,"w":1.15,"h":3,"c":"#e9e3d6","p":"#3f6651","tim":"triangolo"},
+      {"t":"pf","x":[1.75],"y":10.2,"w":1.15,"h":2.5,"c":"#e9e3d6","p":"#3f6651"}
+    ],
+    "balconi": [
+      [0.75,2.8,5,0.7,"#e3dccd","#4a3d36"],
+      [0.75,2.8,10.2,0.6,"#e3dccd","#4a3d36"]
+    ]
+  },
+  {
+    "fonte": "SV 8 Via Giardini, ott 2025 (muro fra il 18 e l'8)",
+    "nota": "Via Giardini, lato est, fra il palazzo del civico 18 e la palazzina del civico 8: tratto di muro bianco di circa 3,5 m con un portoncino di legno (SV 8 Via Giardini, ott 2025, pano V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739, heading 100). La parte alta è vista di sbieco: altezza indicativa, nessuna apertura ai piani (non verificato).",
+    "a": [379.6,315.9],
+    "b": [377.1,313.5],
+    "alto": 8,
+    "muro": "#e8e4da",
+    "base": [0.8,"#cbc1ab"],
+    "cornici": [
+      [5.9,0.5,0.18,"#dbd2bf"],
+      [7.7,0.3,0.2,"#e2dac8"]
+    ],
+    "apri": [{"t":"porta","x":[2.2],"y":0,"w":1.15,"h":2.9,"p":"#7a4a2a","c":"#cbc1ab","fr":0.1}]
+  },
+  {
+    "fonte": "SV 25 Via Giardini, ott 2025 (casa gialla, tratto sud)",
+    "nota": "Via Giardini 23–25, lato ovest, a nord del palazzo giallo: casa bassa giallo pallido a bugne con i cantonali bianchi, il portone verde ad arco accanto a una porta scura con la grata sopra, marcapiano rosso, sopra il terrazzo con la pergola di legno (SV 25 Via Giardini, ott 2025, pano BLkTayaFuFVP-TjdsQi2nw 40.8208162,16.4182434, heading 286, pitch 15). Pergola resa con la copertura e due montanti; non modellati il muro cieco di cemento dietro, le bugne e le targhe.",
+    "a": [397.42,374.02],
+    "b": [399.82,382.38],
+    "alto": 6,
+    "muro": "#e8dcb4",
+    "base": [0.5,"#cfc6b0"],
+    "cornici": [[4.55,0.22,0.18,"#a8684e"]],
+    "lesene": [
+      [0.35,0.3,4.55,0.6,"#eeebe2"],
+      [0.35,4.75,6,0.6,"#eeebe2"],
+      [4.45,0.3,4.55,0.6,"#eeebe2"],
+      [4.45,4.75,6,0.6,"#eeebe2"],
+      [4.3,6,8.1,0.14,"#6a4a32"],
+      [6.4,6,8.1,0.14,"#6a4a32"],
+      [6,8.1,8.35,5.2,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.2],"y":0,"w":1.5,"h":2.75,"p":"#2b3437","c":"#e3ddcd","fr":0.22},
+      {"t":"f","x":[2.2],"y":2.95,"w":1.5,"h":0.75,"c":"#e3ddcd"},
+      {"t":"arco","x":[6.7],"y":0,"w":2.4,"h":4.25,"c":"#e8e2d2","p":"#2b4447"},
+      {"t":"cieca","x":[0.75,4],"y":0.15,"w":0.75,"h":0.4,"c":"#cfc6b0","p":"#3a3128"}
+    ]
+  },
+  {
+    "fonte": "SV 25 Via Giardini, ott 2025 (casa gialla, tratto nord)",
+    "nota": "Via Giardini 27, stessa casa, tratto nord più alto: porta scura con la grata, finestrella con persiana verde sotto una tettoia di coppi verdi, cantonali bianchi e marcapiano rosso.",
+    "a": [399.82,382.38],
+    "b": [401.4,387.9],
+    "alto": 8.3,
+    "muro": "#e8dcb4",
+    "base": [0.5,"#cfc6b0"],
+    "corpo": [4,"#a8684e"],
+    "cornici": [
+      [4.55,0.22,0.18,"#a8684e"],
+      [8.1,0.2,0.2,"#a8684e"]
+    ],
+    "lesene": [
+      [0.35,4.75,8.1,0.6,"#eeebe2"],
+      [5.4,0.3,4.55,0.6,"#eeebe2"],
+      [5.4,4.75,8.1,0.6,"#eeebe2"],
+      [2.9,7.6,7.82,2.3,"#3f6b52"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.75],"y":0,"w":1.5,"h":2.75,"p":"#2b3437","c":"#e3ddcd","fr":0.22},
+      {"t":"f","x":[2.75],"y":2.95,"w":1.5,"h":0.75,"c":"#e3ddcd"},
+      {"t":"cieca","x":[1,4.3],"y":0.15,"w":0.75,"h":0.4,"c":"#cfc6b0","p":"#3a3128"},
+      {"t":"f","x":[2.85],"y":5.8,"w":1.15,"h":1.6,"c":"#e3ddcd","p":"#3f6b52"}
+    ]
+  },
+  {
+    "fonte": "SV 9–24 Via Giardini, ott 2025 (lato ovest)",
+    "nota": "Via Giardini, lato ovest, di fronte al civico 18: grande palazzo giallo ocra a due piani, simmetrico su sette assi (SV 9, 18 e 24 Via Giardini, ott 2025, pano PkPK80QCcup9ZTzzwN1JGA 40.8203367,16.4179099; rmquO_20zyE5VKVWL5a4Jg 40.8204124,16.4179799; 8j9JwRTA4ydCllHIRSU6Bw 40.8204873,16.418051; heading 305, pitch 20 e 45). Al centro il portone ad arco con l'inferriata (targa, non modellata), a sud la porta ad arco con la serranda e la tenda scura, a nord il portone ad arco di tavole; finestre con grata e finestrelle a filo marciapiede; al primo piano porte-finestre con persiane grigio-viola e cornici (timpano triangolare al centro e alle estremità), cinque balconi in ferro e due finestre senza; marcapiano, cornicione e pluviali. Alberi e auto coprono parte del piano terra: le aperture dietro sono dedotte dalla simmetria; le scanalature del bugnato non sono modellate.",
+    "a": [369.7,321.8],
+    "b": [392.4,354],
+    "alto": 12.3,
+    "muro": "#e9ce9c",
+    "base": [1.2,"#d6c8ab"],
+    "corpo": [8,"#a9774f"],
+    "cornici": [
+      [5.2,0.35,0.22,"#f0e4c8"],
+      [11.6,0.6,0.45,"#f0e4c8"]
+    ],
+    "lesene": [
+      [0.5,0,11.6,0.14,"#8a5a44"],
+      [13.4,0,11.6,0.12,"#8a5a44"],
+      [24.9,0,11.6,0.12,"#8a5a44"],
+      [38.6,0,11.6,0.14,"#8a5a44"],
+      [5.3,2.95,3.6,3,"#2f3b36"]
+    ],
+    "apri": [
+      {"t":"ghiera","x":[5.3],"y":0,"w":2.4,"h":4.5,"c":"#efe3c6"},
+      {"t":"garage","x":[5.3],"y":0,"w":2.2,"h":2.9,"p":"#8f8a80","c":"#d6c8ab","fr":0.1},
+      {"t":"arco","x":[19.1],"y":0,"w":2.2,"h":4.4,"c":"#f2ead6","p":"#6f5a50"},
+      {"t":"arco","x":[33.6],"y":0,"w":2.6,"h":4.7,"c":"#f2ead6","p":"#a46e4a"},
+      {"t":"f","x":[10.8,15.6,22.5,27.7],"y":2.1,"w":1.1,"h":2.2,"c":"#efe3c6"},
+      {"t":"cieca","x":[10.8,15.6,22.5,27.7],"y":0.15,"w":1.1,"h":0.55,"c":"#d6c8ab","p":"#3b332b"},
+      {"t":"pf","x":[5.3,19.1,33.2],"y":5.7,"w":1.25,"h":2.65,"c":"#f0e4c8","p":"#6d5e68","tim":"triangolo"},
+      {"t":"pf","x":[10.8,27.7],"y":5.7,"w":1.25,"h":2.65,"c":"#f0e4c8","p":"#6d5e68","tim":"cappello"},
+      {"t":"f","x":[15.6,22.5],"y":6.3,"w":1.2,"h":2,"c":"#f0e4c8","p":"#6d5e68","tim":"cappello"}
+    ],
+    "balconi": [
+      [3.7,6.9,5.7,0.75,"#e8d9ba","#2f2a26",[4.2,6.4]],
+      [9.3,12.4,5.7,0.75,"#e8d9ba","#2f2a26",[9.7,11.9]],
+      [17.55,20.65,5.7,0.75,"#e8d9ba","#2f2a26",[18,20.2]],
+      [26.2,29.2,5.7,0.75,"#e8d9ba","#2f2a26",[26.6,28.8]],
+      [31.6,34.8,5.7,0.75,"#e8d9ba","#2f2a26",[32.1,34.3]]
+    ]
+  },
+  {
+    "fonte": "SV 8–10 Via Giardini, ott 2025",
+    "nota": "Via Giardini 8–10, lato est: palazzina moderna di quattro livelli più terrazza; a terra la seconda vetrina e il portone di legno con il sopraluce al civico 8, ai piani due colonne di balconi (tre per colonna) con persiane di legno, in cima il terrazzo con la ringhiera. Non modellati insegne, telo verde e bandiera.",
+    "a": [374.6,311.85],
+    "b": [366.24,306.34],
+    "alto": 14.3,
+    "muro": "#dfdacd",
+    "base": [0.6,"#bdb6a6"],
+    "corpo": [8,"#b9b0a0"],
+    "cornici": [[14,0.3,0.35,"#d0c9b9"]],
+    "apri": [
+      {"t":"vetrina","x":[3.05],"y":0,"w":3.3,"h":3.55,"c":"#bdb6a6"},
+      {"t":"porta","x":[7.7],"y":0,"w":2.2,"h":2.95,"p":"#b47f3f","c":"#c7c0b0","fr":0.25},
+      {"t":"f","x":[7.7],"y":3.05,"w":2.2,"h":0.95,"c":"#c7c0b0"},
+      {"t":"pf","x":[3.25,7.7],"y":4.55,"w":1.2,"h":2.5,"c":"#d6d0c0","p":"#96653c"},
+      {"t":"pf","x":[3.25,7.7],"y":7.75,"w":1.2,"h":2.5,"c":"#d6d0c0","p":"#96653c"},
+      {"t":"pf","x":[3.25,7.7],"y":10.95,"w":1.2,"h":2.45,"c":"#d6d0c0","p":"#96653c"}
+    ],
+    "balconi": [
+      [1,5.4,4.55,1,"#bbb5a8","#8b8680"],
+      [6,9.7,4.55,1,"#bbb5a8","#8b8680"],
+      [1.2,5.4,7.75,1,"#bbb5a8","#8b8680"],
+      [6,9.7,7.75,1,"#bbb5a8","#8b8680"],
+      [1.2,5.2,10.95,0.9,"#bbb5a8","#8b8680"],
+      [6,9.7,10.95,0.9,"#bbb5a8","#8b8680"],
+      [0.2,9.8,14.35,0.1,"#bbb5a8","#8b8680"]
+    ]
+  },
+  {
+    "fonte": "SV 6 Via Giardini, ott 2025 (palazzo 2–6, ala rosa nord)",
+    "nota": "Via Giardini 2–6, lato est: un solo palazzo simmetrico (corpo crema fra due ali rosa, cantonali bianchi): questa riga è l'ala rosa nord (bottega del barbiere con la serranda, insegna non modellata). SV 2, 4 e 8 Via Giardini, ott 2025 (pano IX0HJbCdzjcB8PAMAAdxDQ 40.8201582,16.4176366; V7mrkk34uSJQForK-Z7EbQ 40.8202085,16.417739; HlwSz9NC0_9o6ZU8lyEZAg 40.820111,16.4175357). Gli alberi coprono parte del piano terra e del primo piano: il balcone del primo piano di quest'ala è dedotto per simmetria con l'ala sud; misure a grandi linee (±0,5 m); non verificati i pluviali oltre i due visti.",
+    "a": [366.24,306.34],
+    "b": [361.49,303.19],
+    "alto": 14.8,
+    "muro": "#dda897",
+    "base": [1,"#c3bcae"],
+    "corpo": [8,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#e6dfd2"],
+      [14.2,0.5,0.35,"#e6dfd2"]
+    ],
+    "lesene": [
+      [0.4,0,14.2,0.7,"#e8e2d6"],
+      [5.6,1,14.2,0.14,"#8d5a4a"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.6],"y":0,"w":1.3,"h":2.7,"c":"#dcd5c6","p":"#cfccc4","fr":0.25},
+      {"t":"pf","x":[3.95],"y":5,"w":1.15,"h":3,"c":"#e9e3d6","p":"#4d6a55","tim":"triangolo"},
+      {"t":"pf","x":[3.95],"y":10.2,"w":1.15,"h":2.5,"c":"#e9e3d6","p":"#4d6a55"}
+    ],
+    "balconi": [
+      [2.9,5,5,0.7,"#e3dccd","#4a3d36"],
+      [2.9,5,10.2,0.7,"#e3dccd","#4a3d36"]
+    ]
+  },
+  {
+    "fonte": "SV 46 Via Giardini, ott 2025",
+    "nota": "Via Giardini 46, lato est, angolo con Via Federico Menna: casa stretta rosa pallido a due piani con la porta di garage color ocra, una finestra con le persiane verdi al primo piano, sopra una porta-finestra verde col balcone in ferro e una finestrella (SV 46 Via Giardini, ott 2025, pano NZDbA9twt_9uiqEWH8CZdg 40.8211097,16.4183635, heading 111, pitch 20 e 45). Il fianco su Via Menna non è modellato.",
+    "a": [426.6,413.7],
+    "b": [424.26,407.75],
+    "alto": 11.7,
+    "muro": "#e6cab4",
+    "base": [0.3,"#cfc2b0"],
+    "corpo": [6,"#b38466"],
+    "cornici": [
+      [5.55,0.25,0.2,"#e9d8c8"],
+      [11.3,0.35,0.3,"#e9d8c8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.15],"y":0,"w":2.3,"h":2.2,"p":"#b59437","c":"#e9d8c8","fr":0.14},
+      {"t":"cieca","x":[0.9,5.35],"y":0.35,"w":0.35,"h":0.35,"c":"#cfc2b0","p":"#55504a"},
+      {"t":"f","x":[3],"y":3,"w":1.25,"h":2,"c":"#e9d8c8","p":"#3a6352"},
+      {"t":"pf","x":[3.1],"y":6.8,"w":1.2,"h":2.2,"c":"#e9d8c8","p":"#3a6352","tim":"cappello"},
+      {"t":"f","x":[5.15],"y":7.6,"w":0.7,"h":0.55,"c":"#e9d8c8","p":"#3a6352"}
+    ],
+    "balconi": [[1.55,4.55,6.8,0.65,"#d9cbb9","#5a4d42",[1.9,4.2]]]
+  },
+  {
+    "fonte": "SV 37 Via Giardini, ott 2025 (palazzina di mattoni)",
+    "nota": "Via Giardini 37–44, lato est: palazzina in mattoni chiari con tre lunghi balconi a parapetto pieno color sabbia; a terra il portone di legno e due botteghe con le vetrine (insegne non modellate). SV 37 e 46 Via Giardini, ott 2025 (pano M_vrmfFPMMhSaNoitBWxRA 40.8210033,16.4183367; NZDbA9twt_9uiqEWH8CZdg). Posizioni delle porte-finestre dietro i balconi indicative.",
+    "a": [424.26,407.75],
+    "b": [420.78,398.91],
+    "alto": 12.6,
+    "muro": "#d8c59a",
+    "base": [3.2,"#d6cdbb"],
+    "corpo": [8,"#b0a48e"],
+    "apri": [
+      {"t":"porta","x":[1.35],"y":0,"w":1.2,"h":2.9,"p":"#8a5a36","c":"#d6cdbb","fr":0.15},
+      {"t":"vetrina","x":[4.3,7.3],"y":0,"w":2.5,"h":3,"c":"#bdb6a6"},
+      {"t":"pf","x":[1.9,5.2],"y":3.4,"w":1.1,"h":2.3,"c":"#d6cdbb","p":"#6d5744"},
+      {"t":"pf","x":[2.6,6.4],"y":6.55,"w":1.1,"h":2.3,"c":"#d6cdbb","p":"#6d5744"},
+      {"t":"pf","x":[2.6,6.4],"y":9.75,"w":1.1,"h":2.1,"c":"#d6cdbb","p":"#6d5744"}
+    ],
+    "balconi": [
+      [0.3,9.3,3.4,1.1,"#bcb3a0","=#bcb3a0"],
+      [0.4,8.8,6.55,1.1,"#bcb3a0","=#bcb3a0"],
+      [0.2,9,9.75,1,"#bcb3a0","=#bcb3a0"]
+    ]
+  },
+  {
+    "fonte": "SV 29 Via Giardini, ott 2025 (palazzo di marmo)",
+    "nota": "Via Giardini 29–37, lato est: palazzo nuovo rivestito di marmo chiaro, quattro piani di balconi con i parapetti di vetro in due colonne, due fasce di lamelle verticali chiare, al piano terra pilastri di marmo e vetrine (SV 29 e 37 Via Giardini, ott 2025, pano N-kewcwJ_yRbXGmOt5u0zg 40.8209007,16.4182843; M_vrmfFPMMhSaNoitBWxRA). Le lamelle sono piatte sul muro (quelle vere passano davanti ai balconi); altezze dei piani indicative (visti dal basso); attico non verificato.",
+    "a": [420.78,398.91],
+    "b": [415.5,385.5],
+    "alto": 17.8,
+    "muro": "#d9d6cf",
+    "base": [0.3,"#b8b4aa"],
+    "corpo": [9,"#a5a29b"],
+    "cornici": [
+      [4.15,0.45,0.3,"#bcbab3"],
+      [17.4,0.4,0.3,"#c9c7c0"]
+    ],
+    "lesene": [
+      [0.45,0,4.15,0.9,"#a29a90"],
+      [3.4,0,4.15,1.2,"#a29a90"],
+      [6.3,0,4.15,1.3,"#a29a90"],
+      [10.6,0,4.15,2.2,"#a29a90"],
+      [14,0,4.15,1,"#a29a90"],
+      [3.1,4.4,17.4,0.12,"#bfbdb4"],
+      [3.4,4.4,17.4,0.12,"#bfbdb4"],
+      [3.7,4.4,17.4,0.12,"#bfbdb4"],
+      [4,4.4,17.4,0.12,"#bfbdb4"],
+      [11.4,4.4,17.4,0.12,"#bfbdb4"],
+      [11.7,4.4,17.4,0.12,"#bfbdb4"],
+      [12,4.4,17.4,0.12,"#bfbdb4"],
+      [12.3,4.4,17.4,0.12,"#bfbdb4"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[1.9],"y":0,"w":1.9,"h":3.9,"c":"#cfc6a8"},
+      {"t":"vetrina","x":[4.85],"y":0,"w":1.6,"h":3.9,"c":"#cfc6a8"},
+      {"t":"vetrina","x":[8.3],"y":0,"w":2.4,"h":3.9,"c":"#cfc6a8"},
+      {"t":"vetrina","x":[12.6],"y":0,"w":1.7,"h":3.9,"c":"#cfc6a8"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":4.75,"w":1.3,"h":2.4,"c":"#bcbab3"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":7.9,"w":1.3,"h":2.4,"c":"#bcbab3"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":11.05,"w":1.3,"h":2.4,"c":"#bcbab3"},
+      {"t":"pf","x":[2.2,5,9.6,12.8],"y":14.2,"w":1.3,"h":2.4,"c":"#bcbab3"}
+    ],
+    "balconi": [
+      [0.3,6.7,4.75,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,4.75,1.2,"#cfccc4","=#a9bdc4"],
+      [0.3,6.7,7.9,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,7.9,1.2,"#cfccc4","=#a9bdc4"],
+      [0.3,6.7,11.05,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,11.05,1.2,"#cfccc4","=#a9bdc4"],
+      [0.3,6.7,14.2,1.2,"#cfccc4","=#a9bdc4"],
+      [8,14.4,14.2,1.2,"#cfccc4","=#a9bdc4"]
+    ]
+  },
+  {
+    "fonte": "SV 32 Via Giardini, ott 2025",
+    "nota": "Via Giardini 30–34, lato est, angolo con Via Silvestri: palazzina con il piano terra di travertino (serranda, grande portone grigio ad arco con la raggiera, porta grigia con il sopraluce a grata) e due piani intonacati di bianco con i balconi in ferro (quello sopra il portone bombato), in cima il terrazzo (SV 25 e 32 Via Giardini, ott 2025, pano tGT2nYnfW1giD5y27QKP9Q 40.8207315,16.4182005 e BLkTayaFuFVP-TjdsQi2nw). La bombatura del balcone è resa con un secondo aggetto; l'attico arretrato non è modellato.",
+    "a": [412.8,378.4],
+    "b": [407.5,364.7],
+    "alto": 11.2,
+    "muro": "#e8e6df",
+    "base": [4.35,"#d9d2c2"],
+    "corpo": [6,"#b0a898"],
+    "cornici": [
+      [4.3,0.25,0.2,"#d5cebf"],
+      [10.95,0.3,0.25,"#d5cebf"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.4],"y":0,"w":1.5,"h":2.75,"p":"#a9aeb2","c":"#e4dfd2","fr":0.2},
+      {"t":"arco","x":[7.3],"y":0,"w":2.85,"h":4.1,"c":"#e8e3d8","p":"#b7bdc2"},
+      {"t":"porta","x":[12.3],"y":0,"w":1.3,"h":2.6,"p":"#c3c8cc","c":"#e8e3d8","fr":0.15},
+      {"t":"f","x":[12.3],"y":2.75,"w":1.2,"h":0.65,"c":"#e8e3d8"},
+      {"t":"pf","x":[4.6],"y":4.65,"w":1.1,"h":2.3,"c":"#d5cebf"},
+      {"t":"pf","x":[8.1,12.1],"y":4.65,"w":1.2,"h":2.3,"c":"#d5cebf","p":"#8d6448"},
+      {"t":"pf","x":[4.6,8.4,12.1],"y":7.8,"w":1.2,"h":2.3,"c":"#d5cebf","p":"#8d6448"}
+    ],
+    "balconi": [
+      [1.3,10.1,4.65,0.95,"#c9c6bd","#9aa0a4"],
+      [5.9,8.6,4.66,1.3,"#c9c6bd","#9aa0a4"],
+      [10.6,14.6,4.65,1,"#c9c6bd","#33363a"],
+      [0.2,10.1,7.8,0.95,"#c9c6bd","#6f7377"],
+      [10.6,14.6,7.8,1,"#c9c6bd","#33363a"]
+    ]
+  },
+  {
+    "fonte": "SV 48 Via Giardini, ott 2025 (casa di tufo)",
+    "nota": "Via Giardini 41–45, lato ovest, angolo con la traversa: casa di tufo a due piani con quattro finestre dagli scuri arancio al primo piano, a terra la finestra con la serranda, il portone di legno e la serranda a destra (SV 47 e 48 Via Giardini, ott 2025, pano TT3XM1lvdPzFcgJZbyxguQ 40.8212109,16.4184528, heading 293, pitch 20). Gli alberi coprono in parte le finestre: posizioni a grandi linee. Il fianco non è modellato.",
+    "a": [418.6,426.9],
+    "b": [424.39,440.73],
+    "alto": 9.2,
+    "muro": "#cbb691",
+    "base": [1,"#b9a582"],
+    "corpo": [6,"#9a8566"],
+    "cornici": [
+      [4,0.2,0.15,"#d8c7a5"],
+      [8.6,0.35,0.3,"#d8c7a5"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.2],"y":1,"w":2,"h":1.65,"c":"#d8c7a5","p":"#6f716d"},
+      {"t":"porta","x":[9.4],"y":0,"w":1.4,"h":2.8,"p":"#8a5030","c":"#d8c7a5","fr":0.2},
+      {"t":"garage","x":[12.8],"y":0,"w":1.9,"h":2.8,"p":"#4f524e","c":"#d8c7a5"},
+      {"t":"f","x":[2.1,5.6,9,12.5],"y":4.9,"w":1.15,"h":1.8,"c":"#d8c7a5","p":"#b56a3c"}
+    ]
+  },
+  {
+    "fonte": "SV 47 Via Giardini, ott 2025",
+    "nota": "Via Giardini 47, lato ovest: palazzina moderna bianca di cinque piani con i balconi dalle ringhiere rosse in tre colonne, finestrelle al centro, la serranda del garage a sinistra, finestre al piano rialzato su uno zoccolo di pietra chiara (SV 47 Via Giardini, ott 2025, pano GXmX5coxX1DgTXgb6Xbbrw 40.8213823,16.4185352, heading 293, pitch 25). Il piano dell'attico è indicativo.",
+    "a": [424.39,440.73],
+    "b": [430.7,455.8],
+    "alto": 15.4,
+    "muro": "#e9e6dc",
+    "base": [1.6,"#d3c6ab"],
+    "corpo": [8,"#b0a898"],
+    "cornici": [
+      [4.05,0.2,0.2,"#d8d2c2"],
+      [15.1,0.3,0.25,"#d8d2c2"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.25],"y":0,"w":2.9,"h":3.2,"p":"#b9b6ab","c":"#d8d2c2"},
+      {"t":"f","x":[5.7,8.7],"y":1.35,"w":1.15,"h":1.6,"c":"#c9c2b0"},
+      {"t":"porta","x":[14],"y":0,"w":1.1,"h":2.9,"p":"#8d8a80","c":"#c9c2b0"},
+      {"t":"f","x":[5.5],"y":5,"w":1.15,"h":1.5,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"f","x":[5.5],"y":7.9,"w":1.15,"h":1.5,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"f","x":[5.5],"y":10.8,"w":1.15,"h":1.3,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":4.25,"w":1.2,"h":2.4,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":7.15,"w":1.2,"h":2.4,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":10.05,"w":1.2,"h":2.3,"c":"#d8d2c2","p":"#b86a3e"},
+      {"t":"pf","x":[1.9,9.6,14.2],"y":12.85,"w":1.2,"h":2,"c":"#d8d2c2","p":"#b86a3e"}
+    ],
+    "balconi": [
+      [0.2,3.7,4.25,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,4.25,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,4.25,1,"#d4ccbc","#c4363a"],
+      [0.2,3.7,7.15,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,7.15,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,7.15,1,"#d4ccbc","#c4363a"],
+      [0.2,3.7,10.05,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,10.05,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,10.05,1,"#d4ccbc","#c4363a"],
+      [0.2,3.7,12.85,1,"#d4ccbc","#c4363a"],
+      [7.8,11.4,12.85,1,"#d4ccbc","#c4363a"],
+      [12.5,16.1,12.85,1,"#d4ccbc","#c4363a"]
+    ]
+  },
+  {
+    "fonte": "SV 53 Via Giardini, ott 2025",
+    "nota": "Via Giardini 53, lato ovest: palazzina chiara di cinque piani con due grandi serrande ai lati, al centro la serranda piccola e la porta di ferro; ai piani finestre con la serranda salmone ai lati e una colonna di balconi con le tende a righe (SV 53 Via Giardini, ott 2025, pano FDOJSZYBLe2lSih7GRLeuw 40.8216545,16.4186007, heading 272, pitch 22). La sagoma OSM è a dente di sega: la riga sta sul filo del punto più sporgente. Piani alti visti dal basso: altezza indicativa; vasi e tende piatti.",
+    "a": [433.4,465.9],
+    "b": [433.4,482.6],
+    "alto": 15.8,
+    "muro": "#e8e2d4",
+    "base": [1,"#d9d0bf"],
+    "corpo": [2.5,"#b0a898"],
+    "cornici": [[15.4,0.35,0.25,"#d7d0bf"]],
+    "lesene": [
+      [7.9,5.25,5.75,4.5,"#c98a85"],
+      [7.9,8.35,8.85,4.5,"#c98a85"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.3],"y":0,"w":2.7,"h":2.75,"p":"#7d4f45","c":"#e0d9c9"},
+      {"t":"garage","x":[6.9],"y":0,"w":1.4,"h":2.2,"p":"#7d4f45","c":"#e0d9c9"},
+      {"t":"porta","x":[8.8],"y":0,"w":1.35,"h":2.75,"p":"#4f4a40","c":"#e0d9c9","fr":0.1},
+      {"t":"garage","x":[12.1],"y":0,"w":2.9,"h":2.75,"p":"#7d4f45","c":"#e0d9c9"},
+      {"t":"f","x":[3.4,12],"y":3.75,"w":1.7,"h":1.8,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"f","x":[3.4,12],"y":6.85,"w":1.7,"h":1.8,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"f","x":[3.4,12],"y":9.95,"w":1.7,"h":1.8,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"f","x":[3.4,12],"y":13.05,"w":1.7,"h":1.6,"c":"#e6e0d0","p":"#c28672"},
+      {"t":"pf","x":[7.9],"y":3.25,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"},
+      {"t":"pf","x":[7.9],"y":6.35,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"},
+      {"t":"pf","x":[7.9],"y":9.45,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"},
+      {"t":"pf","x":[7.9],"y":12.55,"w":1.6,"h":2.3,"c":"#e6e0d0","p":"#b06a5a"}
+    ],
+    "balconi": [
+      [5.6,10.3,3.25,1,"#dad3c3","#4a3528"],
+      [5.6,10.3,6.35,1,"#dad3c3","#4a3528"],
+      [5.6,10.3,9.45,1,"#dad3c3","#4a3528"],
+      [5.6,10.3,12.55,1,"#dad3c3","#4a3528"]
+    ]
+  },
+  {
+    "fonte": "SV 57 Via Giardini, ott 2025 (porta arancio)",
+    "nota": "Via Giardini 57, lato ovest: palazzina moderna con la porta arancio, la serranda grigia a destra e quattro piani di balconi a parapetto chiaro con le tende a righe (SV 57 e 68 Via Giardini, ott 2025, pano BZnJToiygaD7IpRbbYVSLQ 40.8217465,16.4186088, heading 272, pitch 22). Piani alti visti dal basso: altezza indicativa; tende, vasi e panni non modellati. La facciata vera sta circa 1,5 m dietro la sagoma OSM.",
+    "a": [433.4,482.6],
+    "b": [433.63,490.6],
+    "alto": 16.8,
+    "muro": "#e8e1d2",
+    "base": [4,"#d3c7b2"],
+    "corpo": [6,"#b0a898"],
+    "cornici": [[16.45,0.35,0.3,"#d8d0bd"]],
+    "apri": [
+      {"t":"porta","x":[1],"y":0,"w":1.45,"h":2.9,"p":"#c4622c","c":"#e0d6c2","fr":0.18},
+      {"t":"f","x":[1],"y":3,"w":1.45,"h":0.6,"c":"#e0d6c2"},
+      {"t":"garage","x":[5.55],"y":0,"w":2.7,"h":3.2,"p":"#8e8b84","c":"#d8cdb8"},
+      {"t":"pf","x":[2.2,5.6],"y":4.3,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c6a4c"},
+      {"t":"pf","x":[2.2,5.6],"y":7.5,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c6a4c"},
+      {"t":"pf","x":[2.2,5.6],"y":10.7,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c6a4c"},
+      {"t":"pf","x":[2.2,5.6],"y":13.9,"w":1.3,"h":2.2,"c":"#d8d0bd","p":"#9c6a4c"}
+    ],
+    "balconi": [
+      [0.4,7.7,4.3,1.1,"#cdc5b2","=#d9d4c6"],
+      [0.4,7.7,7.5,1.1,"#cdc5b2"],
+      [0.4,7.7,10.7,1.1,"#cdc5b2"],
+      [0.4,7.7,13.9,1,"#cdc5b2"]
+    ]
+  },
+  {
+    "fonte": "SV 57 Via Giardini, ott 2025 (balconi pesca, civico 59)",
+    "nota": "Via Giardini 59, lato ovest: palazzina con il portone di ferro, la serranda marrone a destra e quattro piani di balconi grigi con la bombatura color pesca al centro (SV 57 Via Giardini, ott 2025, pano Y-WJfxoJronK80TQ6S-nsA 40.8218427,16.4186149). La bombatura è un secondo aggetto a parapetto pieno; altezza indicativa.",
+    "a": [433.63,490.6],
+    "b": [433.92,500.79],
+    "alto": 16.8,
+    "muro": "#e8ddc4",
+    "base": [4,"#d3c3a8"],
+    "corpo": [6,"#b0a898"],
+    "cornici": [[16.45,0.35,0.3,"#d8d0bd"]],
+    "apri": [
+      {"t":"porta","x":[2.5],"y":0,"w":1.75,"h":3,"p":"#7c3a2a","c":"#d8cdb8","fr":0.12},
+      {"t":"f","x":[2.5],"y":3.1,"w":1.75,"h":0.55,"c":"#d8cdb8"},
+      {"t":"garage","x":[7.9],"y":0,"w":3.1,"h":3.3,"p":"#84564a","c":"#d8cdb8"},
+      {"t":"pf","x":[2.2,8],"y":4.3,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c5a3c"},
+      {"t":"pf","x":[2.2,8],"y":7.5,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c5a3c"},
+      {"t":"pf","x":[2.2,8],"y":10.7,"w":1.3,"h":2.4,"c":"#d8d0bd","p":"#9c5a3c"},
+      {"t":"pf","x":[2.2,8],"y":13.9,"w":1.3,"h":2.2,"c":"#d8d0bd","p":"#9c5a3c"}
+    ],
+    "balconi": [
+      [0.5,9.8,4.3,0.95,"#c6c1b6"],
+      [3.5,6.5,4.31,1.35,"#c6c1b6","=#dda67e"],
+      [0.5,9.8,7.5,0.95,"#c6c1b6"],
+      [3.5,6.5,7.51,1.35,"#c6c1b6","=#dda67e"],
+      [0.5,9.8,10.7,0.95,"#c6c1b6"],
+      [3.5,6.5,10.71,1.35,"#c6c1b6","=#dda67e"],
+      [0.5,9.8,13.9,0.95,"#c6c1b6"],
+      [3.5,6.5,13.91,1.35,"#c6c1b6","=#dda67e"]
+    ]
+  },
+  {
+    "fonte": "SV 59–61 Via Giardini, ott 2025 (palazzo delle logge)",
+    "nota": "Via Giardini 61, lato ovest: palazzo moderno in intonaco chiaro a tre piani con tre corpi di logge a due campate (ringhiere in ferro, tende chiare nel corpo centrale); a terra le due serrande a sinistra, il passo carraio al centro e gli ingressi colorati a destra (scritte non modellate). SV 59 e 61 Via Giardini, ott 2025, pano hOAZpKplRE88DFUIRICOtA, EFVR8V6ZsY53XE4ERS1zYw 40.8220417,16.4186281, 4PXoo_nUCpXukoEAbm0r5g. Le logge sono resi come vani scuri (non incassati); posizioni lungo il muro indicative (±1 m); la facciata vera sta circa 1,5 m dietro la sagoma OSM; il pergolato sul tetto non è modellato.",
+    "a": [433.92,500.79],
+    "b": [434.62,525.58],
+    "alto": 12.6,
+    "muro": "#e4ded0",
+    "base": [2,"#d5cfc0"],
+    "corpo": [8,"#b0a898"],
+    "cornici": [[12.3,0.3,0.2,"#d8d2c2"]],
+    "apri": [
+      {"t":"garage","x":[3.9,6.1],"y":0,"w":1.6,"h":3.4,"p":"#cfcabb","c":"#d8d2c2"},
+      {"t":"cieca","x":[13.2],"y":0,"w":3.6,"h":4,"c":"#d8d2c2","p":"#3f3a31"},
+      {"t":"porta","x":[20.5,22.5],"y":0,"w":1.6,"h":3.3,"p":"#3a2f36","c":"#d8d2c2","fr":0.12},
+      {"t":"cieca","x":[3.85,6.15,12.05,14.35,20.35,22.65],"y":4.7,"w":2.05,"h":2.65,"c":"#d8d2c2","p":"#8f8774"},
+      {"t":"cieca","x":[3.85,6.15,12.05,14.35,20.35,22.65],"y":8,"w":2.05,"h":2.8,"c":"#d8d2c2","p":"#8f8774"}
+    ],
+    "lesene": [
+      [12.05,6,7.3,1.9,"#c9d3c4"],
+      [14.35,6,7.3,1.9,"#c9d3c4"]
+    ],
+    "balconi": [
+      [2.7,7.3,4.65,0.3,"#d8d2c2"],
+      [10.9,15.5,4.65,0.3,"#d8d2c2"],
+      [19.2,23.8,4.65,0.3,"#d8d2c2"],
+      [2.7,7.3,7.95,0.3,"#d8d2c2"],
+      [10.9,15.5,7.95,0.3,"#d8d2c2"],
+      [19.2,23.8,7.95,0.3,"#d8d2c2"]
+    ]
+  },
+  {
+    "fonte": "SV 61 Via Giardini, ott 2025 (palazzo bianco)",
+    "nota": "Via Giardini 63–65, lato ovest: palazzo antico intonacato di bianco a un piano alto, con quattro finestre alte dal balconcino in ferro e la cimasa, due pluviali, la porta di un negozio (insegna non modellata) e il cornicione (SV 61 Via Giardini, ott 2025, pano NvIyBkLVeG5hN7dF8HW6EA 40.8222224,16.418641, heading 272, pitch 18). Gli alberi coprono in parte il piano terra: non verificate altre aperture; posizioni indicative.",
+    "a": [434.62,525.58],
+    "b": [435.4,553],
+    "alto": 12.4,
+    "muro": "#ebe7da",
+    "base": [3.1,"#ddd8ca"],
+    "corpo": [8,"#b0a898"],
+    "cornici": [[12.05,0.35,0.3,"#ded9c9"]],
+    "lesene": [
+      [7.6,0,11.6,0.16,"#6b625a"],
+      [22,0,11.6,0.16,"#6b625a"]
+    ],
+    "apri": [
+      {"t":"porta","x":[9.5],"y":0,"w":2.4,"h":3,"p":"#2e3836","c":"#ddd8ca"},
+      {"t":"f","x":[16.5],"y":4,"w":0.8,"h":0.6,"c":"#ddd8ca"},
+      {"t":"pf","x":[4.3,10.9,17.7,24.4],"y":6.05,"w":1.35,"h":2.7,"c":"#e2ddcd","tim":"cappello"}
+    ],
+    "balconi": [
+      [3.3,5.3,6.05,0.3,"#ddd8ca"],
+      [9.9,11.9,6.05,0.3,"#ddd8ca"],
+      [16.7,18.7,6.05,0.3,"#ddd8ca"],
+      [23.4,25.4,6.05,0.3,"#ddd8ca"]
+    ]
+  },
+  {
+    "fonte": "SV Via San Matteo / V. Vittorio Veneto, ott 2025 (civico 10)",
+    "nota": "In testa a Via San Matteo (slargo con Via Vittorio Veneto), lato ovest, civico 10: casa bianca a un piano con il piano terra crema: porta ad arco di un ufficio (insegna non modellata), portone di legno ad arco, finestrella ad arco con la grata, due porte ad arco scure; al primo piano cinque aperture con le persiane verdi (due porte-finestre aperte con la ringhiera) e le cimase; sopra il terrazzo con la ringhiera e le piante (SV 33 Via Vittorio Veneto, ott 2025, pano sX0UP9LxsEB7Cr9voOjLPA 40.819713,16.4169022, heading 296, pitch 20). Vasi, lampioni e pluviale non modellati tutti.",
+    "a": [288.12,254.53],
+    "b": [294.7,268.1],
+    "alto": 6.6,
+    "muro": "#efebe0",
+    "base": [2.55,"#ddd3bb"],
+    "corpo": [6,"#b0764e"],
+    "cornici": [[6.35,0.25,0.2,"#e8e2d2"]],
+    "lesene": [[9.3,0.2,6.3,0.14,"#7a6a58"]],
+    "apri": [
+      {"t":"arco","x":[2.8],"y":0,"w":1.45,"h":2.35,"c":"#e6dfcb","p":"#8a4a2e"},
+      {"t":"arco","x":[4.7],"y":0,"w":1.1,"h":2.45,"c":"#e6dfcb","p":"#a86b36"},
+      {"t":"arco","x":[6.4],"y":0.4,"w":0.65,"h":1.15,"c":"#d9cfb6","p":"#35302a","cieca":true},
+      {"t":"arco","x":[10.4],"y":0,"w":1.55,"h":2.45,"c":"#e6dfcb","p":"#3b4654"},
+      {"t":"arco","x":[12],"y":0,"w":1,"h":2.2,"c":"#e6dfcb","p":"#4a4038"},
+      {"t":"pf","x":[2.95,4.65],"y":2.9,"w":1.05,"h":2.15,"c":"#e2dccb","p":"#2f7a50","tim":"cappello"},
+      {"t":"pf","x":[6.55,9.15],"y":2.9,"w":1.3,"h":2.15,"c":"#e2dccb","tim":"cappello"},
+      {"t":"pf","x":[12.85],"y":2.9,"w":1.3,"h":2.15,"c":"#e2dccb","p":"#2f7a50","tim":"cappello"}
+    ],
+    "balconi": [
+      [5.9,7.2,2.9,0],
+      [8.5,9.8,2.9,0],
+      [0.6,14.9,6.6,0]
+    ]
+  },
+  {
+    "fonte": "SV 33 Via Vittorio Veneto, ott 2025 (civico 12)",
+    "nota": "Via San Matteo / Via Vittorio Veneto, civico 12 (angolo col convento): casa bianca alta e stretta, con la porta vetrata a due luci, il balcone lungo al primo piano, poi due piani di finestrelle, marcapiano e cornicione (SV 33 Via Vittorio Veneto, ott 2025, pano 4_eTZnqs3DvaO1o2ewv9qA 40.8196292,16.4168526, heading 296, pitch 30). Cartelli e condizionatori non modellati; il fianco sull'angolo non è modellato.",
+    "a": [284.8,247.7],
+    "b": [288.12,254.53],
+    "alto": 15.3,
+    "muro": "#efeadd",
+    "base": [0.8,"#cbbfa8"],
+    "corpo": [5,"#b0764e"],
+    "cornici": [
+      [8.1,0.3,0.25,"#e8e2d2"],
+      [15,0.35,0.3,"#e8e2d2"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.75],"y":0,"w":1.5,"h":3,"c":"#d9d2c2"},
+      {"t":"f","x":[4],"y":0.95,"w":0.6,"h":2.05,"c":"#d9d2c2"},
+      {"t":"pf","x":[2.7],"y":4.15,"w":1.15,"h":2.55,"c":"#e2dccb"},
+      {"t":"f","x":[2.7,6],"y":9.4,"w":0.95,"h":1.2,"c":"#e2dccb"},
+      {"t":"f","x":[2.7,6],"y":12.5,"w":0.95,"h":1.3,"c":"#e2dccb"}
+    ],
+    "balconi": [[0.1,5.1,4.15,0.95,"#e2dccd","#2b2723"]]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (porta di legno)",
+    "nota": "Via San Matteo 23, lato ovest, tratto nel vicolo: casa bianca e intonaco rovinato, primo pezzo con la porta di legno ad arco (angolo sud), SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 215–310. Vicolo di circa 2 m: misure indicative (±0,4 m); il balcone lungo sopra ha la soletta spessa; il piano superiore arretrato è indicativo.",
+    "a": [296.2,198.8],
+    "b": [297.1,201.9],
+    "alto": 7.6,
+    "muro": "#ddd4c0",
+    "base": [0.4,"#c6baa2"],
+    "apri": [{"t":"arco","x":[2.45],"y":0,"w":1.1,"h":2.35,"c":"#cfc5b0","p":"#5c4a38"}],
+    "balconi": [[0,3.2,3.9,0.7,"#d8cfbb","#7a3f30"]]
+  },
+  {
+    "fonte": "SV 33 Via Vittorio Veneto, ott 2025 (casa sullo slargo)",
+    "nota": "Di fronte allo slargo in testa a Via San Matteo (lato Via Vittorio Veneto): casa color crema a due piani sopra uno zoccolo a corsi, con finestrelle e la porta a terra, al primo piano quattro finestre con gli scuri marroni, al secondo quattro aperture (una col balconcino e la cimasa, una col balcone piccolo), due pluviali scuri (SV 33 Via Vittorio Veneto, ott 2025, pano sX0UP9LxsEB7Cr9voOjLPA 40.819713,16.4169022, heading 111, pitch 22). Le auto coprono parte del piano terra; non modellati l'attico e i condizionatori.",
+    "a": [308.6,266.1],
+    "b": [302.7,251],
+    "alto": 9.7,
+    "muro": "#ddd6c3",
+    "base": [2.6,"#d3cab2"],
+    "corpo": [6,"#b0764e"],
+    "cornici": [
+      [5.3,0.14,0.1,"#cfc6b0"],
+      [9.45,0.25,0.15,"#5a4a40"]
+    ],
+    "lesene": [
+      [5,0,9.45,0.14,"#4e382c"],
+      [14.2,0,9.45,0.14,"#4e382c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.6],"y":0,"w":1.1,"h":2.5,"p":"#4e382c","c":"#cfc6b0"},
+      {"t":"f","x":[3.6,7.9],"y":0.8,"w":0.6,"h":0.8,"c":"#cfc6b0"},
+      {"t":"f","x":[3.3,8,15.3],"y":2.9,"w":1.2,"h":1.75,"c":"#e6e0cf","p":"#5a3d2e"},
+      {"t":"f","x":[12.3],"y":2.9,"w":1.2,"h":1.75,"c":"#e6e0cf","p":"#7a5540"},
+      {"t":"f","x":[3.2],"y":6.6,"w":1,"h":1.65,"c":"#e6e0cf"},
+      {"t":"pf","x":[7.7],"y":6.5,"w":1.15,"h":1.95,"c":"#e6e0cf","p":"#5a3d2e","tim":"lunetta"},
+      {"t":"f","x":[12.4,15.2],"y":6.6,"w":1.2,"h":1.7,"c":"#e6e0cf","p":"#5a3d2e"}
+    ],
+    "balconi": [
+      [2.6,3.9,6.55,0.2,"#d3cab2"],
+      [6.8,8.65,6.45,0.55,"#d3cab2"]
+    ]
+  },
+  {
+    "fonte": "SV 33 Via Vittorio Veneto, ott 2025 (terrazzo a destra)",
+    "nota": "Stessa casa, l'ala bassa a destra con il terrazzo e la ringhiera (SV 33 Via Vittorio Veneto, ott 2025). Nessuna apertura visibile: la finestra resta dietro l'albero in vaso (non verificato).",
+    "a": [302.7,251],
+    "b": [301.8,248.7],
+    "alto": 6.8,
+    "muro": "#ddd6c3",
+    "base": [2.6,"#d3cab2"],
+    "apri": [{"t":"f","x":[0.6],"y":2.9,"w":1,"h":1.75,"c":"#e6e0cf","p":"#5a3d2e"}],
+    "balconi": [[0.1,2.4,6.75,0]]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 23)",
+    "nota": "Via San Matteo 23, lato ovest: porta grigia ad arco sotto il rosone tondo, finestra con l'inferriata a disegno, portoncino ad arco con la cornice; sopra il lungo balcone con la ringhiera e, arretrato, il piano superiore (SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g). Cavi, contatore e scritte non modellati.",
+    "a": [297.1,201.9],
+    "b": [296.93,210.9],
+    "alto": 7.6,
+    "muro": "#e2d9c5",
+    "base": [0.4,"#c6baa2"],
+    "apri": [
+      {"t":"arco","x":[4.15],"y":0,"w":1.2,"h":2.45,"c":"#cfc5ae","p":"#767a74"},
+      {"t":"oculo","x":[4.15],"y":2.75,"w":0.45,"h":0.45,"c":"#cfc5ae"},
+      {"t":"f","x":[5.75],"y":2.25,"w":0.9,"h":1.35,"c":"#cfc5ae"},
+      {"t":"arco","x":[8.1],"y":0,"w":0.95,"h":2.4,"c":"#d6cdb8","p":"#8d9089"},
+      {"t":"pf","x":[0.5],"y":4,"w":0.9,"h":2.2,"c":"#d8cfbb"},
+      {"t":"f","x":[6.1],"y":4.7,"w":0.9,"h":1.2,"c":"#d8cfbb"}
+    ],
+    "balconi": [[0,8.8,3.9,0.7,"#d8cfbb","#7a3f30"]]
+  },
+  {
+    "fonte": "SV 29 Via S. Matteo, lug 2022",
+    "nota": "Via San Matteo 29, lato ovest: palazzo di tufo annerito con la porta verde a due battenti e la finestrella con l'inferriata a terra, sopra la marcapiano, la finestra con le persiane verdi su mensola di pietra e una seconda finestra più in alto, il pluviale rosa (SV 29 Via S. Matteo, lug 2022, pano e1t7rtu75TOaJYk4kW2VsQ 40.8193442,16.4169471, heading 215–310). La camera è a circa 1–2 m dal muro: posizioni e quote indicative (±0,8 m), numero dei piani non verificato.",
+    "a": [296.93,210.9],
+    "b": [297.3,217.2],
+    "alto": 9.2,
+    "muro": "#d6c9ad",
+    "base": [0.5,"#bfb197"],
+    "cornici": [
+      [2.55,0.18,0.12,"#bcae92"],
+      [8.9,0.3,0.25,"#cdbf9f"]
+    ],
+    "lesene": [[1.8,2.4,9,0.16,"#c9a88a"]],
+    "apri": [
+      {"t":"f","x":[3.2],"y":0.5,"w":0.8,"h":1,"c":"#c7b89b"},
+      {"t":"porta","x":[5.2],"y":0,"w":1.2,"h":1.95,"p":"#33533f","c":"#c7b89b"},
+      {"t":"f","x":[3.6],"y":3.45,"w":1,"h":1.7,"c":"#cdbf9f","p":"#1f6b50","tim":"cappello"},
+      {"t":"f","x":[5.1],"y":6.2,"w":0.9,"h":1.4,"c":"#cdbf9f","p":"#1f6b50"}
+    ]
+  },
+  {
+    "fonte": "SV 19 Via Giardini, ott 2025",
+    "nota": "Via Giardini 19–21, lato ovest: palazzo basso color crema a due piani, simmetrico, con il corpo centrale bombato e due torrette agli estremi. Al centro la grande serranda fra lesene doppie, a sinistra la porta di ferro arrugginita con l'oculo, a destra il garage grigio con il sopraluce a mezzaluna; sopra il balcone lungo tutto il fronte (più sporgente al centro) e tre grandi aperture (a sinistra un vano aperto, al centro e a destra finestroni verdi). SV 19 e 30 Via Giardini, ott 2025 (pano 454MkoVVs9wDmHrvuZMj2A 40.8206495,16.4181587, heading 284, pitch 20). Le curve del corpo centrale e le torrette sono piatte; cartelli non modellati. Misure a grandi linee (±0,5 m).",
+    "a": [393.03,353.84],
+    "b": [398.05,373.86],
+    "alto": 9.9,
+    "muro": "#e8d4aa",
+    "base": [0.7,"#d6cbb2"],
+    "corpo": [4,"#b58760"],
+    "cornici": [
+      [3.15,0.22,0.14,"#eee3c9"],
+      [4.85,0.35,0.3,"#eee3c9"],
+      [9.6,0.35,0.3,"#eee3c9"]
+    ],
+    "lesene": [
+      [0.35,0,4.85,0.7,"#e9dfc6"],
+      [20.3,0,4.85,0.7,"#e9dfc6"],
+      [6.6,0,4.85,0.6,"#eadfc4"],
+      [7.9,0,4.85,0.6,"#eadfc4"],
+      [12.3,0,4.85,0.6,"#eadfc4"],
+      [13.4,0,4.85,0.6,"#eadfc4"],
+      [7.25,0.1,2.5,0.16,"#33302c"],
+      [13.6,0.1,2.5,0.16,"#33302c"],
+      [10.1,9.9,10.75,8.2,"#e8d4aa"],
+      [10.1,10.75,10.95,8.5,"#eee3c9"],
+      [1.3,9.9,11.9,2.4,"#e8d4aa"],
+      [1.3,11.9,12.25,2.8,"#eee3c9"],
+      [19.35,9.9,11.9,2.4,"#e8d4aa"],
+      [19.35,11.9,12.25,2.8,"#eee3c9"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.1],"y":0,"w":1.6,"h":3,"p":"#9a6a45","c":"#e9dfc6","fr":0.3},
+      {"t":"oculo","x":[2.9],"y":3.55,"w":1,"h":1,"c":"#efe6d0"},
+      {"t":"garage","x":[10.1],"y":0,"w":3,"h":4.6,"p":"#b9bbb8","c":"#e9dfc6","fr":0.3},
+      {"t":"garage","x":[17.4],"y":0,"w":3.2,"h":3.1,"p":"#98a6b0","c":"#e9dfc6","fr":0.2},
+      {"t":"arco","x":[17.3],"y":3.55,"w":1.2,"h":0.6,"c":"#efe6d0","p":"#54524c","cieca":true},
+      {"t":"cieca","x":[3.6],"y":5.65,"w":2.4,"h":3.2,"c":"#eee3c9","p":"#9fbdd8"},
+      {"t":"pf","x":[10.1],"y":5.65,"w":2.7,"h":3.35,"c":"#eee3c9"},
+      {"t":"pf","x":[16.6],"y":5.65,"w":2.3,"h":2.85,"c":"#eee3c9"}
+    ],
+    "balconi": [
+      [0.4,5.9,5.65,0.7,"#e9dfc6"],
+      [14.3,20.25,5.65,0.7,"#e9dfc6"],
+      [5.9,14.3,5.65,1.15,"#e9dfc6","#2b2723",[6.6,8.1,12.1,13.6]]
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Giardini, ott 2025 (fianco rosa verso lo slargo)",
+    "nota": "Via Giardini 2, fianco del palazzo rosa verso lo slargo (angolo sud): portone di legno ad arco fra due finestrelle con la grata, porta-finestra verde con il timpano e il balcone al primo piano, balcone con le piante al secondo, cantonali bianchi ai due spigoli (SV 2 Via Giardini, ott 2025, pano pbq2T87GHbM8X1PBCG-ynA 40.8200501,16.4174459, heading 90, pitch 22). Stesse quote del fronte. Il cartello stradale non è modellato.",
+    "a": [348.8,294.8],
+    "b": [348.9,288.1],
+    "alto": 14.8,
+    "muro": "#dda897",
+    "base": [1,"#c3bcae"],
+    "corpo": [4,"#a98468"],
+    "cornici": [
+      [4.55,0.35,0.22,"#e6dfd2"],
+      [14.2,0.5,0.35,"#e6dfd2"]
+    ],
+    "lesene": [
+      [0.4,0,14.2,0.75,"#e8e2d6"],
+      [6.3,0,14.2,0.75,"#e8e2d6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.1],"y":0,"w":1.5,"h":2.75,"c":"#e4ddcf","p":"#8c7560"},
+      {"t":"cieca","x":[1.45,5],"y":0.45,"w":0.65,"h":0.9,"c":"#c3bcae","p":"#453c34"},
+      {"t":"pf","x":[3.4],"y":5,"w":1.15,"h":3,"c":"#e9e3d6","p":"#3f6651","tim":"triangolo"},
+      {"t":"pf","x":[3.4],"y":10.2,"w":1.15,"h":2.5,"c":"#e9e3d6","p":"#3f6651"}
+    ],
+    "balconi": [
+      [2.4,4.4,5,0.7,"#e3dccd","#4a3d36"],
+      [2.4,4.4,10.2,0.7,"#e3dccd","#4a3d36"]
+    ]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 26, lato est)",
+    "nota": "Via San Matteo 26, lato est (metà nord): casa color crema su tre livelli, balcone in ferro sulle mensole con la porta-finestra di legno, marcapiano modanato, finestrella in alto e il pluviale (SV 32 Via S. Matteo, lug 2022, pano a_RAZ7BjxI99CLMCwXjh7g 40.8192499,16.4169599, heading 110, pitch 25). La strada scende con gradini e ringhiera (non modellati): quote dal piede stimato. Il fronte smussato del piano alto è reso piatto.",
+    "a": [304.3,206.8],
+    "b": [303.4,202.7],
+    "alto": 11.6,
+    "muro": "#eadfc6",
+    "base": [0.6,"#cfc3a8"],
+    "corpo": [4,"#b0764e"],
+    "cornici": [
+      [7.9,0.3,0.22,"#d8ccb0"],
+      [11.3,0.3,0.25,"#d8ccb0"]
+    ],
+    "lesene": [[0.35,0,7.9,0.14,"#2f2a26"]],
+    "apri": [
+      {"t":"pf","x":[2.7],"y":3.85,"w":1,"h":2.25,"c":"#dcd1b6","p":"#8c6540"},
+      {"t":"f","x":[2.7],"y":9,"w":0.75,"h":1,"c":"#dcd1b6"}
+    ],
+    "balconi": [[1.4,4,3.85,0.7,"#e0d5ba","#2b2723",[1.8,3.6]]]
+  },
+  {
+    "fonte": "SV 32 Via S. Matteo, lug 2022 (civico 28, lato est)",
+    "nota": "Via San Matteo 28, lato est (metà sud): il portone scuro col 28, la finestrella stretta accanto, il secondo balcone con la porta-finestra e la finestrella in alto (stesso panorama). La strada scende con gradini e ringhiera (non modellati): quote dal piede stimato.",
+    "a": [303.4,202.7],
+    "b": [303.7,198.4],
+    "alto": 11.6,
+    "muro": "#eadfc6",
+    "base": [0.6,"#cfc3a8"],
+    "corpo": [4,"#b0764e"],
+    "cornici": [
+      [7.9,0.3,0.22,"#d8ccb0"],
+      [11.3,0.3,0.25,"#d8ccb0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.4],"y":0,"w":1,"h":2.45,"p":"#6a2e24","c":"#d8ccb0"},
+      {"t":"f","x":[3.3],"y":0.9,"w":0.35,"h":1.1,"c":"#d8ccb0"},
+      {"t":"pf","x":[2.3],"y":3.85,"w":1,"h":2.25,"c":"#dcd1b6","p":"#8c6540"},
+      {"t":"f","x":[2.1],"y":9,"w":0.75,"h":1,"c":"#dcd1b6"}
+    ],
+    "balconi": [[1.5,3.6,3.85,0.7,"#e0d5ba","#2b2723",[1.8,3.3]]]
+  },
+  {
+    "fonte": "SV 29 Via Giardini, ott 2025 (palazzina chiara di fronte)",
+    "nota": "Via Giardini, lato ovest, a nord della casa gialla 23–25 (civico non letto): palazzina chiara di quattro piani con lo zoccolo beige. A terra due vetrine alte (insegna non modellata), al primo piano un balcone in ferro a destra, al secondo due balconi, sopra la cornice il parapetto dell'attico; a destra la fascia stretta con due finestrelle quadrate, più alta di un piano scarso, e il pluviale scuro all'estremità sinistra (SV 29 Via Giardini, ott 2025, pano N-kewcwJ_yRbXGmOt5u0zg 40.8209007,16.4182843, heading 290, pitch 14). Non modellati la struttura a lamelle sul tetto, la tenda, gli alberelli; il fianco sul vicolo non è verificato. Il contorno OSM ha un rientro che dalla strada non si vede: la riga sta sul filo dei due spigoli.",
+    "a": [401.4,387.9],
+    "b": [407.2,398],
+    "alto": 14.4,
+    "muro": "#e8e4d8",
+    "base": [1.2,"#d8c39c"],
+    "corpo": [5,"#b9b0a0"],
+    "cornici": [
+      [4.05,0.3,0.2,"#f0ece0"],
+      [12.3,0.35,0.3,"#f0ece0"]
+    ],
+    "lesene": [
+      [0.25,0,12.3,0.12,"#4a4440"],
+      [10.4,14.4,15.4,2.5,"#e8e4d8"],
+      [10.4,15.4,15.65,2.75,"#f0ece0"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.25],"y":0,"w":2.45,"h":3.1,"c":"#d8cdb8"},
+      {"t":"vetrina","x":[7.35],"y":0,"w":2.6,"h":3.4,"c":"#d8cdb8"},
+      {"t":"pf","x":[6.8],"y":4.7,"w":1.15,"h":2.6,"c":"#e2ddd0","p":"#8a5a3e"},
+      {"t":"pf","x":[2.15,6.8],"y":8.6,"w":1.15,"h":2.6,"c":"#e2ddd0","p":"#8a5a3e"},
+      {"t":"f","x":[10.1],"y":7.8,"w":0.85,"h":1.2,"c":"#d9d4c6"},
+      {"t":"f","x":[10.2],"y":11,"w":0.85,"h":1.2,"c":"#d9d4c6"}
+    ],
+    "balconi": [
+      [5.55,8.15,4.7,0.9,"#e6e1d3","#2b2723"],
+      [0.45,3.65,8.6,0.9,"#e6e1d3","#2b2723"],
+      [5.3,8.5,8.6,0.9,"#e6e1d3","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 24 Via S. Matteo, lug 2022",
+    "nota": "Via San Matteo 24, lato est: casa crema di due piani col terrazzo in cima: a terra la porta di legno con i vetri smerigliati e sopra la finestrella quadrata, al primo piano la porta-finestra col balcone in ferro a volute sulla soletta modanata, due pluviali marroni; a sinistra del primo pluviale un tratto di pietra grezza (non verificato) (SV 24 Via S. Matteo, lug 2022, pano p0e2jOP5rtRf0SoUaVngXQ 40.8191487,16.4169464, heading 97, pitch 20 e 55). Vicolo di circa 2 m: misure indicative (±0,4 m). Cavi, targa e lampione non modellati.",
+    "a": [300.4,198.4],
+    "b": [299.6,191.4],
+    "alto": 8.2,
+    "muro": "#ddd0ae",
+    "base": [0.3,"#c2b496"],
+    "corpo": [4,"#b09a7c"],
+    "cornici": [[7.9,0.3,0.2,"#d4c7a6"]],
+    "lesene": [
+      [0.9,0,3.4,1.7,"#a5937a"],
+      [1.85,0,8.1,0.14,"#6e3f2e"],
+      [6.9,0,8.1,0.14,"#6e3f2e"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.4],"y":0,"w":1.3,"h":2.3,"p":"#4a2c28","c":"#cdbf9c","fr":0.1},
+      {"t":"f","x":[4.4],"y":2.6,"w":0.45,"h":0.45,"c":"#d6c9a8"},
+      {"t":"pf","x":[4.35],"y":3.5,"w":1.05,"h":2.55,"c":"#e2d8ba","p":"#c4c6c4"}
+    ],
+    "balconi": [
+      [3.6,5.1,3.5,0.6,"#d8ccac","#2b2723"],
+      [1.95,7,8.2,0,"#c2b496","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civici 20-22)",
+    "nota": "Via San Matteo 20–22, lato est, tratto sud: casa alta di pietra intonacata e annerita. Al 20 il portone di legno ad arco, al 22 la porta grigia a due battenti e una finestrella con la grata; in mezzo il pluviale. Ai piani balconi in ferro arrugginito dentro nicchie ad arco (due sopra il 20, due verso il 22, col parapetto pieno al primo), una finestrella quadrata (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 90, pitch 20, 45 e 65). Il terzo piano e la cima si vedono solo di scorcio: altezza indicativa. Vicolo di circa 2 m: misure indicative (±0,5 m). Cavi e lampione non modellati.",
+    "a": [298.2,188.4],
+    "b": [297.7,181.8],
+    "alto": 10,
+    "muro": "#c4b69c",
+    "base": [0.35,"#ad9f86"],
+    "corpo": [4,"#a8907a"],
+    "cornici": [[9.75,0.25,0.18,"#c2b59a"]],
+    "lesene": [
+      [2.85,0,9.7,0.14,"#a89072"],
+      [4.72,3.8,6,0.46,"#c4a264"],
+      [5.24,3.8,6,0.46,"#c4a264"],
+      [4.95,6.85,8.8,0.46,"#8a6a48"],
+      [5.45,6.85,8.8,0.46,"#8a6a48"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.65],"y":0,"w":1,"h":2.45,"p":"#77807c","c":"#c2b59a","fr":0.08},
+      {"t":"f","x":[2.25],"y":1.2,"w":0.3,"h":0.7,"c":"#c2b59a"},
+      {"t":"arco","x":[4.75],"y":0,"w":1.05,"h":2.3,"c":"#d8cfbb","p":"#857768"},
+      {"t":"arco","x":[5],"y":3.8,"w":2,"h":2.7,"c":"#c8bca2","p":"#e0d9c8","cieca":true},
+      {"t":"arco","x":[5.2],"y":6.85,"w":1.8,"h":2.55,"c":"#c8bca2","p":"#e0d9c8","cieca":true},
+      {"t":"f","x":[2.3],"y":5.5,"w":0.45,"h":0.45,"c":"#c2b59a"},
+      {"t":"pf","x":[1.1],"y":3.9,"w":0.95,"h":2.2,"c":"#c8bca2","p":"#a88a5c"}
+    ],
+    "balconi": [
+      [3.9,6.6,3.8,0.65,"#c8bca2","#5a3b30"],
+      [4,6.45,6.85,0.6,"#c8bca2","#5a3b30"],
+      [0.05,2.6,3.9,0.6,"#c8bca2","=#c4b89e"],
+      [0.4,2.6,7.2,0.55,"#c8bca2","#5a3b30"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 22, testata nord)",
+    "nota": "Via San Matteo 22, lato est, la testata nord della stessa casa (oltre il risalto del muro): prosegue il balcone del primo piano con la porta-finestra (stesso panorama, vista di sbieco: posizioni indicative, piani alti non verificati).",
+    "a": [299.6,191.4],
+    "b": [298.2,188.4],
+    "alto": 10,
+    "muro": "#c4b69c",
+    "base": [0.35,"#ad9f86"],
+    "corpo": [4,"#a8907a"],
+    "cornici": [[9.75,0.25,0.18,"#c2b59a"]],
+    "apri": [{"t":"pf","x":[2.45],"y":3.9,"w":0.95,"h":2.2,"c":"#c8bca2","p":"#a88a5c"}],
+    "balconi": [[1.6,3.3,3.9,0.6,"#c8bca2","#5a3b30"]]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (casa bianca)",
+    "nota": "Via San Matteo, lato ovest (al bivio del vicolo), casa bianca accanto al civico 14: basamento di pietra chiara, a terra la finestra con le imposte marroni e lo sportellino del contatore, al primo piano due finestre con le persiane marroni, parapetto a gradoni (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 200, pitch 18). Vicolo stretto: misure indicative (±0,5 m). Il contorno OSM ha un risalto che la riga copre.",
+    "a": [300.2,174.6],
+    "b": [295.3,179.9],
+    "alto": 7.6,
+    "muro": "#eeeadf",
+    "base": [1.6,"#d8d0bd"],
+    "corpo": [3,"#b09a80"],
+    "cornici": [[7.45,0.15,0.12,"#e4ded0"]],
+    "lesene": [[6,7.6,8.2,2.4,"#eeeadf"]],
+    "apri": [
+      {"t":"f","x":[1.7],"y":3.6,"w":1,"h":1.55,"c":"#e4ded0","p":"#4a3426"},
+      {"t":"f","x":[4.9],"y":4,"w":0.9,"h":1.25,"c":"#e4ddd0","p":"#4a3426"},
+      {"t":"f","x":[6.55],"y":1.3,"w":0.8,"h":1.1,"c":"#d8d0bd","p":"#4a3426"},
+      {"t":"cieca","x":[4.3],"y":1,"w":0.45,"h":0.45,"c":"#cfc8b8","p":"#8b8e8c"}
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14)",
+    "nota": "Via San Matteo 14: casa alta e stretta arancione fino al secondo piano e bianca sopra: a terra la porta aperta coi gradini e la serranda marrone, al primo e al secondo piano un balcone in ferro con la porta-finestra (persiane bianche al primo), in alto una finestra piccola e il terrazzo (stesso panorama). Altezze dei piani indicative (visti dal basso, vicolo stretto).",
+    "a": [295.3,179.9],
+    "b": [293.85,181.85],
+    "alto": 10.8,
+    "muro": "#f0e9da",
+    "base": [5.9,"#e8993a"],
+    "corpo": [3,"#c9a27a"],
+    "cornici": [[10.55,0.25,0.15,"#e08a30"]],
+    "apri": [
+      {"t":"porta","x":[0.34],"y":0,"w":0.55,"h":2.3,"p":"#3a2a22","c":"#e8993a","fr":0.06},
+      {"t":"garage","x":[1.5],"y":0,"w":1.3,"h":2.55,"p":"#5c3a2c","c":"#e8993a","fr":0.08},
+      {"t":"pf","x":[1.2],"y":3.4,"w":0.95,"h":2.15,"c":"#e8dccc","p":"#f2f0ea"},
+      {"t":"pf","x":[1.2],"y":6.3,"w":0.9,"h":2.1,"c":"#e4d4c4","p":"#8c5a4c"},
+      {"t":"f","x":[1.2],"y":9.1,"w":0.7,"h":0.7,"c":"#e08a30"}
+    ],
+    "balconi": [
+      [0.2,2.2,3.4,0.6,"#e08a40","#2b2723"],
+      [0.1,2.35,6.3,0.6,"#e08a40","#2b2723"],
+      [0.05,2.38,10.8,0,"#e08a30","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14, fianco)",
+    "nota": "Via San Matteo 14, fianco nord sul vicolo a scale (arancio): porta presso lo spigolo, al primo piano balcone con la porta-finestra; il resto del fianco si vede solo di sbieco: posizioni indicative, piani alti non verificati (stesso panorama).",
+    "a": [293.9,181.9],
+    "b": [286.3,176.9],
+    "alto": 10.8,
+    "muro": "#f0e2c8",
+    "base": [5.9,"#e8993a"],
+    "corpo": [2.5,"#c9a27a"],
+    "apri": [
+      {"t":"porta","x":[1.4],"y":0,"w":0.9,"h":2.2,"p":"#6a3a2a","c":"#e8d8c0","fr":0.08},
+      {"t":"pf","x":[4.6],"y":3.4,"w":0.9,"h":2.2,"c":"#e8dccc","p":"#f2f0ea"}
+    ],
+    "balconi": [[3.7,5.5,3.4,0.55,"#e08a40","#2b2723"]]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (civico 40 e arco)",
+    "nota": "Via San Matteo 40, lato est, con il passaggio ad arco verso il cortile: casa intonacata chiara. A sinistra il grande arco del passaggio, sopra il balcone in ferro bombato con la porta-finestra; al 40 il portone di legno con la pensilina di ferro e l'oculo, poco più a destra il balcone del primo piano e in alto due balconcini (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 90 pitch 45 e heading 145 pitch 22). Piani alti visti di scorcio: altezze indicative. Il passaggio è reso come vano scuro; cavi, targhe e piante non modellati.",
+    "a": [301.4,227.5],
+    "b": [301.1,220.3],
+    "alto": 11,
+    "muro": "#e9e2d2",
+    "base": [0.3,"#cbc2ae"],
+    "corpo": [3.5,"#a8876c"],
+    "cornici": [[10.75,0.25,0.18,"#d8d0bd"]],
+    "lesene": [[4.95,2.85,2.95,2.1,"#38332e"]],
+    "apri": [
+      {"t":"loggia","x":[1.95],"y":0,"w":2.35,"h":3.9,"c":"#e2dac8"},
+      {"t":"porta","x":[4.95],"y":0,"w":1.2,"h":2.45,"p":"#4e2e24","c":"#e4dccb"},
+      {"t":"oculo","x":[4.95],"y":3.35,"w":0.6,"h":0.6,"c":"#eee8da"},
+      {"t":"pf","x":[1.35],"y":4.7,"w":1,"h":2.3,"c":"#d8d0bd","p":"#8c6a4a"},
+      {"t":"pf","x":[1.3],"y":8.2,"w":0.85,"h":1.8,"c":"#d8d0bd","p":"#a5825c"}
+    ],
+    "balconi": [
+      [0.2,2.9,4.7,0.7,"#e4ddcc","#2b2723"],
+      [0.75,1.9,8.2,0.45,"#e4ddcc","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (a destra del civico 40)",
+    "nota": "Via San Matteo 38, lato est, a destra del 40: porticina ad arco, finestrella, sopra il balcone in ferro e in alto un balconcino (stesso panorama; vista di sbieco: posizioni indicative).",
+    "a": [301.1,220.3],
+    "b": [301.7,214.9],
+    "alto": 11,
+    "muro": "#e9e2d2",
+    "base": [0.3,"#cbc2ae"],
+    "corpo": [3.5,"#a8876c"],
+    "cornici": [[10.75,0.25,0.18,"#d8d0bd"]],
+    "apri": [
+      {"t":"arco","x":[0.8],"y":0,"w":0.75,"h":2.75,"c":"#efe9db","p":"#4a3b30"},
+      {"t":"f","x":[3.3],"y":1.9,"w":0.45,"h":0.75,"c":"#d8d0bd"},
+      {"t":"pf","x":[1.5],"y":5,"w":0.95,"h":2.3,"c":"#d8d0bd","p":"#8c6a4a"},
+      {"t":"pf","x":[1.5],"y":8.3,"w":0.85,"h":1.8,"c":"#d8d0bd","p":"#a5825c"}
+    ],
+    "balconi": [
+      [0.5,2.6,5,0.65,"#e4ddcc","#2b2723"],
+      [0.9,2.1,8.3,0.45,"#e4ddcc","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (casa delle imposte rosse)",
+    "nota": "Via San Matteo, lato est, a nord del passaggio del 40: casa alta a torre, intonaco chiaro consumato, imposte rosse: a terra la grande porta a persiana, al primo e al secondo piano una finestra, in cima una terza; unità esterna del condizionatore e pluviale a destra (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 30, pitch 28). Vista dal basso in un vicolo: altezze dei piani indicative. Tubo del gas e cavi non modellati.",
+    "a": [299.8,232.2],
+    "b": [301.4,227.5],
+    "alto": 14.4,
+    "muro": "#dcd7cb",
+    "base": [3,"#dad6ce"],
+    "corpo": [3.5,"#a8876c"],
+    "cornici": [
+      [2.95,0.1,0.06,"#c6c0b2"],
+      [14.1,0.3,0.22,"#c9b9a0"]
+    ],
+    "lesene": [
+      [4.6,0,14,0.14,"#d0ccc2"],
+      [4.05,3.3,4,0.95,"#cfcdc6"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.35],"y":0,"w":1.6,"h":2.75,"p":"#8e2a28","c":"#d0c9b9","fr":0.08},
+      {"t":"f","x":[2.8],"y":4.4,"w":1.45,"h":2.1,"c":"#c9c1b0","p":"#8e2a28"},
+      {"t":"f","x":[2.85],"y":8.3,"w":1.35,"h":1.9,"c":"#c9c1b0","p":"#8e2a28"},
+      {"t":"f","x":[2.85],"y":11.8,"w":1.2,"h":1.4,"c":"#c9c1b0","p":"#8e2a28"}
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (casa delle imposte rosse, lato nord)",
+    "nota": "Via San Matteo, lo sfaccettamento nord della stessa casa: tre finestrelle con le imposte rosse (stesso panorama, viste di sbieco: posizioni indicative).",
+    "a": [298,236.3],
+    "b": [299.8,232.2],
+    "alto": 14.4,
+    "muro": "#dcd7cb",
+    "base": [3,"#dad6ce"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [2.95,0.1,0.06,"#c6c0b2"],
+      [14.1,0.3,0.22,"#c9b9a0"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.2],"y":4.6,"w":0.75,"h":1.3,"c":"#c9c1b0","p":"#8e2a28"},
+      {"t":"f","x":[1.2],"y":7.9,"w":0.7,"h":1.2,"c":"#c9c1b0","p":"#8e2a28"},
+      {"t":"f","x":[1.2],"y":11,"w":0.65,"h":1.1,"c":"#c9c1b0","p":"#8e2a28"}
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (palazzo di tufo di fronte)",
+    "nota": "Via San Matteo, lato ovest, di fronte alla casa delle imposte rosse: palazzo di tufo consumato con il marcapiano fra i piani: a terra due porte di legno e uno sfiato, al primo piano una finestra stretta con le imposte verdi, una finestrella, la finestra col telaio chiaro sul davanzale modanato e il grande finestrone con le persiane grigie; in cima il cornicione (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 220, 250 e 300). Vicolo di circa 2 m: misure indicative (±0,5 m), piano alto non verificato. Lampione, cavi e macchie non modellati.",
+    "a": [297.3,217.2],
+    "b": [297.5,225.2],
+    "alto": 9,
+    "muro": "#c4ae8a",
+    "base": [2.45,"#b49d7a"],
+    "corpo": [3.5,"#a08468"],
+    "cornici": [
+      [2.45,0.25,0.14,"#a8916e"],
+      [6.15,0.3,0.2,"#b9a482"],
+      [8.7,0.3,0.3,"#b9a482"]
+    ],
+    "lesene": [[5.6,2.7,8.7,0.22,"#a89270"]],
+    "apri": [
+      {"t":"porta","x":[2.3],"y":0,"w":1,"h":2.15,"p":"#5c4a38","c":"#a8916e","fr":0.1},
+      {"t":"cieca","x":[4],"y":0.2,"w":0.4,"h":0.4,"c":"#a8916e","p":"#3d352c"},
+      {"t":"f","x":[1.85],"y":3.3,"w":0.65,"h":1.8,"c":"#a8916e","p":"#3e5a48"},
+      {"t":"f","x":[3.85],"y":4,"w":0.6,"h":0.65,"c":"#a8916e","p":"#3e5a48"},
+      {"t":"f","x":[7.05],"y":3.5,"w":0.95,"h":1.45,"c":"#cdbc9a","p":"#c9b89a"}
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (palazzo di tufo, finestrone)",
+    "nota": "Via San Matteo, lato ovest, di fronte alla casa delle imposte rosse: palazzo di tufo consumato con il marcapiano fra i piani: a terra due porte di legno e uno sfiato, al primo piano una finestra stretta con le imposte verdi, una finestrella, la finestra col telaio chiaro sul davanzale modanato e il grande finestrone con le persiane grigie; in cima il cornicione (SV 401 Via S. Matteo, lug 2022, pano 9jGnsfB0lJAvqta3ii1kVw 40.8194337,16.4169508, heading 220, 250 e 300). Vicolo di circa 2 m: misure indicative (±0,5 m), piano alto non verificato. Lampione, cavi e macchie non modellati.",
+    "a": [297.5,225.2],
+    "b": [296.9,228.1],
+    "alto": 9,
+    "muro": "#c4ae8a",
+    "base": [2.45,"#b49d7a"],
+    "corpo": [3.5,"#a08468"],
+    "cornici": [
+      [2.45,0.25,0.14,"#a8916e"],
+      [6.15,0.3,0.2,"#b9a482"],
+      [8.7,0.3,0.3,"#b9a482"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.9],"y":0,"w":0.9,"h":2.2,"p":"#8a7a62","c":"#a8916e","fr":0.1},
+      {"t":"f","x":[1.95],"y":3.55,"w":1.1,"h":2.3,"c":"#cdbc9a","p":"#6e665a","tim":"cappello"}
+    ]
+  },
+  {
+    "fonte": "SV 401 Via S. Matteo, lug 2022 (palazzo di tufo, tratto nord)",
+    "nota": "Il tratto a nord dello stesso palazzo si vede solo di scorcio: una porta e una finestra, posizioni indicative.",
+    "a": [296.9,228.1],
+    "b": [294.4,234.3],
+    "alto": 9,
+    "muro": "#c4ae8a",
+    "base": [2.45,"#b49d7a"],
+    "corpo": [3,"#a08468"],
+    "cornici": [
+      [2.45,0.25,0.14,"#a8916e"],
+      [6.15,0.3,0.2,"#b9a482"],
+      [8.7,0.3,0.3,"#b9a482"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1],"y":0,"w":0.9,"h":2.1,"p":"#5c4a38","c":"#a8916e","fr":0.1},
+      {"t":"f","x":[1.1],"y":3.5,"w":0.9,"h":1.6,"c":"#cdbc9a","p":"#6e665a"}
+    ]
+  },
+  {
+    "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo salmone allo slargo di Via Giardini)",
+    "nota": "Palazzo salmone allo slargo di Via Giardini, fronte su Via Garibaldi: stretto e alto, tre piani con lesene d'angolo chiare: a terra il portale di pietra ad arco con la serranda grigia e due bocche di lupo ad arco nel basamento, al primo piano la porta-finestra col balcone, al secondo la porta-finestra col timpano e il balcone, cornici fra i piani e cornicione in cima; imposte verdi (SV 73 Via G. Garibaldi, ott 2025, pano S4mU7zO2uY3OQC9eERxPOw 40.8199204,16.4174131, heading 100, pitch 25). Intonaco rappezzato e cavi non modellati.",
+    "a": [348.6,285],
+    "b": [348.4,278.2],
+    "alto": 14,
+    "muro": "#d98f6c",
+    "base": [1.15,"#cfc6b4"],
+    "corpo": [6,"#b0795a"],
+    "cornici": [
+      [3.45,0.22,0.16,"#e6e2d8"],
+      [7.6,0.28,0.2,"#e6e2d8"],
+      [13.45,0.5,0.35,"#e6e2d8"]
+    ],
+    "lesene": [
+      [0.22,1.15,13.45,0.34,"#e6e2d8"],
+      [6.58,1.15,13.45,0.34,"#e6e2d8"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.15],"y":0,"w":1.6,"h":3.25,"c":"#d6cfbf","p":"#6e767e","cieca":true},
+      {"t":"arco","x":[1.35,4.55],"y":0.15,"w":0.55,"h":0.65,"c":"#d6cfbf","p":"#3a332c","cieca":true},
+      {"t":"pf","x":[3.1],"y":3.65,"w":1.05,"h":2.8,"c":"#e6e2d8","p":"#2f4a3a"},
+      {"t":"pf","x":[2.95],"y":8.45,"w":1,"h":2.6,"c":"#e6e2d8","p":"#2f4a3a","tim":"triangolo"}
+    ],
+    "balconi": [
+      [1.65,4.45,3.65,0.75,"#ddd6c8","#2b2723"],
+      [1.7,4.2,8.45,0.65,"#ddd6c8","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo salmone, fianco nord)",
+    "nota": "Lo stesso palazzo, fianco nord sul vicoletto chiuso dal cancello: intonaco più scuro e due finestrelle in alto (stesso panorama e SV 2 Via Giardini, pano pbq2T87GHbM8X1PBCG-ynA; il resto del fianco non è visibile: non verificato).",
+    "a": [357,284.75],
+    "b": [348.6,285],
+    "alto": 14,
+    "muro": "#b9674a",
+    "base": [1.15,"#c4bba8"],
+    "cornici": [[13.45,0.5,0.3,"#e6e2d8"]],
+    "apri": [
+      {"t":"f","x":[6.9],"y":9.2,"w":0.7,"h":0.95,"c":"#d6cfbf","p":"#3a3128"},
+      {"t":"f","x":[6.9],"y":11.6,"w":0.6,"h":0.65,"c":"#d6cfbf","p":"#3a3128"}
+    ]
+  },
+  {
+    "fonte": "SV 42 Via Ponticelli, lug 2022 (parete di tufo su Via S. Matteo)",
+    "nota": "Via San Matteo, testata sud all'angolo con Via Seminario Vecchio: la parete di tufo alta e cieca (nessuna apertura vista), con due cornici di pietra fra i piani e le colature verdi (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 30 e 330). Altezza indicativa; lampione e cavi non modellati. La faccia sud-est, coi balconi e il portale ad arco, guarda Via Seminario Vecchio.",
+    "a": [299.4,181.4],
+    "b": [303.8,176.6],
+    "alto": 13.6,
+    "muro": "#cfb58a",
+    "base": [0.6,"#c3b39a"],
+    "cornici": [
+      [4.2,0.2,0.14,"#bba47c"],
+      [7.8,0.22,0.16,"#bba47c"]
+    ],
+    "lesene": [
+      [2,0.6,4.2,0.35,"#b8a476"],
+      [4.6,4.4,7.8,0.3,"#b3a072"]
+    ]
+  },
+  {
+    "fonte": "SV 42 Via Ponticelli, lug 2022 (casa della nicchia ad arco)",
+    "nota": "Via Seminario Vecchio, di fronte allo sbocco di Via San Matteo: casa di tufo a conci con la grande nicchia ad arco che raccoglie due porte di legno, il balcone lungo in ferro al primo piano con la porta-finestra a persiane e in cima il balconcino con la finestra; tetto a capanna reso piatto (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 75, pitch 35). Vasi, lampada e conci non modellati.",
+    "a": [311.4,179],
+    "b": [312,174.4],
+    "alto": 11.3,
+    "muro": "#dccbA6",
+    "base": [1.8,"#c9aa76"],
+    "corpo": [3.5,"#a8876c"],
+    "cornici": [[11.05,0.25,0.18,"#cbb894"]],
+    "lesene": [
+      [1.6,0,2.95,0.8,"#9a6a3a"],
+      [3.4,0,2.9,0.95,"#7c3a24"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.5],"y":0,"w":2.75,"h":4.5,"c":"#cbb894","p":"#e6dcc2","cieca":true},
+      {"t":"pf","x":[1.5],"y":4.9,"w":0.95,"h":2.55,"c":"#cbb894","p":"#8a4a2c"},
+      {"t":"f","x":[3.9],"y":6,"w":0.6,"h":0.65,"c":"#cbb894"},
+      {"t":"pf","x":[1.5],"y":8.55,"w":0.95,"h":2.2,"c":"#cbb894","p":"#8a4a2c"}
+    ],
+    "balconi": [
+      [0.05,4.55,4.85,0.6,"#d3c3a0","#2b2723"],
+      [0.9,2.1,8.55,0.3,"#d3c3a0","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 42 Via Ponticelli, lug 2022 (casa col parapetto verde)",
+    "nota": "Via Seminario Vecchio, la casa accanto (a destra): intonaco consumato, porta scura a terra e porta chiara sotto il balcone col parapetto verde, tre finestrelle quadrate (stesso panorama, vista di sbieco: posizioni indicative).",
+    "a": [309.9,173.7],
+    "b": [310.3,170.5],
+    "alto": 8.6,
+    "muro": "#d9ccb0",
+    "base": [0.5,"#bfb094"],
+    "corpo": [3,"#a8876c"],
+    "apri": [
+      {"t":"porta","x":[0.55],"y":0,"w":0.95,"h":2.4,"p":"#3c2e24","c":"#cbbc9a","fr":0.08},
+      {"t":"porta","x":[2.35],"y":0,"w":0.75,"h":2.35,"p":"#c9c4b6","c":"#cbbc9a","fr":0.08},
+      {"t":"f","x":[0.45],"y":4.2,"w":0.5,"h":0.6,"c":"#cbbc9a"},
+      {"t":"f","x":[1.55],"y":5.8,"w":0.55,"h":0.7,"c":"#cbbc9a"},
+      {"t":"f","x":[0.45],"y":6.5,"w":0.5,"h":0.6,"c":"#cbbc9a"}
+    ],
+    "balconi": [[1.9,3.15,3.5,0.55,"#cbbc9a","=#6f8f76"]]
+  },
+  {
+    "fonte": "SV 42 Via Ponticelli, lug 2022 (portale ad arco su Via Seminario Vecchio)",
+    "nota": "Via Seminario Vecchio, fianco sud-est della casa alta di tufo all'angolo con Via San Matteo: portale di pietra ad arco con la lunetta a grata, sopra due balconi in ferro sulle mensole (primo e terzo livello) con le porte-finestre nelle nicchie ad arco (SV 42 Via Ponticelli, lug 2022, pano Zp5q6mJ6u5HZKMIzxjzS5w 40.8189676,16.4170066, heading 30, pitch 25 e 55). Vista di scorcio: posizioni indicative; il resto del fronte verso nord-est non è verificato. Lapide, lampione e cavi non modellati.",
+    "a": [303.8,176.6],
+    "b": [306.8,179.8],
+    "alto": 13.6,
+    "muro": "#d8c8a8",
+    "base": [2.6,"#e2dac6"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[7.8,0.22,0.16,"#c3b08a"]],
+    "apri": [
+      {"t":"arco","x":[2.5],"y":0,"w":1.5,"h":2.95,"c":"#cdbf9f","p":"#6f685c"},
+      {"t":"arco","x":[2.45],"y":4.6,"w":1.5,"h":2.7,"c":"#cdbf9f","p":"#8a7456","cieca":true},
+      {"t":"arco","x":[2.45],"y":9.2,"w":1.4,"h":2.4,"c":"#cdbf9f","p":"#8a7456","cieca":true}
+    ],
+    "balconi": [
+      [1.2,3.8,4.6,0.6,"#d6c8a6","#5a4636"],
+      [1.25,3.75,9.2,0.5,"#d6c8a6","#5a4636"]
+    ]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (muro bianco con la balaustrata)",
+    "nota": "Via Garibaldi, lato est, muro basso bianco a nord-est dello slargo: zoccolo di pietra, la serranda verso lo slargo, la porticina ad arco e due pluviali; sopra, a destra, la balaustrata di pietra del terrazzo. La casa salmone dietro (arretrata, con le due finestre) è resa sul filo del muro (SV 73 e 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 355 e 50). Sopra gli 8 m restano i corpi del diorama (le altezze dell'isolato non si correggono qui).",
+    "a": [348.4,278.2],
+    "b": [360.16,264.31],
+    "alto": 7.8,
+    "muro": "#e09c78",
+    "base": [3.9,"#e8e5de"],
+    "cornici": [
+      [0,0.9,0.06,"#cbbda2"],
+      [3.85,0.18,0.14,"#d8d3c8"],
+      [7.55,0.25,0.2,"#e8e2d8"]
+    ],
+    "lesene": [
+      [8.5,0.9,3.8,0.12,"#3a3732"],
+      [13.45,0.9,3.8,0.12,"#3a3732"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.3],"y":0,"w":2.4,"h":2.7,"p":"#9aa0a2","c":"#dcd7cc"},
+      {"t":"arco","x":[10.7],"y":0,"w":1.3,"h":3,"c":"#dcd7cc","p":"#2f3b34"},
+      {"t":"f","x":[13.8],"y":4.9,"w":1.3,"h":1.4,"c":"#e8e2d8","p":"#2f4a3a"},
+      {"t":"f","x":[16.8],"y":4.6,"w":1,"h":1,"c":"#e8e2d8","p":"#2f4a3a"}
+    ],
+    "balconi": [[13.3,18.2,3.9,0.12,"#ded9ce","#e4e0d6"]]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (casa salmone col portone di legno)",
+    "nota": "Via Garibaldi 59, lato est: casa stretta e alta salmone col piano terra bianco: grande portone di legno ad arco con la lunetta intagliata, al primo piano la finestra con le persiane verdi, al secondo la porta-finestra col balcone e una finestrella, in alto una finestrella (SV 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA, heading 50, pitch 25). Cavi e antenna non modellati.",
+    "a": [360.16,264.31],
+    "b": [365.26,258.28],
+    "alto": 14.8,
+    "muro": "#dd9573",
+    "base": [3.95,"#e8e5de"],
+    "corpo": [5,"#a8765a"],
+    "cornici": [
+      [0,0.9,0.06,"#cbbda2"],
+      [14.55,0.25,0.2,"#e6e2d8"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.65],"y":0,"w":2.2,"h":3.65,"c":"#dcd7cc","p":"#7a4628"},
+      {"t":"f","x":[3.65],"y":4.25,"w":1.05,"h":1.95,"c":"#e4ded2","p":"#2f4a3a","tim":"cappello"},
+      {"t":"pf","x":[3.6],"y":8.4,"w":1.1,"h":2.2,"c":"#e4ded2","p":"#2f4a3a"},
+      {"t":"f","x":[5.9],"y":8.6,"w":0.65,"h":0.75,"c":"#e4ded2","p":"#2f4a3a"},
+      {"t":"f","x":[3.6],"y":12.1,"w":0.75,"h":0.95,"c":"#e4ded2"}
+    ],
+    "balconi": [[2.35,4.9,8.4,0.7,"#b9ad9c","#2b2723"]]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (palazzo bianco alto)",
+    "nota": "Via Garibaldi, lato est, il palazzo bianco moderno a sinistra del 59 visto da sud: serrande grigie fra i pilastri di marmo e, sopra, otto piani di balconi con la ringhiera bianca e le porte-finestre marroni (SV 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA, heading 80, pitch 45). Forma dei balconi semplificata (due per piano); attico e numero dei piani alti visti di scorcio: indicativi.",
+    "a": [365.26,258.28],
+    "b": [376.5,245],
+    "alto": 29.5,
+    "muro": "#e6e4de",
+    "base": [3.9,"#cfcdc6"],
+    "corpo": [7,"#b0aca2"],
+    "cornici": [
+      [3.75,0.3,0.25,"#d6d3cc"],
+      [29.2,0.3,0.2,"#d6d3cc"]
+    ],
+    "lesene": [
+      [0.3,0,3.8,0.5,"#d8d4ca"],
+      [6,0,3.8,0.6,"#d8d4ca"],
+      [11.2,0,3.8,0.6,"#d8d4ca"],
+      [17.1,0,3.8,0.5,"#d8d4ca"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.1],"y":0,"w":4.6,"h":3.5,"p":"#a7aaa8","c":"#d8d4ca"},
+      {"t":"garage","x":[8.6],"y":0,"w":4,"h":3.5,"p":"#a7aaa8","c":"#d8d4ca"},
+      {"t":"garage","x":[14.2],"y":0,"w":4.6,"h":3.5,"p":"#a7aaa8","c":"#d8d4ca"},
+      {"t":"pf","x":[3.6,13.6],"y":4.1,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":7.25,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":10.4,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":13.55,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":16.7,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":19.85,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":23,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"},
+      {"t":"pf","x":[3.6,13.6],"y":26.15,"w":1.2,"h":2.3,"c":"#e4e2dc","p":"#7c4a3a"}
+    ],
+    "balconi": [
+      [1.2,6.6,4.1,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,4.1,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,7.25,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,7.25,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,10.4,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,10.4,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,13.55,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,13.55,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,16.7,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,16.7,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,19.85,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,19.85,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,23,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,23,0.9,"#d6d3cc","#eceae4"],
+      [1.2,6.6,26.15,0.9,"#d6d3cc","#eceae4"],
+      [10.6,16.6,26.15,0.9,"#d6d3cc","#eceae4"]
+    ]
+  },
+  {
+    "fonte": "SV 59 Via Garibaldi, ott 2025 (palazzo di fronte, civici 59-61)",
+    "nota": "Via Garibaldi 59–61, lato ovest, di fronte alla casa salmone: palazzo d'epoca color crema: a terra la serranda con la cornice di pietra, i contatori, il grande portale ad arco vetrato del 61 con la lunetta a raggiera, le cassette della posta e una porta scura; al primo piano tre balconi in ferro battuto con le porte-finestre, al secondo tre finestre sui davanzali modanati (con le fioriere), in cima il cornicione (SV 59 Via G. Garibaldi, ott 2025, pano sQxId1baTpLXUCyQkrvaBA 40.8197133,16.4176457, heading 230, pitch 25). Cavi, tubi, cartelli e fioriere non modellati. Il muro OSM è leggermente curvo: la riga sta sulla corda, poco avanti.",
+    "a": [357.9,251.1],
+    "b": [349.4,262.1],
+    "alto": 11.2,
+    "muro": "#d8c8a2",
+    "base": [1.3,"#c8bca4"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.25,0.2,0.14,"#cbbb98"],
+      [10.9,0.3,0.3,"#d4c6a4"]
+    ],
+    "lesene": [
+      [0.3,1.3,10.9,0.5,"#cdbc94"],
+      [2.35,7.55,7.75,1.6,"#cbbb98"],
+      [6.75,7.55,7.75,1.6,"#cbbb98"],
+      [10.35,7.55,7.75,1.6,"#cbbb98"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.7],"y":0,"w":1.6,"h":2.6,"p":"#6d716c","c":"#e0d8c2","fr":0.28},
+      {"t":"arco","x":[6.5],"y":0,"w":1.6,"h":3.45,"c":"#d5ccb4","p":"#8a7a4a"},
+      {"t":"porta","x":[11.3],"y":0,"w":0.95,"h":2.3,"p":"#4a3428","c":"#d5ccb4"},
+      {"t":"f","x":[3.9],"y":0.2,"w":0.55,"h":0.75,"c":"#c8bca4","p":"#3a342c"},
+      {"t":"pf","x":[2.35,6.75,10.35],"y":4.6,"w":1.1,"h":2.45,"c":"#e4dcc6","p":"#8d8a76"},
+      {"t":"f","x":[2.4,6.8,10.4],"y":7.8,"w":1,"h":1.75,"c":"#e4dcc6","p":"#8a6f55"}
+    ],
+    "balconi": [
+      [0.75,3.9,4.6,0.65,"#bdb19a","#3c3a36"],
+      [5.2,8.35,4.6,0.75,"#bdb19a","#3c3a36"],
+      [8.95,11.95,4.6,0.6,"#bdb19a","#3c3a36"]
+    ]
+  },
+  {
+    "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo di fronte, civici 71-75)",
+    "nota": "Via Garibaldi 71–75, lato ovest, a sud dello slargo: palazzo d'epoca chiaro: a terra due serrande e il grande portone di legno ad arco del 73 con la lunetta a raggiera verde; al piano nobile tre lunghi balconi in ferro sulle mensole con le porte-finestre a persiane verdi, al secondo piano tre balconcini; cornicione e pluviali arancio a destra (SV 73 Via G. Garibaldi, ott 2025, pano S4mU7zO2uY3OQC9eERxPOw 40.8199204,16.4174131, heading 230, pitch 25 e 50). Insegne, cassette e cavi non modellati. Il piano alto si vede di scorcio.",
+    "a": [340.6,270.85],
+    "b": [329.9,283.45],
+    "alto": 13.4,
+    "muro": "#dcd2b8",
+    "base": [0.5,"#c4b8a0"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.55,0.22,0.16,"#c9bc9e"],
+      [13.05,0.35,0.32,"#d4c8ac"]
+    ],
+    "lesene": [[16.1,0,13,0.18,"#c4703c"]],
+    "apri": [
+      {"t":"garage","x":[5],"y":0,"w":1.65,"h":3,"p":"#6d716c","c":"#cfc5aa","fr":0.2},
+      {"t":"arco","x":[8.15],"y":0,"w":2.35,"h":3.9,"c":"#c9bfa8","p":"#9a7444"},
+      {"t":"garage","x":[11.8],"y":0,"w":2,"h":3,"p":"#6d716c","c":"#cfc5aa","fr":0.2},
+      {"t":"pf","x":[3.5,7.9,12.55],"y":5.05,"w":1.25,"h":2.75,"c":"#e0d8c4","p":"#587262","tim":"cappello"},
+      {"t":"pf","x":[3.6,7.95,12.4],"y":9.5,"w":1.15,"h":2.45,"c":"#e0d8c4","p":"#587262","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.2,4.95,5.05,0.85,"#b5a68c","#3c3a36"],
+      [6,9.75,5.05,0.85,"#b5a68c","#3c3a36"],
+      [10.9,14.6,5.05,0.85,"#b5a68c","#3c3a36"],
+      [2.45,4.75,9.5,0.55,"#b5a68c","#3c3a36"],
+      [6.8,9.1,9.5,0.55,"#b5a68c","#3c3a36"],
+      [11.25,13.55,9.5,0.55,"#b5a68c","#3c3a36"]
+    ]
+  },
+  {
+    "fonte": "SV 15 Via Libertà, mag 2025",
+    "nota": "Via Libertà 15, palazzetto a due piani (SV «15 Via Libertà», mag 2025, pano XdUI2boO3TRO4n5yLRgCTg 40.8168388,16.4168482, heading 270 e 240): intonaco rosato a finto bugnato a fasce, cantonali di conci agli spigoli; al piano terra cinque aperture uguali in cornice di pietra, con la serranda sotto e la grata a rombi sopra; al primo piano cinque porte-finestre sugli stessi assi, le tre centrali su un balcone lungo di ferro con le mensole, le due estreme su un balconcino ciascuna (due tapparelle abbassate); marcapiano, cornicione sporgente e attico basso. Misure ricavate dai pixel dello scatto sul muro OSM (quote corrette per lo sporto dei balconi). Non modellati: la scritta dipinta sotto il balcone (niente scritte), la cassetta delle lettere, i cartelli stradali, il pluviale; il disegno a rombi delle grate. Fianco sud sul viale non verificato.",
+    "a": [282.7,-73.1],
+    "b": [283.3,-55.7],
+    "alto": 9.5,
+    "muro": "#e3c9b0",
+    "base": [0.5,"#cdb99a"],
+    "cornici": [
+      [1.15,0.04,0.02,"#c4a78c"],
+      [1.85,0.04,0.02,"#c4a78c"],
+      [2.55,0.04,0.02,"#c4a78c"],
+      [3.45,0.06,0.04,"#cdb299"],
+      [4.15,0.28,0.14,"#d8c4a4"],
+      [5.6,0.04,0.02,"#c4a78c"],
+      [6.5,0.04,0.02,"#c4a78c"],
+      [8,0.5,0.36,"#d9c6a6"],
+      [9.3,0.2,0.1,"#d9c6a6"]
+    ],
+    "lesene": [
+      [0.4,0,8,0.75,"#d5bd9c"],
+      [17,0,8,0.75,"#d5bd9c"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.33,6.47,9.63,12.8,16.05],"y":0,"w":1.36,"h":1.45,"c":"#cdb394","p":"#97866e","fr":0.16},
+      {"t":"vetrina","x":[3.33,6.47,9.63,12.8,16.05],"y":1.55,"w":1.36,"h":1.28,"c":"#cdb394","fr":0.16},
+      {"t":"pf","x":[3.45,9.65],"y":4.75,"w":1.05,"h":2.65,"c":"#cda88c","p":"#e3ded2"},
+      {"t":"pf","x":[6.55,12.75,15.9],"y":4.75,"w":1.05,"h":2.65,"c":"#cda88c"}
+    ],
+    "balconi": [
+      [5.3,13.9,4.75,0.85,"#cdb394","#8d8a82",[5.8,7.85,9.6,11.35,13.4]],
+      [2.75,4.15,4.75,0.35,"#cdb394","#8d8a82"],
+      [15.2,16.6,4.75,0.35,"#cdb394","#8d8a82"]
+    ]
+  },
+  {
+    "fonte": "SV 13 Via Libertà, mag 2025",
+    "nota": "Via Libertà 13, casa crema a tre piani (SV «13 Via Libertà», mag 2025, pano btgAFJZ_tbd8v5FqIJ-Cxg 40.8169306,16.4168551, heading 94, pitch 20/40/65): al piano terra una vetrina larga con la serranda alzata a metà, un tratto di muro bianco, il portone di legno 13 con la cassa della serranda sopra e l'oculo; al primo piano un balcone lungo su quattro mensole col parapetto a doghe orizzontali e due porte-finestre con le persiane brune; al secondo piano due balconcini, ciascuno su due mensole, dello stesso parapetto; cornicione. Misure ricavate dai pixel degli scatti sul muro OSM (quote corrette per lo sporto dei balconi). Indicativo: le porte-finestre del secondo piano (nascoste dai parapetti). Non modellati: insegna e manifesti della sede al piano terra, bandiere, lampione, cavi e tubi. La parte di destra dello stesso muro OSM è il fianco del palazzo moderno (riga a sé).",
+    "a": [294.4,-47.4],
+    "b": [294.1,-56],
+    "alto": 13.3,
+    "muro": "#efe4c8",
+    "base": [0.6,"#cfc3ab"],
+    "cornici": [
+      [4.95,0.12,0.06,"#e2d6ba"],
+      [12.55,0.5,0.35,"#e6dbc0"],
+      [13.05,0.25,0.14,"#d9cdb2"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.45],"y":0,"w":2.75,"h":3.9,"c":"#e2d6ba","p":"#b3a489","fr":0.1},
+      {"t":"porta","x":[6.05],"y":0,"w":1.45,"h":2.95,"c":"#e2d6ba","p":"#74341f","fr":0.1},
+      {"t":"garage","x":[6.05],"y":3,"w":1.45,"h":0.9,"c":"#e2d6ba","p":"#a9937a","fr":0.08},
+      {"t":"oculo","x":[6.2],"y":4.25,"w":0.75,"h":0.75,"c":"#e6dbc0"},
+      {"t":"pf","x":[1.25,5.9],"y":5.3,"w":1.55,"h":3,"c":"#e2d6ba","p":"#7c3a27"},
+      {"t":"pf","x":[2,6.35],"y":9.55,"w":1.2,"h":2.4,"c":"#e2d6ba","p":"#7c3a27"}
+    ],
+    "balconi": [
+      [0.05,7.8,5.25,0.95,"#d8ccb0","#cfc4aa",[0.35,3,5.15,7.1],"fasce"],
+      [0.5,3.4,9.55,0.65,"#d8ccb0","#d6ccb2",[0.8,3.05],"fasce"],
+      [4.7,8,9.55,0.65,"#d8ccb0","#d6ccb2",[5.05,7.7],"fasce"]
+    ]
+  },
+  {
+    "fonte": "SV 7 Via Libertà, mag 2025",
+    "nota": "Via Libertà 1–9, scuola media «Benedetto XIII», ala sud (SV «7 Via Libertà», mag 2025, pano AFz7vVVvZK2tcQLJnOiz5g 40.8170237,16.4168582, heading 274, pitch 18/45): corpo con due campate fra lesene piatte, tre piani di grandi finestre di legno a vetri piccoli (al primo e secondo piano porte-finestre con la ringhiera di ferro), piano terra con due finestroni con la grata, zoccolo chiaro, cornicione. Quote dai pixel dello scatto sul muro OSM. Non modellati: pluviale, cavi, lampione, cartelli di sosta.",
+    "a": [283.3,-55.7],
+    "b": [283.39,-44.3],
+    "alto": 14.6,
+    "muro": "#ebdcb4",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [
+      [4,0.25,0.12,"#e3d3a9"],
+      [14.1,0.45,0.28,"#e3d3a9"]
+    ],
+    "lesene": [
+      [3.9,1.05,14.1,0.6,"#f0e4c2"],
+      [6.98,1.05,14.1,0.8,"#f0e4c2"],
+      [10.6,1.05,14.1,0.7,"#f0e4c2"],
+      [4.83,1.3,3.5,0.08,"#8c8a80"],
+      [5.3,1.3,3.5,0.08,"#8c8a80"],
+      [5.77,1.3,3.5,0.08,"#8c8a80"],
+      [5.3,2.75,2.83,1.9,"#8c8a80"],
+      [8.18,1.3,3.5,0.08,"#8c8a80"],
+      [8.65,1.3,3.5,0.08,"#8c8a80"],
+      [9.12,1.3,3.5,0.08,"#8c8a80"],
+      [8.65,2.75,2.83,1.9,"#8c8a80"],
+      [4.84,4.55,7.65,0.08,"#8a4a30"],
+      [5.3,4.55,7.65,0.08,"#8a4a30"],
+      [5.76,4.55,7.65,0.08,"#8a4a30"],
+      [5.3,6.6,6.68,1.85,"#8a4a30"],
+      [8.19,4.55,7.65,0.08,"#8a4a30"],
+      [8.65,4.55,7.65,0.08,"#8a4a30"],
+      [9.11,4.55,7.65,0.08,"#8a4a30"],
+      [8.65,6.6,6.68,1.85,"#8a4a30"],
+      [4.84,8.8,11.55,0.08,"#8a4a30"],
+      [5.3,8.8,11.55,0.08,"#8a4a30"],
+      [5.76,8.8,11.55,0.08,"#8a4a30"],
+      [5.3,10.62,10.7,1.85,"#8a4a30"],
+      [8.19,8.8,11.55,0.08,"#8a4a30"],
+      [8.65,8.8,11.55,0.08,"#8a4a30"],
+      [9.11,8.8,11.55,0.08,"#8a4a30"],
+      [8.65,10.62,10.7,1.85,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"f","x":[5.3,8.65],"y":1.3,"w":1.9,"h":2.2,"c":"#d9cdab","fr":0.1},
+      {"t":"pf","x":[5.3,8.65],"y":4.55,"w":1.85,"h":3.1,"c":"#8a4a30","fr":0.1},
+      {"t":"pf","x":[5.3,8.65],"y":8.8,"w":1.85,"h":2.75,"c":"#8a4a30","fr":0.1}
+    ],
+    "balconi": [
+      [4.3,6.3,4.5,0.12,"#d9cdab","#3a3330"],
+      [7.65,9.65,4.5,0.12,"#d9cdab","#3a3330"],
+      [4.3,6.3,8.75,0.12,"#d9cdab","#3a3330"],
+      [7.65,9.65,8.75,0.12,"#d9cdab","#3a3330"]
+    ]
+  },
+  {
+    "fonte": "SV 7 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», corpo centrale (stesso pano, heading 274): tre piani di quattro finestre di legno a vetri, al piano terra tre finestroni con la grata e, sotto la pensilina piatta, il portone di legno; fasce marcapiano e cornicione. Non modellati: targa e scritte (niente scritte), condizionatori, pluviali.",
+    "a": [283.39,-44.3],
+    "b": [283.5,-29.8],
+    "alto": 14,
+    "muro": "#ebdcb4",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [
+      [4.05,0.35,0.18,"#e0cfa4"],
+      [9.05,0.3,0.1,"#e3d3a9"],
+      [13.5,0.4,0.3,"#e3d3a9"]
+    ],
+    "lesene": [
+      [1.48,1.3,3.45,0.08,"#8c8a80"],
+      [2,1.3,3.45,0.08,"#8c8a80"],
+      [2.52,1.3,3.45,0.08,"#8c8a80"],
+      [2,2.72,2.8,2.1,"#8c8a80"],
+      [4.57,1.3,3.45,0.08,"#8c8a80"],
+      [5.1,1.3,3.45,0.08,"#8c8a80"],
+      [5.62,1.3,3.45,0.08,"#8c8a80"],
+      [5.1,2.72,2.8,2.1,"#8c8a80"],
+      [7.67,1.3,3.45,0.08,"#8c8a80"],
+      [8.2,1.3,3.45,0.08,"#8c8a80"],
+      [8.72,1.3,3.45,0.08,"#8c8a80"],
+      [8.2,2.72,2.8,2.1,"#8c8a80"],
+      [1.48,5.4,7.75,0.08,"#8a4a30"],
+      [2,5.4,7.75,0.08,"#8a4a30"],
+      [2.52,5.4,7.75,0.08,"#8a4a30"],
+      [2,6.95,7.03,2.1,"#8a4a30"],
+      [4.57,5.4,7.75,0.08,"#8a4a30"],
+      [5.1,5.4,7.75,0.08,"#8a4a30"],
+      [5.62,5.4,7.75,0.08,"#8a4a30"],
+      [5.1,6.95,7.03,2.1,"#8a4a30"],
+      [7.67,5.4,7.75,0.08,"#8a4a30"],
+      [8.2,5.4,7.75,0.08,"#8a4a30"],
+      [8.72,5.4,7.75,0.08,"#8a4a30"],
+      [8.2,6.95,7.03,2.1,"#8a4a30"],
+      [10.78,5.4,7.75,0.08,"#8a4a30"],
+      [11.3,5.4,7.75,0.08,"#8a4a30"],
+      [11.83,5.4,7.75,0.08,"#8a4a30"],
+      [11.3,6.95,7.03,2.1,"#8a4a30"],
+      [1.48,9.7,11.9,0.08,"#8a4a30"],
+      [2,9.7,11.9,0.08,"#8a4a30"],
+      [2.52,9.7,11.9,0.08,"#8a4a30"],
+      [2,11.15,11.23,2.1,"#8a4a30"],
+      [4.57,9.7,11.9,0.08,"#8a4a30"],
+      [5.1,9.7,11.9,0.08,"#8a4a30"],
+      [5.62,9.7,11.9,0.08,"#8a4a30"],
+      [5.1,11.15,11.23,2.1,"#8a4a30"],
+      [7.67,9.7,11.9,0.08,"#8a4a30"],
+      [8.2,9.7,11.9,0.08,"#8a4a30"],
+      [8.72,9.7,11.9,0.08,"#8a4a30"],
+      [8.2,11.15,11.23,2.1,"#8a4a30"],
+      [10.78,9.7,11.9,0.08,"#8a4a30"],
+      [11.3,9.7,11.9,0.08,"#8a4a30"],
+      [11.83,9.7,11.9,0.08,"#8a4a30"],
+      [11.3,11.15,11.23,2.1,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"f","x":[2,5.1,8.2],"y":1.3,"w":2.1,"h":2.15,"c":"#d9cdab","fr":0.1},
+      {"t":"porta","x":[11.6],"y":0,"w":2.1,"h":2.95,"c":"#d9cdab","fr":0.1,"p":"#9a5a32"},
+      {"t":"f","x":[2,5.1,8.2,11.3],"y":5.4,"w":2.1,"h":2.35,"c":"#d9cdab","fr":0.1},
+      {"t":"f","x":[2,5.1,8.2,11.3],"y":9.7,"w":2.1,"h":2.2,"c":"#d9cdab","fr":0.1}
+    ],
+    "balconi": [[9.7,14.45,4.3,1,"#d9cdab","#d9cdab",null,"tettoia"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», torretta d’angolo con Via Matteotti, fronte est (SV «1 Via Libertà», mag 2025, pano aFsK-6s8Gpig2O7iw1xnng 40.8172132,16.416852, heading 240/274, pitch 22/30/45): finestrone con la grata al piano terra, balcone curvo di muratura che gira sull’angolo, sopra (nella riga sull’angolo) due finestre. Il balcone curvo è approssimato con tre tratti. Misure indicative dai pixel.",
+    "a": [284.2,-29.8],
+    "b": [284.4,-24.8],
+    "alto": 13.9,
+    "muro": "#e5d5ab",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [[4.05,0.35,0.18,"#dbc99e"]],
+    "lesene": [
+      [1.23,1.5,3.7,0.08,"#8c6a45"],
+      [1.75,1.5,3.7,0.08,"#8c6a45"],
+      [2.27,1.5,3.7,0.08,"#8c6a45"],
+      [1.75,2.95,3.03,2.1,"#8c6a45"]
+    ],
+    "apri": [{"t":"f","x":[1.75],"y":1.5,"w":2.1,"h":2.2,"c":"#cdbd93","fr":0.1}],
+    "balconi": [[2.3,5.05,4.5,0.9,"#d8cbab","#e2d6b6",null,"pieno"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», angolo curvo della torretta, primo tratto (stessi scatti): due finestre di legno a vetri sopra il balcone curvo di muratura; in alto liscio. Il manifesto al piano terra non si disegna.",
+    "a": [284.4,-24.8],
+    "b": [283.6,-23.4],
+    "alto": 21,
+    "muro": "#e5d5ab",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [[20.55,0.45,0.25,"#dbc99e"]],
+    "lesene": [
+      [0.46,6.1,8,0.08,"#8a4a30"],
+      [0.8,6.1,8,0.08,"#8a4a30"],
+      [1.14,6.1,8,0.08,"#8a4a30"],
+      [0.8,7.35,7.43,1.35,"#8a4a30"],
+      [0.48,9.15,11.7,0.08,"#8a4a30"],
+      [0.8,9.15,11.7,0.08,"#8a4a30"],
+      [1.12,9.15,11.7,0.08,"#8a4a30"],
+      [0.8,10.83,10.91,1.3,"#8a4a30"]
+    ],
+    "apri": [
+      {"t":"f","x":[0.8],"y":6.1,"w":1.35,"h":1.9,"c":"#cdbd93","fr":0.1},
+      {"t":"f","x":[0.8],"y":9.15,"w":1.3,"h":2.55,"c":"#cdbd93","fr":0.1}
+    ],
+    "balconi": [[0,1.62,4.5,0.9,"#d8cbab","#e2d6b6",null,"pieno"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», angolo curvo della torretta, secondo tratto verso Via Matteotti (stessi scatti): liscio, col balcone curvo. Le aperture al piano terra sul lato nord sono nella riga di Via Matteotti.",
+    "a": [283.6,-23.4],
+    "b": [282.5,-22.6],
+    "alto": 21,
+    "muro": "#e5d5ab",
+    "base": [1.05,"#eee8d8"],
+    "cornici": [[20.55,0.45,0.25,"#dbc99e"]],
+    "balconi": [[0,1.36,4.5,0.8,"#d8cbab","#e2d6b6",null,"pieno"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Scuola «Benedetto XIII», parte alta della torretta sopra il tetto (stessi scatti): blocco pieno di circa 7 m, liscio, col cornicione piatto; altezza indicativa (21 m, letta dai pixel). Bandiere non modellate.",
+    "a": [283.85,-29.8],
+    "b": [284.05,-24.8],
+    "alto": 21,
+    "da": 13.8,
+    "muro": "#e5d5ab",
+    "corpo": [3.2,"#c9bb96"],
+    "cornici": [[20.55,0.45,0.25,"#dbc99e"]]
+  },
+  {
+    "fonte": "SV 15 Via Libertà, mag 2025",
+    "nota": "Fianco su Via Libertà del palazzo moderno di Viale Orsini 71, ingresso (SV «15 Via Libertà», mag 2025, pano XdUI2boO3TRO4n5yLRgCTg 40.8168388,16.4168482, heading 94/110, pitch 25/40): alta porta di legno e vetro nel rivestimento chiaro; sopra, i solai ocra a sbalzo con le ringhiere bianche, sette piani come sul fronte del viale. NON VERIFICATO il numero esatto dei piani alti.",
+    "a": [294.1,-56],
+    "b": [294,-58.6],
+    "alto": 24.4,
+    "muro": "#c9b89a",
+    "base": [4.6,"#d8c6aa"],
+    "cornici": [
+      [4.58,0.32,0.9,"#b9966a"],
+      [7.58,0.32,0.9,"#b9966a"],
+      [10.58,0.32,0.9,"#b9966a"],
+      [13.58,0.32,0.9,"#b9966a"],
+      [16.58,0.32,0.9,"#b9966a"],
+      [19.58,0.32,0.9,"#b9966a"],
+      [22.58,0.32,0.9,"#b9966a"]
+    ],
+    "apri": [{"t":"porta","x":[1.3],"y":0,"w":1.3,"h":4.2,"c":"#d8c6aa","fr":0.12,"p":"#8c4a26"}],
+    "balconi": [
+      [1.3,2.6,4.9,0.9,"#b9966a","#eeece4"],
+      [1.3,2.6,7.9,0.9,"#b9966a","#eeece4"],
+      [1.3,2.6,10.9,0.9,"#b9966a","#eeece4"],
+      [1.3,2.6,13.9,0.9,"#b9966a","#eeece4"],
+      [1.3,2.6,16.9,0.9,"#b9966a","#eeece4"],
+      [1.3,2.6,19.9,0.9,"#b9966a","#eeece4"]
+    ]
+  },
+  {
+    "fonte": "SV 15 Via Libertà, mag 2025",
+    "nota": "Stesso fianco, secondo tratto (stessi scatti): al piano terra rivestimento chiaro con due finestrelle alte con la grata; sopra il balcone di sinistra e la fascia di vetri fra i montanti bianchi con le porte-finestre dalle tapparelle rosse. Il contorno OSM è quello dei solai a sbalzo: il piano terra vero sta arretrato, qui lo si disegna sul contorno.",
+    "a": [292.8,-58.7],
+    "b": [292.9,-62],
+    "alto": 24.4,
+    "muro": "#c9b89a",
+    "base": [4.6,"#d8c6aa"],
+    "cornici": [
+      [4.58,0.32,0.6,"#b9966a"],
+      [7.58,0.32,0.6,"#b9966a"],
+      [10.58,0.32,0.6,"#b9966a"],
+      [13.58,0.32,0.6,"#b9966a"],
+      [16.58,0.32,0.6,"#b9966a"],
+      [19.58,0.32,0.6,"#b9966a"],
+      [22.58,0.32,0.6,"#b9966a"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[0.45,1.8],"y":3.85,"w":0.95,"h":0.55,"c":"#a99e8c","fr":0.04},
+      {"t":"vetrina","x":[2.1],"y":4.95,"w":2.2,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[1.55,2.65],"y":6.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[2.1],"y":7.95,"w":2.2,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[1.55,2.65],"y":9.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[2.1],"y":10.95,"w":2.2,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[1.55,2.65],"y":12.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[2.1],"y":13.95,"w":2.2,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[1.55,2.65],"y":15.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[2.1],"y":16.95,"w":2.2,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[1.55,2.65],"y":18.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[2.1],"y":19.95,"w":2.2,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[1.55,2.65],"y":21.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"}
+    ],
+    "balconi": [
+      [0,0.9,4.9,0.6,"#b9966a","#eeece4"],
+      [0,0.9,7.9,0.6,"#b9966a","#eeece4"],
+      [0,0.9,10.9,0.6,"#b9966a","#eeece4"],
+      [0,0.9,13.9,0.6,"#b9966a","#eeece4"],
+      [0,0.9,16.9,0.6,"#b9966a","#eeece4"],
+      [0,0.9,19.9,0.6,"#b9966a","#eeece4"]
+    ]
+  },
+  {
+    "fonte": "SV 15 Via Libertà, mag 2025",
+    "nota": "Stesso fianco, tratto verso Viale Orsini (stessi scatti): al piano terra la vetrina in cornice sotto il pannello chiaro, rivestimento di pietra; sopra la fine della fascia di vetri e il balcone grande a sbalzo con la ringhiera bianca. Angolo sud non verificato. Lastra di ottone e lampada non modellate.",
+    "a": [288.7,-62.1],
+    "b": [289,-70.9],
+    "alto": 24.4,
+    "muro": "#c9b89a",
+    "base": [4.6,"#d8c6aa"],
+    "cornici": [
+      [4.58,0.32,0.25,"#b9966a"],
+      [7.58,0.32,0.25,"#b9966a"],
+      [10.58,0.32,0.25,"#b9966a"],
+      [13.58,0.32,0.25,"#b9966a"],
+      [16.58,0.32,0.25,"#b9966a"],
+      [19.58,0.32,0.25,"#b9966a"],
+      [22.58,0.32,0.25,"#b9966a"]
+    ],
+    "lesene": [[3.3,3.05,4.55,2.3,"#e6ddc8"]],
+    "apri": [
+      {"t":"vetrina","x":[3.3],"y":0,"w":1.9,"h":3,"c":"#e6ddc8","fr":0.2},
+      {"t":"vetrina","x":[0.8],"y":4.95,"w":1.4,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[0.8],"y":6.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[0.8],"y":7.95,"w":1.4,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[0.8],"y":9.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[0.8],"y":10.95,"w":1.4,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[0.8],"y":12.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[0.8],"y":13.95,"w":1.4,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[0.8],"y":15.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[0.8],"y":16.95,"w":1.4,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[0.8],"y":18.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"},
+      {"t":"vetrina","x":[0.8],"y":19.95,"w":1.4,"h":0.9,"c":"#e8e4da","fr":0.06},
+      {"t":"pf","x":[0.8],"y":21.2,"w":1,"h":1.35,"c":"#8a5a40","fr":0.08,"p":"#c76b52"}
+    ],
+    "balconi": [
+      [1.5,6.1,4.9,0.3,"#b9966a","#eeece4"],
+      [1.5,6.1,7.9,0.3,"#b9966a","#eeece4"],
+      [1.5,6.1,10.9,0.3,"#b9966a","#eeece4"],
+      [1.5,6.1,13.9,0.3,"#b9966a","#eeece4"],
+      [1.5,6.1,16.9,0.3,"#b9966a","#eeece4"],
+      [1.5,6.1,19.9,0.3,"#b9966a","#eeece4"]
+    ]
+  },
+  {
+    "fonte": "SV 2–8 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 2–8, palazzo a cinque campate alterne rosse e chiare, campata nord (rossa) (SV «2» e «8 Corso Aldo Moro», ott 2025, pano SYemPXkRidk1232EArpeCg 40.8203078,16.4172589 e 97KzJfNM2lA_QCCZAccC-w 40.8204948,16.4173251): al piano terra un grande arco (vetrina con la lunetta) e due grate del seminterrato, al primo piano la porta-finestra col balconcino e il timpano, cornicione. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: insegne (niente pubblicità), pluviali, lampioni, alberi.",
+    "a": [335.3,345],
+    "b": [334.03,339.24],
+    "alto": 12.5,
+    "muro": "#b4533c",
+    "base": [2.2,"#c3b59a"],
+    "corpo": [4.5,"#b7a98d"],
+    "cornici": [
+      [5.95,0.35,0.22,"#eee4cc"],
+      [11.6,0.5,0.4,"#eee4cc"],
+      [12.15,0.3,0.14,"#eee4cc"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.95,4.95],"y":0.45,"w":0.85,"h":0.8,"c":"#c3b59a","fr":0.08,"p":"#5d5a52"},
+      {"t":"arco","x":[2.95],"y":0,"w":2.4,"h":5.05,"c":"#eee4cc","fr":0.1,"p":"#aeb8b6"},
+      {"t":"pf","x":[2.95],"y":6.75,"w":1.25,"h":2.85,"c":"#eee4cc","fr":0.24,"tim":"cappello"}
+    ],
+    "balconi": [[1.7,4.2,6.75,0.6,"#eee4cc","#3a3a3e",[2.05,3.85]]],
+    "lesene": [
+      [0.22,0,11.6,0.42,"#eee4cc"],
+      [5.68,0,11.6,0.42,"#eee4cc"]
+    ]
+  },
+  {
+    "fonte": "SV 2–8 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 2–8, palazzo a cinque campate alterne rosse e chiare, campata chiara a nord (SV «2» e «8 Corso Aldo Moro», ott 2025, pano SYemPXkRidk1232EArpeCg 40.8203078,16.4172589 e 97KzJfNM2lA_QCCZAccC-w 40.8204948,16.4173251): al piano terra un grande arco (vetrina con la lunetta) e due grate del seminterrato, al primo piano la porta-finestra col balconcino e il timpano, cornicione. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: insegne (niente pubblicità), pluviali, lampioni, alberi.",
+    "a": [334.03,339.24],
+    "b": [332.76,333.48],
+    "alto": 12.5,
+    "muro": "#e3d4b4",
+    "base": [2.2,"#c3b59a"],
+    "corpo": [4.5,"#b7a98d"],
+    "cornici": [
+      [2.9,0.07,0.04,"#cbbb98"],
+      [3.55,0.07,0.04,"#cbbb98"],
+      [4.2,0.07,0.04,"#cbbb98"],
+      [7.4,0.06,0.03,"#cbbb98"],
+      [8.2,0.06,0.03,"#cbbb98"],
+      [9,0.06,0.03,"#cbbb98"],
+      [9.8,0.06,0.03,"#cbbb98"],
+      [10.6,0.06,0.03,"#cbbb98"],
+      [5.95,0.35,0.22,"#eee4cc"],
+      [11.6,0.5,0.4,"#eee4cc"],
+      [12.15,0.3,0.14,"#eee4cc"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.95,4.95],"y":0.45,"w":0.85,"h":0.8,"c":"#c3b59a","fr":0.08,"p":"#5d5a52"},
+      {"t":"arco","x":[2.95],"y":0,"w":2.4,"h":5.05,"c":"#eee4cc","fr":0.1,"p":"#aeb8b6"},
+      {"t":"pf","x":[2.95],"y":6.75,"w":1.25,"h":2.85,"c":"#eee4cc","fr":0.24,"tim":"cappello"}
+    ],
+    "balconi": [[1.7,4.2,6.75,0.6,"#eee4cc","#3a3a3e",[2.05,3.85]]],
+    "lesene": [
+      [0.3,0,11.6,0.55,"#e9dcc0"],
+      [5.6,0,11.6,0.55,"#e9dcc0"]
+    ]
+  },
+  {
+    "fonte": "SV 2–8 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 2–8, palazzo a cinque campate alterne rosse e chiare, campata centrale col portone (SV «2» e «8 Corso Aldo Moro», ott 2025, pano SYemPXkRidk1232EArpeCg 40.8203078,16.4172589 e 97KzJfNM2lA_QCCZAccC-w 40.8204948,16.4173251): al piano terra un grande arco col portone di legno e due grate del seminterrato, al primo piano la porta-finestra col balcone lungo e il timpano, cornicione. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: insegne (niente pubblicità), pluviali, lampioni, alberi.",
+    "a": [332.76,333.48],
+    "b": [331.5,327.72],
+    "alto": 12.5,
+    "muro": "#b4533c",
+    "base": [6.1,"#e3d4b4"],
+    "corpo": [4.5,"#b7a98d"],
+    "cornici": [
+      [2.9,0.07,0.04,"#cbbb98"],
+      [3.55,0.07,0.04,"#cbbb98"],
+      [4.2,0.07,0.04,"#cbbb98"],
+      [5.95,0.35,0.22,"#eee4cc"],
+      [11.6,0.5,0.4,"#eee4cc"],
+      [12.15,0.3,0.14,"#eee4cc"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.95,4.95],"y":0.45,"w":0.85,"h":0.8,"c":"#c3b59a","fr":0.08,"p":"#5d5a52"},
+      {"t":"arco","x":[2.95],"y":0,"w":2.4,"h":5.05,"c":"#eee4cc","fr":0.1,"p":"#7a3a22"},
+      {"t":"pf","x":[2.95],"y":6.75,"w":1.25,"h":2.85,"c":"#eee4cc","fr":0.24,"tim":"lunetta"}
+    ],
+    "balconi": [[0.25,5.65,6.75,0.7,"#eee4cc","#3a3a3e",[0.8,2.95,5.1]]]
+  },
+  {
+    "fonte": "SV 2–8 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 2–8, palazzo a cinque campate alterne rosse e chiare, campata chiara a sud (SV «2» e «8 Corso Aldo Moro», ott 2025, pano SYemPXkRidk1232EArpeCg 40.8203078,16.4172589 e 97KzJfNM2lA_QCCZAccC-w 40.8204948,16.4173251): al piano terra un grande arco (vetrina con la lunetta) e due grate del seminterrato, al primo piano la porta-finestra col balconcino e il timpano, cornicione. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: insegne (niente pubblicità), pluviali, lampioni, alberi.",
+    "a": [331.5,327.72],
+    "b": [330.23,321.96],
+    "alto": 12.5,
+    "muro": "#e3d4b4",
+    "base": [2.2,"#c3b59a"],
+    "corpo": [4.5,"#b7a98d"],
+    "cornici": [
+      [2.9,0.07,0.04,"#cbbb98"],
+      [3.55,0.07,0.04,"#cbbb98"],
+      [4.2,0.07,0.04,"#cbbb98"],
+      [7.4,0.06,0.03,"#cbbb98"],
+      [8.2,0.06,0.03,"#cbbb98"],
+      [9,0.06,0.03,"#cbbb98"],
+      [9.8,0.06,0.03,"#cbbb98"],
+      [10.6,0.06,0.03,"#cbbb98"],
+      [5.95,0.35,0.22,"#eee4cc"],
+      [11.6,0.5,0.4,"#eee4cc"],
+      [12.15,0.3,0.14,"#eee4cc"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.95,4.95],"y":0.45,"w":0.85,"h":0.8,"c":"#c3b59a","fr":0.08,"p":"#5d5a52"},
+      {"t":"arco","x":[2.95],"y":0,"w":2.4,"h":5.05,"c":"#eee4cc","fr":0.1,"p":"#aeb8b6"},
+      {"t":"pf","x":[2.95],"y":6.75,"w":1.25,"h":2.85,"c":"#eee4cc","fr":0.24,"tim":"cappello"}
+    ],
+    "balconi": [[1.7,4.2,6.75,0.6,"#eee4cc","#3a3a3e",[2.05,3.85]]],
+    "lesene": [
+      [0.3,0,11.6,0.55,"#e9dcc0"],
+      [5.6,0,11.6,0.55,"#e9dcc0"]
+    ]
+  },
+  {
+    "fonte": "SV 2–8 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 2–8, palazzo a cinque campate alterne rosse e chiare, campata sud (rossa) (SV «2» e «8 Corso Aldo Moro», ott 2025, pano SYemPXkRidk1232EArpeCg 40.8203078,16.4172589 e 97KzJfNM2lA_QCCZAccC-w 40.8204948,16.4173251): al piano terra un grande arco (vetrina con la lunetta) e due grate del seminterrato, al primo piano la porta-finestra col balconcino e il timpano, cornicione. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: insegne (niente pubblicità), pluviali, lampioni, alberi.",
+    "a": [330.23,321.96],
+    "b": [328.96,316.2],
+    "alto": 12.5,
+    "muro": "#b4533c",
+    "base": [2.2,"#c3b59a"],
+    "corpo": [4.5,"#b7a98d"],
+    "cornici": [
+      [5.95,0.35,0.22,"#eee4cc"],
+      [11.6,0.5,0.4,"#eee4cc"],
+      [12.15,0.3,0.14,"#eee4cc"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.95,4.95],"y":0.45,"w":0.85,"h":0.8,"c":"#c3b59a","fr":0.08,"p":"#5d5a52"},
+      {"t":"arco","x":[2.95],"y":0,"w":2.4,"h":5.05,"c":"#eee4cc","fr":0.1,"p":"#aeb8b6"},
+      {"t":"pf","x":[2.95],"y":6.75,"w":1.25,"h":2.85,"c":"#eee4cc","fr":0.24,"tim":"cappello"}
+    ],
+    "balconi": [[1.7,4.2,6.75,0.6,"#eee4cc","#3a3a3e",[2.05,3.85]]],
+    "lesene": [
+      [0.22,0,11.6,0.42,"#eee4cc"],
+      [5.68,0,11.6,0.42,"#eee4cc"]
+    ]
+  },
+  {
+    "fonte": "SV 11 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 11, grande palazzo neoclassico (SV «11 Corso Aldo Moro», ott 2025, pano _NymXwLecAj31wHVJzltxw 40.8206696,16.4173906 (heading 105, pitch 25) e 97KzJfNM2lA_QCCZAccC-w): sette assi fra otto colonne giganti ioniche (qui paraste piatte), portone ad arco centrale, finestre con le inferriate e finestrelle del seminterrato al piano terra bugnato; al primo piano porte-finestre con le persiane e i timpani triangolari, balcone lungo sui tre assi centrali e balconcini sugli altri, ferro battuto; stemma, trabeazione, cornicione e attico, cantonali bugnati. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: i fregi, le volute dei capitelli, la targa, il lampione.",
+    "a": [344.33,378],
+    "b": [335.3,345],
+    "alto": 19,
+    "muro": "#ecd4a8",
+    "base": [1.15,"#c9ad84"],
+    "corpo": [5,"#ab9d80"],
+    "cornici": [
+      [1.15,0.2,0.14,"#c4ac7c"],
+      [2,0.07,0.04,"#c4ac7c"],
+      [2.65,0.07,0.04,"#c4ac7c"],
+      [3.35,0.07,0.04,"#c4ac7c"],
+      [4.05,0.07,0.04,"#c4ac7c"],
+      [4.75,0.07,0.04,"#c4ac7c"],
+      [5.45,0.07,0.04,"#c4ac7c"],
+      [6.15,0.07,0.04,"#c4ac7c"],
+      [6.85,0.55,0.4,"#f0e3c6"],
+      [14.15,0.3,0.16,"#f0e3c6"],
+      [14.6,0.12,0.1,"#c4ac7c"],
+      [16,0.45,0.35,"#f0e3c6"],
+      [16.45,0.5,0.75,"#f0e3c6"],
+      [18.55,0.45,0.25,"#f0e3c6"]
+    ],
+    "lesene": [
+      [2.8,7.45,13.4,0.75,"#f0e3c6"],
+      [7,7.45,13.4,0.75,"#f0e3c6"],
+      [11.2,7.45,13.4,0.75,"#f0e3c6"],
+      [15.4,7.45,13.4,0.75,"#f0e3c6"],
+      [19.6,7.45,13.4,0.75,"#f0e3c6"],
+      [23.7,7.45,13.4,0.75,"#f0e3c6"],
+      [27.7,7.45,13.4,0.75,"#f0e3c6"],
+      [31.6,7.45,13.4,0.75,"#f0e3c6"],
+      [2.8,13.4,13.9,1.05,"#f0e3c6"],
+      [7,13.4,13.9,1.05,"#f0e3c6"],
+      [11.2,13.4,13.9,1.05,"#f0e3c6"],
+      [15.4,13.4,13.9,1.05,"#f0e3c6"],
+      [19.6,13.4,13.9,1.05,"#f0e3c6"],
+      [23.7,13.4,13.9,1.05,"#f0e3c6"],
+      [27.7,13.4,13.9,1.05,"#f0e3c6"],
+      [31.6,13.4,13.9,1.05,"#f0e3c6"],
+      [2.8,7,7.5,0.95,"#f0e3c6"],
+      [7,7,7.5,0.95,"#f0e3c6"],
+      [11.2,7,7.5,0.95,"#f0e3c6"],
+      [15.4,7,7.5,0.95,"#f0e3c6"],
+      [19.6,7,7.5,0.95,"#f0e3c6"],
+      [23.7,7,7.5,0.95,"#f0e3c6"],
+      [27.7,7,7.5,0.95,"#f0e3c6"],
+      [31.6,7,7.5,0.95,"#f0e3c6"],
+      [0.85,1.3,16,1.5,"#dcc595"],
+      [33.35,1.3,16,1.5,"#dcc595"],
+      [17.5,12.55,13.55,0.8,"#5b4a3c"],
+      [4.6,2.7,4.95,0.05,"#2f2d33"],
+      [4.9,2.7,4.95,0.05,"#2f2d33"],
+      [5.2,2.7,4.95,0.05,"#2f2d33"],
+      [4.9,3.8,3.86,1.2,"#2f2d33"],
+      [8.8,2.7,4.95,0.05,"#2f2d33"],
+      [9.1,2.7,4.95,0.05,"#2f2d33"],
+      [9.4,2.7,4.95,0.05,"#2f2d33"],
+      [9.1,3.8,3.86,1.2,"#2f2d33"],
+      [13,2.7,4.95,0.05,"#2f2d33"],
+      [13.3,2.7,4.95,0.05,"#2f2d33"],
+      [13.6,2.7,4.95,0.05,"#2f2d33"],
+      [13.3,3.8,3.86,1.2,"#2f2d33"],
+      [21.4,2.7,4.95,0.05,"#2f2d33"],
+      [21.7,2.7,4.95,0.05,"#2f2d33"],
+      [22,2.7,4.95,0.05,"#2f2d33"],
+      [21.7,3.8,3.86,1.2,"#2f2d33"],
+      [25.5,2.7,4.95,0.05,"#2f2d33"],
+      [25.8,2.7,4.95,0.05,"#2f2d33"],
+      [26.1,2.7,4.95,0.05,"#2f2d33"],
+      [25.8,3.8,3.86,1.2,"#2f2d33"],
+      [29.3,2.7,4.95,0.05,"#2f2d33"],
+      [29.6,2.7,4.95,0.05,"#2f2d33"],
+      [29.9,2.7,4.95,0.05,"#2f2d33"],
+      [29.6,3.8,3.86,1.2,"#2f2d33"]
+    ],
+    "apri": [
+      {"t":"arco","x":[17.5],"y":0,"w":3.5,"h":5.9,"c":"#f0e3c6","fr":0.1,"p":"#70747a"},
+      {"t":"f","x":[4.9,9.1,13.3,21.7,25.8,29.6],"y":2.7,"w":1.2,"h":2.3,"c":"#f0e3c6","fr":0.18},
+      {"t":"garage","x":[4.9,9.1,13.3,21.7,25.8,29.6],"y":0.3,"w":0.9,"h":0.7,"c":"#dcc595","fr":0.08,"p":"#55524a"},
+      {"t":"pf","x":[4.9,9.1,13.3,21.7,25.8,29.6,17.5],"y":7.65,"w":1.55,"h":2.75,"c":"#f0e3c6","fr":0.22,"p":"#6c7385","tim":"triangolo"}
+    ],
+    "balconi": [
+      [11.7,23.3,7.5,0.95,"#f0e3c6","#2f2d33",[12,15.4,19.6,23]],
+      [3.3,6.5,7.5,0.75,"#f0e3c6","#2f2d33",[3.6,6.2]],
+      [7.5,10.7,7.5,0.75,"#f0e3c6","#2f2d33",[7.8,10.4]],
+      [24.2,27.4,7.5,0.75,"#f0e3c6","#2f2d33",[24.5,27.1]],
+      [28,31.2,7.5,0.75,"#f0e3c6","#2f2d33",[28.3,30.9]]
+    ]
+  },
+  {
+    "fonte": "SV 11 Corso Aldo Moro, ott 2025",
+    "nota": "Stesso palazzo, campata a nord del cantonale (stessi scatti): una porta-finestra con balconcino e persiane, una finestra con l’inferriata al piano terra, stesso bugnato. Altezza e cornici NON VERIFICATE (viste solo di sbieco).",
+    "a": [345.7,383],
+    "b": [344.33,378],
+    "alto": 17,
+    "muro": "#ecd4a8",
+    "base": [1.15,"#c9ad84"],
+    "corpo": [4,"#ab9d80"],
+    "cornici": [
+      [1.15,0.2,0.14,"#c4ac7c"],
+      [2,0.07,0.04,"#c4ac7c"],
+      [2.65,0.07,0.04,"#c4ac7c"],
+      [3.35,0.07,0.04,"#c4ac7c"],
+      [4.05,0.07,0.04,"#c4ac7c"],
+      [4.75,0.07,0.04,"#c4ac7c"],
+      [5.45,0.07,0.04,"#c4ac7c"],
+      [6.15,0.07,0.04,"#c4ac7c"],
+      [6.85,0.55,0.4,"#f0e3c6"],
+      [16.4,0.5,0.45,"#f0e3c6"]
+    ],
+    "lesene": [
+      [0.6,1.3,16,0.9,"#dcc595"],
+      [2.7,2.7,4.95,0.05,"#2f2d33"],
+      [3,2.7,4.95,0.05,"#2f2d33"],
+      [3.3,2.7,4.95,0.05,"#2f2d33"]
+    ],
+    "apri": [
+      {"t":"f","x":[3],"y":2.7,"w":1.2,"h":2.3,"c":"#f0e3c6","fr":0.18},
+      {"t":"pf","x":[3],"y":7.65,"w":1.45,"h":2.75,"c":"#f0e3c6","fr":0.22,"p":"#6c7385","tim":"triangolo"}
+    ],
+    "balconi": [[1.5,4.5,7.5,0.75,"#f0e3c6","#2f2d33"]]
+  },
+  {
+    "fonte": "SV 24 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 24, casa rosa a più piani accanto al vicolo col cancello verde (SV «24 Corso Aldo Moro», ott 2025, pano EX21i6Wml4kD13BK5m9LHg 40.8210181,16.41751, heading 110/60): portone ad arco con la finestrella sopra, la vetrina della bottega, al primo piano porte-finestre con le persiane brune (balcone lungo e balconcino), al secondo due finestre con le mostre, al terzo due balconcini; cornicione. L’attico arretrato sopra il cornicione non è modellato. Quote indicative.",
+    "a": [356.02,406.8],
+    "b": [354.3,400],
+    "alto": 16.6,
+    "muro": "#e7ccc9",
+    "base": [1.6,"#c4b6a2"],
+    "corpo": [5,"#a99a86",7],
+    "cornici": [
+      [6.95,0.25,0.15,"#e8e2d6"],
+      [15.9,0.45,0.35,"#e8e2d6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[5.55],"y":0,"w":1.4,"h":3.95,"c":"#e8e2d6","fr":0.1,"p":"#8e4e26"},
+      {"t":"f","x":[5.55],"y":4.55,"w":1.1,"h":1.05,"c":"#e8e2d6","fr":0.1},
+      {"t":"vetrina","x":[1.85],"y":0,"w":2.1,"h":3,"c":"#d9cfc0","fr":0.14},
+      {"t":"pf","x":[1.7,5.25],"y":7.3,"w":1.2,"h":3,"c":"#e8e2d6","fr":0.18,"p":"#8a4f2e","tim":"cappello"},
+      {"t":"pf","x":[1.7,5.25],"y":10.9,"w":1.1,"h":2.2,"c":"#e8e2d6","fr":0.16,"p":"#8a4f2e","tim":"cappello"},
+      {"t":"pf","x":[1.7,5.25],"y":13.35,"w":1.05,"h":2.3,"c":"#e8e2d6","fr":0.14}
+    ],
+    "balconi": [
+      [0.2,4,7.3,0.8,"#e8e2d6","#2f2d33"],
+      [4.4,6.5,7.3,0.7,"#e8e2d6","#2f2d33"],
+      [0.6,3,13.35,0.65,"#e8e2d6","#2f2d33"],
+      [4.2,6.4,13.35,0.65,"#e8e2d6","#2f2d33"]
+    ]
+  },
+  {
+    "fonte": "SV 30 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 30, casa grigio chiaro a tre assi con lo zoccolo rosso (SV «30 Corso Aldo Moro», ott 2025, pano mSyJHScxkZxiGwe6wAgG3w 40.8211056,16.4175396, heading 105, pitch 25): al piano terra la saracinesca sotto l’arco con la lunetta e la porta a grata dorata; al primo piano la porta-finestra col balcone lungo al centro e due finestre; al secondo tre porte-finestre con la ringhiera a filo; cornicione. Piano terra del primo asse NON VERIFICATO (coperto). Quote e posizioni indicative (lo scatto ha qualche metro di errore). Targhe e insegne non modellate.",
+    "a": [358.48,416.5],
+    "b": [356.02,406.8],
+    "alto": 16.4,
+    "muro": "#dcd9cf",
+    "base": [6.2,"#bd625a"],
+    "corpo": [5,"#9c978c",7],
+    "cornici": [
+      [6.2,0.3,0.2,"#e8e4da"],
+      [15.9,0.45,0.35,"#e8e4da"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.7],"y":0,"w":2.6,"h":3.55,"c":"#e8e4da","fr":0.2,"p":"#5d605e"},
+      {"t":"arco","x":[4.7],"y":3.6,"w":2.6,"h":1.4,"c":"#e8e4da","fr":0.1,"p":"#e4e0d6"},
+      {"t":"porta","x":[8.1],"y":0,"w":1.25,"h":3.1,"c":"#e8e4da","fr":0.1,"p":"#7a6a3a"},
+      {"t":"pf","x":[4.7],"y":7.4,"w":1.4,"h":2.9,"c":"#e8e4da","fr":0.2,"p":"#d8d2c2","tim":"cappello"},
+      {"t":"f","x":[8.1],"y":8.3,"w":1.15,"h":1.65,"c":"#e8e4da","fr":0.2,"tim":"cappello"},
+      {"t":"f","x":[1.5],"y":7.9,"w":1.15,"h":2.2,"c":"#e8e4da","fr":0.2,"tim":"cappello"},
+      {"t":"pf","x":[1.5,4.7,8.1],"y":12.55,"w":1.1,"h":2.05,"c":"#e8e4da","fr":0.12}
+    ],
+    "balconi": [
+      [2.6,6.9,7.4,0.85,"#e8e4da","#2f2d33"],
+      [0.85,2.15,12.55,0.2,"#e8e4da","#2f2d33"],
+      [4,5.4,12.55,0.2,"#e8e4da","#2f2d33"],
+      [7.4,8.8,12.55,0.2,"#e8e4da","#2f2d33"]
+    ]
+  },
+  {
+    "fonte": "SV 30 Corso Aldo Moro, ott 2025 (attico)",
+    "nota": "Corso Aldo Moro 30, piano attico rosa sopra la casa grigia (stessi scatti): due porte-finestre con il balconcino dal fronte rosso e la veranda a vetri sul tetto. Arretramento reale non ricostruibile: qui sul filo. Indicativo.",
+    "a": [358.25,416.3],
+    "b": [356.2,408],
+    "alto": 20.4,
+    "da": 16.3,
+    "muro": "#dca49a",
+    "corpo": [5,"#6b6f73"],
+    "cornici": [[20.3,0.25,0.15,"#e8e4da"]],
+    "apri": [{"t":"pf","x":[2.2,6.2],"y":17.25,"w":1.3,"h":2.35,"c":"#e8e4da","fr":0.1}],
+    "balconi": [
+      [1.1,3.4,17.25,0.6,"#b0483c","#2f2d33"],
+      [5,7.4,17.25,0.6,"#b0483c","#2f2d33"]
+    ]
+  },
+  {
+    "fonte": "SV 38 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 38, palazzina moderna d’angolo (SV «38 Corso Aldo Moro», ott 2025, pano n2vrYNr2kQm7NGKZCMcSEg 40.8212769, 16.4175949, heading 105, pitch 25): piano terra con vetrine fra lesene di pietra chiara; due piani con tre balconi ciascuno (uno stretto, uno lungo con due porte-finestre, un terzo) e persiane di legno; in alto la loggia dell’attico con le lesene e la soletta di copertura. Non modellate le insegne.",
+    "a": [361.7,429.2],
+    "b": [358.48,416.5],
+    "alto": 13.6,
+    "muro": "#e6e2d8",
+    "base": [0.4,"#bdb4a2"],
+    "corpo": [6,"#b9b2a4",6],
+    "cornici": [
+      [4.55,0.25,0.12,"#d9d4c9"],
+      [10.9,0.25,0.15,"#d9d4c9"],
+      [13.25,0.35,0.6,"#efece4"]
+    ],
+    "lesene": [
+      [0.3,0.4,4.55,0.55,"#eeeae0"],
+      [4.05,0.4,4.55,0.55,"#eeeae0"],
+      [8.6,0.4,4.55,0.55,"#eeeae0"],
+      [12.75,0.4,4.55,0.55,"#eeeae0"],
+      [0.3,10.9,13.25,0.45,"#eeeae0"],
+      [4.2,10.9,13.25,0.45,"#eeeae0"],
+      [8.6,10.9,13.25,0.45,"#eeeae0"],
+      [12.75,10.9,13.25,0.45,"#eeeae0"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.2],"y":0.1,"w":2.4,"h":3.45,"c":"#dad4c6","fr":0.12},
+      {"t":"porta","x":[4.6],"y":0,"w":1,"h":3.3,"c":"#dad4c6","fr":0.1,"p":"#1d1f22"},
+      {"t":"porta","x":[7],"y":0,"w":1.3,"h":3.3,"c":"#dad4c6","fr":0.1,"p":"#23262a"},
+      {"t":"vetrina","x":[10.4],"y":0.1,"w":2.7,"h":3.45,"c":"#dad4c6","fr":0.12},
+      {"t":"pf","x":[2.2,5.2,7.3,10.2],"y":4.95,"w":1.15,"h":2.55,"c":"#e6e2d8","fr":0.08,"p":"#a0672f"},
+      {"t":"pf","x":[2.2,5.2,7.3,10.2],"y":7.75,"w":1.15,"h":2.55,"c":"#e6e2d8","fr":0.08,"p":"#a0672f"},
+      {"t":"pf","x":[2.2,6.3,10.2],"y":11,"w":1.2,"h":2,"c":"#e6e2d8","fr":0.08}
+    ],
+    "balconi": [
+      [0.85,3.55,4.9,1,"#d9d4c9","#2a2a2e"],
+      [4.05,8.35,4.9,1,"#d9d4c9","#2a2a2e"],
+      [8.45,12,4.9,1,"#d9d4c9","#2a2a2e"],
+      [0.85,3.55,7.7,1,"#d9d4c9","#2a2a2e"],
+      [4.05,8.35,7.7,1,"#d9d4c9","#2a2a2e"],
+      [8.45,12,7.7,1,"#d9d4c9","#2a2a2e"]
+    ]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Palazzo d’angolo fra Via Matteotti e Via Libertà, lato corto verso nord-est (SV «1 Via Libertà», mag 2025, pano aFsK-6s8Gpig2O7iw1xnng 40.8172132,16.416852 (heading 110/120) e PzwT1gGsofzSujjhl4bsiA 40.817326,16.4168319 (heading 130)): al piano terra la saracinesca rosso scuro della bottega sotto la pensilina piatta che gira l’angolo. Parte alta NON VERIFICATA (liscia, col cornicione). Niente insegne né manifesti.",
+    "a": [298.4,-16.5],
+    "b": [297.9,-19.5],
+    "alto": 15.4,
+    "muro": "#e9e3d5",
+    "base": [1,"#d9d2c0"],
+    "cornici": [
+      [4.4,0.22,0.14,"#d6cab0"],
+      [14.6,0.55,0.35,"#d6cab0"]
+    ],
+    "apri": [{"t":"garage","x":[1.45],"y":0,"w":1.9,"h":2.9,"c":"#d9d2c0","fr":0.1,"p":"#7a3a2c"}],
+    "balconi": [[0,3,3.45,0.55,"#e4ddcb","#e4ddcb",null,"tettoia"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Stesso palazzo d’angolo, tratto su Via Libertà (stessi scatti): porta di legno della bottega sotto la pensilina, al primo piano la grande persiana bruna col timpano, sopra una finestra con le persiane verdi, cornicione. Quote dei piani riprese dal fronte di Via Matteotti (stesso palazzo).",
+    "a": [297.4,-19.5],
+    "b": [297,-22.7],
+    "alto": 15.4,
+    "muro": "#e9e3d5",
+    "base": [1,"#d9d2c0"],
+    "cornici": [
+      [4.4,0.22,0.14,"#d6cab0"],
+      [14.6,0.55,0.35,"#d6cab0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.6],"y":0,"w":1.15,"h":3,"c":"#d9d2c0","fr":0.1,"p":"#6b3426"},
+      {"t":"pf","x":[1.6],"y":4.65,"w":1.45,"h":3.35,"c":"#d2c6a8","fr":0.16,"p":"#6e2c22","tim":"triangolo"},
+      {"t":"f","x":[1.6],"y":10.3,"w":1.15,"h":2.25,"c":"#d2c6a8","fr":0.1,"p":"#50604a"}
+    ],
+    "balconi": [[0,3.2,3.45,0.55,"#e4ddcb","#e4ddcb",null,"tettoia"]]
+  },
+  {
+    "fonte": "SV 1 Via Libertà, mag 2025",
+    "nota": "Via Libertà 1, spigolo a torretta dello stesso palazzo (stessi scatti): corpo bianco stretto che sporge, con tre finestrelle una sopra l’altra e il cornicione. Larghezza e posizione indicative (sul filo del muro OSM). Il tabellone dei manifesti al piano terra non si disegna.",
+    "a": [294.7,-22.7],
+    "b": [294.68,-24.4],
+    "alto": 15.4,
+    "muro": "#e9e3d5",
+    "base": [1,"#d9d2c0"],
+    "cornici": [[14.6,0.55,0.35,"#d6cab0"]],
+    "apri": [
+      {"t":"f","x":[0.85],"y":5,"w":0.6,"h":0.9,"c":"#d9d2c0","fr":0.1},
+      {"t":"f","x":[0.85],"y":9.4,"w":0.6,"h":0.9,"c":"#d9d2c0","fr":0.1},
+      {"t":"f","x":[0.85],"y":12.6,"w":0.55,"h":0.6,"c":"#d9d2c0","fr":0.1}
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Libertà, mag 2025",
+    "nota": "Via Libertà 1, piano terra arancione accanto alla torretta (SV «2 Via Libertà», mag 2025, pano rT6GZc6bBCIR0-dkgoqM-A 40.8171155,16.4168578, heading 60/94, pitch 22/45): saracinesca grigia del civico 1 in cornice di pietra, coronamento chiaro; sopra, intonaco bianco con la finestra dalle persiane verdi. Nella realtà la parte bianca è arretrata dietro il terrazzino: qui resta sul filo (il palazzo del dato è unico). Alberi del marciapiede non modellati qui.",
+    "a": [294.68,-24.4],
+    "b": [294.6,-29],
+    "alto": 15.4,
+    "muro": "#e9e3d5",
+    "base": [5,"#e39a6f"],
+    "cornici": [
+      [4.95,0.22,0.14,"#eee7da"],
+      [14.6,0.55,0.35,"#d6cab0"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2],"y":0,"w":1.35,"h":3,"c":"#d8d0bd","fr":0.3,"p":"#8d9294"},
+      {"t":"f","x":[2.8],"y":8.45,"w":1,"h":1.45,"c":"#d2c6a8","fr":0.1,"p":"#4f6b5e","tim":"cappello"}
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Libertà, mag 2025",
+    "nota": "Via Libertà 3–5, piano terra arancione a un piano (SV «2 Via Libertà», mag 2025, pano rT6GZc6bBCIR0-dkgoqM-A 40.8171155,16.4168578, heading 60/94, pitch 22/45): due saracinesche grigie in larga cornice di pietra (civici 3 e 5), coronamento chiaro e, sul tetto a terrazzo, un tratto di ringhiera. La casa bianca dietro è la riga a sé. Pluviale e cassetta delle lettere non modellati.",
+    "a": [294.6,-29],
+    "b": [294.48,-39.7],
+    "alto": 5,
+    "muro": "#e39a6f",
+    "base": [0.9,"#d8d0bd"],
+    "cornici": [[4.8,0.25,0.15,"#eee7da"]],
+    "apri": [{"t":"garage","x":[2.25,7.4],"y":0,"w":1.5,"h":2.55,"c":"#d8d0bd","fr":0.35,"p":"#a3a193"}],
+    "balconi": [[5.9,10.6,5,0.12,"#eee7da","#2b2723"]]
+  },
+  {
+    "fonte": "SV 2 Via Libertà, mag 2025",
+    "nota": "Casa bianca arretrata dietro il terrazzo dei civici 3–5 (stessi scatti, pitch 45): un piano alto con due finestre dalle persiane brune e le mostre modanate, ricco cornicione. Arretramento (2,4 m) e altezza indicativi.",
+    "a": [297,-29],
+    "b": [296.85,-39.7],
+    "alto": 12.7,
+    "da": 4.9,
+    "muro": "#e9e3d5",
+    "corpo": [5,"#c6bba4"],
+    "cornici": [
+      [11.55,0.55,0.3,"#d6cab0"],
+      [12.1,0.6,0.18,"#cfc2a4"]
+    ],
+    "apri": [{"t":"f","x":[2.4,6.9],"y":8.45,"w":1.05,"h":1.45,"c":"#d2c6a8","fr":0.1,"p":"#5a2a26","tim":"cappello"}]
+  },
+  {
+    "fonte": "SV 7 Via Libertà, mag 2025",
+    "nota": "Via Libertà 7–9, casa arancione a due piani (SV «7 Via Libertà», mag 2025, pano AFz7vVVvZK2tcQLJnOiz5g 40.8170237,16.4168582, heading 94, pitch 20): al piano terra il cancello di ferro del 7 con l’oculo sopra e la saracinesca grigia del 9 in larga cornice di pietra; al primo piano un balcone a solaio chiaro con la ringhiera di ferro e due porte-finestre bianche; cornicione e ringhiera del terrazzo sul tetto. L’oculo murato sopra il 9 non è modellato.",
+    "a": [294.48,-39.7],
+    "b": [294.4,-47.4],
+    "alto": 9,
+    "muro": "#e39a6f",
+    "base": [0.6,"#d8d0bd"],
+    "corpo": [6,"#b5ab98"],
+    "cornici": [[8.45,0.4,0.28,"#efb08b"]],
+    "apri": [
+      {"t":"porta","x":[2.3],"y":0,"w":1.15,"h":2.65,"c":"#eee7da","fr":0.1,"p":"#3a3a3c"},
+      {"t":"garage","x":[4.55],"y":0,"w":1.55,"h":2.55,"c":"#d8d0bd","fr":0.35,"p":"#6f7478"},
+      {"t":"oculo","x":[2.3],"y":3.55,"w":0.75,"h":0.75,"c":"#efb08b","fr":0.1},
+      {"t":"pf","x":[2.3,4.55],"y":4.25,"w":1.15,"h":2.95,"c":"#f2efe6","fr":0.2}
+    ],
+    "balconi": [
+      [1.35,5.35,4.2,0.8,"#eae6dc","#2b2723"],
+      [0,7.7,9,0.12,"#eae6dc","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV 44–52 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 44–52, palazzo rosso col piano terra di pietra bugnata (SV «44» e «52 Corso Aldo Moro», ott 2025, pano -2z6PJ3GqIBkPMbjQrRAIA 40.82145,16.417648 e kF0F28KL8gX_awUrHC9WGQ 40.8216262,16.4176993): alte finestre ad arco con le inferriate, grate del seminterrato, portone ad arco al centro; al piano nobile porte-finestre con persiane verde-azzurre, balconcini di ferro e il balcone lungo su tre assi coi timpani triangolari; cornicione. Estensione, assi a nord e quote INDICATIVI (i panorami hanno qualche metro di errore). Non modellati: volute delle grate, targa, alberi.",
+    "a": [350.5,442.9],
+    "b": [357.5,473],
+    "alto": 15,
+    "muro": "#bf5a4c",
+    "base": [8.6,"#d6cfc0"],
+    "corpo": [6,"#9e8c7a",8],
+    "cornici": [
+      [0.95,0.2,0.16,"#bdb6a6"],
+      [2,0.06,0.03,"#bdb6a6"],
+      [2.75,0.06,0.03,"#bdb6a6"],
+      [3.5,0.06,0.03,"#bdb6a6"],
+      [4.25,0.06,0.03,"#bdb6a6"],
+      [5,0.06,0.03,"#bdb6a6"],
+      [5.75,0.06,0.03,"#bdb6a6"],
+      [6.5,0.06,0.03,"#bdb6a6"],
+      [7.25,0.06,0.03,"#bdb6a6"],
+      [8,0.06,0.03,"#bdb6a6"],
+      [8.55,0.45,0.35,"#e3ddd0"],
+      [13.9,0.3,0.2,"#e3ddd0"],
+      [14.25,0.35,0.3,"#e3ddd0"],
+      [14.6,0.4,0.55,"#e3ddd0"]
+    ],
+    "lesene": [
+      [0.55,0.95,13.9,0.95,"#e3ddd0"],
+      [30.349999999999998,0.95,13.9,0.95,"#e3ddd0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[15.5],"y":0,"w":2.7,"h":5.5,"c":"#e3ddd0","fr":0.1,"p":"#8a5a32"},
+      {"t":"arco","x":[3.2,8.3,22.7,27.9],"y":2.6,"w":1.45,"h":3.4,"c":"#e3ddd0","fr":0.1,"p":"#56606a"},
+      {"t":"garage","x":[3.2,8.3,22.7,27.9,12.4,18.6],"y":0.95,"w":1.4,"h":0.9,"c":"#e3ddd0","fr":0.1,"p":"#454238"},
+      {"t":"pf","x":[3.2,8.3,22.7,27.9],"y":9.3,"w":1.2,"h":2.85,"c":"#e3ddd0","fr":0.22,"p":"#57706c","tim":"cappello"},
+      {"t":"pf","x":[12.4,15.5,18.6],"y":9.3,"w":1.2,"h":2.85,"c":"#e3ddd0","fr":0.22,"p":"#57706c","tim":"triangolo"}
+    ],
+    "balconi": [
+      [1.75,4.65,9.25,0.85,"#e3ddd0","#2e2c30",[2.2,4.2]],
+      [6.85,9.75,9.25,0.85,"#e3ddd0","#2e2c30",[7.3,9.3]],
+      [21.25,24.15,9.25,0.85,"#e3ddd0","#2e2c30",[21.7,23.7]],
+      [26.45,29.35,9.25,0.85,"#e3ddd0","#2e2c30",[26.9,28.9]],
+      [10.8,20.2,9.25,0.95,"#e3ddd0","#2e2c30",[11.3,13.95,17.05,19.7]]
+    ]
+  },
+  {
+    "fonte": "SV 56 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 56, palazzo di pietra bianca dopo il palazzo rosso (SV «56 Corso Aldo Moro», ott 2025, pano gKLdrcNvKIDVwdnwjycOZQ 40.8218007,16.4177517, heading 270/235, pitch 25/18): tre assi; al primo piano porte-finestre con le persiane verdi (quella centrale ad arco) e tre balconi di ferro battuto; al piano terra una porta con la grata, il portone grigio ad arco, una finestrella del seminterrato con l'inferriata e l'alta porta a sbarre col sopraluce; cantonali bugnati e cornicione. Quote indicative (il panorama ha qualche metro di errore). Non modellati i disegni del ferro battuto.",
+    "a": [357.5,473],
+    "b": [362.4,494.2],
+    "alto": 12.2,
+    "muro": "#e4dfd1",
+    "base": [1.6,"#cfc4ab"],
+    "corpo": [6,"#b3a893",6],
+    "cornici": [
+      [1.6,0.18,0.1,"#d6cfbd"],
+      [5.05,0.3,0.18,"#d6cfbd"],
+      [10.3,0.4,0.35,"#d9d2c0"],
+      [11.9,0.3,0.18,"#d9d2c0"]
+    ],
+    "lesene": [
+      [0.45,1.6,10.3,0.8,"#d8d1bf"],
+      [15.45,5.3,10.3,0.7,"#d8d1bf"],
+      [21.35,1.6,10.3,0.8,"#d8d1bf"]
+    ],
+    "apri": [
+      {"t":"porta","x":[6],"y":0,"w":1.6,"h":3.1,"c":"#cdc3ab","p":"#3b3a37","fr":0.3},
+      {"t":"arco","x":[12.3],"y":0,"w":2.3,"h":4.1,"c":"#cdc3ab","p":"#7b8187"},
+      {"t":"garage","x":[15.6],"y":0.75,"w":1.2,"h":0.7,"c":"#cdc3ab","p":"#3b3a37","fr":0.12},
+      {"t":"porta","x":[18.7],"y":0,"w":1.7,"h":3.05,"c":"#cdc3ab","p":"#34352f","fr":0.35},
+      {"t":"f","x":[18.7],"y":3.25,"w":1.7,"h":0.85,"c":"#cdc3ab","fr":0.3},
+      {"t":"pf","x":[5.4,18.8],"y":6.05,"w":1.35,"h":3,"c":"#d6cfbd","p":"#2f6a45","fr":0.2,"tim":"cappello"},
+      {"t":"arco","x":[12.2],"y":6.05,"w":1.35,"h":3.05,"c":"#d6cfbd","p":"#2f6a45"}
+    ],
+    "balconi": [
+      [3.5,7.35,6,0.8,"#d6cfbd","#2e2c30",[4,6.85]],
+      [10.3,14.15,6,0.8,"#d6cfbd","#2e2c30",[10.8,13.65]],
+      [16.9,20.7,6,0.8,"#d6cfbd","#2e2c30",[17.4,20.2]]
+    ]
+  },
+  {
+    "fonte": "SV 24 Corso Aldo Moro, ott 2025 (casa bianca)",
+    "nota": "Corso Aldo Moro, casa bianca con lo spigolo arrotondato accanto al vicolo col cancello verde (SV «24 Corso Aldo Moro», ott 2025, pano EX21i6Wml4kD13BK5m9LHg 40.8210181,16.41751, heading 110/60): pietra chiara, porta verde al piano terra, due finestre con le persiane verdi al primo piano (il balconcino su quella a nord), mostre e cornicione, attico. La cappella accanto non si tocca. Quote indicative; il cantonale arrotondato è una lesena piatta.",
+    "a": [352.9,396.6],
+    "b": [350.3,391.65],
+    "alto": 12,
+    "muro": "#e6e2d8",
+    "base": [1,"#c9c0ae"],
+    "corpo": [4,"#aaa294",7],
+    "cornici": [
+      [5.6,0.25,0.15,"#d9d3c4"],
+      [10.1,0.35,0.3,"#d9d3c4"],
+      [11.8,0.25,0.15,"#d9d3c4"]
+    ],
+    "lesene": [[0.4,1,10.1,0.7,"#dcd6c8"]],
+    "apri": [
+      {"t":"porta","x":[1.9],"y":0,"w":1.15,"h":2.95,"c":"#d0c9b8","p":"#24563a","fr":0.18},
+      {"t":"pf","x":[2.1],"y":6.35,"w":1,"h":2.6,"c":"#d0c9b8","p":"#2f5e44","fr":0.18,"tim":"cappello"},
+      {"t":"f","x":[4.7],"y":6.6,"w":0.95,"h":2.2,"c":"#d0c9b8","p":"#2f5e44","fr":0.18,"tim":"cappello"}
+    ],
+    "balconi": [[1,3.3,6.35,0.6,"#d0c9b8","#2e2c30"]]
+  },
+  {
+    "fonte": "SV 47 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 47, basamento del palazzo moderno (SV «47 Corso Aldo Moro», ott 2025, pano PjIr2NfCu1EXAb-BE-ktuw 40.822155,16.4178651, heading 285, pitch 22): due grandi serrande grigie e l’ingresso di legno a vetri, rivestimento chiaro, ringhiera del terrazzo sopra. A nord (verso il 76) il garage col cancello a griglia, serranda beige (SV «76», pano 1TDoiDiYGrzpPkx9uhgtHw 40.8222452,16.4178962, heading 283). Insegne non modellate. Quote indicative.",
+    "a": [370.2,527],
+    "b": [373.9,542],
+    "alto": 5.5,
+    "muro": "#e2dac8",
+    "base": [0.5,"#c7bea9"],
+    "cornici": [
+      [4.3,0.12,0.08,"#cfc7b4"],
+      [5.25,0.25,0.2,"#d8d0bd"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.9,5.6],"y":0,"w":2.25,"h":3.75,"c":"#cfc6b2","fr":0.1,"p":"#9aa0a2"},
+      {"t":"vetrina","x":[8.95],"y":0,"w":2.3,"h":3.45,"c":"#cfc6b2","fr":0.15},
+      {"t":"garage","x":[13.45],"y":0,"w":2.3,"h":1.85,"c":"#cfc6b2","fr":0.1,"p":"#d5cab4"},
+      {"t":"garage","x":[13.45],"y":1.9,"w":2.3,"h":1.15,"c":"#cfc6b2","fr":0.1,"p":"#4c4a45"}
+    ],
+    "lesene": [
+      [8.2,0,3.3,0.07,"#86502a"],
+      [8.7,0,3.3,0.07,"#86502a"],
+      [9.2,0,3.3,0.07,"#86502a"],
+      [9.7,0,3.3,0.07,"#86502a"],
+      [8.95,0.9,0.97,2.3,"#86502a"],
+      [8.95,1.6,1.67,2.3,"#86502a"],
+      [8.95,2.3,2.37,2.3,"#86502a"],
+      [8.95,3,3.07,2.3,"#86502a"]
+    ],
+    "balconi": [[0,15.45,5.55,0.12,"#d8d2c2","#c9c7c0"]]
+  },
+  {
+    "fonte": "SV 47 Corso Aldo Moro, ott 2025 (corpo arretrato)",
+    "nota": "Corso Aldo Moro 47, corpo alto arretrato dietro il terrazzo (stessi scatti, pitch 45): balconi a sbalzo chiari su tre assi e due piani, finestre di legno. Nel vero è arretrato dietro il terrazzo: qui sul filo (il volume del dato è unico). Piani e quote indicativi.",
+    "a": [370.3,527.45],
+    "b": [373.2,539.5],
+    "alto": 16,
+    "da": 5.4,
+    "muro": "#dbd4c3",
+    "corpo": [3,"#a89f8c",9],
+    "cornici": [[15.4,0.45,0.6,"#cfc8b8"]],
+    "lesene": [[7.6,5.4,15.4,0.9,"#c9c3b4"]],
+    "apri": [
+      {"t":"pf","x":[1.7,5.1,10.8],"y":6.1,"w":1.2,"h":2.3,"c":"#e2dac8","fr":0.08,"p":"#86502a"},
+      {"t":"pf","x":[5.1,10.8],"y":9.3,"w":1.2,"h":2.3,"c":"#e2dac8","fr":0.08,"p":"#86502a"},
+      {"t":"pf","x":[5.1,10.8],"y":12.55,"w":1.2,"h":2.3,"c":"#e2dac8","fr":0.08,"p":"#86502a"},
+      {"t":"f","x":[1.7],"y":10,"w":1,"h":1.3,"c":"#e2dac8","fr":0.08,"p":"#86502a"},
+      {"t":"f","x":[8.6],"y":10,"w":0.7,"h":1.3,"c":"#e2dac8","fr":0.06},
+      {"t":"f","x":[8.6],"y":13.2,"w":0.7,"h":1.3,"c":"#e2dac8","fr":0.06}
+    ],
+    "balconi": [
+      [0.3,3,9.3,0.8,"#d5cfc0","#d0cec6"],
+      [3.7,6.6,9.3,1,"#d5cfc0","#d0cec6"],
+      [9.3,12.4,9.3,1,"#d5cfc0","#d0cec6"],
+      [3.7,6.6,12.55,1,"#d5cfc0","#d0cec6"],
+      [9.3,12.4,12.55,1,"#d5cfc0","#d0cec6"]
+    ]
+  },
+  {
+    "fonte": "SV 50 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 50, casa rosa a due piani e attico (SV «50 Corso Aldo Moro», ott 2025, pano TprYgUZKrJRYFlV21sjgtQ 40.8215382,16.4176735, heading 105, pitch 22): due serrande, al primo e secondo piano due porte-finestre su un balcone lungo, cornicione. Fioriere, condizionatori e insegna non modellati.",
+    "a": [371.9,471.8],
+    "b": [369.6,462.07],
+    "alto": 12.8,
+    "muro": "#eab59a",
+    "base": [3.9,"#dcd5c8"],
+    "corpo": [4,"#a58f7e",7],
+    "cornici": [
+      [3.95,0.2,0.15,"#e9e6de"],
+      [12,0.5,0.6,"#d9d2c6"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.6,6.75],"y":0,"w":2.6,"h":3.55,"c":"#cfc7b8","fr":0.12,"p":"#9aa0a2"},
+      {"t":"pf","x":[3,6.6],"y":5.3,"w":1.2,"h":2.7,"c":"#e9e6de","fr":0.15,"p":"#e3ddd0"},
+      {"t":"pf","x":[3.2,6.3],"y":8.65,"w":1.15,"h":2.5,"c":"#e9e6de","fr":0.15,"p":"#e3ddd0"}
+    ],
+    "balconi": [
+      [1.6,8.2,5.3,0.95,"#cfc6b8","#2f2d33"],
+      [1.5,8.3,8.65,0.95,"#cfc6b8","#2f2d33"]
+    ]
+  },
+  {
+    "fonte": "SV 50 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 50, palazzina bianca coi balconi rossi (stessi scatti): al piano terra il negozio di frutta in cornice rossa e il portone bruno, sopra tre piani con un balcone lungo ciascuno (solaio rosso, ringhiera di ferro) e due porte-finestre. Cassette e bancarella non modellate.",
+    "a": [369.6,462.07],
+    "b": [367.94,455.06],
+    "alto": 17.2,
+    "muro": "#e8e2d8",
+    "base": [0.3,"#c9a195"],
+    "corpo": [5,"#9d968a",7],
+    "cornici": [
+      [4.05,0.3,0.18,"#b4554a"],
+      [16,0.55,0.6,"#a9534a"],
+      [16.7,0.3,0.3,"#d9d2c6"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.2],"y":0,"w":3.5,"h":3.7,"c":"#b4554a","fr":0.18},
+      {"t":"porta","x":[5.35],"y":0,"w":2.1,"h":3.75,"c":"#b4554a","fr":0.18,"p":"#6e4a2c"},
+      {"t":"pf","x":[1.2,5.2],"y":5.2,"w":1.15,"h":2.6,"c":"#e9e6de","fr":0.1},
+      {"t":"pf","x":[1.2,5.2],"y":8.9,"w":1.15,"h":2.6,"c":"#e9e6de","fr":0.1},
+      {"t":"pf","x":[1.2,5.2],"y":12.7,"w":1.15,"h":2.5,"c":"#e9e6de","fr":0.1}
+    ],
+    "balconi": [
+      [0.25,6.5,5.2,0.95,"#a9534a","#2f2d33"],
+      [0.15,6.55,8.9,0.95,"#a9534a","#2f2d33"],
+      [0.15,6.55,12.65,0.95,"#a9534a","#2f2d33"]
+    ]
+  },
+  {
+    "fonte": "SV 50 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro, condominio a sud coi balconi dal parapetto rosso (stessi scatti): piano terra rivestito di pietra con tre serrande, sopra quattro piani di porte-finestre con le tapparelle color legno e balconi a sbalzo (parapetto pieno rosso). Posizione dei singoli balconi e dell’ultimo piano indicativa.",
+    "a": [367.94,455.06],
+    "b": [364.38,439.98],
+    "alto": 18,
+    "muro": "#ece8df",
+    "base": [3.9,"#cfc4b4"],
+    "corpo": [5,"#9d968a",7],
+    "cornici": [
+      [3.95,0.22,0.15,"#e9e6de"],
+      [17.4,0.5,0.6,"#a8605a"]
+    ],
+    "lesene": [
+      [0.35,0,3.9,0.7,"#d8cdbd"],
+      [4.3,0,3.9,0.7,"#d8cdbd"],
+      [8,0,3.9,0.7,"#d8cdbd"],
+      [12,0,3.9,0.7,"#d8cdbd"],
+      [15.15,0,3.9,0.7,"#d8cdbd"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.25,6.1,9.75],"y":0,"w":2.1,"h":3.45,"c":"#c4b9a8","fr":0.1,"p":"#8f9294"},
+      {"t":"pf","x":[1.8,5.6,8.6,12.6],"y":5.05,"w":1.2,"h":2.65,"c":"#e9e6de","fr":0.08,"p":"#b08650"},
+      {"t":"pf","x":[1.8,5.6,8.6,12.6],"y":8.85,"w":1.2,"h":2.65,"c":"#e9e6de","fr":0.08,"p":"#b08650"},
+      {"t":"pf","x":[1.8,5.6,8.6,12.6],"y":12.8,"w":1.2,"h":2.55,"c":"#e9e6de","fr":0.08,"p":"#b08650"}
+    ],
+    "balconi": [
+      [0.9,3.9,5,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [4.6,9.6,5,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [10.7,14.6,5,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [0.9,3.9,8.8,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [4.6,9.6,8.8,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [10.7,14.6,8.8,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [0.9,3.9,12.75,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [4.6,9.6,12.75,0.95,"#a8605a","#8e4a47",null,"pieno"],
+      [10.7,14.6,12.75,0.95,"#a8605a","#8e4a47",null,"pieno"]
+    ]
+  },
+  {
+    "fonte": "SV 62 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 62, palazzo rosso con lo zoccolo di pietra (SV «62 Corso Aldo Moro», ott 2025, pano JfD77quz7w3J7DfLWBbkjA 40.8219807,16.4178078, heading 285, pitch 22): portone ad arco con la lunetta, porta di legno con la finestrella a grata sopra, finestra del seminterrato; al primo piano porte-finestre con le persiane verde scuro, balcone lungo sopra il portone e balconcini ai lati, cornici e cornicione, cantonale bugnato. La metà nord (oltre il portone) ripete la sud ed è INDICATIVA. Non modellate le targhe.",
+    "a": [364.85,504.9],
+    "b": [370.1,526.8],
+    "alto": 13.2,
+    "muro": "#b8433a",
+    "base": [2.2,"#ded6c6"],
+    "corpo": [6,"#9e8c7a",7],
+    "cornici": [
+      [2.2,0.1,0.06,"#d5ccbb"],
+      [6,0.5,0.25,"#e6e1d5"],
+      [12.45,0.35,0.3,"#e6e1d5"],
+      [12.8,0.3,0.5,"#e6e1d5"]
+    ],
+    "lesene": [
+      [0.35,2.2,12.45,0.6,"#e2dccd"],
+      [22.15,2.2,12.45,0.6,"#e2dccd"]
+    ],
+    "apri": [
+      {"t":"porta","x":[5.05,16.4],"y":0,"w":1.45,"h":3.55,"c":"#e1dacb","p":"#5b3b28","fr":0.25},
+      {"t":"arco","x":[10.7],"y":0,"w":2.75,"h":5.4,"c":"#e1dacb","p":"#54382a"},
+      {"t":"garage","x":[5.05,16.4],"y":4.25,"w":1,"h":0.85,"c":"#e1dacb","p":"#3c3a35","fr":0.18},
+      {"t":"garage","x":[7,14.4],"y":0.6,"w":0.95,"h":0.85,"c":"#e1dacb","p":"#46534c","fr":0.1},
+      {"t":"pf","x":[4.9,10.7,16.5],"y":6.65,"w":1.3,"h":2.9,"c":"#e6e1d5","p":"#263c36","fr":0.2,"tim":"cappello"}
+    ],
+    "balconi": [
+      [3.1,6.6,6.65,0.75,"#d9d2c2","#57616a",[3.55,6.15]],
+      [7.8,13.6,6.65,0.75,"#d9d2c2","#57616a",[8.3,13.1]],
+      [14.8,18.3,6.65,0.75,"#d9d2c2","#57616a",[15.25,17.85]]
+    ]
+  },
+  {
+    "fonte": "SV 76 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro 76, condominio moderno color beige all'angolo nord (SV «76 Corso Aldo Moro», ott 2025, pano w0f_n5I6IfVHXQQJQhySJQ 40.8223323,16.4179254, heading 235/283/330, pitch 18–62): piano terra di lastre chiare con vetrine e una serranda sotto la fascia scura, fila di grate sopra la fascia; cinque piani con la colonna centrale di finestre a persiane e i balconi a sbalzo ai due lati (a destra a dente di sega), colonna di mattoni a traliccio sullo spigolo sud, cornicione. Porte-finestre dietro i balconi INDICATIVE (nascoste dai balconi); dente di sega semplificato in due tratti. Insegne, manifesti in vetrina e fioriere non modellati.",
+    "a": [373.9,542],
+    "b": [378.2,560.3],
+    "alto": 23,
+    "muro": "#b59a7e",
+    "base": [4.4,"#c9baa2"],
+    "corpo": [10,"#9d968a",9],
+    "cornici": [
+      [3.8,0.6,0.08,"#4a5258"],
+      [4.95,0.1,0.06,"#d5cbb9"],
+      [22.6,0.4,0.3,"#a5907a"]
+    ],
+    "lesene": [
+      [0.35,5,22.6,0.7],
+      [3.95,0,3.8,1.1],
+      [7.45,0,3.8,1.4],
+      [11.5,0,3.8,1.7],
+      [15.6,0,3.8,1.5]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.25,5.65,9.4],"y":0.3,"w":2.2,"h":3.45,"c":"#5b6166","fr":0.1},
+      {"t":"garage","x":[13.6],"y":0,"w":2.25,"h":3.75,"c":"#5b6166","fr":0.06,"p":"#9aa0a2"},
+      {"t":"vetrina","x":[17.55],"y":0.3,"w":2,"h":3.45,"c":"#5b6166","fr":0.1},
+      {"t":"garage","x":[2.25,5.65,9.4,13.6],"y":4.45,"w":2.2,"h":0.42,"c":"#d5cbb9","fr":0.06,"p":"#565650"},
+      {"t":"f","x":[9.35],"y":6.4,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#8a5c44"},
+      {"t":"f","x":[9.35],"y":9.7,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#e8e6e0"},
+      {"t":"f","x":[9.35],"y":13,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#9a8a7a"},
+      {"t":"f","x":[9.35],"y":16.3,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#8a5c44"},
+      {"t":"f","x":[9.35],"y":19.6,"w":1.8,"h":1.4,"c":"#d6cbbb","fr":0.08,"p":"#6e5446"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":5.45,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":8.75,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":12.05,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":15.35,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"},
+      {"t":"pf","x":[2.2,5.5,12.8,16.2],"y":18.65,"w":1.15,"h":2.4,"c":"#cfc4b4","fr":0.06,"p":"#8a5c44"}
+    ],
+    "balconi": [
+      [0.3,7.2,5.4,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,5.4,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,5.4,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,8.7,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,8.7,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,8.7,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,12,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,12,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,12,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,15.3,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,15.3,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,15.3,0.7,"#7b8388","#3b3f42"],
+      [0.3,7.2,18.6,1.1,"#7b8388","#3b3f42"],
+      [10.8,14.8,18.6,1.2,"#7b8388","#3b3f42"],
+      [14.8,17.9,18.6,0.7,"#7b8388","#3b3f42"]
+    ]
+  },
+  {
+    "fonte": "SV 56 Corso Aldo Moro, ott 2025 (palazzo grigio)",
+    "nota": "Corso Aldo Moro, lato est all’angolo col vicolo sud: palazzo grigio con le serrande e la vetrina (SV «56 Corso Aldo Moro», ott 2025, pano gKLdrcNvKIDVwdnwjycOZQ 40.8218007,16.4177517, heading 106, pitch 22/45, e «37 Corso Aldo Moro», pano 2G9N3rNQVBcg9Dr0iIqAjQ, heading 60): al piano terra in rivestimento chiaro due vetrine, portoncino bruno, porta a vetri e serranda; al centro tre balconi lunghi con ringhiera blu (l’ultimo all’attico) e le porte-finestre; ai lati le finestre con le tapparelle. Muro vero arretrato di circa 4,6 m rispetto al filo OSM; posizioni indicative (±0,5 m); piano terra dietro le auto e la finestra destra del primo piano dietro l’albero (vista dal secondo scatto). Insegne, bandiera e fanali non modellati; il fianco sul vicolo non è rilevato.",
+    "a": [373.95,498.04],
+    "b": [368.61,479.29],
+    "alto": 12.4,
+    "muro": "#bfc2c4",
+    "base": [3.8,"#d4cec1"],
+    "corpo": [7,"#9d968a",8],
+    "cornici": [
+      [3.75,0.2,0.12,"#b9b6ac"],
+      [11.9,0.45,0.25,"#d0d0cc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.05],"y":0,"w":2.2,"h":3.15,"c":"#3a4a3f","fr":0.14},
+      {"t":"vetrina","x":[6.65],"y":0,"w":1.55,"h":3,"c":"#8b8a84","fr":0.1},
+      {"t":"porta","x":[9.25],"y":0,"w":0.95,"h":2.75,"c":"#c4bdae","fr":0.1,"p":"#5b3b28"},
+      {"t":"porta","x":[10.75],"y":0,"w":0.8,"h":2.75,"c":"#c4bdae","fr":0.08,"p":"#49606a"},
+      {"t":"garage","x":[14.5],"y":0,"w":1.95,"h":2.6,"c":"#c4bdae","fr":0.12,"p":"#9aa0a2"},
+      {"t":"f","x":[2.15],"y":5,"w":1.5,"h":1.45,"c":"#d6d6d2","fr":0.08,"p":"#b7b8b4"},
+      {"t":"f","x":[2.15],"y":8.3,"w":1.5,"h":1.5,"c":"#d6d6d2","fr":0.08,"p":"#e8e8e4"},
+      {"t":"pf","x":[6.1,10.25],"y":4.15,"w":1.45,"h":2.6,"c":"#d6d6d2","fr":0.08},
+      {"t":"pf","x":[6.1,10.25],"y":7.45,"w":1.45,"h":2.4,"c":"#d6d6d2","fr":0.08,"p":"#e2e2de"},
+      {"t":"pf","x":[6.1,10.25],"y":10.75,"w":1.3,"h":1.5,"c":"#d6d6d2","fr":0.08,"p":"#e2e2de"},
+      {"t":"f","x":[15],"y":4.6,"w":1.55,"h":1.9,"c":"#d6d6d2","fr":0.08,"p":"#e2e2de"},
+      {"t":"pf","x":[15],"y":7.65,"w":1.55,"h":2.45,"c":"#d6d6d2","fr":0.08,"p":"#e8e8e4"}
+    ],
+    "balconi": [
+      [3.4,12,4.1,1.1,"#c9c9c5","#34404c"],
+      [3.4,12,7.4,1.1,"#c9c9c5","#34404c"],
+      [3.4,12,10.7,1.1,"#c9c9c5","#34404c"],
+      [14.1,15.9,7.6,0.18,"#c9c9c5","#34404c"]
+    ]
+  },
+  {
+    "fonte": "SV 62 Corso Aldo Moro, ott 2025 (palazzetto crema)",
+    "nota": "Corso Aldo Moro, lato est: palazzetto crema stretto a due assi (SV «62 Corso Aldo Moro», ott 2025, pano JfD77quz7w3J7DfLWBbkjA 40.8219807,16.4178078, heading 106, pitch 22/45): cancello verde e serranda scura al piano terra, due piani con balcone a tutta larghezza e due porte-finestre con le persiane brune, terrazzo in alto con la ringhiera. Posizione e quote indicative (muro vero arretrato di circa 4,6 m rispetto al filo OSM). Condizionatore e pluviali non modellati.",
+    "a": [376.18,505.83],
+    "b": [373.95,498.04],
+    "alto": 11.9,
+    "muro": "#e8e3d4",
+    "base": [3.8,"#dad3c4"],
+    "corpo": [6,"#9d968a",7],
+    "cornici": [
+      [3.75,0.2,0.12,"#cbc5b5"],
+      [11.45,0.45,0.35,"#c9c6bc"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.05],"y":0,"w":1.95,"h":3.15,"c":"#cdc6b6","fr":0.15,"p":"#2f4a38"},
+      {"t":"garage","x":[5.85],"y":0,"w":2.05,"h":3.15,"c":"#cdc6b6","fr":0.12,"p":"#3c3f40"},
+      {"t":"pf","x":[2.05,5.9],"y":4.35,"w":1.1,"h":2.6,"c":"#d9d4c6","fr":0.1,"p":"#6e4530"},
+      {"t":"pf","x":[2.05,5.9],"y":8.05,"w":1.1,"h":2.6,"c":"#d9d4c6","fr":0.1,"p":"#6e4530"}
+    ],
+    "balconi": [
+      [0.4,7.8,4.3,1,"#c9c6bc","#2e2c30"],
+      [0.4,7.8,8,1,"#c9c6bc","#2e2c30"],
+      [0.3,7.9,11.9,0.85,"#c9c6bc","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 47-62 Corso Aldo Moro, ott 2025 (palazzo bianco)",
+    "nota": "Corso Aldo Moro, lato est: palazzo bianco lungo a tre piani (SV «47» e «62 Corso Aldo Moro», ott 2025, pano PjIr2NfCu1EXAb-BE-ktuw 40.822155,16.4178651 e JfD77quz7w3J7DfLWBbkjA 40.8219807,16.4178078, heading 106, pitch 22/45): al piano terra quattro serrande grigie e due porte brune in rivestimento chiaro; due piani con quattro balconi ciascuno e le porte-finestre con le persiane brune, grande gronda grigia sporgente. Il muro vero è arretrato di circa 4,6 m rispetto al filo OSM (qui sta sul filo del dato); posizioni e quote INDICATIVE (±1 m). Il portone grande all’estremo nord appartiene al palazzo accanto. Insegne, distributore e condizionatori non modellati.",
+    "a": [383.5,531.5],
+    "b": [376.18,505.83],
+    "alto": 12.3,
+    "muro": "#dbd7cd",
+    "base": [3.9,"#d3ccbe"],
+    "corpo": [7,"#9d968a",8],
+    "cornici": [
+      [3.85,0.18,0.1,"#c9c3b6"],
+      [7.45,0.3,0.2,"#c4c0b4"],
+      [11,1.1,0.75,"#9e9e99"],
+      [12.1,0.2,0.3,"#b9b8b2"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.35],"y":0,"w":2.2,"h":3.35,"c":"#c6bfb0","fr":0.12,"p":"#8e9396"},
+      {"t":"porta","x":[5.1],"y":0,"w":1,"h":2.6,"c":"#c6bfb0","fr":0.1,"p":"#7b4a2c"},
+      {"t":"garage","x":[8.45,17.75,22.85],"y":0,"w":2.4,"h":3.45,"c":"#c6bfb0","fr":0.12,"p":"#8e9396"},
+      {"t":"porta","x":[13.2],"y":0,"w":1.45,"h":3,"c":"#c6bfb0","fr":0.15,"p":"#7b4a2c"},
+      {"t":"pf","x":[2.7,8.4,17.2,22.7],"y":4.65,"w":1.45,"h":2.55,"c":"#e6e2d8","fr":0.08,"p":"#7b4a2c"},
+      {"t":"pf","x":[2.7,8.4,17.2,22.7],"y":8.15,"w":1.45,"h":2.5,"c":"#e6e2d8","fr":0.08,"p":"#7b4a2c"}
+    ],
+    "balconi": [
+      [0.9,4.5,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [6.5,10.3,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [15,19.4,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [20.8,24.6,4.6,0.95,"#bdbbb4","#2e2c30"],
+      [0.9,4.5,8.1,0.95,"#bdbbb4","#2e2c30"],
+      [6.5,10.3,8.1,0.95,"#bdbbb4","#2e2c30"],
+      [15,19.4,8.1,0.95,"#bdbbb4","#2e2c30"],
+      [20.8,24.6,8.1,0.95,"#bdbbb4","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 76 Corso Aldo Moro, ott 2025 (palazzo alto a est)",
+    "nota": "Corso Aldo Moro, lato est di fronte al 76: palazzo alto color ocra a sette piani (SV «76 Corso Aldo Moro», ott 2025, pano w0f_n5I6IfVHXQQJQhySJQ 40.8223323,16.4179254, heading 103, pitch 22/55): piano terra di lastre chiare con due vetrine, ingresso a vetri e ingresso della banca sotto la fascia grigia, grate in alto; al centro la colonna di finestre fra due lesene grigie, ai lati balconi lunghi a sbalzo su sei piani con le porte-finestre brune. Il muro vero è arretrato di circa 4,6 m rispetto al filo OSM (qui sta sul filo del dato); posizioni e quote INDICATIVE. Porte-finestre dei piani alti e lato destro dietro le ringhiere indicativi; attico arretrato, tende verdi, insegne non modellati.",
+    "a": [387.5,557.9],
+    "b": [383.4,534.5],
+    "alto": 24.3,
+    "muro": "#d29b6d",
+    "base": [4.5,"#d8d4ca"],
+    "corpo": [14,"#9d968a",9.5],
+    "cornici": [
+      [4.45,0.22,0.12,"#b9bbbc"],
+      [7.6499999999999995,0.22,0.12,"#b9bbbc"],
+      [10.850000000000001,0.22,0.12,"#b9bbbc"],
+      [14.05,0.22,0.12,"#b9bbbc"],
+      [17.25,0.22,0.12,"#b9bbbc"],
+      [20.45,0.22,0.12,"#b9bbbc"],
+      [3.35,0.55,0.08,"#9aa0a3"],
+      [23.8,0.5,0.5,"#a77f5c"]
+    ],
+    "lesene": [
+      [12.1,4.5,23.8,0.35,"#b9bbbc"],
+      [15.75,4.5,23.8,0.35,"#b9bbbc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[4.05],"y":0.7,"w":2.3,"h":2.55,"c":"#46535a","fr":0.12},
+      {"t":"vetrina","x":[9.1],"y":0.7,"w":2.6,"h":2.55,"c":"#46535a","fr":0.12},
+      {"t":"vetrina","x":[14],"y":0,"w":2.35,"h":3.3,"c":"#2f4a48","fr":0.15},
+      {"t":"vetrina","x":[19.75],"y":0,"w":2.85,"h":3.3,"c":"#2f4a48","fr":0.15},
+      {"t":"garage","x":[4.05,9.1,14,19.75],"y":3.95,"w":2.5,"h":0.35,"c":"#c9c6bd","fr":0.05,"p":"#4a4b46"},
+      {"t":"f","x":[13.95],"y":5.9,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":4.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":4.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":9.1,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":8.15,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":8.15,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":12.3,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":11.350000000000001,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":11.350000000000001,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":15.5,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":14.55,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":14.55,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":18.7,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":17.75,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":17.75,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"f","x":[13.95],"y":21.9,"w":1.85,"h":1.35,"c":"#d8cfc2","fr":0.08,"p":"#8a6248"},
+      {"t":"pf","x":[3.95,7.6,10.6],"y":20.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"},
+      {"t":"pf","x":[17.7,21.1],"y":20.95,"w":1.25,"h":2.5,"c":"#d9d2c4","fr":0.08,"p":"#8a5a3a"}
+    ],
+    "balconi": [
+      [1.2,11.9,4.9,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,4.9,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,8.1,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,8.1,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,11.3,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,11.3,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,14.5,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,14.5,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,17.7,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,17.7,1.1,"#c6c8c8","#4a4f55"],
+      [1.2,11.9,20.9,1.1,"#c6c8c8","#4a4f55"],
+      [15.6,23.3,20.9,1.1,"#c6c8c8","#4a4f55"]
+    ]
+  },
+  {
+    "fonte": "SV 94 Corso Aldo Moro, ott 2025 (scuola, centro sud)",
+    "nota": "Scuola media Santomasi (Corso Aldo Moro, SV «82» e «94 Corso Aldo Moro», ott 2025, pano f2v2-NCbciVxQpp0XRf2vg 40.8225986,16.4180122 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): zoccolo di pietra a fasce con le grate del seminterrato, piano rialzato con le finestre e, nelle ali, i riquadri rossi in cornice chiara, secondo piano con le finestre a tapparella, cornicione. Posizioni indicative (±1 m; ala nord ricavata per simmetria e dai pochi scorci, coperta dagli alberi). Bandiere, targhe e lampioni non modellati. CORPO CENTRALE, metà sud.",
+    "a": [383.9,587],
+    "b": [387,600.5],
+    "alto": 12.35,
+    "muro": "#e2d9c3",
+    "base": [2.6,"#dccfae"],
+    "corpo": [6,"#a9a197",7],
+    "cornici": [
+      [2.45,0.16,0.08,"#cdc1a2"],
+      [7.35,0.3,0.16,"#cfc6b0"],
+      [7.95,0.18,0.1,"#cfc6b0"],
+      [11.55,0.35,0.3,"#cbc4b1"],
+      [11.9,0.45,0.55,"#b9b6ab"]
+    ],
+    "apri": [
+      {"t":"f","x":[4.1,10.05],"y":3.45,"w":1.3,"h":2.35,"c":"#ece5d3","fr":0.22,"p":"#c4c8c2"},
+      {"t":"f","x":[4.1,10.05],"y":8.6,"w":1.55,"h":2.15,"c":"#d5ccb6","fr":0.14,"p":"#c4c8c2"},
+      {"t":"garage","x":[4.1,10.05],"y":0.75,"w":1.15,"h":0.95,"c":"#d5ccb6","fr":0.08,"p":"#4c4f48"}
+    ],
+    "balconi": []
+  },
+  {
+    "fonte": "SV 94 Corso Aldo Moro, ott 2025 (scuola, centro nord)",
+    "nota": "Scuola media Santomasi (Corso Aldo Moro, SV «82» e «94 Corso Aldo Moro», ott 2025, pano f2v2-NCbciVxQpp0XRf2vg 40.8225986,16.4180122 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): zoccolo di pietra a fasce con le grate del seminterrato, piano rialzato con le finestre e, nelle ali, i riquadri rossi in cornice chiara, secondo piano con le finestre a tapparella, cornicione. Posizioni indicative (±1 m; ala nord ricavata per simmetria e dai pochi scorci, coperta dagli alberi). Bandiere, targhe e lampioni non modellati. CORPO CENTRALE, metà nord, col portone a griglia.",
+    "a": [387,600.5],
+    "b": [390.75,616],
+    "alto": 12.35,
+    "muro": "#e2d9c3",
+    "base": [2.6,"#dccfae"],
+    "corpo": [6,"#a9a197",7],
+    "cornici": [
+      [2.45,0.16,0.08,"#cdc1a2"],
+      [7.35,0.3,0.16,"#cfc6b0"],
+      [7.95,0.18,0.1,"#cfc6b0"],
+      [11.55,0.35,0.3,"#cbc4b1"],
+      [11.9,0.45,0.55,"#b9b6ab"]
+    ],
+    "apri": [
+      {"t":"f","x":[6.1,11.9],"y":3.45,"w":1.3,"h":2.35,"c":"#ece5d3","fr":0.22,"p":"#c4c8c2"},
+      {"t":"f","x":[6.1,11.9],"y":8.6,"w":1.55,"h":2.15,"c":"#d5ccb6","fr":0.14,"p":"#c4c8c2"},
+      {"t":"garage","x":[6.1,11.9],"y":0.75,"w":1.15,"h":0.95,"c":"#d5ccb6","fr":0.08,"p":"#4c4f48"},
+      {"t":"porta","x":[1.25],"y":0,"w":2.35,"h":4.4,"c":"#cfc3a5","fr":0.2,"p":"#565b57"},
+      {"t":"f","x":[1.25],"y":8.45,"w":2.1,"h":2.3,"c":"#d5ccb6","fr":0.14,"p":"#c4c8c2"}
+    ],
+    "balconi": []
+  },
+  {
+    "fonte": "SV 94 Corso Aldo Moro, ott 2025 (scuola, ala nord)",
+    "nota": "Scuola media Santomasi (Corso Aldo Moro, SV «82» e «94 Corso Aldo Moro», ott 2025, pano f2v2-NCbciVxQpp0XRf2vg 40.8225986,16.4180122 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): zoccolo di pietra a fasce con le grate del seminterrato, piano rialzato con le finestre e, nelle ali, i riquadri rossi in cornice chiara, secondo piano con le finestre a tapparella, cornicione. Posizioni indicative (±1 m; ala nord ricavata per simmetria e dai pochi scorci, coperta dagli alberi). Bandiere, targhe e lampioni non modellati. ALA NORD.",
+    "a": [390.75,616],
+    "b": [394.5,631.75],
+    "alto": 12.35,
+    "muro": "#e2d9c3",
+    "base": [2.6,"#dccfae"],
+    "corpo": [6,"#a9a197",7],
+    "cornici": [
+      [2.6,0.85,0.03,"#a8483d"],
+      [6.4,0.95,0.03,"#a8483d"],
+      [2.45,0.16,0.08,"#cdc1a2"],
+      [7.35,0.3,0.16,"#cfc6b0"],
+      [7.95,0.18,0.1,"#cfc6b0"],
+      [11.55,0.35,0.3,"#cbc4b1"],
+      [11.9,0.45,0.55,"#b9b6ab"]
+    ],
+    "lesene": [
+      [0.58,3.45,6.4,0.3,"#a8483d"],
+      [4.1,3.45,6.4,0.75,"#a8483d"],
+      [7.9,3.45,6.4,0.75,"#a8483d"],
+      [11.7,3.45,6.4,0.75,"#a8483d"],
+      [15.42,3.45,6.4,0.59,"#a8483d"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.2,6,9.8,13.6],"y":3.45,"w":1.3,"h":2.35,"c":"#ece5d3","fr":0.22,"p":"#c4c8c2"},
+      {"t":"f","x":[2.2,6,9.8,13.6],"y":8.6,"w":1.55,"h":2.15,"c":"#d5ccb6","fr":0.14,"p":"#c4c8c2"},
+      {"t":"garage","x":[2.2,6,9.8,13.6],"y":0.75,"w":1.15,"h":0.95,"c":"#d5ccb6","fr":0.08,"p":"#4c4f48"}
+    ],
+    "balconi": []
+  },
+  {
+    "fonte": "SV 82 Corso Aldo Moro, ott 2025 (scuola, ala sud)",
+    "nota": "Scuola media Santomasi (Corso Aldo Moro, SV «82» e «94 Corso Aldo Moro», ott 2025, pano f2v2-NCbciVxQpp0XRf2vg 40.8225986,16.4180122 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): zoccolo di pietra a fasce con le grate del seminterrato, piano rialzato con le finestre e, nelle ali, i riquadri rossi in cornice chiara, secondo piano con le finestre a tapparella, cornicione. Posizioni indicative (±1 m; ala nord ricavata per simmetria e dai pochi scorci, coperta dagli alberi). Bandiere, targhe e lampioni non modellati. ALA SUD.",
+    "a": [380.8,573.5],
+    "b": [383.9,587],
+    "alto": 12.35,
+    "muro": "#e2d9c3",
+    "base": [2.6,"#dccfae"],
+    "corpo": [6,"#a9a197",7],
+    "cornici": [
+      [2.6,0.85,0.03,"#a8483d"],
+      [6.4,0.95,0.03,"#a8483d"],
+      [2.45,0.16,0.08,"#cdc1a2"],
+      [7.35,0.3,0.16,"#cfc6b0"],
+      [7.95,0.18,0.1,"#cfc6b0"],
+      [11.55,0.35,0.3,"#cbc4b1"],
+      [11.9,0.45,0.55,"#b9b6ab"]
+    ],
+    "lesene": [
+      [0.38,3.45,6.4,0.3,"#a8483d"],
+      [3.7,3.45,6.4,0.75,"#a8483d"],
+      [7.5,3.45,6.4,0.75,"#a8483d"],
+      [11.05,3.45,6.4,0.3,"#a8483d"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.8,5.6,9.4,12.7],"y":3.45,"w":1.3,"h":2.35,"c":"#ece5d3","fr":0.22,"p":"#c4c8c2"},
+      {"t":"f","x":[1.8,5.6,9.4,12.7],"y":8.6,"w":1.55,"h":2.15,"c":"#d5ccb6","fr":0.14,"p":"#c4c8c2"},
+      {"t":"garage","x":[1.8,5.6,9.4,12.7],"y":0.75,"w":1.15,"h":0.95,"c":"#d5ccb6","fr":0.08,"p":"#4c4f48"}
+    ],
+    "balconi": []
+  },
+  {
+    "fonte": "SV 86 Corso Aldo Moro, ott 2025 (palazzo col portale ad arco)",
+    "nota": "Corso Aldo Moro, lato est di fronte alla scuola (SV «86» e «94 Corso Aldo Moro», ott 2025, pano YY3geVPzaLERPU6AVgJ2fg 40.8226941,16.4180427 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): palazzo chiaro a sud col portale ad arco: serranda, portone ad arco e porta al piano terra, al primo piano balcone continuo con finestre e porte-finestre dalle persiane rossicce, al secondo tre balconi separati, in cima gronde e terrazzo. Ultimo livello arretrato e tettoie non modellati. Il muro vero è arretrato di circa 4,6 m rispetto al filo del dato (qui sta sul filo); posizioni INDICATIVE (±1,5 m: i due panorami non coincidono). Insegne, tende e condizionatori non modellati.",
+    "a": [396.14,585.21],
+    "b": [392.02,568.82],
+    "alto": 14.4,
+    "muro": "#e2ddcd",
+    "base": [4.6,"#d8d2c2"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [
+      [4.5,0.2,0.12,"#ccc6b4"],
+      [13.6,0.5,0.55,"#c9c4b6"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.2],"y":0,"w":2.4,"h":3,"c":"#d6d0c2","fr":0.14,"p":"#7d7a72"},
+      {"t":"arco","x":[8.7],"y":0,"w":3,"h":4.4,"c":"#d6d0c2","fr":0.3,"p":"#3a3f3c"},
+      {"t":"porta","x":[13.8],"y":0,"w":1.4,"h":2.9,"c":"#d6d0c2","fr":0.12,"p":"#5b4232"},
+      {"t":"f","x":[0.55],"y":6.3,"w":0.8,"h":1.7,"c":"#e2ded2","fr":0.1,"p":"#8a4a3a"},
+      {"t":"f","x":[3],"y":6.1,"w":1.2,"h":2.2,"c":"#e2ded2","fr":0.12,"p":"#d8d6d0"},
+      {"t":"pf","x":[7.1,9.5,14.6],"y":5.7,"w":1.35,"h":2.7,"c":"#e2ded2","fr":0.1,"p":"#8a4a3a"},
+      {"t":"pf","x":[3],"y":9.8,"w":1.2,"h":2.6,"c":"#e2ded2","fr":0.1,"p":"#d8d6d0"},
+      {"t":"pf","x":[8.9,14.3],"y":9.8,"w":1.5,"h":2.6,"c":"#e2ded2","fr":0.1,"p":"#8a4a3a"}
+    ],
+    "balconi": [
+      [0.3,16.5,5.5,1,"#cfccc4","#2e2c30"],
+      [0.3,5.2,9.7,1,"#cfccc4","#2e2c30"],
+      [6.3,11,9.7,1,"#cfccc4","#2e2c30"],
+      [12.3,16.7,9.7,1,"#cfccc4","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 86 Corso Aldo Moro, ott 2025 (palazzo crema)",
+    "nota": "Corso Aldo Moro, lato est di fronte alla scuola (SV «86» e «94 Corso Aldo Moro», ott 2025, pano YY3geVPzaLERPU6AVgJ2fg 40.8226941,16.4180427 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): palazzo color crema a tre assi: due serrande e il portone di legno al centro, al primo piano tre porte-finestre sul balcone continuo, al secondo due porte-finestre con balconcino ai lati e una finestra al centro, cornicione sporgente e coronamento rialzato al centro. Il muro vero è arretrato di circa 4,6 m rispetto al filo del dato (qui sta sul filo); posizioni INDICATIVE (±1,5 m: i due panorami non coincidono). Insegne, tende e condizionatori non modellati.",
+    "a": [399.6,598.98],
+    "b": [396.14,585.21],
+    "alto": 14.2,
+    "muro": "#e8cfa4",
+    "base": [4.5,"#dbd5c6"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [
+      [4.45,0.25,0.15,"#efe7d4"],
+      [13,0.35,0.45,"#efe7d4"],
+      [13.7,0.35,0.25,"#efe7d4"],
+      [9.3,0.12,0.06,"#efe7d4"]
+    ],
+    "lesene": [[7.75,13.9,14.9,5.2,"#e8cfa4"]],
+    "apri": [
+      {"t":"garage","x":[3.6,12.1],"y":0,"w":2.5,"h":4.2,"c":"#d6d0c2","fr":0.15,"p":"#8f9497"},
+      {"t":"porta","x":[7.6],"y":0,"w":2.7,"h":4.3,"c":"#d6d0c2","fr":0.18,"p":"#a06a34"},
+      {"t":"pf","x":[3.35,7.7,12.5],"y":5.55,"w":2,"h":2.8,"c":"#efe9dc","fr":0.16,"p":"#d8d6d0"},
+      {"t":"pf","x":[3.2,12.3],"y":10.3,"w":1.7,"h":2.6,"c":"#efe9dc","fr":0.16,"p":"#d8d6d0"},
+      {"t":"f","x":[7.75],"y":11,"w":2,"h":1.95,"c":"#efe9dc","fr":0.18,"p":"#d8d6d0"}
+    ],
+    "balconi": [
+      [0.4,13.8,5.5,1.05,"#cfccc4","#2e2c30"],
+      [0.6,5.6,10.2,0.9,"#cfccc4","#2e2c30"],
+      [10.4,14,10.2,0.9,"#cfccc4","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 94 Corso Aldo Moro, ott 2025 (palazzina bianca a due assi)",
+    "nota": "Corso Aldo Moro, lato est di fronte alla scuola (SV «86» e «94 Corso Aldo Moro», ott 2025, pano YY3geVPzaLERPU6AVgJ2fg 40.8226941,16.4180427 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): palazzina bianca a due assi: portone di legno scuro, serranda, due piani con balcone lungo e due porte-finestre con persiane color legno, terrazzo con la ringhiera in cima. Il muro vero è arretrato di circa 4,6 m rispetto al filo del dato (qui sta sul filo); posizioni INDICATIVE (±1,5 m: i due panorami non coincidono). Insegne, tende e condizionatori non modellati.",
+    "a": [401.84,607.91],
+    "b": [399.6,598.98],
+    "alto": 14,
+    "muro": "#ecece6",
+    "base": [4.1,"#dcd9d0"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [[13.55,0.4,0.3,"#d6d4cc"]],
+    "apri": [
+      {"t":"porta","x":[2.1],"y":0,"w":1.9,"h":3.25,"c":"#d9d6cc","fr":0.14,"p":"#53321f"},
+      {"t":"garage","x":[6.55],"y":0,"w":2.1,"h":3.1,"c":"#d9d6cc","fr":0.12,"p":"#8f9497"},
+      {"t":"pf","x":[2.1,6.6],"y":5.05,"w":1.2,"h":2.65,"c":"#e8e8e2","fr":0.1,"p":"#b7854f"},
+      {"t":"pf","x":[2.1,6.6],"y":9.55,"w":1.2,"h":2.65,"c":"#e8e8e2","fr":0.1,"p":"#b7854f"}
+    ],
+    "balconi": [
+      [0.3,8.9,5,1,"#cfccc4","#2e2c30"],
+      [0.3,8.9,9.5,1,"#cfccc4","#2e2c30"],
+      [0.2,9,13.9,0.95,"#cfccc4","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 94 Corso Aldo Moro, ott 2025 (palazzina bianca nord)",
+    "nota": "Corso Aldo Moro, lato est di fronte alla scuola (SV «86» e «94 Corso Aldo Moro», ott 2025, pano YY3geVPzaLERPU6AVgJ2fg 40.8226941,16.4180427 e F8txsd3w3GEeSjulbhFZIQ 40.8228704,16.4180967): palazzina bianca a quattro livelli con portone rossastro, serranda, tre piani di balconi lunghi e terrazzo col pergolato (non modellato). La parte oltre lo spigolo a nord non è rilevata. Il muro vero è arretrato di circa 4,6 m rispetto al filo del dato (qui sta sul filo); posizioni INDICATIVE (±1,5 m: i due panorami non coincidono). Insegne, tende e condizionatori non modellati.",
+    "a": [403.5,614.5],
+    "b": [401.84,607.91],
+    "alto": 16.2,
+    "muro": "#e9e9e3",
+    "base": [4.2,"#dcd9d0"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [[15.8,0.35,0.3,"#d6d4cc"]],
+    "apri": [
+      {"t":"porta","x":[0.85],"y":0,"w":1.4,"h":3.3,"c":"#d9d6cc","fr":0.12,"p":"#8e4a32"},
+      {"t":"garage","x":[3.3],"y":0,"w":2.5,"h":3.4,"c":"#d9d6cc","fr":0.12,"p":"#8f9497"},
+      {"t":"pf","x":[1.7,4.9],"y":5.05,"w":1.1,"h":2.6,"c":"#e8e8e2","fr":0.1},
+      {"t":"pf","x":[1.7,4.9],"y":9.450000000000001,"w":1.1,"h":2.6,"c":"#e8e8e2","fr":0.1},
+      {"t":"pf","x":[1.7,4.9],"y":13.65,"w":1.1,"h":2.6,"c":"#e8e8e2","fr":0.1}
+    ],
+    "balconi": [
+      [0.2,6.6,5,1,"#cfccc4","#2e2c30"],
+      [0.2,6.6,9.4,1,"#cfccc4","#2e2c30"],
+      [0.2,6.6,13.6,1,"#cfccc4","#2e2c30"]
+    ]
+  },
+  {
+    "fonte": "SV 100 Corso Aldo Moro, ott 2025",
+    "nota": "Corso Aldo Moro, lato est: palazzo rosa chiaro col bar al piano terra (SV «100 Corso Aldo Moro», ott 2025, pano jQuUXQEEZ9216h1Ok8pf9w 40.8229598,16.4181246, heading 60/104, pitch 22/45): tre piani con un balcone continuo ciascuno e tre porte-finestre per piano; in alto l’attico arretrato con le piante (non modellato). Il piano terra è coperto dal dehors del bar: NON VERIFICATO (muro liscio); il dehors non si disegna. Posizioni indicative: il muro vero è arretrato di circa 4,6 m rispetto al filo del dato (qui sta sul filo).",
+    "a": [410.25,628],
+    "b": [403.5,614.5],
+    "alto": 17.6,
+    "muro": "#e8d5bd",
+    "base": [4.6,"#d9cdb9"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [
+      [4.55,0.2,0.12,"#d6c9b4"],
+      [17.2,0.4,0.45,"#d6c9b4"]
+    ],
+    "apri": [
+      {"t":"pf","x":[2.4,6.4,10.4],"y":5.25,"w":1.3,"h":2.95,"c":"#e6dccb","fr":0.14,"p":"#d9d9d5"},
+      {"t":"pf","x":[2.4,6.4,10.4],"y":9.85,"w":1.3,"h":2.9,"c":"#e6dccb","fr":0.14,"p":"#d9d9d5"},
+      {"t":"pf","x":[2.4,6.4,10.4],"y":14.35,"w":1.3,"h":2.75,"c":"#e6dccb","fr":0.14,"p":"#d9d9d5"}
+    ],
+    "balconi": [
+      [0.9,13.8,5.2,0.95,"#cfc4b4","#3a3a3c"],
+      [0.9,13.8,9.8,0.95,"#cfc4b4","#3a3a3c"],
+      [0.9,13.8,14.3,0.95,"#cfc4b4","#3a3a3c"]
+    ]
+  },
+  {
+    "fonte": "SV 53-116 Corso Aldo Moro, ott 2025 (palazzo storico)",
+    "nota": "Corso Aldo Moro, lato ovest: palazzo storico in pietra di fine Ottocento, simmetrico (SV «53» e «116 Corso Aldo Moro», ott 2025, pano jQF5u5mnaLxPU9n8nERVGg 40.8232279,16.4182105 e RG8x8GLRYmMXXG0emSKo6w 40.8234037,16.4182673): zoccolo di pietra con le finestrelle del seminterrato, serrande in cornice con la finestrella a grata sopra, portone centrale, al primo piano porte-finestre con le persiane e la cimasa su balconi in ferro battuto, occhio tondo, cantonali bugnati, cornicione e attico con le finestrelle. La campata 5 (nord) è dietro un albero: INDICATIVA per simmetria; l’attico a frontoni è reso piatto. Sopra la riga resta il volume stimato della sagoma (la città non si abbassa). Insegne non modellate.",
+    "a": [398.25,644.25],
+    "b": [405.38,673.5],
+    "alto": 13.7,
+    "muro": "#dcd3bc",
+    "base": [1.5,"#c9bc9e"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [
+      [5.6,0.18,0.06,"#c9bea2"],
+      [11.05,0.25,0.1,"#cfc4a9"],
+      [11.4,0.4,0.22,"#c3b89d"],
+      [13.5,0.2,0.08,"#b9ae95"]
+    ],
+    "lesene": [
+      [11.45,6.1,13.7,0.85,"#d1c6ac"],
+      [17.1,6.1,13.7,0.85,"#d1c6ac"],
+      [29.6,1.5,13.7,0.6,"#d1c6ac"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.2,7.7,20.9,26.4],"y":0,"w":1.55,"h":3.55,"c":"#d8cdb3","fr":0.22,"p":"#8c8f8a"},
+      {"t":"garage","x":[2.2,7.7,20.9,26.4],"y":4.1,"w":1.3,"h":0.95,"c":"#d8cdb3","fr":0.18,"p":"#6d685c"},
+      {"t":"pf","x":[2.2,7.7,14.5,20.9,26.4],"y":6.8,"w":1.35,"h":3,"c":"#d8cdb3","fr":0.18,"p":"#6f7468","tim":"cappello"},
+      {"t":"arco","x":[14.4],"y":0,"w":2.3,"h":4.3,"c":"#d8cdb3","fr":0.3,"p":"#5a4634"},
+      {"t":"oculo","x":[4.95],"y":7.2,"w":0.6,"h":0.6,"c":"#d8cdb3","fr":0.14},
+      {"t":"f","x":[8.75,19.75],"y":12.2,"w":0.7,"h":1.05,"c":"#d8cdb3","fr":0.08,"p":"#4e4a42"},
+      {"t":"garage","x":[9.6,12.2,17.6,24.5],"y":0.45,"w":0.85,"h":0.65,"c":"#d8cdb3","fr":0.08,"p":"#57534a"}
+    ],
+    "balconi": [
+      [0.1,3.9,6.75,0.9,"#cfc5ae","#2f2a26"],
+      [6.1,10.2,6.75,0.9,"#cfc5ae","#2f2a26"],
+      [11.7,17,6.75,0.95,"#cfc5ae","#2f2a26"],
+      [18.3,22.6,6.75,0.9,"#cfc5ae","#2f2a26"],
+      [24.4,28.5,6.75,0.9,"#cfc5ae","#2f2a26"]
+    ]
   }
 ]
 }
