@@ -9338,6 +9338,41 @@
       [3.75,6.2,4.55,0.8,"#b9ab90","#33302c"],
       [0.1,7.9,8.65,0.7,"#d6ceb8","#3c3a36"]
     ]
+  },
+  {
+    "fonte": "SV 103 Via Fornaci, gen 2012 (n. 103, balconi a rombi)",
+    "nota": "Via Fornaci n. 103, casa chiara coi balconi dalle ringhiere a rombi (lato est; SV 103 Via Fornaci, gen 2012, pano SXTkjTobOFIk6EjEC2jNXg 40.8148455,16.4142382, heading 60-100). Scatto del 2012 (nessuno più recente in questo tratto). Si vede: porta, finestra con le persiane di legno, portone di legno col sopraluce (n. 103), serranda, due lunghi balconi con le ringhiere a rombi. Cima indicativa.",
+    "a": [75.3,-272.5],
+    "b": [72.2,-287.2],
+    "alto": 8.6,
+    "muro": "#dcd8ca",
+    "chiaro": 0.1,
+    "cornici": [[8.2,0.4,0.25,"#c6c0ac"]],
+    "apri": [
+      {"t":"porta","x":[0.85],"y":0,"w":0.95,"h":2.4,"c":"#cfc9b6","p":"#7a5a3c"},
+      {"t":"f","x":[6.8],"y":1.15,"w":1.1,"h":1.45,"c":"#cfc9b6","p":"#7c5a40"},
+      {"t":"porta","x":[11.85],"y":0,"w":1.2,"h":2.85,"c":"#cfc9b6","p":"#a8883c"},
+      {"t":"garage","x":[14.25],"y":0,"w":1.4,"h":2.4,"c":"#c9c2ae","p":"#8a8072"},
+      {"t":"pf","x":[8.6,11],"y":4.35,"w":1,"h":2.35,"c":"#cfc9b6","p":"#7a6448"},
+      {"t":"f","x":[12.6],"y":5.3,"w":0.9,"h":1,"c":"#cfc9b6","p":"#b0a484"},
+      {"t":"pf","x":[14.3],"y":4.35,"w":0.9,"h":2.35,"c":"#cfc9b6","p":"#4c3c30"}
+    ],
+    "balconi": [
+      [7.6,10,4.35,0.85,"#aaa48e","#6c7a62"],
+      [10.2,14.95,4.25,0.9,"#aaa48e","#8c9470"]
+    ]
+  },
+  {
+    "fonte": "SV 103 Via Fornaci, gen 2012 (sottotetto del n. 103)",
+    "nota": "Via Fornaci n. 103, sottotetto arretrato sopra la casa (SV 103, gen 2012, heading 100). Una finestrella. Indicativo.",
+    "a": [73.3,-282.1],
+    "b": [72.6,-285.4],
+    "da": 8.6,
+    "alto": 10.7,
+    "muro": "#d8d2c0",
+    "chiaro": 0.1,
+    "cornici": [[10.4,0.3,0.15,"#b9a98a"]],
+    "apri": [{"t":"f","x":[1.9],"y":9.1,"w":0.55,"h":0.65,"c":"#c9bfa4","p":"#8a6c40","fr":0.06}]
   }
 ]
 }
