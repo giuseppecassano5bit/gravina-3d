@@ -8884,6 +8884,74 @@
     ]
   },
   {
+    "fonte": "SV 107 Via Fornaci, ott 2025 (casa albicocca, balcone lungo)",
+    "nota": "Via Fornaci n. 107, casa color albicocca (lato est; SV 107 Via Fornaci, ott 2025, pano 7X5PzsINwUIgYMAsimDMcw 40.8146694,16.4142086, heading 75-104). Si vede: porta d'ingresso a nord, serranda con la saracinesca arrotolata sopra il portone arancione, armadietto, pluviale, lungo balcone di ferro a motivi al primo piano con la portafinestra dalle persiane. Cima indicativa.",
+    "a": [71.5,-293.6],
+    "b": [69.3,-306.1],
+    "alto": 8.4,
+    "muro": "#e2b47e",
+    "chiaro": 0.08,
+    "cornici": [[8,0.4,0.35,"#c8845c"]],
+    "lesene": [[12.45,0,8.3,0.16,"#9c6a50"]],
+    "apri": [
+      {"t":"porta","x":[2.4],"y":0,"w":1.15,"h":3,"c":"#d9cfc0","p":"#6c3a24"},
+      {"t":"garage","x":[10.2],"y":0,"w":2.7,"h":3.35,"c":"#b8683c","p":"#a85a30"},
+      {"t":"cieca","x":[8.1],"y":1.1,"w":0.7,"h":0.6,"c":"#c8a478","p":"#d8c2a0","fr":0.06},
+      {"t":"pf","x":[10.2],"y":4.3,"w":1.15,"h":2.5,"c":"#d8a878","p":"#b86c40"}
+    ],
+    "balconi": [[1,12.1,4.25,0.9,"#d9a070","#8a4c34"]]
+  },
+  {
+    "fonte": "SV 30 Via Fornaci, ott 2025 (casa di tufo, balconi coi vasi)",
+    "nota": "Via Fornaci, casa di tufo col piano terra rivestito di piastrelle gialle (lato est; SV 30 Via Fornaci, ott 2025, pano hiKpbPFO5WhEH4EC3kVT-g 40.8150246,16.4143145, heading 60). Si vede: porta, finestrella, due portefinestre con le persiane rosse sui balconi (il secondo coi vasi), terrazza in cima (la tettoia rossa non è modellata). Indicativo.",
+    "a": [84.3,-256.8],
+    "b": [81.2,-262.2],
+    "alto": 10.5,
+    "muro": "#e2cfa8",
+    "chiaro": 0.08,
+    "base": [2.8,"#d9bd82"],
+    "cornici": [
+      [2.75,0.14,0.1,"#c9a96e"],
+      [5.9,0.16,0.12,"#d9c9a4"],
+      [10.2,0.3,0.2,"#d9c9a4"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.8],"y":0,"w":0.9,"h":2.4,"c":"#cdbb90","p":"#6a4a34"},
+      {"t":"f","x":[5.2],"y":1.2,"w":0.7,"h":0.9,"c":"#cdbb90","p":"#7a5236"},
+      {"t":"pf","x":[4.2],"y":3.3,"w":0.95,"h":2.3,"c":"#d9c9a4","p":"#7a4a34"},
+      {"t":"pf","x":[3.9],"y":6.3,"w":0.95,"h":2.2,"c":"#d9c9a4","p":"#9a3428","tim":"cappello"}
+    ],
+    "balconi": [
+      [3.2,5.3,3.3,0.55,"#c9b890","#46413c"],
+      [1.6,5.2,6.3,0.75,"#d9cda8","#8a2e22"]
+    ]
+  },
+  {
+    "fonte": "SV 30 Via Fornaci, ott 2025 (palazzo di tufo, portone ad arco)",
+    "nota": "Via Fornaci, palazzo di tufo col portone ad arco e il balcone di ferro battuto (lato est; SV 30 Via Fornaci, ott 2025, pano hiKpbPFO5WhEH4EC3kVT-g 40.8150246,16.4143145, heading 60-180). Si vede: portone ad arco di legno, finestrelle, balcone di ferro su lastra di pietra con la portafinestra e il sopraluce, cornice marcapiano, finestrella rossa, portafinestra con persiane rosse e balconcino sotto il cappello di pietra, cornicione. Non modellato: pluviali, lampione, contatore.",
+    "a": [81.2,-262.2],
+    "b": [77.8,-268.1],
+    "alto": 10.8,
+    "muro": "#e6d2ae",
+    "chiaro": 0.1,
+    "cornici": [
+      [5.85,0.2,0.12,"#cbb68c"],
+      [10.4,0.4,0.22,"#d9c7a0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.9],"y":0,"w":1.75,"h":2.65,"c":"#d9c7a0","p":"#6c4a30"},
+      {"t":"f","x":[0.2],"y":3.9,"w":0.45,"h":0.65,"c":"#cdbb94","p":"#4a4030","fr":0.07},
+      {"t":"f","x":[1.2],"y":3.55,"w":0.35,"h":0.45,"c":"#cdbb94","p":"#3c3428","fr":0.07},
+      {"t":"pf","x":[3.75],"y":2.9,"w":1.05,"h":2.65,"c":"#d9d0ba","p":"#a8a494"},
+      {"t":"f","x":[1.4],"y":7,"w":0.8,"h":0.55,"c":"#cdbb94","p":"#9c4030","fr":0.07},
+      {"t":"pf","x":[3.75],"y":6.3,"w":0.95,"h":1.95,"c":"#d9c7a0","p":"#a03a2c","tim":"cappello"}
+    ],
+    "balconi": [
+      [2.6,4.9,2.9,0.7,"#8f8a74","#5a3426"],
+      [3.2,4.35,6.3,0.2,"#cdbb94","#5a3426"]
+    ]
+  },
+  {
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
     "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
     "a": [202.5,95.2],
