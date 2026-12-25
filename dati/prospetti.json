@@ -8615,6 +8615,33 @@
       [0.25,1.95,7.4,0.12,"#d5c49c","#55504a"],
       [0.1,2.6,11.6,0.05,"#d5c49c","#5a5a5c"]
     ]
+  },
+  {
+    "fonte": "SV 33 Via N. Ingannamorte, gen 2012 (n. 33-35, casa scrostata coi balconi)",
+    "nota": "Via Nunzio Ingannamorte n. 33-35, casa chiara scrostata coi due balconi (lato ovest; SV 33 Via Nunzio Ingannamorte, gen 2012, pano iBZifSaTheMT7AZGDJd6mg 40.8181317,16.4157734, heading 215-330). Si vede: portone di legno (n. 33), finestrella con la grata, due portafinestre coi balconi di ferro al primo piano, altri due balconi al secondo piano, cornice a dentelli in cima. Non modellato: cartello, tubi, cavi, lampione. Scatto del 2012, quote alte indicative.",
+    "a": [196.2,77.3],
+    "b": [199.4,85.9],
+    "alto": 12,
+    "muro": "#d4cab2",
+    "chiaro": 0.08,
+    "cornici": [
+      [11.55,0.45,0.3,"#c4b99c"],
+      [8.4,0.15,0.08,"#c4b99c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.6],"y":0,"w":1.25,"h":2.65,"c":"#cdc3aa","p":"#8a5a30"},
+      {"t":"f","x":[7.9],"y":1.1,"w":0.9,"h":0.9,"c":"#bfb59c","p":"#4a4438"},
+      {"t":"pf","x":[1.75],"y":3.9,"w":1.25,"h":2.9,"c":"#cdc3aa","p":"#8a6a48"},
+      {"t":"pf","x":[7.35],"y":3.9,"w":0.95,"h":2.45,"c":"#cdc3aa","p":"#6a4028"},
+      {"t":"pf","x":[1.9],"y":8,"w":0.95,"h":2.3,"c":"#cdc3aa","p":"#7a5a3c"},
+      {"t":"pf","x":[7.6],"y":8.2,"w":0.95,"h":2.2,"c":"#cdc3aa","p":"#7a5a3c"}
+    ],
+    "balconi": [
+      [0.9,3,3.9,0.75,"#c2b89c","#55534e"],
+      [6.2,8.9,3.9,0.75,"#c2b89c","#8d8f92"],
+      [1,2.9,8,0.55,"#c2b89c","#55534e"],
+      [6.6,8.7,8.2,0.55,"#c2b89c","#55534e"]
+    ]
   }
 ]
 }
