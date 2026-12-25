@@ -1,6 +1,11 @@
 **Memoria JS (25/12/2026, blocco 02, branch `coda-2-memoria`)**: negli strati tenuti dei riquadri `aInfo` è a tabella, senza perdite (`impronta` identica).
 Nel giro di `scarico` il massimo sul PC scende da 96,0 a 93,8 MB (telefono 84). `simula`, `interazioni`, `pages`, `prestazioni` e `scarico` verdi.
 
+**Facciate, primo giro della coda (24-25/12/2026, branch `coda-6-facciate`)**: Via Libertà, Corso Aldo Moro sud, Via Borgo, Meucci (in parte), Ingannamorte (fino a n 56),
+Giardini, San Matteo, Seminario Vecchio e Garibaldi (in parte): da 213 a 369 righe. `simula` 0/0/0 senza dettagli sulla strada, `interazioni`, `pages`, `prestazioni`
+e `scarico` verdi (PC «centro» 478 687 e «alta» 485 672 triangoli su 500 000, memoria nel giro fino a 94,9 MB). Cosa non è verificato sta nel campo `nota` di ogni riga.
+**Difetto aperto**: sopra le case basse spunta il volume procedurale dell'isolato (stimato 17 m), con finestre inventate.
+
 **Altezze dalla CTR fuori dalla fascia stadio (24-25/12/2026, blocchi 05 e 07 della coda, branch `coda-7-altezze-sud`)**: le righe in serie del 4.8c a sud di
 nord 740 (211 edifici, 148 di oltre 3 m) e la città a sud di 870 m (489 edifici cambiati, 148 di oltre 3 m) seguono l'altezza CTR (CTR del 2006: indicativa).
 Prove: `simula` 0/0/0, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC: «centro» 455 335 e «alta» 480 950 triangoli, massimo 74 draw call,
