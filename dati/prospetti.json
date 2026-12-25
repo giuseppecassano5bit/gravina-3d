@@ -8886,6 +8886,47 @@
       [9,12.1,6.45,0.8,"#b0a48c","#2b2a28"],
       [16.45,19.25,6.45,0.8,"#b0a48c","#2b2a28"]
     ]
+  },
+  {
+    "fonte": "SV 47-51 Via Garibaldi, ott 2025 (palazzo dal portone verde)",
+    "nota": "Via Garibaldi 47–51, lato ovest, palazzo antico giallo e chiaro: zoccolo alto di pietra chiara con le finestrelle a grata e i fregi; il portone 47 col cancello e la finestra a grata sopra, il grande portone verde 49 con la lunetta di ferro battuto, un arco murato con la lunetta e il portoncino verde 51 con la grata sopra; al piano nobile il lungo balcone centrale e i due laterali in ferro lavorato sulle mensole, al secondo piano quattro balconi; bugnato agli angoli, marcapiani e cornicione. SV 47-54 Via G. Garibaldi, ott 2025: pano 6PiPoMTcqSTZ_lXbmoBzaw, uC2Mgnm9pP1ZXCmE9vvplQ, I89GDBumGvsi25qmdAFXog (heading 230, pitch 10 e 48). Targhe, cartelli e cavi non modellati; il secondo piano si vede di scorcio (indicativo).",
+    "a": [382.5,222.94],
+    "b": [365.9,242.7],
+    "alto": 15.8,
+    "muro": "#c2b9aa",
+    "base": [3.2,"#c3bbab"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [3.15,0.2,0.18,"#c8c0ae"],
+      [5,0.35,0.22,"#c4ae78"],
+      [10.4,0.25,0.18,"#b8ae9c"],
+      [15,0.55,0.45,"#b2a898"]
+    ],
+    "lesene": [
+      [0.65,5.3,15,0.75,"#c9c0b0"],
+      [24.65,5.3,15,0.75,"#c9c0b0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.7],"y":0,"w":1.25,"h":3.05,"c":"#c9c2b2","p":"#3a3e3a","fr":0.2},
+      {"t":"f","x":[3.7],"y":3.55,"w":1.15,"h":0.8,"c":"#d0cabc","p":"#2c2a28"},
+      {"t":"arco","x":[12.4],"y":0,"w":2.15,"h":4.6,"c":"#c6bca8","p":"#2f5040","fr":0.4},
+      {"t":"arco","x":[17.15],"y":1.6,"w":2.3,"h":3,"c":"#c6bca8","p":"#2f4038","fr":0.4},
+      {"t":"porta","x":[21.85],"y":0,"w":1.25,"h":3.1,"c":"#bcb4a2","p":"#2f5040","fr":0.2},
+      {"t":"f","x":[21.85],"y":3.6,"w":1.15,"h":0.8,"c":"#bcb4a2","p":"#3a2a24"},
+      {"t":"f","x":[1.9,6,7.5,9.3,14.6,15.9,19.3,24],"y":0.55,"w":0.55,"h":0.9,"c":"#aaa292","p":"#2e2c2a"},
+      {"t":"cieca","x":[6,7.5,9.3,14.6,15.9,19.3,24],"y":1.75,"w":0.35,"h":0.35,"c":"#d8d0bc","p":"#d8d0bc"},
+      {"t":"pf","x":[3.7,12.4,17.15,21.85],"y":5.65,"w":1.15,"h":3,"c":"#d2cab8","p":"#4a6a58","tim":"cappello"},
+      {"t":"pf","x":[3.7,12.4,17.15,21.85],"y":10.9,"w":1.1,"h":2.8,"c":"#d2cab8","p":"#4a6a58","tim":"cappello"}
+    ],
+    "balconi": [
+      [2.3,5.3,5.65,0.8,"#b09a6a","#2b2a28"],
+      [10.3,18.7,5.65,0.85,"#9a9080","#2b2a28"],
+      [20.5,23.3,5.65,0.8,"#9a9080","#2b2a28"],
+      [2.5,4.9,10.9,0.65,"#9a9080","#2b2a28"],
+      [11.2,13.6,10.9,0.65,"#9a9080","#2b2a28"],
+      [15.95,18.35,10.9,0.65,"#9a9080","#2b2a28"],
+      [20.65,23.05,10.9,0.65,"#9a9080","#2b2a28"]
+    ]
   }
 ]
 }
