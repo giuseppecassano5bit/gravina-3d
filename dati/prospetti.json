@@ -8717,6 +8717,174 @@
       [0,7.45,11.5,0.9,"#e6e3dc","#2f4a45"]
     ],
     "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV Via Gogavino/Corso Aldo Moro, mag 2025 (palazzo bianco d’angolo)",
+    "nota": "Corso Aldo Moro, lato est: palazzo bianco moderno all’angolo nord (SV, mag 2025, pano 8LyaM_YaKUwg_DTQl8XKVA 40.8245475,16.4185844, heading 104, pitch 22): a terra zoccolo chiaro con la finestra con la grata e la porta col cancello, due piani di balconi con la ringhiera grigia, fascia grigia in cima. Posizioni indicative (±0,6 m): parte nord dietro gli alberi e non verificata a terra. Condizionatori e cartelli non modellati.",
+    "alto": 14.2,
+    "muro": "#e4e2dc",
+    "base": [4.6,"#cfc7b4"],
+    "cornici": [
+      [4.6,0.18,0.12,"#c9c3b4"],
+      [13,0.9,0.35,"#a9aaa6"]
+    ],
+    "a": [455.5,815.25],
+    "b": [452.3,802.44],
+    "apri": [
+      {"t":"f","x":[7.4],"y":1.9,"w":1.25,"h":2.1,"c":"#cfc8b8","fr":0.1,"p":"#3b3e40"},
+      {"t":"porta","x":[10.6],"y":0,"w":1.1,"h":3.9,"c":"#cfc8b8","fr":0.14,"p":"#3b3e40"},
+      {"t":"pf","x":[3.9,10.75],"y":5.6,"w":1.4,"h":2.75,"c":"#e4e2dc","fr":0.08,"p":"#c3a988"},
+      {"t":"f","x":[7.45],"y":6.4,"w":1,"h":1.9,"c":"#e4e2dc","fr":0.08,"p":"#c3a988"},
+      {"t":"pf","x":[3.9,10.8],"y":9.4,"w":1.4,"h":2.6,"c":"#e4e2dc","fr":0.08,"p":"#8d8880"},
+      {"t":"f","x":[7.35],"y":10.1,"w":1,"h":1.9,"c":"#e4e2dc","fr":0.08,"p":"#8d8880"}
+    ],
+    "lesene": [],
+    "balconi": [
+      [0.8,6.4,5.6,1,"#d9d6cf","#6d716f"],
+      [8,13.1,5.6,1,"#d9d6cf","#6d716f"],
+      [0.8,6.4,9.4,1,"#d9d6cf","#6d716f"],
+      [8,13.1,9.4,1,"#d9d6cf","#6d716f"]
+    ],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV Corso Aldo Moro, mag 2025 (palazzo pesca, tre balconi)",
+    "nota": "Corso Aldo Moro, lato est: palazzo color pesca con le cornici bianche (SV, mag 2025, pano 8LyaM_YaKUwg_DTQl8XKVA 40.8245475,16.4185844, heading 104, pitch 22, lato est): a terra tre portoni in cornice e le finestrelle del seminterrato, al primo piano tre porte-finestre con persiane verdi su balconi in ferro nero, cornicione a dentelli reso liscio e parapetto con la balaustra al centro. Posizioni indicative (±0,4 m). Fregi sopra i portoni e pluviali non modellati.",
+    "alto": 11.55,
+    "muro": "#e8c5a4",
+    "base": [0.9,"#d9d2c2"],
+    "cornici": [
+      [4.55,0.18,0.14,"#ece9e2"],
+      [6.15,0.12,0.08,"#ece9e2"],
+      [9.95,0.4,0.3,"#ece9e2"],
+      [11.4,0.18,0.1,"#ece9e2"]
+    ],
+    "a": [452.3,802.44],
+    "b": [448.64,787.79],
+    "apri": [
+      {"t":"porta","x":[3.65],"y":0,"w":1.55,"h":3.9,"c":"#ece9e2","fr":0.3,"p":"#3f2e24"},
+      {"t":"porta","x":[7.6],"y":0,"w":2.2,"h":3.9,"c":"#ece9e2","fr":0.3,"p":"#6b3a26"},
+      {"t":"porta","x":[11.65],"y":0,"w":1.5,"h":3.9,"c":"#ece9e2","fr":0.3,"p":"#3a2c22"},
+      {"t":"f","x":[1.7,13.35],"y":0.35,"w":0.6,"h":0.5,"c":"#d3cbbb","fr":0.06,"p":"#4a4a46"},
+      {"t":"pf","x":[3.5,7.55,11.6],"y":5.4,"w":1.3,"h":3,"c":"#ece9e2","fr":0.22,"p":"#2f5b48","tim":"cappello"}
+    ],
+    "lesene": [
+      [0.4,0,10,0.6,"#ece9e2"],
+      [14.8,0,10,0.6,"#ece9e2"],
+      [0.4,10.35,11.55,0.55,"#ece9e2"],
+      [5.5,10.35,11.55,0.55,"#ece9e2"],
+      [10.2,10.35,11.55,0.55,"#ece9e2"],
+      [14.8,10.35,11.55,0.55,"#ece9e2"],
+      [5.8,10.45,11.15,0.14,"#ece9e2"],
+      [6.22,10.45,11.15,0.14,"#ece9e2"],
+      [6.64,10.45,11.15,0.14,"#ece9e2"],
+      [7.06,10.45,11.15,0.14,"#ece9e2"],
+      [7.48,10.45,11.15,0.14,"#ece9e2"],
+      [7.9,10.45,11.15,0.14,"#ece9e2"],
+      [8.32,10.45,11.15,0.14,"#ece9e2"],
+      [8.74,10.45,11.15,0.14,"#ece9e2"],
+      [9.16,10.45,11.15,0.14,"#ece9e2"],
+      [9.58,10.45,11.15,0.14,"#ece9e2"],
+      [10,10.45,11.15,0.14,"#ece9e2"],
+      [7.9,11.15,11.35,4.6,"#ece9e2"]
+    ],
+    "balconi": [
+      [2.1,5.05,5.35,0.7,"#ddd8cc","#26262a",[2.6,4.6]],
+      [5.8,9.35,5.35,0.7,"#ddd8cc","#26262a",[6.4,8.7]],
+      [10.35,12.85,5.35,0.7,"#ddd8cc","#26262a",[10.8,12.4]]
+    ],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 85 Corso Aldo Moro, ott 2025 (palazzo lilla)",
+    "nota": "Corso Aldo Moro, lato est: palazzo lilla con le cornici bianche (SV «85 Corso Aldo Moro», ott 2025, pano qKu98OBbXYapZjPkKysndg 40.8243754,16.4185733, heading 104, pitch 22/42): a terra tre porte in cornice, al primo piano tre porte-finestre con le persiane su balconi in ferro nero, cornicione a dentelli reso liscio e ringhiera chiara sul tetto coi pilastrini. Posizioni indicative (±0,4 m). Condizionatore e cavi non modellati.",
+    "alto": 10.6,
+    "muro": "#a9abd6",
+    "base": [0.9,"#d9d6cc"],
+    "cornici": [
+      [4.55,0.18,0.14,"#ece9e2"],
+      [6.3,0.12,0.08,"#ece9e2"],
+      [10,0.45,0.32,"#ece9e2"]
+    ],
+    "a": [448.64,787.79],
+    "b": [445.07,773.53],
+    "apri": [
+      {"t":"porta","x":[3.3],"y":0,"w":1.3,"h":2.9,"c":"#ece9e2","fr":0.3,"p":"#6b4632"},
+      {"t":"porta","x":[7.55],"y":0,"w":2.2,"h":3.4,"c":"#ece9e2","fr":0.3,"p":"#5f4027"},
+      {"t":"porta","x":[11.5],"y":0,"w":1.5,"h":4,"c":"#ece9e2","fr":0.3,"p":"#6b4632"},
+      {"t":"pf","x":[3.35,7.55,11.45],"y":5.35,"w":1.3,"h":3,"c":"#ece9e2","fr":0.22,"p":"#2f4f46","tim":"cappello"}
+    ],
+    "lesene": [
+      [0.35,0,10.1,0.6,"#ece9e2"],
+      [14.35,0,10.1,0.6,"#ece9e2"],
+      [0.35,10.55,11.75,0.5,"#ece9e2"],
+      [6.5,10.55,11.75,0.5,"#ece9e2"],
+      [10.8,10.55,11.75,0.5,"#ece9e2"],
+      [14.3,10.55,11.75,0.5,"#ece9e2"],
+      [0.6,10.6,11.5,0.07,"#cfd2d6"],
+      [1.35,10.6,11.5,0.07,"#cfd2d6"],
+      [2.1,10.6,11.5,0.07,"#cfd2d6"],
+      [2.85,10.6,11.5,0.07,"#cfd2d6"],
+      [3.6,10.6,11.5,0.07,"#cfd2d6"],
+      [4.35,10.6,11.5,0.07,"#cfd2d6"],
+      [5.1,10.6,11.5,0.07,"#cfd2d6"],
+      [5.85,10.6,11.5,0.07,"#cfd2d6"],
+      [6.6,10.6,11.5,0.07,"#cfd2d6"],
+      [7.35,10.6,11.5,0.07,"#cfd2d6"],
+      [8.1,10.6,11.5,0.07,"#cfd2d6"],
+      [8.85,10.6,11.5,0.07,"#cfd2d6"],
+      [9.6,10.6,11.5,0.07,"#cfd2d6"],
+      [10.35,10.6,11.5,0.07,"#cfd2d6"],
+      [11.1,10.6,11.5,0.07,"#cfd2d6"],
+      [11.85,10.6,11.5,0.07,"#cfd2d6"],
+      [12.6,10.6,11.5,0.07,"#cfd2d6"],
+      [13.35,10.6,11.5,0.07,"#cfd2d6"],
+      [14.1,10.6,11.5,0.07,"#cfd2d6"],
+      [7.35,11.45,11.55,14,"#cfd2d6"]
+    ],
+    "balconi": [
+      [1.7,4.55,5.3,0.7,"#d9d6cd","#26262a",[2.2,4.1]],
+      [5.3,9.3,5.3,0.7,"#d9d6cd","#26262a",[6,8.6]],
+      [9.9,12.95,5.3,0.7,"#d9d6cd","#26262a",[10.4,12.5]]
+    ],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 85 Corso Aldo Moro, ott 2025 (palazzo di pietra, tabaccheria)",
+    "nota": "Corso Aldo Moro, lato est: palazzo di pietra chiara con la tabaccheria, all’angolo sud (SV «85 Corso Aldo Moro», ott 2025, pano qKu98OBbXYapZjPkKysndg 40.8243754,16.4185733, heading 104, pitch 22/42): a terra la bottega con la tenda gialla e due porte scure in cornice, al primo piano tre porte-finestre con la cornice su balconi in ferro, cornicione a dentelli reso liscio e tettoie scure sul terrazzo. Posizioni indicative (±0,4 m). Insegne, distributori e cassette non modellati.",
+    "alto": 10.8,
+    "muro": "#d9c9a5",
+    "base": [0.9,"#cbbf9f"],
+    "cornici": [
+      [4.55,0.16,0.1,"#c9bb97"],
+      [9.95,0.5,0.35,"#d5c9a8"]
+    ],
+    "a": [445.07,773.53],
+    "b": [441.75,760.25],
+    "apri": [
+      {"t":"porta","x":[3.95],"y":0,"w":1.6,"h":2.8,"c":"#d8d0bd","fr":0.2,"p":"#3a2f26"},
+      {"t":"porta","x":[7.5],"y":0,"w":1.6,"h":3.7,"c":"#d8d0bd","fr":0.3,"p":"#44484a"},
+      {"t":"porta","x":[11.3],"y":0,"w":1.2,"h":3.7,"c":"#d8d0bd","fr":0.3,"p":"#44484a"},
+      {"t":"f","x":[9.9],"y":0.3,"w":0.6,"h":0.55,"c":"#d8d0bd","fr":0.06,"p":"#4a4a46"},
+      {"t":"pf","x":[3.2,7.3,11.35],"y":5.3,"w":1.15,"h":3,"c":"#d8d0bd","fr":0.22,"p":"#4b4f52","tim":"cappello"}
+    ],
+    "lesene": [
+      [0.3,0,10.1,0.45,"#cfc09a"],
+      [13.4,0,10.1,0.45,"#cfc09a"],
+      [0.4,10.8,11.7,0.5,"#d8d0bd"],
+      [5.1,10.8,11.7,0.5,"#d8d0bd"],
+      [9.6,10.8,11.7,0.5,"#d8d0bd"],
+      [13.3,10.8,11.7,0.5,"#d8d0bd"],
+      [7.3,11,11.9,2.9,"#4a4644"],
+      [11.4,11,11.9,2.2,"#4a4644"]
+    ],
+    "balconi": [
+      [1.55,4.7,5.25,0.75,"#d4cdbb","#3a3a3c",[2.1,4.2]],
+      [5.4,9.1,5.25,0.75,"#d4cdbb","#3a3a3c",[6,8.5]],
+      [9.4,12.9,5.25,0.75,"#d4cdbb","#3a3a3c",[9.9,12.4]],
+      [2,4.9,3,0.9,"#dba63a","#dba63a",null,"tettoia"]
+    ],
+    "corpo": [7,"#9d968a",9]
   }
 ]
 }
