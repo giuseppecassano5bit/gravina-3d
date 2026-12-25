@@ -5863,6 +5863,36 @@
       [5.2,8.35,4.6,0.75,"#bdb19a","#3c3a36"],
       [8.95,11.95,4.6,0.6,"#bdb19a","#3c3a36"]
     ]
+  },
+  {
+    "fonte": "SV 73 Via Garibaldi, ott 2025 (palazzo di fronte, civici 71-75)",
+    "nota": "Via Garibaldi 71–75, lato ovest, a sud dello slargo: palazzo d'epoca chiaro: a terra due serrande e il grande portone di legno ad arco del 73 con la lunetta a raggiera verde; al piano nobile tre lunghi balconi in ferro sulle mensole con le porte-finestre a persiane verdi, al secondo piano tre balconcini; cornicione e pluviali arancio a destra (SV 73 Via G. Garibaldi, ott 2025, pano S4mU7zO2uY3OQC9eERxPOw 40.8199204,16.4174131, heading 230, pitch 25 e 50). Insegne, cassette e cavi non modellati. Il piano alto si vede di scorcio.",
+    "a": [340.6,270.85],
+    "b": [329.9,283.45],
+    "alto": 13.4,
+    "muro": "#dcd2b8",
+    "base": [0.5,"#c4b8a0"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.55,0.22,0.16,"#c9bc9e"],
+      [13.05,0.35,0.32,"#d4c8ac"]
+    ],
+    "lesene": [[16.1,0,13,0.18,"#c4703c"]],
+    "apri": [
+      {"t":"garage","x":[5],"y":0,"w":1.65,"h":3,"p":"#6d716c","c":"#cfc5aa","fr":0.2},
+      {"t":"arco","x":[8.15],"y":0,"w":2.35,"h":3.9,"c":"#c9bfa8","p":"#9a7444"},
+      {"t":"garage","x":[11.8],"y":0,"w":2,"h":3,"p":"#6d716c","c":"#cfc5aa","fr":0.2},
+      {"t":"pf","x":[3.5,7.9,12.55],"y":5.05,"w":1.25,"h":2.75,"c":"#e0d8c4","p":"#587262","tim":"cappello"},
+      {"t":"pf","x":[3.6,7.95,12.4],"y":9.5,"w":1.15,"h":2.45,"c":"#e0d8c4","p":"#587262","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.2,4.95,5.05,0.85,"#b5a68c","#3c3a36"],
+      [6,9.75,5.05,0.85,"#b5a68c","#3c3a36"],
+      [10.9,14.6,5.05,0.85,"#b5a68c","#3c3a36"],
+      [2.45,4.75,9.5,0.55,"#b5a68c","#3c3a36"],
+      [6.8,9.1,9.5,0.55,"#b5a68c","#3c3a36"],
+      [11.25,13.55,9.5,0.55,"#b5a68c","#3c3a36"]
+    ]
   }
 ]
 }
