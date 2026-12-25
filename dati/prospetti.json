@@ -8803,6 +8803,87 @@
     ]
   },
   {
+    "fonte": "SV 58 Via Fornaci, ott 2025 (palazzo bianco, balconi di bronzo)",
+    "nota": "Via Fornaci n. 58, palazzo bianco coi balconi (lato ovest, estremità sud; SV 58 Via Fornaci, ott 2025, pano CPKWLrGeUf-mwc5-G4BqDQ 40.8144899,16.4141778, heading 240-284). Si vede: finestra al piano terra, balconi con ringhiere bronzo a motivi su tre piani, sopra il portoncino; in cima soletta sporgente. Non modellato: condizionatore, tubi.",
+    "a": [57.8,-331.6],
+    "b": [60.3,-321.2],
+    "alto": 14,
+    "muro": "#eeece6",
+    "chiaro": 0.18,
+    "cornici": [[13.6,0.4,0.3,"#e4ded0"]],
+    "apri": [
+      {"t":"f","x":[4.3],"y":1.05,"w":1.15,"h":1.9,"c":"#d8d2c6","p":"#cfc6ae"},
+      {"t":"pf","x":[4.4],"y":4.75,"w":1.1,"h":2.5,"c":"#d8d2c6","p":"#e8e8e4"},
+      {"t":"pf","x":[4.4],"y":8,"w":1.1,"h":2.5,"c":"#d8d2c6","p":"#e8e8e4"},
+      {"t":"pf","x":[4.4],"y":11.2,"w":1.1,"h":2.3,"c":"#d8d2c6","p":"#e8e8e4"}
+    ],
+    "balconi": [
+      [2.5,6.9,4.7,1,"#e9e4da","#9c8660"],
+      [2.5,6.9,8,1,"#e9e4da","#9c8660"],
+      [2.5,6.9,11.2,1,"#e9e4da","#9c8660"]
+    ]
+  },
+  {
+    "fonte": "SV 58 Via Fornaci, ott 2025 (palazzo bianco, due serrande e portone)",
+    "nota": "Via Fornaci nn. 30-32 (numerazione dei portoni), palazzo bianco col piano terra a lastre di pietra lavorata (lato ovest; SV 58 Via Fornaci, ott 2025, pano CPKWLrGeUf-mwc5-G4BqDQ, heading 284). Si vede: due serrande (una bianca, una marrone), portone scuro a due ante, tre file di balconi (tre per piano) con ringhiere scure, portefinestre, soletta in cima. Non modellato: tende a righe, condizionatori, pluviali. Oltre questo tratto c'è il cantiere coi ponteggi.",
+    "a": [60.3,-321.2],
+    "b": [63,-310.2],
+    "alto": 14,
+    "muro": "#eeece6",
+    "chiaro": 0.18,
+    "base": [4.55,"#c9b29a"],
+    "cornici": [
+      [4.5,0.12,0.08,"#b8a48c"],
+      [13.6,0.4,0.3,"#e4ded0"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.9],"y":0,"w":2.45,"h":3.75,"c":"#d8d0c2","p":"#d6d3cc"},
+      {"t":"garage","x":[3.4],"y":0,"w":2.6,"h":3.7,"c":"#d8d0c2","p":"#3f3630"},
+      {"t":"porta","x":[7.2],"y":0,"w":1.7,"h":3.75,"c":"#d8d0c2","p":"#2c2622"},
+      {"t":"pf","x":[0.6,3.1,7.4],"y":4.75,"w":1.1,"h":2.55,"c":"#d8d2c6","p":"#b8a88c"},
+      {"t":"pf","x":[0.6,3.1,7.4],"y":8,"w":1.1,"h":2.5,"c":"#d8d2c6","p":"#6a5a4a"},
+      {"t":"pf","x":[0.9,3.4,7.8],"y":11.2,"w":1.05,"h":2.2,"c":"#d8d2c6","p":"#cfc8bc"}
+    ],
+    "balconi": [
+      [0,2.2,4.65,1.05,"#e9e4da","#56504a"],
+      [2.4,5,4.65,1.05,"#e9e4da","#56504a"],
+      [5.1,8.8,4.65,1.05,"#e9e4da","#56504a"],
+      [0,2.2,7.9,1.05,"#e9e4da","#56504a"],
+      [2.4,5,7.9,1.05,"#e9e4da","#56504a"],
+      [5.1,8.8,7.9,1.05,"#e9e4da","#56504a"],
+      [0,2.2,11.15,1.05,"#e9e4da","#56504a"],
+      [2.4,5,11.15,1.05,"#e9e4da","#56504a"],
+      [5.6,9.2,11.15,1.05,"#e9e4da","#56504a"]
+    ]
+  },
+  {
+    "fonte": "SV 58 Via Fornaci, ott 2025 (palazzo pesca, serrande rosse)",
+    "nota": "Via Fornaci nn. 113-115, palazzo color pesca con lo zoccolo di lastre chiare (lato est; SV 58 Via Fornaci, ott 2025, pano CPKWLrGeUf-mwc5-G4BqDQ, heading 60-104). Si vede: serrande rosse (nn. 113 e 115), porta scura, finestrella, portefinestre bianche, balconi rossi con ringhiere bianche: tre al primo piano e due lunghi continui al secondo e al terzo. Dietro i balconi alti le portefinestre si vedono solo in parte (posizioni indicative). Cima non verificata.",
+    "a": [69.3,-306.1],
+    "b": [67.8,-327.5],
+    "alto": 13.2,
+    "muro": "#e0ad86",
+    "chiaro": 0.08,
+    "base": [3.95,"#e6e2da"],
+    "cornici": [[12.8,0.4,0.25,"#8e3328"]],
+    "apri": [
+      {"t":"porta","x":[8.2],"y":0,"w":0.8,"h":2.8,"c":"#b9aa94","p":"#4a2c1c"},
+      {"t":"garage","x":[13],"y":0,"w":2.6,"h":3.8,"c":"#9c3a2e","p":"#8e3128"},
+      {"t":"garage","x":[19.3],"y":0,"w":2.5,"h":3.8,"c":"#9c3a2e","p":"#8e3128"},
+      {"t":"f","x":[15.9],"y":5.2,"w":0.55,"h":1.05,"c":"#f0ece4","p":"#d8d6d0","fr":0.08},
+      {"t":"pf","x":[8.2,13.6,19],"y":4.45,"w":1.2,"h":2.4,"c":"#d9a882","p":"#eeebe4"},
+      {"t":"pf","x":[8.6,13.6,19],"y":7.65,"w":1.2,"h":2.35,"c":"#d9a882","p":"#eeebe4"},
+      {"t":"pf","x":[8.6,13.6,19],"y":10.8,"w":1.2,"h":2,"c":"#d9a882","p":"#eeebe4"}
+    ],
+    "balconi": [
+      [6.6,11.3,4.4,1,"#8e3328","#e8e2d4"],
+      [12.2,15.3,4.4,1,"#8e3328","#e8e2d4"],
+      [17.6,21.3,4.4,1,"#8e3328","#e8e2d4"],
+      [1.5,21.3,7.6,1,"#8e3328","#e8e2d4"],
+      [1.5,21.3,10.75,1,"#8e3328","#e8e2d4"]
+    ]
+  },
+  {
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
     "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
     "a": [202.5,95.2],
