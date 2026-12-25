@@ -8570,7 +8570,7 @@
   },
   {
     "fonte": "SV 25 Via N. Ingannamorte, gen 2012 (casa ocra col grande balcone)",
-    "nota": "Via Nunzio Ingannamorte, casa ocra di fronte al n. 32 (lato ovest; SV 25 e 29 Via Nunzio Ingannamorte, gen 2012, pano _XXJVubovVAH8MWT5fqVgg 40.8179651,16.4157341 e TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 250-300). Si vede: arco con la porta grigia, porta scura ad arco, portafinestra col balcone di ferro battuto e finestra con l'inferriata, pluviale a destra; al secondo piano il grande balcone sporgente (coi panni) con la portafinestra; in alto un balconcino con la porta ad arco. Scatto del 2012: quote alte indicative.",
+    "nota": "Via Nunzio Ingannamorte, casa ocra di fronte al n. 32 (lato ovest; SV 25 e 29 Via Nunzio Ingannamorte, gen 2012, pano _XXJVubovVAH8MWT5fqVgg 40.8179651,16.4157341 e TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 250-300). Si vede: arco con la porta grigia, porta scura ad arco, portafinestra col balcone di ferro battuto e finestra con l'inferriata, pluviale a destra; al secondo piano il grande balcone sporgente (coi panni) con la portafinestra; in alto un balconcino con la porta ad arco. Scatto del 2012: quote alte indicative.\nBalcone da 0.25 m alzato di 0.7 m rispetto al vero: sotto i 3,2 m sporgeva sulla carreggiata.",
     "a": [192.77,64.78],
     "b": [193.33,68.85],
     "alto": 13,
@@ -8584,13 +8584,13 @@
     "apri": [
       {"t":"arco","x":[0.95],"y":0,"w":1.45,"h":2.35,"c":"#e2cda0","p":"#8d8f90"},
       {"t":"arco","x":[3],"y":0,"w":0.85,"h":2.65,"c":"#d9cfb8","p":"#3f2618"},
-      {"t":"pf","x":[1],"y":2.95,"w":1.05,"h":2.45,"c":"#e6d3aa","p":"#7a4c2c"},
+      {"t":"pf","x":[1],"y":3.65,"w":1.05,"h":1.95,"c":"#e6d3aa","p":"#7a4c2c"},
       {"t":"f","x":[2.9],"y":3.75,"w":0.85,"h":1.75,"c":"#e6d3aa","p":"#7a4c2c"},
       {"t":"pf","x":[1],"y":6.05,"w":1,"h":2.85,"c":"#d9cbb0","p":"#6c4630"},
       {"t":"arco","x":[1.2],"y":9.95,"w":1.2,"h":2.5,"c":"#cdbc98","p":"#7a6650"}
     ],
     "balconi": [
-      [0.25,1.95,2.95,0.6,"#d8cbac","#47362c"],
+      [0.25,1.95,3.65,0.6,"#d8cbac","#47362c"],
       [2.4,3.45,3.75,0.25,"#d8cbac","#47362c"],
       [0.1,2.8,6.05,0.95,"#a89c84","#8a8a8c"],
       [0.5,2.2,9.95,0.5,"#bcb095","#77756e"]
@@ -8630,7 +8630,7 @@
   },
   {
     "fonte": "SV 33 Via N. Ingannamorte, gen 2012 (n. 33-35, casa scrostata coi balconi)",
-    "nota": "Via Nunzio Ingannamorte n. 33-35, casa chiara scrostata coi due balconi (lato ovest; SV 33 Via Nunzio Ingannamorte, gen 2012, pano iBZifSaTheMT7AZGDJd6mg 40.8181317,16.4157734, heading 215-330). Si vede: portone di legno (n. 33), finestrella con la grata, due portafinestre coi balconi di ferro al primo piano, altri due balconi al secondo piano, cornice a dentelli in cima. Non modellato: cartello, tubi, cavi, lampione. Scatto del 2012, quote alte indicative.",
+    "nota": "Via Nunzio Ingannamorte n. 33-35, casa chiara scrostata coi due balconi (lato ovest; SV 33 Via Nunzio Ingannamorte, gen 2012, pano iBZifSaTheMT7AZGDJd6mg 40.8181317,16.4157734, heading 215-330). Si vede: portone di legno (n. 33), finestrella con la grata, due portafinestre coi balconi di ferro al primo piano, altri due balconi al secondo piano, cornice a dentelli in cima. Non modellato: cartello, tubi, cavi, lampione. Scatto del 2012, quote alte indicative.\nBalcone da 6.2 m alzato di 0.2 m rispetto al vero: sotto i 3,2 m sporgeva sulla carreggiata.",
     "a": [196.2,77.3],
     "b": [199.4,85.9],
     "alto": 12,
@@ -8644,13 +8644,13 @@
       {"t":"porta","x":[4.6],"y":0,"w":1.25,"h":2.65,"c":"#cdc3aa","p":"#8a5a30"},
       {"t":"f","x":[7.9],"y":1.1,"w":0.9,"h":0.9,"c":"#bfb59c","p":"#4a4438"},
       {"t":"pf","x":[1.75],"y":3.9,"w":1.25,"h":2.9,"c":"#cdc3aa","p":"#8a6a48"},
-      {"t":"pf","x":[7.35],"y":3.9,"w":0.95,"h":2.45,"c":"#cdc3aa","p":"#6a4028"},
+      {"t":"pf","x":[7.35],"y":4.1,"w":0.95,"h":2.45,"c":"#cdc3aa","p":"#6a4028"},
       {"t":"pf","x":[1.9],"y":8,"w":0.95,"h":2.3,"c":"#cdc3aa","p":"#7a5a3c"},
       {"t":"pf","x":[7.6],"y":8.2,"w":0.95,"h":2.2,"c":"#cdc3aa","p":"#7a5a3c"}
     ],
     "balconi": [
       [0.9,3,3.9,0.75,"#c2b89c","#55534e"],
-      [6.2,8.9,3.9,0.75,"#c2b89c","#8d8f92"],
+      [6.2,8.9,4.1,0.75,"#c2b89c","#8d8f92"],
       [1,2.9,8,0.55,"#c2b89c","#55534e"],
       [6.6,8.7,8.2,0.55,"#c2b89c","#55534e"]
     ]
@@ -8698,7 +8698,7 @@
   },
   {
     "fonte": "SV 29 Via N. Ingannamorte, gen 2012 (balcone coi panni)",
-    "nota": "Via Nunzio Ingannamorte, casa col balcone dei panni (lato est; SV 29 Via Nunzio Ingannamorte, gen 2012, pano TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 40-108). Si vede: portone, portafinestra alta con le tende sul balcone di ferro, pluviale, seconda portafinestra col balconcino più a sud. Non modellato: cartello, panni. Scatto del 2012 visto da un metro e mezzo: posizioni indicative, cima non verificata.",
+    "nota": "Via Nunzio Ingannamorte, casa col balcone dei panni (lato est; SV 29 Via Nunzio Ingannamorte, gen 2012, pano TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 40-108). Si vede: portone, portafinestra alta con le tende sul balcone di ferro, pluviale, seconda portafinestra col balconcino più a sud. Non modellato: cartello, panni. Scatto del 2012 visto da un metro e mezzo: posizioni indicative, cima non verificata.\nBalcone da 0.2 m alzato di 0.6 m rispetto al vero: sotto i 3,2 m sporgeva sulla carreggiata.",
     "a": [199.3,72.5],
     "b": [197.8,67.8],
     "alto": 9.6,
@@ -8707,12 +8707,12 @@
     "cornici": [[9.2,0.35,0.18,"#b9a98a"]],
     "lesene": [[2.8,0,9.4,0.14,"#8d8a80"]],
     "apri": [
-      {"t":"pf","x":[1.4],"y":3,"w":1.5,"h":3,"c":"#c9bb9c","p":"#e0dcd2"},
+      {"t":"pf","x":[1.4],"y":3.6,"w":1.5,"h":2.6,"c":"#c9bb9c","p":"#e0dcd2"},
       {"t":"pf","x":[3.9],"y":3.8,"w":0.85,"h":1.7,"c":"#c9bb9c","p":"#8a7560"},
       {"t":"porta","x":[3.7],"y":0,"w":1,"h":2.25,"c":"#c9bb9c","p":"#d8d4ca"}
     ],
     "balconi": [
-      [0.2,2.6,3,0.65,"#bcae8e","#8c8c8a"],
+      [0.2,2.6,3.6,0.65,"#bcae8e","#8c8c8a"],
       [3.25,4.55,3.8,0.4,"#bcae8e","#6e6a62"]
     ]
   },
@@ -8782,7 +8782,7 @@
   },
   {
     "fonte": "SV 64 Via N. Ingannamorte, gen 2012 (casa bianca al n. 64)",
-    "nota": "Via Nunzio Ingannamorte, casa bianca tra lo slargo della scala e Via Pasquale Cassese (lato est; SV 64 Via Nunzio Ingannamorte, gen 2012, pano 6LXgSq6ydW21N4H-Af5Fvw 40.8183009,16.4158372, heading 60-150). Si vede: pluviale chiaro, finestrella con la grata, porta, portafinestra bassa con la ringhiera bianca, sopra un balcone coi panni. Visto da un metro e mezzo: quote indicative.",
+    "nota": "Via Nunzio Ingannamorte, casa bianca tra lo slargo della scala e Via Pasquale Cassese (lato est; SV 64 Via Nunzio Ingannamorte, gen 2012, pano 6LXgSq6ydW21N4H-Af5Fvw 40.8183009,16.4158372, heading 60-150). Si vede: pluviale chiaro, finestrella con la grata, porta, portafinestra bassa con la ringhiera bianca, sopra un balcone coi panni. Visto da un metro e mezzo: quote indicative.\nBalcone da 6.35 m alzato di 1.1 m rispetto al vero: sotto i 3,2 m sporgeva sulla carreggiata.",
     "a": [208.5,103.8],
     "b": [206.7,95.6],
     "alto": 8.3,
@@ -8793,11 +8793,11 @@
     "apri": [
       {"t":"f","x":[3.6],"y":1.05,"w":1.15,"h":0.75,"c":"#c9c2ae","p":"#3a3630"},
       {"t":"porta","x":[7.1],"y":0,"w":0.95,"h":2.2,"c":"#d6cfbc","p":"#8a3a28"},
-      {"t":"pf","x":[7.1],"y":2.55,"w":0.95,"h":2.1,"c":"#d6cfbc","p":"#9a6e48"},
+      {"t":"pf","x":[7.1],"y":3.65,"w":0.95,"h":1.2,"c":"#d6cfbc","p":"#9a6e48"},
       {"t":"pf","x":[6.2],"y":5.2,"w":1,"h":2.2,"c":"#d6cfbc","p":"#7a5a3c"}
     ],
     "balconi": [
-      [6.35,7.95,2.55,0.5,"#cfc8b6","#e6e4de"],
+      [6.35,7.95,3.65,0.5,"#cfc8b6","#e6e4de"],
       [4.4,8.1,5.2,0.6,"#cfc8b6","#5c564c"],
       [0,8.4,8.3,0.05,"#cfc8b6","#5c564c"]
     ]
@@ -9553,7 +9553,7 @@
   },
   {
     "fonte": "SV 26 Via S. Nicola, lug 2022 (casa bianca coi balconi fioriti)",
-    "nota": "Via San Nicola, casa bianca coi balconi fioriti (lato est, in fondo; SV 26 Via S. Nicola, lug 2022, pano g-_gMXYKutEo2SBVQasSKw, heading 120). Si vede: serranda, balcone coi vasi e la tenda, secondo balcone sulle mensole. Le piante non sono modellate. Posizioni indicative.",
+    "nota": "Via San Nicola, casa bianca coi balconi fioriti (lato est, in fondo; SV 26 Via S. Nicola, lug 2022, pano g-_gMXYKutEo2SBVQasSKw, heading 120). Si vede: serranda, balcone coi vasi e la tenda, secondo balcone sulle mensole. Le piante non sono modellate. Posizioni indicative.\nBalcone da 1.1 m alzato di 0.55 m rispetto al vero: sotto i 3,2 m sporgeva sulla carreggiata.",
     "a": [311,71.6],
     "b": [311.1,67.8],
     "alto": 9.4,
@@ -9562,11 +9562,11 @@
     "cornici": [[9,0.35,0.18,"#cfc8b4"]],
     "apri": [
       {"t":"garage","x":[2.3],"y":0,"w":1.8,"h":2.6,"c":"#dcd6c6","p":"#8c8a84"},
-      {"t":"pf","x":[2.1],"y":3.2,"w":1,"h":2.2,"c":"#dcd6c6","p":"#3a2c24"},
+      {"t":"pf","x":[2.1],"y":3.75,"w":1,"h":1.85,"c":"#dcd6c6","p":"#3a2c24"},
       {"t":"pf","x":[2.1],"y":6.3,"w":1,"h":2.2,"c":"#dcd6c6","p":"#5a3a2c"}
     ],
     "balconi": [
-      [1.1,3.2,3.2,0.5,"#dcd8ca","#34302c",[1.4,2.9]],
+      [1.1,3.2,3.75,0.5,"#dcd8ca","#34302c",[1.4,2.9]],
       [0.6,3.6,6.3,0.55,"#d8cdb0","#4a3a30",[0.9,2.1,3.3]]
     ]
   },
@@ -11230,7 +11230,7 @@
   },
   {
     "fonte": "SV 40-42 Via Garibaldi, ott 2025 (palazzina crema all'angolo con Via Punzi)",
-    "nota": "Via Garibaldi 40–42, lato est, angolo con Via Antonio Punzi: palazzina color crema di fine disegno: piano terra a fasce bugnate con due alte porte a vetri smerigliati incorniciate da lesene e cornice, finestrelle basse; al piano nobile un balcone su mensole per porta, con le persiane brune; pesante cornicione. SV 40-42 Via G. Garibaldi, ott 2025: pano Q_N2Yg3Ep_ibmQkaYa5FMw (heading 70, pitch 10 e 48) e 5CtszuWpR2mSbhuPxk817A (heading 50). Il fianco su Via Punzi non è modellato qui; piante, targa e cartello non modellati.",
+    "nota": "Via Garibaldi 40–42, lato est, angolo con Via Antonio Punzi: palazzina color crema di fine disegno: piano terra a fasce bugnate con due alte porte a vetri smerigliati incorniciate da lesene e cornice, finestrelle basse; al piano nobile un balcone su mensole per porta, con le persiane brune; pesante cornicione. SV 40-42 Via G. Garibaldi, ott 2025: pano Q_N2Yg3Ep_ibmQkaYa5FMw (heading 70, pitch 10 e 48) e 5CtszuWpR2mSbhuPxk817A (heading 50). Il fianco su Via Punzi non è modellato qui; piante, targa e cartello non modellati.\nNon modellati i tre ricorsi del piano terra e la finestrella a 10,45 m: finivano sulla carreggiata.",
     "a": [404.67,205.81],
     "b": [409.07,194.21],
     "alto": 11.3,
@@ -11238,15 +11238,12 @@
     "base": [4.3,"#d3c4b0"],
     "corpo": [4,"#a8876c"],
     "cornici": [
-      [1.1,0.12,0.1,"#cbbba6"],
-      [2.2,0.1,0.08,"#cbbba6"],
-      [3.3,0.1,0.08,"#cbbba6"],
       [4.35,0.25,0.2,"#e0d4c2"],
       [10.35,0.75,0.55,"#d2c2aa"]
     ],
     "apri": [
       {"t":"vetrina","x":[2.4,7.85],"y":0,"w":1.7,"h":3.55,"c":"#e2d6c4","p":"#a9bdbc"},
-      {"t":"f","x":[5.2,10.45],"y":0.3,"w":0.75,"h":0.6,"c":"#e2d6c4","p":"#2e2c2a"},
+      {"t":"f","x":[5.2],"y":0.3,"w":0.75,"h":0.6,"c":"#e2d6c4","p":"#2e2c2a"},
       {"t":"pf","x":[2.4,7.85],"y":5.35,"w":1.25,"h":2.75,"c":"#e2d6c4","p":"#5a3c2e","tim":"cappello"}
     ],
     "balconi": [
