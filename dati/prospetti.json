@@ -8685,6 +8685,26 @@
     ]
   },
   {
+    "fonte": "SV 29 Via N. Ingannamorte, gen 2012 (balcone coi panni)",
+    "nota": "Via Nunzio Ingannamorte, casa col balcone dei panni (lato est; SV 29 Via Nunzio Ingannamorte, gen 2012, pano TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 40-108). Si vede: portone, portafinestra alta con le tende sul balcone di ferro, pluviale, seconda portafinestra col balconcino più a sud. Non modellato: cartello, panni. Scatto del 2012 visto da un metro e mezzo: posizioni indicative, cima non verificata.",
+    "a": [199.3,72.5],
+    "b": [197.8,67.8],
+    "alto": 9.6,
+    "muro": "#c6b695",
+    "chiaro": 0.05,
+    "cornici": [[9.2,0.35,0.18,"#b9a98a"]],
+    "lesene": [[2.8,0,9.4,0.14,"#8d8a80"]],
+    "apri": [
+      {"t":"pf","x":[1.4],"y":3,"w":1.5,"h":3,"c":"#c9bb9c","p":"#e0dcd2"},
+      {"t":"pf","x":[3.9],"y":3.8,"w":0.85,"h":1.7,"c":"#c9bb9c","p":"#8a7560"},
+      {"t":"porta","x":[3.7],"y":0,"w":1,"h":2.25,"c":"#c9bb9c","p":"#d8d4ca"}
+    ],
+    "balconi": [
+      [0.2,2.6,3,0.65,"#bcae8e","#8c8c8a"],
+      [3.25,4.55,3.8,0.4,"#bcae8e","#6e6a62"]
+    ]
+  },
+  {
     "fonte": "SV 33 Via N. Ingannamorte, gen 2012 (n. 42, balcone ondulato)",
     "nota": "Via Nunzio Ingannamorte n. 42, casa color ocra col balcone dal riparo ondulato (lato est; SV 33 Via Nunzio Ingannamorte, gen 2012, pano iBZifSaTheMT7AZGDJd6mg 40.8181317,16.4157734, heading 70-150). Si vede: finestrella con le stecche gialle accanto al n. 42, portoncino ad arco, balcone sporgente chiuso davanti da lamiere ondulate, pluviale scuro, muro senza altre aperture fino in cima. Non modellato: sfiato tondo, tubi, panni. Cima indicativa.",
     "a": [203.5,85],
