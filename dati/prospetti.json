@@ -8852,6 +8852,40 @@
       {"t":"f","x":[3.55],"y":11.6,"w":1,"h":2.1,"c":"#d2ccc0","p":"#3e5a4a"}
     ],
     "balconi": [[2.05,5.05,6.6,0.9,"#b3a284","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 43-45 Via Garibaldi, ott 2025 (palazzo rosa all'angolo con Via Lopez)",
+    "nota": "Via Garibaldi 43–45, lato ovest, angolo con Via Giovanni Lopez: palazzo rosa a un piano alto, spigolo arrotondato a bugne chiare; zoccolo di pietra con le grate, rosoni di pietra, portoncino nella cornice di pietra con la finestrella, al centro il grande portale ad arco col portone grigio-verde e la lunetta, a destra la serranda col finestrino; al piano nobile tre balconi in ferro sulle mensole, cornicione. SV 43-46 Via G. Garibaldi, ott 2025: pano JZz-y_FGQcf4uxYIupRwaw, uHFBofdu2_qOKdIvbu5G8A, 6PiPoMTcqSTZ_lXbmoBzaw (heading 230, pitch 10 e 48). Insegne dei negozi (pubblicità), faretti e cavi non modellati.",
+    "a": [395.3,207.7],
+    "b": [382.5,222.94],
+    "alto": 12.4,
+    "muro": "#b5747a",
+    "base": [1.6,"#bcb19c"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [6.05,0.55,0.22,"#d6ccb8"],
+      [11.4,0.5,0.4,"#c9bfab"]
+    ],
+    "lesene": [
+      [0.55,1.6,11.4,0.95,"#d0c6b2"],
+      [19.45,1.6,11.4,0.55,"#d0c6b2"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.65],"y":0,"w":1.45,"h":3.35,"c":"#c9bea8","p":"#3c4440","fr":0.3},
+      {"t":"f","x":[3.65],"y":3.9,"w":1.15,"h":0.65,"c":"#c9bea8","p":"#2f2c2a"},
+      {"t":"arco","x":[10.55],"y":0,"w":2.3,"h":4.95,"c":"#c9bda4","p":"#4e5a58","fr":0.45},
+      {"t":"garage","x":[17.85],"y":0,"w":1.35,"h":3.3,"c":"#c9bea8","p":"#80868a","fr":0.3},
+      {"t":"f","x":[17.8],"y":3.8,"w":0.95,"h":0.6,"c":"#c9bea8","p":"#2f2c2a"},
+      {"t":"f","x":[17.8],"y":5.15,"w":0.85,"h":0.55,"c":"#c9bea8","p":"#2f2c2a"},
+      {"t":"cieca","x":[5.5,8.2,12.9,15.3],"y":1.85,"w":0.4,"h":0.4,"c":"#d0c4aa","p":"#d0c4aa"},
+      {"t":"f","x":[2.1,5.3,7.75,13.35,15.4,19.25],"y":0.3,"w":0.55,"h":0.9,"c":"#9b9283","p":"#2e2c2a"},
+      {"t":"pf","x":[3.65,10.55,17.85],"y":6.45,"w":1.25,"h":3.1,"c":"#d6ccb8","p":"#54645c","tim":"cappello"}
+    ],
+    "balconi": [
+      [2.1,5.1,6.45,0.8,"#b0a48c","#2b2a28"],
+      [9,12.1,6.45,0.8,"#b0a48c","#2b2a28"],
+      [16.45,19.25,6.45,0.8,"#b0a48c","#2b2a28"]
+    ]
   }
 ]
 }
