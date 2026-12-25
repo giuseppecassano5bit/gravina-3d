@@ -8642,6 +8642,45 @@
       [1,2.9,8,0.55,"#c2b89c","#55534e"],
       [6.6,8.7,8.2,0.55,"#c2b89c","#55534e"]
     ]
+  },
+  {
+    "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, palazzo con le logge)",
+    "nota": "Via Nunzio Ingannamorte n. 39, palazzo con le due grandi logge ad arco (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ 40.8182224,16.4158154, heading 250-320). Si vede: serranda, lungo balcone continuo su una grossa mensola sagomata, dietro due grandi archi con le finestre, ringhiera di ferro. Non modellato: le finestre dentro le logge, parabola e cavi. Visto da molto vicino: quote e posizioni indicative.",
+    "a": [199.4,85.9],
+    "b": [202.5,95.2],
+    "alto": 12,
+    "muro": "#ddd4bd",
+    "chiaro": 0.1,
+    "cornici": [
+      [3.35,0.4,0.3,"#cfc5ab"],
+      [3.75,0.45,0.55,"#d6ccb2"],
+      [11.5,0.45,0.25,"#cfc5ab"]
+    ],
+    "apri": [
+      {"t":"loggia","x":[4.9],"y":4.2,"w":2.8,"h":4.4,"c":"#d9cfb6"},
+      {"t":"loggia","x":[8.3],"y":4.2,"w":2.6,"h":4.4,"c":"#d9cfb6"},
+      {"t":"garage","x":[8.55],"y":0,"w":2.2,"h":2.65,"c":"#c8c0aa","p":"#8a6c48"}
+    ],
+    "balconi": [[1.6,9.8,4.2,0.85,"#cfc5ab","#9a938a"]]
+  },
+  {
+    "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
+    "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
+    "a": [202.5,95.2],
+    "b": [203.3,99.2],
+    "alto": 12,
+    "muro": "#ddd4bd",
+    "chiaro": 0.1,
+    "cornici": [
+      [3.35,0.4,0.3,"#cfc5ab"],
+      [3.75,0.45,0.55,"#d6ccb2"],
+      [11.5,0.45,0.25,"#cfc5ab"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1],"y":0,"w":0.7,"h":2.3,"c":"#c8c0aa","p":"#8c8a80"},
+      {"t":"f","x":[2],"y":9.5,"w":0.5,"h":0.9,"c":"#cfc5ab","p":"#3a342a"}
+    ],
+    "balconi": [[0,2.6,4.2,0.85,"#cfc5ab","#9a938a"]]
   }
 ]
 }
