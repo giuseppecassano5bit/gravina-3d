@@ -663,12 +663,33 @@ class TileBuilder {
     while ((this.n + o.n) * 9 > this.pos.length) this.#grow();
     this.pos.set(o.pos.subarray(0, o.n * 9), this.n * 9);
     this.col.set(o.col.subarray(0, o.n * 9), this.n * 9);
-    this.info.set(o.info.subarray(0, o.n * 12), this.n * 12);
+    if (o.info) this.info.set(o.info.subarray(0, o.n * 12), this.n * 12);
+    else for (let v = 0, q = this.n * 12; v < o.n * 3; v++, q += 4) {      // strato tenuto in memoria: aInfo a tabella (stringi)
+      const k = o.infoI[v] * 4;
+      for (let c = 0; c < 4; c++) this.info[q + c] = o.infoT[k + c];
+    }
     this.n += o.n;
   }
-  /** Taglia gli array sulla misura vera: per gli strati tenuti in memoria (Tiles._finish). */
+  /**
+   * Per gli strati tenuti in memoria (Tiles._finish): taglia gli array sulla misura vera. aInfo (4 numeri a vertice) si ripete
+   * molto: si tiene una volta per valore diverso, con un indice a vertice. Senza perdite: `append` lo riespande identico.
+   */
   stringi() {
-    this.pos = this.pos.slice(0, this.n * 9); this.col = this.col.slice(0, this.n * 9); this.info = this.info.slice(0, this.n * 12);
+    this.pos = this.pos.slice(0, this.n * 9); this.col = this.col.slice(0, this.n * 9);
+    const I = this.info.subarray(0, this.n * 12), bit = new Uint32Array(I.buffer, I.byteOffset, I.length);
+    const visti = new Map(), indice = new Uint16Array(this.n * 3), tabella = [];
+    for (let v = 0; v < indice.length; v++) {
+      const q = v * 4, chiave = `${bit[q]},${bit[q + 1]},${bit[q + 2]},${bit[q + 3]}`;
+      let k = visti.get(chiave);
+      if (k === undefined) {
+        k = visti.size;
+        if (k > 65535) { this.info = I.slice(); return this; }       // troppi valori diversi: resta com'è
+        visti.set(chiave, k);
+        tabella.push(I[q], I[q + 1], I[q + 2], I[q + 3]);
+      }
+      indice[v] = k;
+    }
+    this.info = null; this.infoI = indice; this.infoT = Float32Array.from(tabella);
     return this;
   }
   /**
