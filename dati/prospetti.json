@@ -9231,6 +9231,61 @@
       [6.3,0.25,0.1,"#e6dcc4"],
       [7.75,0.5,0.25,"#cdb48a"]
     ]
+  },
+  {
+    "fonte": "SV 22 Via Fornaci, ott 2025 (casa bianca, balcone coi vasi)",
+    "nota": "Via Fornaci n. 11, casa bianca con l'intonaco scrostato e il lungo balcone (lato est; SV 22 Via Fornaci, ott 2025, pano C4ev7GcMrOUBxO0Zz21WbQ 40.8152019,16.4144126, heading 70-120). Si vede: serranda grigia, finestrella, finestra con l'inferriata, lungo balcone di ferro coi vasi e la portafinestra, balconcino a nord, pluviale scuro. Cima indicativa.",
+    "a": [90.7,-237.2],
+    "b": [87.31,-245.86],
+    "alto": 8.8,
+    "muro": "#e6e2d4",
+    "chiaro": 0.12,
+    "cornici": [[8.45,0.35,0.18,"#cfc9b6"]],
+    "lesene": [[9.05,0,8.6,0.14,"#7a5a46"]],
+    "apri": [
+      {"t":"garage","x":[2.35],"y":0,"w":1.55,"h":2.8,"c":"#c9c2b0","p":"#8a8c8c"},
+      {"t":"f","x":[2.35],"y":3,"w":0.35,"h":0.3,"c":"#c9c2b0","p":"#4a4a44","fr":0.05},
+      {"t":"f","x":[6],"y":1.75,"w":1.05,"h":1.15,"c":"#cfc6ae","p":"#8a7c5a"},
+      {"t":"pf","x":[1],"y":4.2,"w":0.85,"h":2.2,"c":"#d8d2c0","p":"#4a4438"},
+      {"t":"pf","x":[7.9],"y":4.2,"w":1,"h":2.35,"c":"#d8d2c0","p":"#8a5a3c"}
+    ],
+    "balconi": [
+      [0.3,1.8,4.2,0.55,"#b9b4a6","#3c3c3c"],
+      [3.6,9,4.2,0.8,"#9c988c","#44403a"]
+    ]
+  },
+  {
+    "fonte": "SV 22 Via Fornaci, ott 2025 (casa crema con la serranda)",
+    "nota": "Via Fornaci, casa color crema con la serranda e il balcone coi vasi (lato est; SV 22 Via Fornaci, ott 2025, pano C4ev7GcMrOUBxO0Zz21WbQ, heading 120). Cima indicativa.",
+    "a": [87.31,-245.86],
+    "b": [85.86,-249.58],
+    "alto": 8,
+    "muro": "#eadfc0",
+    "chiaro": 0.1,
+    "cornici": [[7.65,0.35,0.18,"#d6c8a4"]],
+    "apri": [
+      {"t":"garage","x":[1.95],"y":0,"w":2.15,"h":2.95,"c":"#d9ccac","p":"#8c867a"},
+      {"t":"pf","x":[1.9],"y":4.2,"w":0.95,"h":2.1,"c":"#d9ccac","p":"#8a5a3c"}
+    ],
+    "balconi": [[0.4,3,4.2,0.8,"#a89e86","#4a4438"]]
+  },
+  {
+    "fonte": "SV 22 Via Fornaci, ott 2025 (casa giallina, persiane verdi)",
+    "nota": "Via Fornaci, casa giallina con le persiane verdi (lato est; SV 22 Via Fornaci, ott 2025, pano C4ev7GcMrOUBxO0Zz21WbQ, heading 120). Si vede: finestrella con la grata, portafinestra con le persiane verdi sul balcone, ringhiera della terrazza in cima. Cima indicativa.",
+    "a": [85.86,-249.58],
+    "b": [84.8,-252.3],
+    "alto": 8.4,
+    "muro": "#ead9a8",
+    "chiaro": 0.1,
+    "cornici": [[8.05,0.35,0.25,"#d9c48c"]],
+    "apri": [
+      {"t":"f","x":[0.45],"y":1.8,"w":0.6,"h":0.75,"c":"#d8c690","p":"#6a5a3c","fr":0.07},
+      {"t":"pf","x":[1.55],"y":4.1,"w":1.05,"h":2.35,"c":"#e8dab0","p":"#2e6a52"}
+    ],
+    "balconi": [
+      [0.6,2.8,4.1,0.7,"#b8a878","#4c4a40"],
+      [0.05,2.9,8.4,0.05,"#d9c48c","#4c4a40"]
+    ]
   }
 ]
 }
