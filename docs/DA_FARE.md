@@ -1,3 +1,8 @@
+**Altezze dalla CTR fuori dalla fascia stadio (24-25/12/2026, blocchi 05 e 07 della coda, branch `coda-7-altezze-sud`)**: le righe in serie del 4.8c a sud di
+nord 740 (211 edifici, 148 di oltre 3 m) e la città a sud di 870 m (489 edifici cambiati, 148 di oltre 3 m) seguono l'altezza CTR (CTR del 2006: indicativa).
+Prove: `simula` 0/0/0, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC: «centro» 455 335 e «alta» 480 950 triangoli, massimo 74 draw call,
+memoria JS nel giro di `scarico` fino a 96,0 MB (limite 96: margine zero).
+
 **Bosco reale (16/12/2026, branch `bosco-reale`, finito in locale: né push né PR)**: dettagli in `docs/DESIGN.md`, «Il bosco reale».
 - Prove finali: `simula` 0/0/0, `giunture` 379 lati e 0 m di fessure, `rasoio`, `interazioni`, `pages` e `richiesta` verdi, `scarico` con 169 riquadri
   rifatti identici (41 fissi), 0 residui, 0 pixel diversi, nessun buco in volo. `difetti` sotto 26 (decorative 2), galleggia 19 (`main` 18).
