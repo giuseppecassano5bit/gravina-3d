@@ -9534,6 +9534,22 @@
       {"t":"arco","x":[1.55,3.45,5.4,7.55],"y":4.25,"w":0.75,"h":1.25,"c":"#dcd6c6","p":"#c9b88c","cieca":true},
       {"t":"f","x":[1.65,3.4,5.35,7.6],"y":6.35,"w":0.7,"h":1.55,"c":"#e4ded0","p":"#8a6a54"}
     ]
+  },
+  {
+    "fonte": "SV 26 Via S. Nicola, lug 2022 (n. 3, casa di tufo col balconcino)",
+    "nota": "Via San Nicola n. 3, casa di tufo col balconcino (lato nord; SV 26 Via S. Nicola, lug 2022, pano g-_gMXYKutEo2SBVQasSKw 40.8179912,16.4170513, heading 300). Si vede: serranda, portafinestra col balcone di ferro, finestrella, condizionatore (non modellato), cornice di pietra. La parte alta è sfocata da Google: non verificata. Posizioni indicative.",
+    "a": [302.6,64.3],
+    "b": [306.5,66.7],
+    "alto": 9,
+    "muro": "#d8cdb0",
+    "chiaro": 0.08,
+    "cornici": [[5.9,0.35,0.2,"#c8b994"]],
+    "apri": [
+      {"t":"garage","x":[3.6],"y":0,"w":1.5,"h":2.5,"c":"#e4dccc","p":"#4a4238"},
+      {"t":"f","x":[1.9],"y":3.7,"w":0.55,"h":0.85,"c":"#c8b994","p":"#3c3830","fr":0.07},
+      {"t":"pf","x":[3.6],"y":3,"w":1,"h":2.3,"c":"#d8ccac","p":"#d8d8d4"}
+    ],
+    "balconi": [[2.7,4.5,3,0.3,"#c8b994","#2e2e30"]]
   }
 ]
 }
