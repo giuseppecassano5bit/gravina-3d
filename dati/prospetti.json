@@ -9400,6 +9400,37 @@
       [13.9,14.8,8.85,0.95,"#dcd3c0","#dcd3c0",null,"pieno"]
     ],
     "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 10 Via Piave, mag 2025 (palazzo celeste)",
+    "nota": "Via Piave, lato sud: palazzo celeste neoclassico (SV «10 Via Piave», mag 2025, pano cgeVDKHZfS6LhakgtsfKQw 40.8241403,16.4188424, heading 193, pitch 22): a terra un arco aperto sulla bottega, il portone di legno e la serranda ad arco col lunotto, al primo piano tre porte-finestre con la cornice su balconi in ferro, lesene e cornicione bianchi. Posizioni indicative (±0,4 m). Vasi, pluviali e inferriate non modellati.",
+    "alto": 9,
+    "muro": "#9fb4cc",
+    "base": [0.7,"#d4d0c6"],
+    "cornici": [
+      [3.95,0.22,0.14,"#ebe9e4"],
+      [8.05,0.42,0.28,"#ebe9e4"],
+      [8.75,0.2,0.08,"#ebe9e4"]
+    ],
+    "a": [466.5,741.48],
+    "b": [453.98,744.59],
+    "apri": [
+      {"t":"arco","x":[3.1],"y":0,"w":2.3,"h":3.3,"c":"#ebe9e4","p":"#2e2e30"},
+      {"t":"porta","x":[6.6],"y":0,"w":1.8,"h":2.85,"c":"#ebe9e4","fr":0.3,"p":"#9a5a30"},
+      {"t":"arco","x":[11.2],"y":0,"w":2.3,"h":3.35,"c":"#ebe9e4","p":"#8a8780"},
+      {"t":"pf","x":[3.2,6.65,10.9],"y":4.45,"w":1.15,"h":2.25,"c":"#ebe9e4","fr":0.22,"p":"#d8d8d4","tim":"cappello"}
+    ],
+    "lesene": [
+      [0.35,0,8.2,0.6,"#ebe9e4"],
+      [8.7,0,8.2,0.7,"#ebe9e4"],
+      [12.65,0,8.2,0.45,"#ebe9e4"]
+    ],
+    "balconi": [
+      [1.6,4.8,4.4,0.8,"#dedbd2","#3d4146"],
+      [5.15,8.3,4.4,0.8,"#dedbd2","#3d4146"],
+      [9.5,12.3,4.4,0.8,"#dedbd2","#3d4146"]
+    ],
+    "corpo": [7,"#9d968a",9]
   }
 ]
 }
