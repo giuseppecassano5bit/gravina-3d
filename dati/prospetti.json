@@ -6017,6 +6017,43 @@
       [0.9,13.8,9.8,0.95,"#cfc4b4","#3a3a3c"],
       [0.9,13.8,14.3,0.95,"#cfc4b4","#3a3a3c"]
     ]
+  },
+  {
+    "fonte": "SV 53-116 Corso Aldo Moro, ott 2025 (palazzo storico)",
+    "nota": "Corso Aldo Moro, lato ovest: palazzo storico in pietra di fine Ottocento, simmetrico (SV «53» e «116 Corso Aldo Moro», ott 2025, pano jQF5u5mnaLxPU9n8nERVGg 40.8232279,16.4182105 e RG8x8GLRYmMXXG0emSKo6w 40.8234037,16.4182673): zoccolo di pietra con le finestrelle del seminterrato, serrande in cornice con la finestrella a grata sopra, portone centrale, al primo piano porte-finestre con le persiane e la cimasa su balconi in ferro battuto, occhio tondo, cantonali bugnati, cornicione e attico con le finestrelle. La campata 5 (nord) è dietro un albero: INDICATIVA per simmetria; l’attico a frontoni è reso piatto. Sopra la riga resta il volume stimato della sagoma (la città non si abbassa). Insegne non modellate.",
+    "a": [398.25,644.25],
+    "b": [405.38,673.5],
+    "alto": 13.7,
+    "muro": "#dcd3bc",
+    "base": [1.5,"#c9bc9e"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [
+      [5.6,0.18,0.06,"#c9bea2"],
+      [11.05,0.25,0.1,"#cfc4a9"],
+      [11.4,0.4,0.22,"#c3b89d"],
+      [13.5,0.2,0.08,"#b9ae95"]
+    ],
+    "lesene": [
+      [11.45,6.1,13.7,0.85,"#d1c6ac"],
+      [17.1,6.1,13.7,0.85,"#d1c6ac"],
+      [29.6,1.5,13.7,0.6,"#d1c6ac"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.2,7.7,20.9,26.4],"y":0,"w":1.55,"h":3.55,"c":"#d8cdb3","fr":0.22,"p":"#8c8f8a"},
+      {"t":"garage","x":[2.2,7.7,20.9,26.4],"y":4.1,"w":1.3,"h":0.95,"c":"#d8cdb3","fr":0.18,"p":"#6d685c"},
+      {"t":"pf","x":[2.2,7.7,14.5,20.9,26.4],"y":6.8,"w":1.35,"h":3,"c":"#d8cdb3","fr":0.18,"p":"#6f7468","tim":"cappello"},
+      {"t":"arco","x":[14.4],"y":0,"w":2.3,"h":4.3,"c":"#d8cdb3","fr":0.3,"p":"#5a4634"},
+      {"t":"oculo","x":[4.95],"y":7.2,"w":0.6,"h":0.6,"c":"#d8cdb3","fr":0.14},
+      {"t":"f","x":[8.75,19.75],"y":12.2,"w":0.7,"h":1.05,"c":"#d8cdb3","fr":0.08,"p":"#4e4a42"},
+      {"t":"garage","x":[9.6,12.2,17.6,24.5],"y":0.45,"w":0.85,"h":0.65,"c":"#d8cdb3","fr":0.08,"p":"#57534a"}
+    ],
+    "balconi": [
+      [0.1,3.9,6.75,0.9,"#cfc5ae","#2f2a26"],
+      [6.1,10.2,6.75,0.9,"#cfc5ae","#2f2a26"],
+      [11.7,17,6.75,0.95,"#cfc5ae","#2f2a26"],
+      [18.3,22.6,6.75,0.9,"#cfc5ae","#2f2a26"],
+      [24.4,28.5,6.75,0.9,"#cfc5ae","#2f2a26"]
+    ]
   }
 ]
 }
