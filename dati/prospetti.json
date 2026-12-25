@@ -8617,6 +8617,18 @@
     ]
   },
   {
+    "fonte": "SV 29 Via N. Ingannamorte, gen 2012 (muro liscio a nord delle logge)",
+    "nota": "Via Nunzio Ingannamorte, muro liscio color crema a nord della casa con le logge (lato ovest; SV 29 Via Nunzio Ingannamorte, gen 2012, pano TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 290-345). Si vede: intonaco senza aperture fino al primo piano, pluviale sul confine nord, una finestra in alto sotto la parabola. Sotto 1,5 m non verificato.",
+    "a": [194.5,71.3],
+    "b": [196.2,77.3],
+    "alto": 11.4,
+    "muro": "#d9c092",
+    "chiaro": 0.08,
+    "cornici": [[11,0.3,0.18,"#cdb78c"]],
+    "lesene": [[6.05,0,11.2,0.12,"#a7a398"]],
+    "apri": [{"t":"f","x":[2.6],"y":8.7,"w":0.8,"h":1.2,"c":"#d6c6a2","p":"#8a6c4a"}]
+  },
+  {
     "fonte": "SV 33 Via N. Ingannamorte, gen 2012 (n. 33-35, casa scrostata coi balconi)",
     "nota": "Via Nunzio Ingannamorte n. 33-35, casa chiara scrostata coi due balconi (lato ovest; SV 33 Via Nunzio Ingannamorte, gen 2012, pano iBZifSaTheMT7AZGDJd6mg 40.8181317,16.4157734, heading 215-330). Si vede: portone di legno (n. 33), finestrella con la grata, due portafinestre coi balconi di ferro al primo piano, altri due balconi al secondo piano, cornice a dentelli in cima. Non modellato: cartello, tubi, cavi, lampione. Scatto del 2012, quote alte indicative.",
     "a": [196.2,77.3],
