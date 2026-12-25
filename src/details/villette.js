@@ -1,7 +1,7 @@
 // Sezione 6d del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 6).
 import * as THREE from 'three';
 import { Plane, TAU, clamp, hash2, lerp } from '../util.js';
-import { DATA, GEO } from '../dati.js';
+import { DATA, GEO, PROSPETTI } from '../dati.js';
 import { Terrain } from '../terreno.js';
 import { wallFrame } from '../mondo.js';
 import { Buildings } from '../edifici.js';
@@ -286,6 +286,15 @@ const Villette = {
   /** Codice dei muri in aInfo.w (× 1000): fasce, tapparelle, pluviale all'inizio, parapetto, zoccolo di pietra. */
   _wc(un, pluv, step) { return 1000 * ((un.bands ? 1 : 0) + (un.tapp ? 2 : 0) + (pluv && !step ? 4 : 0) + (un.coppi ? 0 : 8) + (un.stone ? 16 : 0)); },
 
+  /** Il punto `p` di un muro con normale esterna `o` sta su un fronte rilevato di PROSPETTI (entro 1 m, stesso verso)? */
+  _rilevato([e, n], o) {
+    return PROSPETTI.some(({ a, b }) => {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+      const s = (e - a[0]) * t[0] + (n - a[1]) * t[1], d = (e - a[0]) * t[1] - (n - a[1]) * t[0];
+      return s > -0.2 && s < L + 0.2 && Math.abs(d) < 1 && o[0] * t[1] - o[1] * t[0] > 0.8;
+    });
+  },
+
   /**
    * Balconi lungo il muro P→Q (normale `o` verso l'esterno): soletta chiara e ringhiera (SURF.RINGHIERA: sbarre, vetro o
    * muratura), uno per piano dal tetto in giù finché il piano sta 2 m sopra il terreno; fuori dalle vie e dalle altre case.
@@ -294,6 +303,8 @@ const Villette = {
     const t = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L], m0 = 0.35, m1 = L - 0.35;
     let D = 1.2;
     const at = (s, d) => [P[0] + t[0] * s + o[0] * d, P[1] + t[1] * s + o[1] * d];
+    // dove il muro ha un fronte rilevato (PROSPETTI) i balconi inventati non si disegnano: spunterebbero sopra la facciata vera
+    if ([m0, L * 0.3, L * 0.5, L * 0.7, m1].some((s) => this._rilevato(at(s, 0), o))) return;
     const ok = (d) => [m0, (m0 + m1) / 2, m1].every((s) => { const p = at(s, d); return Terrain.conformer.clearance(...p) > 0.5 && !Buildings.occupied(...p); });
     if (!ok(D)) D = 0.7;
     if (!ok(D)) return;

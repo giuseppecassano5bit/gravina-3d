@@ -308,7 +308,7 @@ const Details = {
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
       if (F.corpo) {   // il fronte è più alto della sagoma sotto: il corpo dietro, col suo tetto
-        const [d, roof] = F.corpo, y0 = F.da ? low : top - Math.min(alto - 2, 4);
+        const [d, roof, quota] = F.corpo, y0 = quota ? g0 + quota : F.da ? low : top - Math.min(alto - 2, 4);   // quota: da dove parte il corpo
         far.box(L, top - 0.2 - y0, d, C(F.muro), 0, y0, -d / 2);
         far.box(L, 0.25, d, C(roof), 0, top - 0.25, -d / 2);
       }
@@ -370,8 +370,8 @@ const Details = {
           }
         }
       }
-      for (const [x0, x1, y, d = 0.6, solaio, ring, mens] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; mens: assi delle mensole
-        const pieno = ring?.startsWith('=');   // ringhiera «=#colore»: parapetto pieno (muretto o vetro) alto 1 m
+      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; ringhiera «=#colore»: parapetto pieno alto 1 m; mens: assi delle mensole; tipo 'fasce': sbarre orizzontali, 'pieno': parapetto in muratura, 'tettoia': solo il solaio (pensilina)
+        const pieno = ring?.startsWith('=');
         const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring.replace('=', '')) : iron;
         if (y > alto - 1.2) continue;
         if (pieno) {
@@ -386,7 +386,18 @@ const Details = {
           else for (let k = x0 + 0.2; k < x1 - 0.1; k += Math.max(1, w - 0.4)) f.box(0.16, 0.35, d * 0.6, sl, X(k), yy - 0.45, 0.08 + d * 0.3);   // mensole
           for (const sd of [-1, 1]) f.box(0.04, 0.05, d, rg, u + sd * (w / 2 - 0.03), yy + 0.95, 0.08 + d / 2);
         }
+        if (tipo === 'tettoia') continue;
+        if (tipo === 'pieno') {   // parapetto in muratura (ringhiera = colore del parapetto)
+          f.box(w, 1.05, 0.14, rg, u, yy, 0.08 + d);
+          for (const sd of [-1, 1]) f.box(0.14, 1.05, d, rg, u + sd * (w / 2 - 0.07), yy, 0.08 + d / 2);
+          continue;
+        }
         f.box(w, 0.06, 0.05, rg, u, yy + 0.95, 0.08 + d);
+        if (tipo === 'fasce') {   // due sbarre orizzontali sotto il corrimano e pochi montanti (parapetti di cemento a doghe)
+          for (const k of [0.3, 0.62]) f.box(w, 0.12, 0.05, rg, u, yy + k, 0.08 + d);
+          for (let k = 0, m = Math.max(2, Math.round(w / 1.2)); k <= m; k++) f.box(0.1, 0.95, 0.07, rg, u - w / 2 + 0.05 + (k * (w - 0.1)) / m, yy, 0.08 + d);
+          continue;
+        }
         const bars = Math.max(3, Math.round(w / 0.28));
         for (let k = 0; k <= bars; k++) f.box(0.035, 0.95, 0.035, rg, u - w / 2 + 0.02 + (k * (w - 0.04)) / bars, yy, 0.08 + d);
       }

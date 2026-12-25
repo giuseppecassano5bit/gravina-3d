@@ -23,7 +23,7 @@ const SCUOLE = {
   'Scuola secondaria N. Ingannamorte': { muro: '#ddd6c6', finestre: 4, recinto: 'muro' },                 // SV mag 2025
   'Circolo didattico Savio-Fiore': { muro: '#ede6d5', recinto: 'azzurro' },                               // SV ott 2025, da lontano
   'Scuola primaria Michele Soranno': { muro: '#b65c40' },                                                  // SV ott 2025, da lontano
-  'Scuola secondaria Benedetto XIII': { vecchia: true, unico: true, muro: '#ded9cb', tetto: 'coppi' },    // SV mag 2025, Via Libertà 2 (corpo unico chiaro coi coppi)
+  'Scuola secondaria Benedetto XIII': { vecchia: true, unico: true, rilevata: true, muro: '#ded9cb', tetto: 'coppi' },    // SV mag 2025, Via Libertà 2 (corpo unico chiaro coi coppi; fronte in prospetti.json)
   'Liceo linguistico G. Tarantino': { palazzo: true },                                                     // SV mag 2022, Via Mameli
   "Scuola dell'infanzia Alla Fine dell'Arcobaleno": { palazzo: true },                                     // Via Vespucci
   'Scuola media Santomasi': { muro: '#e2dccd' },                                                           // SV ott 2025, Corso Aldo Moro 51
@@ -160,7 +160,7 @@ const metodiScuole = {
    */
   school(b) {
     const sc = SCUOLE[b.name] ?? {};
-    if (sc.palazzo) return;
+    if (sc.palazzo || sc.rilevata) return;   // rilevata: ingresso e facciata vengono da prospetti.json (niente recinzione, sta sul filo della via)
     const ring = b.rings[0], front = this.frontEdge(ring, 6);
     if (!front) return;
     const tb = this.near(front.M), f = this.frame(front, tb), y = f.ground;
