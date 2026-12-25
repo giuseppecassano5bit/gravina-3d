@@ -9218,6 +9218,19 @@
       [4.3,6.2,5.9,0.45,"#c4c2ba","#55565a"],
       [3.5,7.6,8.9,0.75,"#b9b7ae","#2e6a52"]
     ]
+  },
+  {
+    "fonte": "SV 3 Via Fornaci, ott 2025 (casa bassa di tufo)",
+    "nota": "Via Fornaci, casa bassa di tufo dorato con la doppia cornice in cima (lato ovest, di fronte al n. 3; SV 3 Via Fornaci, ott 2025, pano 5jt-36WrK2j37zohxRqUKQ, heading 245-290). Si vede: muro senza aperture su questo tratto, fascia e cornice in alto. Più a nord (oltre la sagoma dei dati) ci sono una porta di legno e una nicchia murata: non modellate.",
+    "a": [123.64,-186.8],
+    "b": [125.1,-182.2],
+    "alto": 8.3,
+    "muro": "#d9b887",
+    "chiaro": 0.08,
+    "cornici": [
+      [6.3,0.25,0.1,"#e6dcc4"],
+      [7.75,0.5,0.25,"#cdb48a"]
+    ]
   }
 ]
 }
