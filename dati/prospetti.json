@@ -8927,6 +8927,39 @@
       [15.95,18.35,10.9,0.65,"#9a9080","#2b2a28"],
       [20.65,23.05,10.9,0.65,"#9a9080","#2b2a28"]
     ]
+  },
+  {
+    "fonte": "SV 53 Via Garibaldi, ott 2025 (casa crema coi due balconi)",
+    "nota": "Via Garibaldi 53–55, lato ovest: casa color crema a un piano: a terra la vetrina ad arco (insegna non modellata), il portoncino di legno con la finestrella sopra e il grande arco con la serranda; al piano due balconi in ferro sulle mensole con le porte-finestre a persiane verdi sotto i cornicioni, fra le due una finestra stretta, in alto la finestrella; pluviale scuro e cornicione. SV 53 Via G. Garibaldi, ott 2025: pano vVE0iWyA8nuVsFJ3mE9tcA (heading 230, pitch 30). Insegne e targhe (pubblicità), piante, fari e cavi non modellati.",
+    "a": [365.2,242.2],
+    "b": [357.6,250.8],
+    "alto": 10.6,
+    "muro": "#e0d0a6",
+    "base": [1,"#cbbf9f"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5,0.15,0.12,"#d6ccb0"],
+      [8.95,0.18,0.14,"#d0c8b0"],
+      [10.25,0.35,0.3,"#cfc6ae"]
+    ],
+    "lesene": [
+      [5.55,0,10.3,0.14,"#6a5642"],
+      [11.25,0,10.3,0.4,"#cfc6b0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.95],"y":0,"w":2.35,"h":4,"c":"#c9bfa8","p":"#2c2e30","fr":0.35},
+      {"t":"porta","x":[4.55],"y":0,"w":1,"h":2.95,"c":"#d8d0bc","p":"#9a6a32","fr":0.35},
+      {"t":"f","x":[4.5],"y":3.45,"w":0.5,"h":0.6,"c":"#d8d0bc","p":"#2c2a28"},
+      {"t":"arco","x":[8.55],"y":0,"w":2.15,"h":3.9,"c":"#d8d0bc","p":"#90959a","fr":0.35},
+      {"t":"pf","x":[1.85],"y":5.05,"w":1.2,"h":2.85,"c":"#e6e0cc","p":"#56705a","tim":"cappello"},
+      {"t":"pf","x":[8.7],"y":5.05,"w":1.35,"h":2.95,"c":"#e6e0cc","p":"#56705a","tim":"cappello"},
+      {"t":"f","x":[4.55],"y":6.1,"w":0.8,"h":1.4,"c":"#dcd4bc","p":"#56705a"},
+      {"t":"f","x":[4.6],"y":9.35,"w":0.45,"h":0.65,"c":"#dcd4bc","p":"#3a4038"}
+    ],
+    "balconi": [
+      [0.05,4.05,5.05,0.85,"#d2cab2","#2b2a28"],
+      [6.85,10.7,5.05,0.85,"#d2cab2","#2b2a28"]
+    ]
   }
 ]
 }
