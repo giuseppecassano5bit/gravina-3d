@@ -8705,6 +8705,25 @@
     ]
   },
   {
+    "fonte": "SV 29 Via N. Ingannamorte, gen 2012 (portone ad arco rosso)",
+    "nota": "Via Nunzio Ingannamorte, casa bianca col grande portone ad arco rosso scuro (lato est; SV 29 e 33 Via Nunzio Ingannamorte, gen 2012, pano TwjjVIW_205L-haHMvjEXA heading 40 e iBZifSaTheMT7AZGDJd6mg heading 150). Si vede: porta scura, portone ad arco rosso, finestrella stretta, balcone sulle mensole con la veranda di legno scuro. Posizioni indicative (visto di sbieco), cima non verificata.",
+    "a": [200.9,78.4],
+    "b": [199.3,72.5],
+    "alto": 9.8,
+    "muro": "#c9b490",
+    "chiaro": 0.06,
+    "base": [3.7,"#e6e2d8"],
+    "cornici": [[9.4,0.35,0.18,"#b7a37f"]],
+    "apri": [
+      {"t":"arco","x":[3.6],"y":0,"w":1.9,"h":3.25,"c":"#e8e4da","p":"#6e2a22"},
+      {"t":"porta","x":[1.1],"y":0,"w":0.9,"h":2.25,"c":"#d8d2c2","p":"#4c2a1c"},
+      {"t":"f","x":[5.4],"y":1.4,"w":0.35,"h":1.6,"c":"#d8d2c2","p":"#3c3a36","fr":0.06},
+      {"t":"pf","x":[2.5],"y":3.95,"w":1.2,"h":2.35,"c":"#7a4a30","p":"#5e2e1e"},
+      {"t":"pf","x":[4.3],"y":3.95,"w":1.2,"h":2.35,"c":"#7a4a30","p":"#5e2e1e"}
+    ],
+    "balconi": [[1.4,5.4,3.95,0.6,"#d8d2c2","#5c3020",[1.7,2.5,3.3,4.1,4.9]]]
+  },
+  {
     "fonte": "SV 33 Via N. Ingannamorte, gen 2012 (n. 42, balcone ondulato)",
     "nota": "Via Nunzio Ingannamorte n. 42, casa color ocra col balcone dal riparo ondulato (lato est; SV 33 Via Nunzio Ingannamorte, gen 2012, pano iBZifSaTheMT7AZGDJd6mg 40.8181317,16.4157734, heading 70-150). Si vede: finestrella con le stecche gialle accanto al n. 42, portoncino ad arco, balcone sporgente chiuso davanti da lamiere ondulate, pluviale scuro, muro senza altre aperture fino in cima. Non modellato: sfiato tondo, tubi, panni. Cima indicativa.",
     "a": [203.5,85],
