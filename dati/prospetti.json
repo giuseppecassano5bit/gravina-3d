@@ -8702,6 +8702,34 @@
       [7.9,12,6.6,0.75,"#97907f","#2f2c2a"],
       [14.6,17.8,6.6,0.75,"#97907f","#2f2c2a"]
     ]
+  },
+  {
+    "fonte": "SV 16 Via Garibaldi, ott 2025 (casa grigia col bugnato)",
+    "nota": "Via Garibaldi, lato ovest, casa grigia a intonaco scrostato: due porte ad arco (una col cancello di ferro), finestrella e grata basse; al piano nobile lungo balcone con la ringhiera scura davanti alle porte-finestre chiare, al secondo piano un balcone; bugnato all'angolo destro. SV 16 Via G. Garibaldi, ott 2025: pano l_9a3OT9colxiO2oMJxVqg (heading 250, pitch 15 e 48). Contatori, targhette, stendini e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [423.4,127.7],
+    "b": [421.01,135.02],
+    "alto": 14.2,
+    "muro": "#c0b4aa",
+    "base": [4.8,"#a9a39b"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.85,0.2,0.16,"#b0a79a"],
+      [8.6,0.18,0.14,"#b5ada2"],
+      [13.8,0.35,0.3,"#b5aa9c"]
+    ],
+    "lesene": [[7.35,5,13.8,0.7,"#c2b7aa"]],
+    "apri": [
+      {"t":"arco","x":[1],"y":0,"w":1,"h":3.4,"c":"#a8a296","p":"#5a3c30","fr":0.25},
+      {"t":"arco","x":[3.4],"y":0,"w":1.5,"h":3.6,"c":"#a8a296","p":"#4a3a34","fr":0.35},
+      {"t":"f","x":[5.35],"y":1.55,"w":0.55,"h":0.5,"c":"#8d877d","p":"#3a3630"},
+      {"t":"f","x":[5.55],"y":0.05,"w":0.65,"h":0.55,"c":"#8d877d","p":"#3a3630"},
+      {"t":"pf","x":[2.7,4.7],"y":6,"w":1.15,"h":2.5,"c":"#d6d2c8","p":"#8a8578","tim":"cappello"},
+      {"t":"pf","x":[3.8],"y":11.1,"w":1.2,"h":2.4,"c":"#c9c2b4","p":"#6e6258"}
+    ],
+    "balconi": [
+      [1.75,6.1,6,0.9,"#8d857a","#24262c"],
+      [1.9,5.8,11.05,0.85,"#8d857a","#2f2c2a"]
+    ]
   }
 ]
 }
