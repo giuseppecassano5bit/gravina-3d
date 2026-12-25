@@ -10722,6 +10722,770 @@
       [1.7,12.6,10.1,1.3,"#d5d0c4","=#222a36"]
     ],
     "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 2-8 Via Garibaldi, ott 2025 (palazzo d'angolo con Via Fighera)",
+    "nota": "Via Garibaldi 2–8, lato ovest, angolo con Via Salvatore Fighera: palazzo antico a tre assi con bugnato agli angoli, zoccolo e piano terra di pietra grigia; a terra la serranda stretta col finestrino, il grande portale ad arco col portone verde-azzurro e la lunetta di ferro, la lapide di marmo (senza scritte), la serranda ad arco nella cornice bianca col finestrino sopra; piano nobile col grande balcone centrale (porta-finestra col timpano) e due laterali, al secondo piano tre balconcini; marcapiani e cornicione di pietra. SV 2–8 Via G. Garibaldi, ott 2025: pano nEQrA6xXGySBxQlboPy2Ww, FQMz0NBn8fgPCm9ojuMOkg, liJ6QqgogmG1m7oemZr8bQ (heading 250). Posizioni dallo sbalzo raddrizzato e calibrato (camera a 2,95 m dal muro). Il piano alto si vede di scorcio; specie dei ferri e cavi non modellati.",
+    "a": [439.1,86.7],
+    "b": [432.2,105.3],
+    "alto": 17.3,
+    "muro": "#c6bab2",
+    "base": [5.3,"#a39f97"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.35,0.25,0.18,"#b3ab9f"],
+      [10.75,0.25,0.18,"#b3ab9f"],
+      [16.55,0.45,0.35,"#b9b1a4"]
+    ],
+    "lesene": [
+      [0.6,5.5,16.5,0.75,"#b8b0a6"],
+      [19.4,5.5,16.5,0.6,"#b8b0a6"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.6],"y":0,"w":1.3,"h":3.75,"c":"#aaa59b","p":"#3a4044"},
+      {"t":"f","x":[4.8],"y":4.45,"w":0.8,"h":0.75,"c":"#aaa59b","p":"#3a3634"},
+      {"t":"cieca","x":[7.05],"y":3.2,"w":0.9,"h":1.5,"c":"#a7a096","p":"#bcb7ac"},
+      {"t":"arco","x":[10.25],"y":0,"w":2.45,"h":4.9,"c":"#8f877a","p":"#9fb1b0","fr":0.4},
+      {"t":"garage","x":[16.1],"y":0,"w":1.15,"h":3.35,"c":"#d9d5cc","p":"#565c5e","fr":0.4},
+      {"t":"f","x":[15.9],"y":3.5,"w":0.75,"h":0.9,"c":"#aaa59b","p":"#3a3634"},
+      {"t":"f","x":[17.65],"y":0.1,"w":0.65,"h":0.8,"c":"#aaa59b","p":"#2e2c2a"},
+      {"t":"pf","x":[10.25],"y":6.05,"w":1.3,"h":3.2,"c":"#b6aea2","p":"#5b463a","tim":"triangolo"},
+      {"t":"pf","x":[4.6,16.1],"y":6.05,"w":1.15,"h":2.95,"c":"#b6aea2","p":"#66736a","tim":"cappello"},
+      {"t":"pf","x":[4.6,10.25,16.1],"y":11.25,"w":1.15,"h":2.8,"c":"#b6aea2","p":"#66736a","tim":"cappello"}
+    ],
+    "balconi": [
+      [7.85,12.65,6.05,0.85,"#8d857a","#2f2c2a"],
+      [3.25,5.95,6.05,0.75,"#8d857a","#2f2c2a"],
+      [14.75,17.45,6.05,0.75,"#8d857a","#2f2c2a"],
+      [8.8,11.7,11.25,0.7,"#8d857a","#2f2c2a"],
+      [3.5,5.7,11.25,0.6,"#8d857a","#2f2c2a"],
+      [15,17.2,11.25,0.6,"#8d857a","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 10 Via Garibaldi, ott 2025 (palazzo ocra, parte sinistra)",
+    "nota": "Via Garibaldi, lato ovest, palazzo a tre assi con bugnato agli angoli, parte sinistra col piano terra ocra: finestrella a grata, grande portale ad arco grigio con la lunetta a raggiera e la serranda, portoncino ad arco di legno; sopra, piano nobile e secondo piano con un balcone in ferro per piano. SV Via G. Garibaldi, ott 2025: pano liJ6QqgogmG1m7oemZr8bQ e raQOKYwwv5Mx4XYdFrh5_g (heading 250). Climatizzatore, contatori, cartello stradale e cavi non modellati.",
+    "a": [432.2,105.3],
+    "b": [429.6,112.45],
+    "alto": 17.3,
+    "muro": "#c8beb6",
+    "base": [5.3,"#c59d70"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.35,0.25,0.18,"#b3ab9f"],
+      [10.75,0.25,0.18,"#b3ab9f"],
+      [16.55,0.45,0.35,"#b9b1a4"]
+    ],
+    "lesene": [[0.3,5.5,16.5,0.55,"#b8b0a6"]],
+    "apri": [
+      {"t":"f","x":[0.95],"y":0.2,"w":0.65,"h":1.3,"c":"#8d877d","p":"#2e2c2a"},
+      {"t":"arco","x":[3.5],"y":0,"w":2.6,"h":5,"c":"#6e747a","p":"#8b8f92","fr":0.45},
+      {"t":"arco","x":[6.75],"y":0,"w":1.15,"h":3,"c":"#b9b3a8","p":"#5d4232","fr":0.25},
+      {"t":"pf","x":[3.55],"y":6.05,"w":1.15,"h":3,"c":"#b6aea2","p":"#5b463a","tim":"cappello"},
+      {"t":"pf","x":[3.55],"y":11.25,"w":1.15,"h":2.8,"c":"#b6aea2","p":"#5b463a","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.55,5.55,6.05,0.85,"#8d857a","#2f2c2a"],
+      [2.15,4.95,11.25,0.6,"#8d857a","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 12 Via Garibaldi, ott 2025 (palazzo ocra, parte destra grigia)",
+    "nota": "Via Garibaldi, lato ovest, stesso palazzo, parte destra col piano terra grigio: portale ad arco con la lunetta di ferro battuto e la serranda, arco cieco con la finestrella a grata, portale ad arco con le lesene color crema e la serranda; sopra due porte-finestre per piano coi balconi in ferro sulle mensole; bugnato all'angolo destro. SV Via G. Garibaldi, ott 2025: pano raQOKYwwv5Mx4XYdFrh5_g e x3oKz_58Y4R90tydgQi_HQ (heading 250). Climatizzatore, contatori e cavi non modellati.",
+    "a": [429.6,112.45],
+    "b": [425.6,123.2],
+    "alto": 17.3,
+    "muro": "#c8beb6",
+    "base": [5.3,"#a49f98"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.35,0.25,0.18,"#b3ab9f"],
+      [10.75,0.25,0.18,"#b3ab9f"],
+      [16.55,0.45,0.35,"#b9b1a4"]
+    ],
+    "lesene": [[10.8,5.5,16.5,0.7,"#b8b0a6"]],
+    "apri": [
+      {"t":"arco","x":[1.85],"y":0,"w":2.45,"h":4.85,"c":"#aaa499","p":"#8d9193","fr":0.4},
+      {"t":"arco","x":[4.8],"y":1,"w":1.55,"h":2.6,"c":"#aaa499","p":"#a49f98","cieca":true},
+      {"t":"f","x":[4.75],"y":0.15,"w":0.65,"h":0.8,"c":"#8d877d","p":"#2e2c2a"},
+      {"t":"arco","x":[7.85],"y":0,"w":2.35,"h":4.95,"c":"#d8cda4","p":"#8d9193","fr":0.45},
+      {"t":"f","x":[10.15],"y":0.15,"w":0.55,"h":0.7,"c":"#8d877d","p":"#2e2c2a"},
+      {"t":"pf","x":[1.85,7.85],"y":6.05,"w":1.15,"h":3,"c":"#b6aea2","p":"#5b463a","tim":"cappello"},
+      {"t":"pf","x":[1.85,7.85],"y":11.25,"w":1.15,"h":2.8,"c":"#b6aea2","p":"#66736a","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.05,3.85,6.05,0.85,"#8d857a","#2f2c2a"],
+      [6.15,9.45,6.05,0.85,"#8d857a","#2f2c2a"],
+      [0.45,3.35,11.25,0.6,"#8d857a","#2f2c2a"],
+      [6.45,9.25,11.25,0.6,"#8d857a","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 14 Via Garibaldi, ott 2025 (casa crema col portone di legno)",
+    "nota": "Via Garibaldi, lato ovest, casa chiara accanto al palazzo ocra: piano terra color crema col portone di legno ad arco e la grata bassa; al piano nobile porta-finestra con la tettoia di canne, finestrella e lungo balcone sulle mensole (continua sulla parte grigia); finestrella al secondo piano. SV 12-14 Via G. Garibaldi, ott 2025: pano x3oKz_58Y4R90tydgQi_HQ (heading 250, pitch 8/30/48). Tettoia, climatizzatore, targa e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [424.8,122.7],
+    "b": [423,127.5],
+    "alto": 14.2,
+    "muro": "#c7b4aa",
+    "base": [5.2,"#cbc0a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.2,0.2,0.14,"#aca396"],
+      [13.8,0.35,0.28,"#b5aa9c"]
+    ],
+    "apri": [
+      {"t":"f","x":[2],"y":0.05,"w":0.8,"h":0.7,"c":"#8d877d","p":"#3a3630"},
+      {"t":"arco","x":[3.9],"y":0,"w":2.1,"h":4.1,"c":"#aaa79f","p":"#5a3c34","fr":0.3},
+      {"t":"f","x":[1.7],"y":6.4,"w":1.1,"h":1.1,"c":"#b6aea2","p":"#5b3f34"},
+      {"t":"pf","x":[4.2],"y":6,"w":1.3,"h":2.8,"c":"#b6aea2","p":"#6b4538"},
+      {"t":"f","x":[4],"y":10.3,"w":0.9,"h":1,"c":"#b6aea2","p":"#3a3634"}
+    ],
+    "balconi": [[0.6,5.13,6,0.9,"#8d857a","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 20 Via Garibaldi, ott 2025 (palazzina dai balconi verdi)",
+    "nota": "Via Garibaldi, lato ovest, palazzina a tre assi: porta grigia nella cornice chiara, grande portale ad arco con la lunetta di ferro, porticina bianca con la finestrella murata sopra e grate basse; tre balconcini per piano con le persiane verdi sulle mensole di pietra. SV 16-20 Via G. Garibaldi, ott 2025: pano l_9a3OT9colxiO2oMJxVqg e uI755fJhnOKlcj0bvaEsqQ (heading 250). Numero civico, contatori, tubi e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [421.01,135.02],
+    "b": [417.26,146.52],
+    "alto": 15.8,
+    "muro": "#c2b4a5",
+    "base": [5,"#b2aca2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.2,0.18,0.12,"#aca396"],
+      [15.4,0.35,0.3,"#b5aa9c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.6],"y":0,"w":1.15,"h":2.8,"c":"#cbc6bc","p":"#777b78","fr":0.3},
+      {"t":"arco","x":[5.75],"y":0,"w":2.35,"h":4.6,"c":"#a8a296","p":"#b9bdb6","fr":0.4},
+      {"t":"porta","x":[9.45],"y":0,"w":1.05,"h":2.45,"c":"#dcd8d0","p":"#9fb0aa","fr":0.4},
+      {"t":"cieca","x":[9.4],"y":3.2,"w":0.95,"h":0.9,"c":"#a59e92","p":"#6c645a"},
+      {"t":"f","x":[1.3],"y":0.05,"w":0.55,"h":0.55,"c":"#8d877d","p":"#3a3630"},
+      {"t":"f","x":[10.75],"y":0.05,"w":0.55,"h":0.55,"c":"#8d877d","p":"#3a3630"},
+      {"t":"pf","x":[2.6,5.75],"y":6,"w":1.15,"h":2.7,"c":"#bdb4a6","p":"#5f8a72"},
+      {"t":"pf","x":[9.45],"y":6,"w":1,"h":2.6,"c":"#bdb4a6","p":"#4f7a62"},
+      {"t":"pf","x":[2.6,5.75,9.45],"y":11,"w":1,"h":2.4,"c":"#bdb4a6","p":"#5f8a72"}
+    ],
+    "balconi": [
+      [1.5,3.7,6,0.75,"#8d857a","#2f2c2a"],
+      [4.35,7.15,6,0.75,"#8d857a","#2f2c2a"],
+      [8.45,10.45,6,0.7,"#8d857a","#2e3a30"],
+      [1.7,3.5,11,0.6,"#8d857a","#2f2c2a"],
+      [4.85,6.65,11,0.6,"#8d857a","#2f2c2a"],
+      [8.55,10.35,11,0.6,"#8d857a","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV Via Garibaldi, ott 2025 (palazzo col frontone all'angolo con Via Umberto I)",
+    "nota": "Via Garibaldi, lato est, all'angolo con Via Umberto I: palazzo antico intonacato rosa e ocra col frontone triangolare e la finestrella verde nel timpano; bugnato agli angoli e fra le campate; al centro il grande portale ad arco nella fascia bugnata di pietra, a destra la porta ad arco, a sinistra il portoncino alto con la finestra sopra e la porta ad arco; al piano nobile i due balconi in ferro e la porta-finestra a sinistra, persiane verdi e cornicioni sopra le aperture. SV Via G. Garibaldi, ott 2025: pano l_9a3OT9colxiO2oMJxVqg e kma1n0KIsvVLzxWbZ9MByA (heading 70, pitch 10 e 48). Bugne a fasce semplificate in due righe; lampada e targhe non modellate.",
+    "a": [423.3,153.8],
+    "b": [429.6,136.2],
+    "alto": 13,
+    "muro": "#bda596",
+    "base": [1.3,"#a99f8c"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.6,0.25,0.18,"#b4a894"],
+      [12.3,0.55,0.4,"#b8ac98"]
+    ],
+    "frontone": [5,13.7,13,3.3,"#b8ac98"],
+    "lesene": [
+      [0.9,1.3,12.3,0.65,"#b7ad9a"],
+      [4,5.8,12.3,0.6,"#b7ad9a"],
+      [13.9,5.8,12.3,0.8,"#b7ad9a"],
+      [18.3,1.3,12.3,0.55,"#b7ad9a"],
+      [7.9,0,5.4,0.45,"#aea389"],
+      [12,0,5.4,0.45,"#aea389"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.3],"y":0,"w":1.45,"h":3.8,"c":"#a69c88","p":"#3e4a40","fr":0.25},
+      {"t":"arco","x":[5.9],"y":0,"w":1.45,"h":3,"c":"#a69c88","p":"#2f3630","fr":0.3},
+      {"t":"arco","x":[9.95],"y":0,"w":3.2,"h":5.3,"c":"#a99f8a","p":"#343a36","fr":0.5},
+      {"t":"arco","x":[16.2],"y":0,"w":1.65,"h":4.1,"c":"#a69c88","p":"#3e4a40","fr":0.3},
+      {"t":"f","x":[2.35],"y":6.4,"w":1.4,"h":2.55,"c":"#b9ae9c","p":"#4c5f52"},
+      {"t":"pf","x":[6.4],"y":5.9,"w":1.4,"h":3.2,"c":"#b9ae9c","p":"#4c5f72","tim":"cappello"},
+      {"t":"pf","x":[9.95,16.2],"y":6.6,"w":1.6,"h":3,"c":"#b9ae9c","p":"#4c5f72","tim":"cappello"},
+      {"t":"f","x":[9.6],"y":13.8,"w":1,"h":1.15,"c":"#b9ae9c","p":"#3e4a40"}
+    ],
+    "balconi": [
+      [5.3,7.6,5.9,0.7,"#97907f","#2f2c2a"],
+      [7.9,12,6.6,0.75,"#97907f","#2f2c2a"],
+      [14.6,17.8,6.6,0.75,"#97907f","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 16 Via Garibaldi, ott 2025 (casa grigia col bugnato)",
+    "nota": "Via Garibaldi, lato ovest, casa grigia a intonaco scrostato: due porte ad arco (una col cancello di ferro), finestrella e grata basse; al piano nobile lungo balcone con la ringhiera scura davanti alle porte-finestre chiare, al secondo piano un balcone; bugnato all'angolo destro. SV 16 Via G. Garibaldi, ott 2025: pano l_9a3OT9colxiO2oMJxVqg (heading 250, pitch 15 e 48). Contatori, targhette, stendini e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [423.4,127.7],
+    "b": [421.01,135.02],
+    "alto": 14.2,
+    "muro": "#c0b4aa",
+    "base": [4.8,"#a9a39b"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.85,0.2,0.16,"#b0a79a"],
+      [8.6,0.18,0.14,"#b5ada2"],
+      [13.8,0.35,0.3,"#b5aa9c"]
+    ],
+    "lesene": [[7.35,5,13.8,0.7,"#c2b7aa"]],
+    "apri": [
+      {"t":"arco","x":[1],"y":0,"w":1,"h":3.4,"c":"#a8a296","p":"#5a3c30","fr":0.25},
+      {"t":"arco","x":[3.4],"y":0,"w":1.5,"h":3.6,"c":"#a8a296","p":"#4a3a34","fr":0.35},
+      {"t":"f","x":[5.35],"y":1.55,"w":0.55,"h":0.5,"c":"#8d877d","p":"#3a3630"},
+      {"t":"f","x":[5.55],"y":0.05,"w":0.65,"h":0.55,"c":"#8d877d","p":"#3a3630"},
+      {"t":"pf","x":[2.7,4.7],"y":6,"w":1.15,"h":2.5,"c":"#d6d2c8","p":"#8a8578","tim":"cappello"},
+      {"t":"pf","x":[3.8],"y":11.1,"w":1.2,"h":2.4,"c":"#c9c2b4","p":"#6e6258"}
+    ],
+    "balconi": [
+      [1.75,6.1,6,0.9,"#8d857a","#24262c"],
+      [1.9,5.8,11.05,0.85,"#8d857a","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 24-33 Via Garibaldi, ott 2025 (grande palazzo dai tre portali)",
+    "nota": "Via Garibaldi, lato ovest, grande palazzo simmetrico di pietra: tre portali ad arco con le lunette (i portoni verdi, a destra la serranda), fra un portale e l'altro una porta stretta con la finestrella sopra e le grate basse; al piano nobile balconi in ferro sopra i portali e finestre con le persiane verdi e il cornicione sporgente sopra le porte; al secondo piano balconi e finestre; marcapiani e cornicione, pilastri di pietra agli angoli. SV 24-33 Via G. Garibaldi, ott 2025: pano kma1n0KIsvVLzxWbZ9MByA e R9k-DSHLpmhGPnRncXBwfg (heading 250, pitch 8 e 48). Targhe, cassette, tubi e cavi non modellati; il secondo piano si vede di scorcio (indicativo).",
+    "a": [417.26,146.52],
+    "b": [409.5,170.3],
+    "alto": 17.4,
+    "muro": "#bcb4ab",
+    "base": [5.6,"#a5a096"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.6,0.3,0.2,"#b0a89c"],
+      [11.9,0.3,0.2,"#b0a89c"],
+      [16.8,0.45,0.35,"#b6aea0"]
+    ],
+    "lesene": [
+      [0.5,0,16.8,0.8,"#b8b0a4"],
+      [24.6,0,16.8,0.65,"#b8b0a4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.4],"y":0,"w":2.45,"h":4.85,"c":"#8f897e","p":"#66726a","fr":0.4},
+      {"t":"arco","x":[13.55],"y":0,"w":2.45,"h":4.6,"c":"#8f897e","p":"#56766a","fr":0.4},
+      {"t":"arco","x":[23.7],"y":0,"w":2.45,"h":4.6,"c":"#8f897e","p":"#888c8e","fr":0.4},
+      {"t":"porta","x":[7.9],"y":0,"w":1.35,"h":3.3,"c":"#aaa398","p":"#3f4a44","fr":0.3},
+      {"t":"porta","x":[18.9],"y":0,"w":1.45,"h":2.8,"c":"#8f897e","p":"#4f6a5e","fr":0.3},
+      {"t":"f","x":[8,19],"y":4,"w":0.8,"h":0.85,"c":"#c4beb2","p":"#33302c"},
+      {"t":"f","x":[5.75,10.9,16.1],"y":0.1,"w":0.65,"h":0.9,"c":"#8d877d","p":"#2e2c2a"},
+      {"t":"f","x":[7.9,18.9],"y":7.2,"w":1.25,"h":2.4,"c":"#b6aea2","p":"#66786a","tim":"cappello"},
+      {"t":"pf","x":[3.4,13.55,23.7],"y":6.15,"w":1.25,"h":3.3,"c":"#b6aea2","p":"#66786a","tim":"cappello"},
+      {"t":"f","x":[7.9,18.9],"y":13,"w":1.1,"h":2,"c":"#b6aea2","p":"#66786a","tim":"cappello"},
+      {"t":"pf","x":[3.4,13.55,23.7],"y":12.2,"w":1.15,"h":2.9,"c":"#b6aea2","p":"#66786a","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.8,5,6.15,0.8,"#8d857a","#2f2c2a"],
+      [11.95,15.15,6.15,0.8,"#8d857a","#2f2c2a"],
+      [22.1,25.3,6.15,0.8,"#8d857a","#2f2c2a"],
+      [2.2,4.6,12.2,0.6,"#8d857a","#2f2c2a"],
+      [12.35,14.75,12.2,0.6,"#8d857a","#2f2c2a"],
+      [22.5,24.9,12.2,0.6,"#8d857a","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 35 Via Garibaldi, ott 2025 (casa bassa color cotto)",
+    "nota": "Via Garibaldi 35, lato ovest, casa bassa color cotto a un solo piano: serranda nella cornice chiara, zoccolo di pietra, lesene e cornice grigie e in cima la ringhiera in ferro della terrazza. SV 35 Via G. Garibaldi, ott 2025: pano PkkA_TzMAsT-rzR0daEcWA (heading 250). Faro, cassette, pluviali non modellati; ciò che sta arretrato sopra la terrazza non è modellato.",
+    "a": [409.5,170.3],
+    "b": [406.32,178.93],
+    "alto": 7.7,
+    "muro": "#b97864",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [[7.3,0.4,0.2,"#9a98a0"]],
+    "lesene": [
+      [0.35,1.6,7.3,0.55,"#9a98a0"],
+      [8.9,1.6,7.3,0.5,"#9a98a0"]
+    ],
+    "apri": [{"t":"garage","x":[5.35],"y":0,"w":2.7,"h":4.1,"c":"#cfc9bb","p":"#8e9396","fr":0.4}],
+    "balconi": [[0.1,9.1,7.7,0.05,"#9a98a0","#3a3836",[],"cima"]]
+  },
+  {
+    "fonte": "SV 37 Via Garibaldi, ott 2025 (palazzo cotto col balcone)",
+    "nota": "Via Garibaldi 37, lato ovest, palazzo color cotto: serranda nella cornice di pietra, finestrella con la grata sopra, due rosoni di pietra, zoccolo di pietra; al piano nobile il balcone in ferro battuto sulle mensole, sopra la finestra con le persiane. SV 37 Via G. Garibaldi, ott 2025: pano QbhatqpTHyfF9q_BDV8Ofg (heading 250). Il secondo piano è quasi nascosto dal balcone (indicativo). Faro, cavi e sportello non modellati.",
+    "a": [406.32,178.93],
+    "b": [403.76,185.88],
+    "alto": 15.5,
+    "muro": "#bb7f6c",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.95,0.35,0.18,"#9a98a0"],
+      [15.05,0.45,0.35,"#8a8890"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.6],"y":0,"w":1.9,"h":4,"c":"#c9bda4","p":"#8e9396","fr":0.45},
+      {"t":"f","x":[3.75],"y":4.95,"w":0.95,"h":0.65,"c":"#8d877d","p":"#3a3836"},
+      {"t":"cieca","x":[0.8,6.6],"y":1.9,"w":0.45,"h":0.45,"c":"#cfc4ac","p":"#cfc4ac"},
+      {"t":"pf","x":[3.6],"y":6.65,"w":1.2,"h":2.8,"c":"#d2ccc0","p":"#3e5a4a"},
+      {"t":"f","x":[3.6],"y":11.6,"w":1.1,"h":2.2,"c":"#d2ccc0","p":"#3e5a4a"}
+    ],
+    "balconi": [[1.9,5.3,6.6,0.9,"#b3a284","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 39 Via Garibaldi, ott 2025 (palazzo azzurro-grigio col portale)",
+    "nota": "Via Garibaldi 39, lato ovest, palazzo azzurro-grigio: portale ad arco di pietra chiara col portone scuro e la lunetta, ai lati due finestrelle con le grate di ferro battuto; al piano nobile il lungo balcone in ferro lavorato sulle mensole. SV 39 Via G. Garibaldi, ott 2025: pano QbhatqpTHyfF9q_BDV8Ofg e Q_N2Yg3Ep_ibmQkaYa5FMw (heading 250). Le porte-finestre dietro il balcone e il piano alto si vedono appena (indicativi); posizione lungo la via ±1 m. Cavi e tubi non modellati.",
+    "a": [403.76,185.88],
+    "b": [401.21,192.82],
+    "alto": 15.5,
+    "muro": "#989cab",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.95,0.35,0.18,"#8a8c98"],
+      [15.05,0.45,0.35,"#8a8890"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.2,6.3],"y":3.2,"w":0.95,"h":1.1,"c":"#cfc4ac","p":"#3a3836"},
+      {"t":"arco","x":[3.75],"y":0,"w":2.6,"h":4.8,"c":"#cbb898","p":"#565a5e","fr":0.45},
+      {"t":"pf","x":[2,5.4],"y":6.65,"w":1.1,"h":2.7,"c":"#d2ccc0","p":"#3e5a4a"},
+      {"t":"f","x":[2,5.4],"y":11.6,"w":1,"h":2.1,"c":"#d2ccc0","p":"#3e5a4a"}
+    ],
+    "balconi": [[0.3,7.1,6.6,0.9,"#b3a284","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 41 Via Garibaldi, ott 2025 (casa cotto d'angolo)",
+    "nota": "Via Garibaldi 41, lato ovest, angolo con Via Giovanni Lopez: casa color cotto con la serranda nella cornice di pietra, finestrella sopra, un rosone di pietra, zoccolo di pietra; al piano nobile un balcone in ferro. SV 41 Via G. Garibaldi, ott 2025: pano Q_N2Yg3Ep_ibmQkaYa5FMw e 5CtszuWpR2mSbhuPxk817A (heading 250). Armadietti della rete, insegna del negozio d'angolo (pubblicità) e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [401.21,192.82],
+    "b": [399.3,198],
+    "alto": 15.5,
+    "muro": "#bc7e6b",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.95,0.35,0.18,"#9a98a0"],
+      [15.05,0.45,0.35,"#8a8890"]
+    ],
+    "apri": [
+      {"t":"cieca","x":[1.1],"y":1.9,"w":0.45,"h":0.45,"c":"#cfc4ac","p":"#cfc4ac"},
+      {"t":"garage","x":[3.7],"y":0,"w":1.6,"h":3.5,"c":"#bfb29a","p":"#7c8084","fr":0.4},
+      {"t":"f","x":[3.75],"y":4.25,"w":0.8,"h":0.6,"c":"#8d877d","p":"#3a3836"},
+      {"t":"pf","x":[3.55],"y":6.65,"w":1.15,"h":2.8,"c":"#d2ccc0","p":"#3e5a4a"},
+      {"t":"f","x":[3.55],"y":11.6,"w":1,"h":2.1,"c":"#d2ccc0","p":"#3e5a4a"}
+    ],
+    "balconi": [[2.05,5.05,6.6,0.9,"#b3a284","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 43-45 Via Garibaldi, ott 2025 (palazzo rosa all'angolo con Via Lopez)",
+    "nota": "Via Garibaldi 43–45, lato ovest, angolo con Via Giovanni Lopez: palazzo rosa a un piano alto, spigolo arrotondato a bugne chiare; zoccolo di pietra con le grate, rosoni di pietra, portoncino nella cornice di pietra con la finestrella, al centro il grande portale ad arco col portone grigio-verde e la lunetta, a destra la serranda col finestrino; al piano nobile tre balconi in ferro sulle mensole, cornicione. SV 43-46 Via G. Garibaldi, ott 2025: pano JZz-y_FGQcf4uxYIupRwaw, uHFBofdu2_qOKdIvbu5G8A, 6PiPoMTcqSTZ_lXbmoBzaw (heading 230, pitch 10 e 48). Insegne dei negozi (pubblicità), faretti e cavi non modellati.",
+    "a": [395.3,207.7],
+    "b": [382.5,222.94],
+    "alto": 12.4,
+    "muro": "#b5747a",
+    "base": [1.6,"#bcb19c"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [6.05,0.55,0.22,"#d6ccb8"],
+      [11.4,0.5,0.4,"#c9bfab"]
+    ],
+    "lesene": [
+      [0.55,1.6,11.4,0.95,"#d0c6b2"],
+      [19.45,1.6,11.4,0.55,"#d0c6b2"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.65],"y":0,"w":1.45,"h":3.35,"c":"#c9bea8","p":"#3c4440","fr":0.3},
+      {"t":"f","x":[3.65],"y":3.9,"w":1.15,"h":0.65,"c":"#c9bea8","p":"#2f2c2a"},
+      {"t":"arco","x":[10.55],"y":0,"w":2.3,"h":4.95,"c":"#c9bda4","p":"#4e5a58","fr":0.45},
+      {"t":"garage","x":[17.85],"y":0,"w":1.35,"h":3.3,"c":"#c9bea8","p":"#80868a","fr":0.3},
+      {"t":"f","x":[17.8],"y":3.8,"w":0.95,"h":0.6,"c":"#c9bea8","p":"#2f2c2a"},
+      {"t":"f","x":[17.8],"y":5.15,"w":0.85,"h":0.55,"c":"#c9bea8","p":"#2f2c2a"},
+      {"t":"cieca","x":[5.5,8.2,12.9,15.3],"y":1.85,"w":0.4,"h":0.4,"c":"#d0c4aa","p":"#d0c4aa"},
+      {"t":"f","x":[2.1,5.3,7.75,13.35,15.4,19.25],"y":0.3,"w":0.55,"h":0.9,"c":"#9b9283","p":"#2e2c2a"},
+      {"t":"pf","x":[3.65,10.55,17.85],"y":6.45,"w":1.25,"h":3.1,"c":"#d6ccb8","p":"#54645c","tim":"cappello"}
+    ],
+    "balconi": [
+      [2.1,5.1,6.45,0.8,"#b0a48c","#2b2a28"],
+      [9,12.1,6.45,0.8,"#b0a48c","#2b2a28"],
+      [16.45,19.25,6.45,0.8,"#b0a48c","#2b2a28"]
+    ]
+  },
+  {
+    "fonte": "SV 47-51 Via Garibaldi, ott 2025 (palazzo dal portone verde)",
+    "nota": "Via Garibaldi 47–51, lato ovest, palazzo antico giallo e chiaro: zoccolo alto di pietra chiara con le finestrelle a grata e i fregi; il portone 47 col cancello e la finestra a grata sopra, il grande portone verde 49 con la lunetta di ferro battuto, un arco murato con la lunetta e il portoncino verde 51 con la grata sopra; al piano nobile il lungo balcone centrale e i due laterali in ferro lavorato sulle mensole, al secondo piano quattro balconi; bugnato agli angoli, marcapiani e cornicione. SV 47-54 Via G. Garibaldi, ott 2025: pano 6PiPoMTcqSTZ_lXbmoBzaw, uC2Mgnm9pP1ZXCmE9vvplQ, I89GDBumGvsi25qmdAFXog (heading 230, pitch 10 e 48). Targhe, cartelli e cavi non modellati; il secondo piano si vede di scorcio (indicativo).",
+    "a": [382.5,222.94],
+    "b": [365.9,242.7],
+    "alto": 15.8,
+    "muro": "#c2b9aa",
+    "base": [3.2,"#c3bbab"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [3.15,0.2,0.18,"#c8c0ae"],
+      [5,0.35,0.22,"#c4ae78"],
+      [10.4,0.25,0.18,"#b8ae9c"],
+      [15,0.55,0.45,"#b2a898"]
+    ],
+    "lesene": [
+      [0.65,5.3,15,0.75,"#c9c0b0"],
+      [24.65,5.3,15,0.75,"#c9c0b0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.7],"y":0,"w":1.25,"h":3.05,"c":"#c9c2b2","p":"#3a3e3a","fr":0.2},
+      {"t":"f","x":[3.7],"y":3.55,"w":1.15,"h":0.8,"c":"#d0cabc","p":"#2c2a28"},
+      {"t":"arco","x":[12.4],"y":0,"w":2.15,"h":4.6,"c":"#c6bca8","p":"#2f5040","fr":0.4},
+      {"t":"arco","x":[17.15],"y":1.6,"w":2.3,"h":3,"c":"#c6bca8","p":"#2f4038","fr":0.4},
+      {"t":"porta","x":[21.85],"y":0,"w":1.25,"h":3.1,"c":"#bcb4a2","p":"#2f5040","fr":0.2},
+      {"t":"f","x":[21.85],"y":3.6,"w":1.15,"h":0.8,"c":"#bcb4a2","p":"#3a2a24"},
+      {"t":"f","x":[1.9,6,7.5,9.3,14.6,15.9,19.3,24],"y":0.55,"w":0.55,"h":0.9,"c":"#aaa292","p":"#2e2c2a"},
+      {"t":"cieca","x":[6,7.5,9.3,14.6,15.9,19.3,24],"y":1.75,"w":0.35,"h":0.35,"c":"#d8d0bc","p":"#d8d0bc"},
+      {"t":"pf","x":[3.7,12.4,17.15,21.85],"y":5.65,"w":1.15,"h":3,"c":"#d2cab8","p":"#4a6a58","tim":"cappello"},
+      {"t":"pf","x":[3.7,12.4,17.15,21.85],"y":10.9,"w":1.1,"h":2.8,"c":"#d2cab8","p":"#4a6a58","tim":"cappello"}
+    ],
+    "balconi": [
+      [2.3,5.3,5.65,0.8,"#b09a6a","#2b2a28"],
+      [10.3,18.7,5.65,0.85,"#9a9080","#2b2a28"],
+      [20.5,23.3,5.65,0.8,"#9a9080","#2b2a28"],
+      [2.5,4.9,10.9,0.65,"#9a9080","#2b2a28"],
+      [11.2,13.6,10.9,0.65,"#9a9080","#2b2a28"],
+      [15.95,18.35,10.9,0.65,"#9a9080","#2b2a28"],
+      [20.65,23.05,10.9,0.65,"#9a9080","#2b2a28"]
+    ]
+  },
+  {
+    "fonte": "SV 53 Via Garibaldi, ott 2025 (casa crema coi due balconi)",
+    "nota": "Via Garibaldi 53–55, lato ovest: casa color crema a un piano: a terra la vetrina ad arco (insegna non modellata), il portoncino di legno con la finestrella sopra e il grande arco con la serranda; al piano due balconi in ferro sulle mensole con le porte-finestre a persiane verdi sotto i cornicioni, fra le due una finestra stretta, in alto la finestrella; pluviale scuro e cornicione. SV 53 Via G. Garibaldi, ott 2025: pano vVE0iWyA8nuVsFJ3mE9tcA (heading 230, pitch 30). Insegne e targhe (pubblicità), piante, fari e cavi non modellati.",
+    "a": [365.2,242.2],
+    "b": [357.6,250.8],
+    "alto": 10.6,
+    "muro": "#e0d0a6",
+    "base": [1,"#cbbf9f"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5,0.15,0.12,"#d6ccb0"],
+      [8.95,0.18,0.14,"#d0c8b0"],
+      [10.25,0.35,0.3,"#cfc6ae"]
+    ],
+    "lesene": [
+      [5.55,0,10.3,0.14,"#6a5642"],
+      [11.25,0,10.3,0.4,"#cfc6b0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.95],"y":0,"w":2.35,"h":4,"c":"#c9bfa8","p":"#2c2e30","fr":0.35},
+      {"t":"porta","x":[4.55],"y":0,"w":1,"h":2.95,"c":"#d8d0bc","p":"#9a6a32","fr":0.35},
+      {"t":"f","x":[4.5],"y":3.45,"w":0.5,"h":0.6,"c":"#d8d0bc","p":"#2c2a28"},
+      {"t":"arco","x":[8.55],"y":0,"w":2.15,"h":3.9,"c":"#d8d0bc","p":"#90959a","fr":0.35},
+      {"t":"pf","x":[1.85],"y":5.05,"w":1.2,"h":2.85,"c":"#e6e0cc","p":"#56705a","tim":"cappello"},
+      {"t":"pf","x":[8.7],"y":5.05,"w":1.35,"h":2.95,"c":"#e6e0cc","p":"#56705a","tim":"cappello"},
+      {"t":"f","x":[4.55],"y":6.1,"w":0.8,"h":1.4,"c":"#dcd4bc","p":"#56705a"},
+      {"t":"f","x":[4.6],"y":9.35,"w":0.45,"h":0.65,"c":"#dcd4bc","p":"#3a4038"}
+    ],
+    "balconi": [
+      [0.05,4.05,5.05,0.85,"#d2cab2","#2b2a28"],
+      [6.85,10.7,5.05,0.85,"#d2cab2","#2b2a28"]
+    ]
+  },
+  {
+    "fonte": "SV Via Garibaldi, ott 2025 (condominio alto a nord di Via Punzi)",
+    "nota": "Via Garibaldi, lato est, a nord di Via Antonio Punzi: condominio moderno chiaro alto, balconi a sbalzo su sette piani in tre gruppi, colonna di finestrelle; a terra la vetrina scura del negozio d'arredo (insegna non modellata), la serranda bruna, i pilastri rivestiti di pietra e la serranda chiara. SV Via G. Garibaldi, ott 2025: pano 6PiPoMTcqSTZ_lXbmoBzaw e uHFBofdu2_qOKdIvbu5G8A (heading 50 e 70). Condizionatori, piante, parapetti a pannelli e insegne non modellati; i piani alti si vedono di scorcio (numero e quote indicativi).",
+    "a": [389.1,230.8],
+    "b": [399.4,218.4],
+    "alto": 27,
+    "muro": "#d4c8b8",
+    "base": [4.6,"#c6b8a2"],
+    "corpo": [5,"#b9b0a2"],
+    "cornici": [[4.55,0.2,0.15,"#cfc4b2"]],
+    "lesene": [
+      [12,4.6,27,0.25,"#e2d8c8"],
+      [13,4.6,27,0.25,"#e2d8c8"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.6],"y":0,"w":5,"h":4.1,"c":"#24262a","p":"#2e3438"},
+      {"t":"garage","x":[8.35],"y":0,"w":3.6,"h":4,"c":"#c6b8a2","p":"#7a4436"},
+      {"t":"garage","x":[14.6],"y":0,"w":2.4,"h":3.8,"c":"#c6b8a2","p":"#cfcac0"},
+      {"t":"pf","x":[2.6,6.75,10.1,15],"y":4.8,"w":1.1,"h":2.3,"c":"#cfc6b8","p":"#8a6a4a"},
+      {"t":"f","x":[12.45],"y":5.65,"w":0.6,"h":1.4,"c":"#cfc6b8","p":"#6a5a4a"},
+      {"t":"pf","x":[2.6,6.75,10.1,15],"y":8,"w":1.1,"h":2.3,"c":"#cfc6b8","p":"#8a6a4a"},
+      {"t":"f","x":[12.45],"y":8.85,"w":0.6,"h":1.4,"c":"#cfc6b8","p":"#6a5a4a"},
+      {"t":"pf","x":[2.6,6.75,10.1,15],"y":11.2,"w":1.1,"h":2.3,"c":"#cfc6b8","p":"#8a6a4a"},
+      {"t":"f","x":[12.45],"y":12.05,"w":0.6,"h":1.4,"c":"#cfc6b8","p":"#6a5a4a"},
+      {"t":"pf","x":[2.6,6.75,10.1,15],"y":14.4,"w":1.1,"h":2.3,"c":"#cfc6b8","p":"#8a6a4a"},
+      {"t":"f","x":[12.45],"y":15.25,"w":0.6,"h":1.4,"c":"#cfc6b8","p":"#6a5a4a"},
+      {"t":"pf","x":[2.6,6.75,10.1,15],"y":17.6,"w":1.1,"h":2.3,"c":"#cfc6b8","p":"#8a6a4a"},
+      {"t":"f","x":[12.45],"y":18.45,"w":0.6,"h":1.4,"c":"#cfc6b8","p":"#6a5a4a"},
+      {"t":"pf","x":[2.6,6.75,10.1,15],"y":20.8,"w":1.1,"h":2.3,"c":"#cfc6b8","p":"#8a6a4a"},
+      {"t":"f","x":[12.45],"y":21.65,"w":0.6,"h":1.4,"c":"#cfc6b8","p":"#6a5a4a"},
+      {"t":"pf","x":[2.6,6.75,10.1,15],"y":24,"w":1.1,"h":2.3,"c":"#cfc6b8","p":"#8a6a4a"},
+      {"t":"f","x":[12.45],"y":24.85,"w":0.6,"h":1.4,"c":"#cfc6b8","p":"#6a5a4a"}
+    ],
+    "balconi": [
+      [0.1,4.9,4.75,1.1,"#d8cfc2","#8a8a86"],
+      [5.2,11.3,4.75,1.1,"#d8cfc2","#8a8a86"],
+      [12.9,16,4.75,1.1,"#d8cfc2","#8a8a86"],
+      [0.1,4.9,7.95,1.1,"#d8cfc2","#8a8a86"],
+      [5.2,11.3,7.95,1.1,"#d8cfc2","#8a8a86"],
+      [12.9,16,7.95,1.1,"#d8cfc2","#8a8a86"],
+      [0.1,4.9,11.15,1.1,"#d8cfc2","#8a8a86"],
+      [5.2,11.3,11.15,1.1,"#d8cfc2","#8a8a86"],
+      [12.9,16,11.15,1.1,"#d8cfc2","#8a8a86"],
+      [0.1,4.9,14.35,1.1,"#d8cfc2","#8a8a86"],
+      [5.2,11.3,14.35,1.1,"#d8cfc2","#8a8a86"],
+      [12.9,16,14.35,1.1,"#d8cfc2","#8a8a86"],
+      [0.1,4.9,17.55,1.1,"#d8cfc2","#8a8a86"],
+      [5.2,11.3,17.55,1.1,"#d8cfc2","#8a8a86"],
+      [12.9,16,17.55,1.1,"#d8cfc2","#8a8a86"],
+      [0.1,4.9,20.75,1.1,"#d8cfc2","#8a8a86"],
+      [5.2,11.3,20.75,1.1,"#d8cfc2","#8a8a86"],
+      [12.9,16,20.75,1.1,"#d8cfc2","#8a8a86"],
+      [0.1,4.9,23.95,1.1,"#d8cfc2","#8a8a86"],
+      [5.2,11.3,23.95,1.1,"#d8cfc2","#8a8a86"],
+      [12.9,16,23.95,1.1,"#d8cfc2","#8a8a86"]
+    ]
+  },
+  {
+    "fonte": "SV 40-42 Via Garibaldi, ott 2025 (palazzina crema all'angolo con Via Punzi)",
+    "nota": "Via Garibaldi 40–42, lato est, angolo con Via Antonio Punzi: palazzina color crema di fine disegno: piano terra a fasce bugnate con due alte porte a vetri smerigliati incorniciate da lesene e cornice, finestrelle basse; al piano nobile un balcone su mensole per porta, con le persiane brune; pesante cornicione. SV 40-42 Via G. Garibaldi, ott 2025: pano Q_N2Yg3Ep_ibmQkaYa5FMw (heading 70, pitch 10 e 48) e 5CtszuWpR2mSbhuPxk817A (heading 50). Il fianco su Via Punzi non è modellato qui; piante, targa e cartello non modellati.",
+    "a": [404.67,205.81],
+    "b": [409.07,194.21],
+    "alto": 11.3,
+    "muro": "#d9c9b6",
+    "base": [4.3,"#d3c4b0"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [1.1,0.12,0.1,"#cbbba6"],
+      [2.2,0.1,0.08,"#cbbba6"],
+      [3.3,0.1,0.08,"#cbbba6"],
+      [4.35,0.25,0.2,"#e0d4c2"],
+      [10.35,0.75,0.55,"#d2c2aa"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.4,7.85],"y":0,"w":1.7,"h":3.55,"c":"#e2d6c4","p":"#a9bdbc"},
+      {"t":"f","x":[5.2,10.45],"y":0.3,"w":0.75,"h":0.6,"c":"#e2d6c4","p":"#2e2c2a"},
+      {"t":"pf","x":[2.4,7.85],"y":5.35,"w":1.25,"h":2.75,"c":"#e2d6c4","p":"#5a3c2e","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.05,3.75,5.35,0.8,"#d6c8b4","#2b2a28"],
+      [6.5,9.2,5.35,0.8,"#d6c8b4","#2b2a28"]
+    ]
+  },
+  {
+    "fonte": "SV Via Garibaldi, ott 2025 (corpo di tufo accanto al cancello)",
+    "nota": "Via Garibaldi, lato est, muro e corpo di tufo accanto al cancello: paramento a conci di tufo, porta nel vano rientrato e finestrella al piano alto. SV 35-37 Via G. Garibaldi, ott 2025: pano PkkA_TzMAsT-rzR0daEcWA (heading 70). Il cancello di ferro a nord del condominio e il muro di recinzione non sono modellati (non sono un fronte).",
+    "a": [411.6,188.5],
+    "b": [413.9,182.2],
+    "alto": 8.2,
+    "muro": "#b59c74",
+    "base": [1.2,"#a68c66"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [4.6,0.18,0.14,"#c0a880"],
+      [8,0.2,0.18,"#c0a880"]
+    ],
+    "apri": [
+      {"t":"porta","x":[5.6],"y":0,"w":1.2,"h":2.65,"c":"#a68c66","p":"#3a3830","fr":0.35},
+      {"t":"f","x":[3.1],"y":5.4,"w":0.8,"h":0.95,"c":"#c0a880","p":"#3a3630"}
+    ]
+  },
+  {
+    "fonte": "SV Via Garibaldi, ott 2025 (condominio chiaro coi balconi grandi)",
+    "nota": "Via Garibaldi, lato est, condominio moderno chiaro di cinque piani: piano terra rivestito di pietra con serrande scure, il portoncino di legno e i pilastri; ai piani, ai due lati, i grandi balconi a sbalzo con la ringhiera scura e le porte-finestre, al centro le finestre. SV Via G. Garibaldi, ott 2025: pano PkkA_TzMAsT-rzR0daEcWA e kma1n0KIsvVLzxWbZ9MByA (heading 70, pitch 10 e 48). I piani più alti si vedono di scorcio (quote indicative); condizionatori, piante e attico non modellati.",
+    "a": [416.7,176.9],
+    "b": [424.9,154.3],
+    "alto": 19.5,
+    "muro": "#cfc7ba",
+    "base": [4.2,"#bfb29c"],
+    "corpo": [5,"#b9b0a2"],
+    "cornici": [[4.2,0.2,0.12,"#c9bfae"]],
+    "lesene": [
+      [3.95,0,4.2,0.45,"#c9bda8"],
+      [7.75,0,4.2,0.55,"#c9bda8"],
+      [16.7,0,4.2,0.5,"#c9bda8"],
+      [20.3,0,4.2,0.55,"#c9bda8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.15],"y":0,"w":2.8,"h":3.3,"c":"#b7ab96","p":"#41464b"},
+      {"t":"garage","x":[5.1],"y":0,"w":1.7,"h":3.2,"c":"#b7ab96","p":"#3a4038"},
+      {"t":"garage","x":[8.85],"y":0,"w":1.6,"h":3.2,"c":"#b7ab96","p":"#3a4038"},
+      {"t":"porta","x":[15.2],"y":0,"w":1.15,"h":2.75,"c":"#b7ab96","p":"#6b4a32"},
+      {"t":"garage","x":[18.55],"y":0,"w":1.75,"h":3.1,"c":"#b7ab96","p":"#34423a"},
+      {"t":"garage","x":[22.1],"y":0,"w":1.9,"h":3.1,"c":"#b7ab96","p":"#34423a"},
+      {"t":"f","x":[9.4,14.9],"y":5.2,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"f","x":[9.4,14.9],"y":8.7,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"f","x":[9.4,14.9],"y":12.2,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"f","x":[9.4,14.9],"y":15.7,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":4.45,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":7.95,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":11.45,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":14.95,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"}
+    ],
+    "balconi": [
+      [0.3,7.1,4.4,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,4.4,1.2,"#cfc7ba","#3c332b"],
+      [0.3,7.1,7.9,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,7.9,1.2,"#cfc7ba","#3c332b"],
+      [0.3,7.1,11.4,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,11.4,1.2,"#cfc7ba","#3c332b"],
+      [0.3,7.1,14.9,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,14.9,1.2,"#cfc7ba","#3c332b"]
+    ]
+  },
+  {
+    "fonte": "SV 27 Piazza Scacchi (lato est di Via Garibaldi), ott 2025 (palazzo ocra dai cinque balconi)",
+    "nota": "Piazza Arcangelo Scacchi, lato est (sul tratto sud di Via Garibaldi): palazzo ocra a un piano alto con cinque campate: a terra la serranda ad arco, il portone di legno, il grande portale ad arco nel bugnato con la lunetta e il portone grigio, due porte di locali incorniciate di bianco; al piano nobile cinque balconi in ferro e le porte-finestre con la cornice bianca (timpano al centro); marcapiano chiaro, cornicione. SV 27 Piazza Scacchi, ott 2025: pano BFbs8xunzkRHB1CK6Z5aUA (heading 80, pitch 30). Insegne, striscioni, tende, faretti, antenne e climatizzatori non modellati.",
+    "a": [441.21,3.47],
+    "b": [434.71,-23.73],
+    "alto": 10.8,
+    "muro": "#d3b487",
+    "base": [5.3,"#cab28c"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.3,0.45,0.2,"#e6e0d2"],
+      [10.45,0.3,0.3,"#cdbfa2"]
+    ],
+    "lesene": [
+      [-0.1,0,10.45,0.55,"#d8d0bc"],
+      [27,0,10.45,0.55,"#d8d0bc"],
+      [11.2,0,5.3,0.55,"#d8d0bc"],
+      [15.9,0,5.3,0.55,"#d8d0bc"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3],"y":0,"w":1.65,"h":2.8,"c":"#d8d0bc","p":"#8d9196","fr":0.2},
+      {"t":"arco","x":[7.95],"y":0,"w":1.65,"h":2.85,"c":"#d8d0bc","p":"#7a4a2c","fr":0.2},
+      {"t":"arco","x":[13.55],"y":0,"w":2.2,"h":4.25,"c":"#ded6c4","p":"#7d8288","fr":0.55},
+      {"t":"porta","x":[19.2],"y":0,"w":1.7,"h":3,"c":"#ebe6da","p":"#2f3234","fr":0.25},
+      {"t":"porta","x":[24.15],"y":0,"w":1.7,"h":3,"c":"#ebe6da","p":"#2f3234","fr":0.25},
+      {"t":"pf","x":[2.9,7.95],"y":6,"w":1.3,"h":2.85,"c":"#ebe6da","p":"#7a4a2c","tim":"cappello"},
+      {"t":"pf","x":[13.55],"y":6,"w":1.35,"h":2.9,"c":"#ebe6da","p":"#9fb4c0","tim":"triangolo"},
+      {"t":"pf","x":[19.1,24.1],"y":6,"w":1.3,"h":2.85,"c":"#ebe6da","p":"#9fb4c0","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.8,5,6,0.7,"#cfc6b0","#2b2a28"],
+      [6.1,9.8,6,0.7,"#cfc6b0","#2b2a28"],
+      [11,16.1,6,0.75,"#cfc6b0","#2b2a28"],
+      [17.3,20.9,6,0.7,"#cfc6b0","#2b2a28"],
+      [22.3,26,6,0.7,"#cfc6b0","#2b2a28"]
+    ]
+  },
+  {
+    "fonte": "SV 16 Via Vittorio Veneto, ott 2025 (palazzina chiara a quattro campate)",
+    "nota": "Via Vittorio Veneto 16, lato ovest: palazzina intonacata chiara a quattro campate: al piano terra la finestra con la grata, il portone a inferriata color legno con la lapide accanto (senza scritte) e la serranda; marcapiano; al primo piano finestre e il balcone sul portone, al secondo quattro finestre, sotto il cornicione quattro finestrelle; pluviali. SV 16 Via Vittorio Veneto, ott 2025: pano KqCbhsQsC4f4vyYZ1hW99w (heading 297, pitch 30 e 55). Lapide, lampione e cavi non modellati; il piede del muro è fuori dalla foto.",
+    "a": [258.94,195.26],
+    "b": [266.8,211.5],
+    "alto": 13.7,
+    "muro": "#e3cfae",
+    "base": [3.9,"#d6c2a0"],
+    "corpo": [4,"#b9b0a2"],
+    "cornici": [
+      [3.75,0.25,0.16,"#cdbb9c"],
+      [13.35,0.35,0.25,"#e8dcc4"]
+    ],
+    "lesene": [
+      [4.1,0,13.3,0.14,"#b39a80"],
+      [13.1,0,13.3,0.14,"#8a7460"]
+    ],
+    "apri": [
+      {"t":"f","x":[6.6],"y":1.7,"w":0.85,"h":1.8,"c":"#c9b594","p":"#55483a"},
+      {"t":"porta","x":[10.9],"y":0,"w":1.6,"h":3.5,"c":"#d8ccb0","p":"#a5803e","fr":0.2},
+      {"t":"garage","x":[14.95],"y":0,"w":1,"h":3.3,"c":"#c9b594","p":"#a9a89e"},
+      {"t":"f","x":[2.5,6.6,15.15],"y":5.45,"w":0.95,"h":1.65,"c":"#d6c6a8","p":"#7d7466"},
+      {"t":"pf","x":[10.85],"y":5.2,"w":1.05,"h":1.95,"c":"#d6c6a8","p":"#5e7aa0"},
+      {"t":"f","x":[2.5,6.6,10.85,15.15],"y":9,"w":0.9,"h":1.9,"c":"#d6c6a8","p":"#8a8070"},
+      {"t":"f","x":[2.5,6.6,10.85,15.15],"y":11.9,"w":0.75,"h":0.75,"c":"#d6c6a8","p":"#6a6258"}
+    ],
+    "balconi": [[9.35,12.4,5.2,0.8,"#cfbc9c","#8c8880"]]
+  },
+  {
+    "fonte": "SV 28 Via Vittorio Veneto, ott 2025 (casa di pietra con la porta rossa)",
+    "nota": "Via Vittorio Veneto, lato ovest (di fronte al civico 26): casa antica in pietra: porta rossa e finestrella al piano terra, al primo piano la porta-finestra di legno col balcone in ferro, al secondo un balconcino sulle mensole, in cima la balaustrata della terrazza. SV 28 Via Vittorio Veneto, ott 2025: pano PUl52D909v5K603fzI9P7A (heading 297, pitch 30 e 55). Fanale, pluviali, cavi e cancello accanto non modellati; il piede della porta è fuori dalla foto.",
+    "a": [242.3,168.7],
+    "b": [242,176],
+    "alto": 11.6,
+    "muro": "#cbbda4",
+    "base": [2.6,"#bfae8c"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [6.55,0.15,0.12,"#d6cab2"],
+      [11.3,0.3,0.2,"#d6cab2"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.45],"y":0,"w":1.2,"h":2.3,"c":"#bfae8c","p":"#7a241c","fr":0.15},
+      {"t":"f","x":[2.05],"y":1.85,"w":0.5,"h":0.55,"c":"#d6cab2","p":"#3a3630"},
+      {"t":"pf","x":[3.45],"y":2.95,"w":1,"h":2.45,"c":"#d6cab2","p":"#8a5c32"},
+      {"t":"pf","x":[3.4],"y":7.15,"w":1,"h":2.25,"c":"#d6cab2","p":"#3a4a6a"}
+    ],
+    "balconi": [
+      [2.2,4.5,2.95,0.65,"#cbbda4","#3a3836"],
+      [2.2,4.55,7.15,0.65,"#cbbda4","#3a3836"],
+      [1,5.6,11.6,0.05,"#d6cab2","#d6cab2",[],"cima"]
+    ]
+  },
+  {
+    "fonte": "SV Via Vittorio Veneto, ott 2025 (palazzetto con la balaustrata, di fronte al 52)",
+    "nota": "Via Vittorio Veneto, lato est (di fronte al 52): palazzetto di pietra a un piano con la terrazza: spigolo a bugne, lesene, due serrande e una finestrella con la grata, cornice sporgente e in cima la balaustrata di pietra annerita coi pilastrini. SV 52 Via Vittorio Veneto, ott 2025: pano 6v2F87K_HvmPeYxUNtLw3g (heading 297 e 330). La torretta bianca e rossa arretrata dietro la terrazza non è modellata; il piede del muro è sfocato nella foto (altezze indicative ±0,4 m).",
+    "a": [223.8,145.9],
+    "b": [230.4,157.2],
+    "alto": 4.6,
+    "muro": "#c2b7a2",
+    "base": [1.1,"#aca28e"],
+    "cornici": [
+      [4.05,0.4,0.3,"#a79d88"],
+      [1.1,0.14,0.1,"#b4aa95"]
+    ],
+    "lesene": [
+      [0.45,0,4.1,0.55,"#cbc0aa"],
+      [2.4,1.1,4.1,0.4,"#b9ae98"],
+      [6.1,1.1,4.1,0.4,"#b9ae98"],
+      [8.5,1.1,4.1,0.4,"#b9ae98"],
+      [12.6,0,4.1,0.5,"#cbc0aa"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.2],"y":0,"w":1.6,"h":2.75,"c":"#aca28e","p":"#8f8b80"},
+      {"t":"garage","x":[10.2],"y":0,"w":1.4,"h":2.75,"c":"#aca28e","p":"#8f8b80"},
+      {"t":"f","x":[11.8],"y":1.3,"w":0.7,"h":0.6,"c":"#aca28e","p":"#33302c"}
+    ],
+    "balconi": [[0.05,13,4.6,0.06,"#77705f","#6b6455",[],"cima"]]
+  },
+  {
+    "fonte": "SV 65 Via Vittorio Veneto, ott 2025 (rimessa con le serrande rosse)",
+    "nota": "Via Vittorio Veneto, lato ovest, accanto al vicolo con la scala: rimessa a un piano con due alte serrande rosse (quella di destra divisa in due), sopra la finestra a nastro con le grate, cornicione e terrazza con la ringhiera fra pilastrini. SV 65 Via Vittorio Veneto, ott 2025: pano ZmvHauHF7zmO5jy-4Cz8CQ (heading 297, pitch 20 e 45). Quadro elettrico, faro e cavi non modellati.",
+    "a": [255.1,187.9],
+    "b": [257.1,192],
+    "alto": 5.6,
+    "muro": "#d9ccb2",
+    "base": [0.6,"#bfb29a"],
+    "cornici": [
+      [5.3,0.35,0.3,"#cabd9e"],
+      [3.9,0.12,0.1,"#cabd9e"]
+    ],
+    "lesene": [
+      [0.2,0,5.3,0.35,"#d2c4a8"],
+      [2.1,0,3.9,0.22,"#d2c4a8"],
+      [4.35,0,5.3,0.35,"#d2c4a8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.15],"y":0,"w":1.45,"h":3.5,"c":"#d2c4a8","p":"#b73028"},
+      {"t":"garage","x":[3.2],"y":0,"w":1.5,"h":2.05,"c":"#d2c4a8","p":"#b73028"},
+      {"t":"f","x":[3.2],"y":2.3,"w":1.5,"h":1.2,"c":"#d2c4a8","p":"#b73028","fr":0.06},
+      {"t":"f","x":[2.25],"y":4.2,"w":3.3,"h":0.6,"c":"#b3a68c","p":"#4a4642","fr":0.08}
+    ],
+    "balconi": [[0.05,4.5,5.65,0.06,"#d2c4a8","#3c4250",[],"cima"]]
+  },
+  {
+    "fonte": "SV Via Vittorio Veneto, ott 2025 (casetta di tufo con la loggia di legno)",
+    "nota": "Via Vittorio Veneto, lato est (di fronte al 65): casetta di tufo a vista con la loggia di legno: a terra il portale ad arco scolpito col portoncino, una finestrella; sopra la loggia con il parapetto di tavole, i ritti, le finestre e la tettoia di travi sporgente. SV 65 Via Vittorio Veneto, ott 2025: pano ZmvHauHF7zmO5jy-4Cz8CQ (heading 117, pitch 30). Fanale, pluviale e targhe non modellati; il piede del muro è fuori dalla foto.",
+    "a": [264.8,189.1],
+    "b": [259.6,184.7],
+    "alto": 7.6,
+    "muro": "#d6c29c",
+    "base": [0.7,"#c2ae88"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [3.95,0.2,0.18,"#cbb896"],
+      [7.3,0.28,0.8,"#6e4228"]
+    ],
+    "lesene": [
+      [0.12,4.1,7.35,0.16,"#7c4c2c"],
+      [2.3,4.1,7.35,0.16,"#7c4c2c"],
+      [4.55,4.1,7.35,0.16,"#7c4c2c"],
+      [6.68,4.1,7.35,0.16,"#7c4c2c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.65],"y":0,"w":1.45,"h":2.85,"c":"#d2bd96","p":"#8a5a32","fr":0.45},
+      {"t":"f","x":[5.45],"y":2.8,"w":0.5,"h":0.75,"c":"#d2bd96","p":"#3a3630"},
+      {"t":"pf","x":[1.2],"y":4.15,"w":1,"h":2.1,"c":"#8a5434","p":"#d8d2c4"},
+      {"t":"pf","x":[3.45],"y":4.15,"w":1.6,"h":2.1,"c":"#8a5434","p":"#d8d2c4"},
+      {"t":"loggia","x":[5.6],"y":4.15,"w":1.7,"h":2.7,"c":"#8a5434"}
+    ],
+    "balconi": [
+      [0.05,4.55,4.15,0.4,"#7c4c2c","=#8a5836"],
+      [4.6,6.75,4.15,0.4,"#7c4c2c","#2b2a28"]
+    ]
   }
 ]
 }
