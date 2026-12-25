@@ -8512,6 +8512,74 @@
       [18.3,22.6,6.75,0.9,"#cfc5ae","#2f2a26"],
       [24.4,28.5,6.75,0.9,"#cfc5ae","#2f2a26"]
     ]
+  },
+  {
+    "fonte": "SV 126-136 Corso Aldo Moro, ott 2025 (palazzo rosa neoclassico)",
+    "nota": "Corso Aldo Moro, lato ovest: grande palazzo rosa neoclassico fra Via Gianberardino Panni e Via Ferrante Maddalena (SV «126», «128» e «136 Corso Aldo Moro», ott 2025, pano ZvBIonu0EsPLiuzlMkqssQ 40.8238567,16.4184116; AQZYtTstJb23mmlqgdr1qg 40.8239462,16.4184382; 2cbn8IZFmhKOr7K_3DI1QA 40.8241158,16.4184894): zoccolo di pietra, lesene chiare, al piano terra finestre in cornice ad arco (una murata con la lapide, una cieca) e il portale grigio fra due colonne; al piano nobile sette porte-finestre col timpano (quello centrale triangolare) su balconi di pietra a balaustrini, il centrale bombato; cornicione a dentelli reso liscio e attico rialzato al centro. Posizioni indicative (±0,5 m). Lapide senza scritte; bandiere, catene, paletti, telecamere e insegne non modellati.",
+    "a": [415.5,716],
+    "b": [424.25,752],
+    "alto": 14.2,
+    "muro": "#e0957a",
+    "base": [1.8,"#cbbd9f"],
+    "corpo": [7,"#a39a8c",9],
+    "cornici": [
+      [6.3,0.18,0.12,"#e6dfcc"],
+      [6.95,0.2,0.18,"#e6dfcc"],
+      [12.75,0.28,0.14,"#e6dfcc"],
+      [13.45,0.35,0.35,"#d9d0bb"],
+      [13.8,0.4,0.75,"#cfc5ae"]
+    ],
+    "lesene": [
+      [6.4,1.9,3.75,1.25,"#4b4e48"],
+      [11.2,1.9,3.75,1.25,"#4b4e48"],
+      [24.4,1.9,3.75,1.25,"#4b4e48"],
+      [33.8,1.9,3.75,1.25,"#4b4e48"],
+      [1.75,2,4.2,1.5,"#ece9e0"],
+      [0.3,1.8,6.3,0.55,"#e6dfcc"],
+      [0.3,7.1,12.8,0.55,"#e6dfcc"],
+      [4.05,1.8,6.3,0.55,"#e6dfcc"],
+      [4.05,7.1,12.8,0.55,"#e6dfcc"],
+      [8.8,1.8,6.3,0.55,"#e6dfcc"],
+      [8.8,7.1,12.8,0.55,"#e6dfcc"],
+      [13.7,1.8,6.3,0.55,"#e6dfcc"],
+      [13.7,7.1,12.8,0.55,"#e6dfcc"],
+      [22,1.8,6.3,0.55,"#e6dfcc"],
+      [22,7.1,12.8,0.55,"#e6dfcc"],
+      [26.7,1.8,6.3,0.55,"#e6dfcc"],
+      [26.7,7.1,12.8,0.55,"#e6dfcc"],
+      [31.4,1.8,6.3,0.55,"#e6dfcc"],
+      [31.4,7.1,12.8,0.55,"#e6dfcc"],
+      [36.75,1.8,6.3,0.55,"#e6dfcc"],
+      [36.75,7.1,12.8,0.55,"#e6dfcc"],
+      [1.75,10.78,11,2.1,"#e6dfcc"],
+      [6.4,10.78,11,2.1,"#e6dfcc"],
+      [11.2,10.78,11,2.1,"#e6dfcc"],
+      [24.4,10.78,11,2.1,"#e6dfcc"],
+      [29,10.78,11,2.1,"#e6dfcc"],
+      [33.8,10.78,11,2.1,"#e6dfcc"],
+      [15.55,0,6.4,0.85,"#e6dfcc"],
+      [15.55,7.1,12.8,0.65,"#e6dfcc"],
+      [20.35,0,6.4,0.85,"#e6dfcc"],
+      [20.35,7.1,12.8,0.65,"#e6dfcc"],
+      [17.8,14.2,14.75,6.8,"#cfc5b0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.75,6.4,11.2,24.4,29,33.8],"y":1.8,"w":1.5,"h":2.75,"c":"#e6dfcc","p":"#dd9079","cieca":true},
+      {"t":"porta","x":[17.75],"y":0,"w":2.9,"h":4.2,"c":"#e6dfcc","fr":0.3,"p":"#9aa0a4"},
+      {"t":"pf","x":[1.75,6.4,11.2,24.4,29,33.8],"y":7.15,"w":1.4,"h":3.45,"c":"#e6dfcc","fr":0.22,"p":"#d9d8d2","tim":"lunetta"},
+      {"t":"pf","x":[17.8],"y":7.15,"w":1.5,"h":3,"c":"#e6dfcc","fr":0.22,"p":"#d9d8d2","tim":"triangolo"}
+    ],
+    "balconi": [
+      [0.2,3.3,7.15,0.8,"#e2dccb","#e6dfcc",[0.65,2.85]],
+      [4.85,7.95,7.15,0.8,"#e2dccb","#e6dfcc",[5.3,7.5]],
+      [9.65,12.75,7.15,0.8,"#e2dccb","#e6dfcc",[10.1,12.3]],
+      [22.85,25.95,7.15,0.8,"#e2dccb","#e6dfcc",[23.3,25.5]],
+      [27.45,30.55,7.15,0.8,"#e2dccb","#e6dfcc",[27.9,30.1]],
+      [32.25,35.35,7.15,0.8,"#e2dccb","#e6dfcc",[32.7,34.9]],
+      [14.75,16.1,7.15,0.8,"#e2dccb","#e6dfcc"],
+      [16.1,19.5,7.15,1.35,"#e2dccb","#e6dfcc",[16.6,19]],
+      [19.5,20.85,7.15,0.8,"#e2dccb","#e6dfcc"]
+    ]
   }
 ]
 }
