@@ -9194,6 +9194,30 @@
       {"t":"f","x":[8.8],"y":6.45,"w":1,"h":1.55,"c":"#e8e4d8","p":"#3c4c7c"},
       {"t":"cieca","x":[3.4],"y":11.6,"w":0.9,"h":1,"c":"#e8e4d8","p":"#dcc070"}
     ]
+  },
+  {
+    "fonte": "SV 3 Via Fornaci, ott 2025 (casa bianca col balcone verde)",
+    "nota": "Via Fornaci, casa bianco-grigia a sud del n. 3 (lato est; SV 3 Via Fornaci, ott 2025, pano 5jt-36WrK2j37zohxRqUKQ, heading 160). Vista di sbieco: porta grigia col sopraluce, finestrelle, balconcino al primo piano, balcone con la schermatura verde in alto. Posizioni indicative, cima non verificata.",
+    "a": [131.33,-182.85],
+    "b": [127.6,-193.2],
+    "alto": 11.6,
+    "muro": "#dddcd8",
+    "chiaro": 0.14,
+    "cornici": [
+      [5.15,0.14,0.08,"#c9c6bc"],
+      [11.2,0.35,0.2,"#c9c6bc"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.25],"y":0,"w":1.4,"h":3.1,"c":"#b9b8b2","p":"#a8aaac"},
+      {"t":"f","x":[5.5],"y":2.5,"w":0.45,"h":0.55,"c":"#b9b8b2","p":"#5a5a56","fr":0.06},
+      {"t":"f","x":[8.8],"y":2.2,"w":0.8,"h":0.9,"c":"#b9b8b2","p":"#8a8c8c"},
+      {"t":"pf","x":[5.2],"y":5.9,"w":0.95,"h":2.2,"c":"#cfcdc4","p":"#8a8478"},
+      {"t":"pf","x":[5.4],"y":8.9,"w":1,"h":2,"c":"#cfcdc4","p":"#5a7a64"}
+    ],
+    "balconi": [
+      [4.3,6.2,5.9,0.45,"#c4c2ba","#55565a"],
+      [3.5,7.6,8.9,0.75,"#b9b7ae","#2e6a52"]
+    ]
   }
 ]
 }
