@@ -9017,6 +9017,32 @@
       [5.2,11.3,23.95,1.1,"#d8cfc2","#8a8a86"],
       [12.9,16,23.95,1.1,"#d8cfc2","#8a8a86"]
     ]
+  },
+  {
+    "fonte": "SV 40-42 Via Garibaldi, ott 2025 (palazzina crema all'angolo con Via Punzi)",
+    "nota": "Via Garibaldi 40–42, lato est, angolo con Via Antonio Punzi: palazzina color crema di fine disegno: piano terra a fasce bugnate con due alte porte a vetri smerigliati incorniciate da lesene e cornice, finestrelle basse; al piano nobile un balcone su mensole per porta, con le persiane brune; pesante cornicione. SV 40-42 Via G. Garibaldi, ott 2025: pano Q_N2Yg3Ep_ibmQkaYa5FMw (heading 70, pitch 10 e 48) e 5CtszuWpR2mSbhuPxk817A (heading 50). Il fianco su Via Punzi non è modellato qui; piante, targa e cartello non modellati.",
+    "a": [404.67,205.81],
+    "b": [409.07,194.21],
+    "alto": 11.3,
+    "muro": "#d9c9b6",
+    "base": [4.3,"#d3c4b0"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [1.1,0.12,0.1,"#cbbba6"],
+      [2.2,0.1,0.08,"#cbbba6"],
+      [3.3,0.1,0.08,"#cbbba6"],
+      [4.35,0.25,0.2,"#e0d4c2"],
+      [10.35,0.75,0.55,"#d2c2aa"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.4,7.85],"y":0,"w":1.7,"h":3.55,"c":"#e2d6c4","p":"#a9bdbc"},
+      {"t":"f","x":[5.2,10.45],"y":0.3,"w":0.75,"h":0.6,"c":"#e2d6c4","p":"#2e2c2a"},
+      {"t":"pf","x":[2.4,7.85],"y":5.35,"w":1.25,"h":2.75,"c":"#e2d6c4","p":"#5a3c2e","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.05,3.75,5.35,0.8,"#d6c8b4","#2b2a28"],
+      [6.5,9.2,5.35,0.8,"#d6c8b4","#2b2a28"]
+    ]
   }
 ]
 }
