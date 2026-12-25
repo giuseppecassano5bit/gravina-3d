@@ -8809,6 +8809,27 @@
       {"t":"f","x":[3.6],"y":11.6,"w":1.1,"h":2.2,"c":"#d2ccc0","p":"#3e5a4a"}
     ],
     "balconi": [[1.9,5.3,6.6,0.9,"#b3a284","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 39 Via Garibaldi, ott 2025 (palazzo azzurro-grigio col portale)",
+    "nota": "Via Garibaldi 39, lato ovest, palazzo azzurro-grigio: portale ad arco di pietra chiara col portone scuro e la lunetta, ai lati due finestrelle con le grate di ferro battuto; al piano nobile il lungo balcone in ferro lavorato sulle mensole. SV 39 Via G. Garibaldi, ott 2025: pano QbhatqpTHyfF9q_BDV8Ofg e Q_N2Yg3Ep_ibmQkaYa5FMw (heading 250). Le porte-finestre dietro il balcone e il piano alto si vedono appena (indicativi); posizione lungo la via ±1 m. Cavi e tubi non modellati.",
+    "a": [403.76,185.88],
+    "b": [401.21,192.82],
+    "alto": 15.5,
+    "muro": "#989cab",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.95,0.35,0.18,"#8a8c98"],
+      [15.05,0.45,0.35,"#8a8890"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.2,6.3],"y":3.2,"w":0.95,"h":1.1,"c":"#cfc4ac","p":"#3a3836"},
+      {"t":"arco","x":[3.75],"y":0,"w":2.6,"h":4.8,"c":"#cbb898","p":"#565a5e","fr":0.45},
+      {"t":"pf","x":[2,5.4],"y":6.65,"w":1.1,"h":2.7,"c":"#d2ccc0","p":"#3e5a4a"},
+      {"t":"f","x":[2,5.4],"y":11.6,"w":1,"h":2.1,"c":"#d2ccc0","p":"#3e5a4a"}
+    ],
+    "balconi": [[0.3,7.1,6.6,0.9,"#b3a284","#2f2c2a"]]
   }
 ]
 }
