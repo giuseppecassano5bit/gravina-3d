@@ -9245,6 +9245,37 @@
       {"t":"f","x":[2.25],"y":4.2,"w":3.3,"h":0.6,"c":"#b3a68c","p":"#4a4642","fr":0.08}
     ],
     "balconi": [[0.05,4.5,5.65,0.06,"#d2c4a8","#3c4250",[],"cima"]]
+  },
+  {
+    "fonte": "SV Via Vittorio Veneto, ott 2025 (casetta di tufo con la loggia di legno)",
+    "nota": "Via Vittorio Veneto, lato est (di fronte al 65): casetta di tufo a vista con la loggia di legno: a terra il portale ad arco scolpito col portoncino, una finestrella; sopra la loggia con il parapetto di tavole, i ritti, le finestre e la tettoia di travi sporgente. SV 65 Via Vittorio Veneto, ott 2025: pano ZmvHauHF7zmO5jy-4Cz8CQ (heading 117, pitch 30). Fanale, pluviale e targhe non modellati; il piede del muro è fuori dalla foto.",
+    "a": [264.8,189.1],
+    "b": [259.6,184.7],
+    "alto": 7.6,
+    "muro": "#d6c29c",
+    "base": [0.7,"#c2ae88"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [3.95,0.2,0.18,"#cbb896"],
+      [7.3,0.28,0.8,"#6e4228"]
+    ],
+    "lesene": [
+      [0.12,4.1,7.35,0.16,"#7c4c2c"],
+      [2.3,4.1,7.35,0.16,"#7c4c2c"],
+      [4.55,4.1,7.35,0.16,"#7c4c2c"],
+      [6.68,4.1,7.35,0.16,"#7c4c2c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.65],"y":0,"w":1.45,"h":2.85,"c":"#d2bd96","p":"#8a5a32","fr":0.45},
+      {"t":"f","x":[5.45],"y":2.8,"w":0.5,"h":0.75,"c":"#d2bd96","p":"#3a3630"},
+      {"t":"pf","x":[1.2],"y":4.15,"w":1,"h":2.1,"c":"#8a5434","p":"#d8d2c4"},
+      {"t":"pf","x":[3.45],"y":4.15,"w":1.6,"h":2.1,"c":"#8a5434","p":"#d8d2c4"},
+      {"t":"loggia","x":[5.6],"y":4.15,"w":1.7,"h":2.7,"c":"#8a5434"}
+    ],
+    "balconi": [
+      [0.05,4.55,4.15,0.4,"#7c4c2c","=#8a5836"],
+      [4.6,6.75,4.15,0.4,"#7c4c2c","#2b2a28"]
+    ]
   }
 ]
 }
