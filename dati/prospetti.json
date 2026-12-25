@@ -8512,6 +8512,109 @@
       [18.3,22.6,6.75,0.9,"#cfc5ae","#2f2a26"],
       [24.4,28.5,6.75,0.9,"#cfc5ae","#2f2a26"]
     ]
+  },
+  {
+    "fonte": "SV 25 Via N. Ingannamorte, gen 2012 (casa bianca con la terrazza)",
+    "nota": "Via Nunzio Ingannamorte, casa bianca con la terrazza, a sud del civico 27 (lato ovest; SV 25 Via Nunzio Ingannamorte, gen 2012, pano _XXJVubovVAH8MWT5fqVgg 40.8179651,16.4157341, heading 240 e 300). Si vede: porta grigia, finestrella con l'inferriata, cassetta del contatore, cancello ad arco a sbarre; balcone sulle tre mensole con la portafinestra e la finestrella a fianco; al secondo piano il balconcino con la portafinestra sotto il cappello; ringhiera della terrazza in cima. Non modellato: cartello, cavi, tubi. Scatto del 2012 (nessuno più recente), quote alte indicative.",
+    "a": [192.5,55.7],
+    "b": [192.2,62],
+    "alto": 13.4,
+    "muro": "#d8d3c4",
+    "chiaro": 0.1,
+    "cornici": [
+      [8.75,0.22,0.1,"#cfc8b4"],
+      [13,0.35,0.22,"#cfc7b3"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.2],"y":0,"w":1.15,"h":2.4,"c":"#c9c2ae","p":"#9a9a96"},
+      {"t":"f","x":[2.95],"y":2.6,"w":0.85,"h":0.95,"c":"#c4bca8","p":"#4a3c2c","fr":0.08},
+      {"t":"cieca","x":[4.6],"y":1.6,"w":0.75,"h":0.65,"c":"#b8b2a4","p":"#6d6c68","fr":0.05},
+      {"t":"arco","x":[5.75],"y":0,"w":0.95,"h":2.55,"c":"#cfc5ae","p":"#b09a4a"},
+      {"t":"pf","x":[3.4],"y":4.25,"w":1.15,"h":2.75,"c":"#d0c7b0","p":"#7a4c30"},
+      {"t":"f","x":[5.75],"y":5.15,"w":0.5,"h":0.62,"c":"#c4bca8","p":"#3c3630","fr":0.06},
+      {"t":"pf","x":[3.25],"y":8.95,"w":1,"h":2.5,"c":"#d0c7b0","p":"#8a6a4c","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.9,5.3,4.25,0.8,"#c8c0aa","#3c3c3e",[2.3,3.55,4.9]],
+      [2.4,4.4,8.95,0.65,"#c8c0aa","#4a4a4e"],
+      [0.1,6.2,13.4,0.04,"#c8c0aa","#6c6c6e"]
+    ]
+  },
+  {
+    "fonte": "SV 25 Via N. Ingannamorte, gen 2012 (n. 27, casa con la torretta)",
+    "nota": "Via Nunzio Ingannamorte n. 27, casa chiara stretta con la torretta (lato ovest; SV 25 Via Nunzio Ingannamorte, gen 2012, pano _XXJVubovVAH8MWT5fqVgg 40.8179651,16.4157341, heading 288 e 300). Si vede: porta grigia ad arco, cassetta dei contatori, portafinestra con la ringhiera al primo piano, muro liscio sopra. Scatto del 2012, quote alte indicative.",
+    "a": [192.5,62.8],
+    "b": [192.77,64.78],
+    "alto": 13.2,
+    "muro": "#d6d1c2",
+    "chiaro": 0.1,
+    "cornici": [[12.85,0.3,0.18,"#cbc3af"]],
+    "apri": [
+      {"t":"arco","x":[0.45],"y":0,"w":0.9,"h":2.55,"c":"#d2c9b2","p":"#9c9a92"},
+      {"t":"cieca","x":[1.7],"y":1.75,"w":0.38,"h":0.85,"c":"#b9b4a6","p":"#8c8b86","fr":0.04},
+      {"t":"pf","x":[0.5],"y":3.3,"w":0.65,"h":1.65,"c":"#d0c7b0","p":"#8a6840"}
+    ],
+    "balconi": [[0.1,0.95,3.3,0.06,"#c8c0aa","#4a4a4e"]]
+  },
+  {
+    "fonte": "SV 25 Via N. Ingannamorte, gen 2012 (torretta sopra il n. 27)",
+    "nota": "Torretta sopra il n. 27 di Via Nunzio Ingannamorte (SV 25, gen 2012, heading 300 p50): si vede di sbieco, una finestrella. Quote indicative.",
+    "a": [192.55,63.1],
+    "b": [192.72,64.5],
+    "da": 13.2,
+    "alto": 15,
+    "muro": "#cdbfa2",
+    "chiaro": 0.08,
+    "cornici": [[14.7,0.3,0.15,"#c3b596"]],
+    "apri": [{"t":"f","x":[0.7],"y":13.7,"w":0.4,"h":0.6,"c":"#b9aa8c","p":"#4a4030","fr":0.05}]
+  },
+  {
+    "fonte": "SV 25 Via N. Ingannamorte, gen 2012 (casa ocra col grande balcone)",
+    "nota": "Via Nunzio Ingannamorte, casa ocra di fronte al n. 32 (lato ovest; SV 25 e 29 Via Nunzio Ingannamorte, gen 2012, pano _XXJVubovVAH8MWT5fqVgg 40.8179651,16.4157341 e TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 250-300). Si vede: arco con la porta grigia, porta scura ad arco, portafinestra col balcone di ferro battuto e finestra con l'inferriata, pluviale a destra; al secondo piano il grande balcone sporgente (coi panni) con la portafinestra; in alto un balconcino con la porta ad arco. Scatto del 2012: quote alte indicative.",
+    "a": [192.77,64.78],
+    "b": [193.33,68.85],
+    "alto": 13,
+    "muro": "#e0c48e",
+    "chiaro": 0.08,
+    "cornici": [
+      [12.6,0.35,0.18,"#d6c29a"],
+      [5.6,0.12,0.06,"#cfb27c"]
+    ],
+    "lesene": [[0.05,0,13,0.1,"#b7a98a"]],
+    "apri": [
+      {"t":"arco","x":[0.95],"y":0,"w":1.45,"h":2.35,"c":"#e2cda0","p":"#8d8f90"},
+      {"t":"arco","x":[3],"y":0,"w":0.85,"h":2.65,"c":"#d9cfb8","p":"#3f2618"},
+      {"t":"pf","x":[1],"y":2.95,"w":1.05,"h":2.45,"c":"#e6d3aa","p":"#7a4c2c"},
+      {"t":"f","x":[2.9],"y":3.75,"w":0.85,"h":1.75,"c":"#e6d3aa","p":"#7a4c2c"},
+      {"t":"pf","x":[1],"y":6.05,"w":1,"h":2.85,"c":"#d9cbb0","p":"#6c4630"},
+      {"t":"arco","x":[1.2],"y":9.95,"w":1.2,"h":2.5,"c":"#cdbc98","p":"#7a6650"}
+    ],
+    "balconi": [
+      [0.25,1.95,2.95,0.6,"#d8cbac","#47362c"],
+      [2.4,3.45,3.75,0.25,"#d8cbac","#47362c"],
+      [0.1,2.8,6.05,0.95,"#a89c84","#8a8a8c"],
+      [0.5,2.2,9.95,0.5,"#bcb095","#77756e"]
+    ]
+  },
+  {
+    "fonte": "SV 29 Via N. Ingannamorte, gen 2012 (casa crema con le logge ad arco)",
+    "nota": "Via Nunzio Ingannamorte n. 29, casa crema con le due logge ad arco (lato ovest; SV 29 e 25 Via Nunzio Ingannamorte, gen 2012, pano TwjjVIW_205L-haHMvjEXA 40.8180394,16.4157391, heading 250-310, e _XXJVubovVAH8MWT5fqVgg). Si vede: il garage scuro, la loggia ad arco con il balcone lungo di ferro battuto, la seconda loggia sopra con la ringhiera, la ringhiera della terrazza. Non modellato: la persiana dentro la loggia bassa, il pluviale. Quote indicative.",
+    "a": [193.33,68.85],
+    "b": [193.7,71.5],
+    "alto": 11.6,
+    "muro": "#e3cc9a",
+    "chiaro": 0.08,
+    "cornici": [[11.2,0.3,0.2,"#d8c7a0"]],
+    "apri": [
+      {"t":"garage","x":[1.25],"y":0,"w":2.05,"h":2.35,"c":"#cbbb96","p":"#3c2c22"},
+      {"t":"loggia","x":[1.1],"y":3.35,"w":1.6,"h":3.1,"c":"#e6d6ae","p":"#6a4a34"},
+      {"t":"loggia","x":[1.1],"y":7.4,"w":1.6,"h":3.1,"c":"#e6d6ae","p":"#6a4a34"}
+    ],
+    "balconi": [
+      [0.05,2.65,3.35,0.65,"#d5c49c","#332e2a"],
+      [0.25,1.95,7.4,0.12,"#d5c49c","#55504a"],
+      [0.1,2.6,11.6,0.05,"#d5c49c","#5a5a5c"]
+    ]
   }
 ]
 }
