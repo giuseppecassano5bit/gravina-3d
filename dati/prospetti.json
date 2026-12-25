@@ -9373,6 +9373,25 @@
     "chiaro": 0.1,
     "cornici": [[10.4,0.3,0.15,"#b9a98a"]],
     "apri": [{"t":"f","x":[1.9],"y":9.1,"w":0.55,"h":0.65,"c":"#c9bfa4","p":"#8a6c40","fr":0.06}]
+  },
+  {
+    "fonte": "SV 103 Via Fornaci, gen 2012 (casa di tufo, balconcino curvo)",
+    "nota": "Via Fornaci, casa di tufo col balconcino bombato, di fronte al n. 103 (lato ovest; SV 103 Via Fornaci, gen 2012, pano SXTkjTobOFIk6EjEC2jNXg, heading 290-330). Si vede: portafinestra col balcone di ferro curvo sotto il cappello di pietra, finestrella con la persiana grigia, terrazza con la balaustrata, pluviale rosso. La scala esterna sul fianco e il piano terra (coperto da un'auto) non sono modellati. Scatto del 2012.",
+    "a": [67.1,-278.8],
+    "b": [69.8,-272.8],
+    "alto": 6.7,
+    "muro": "#d9ccaa",
+    "chiaro": 0.08,
+    "cornici": [[6.3,0.35,0.2,"#cdbd96"]],
+    "lesene": [[0.6,0,6.5,0.14,"#a25a40"]],
+    "apri": [
+      {"t":"pf","x":[2.3],"y":3.05,"w":0.95,"h":1.95,"c":"#d6c8a4","p":"#d8d4c8","tim":"cappello"},
+      {"t":"f","x":[4.5],"y":4,"w":1,"h":0.8,"c":"#e0d8c0","p":"#c8c8c4"}
+    ],
+    "balconi": [
+      [1.4,3.3,3.05,0.45,"#c9b892","#55565a"],
+      [0.15,6.35,6.7,0.05,"#c9b892","#8a8680"]
+    ]
   }
 ]
 }
