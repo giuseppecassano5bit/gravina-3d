@@ -9392,6 +9392,41 @@
       [1.4,3.3,3.05,0.45,"#c9b892","#55565a"],
       [0.15,6.35,6.7,0.05,"#c9b892","#8a8680"]
     ]
+  },
+  {
+    "fonte": "SV 19 Via Fornaci, ott 2025 (palazzo con le finestre ad arco)",
+    "nota": "Via Fornaci, palazzo chiaro con le aperture ad arco a nord della casa dei balconi sulle mensole (lato est; SV 19 Via Fornaci, ott 2025, pano mXvT-a4TSrln3Q-0CVBIVQ, heading 90). Visto di sbieco: porta ad arco, finestrella, porta scura, due finestre ad arco sovrapposte, cornice marcapiano. Posizioni e quote indicative.",
+    "a": [118.4,-204.9],
+    "b": [111.2,-209.4],
+    "alto": 11.5,
+    "muro": "#e2ddd0",
+    "chiaro": 0.1,
+    "cornici": [
+      [4.75,0.2,0.12,"#cdc6b4"],
+      [11.1,0.4,0.22,"#cdc6b4"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.2],"y":2,"w":0.75,"h":0.95,"c":"#cdc6b4","p":"#6a6258"},
+      {"t":"arco","x":[5.1],"y":0,"w":1.3,"h":3.55,"c":"#d6cfbc","p":"#6a4a34"},
+      {"t":"porta","x":[7.75],"y":0,"w":1.2,"h":2.75,"c":"#d6cfbc","p":"#5a3c2c"},
+      {"t":"arco","x":[5.3],"y":5.3,"w":1.3,"h":2.7,"c":"#d6cfbc","p":"#5c5a52","cieca":true},
+      {"t":"arco","x":[5.3],"y":8.9,"w":1.3,"h":2.1,"c":"#d6cfbc","p":"#5c5a52","cieca":true}
+    ]
+  },
+  {
+    "fonte": "SV 19 Via Fornaci, ott 2025 (casa con la porta ad arco)",
+    "nota": "Via Fornaci, casa chiara con la porta ad arco a sud della casa dei balconi sulle mensole (lato est; SV 19 Via Fornaci, ott 2025, pano mXvT-a4TSrln3Q-0CVBIVQ, heading 200). Vista di sbieco: porta ad arco, balcone con la portafinestra e la tettoia di legno (non modellata). Indicativo.",
+    "a": [103.2,-214.5],
+    "b": [97.6,-218],
+    "alto": 9.6,
+    "muro": "#e2ded4",
+    "chiaro": 0.1,
+    "cornici": [[9.2,0.35,0.25,"#8a5a44"]],
+    "apri": [
+      {"t":"arco","x":[3.6],"y":0,"w":1.3,"h":3.2,"c":"#d2ccbc","p":"#8a7a60"},
+      {"t":"pf","x":[3.7],"y":4.9,"w":1,"h":2.3,"c":"#d2ccbc","p":"#8a6a48"}
+    ],
+    "balconi": [[2.2,5.3,4.9,0.7,"#b9b7ae","#d8d6d0"]]
   }
 ]
 }
