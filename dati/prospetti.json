@@ -8986,6 +8986,92 @@
     ]
   },
   {
+    "fonte": "SV 22 Via Fornaci, ott 2025 (palazzo crema a doghe, serranda col sopraluce)",
+    "nota": "Via Fornaci n. 22, palazzo color crema con lo zoccolo a doghe di pietra (lato ovest; SV 22 Via Fornaci, ott 2025, pano C4ev7GcMrOUBxO0Zz21WbQ 40.8152019,16.4144126, heading 235-300, e hiKpbPFO5WhEH4EC3kVT-g heading 300). Si vede: serranda col sopraluce, porta, lunghi balconi su due piani con ringhiere scure e una portafinestra marrone. La parte di mezzo vista di sbieco: posizioni indicative, cima non verificata.",
+    "a": [76.9,-256.3],
+    "b": [82.9,-242.5],
+    "alto": 10.8,
+    "muro": "#efe4c8",
+    "chiaro": 0.12,
+    "base": [4.1,"#ddd0b4"],
+    "cornici": [
+      [4.05,0.14,0.08,"#c8ba9a"],
+      [10.4,0.4,0.25,"#e4d8bc"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.6],"y":0,"w":1,"h":3.1,"c":"#d9cbb0","p":"#c9b99a"},
+      {"t":"garage","x":[13],"y":0,"w":2.3,"h":2.9,"c":"#e8d8a0","p":"#8c8478"},
+      {"t":"f","x":[13],"y":3.15,"w":2.3,"h":0.7,"c":"#e8d8a0","p":"#6c5c44"},
+      {"t":"pf","x":[4.6,8.8],"y":4.35,"w":1.1,"h":2.35,"c":"#e4d8bc","p":"#6a4636"},
+      {"t":"pf","x":[4.6,8.8,12.6],"y":7.55,"w":1.1,"h":2.3,"c":"#e4d8bc","p":"#8a6a54"}
+    ],
+    "balconi": [
+      [1.6,6.4,4.3,0.9,"#efe4c8","#56504a"],
+      [7.4,14.9,4.3,0.95,"#efe4c8","#56504a"],
+      [1.6,14.9,7.5,0.95,"#efe4c8","#56504a"]
+    ]
+  },
+  {
+    "fonte": "SV 19 Via Fornaci, ott 2025 (palazzo di pietra, balcone col cappello)",
+    "nota": "Via Fornaci, palazzo antico di pietra grigia (lato ovest, nel tratto verso Via Giardini; SV 19 Via Fornaci, ott 2025, pano mXvT-a4TSrln3Q-0CVBIVQ 40.8155032,16.4146583, heading 320). Si vede: portoncino ad arco, serranda, finestre col davanzale e una cornice cieca, portafinestra col balcone di ferro sotto il cappello di pietra, secondo balcone in alto, finestrelle, pluviali rosa. Cima non verificata.",
+    "a": [91.9,-214.9],
+    "b": [102.2,-208],
+    "alto": 14,
+    "muro": "#d8d4c8",
+    "chiaro": 0.08,
+    "cornici": [
+      [5,0.16,0.1,"#c5beac"],
+      [13.6,0.4,0.25,"#c9c3b2"]
+    ],
+    "lesene": [
+      [3.9,0,13.6,0.14,"#c9a48a"],
+      [7.4,0,13.6,0.14,"#c9a48a"],
+      [11.8,0,13.6,0.14,"#c9a48a"]
+    ],
+    "apri": [
+      {"t":"arco","x":[5.75],"y":0,"w":1.1,"h":2.6,"c":"#c5beac","p":"#8a867a"},
+      {"t":"garage","x":[9.45],"y":0,"w":2.7,"h":3,"c":"#bcb6a6","p":"#6a524a"},
+      {"t":"f","x":[1.6],"y":6.2,"w":1,"h":1.8,"c":"#c5beac","p":"#8a8478"},
+      {"t":"cieca","x":[5.45],"y":6,"w":0.9,"h":1.3,"c":"#c5beac","p":"#b8b2a2"},
+      {"t":"pf","x":[9],"y":5,"w":1,"h":2.6,"c":"#c5beac","p":"#d8d8d0","tim":"cappello"},
+      {"t":"f","x":[1.6],"y":10.3,"w":0.8,"h":1.3,"c":"#c5beac","p":"#8a8478"},
+      {"t":"f","x":[5.45],"y":10.3,"w":0.7,"h":1.2,"c":"#c5beac","p":"#6a645a"},
+      {"t":"pf","x":[8],"y":9.7,"w":0.9,"h":2.3,"c":"#c5beac","p":"#d8d8d0"},
+      {"t":"f","x":[4.4],"y":7.9,"w":0.5,"h":0.45,"c":"#bcb6a6","p":"#4a4438","fr":0.06},
+      {"t":"f","x":[7.55],"y":8,"w":0.6,"h":0.55,"c":"#bcb6a6","p":"#4a4438","fr":0.06}
+    ],
+    "balconi": [
+      [7.9,9.9,5,0.7,"#c5beac","#3c3c40"],
+      [6.9,9.1,9.7,0.7,"#c5beac","#3c3c40"]
+    ]
+  },
+  {
+    "fonte": "SV 19 Via Fornaci, ott 2025 (palazzo giallo, portone ad arco)",
+    "nota": "Via Fornaci, palazzo giallo coi due lunghi balconi (lato ovest; SV 19 Via Fornaci, ott 2025, pano mXvT-a4TSrln3Q-0CVBIVQ, heading 320). Si vede: portone ad arco di legno, finestrelle con la grata, serranda, lungo balcone di ferro con due portefinestre sotto i cappelli di pietra, secondo lungo balcone. Non modellato: insegne, condizionatore, pluviali.",
+    "a": [102.2,-208],
+    "b": [113.6,-200.4],
+    "alto": 13.4,
+    "muro": "#ead29c",
+    "chiaro": 0.1,
+    "cornici": [
+      [4.9,0.3,0.15,"#f2ecd8"],
+      [13,0.4,0.25,"#e0c890"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.3],"y":0,"w":1.55,"h":2.95,"c":"#e4d0a0","p":"#b0a890"},
+      {"t":"f","x":[1.2],"y":4,"w":0.4,"h":0.6,"c":"#d8bc80","p":"#6a5838","fr":0.07},
+      {"t":"f","x":[3.2],"y":2.9,"w":0.85,"h":0.65,"c":"#d8bc80","p":"#5a5040","fr":0.07},
+      {"t":"garage","x":[7.4],"y":0,"w":1.7,"h":3.5,"c":"#d8bc80","p":"#5a4438"},
+      {"t":"f","x":[1.6],"y":6.8,"w":0.6,"h":1.4,"c":"#f2ecd8","p":"#c8c0ac"},
+      {"t":"pf","x":[2.8,7.4],"y":5.35,"w":1.25,"h":2.85,"c":"#f2ecd8","p":"#4a3628","tim":"cappello"},
+      {"t":"pf","x":[2.8,7.4],"y":9.7,"w":1.25,"h":2.6,"c":"#f2ecd8","p":"#4a3628"}
+    ],
+    "balconi": [
+      [2,9.3,5.3,1,"#e8d4a8","#4a3c34"],
+      [2,9.6,9.65,1,"#e8d4a8","#4a3c34"]
+    ]
+  },
+  {
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
     "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
     "a": [202.5,95.2],
