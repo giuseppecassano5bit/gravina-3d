@@ -9169,6 +9169,31 @@
       {"t":"f","x":[2.5,6.6,10.85,15.15],"y":11.9,"w":0.75,"h":0.75,"c":"#d6c6a8","p":"#6a6258"}
     ],
     "balconi": [[9.35,12.4,5.2,0.8,"#cfbc9c","#8c8880"]]
+  },
+  {
+    "fonte": "SV 28 Via Vittorio Veneto, ott 2025 (casa di pietra con la porta rossa)",
+    "nota": "Via Vittorio Veneto, lato ovest (di fronte al civico 26): casa antica in pietra: porta rossa e finestrella al piano terra, al primo piano la porta-finestra di legno col balcone in ferro, al secondo un balconcino sulle mensole, in cima la balaustrata della terrazza. SV 28 Via Vittorio Veneto, ott 2025: pano PUl52D909v5K603fzI9P7A (heading 297, pitch 30 e 55). Fanale, pluviali, cavi e cancello accanto non modellati; il piede della porta è fuori dalla foto.",
+    "a": [242.3,168.7],
+    "b": [242,176],
+    "alto": 11.6,
+    "muro": "#cbbda4",
+    "base": [2.6,"#bfae8c"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [6.55,0.15,0.12,"#d6cab2"],
+      [11.3,0.3,0.2,"#d6cab2"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.45],"y":0,"w":1.2,"h":2.3,"c":"#bfae8c","p":"#7a241c","fr":0.15},
+      {"t":"f","x":[2.05],"y":1.85,"w":0.5,"h":0.55,"c":"#d6cab2","p":"#3a3630"},
+      {"t":"pf","x":[3.45],"y":2.95,"w":1,"h":2.45,"c":"#d6cab2","p":"#8a5c32"},
+      {"t":"pf","x":[3.4],"y":7.15,"w":1,"h":2.25,"c":"#d6cab2","p":"#3a4a6a"}
+    ],
+    "balconi": [
+      [2.2,4.5,2.95,0.65,"#cbbda4","#3a3836"],
+      [2.2,4.55,7.15,0.65,"#cbbda4","#3a3836"],
+      [1,5.6,11.6,0.05,"#d6cab2","#d6cab2",[],"cima"]
+    ]
   }
 ]
 }
