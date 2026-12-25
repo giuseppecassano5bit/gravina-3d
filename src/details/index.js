@@ -293,7 +293,7 @@ const Details = {
       // vetri, portone, arco): numero, posti e forme restano. Da vicino sta dietro l'apertura piena (che parte da 0,075 m).
       const tv = [-n[1], n[0]], wood = C('#5a3822');
       const lontana = (o, u, y, w, h, fill) => {
-        if (!piene || o.t === 'oculo' || o.t === 'cieca') return;
+        if (!piene || o.t === 'oculo' || o.t === 'cieca' || o.t === 'ghiera') return;
         const door = o.y === 0 || o.t === 'porta' || o.t === 'garage' || o.t === 'vetrina', arch = o.t === 'arco' || o.t === 'loggia';
         const tall = !door && h > 1.6, open = !door && !fill;
         const hw = door ? 0.6 : 0.475, hh = door || tall ? 1.2 : 0.675;           // il pannello nelle misure dello shader
@@ -331,6 +331,13 @@ const Details = {
             if (o.t === 'arco' && !o.cieca) { f.box(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); f.box(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
             continue;
           }
+          if (o.t === 'ghiera') {   // solo l'archivolto (largo 0,28 m) attorno a porte e finestre: w, h = luce interna dell'arco
+            const profilo = (p, r, hh) => { p.moveTo(-r, 0); p.lineTo(r, 0); p.lineTo(r, hh - r); p.absarc(0, hh - r, r, 0, Math.PI, false); p.closePath(); return p; };
+            const sh = profilo(new THREE.Shape(), w / 2 + 0.28, h + 0.28);
+            sh.holes.push(profilo(new THREE.Path(), w / 2, h));
+            f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false, curveSegments: 7 }), C(o.c ?? stone), u, y, 0.08);
+            continue;
+          }
           if (o.t === 'oculo') {
             f.add(new THREE.CylinderGeometry(w / 2, w / 2, 0.06, 12).rotateX(Math.PI / 2), glass, u, y + w / 2, 0.14);
             f.add(new THREE.TorusGeometry(w / 2 + 0.08, 0.09, 4, 14), C(o.c ?? stone), u, y + w / 2, 0.16);
@@ -364,8 +371,15 @@ const Details = {
         }
       }
       for (const [x0, x1, y, d = 0.6, solaio, ring, mens] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; mens: assi delle mensole
-        const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring) : iron;
+        const pieno = ring?.startsWith('=');   // ringhiera «=#colore»: parapetto pieno (muretto o vetro) alto 1 m
+        const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring.replace('=', '')) : iron;
         if (y > alto - 1.2) continue;
+        if (pieno) {
+          f.box(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
+          f.box(w, 1.0, 0.08, rg, u, yy, 0.08 + d - 0.04);
+          for (const sd of [-1, 1]) f.box(0.08, 1.0, d, rg, u + sd * (w / 2 - 0.04), yy, 0.08 + d / 2);
+          continue;
+        }
         if (d > 0.2) {
           f.box(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
           if (mens) for (const k of mens) f.box(0.2, 0.55, d * 0.7, sl, X(k), yy - 0.69, 0.08 + d * 0.35);   // mensole alle quote date
