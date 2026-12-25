@@ -8830,6 +8830,28 @@
       {"t":"f","x":[2,5.4],"y":11.6,"w":1,"h":2.1,"c":"#d2ccc0","p":"#3e5a4a"}
     ],
     "balconi": [[0.3,7.1,6.6,0.9,"#b3a284","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 41 Via Garibaldi, ott 2025 (casa cotto d'angolo)",
+    "nota": "Via Garibaldi 41, lato ovest, angolo con Via Giovanni Lopez: casa color cotto con la serranda nella cornice di pietra, finestrella sopra, un rosone di pietra, zoccolo di pietra; al piano nobile un balcone in ferro. SV 41 Via G. Garibaldi, ott 2025: pano Q_N2Yg3Ep_ibmQkaYa5FMw e 5CtszuWpR2mSbhuPxk817A (heading 250). Armadietti della rete, insegna del negozio d'angolo (pubblicità) e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [401.21,192.82],
+    "b": [399.3,198],
+    "alto": 15.5,
+    "muro": "#bc7e6b",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.95,0.35,0.18,"#9a98a0"],
+      [15.05,0.45,0.35,"#8a8890"]
+    ],
+    "apri": [
+      {"t":"cieca","x":[1.1],"y":1.9,"w":0.45,"h":0.45,"c":"#cfc4ac","p":"#cfc4ac"},
+      {"t":"garage","x":[3.7],"y":0,"w":1.6,"h":3.5,"c":"#bfb29a","p":"#7c8084","fr":0.4},
+      {"t":"f","x":[3.75],"y":4.25,"w":0.8,"h":0.6,"c":"#8d877d","p":"#3a3836"},
+      {"t":"pf","x":[3.55],"y":6.65,"w":1.15,"h":2.8,"c":"#d2ccc0","p":"#3e5a4a"},
+      {"t":"f","x":[3.55],"y":11.6,"w":1,"h":2.1,"c":"#d2ccc0","p":"#3e5a4a"}
+    ],
+    "balconi": [[2.05,5.05,6.6,0.9,"#b3a284","#2f2c2a"]]
   }
 ]
 }
