@@ -9194,6 +9194,57 @@
       [2.2,4.55,7.15,0.65,"#cbbda4","#3a3836"],
       [1,5.6,11.6,0.05,"#d6cab2","#d6cab2",[],"cima"]
     ]
+  },
+  {
+    "fonte": "SV Via Vittorio Veneto, ott 2025 (palazzetto con la balaustrata, di fronte al 52)",
+    "nota": "Via Vittorio Veneto, lato est (di fronte al 52): palazzetto di pietra a un piano con la terrazza: spigolo a bugne, lesene, due serrande e una finestrella con la grata, cornice sporgente e in cima la balaustrata di pietra annerita coi pilastrini. SV 52 Via Vittorio Veneto, ott 2025: pano 6v2F87K_HvmPeYxUNtLw3g (heading 297 e 330). La torretta bianca e rossa arretrata dietro la terrazza non è modellata; il piede del muro è sfocato nella foto (altezze indicative ±0,4 m).",
+    "a": [223.8,145.9],
+    "b": [230.4,157.2],
+    "alto": 4.6,
+    "muro": "#c2b7a2",
+    "base": [1.1,"#aca28e"],
+    "cornici": [
+      [4.05,0.4,0.3,"#a79d88"],
+      [1.1,0.14,0.1,"#b4aa95"]
+    ],
+    "lesene": [
+      [0.45,0,4.1,0.55,"#cbc0aa"],
+      [2.4,1.1,4.1,0.4,"#b9ae98"],
+      [6.1,1.1,4.1,0.4,"#b9ae98"],
+      [8.5,1.1,4.1,0.4,"#b9ae98"],
+      [12.6,0,4.1,0.5,"#cbc0aa"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.2],"y":0,"w":1.6,"h":2.75,"c":"#aca28e","p":"#8f8b80"},
+      {"t":"garage","x":[10.2],"y":0,"w":1.4,"h":2.75,"c":"#aca28e","p":"#8f8b80"},
+      {"t":"f","x":[11.8],"y":1.3,"w":0.7,"h":0.6,"c":"#aca28e","p":"#33302c"}
+    ],
+    "balconi": [[0.05,13,4.6,0.06,"#77705f","#6b6455",[],"cima"]]
+  },
+  {
+    "fonte": "SV 65 Via Vittorio Veneto, ott 2025 (rimessa con le serrande rosse)",
+    "nota": "Via Vittorio Veneto, lato ovest, accanto al vicolo con la scala: rimessa a un piano con due alte serrande rosse (quella di destra divisa in due), sopra la finestra a nastro con le grate, cornicione e terrazza con la ringhiera fra pilastrini. SV 65 Via Vittorio Veneto, ott 2025: pano ZmvHauHF7zmO5jy-4Cz8CQ (heading 297, pitch 20 e 45). Quadro elettrico, faro e cavi non modellati.",
+    "a": [255.1,187.9],
+    "b": [257.1,192],
+    "alto": 5.6,
+    "muro": "#d9ccb2",
+    "base": [0.6,"#bfb29a"],
+    "cornici": [
+      [5.3,0.35,0.3,"#cabd9e"],
+      [3.9,0.12,0.1,"#cabd9e"]
+    ],
+    "lesene": [
+      [0.2,0,5.3,0.35,"#d2c4a8"],
+      [2.1,0,3.9,0.22,"#d2c4a8"],
+      [4.35,0,5.3,0.35,"#d2c4a8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.15],"y":0,"w":1.45,"h":3.5,"c":"#d2c4a8","p":"#b73028"},
+      {"t":"garage","x":[3.2],"y":0,"w":1.5,"h":2.05,"c":"#d2c4a8","p":"#b73028"},
+      {"t":"f","x":[3.2],"y":2.3,"w":1.5,"h":1.2,"c":"#d2c4a8","p":"#b73028","fr":0.06},
+      {"t":"f","x":[2.25],"y":4.2,"w":3.3,"h":0.6,"c":"#b3a68c","p":"#4a4642","fr":0.08}
+    ],
+    "balconi": [[0.05,4.5,5.65,0.06,"#d2c4a8","#3c4250",[],"cima"]]
   }
 ]
 }
