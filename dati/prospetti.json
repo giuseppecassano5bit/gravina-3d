@@ -8551,6 +8551,64 @@
       [3.5,5.7,11.25,0.6,"#8d857a","#2f2c2a"],
       [15,17.2,11.25,0.6,"#8d857a","#2f2c2a"]
     ]
+  },
+  {
+    "fonte": "SV 10 Via Garibaldi, ott 2025 (palazzo ocra, parte sinistra)",
+    "nota": "Via Garibaldi, lato ovest, palazzo a tre assi con bugnato agli angoli, parte sinistra col piano terra ocra: finestrella a grata, grande portale ad arco grigio con la lunetta a raggiera e la serranda, portoncino ad arco di legno; sopra, piano nobile e secondo piano con un balcone in ferro per piano. SV Via G. Garibaldi, ott 2025: pano liJ6QqgogmG1m7oemZr8bQ e raQOKYwwv5Mx4XYdFrh5_g (heading 250). Climatizzatore, contatori, cartello stradale e cavi non modellati.",
+    "a": [432.2,105.3],
+    "b": [429.6,112.45],
+    "alto": 17.3,
+    "muro": "#c8beb6",
+    "base": [5.3,"#c59d70"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.35,0.25,0.18,"#b3ab9f"],
+      [10.75,0.25,0.18,"#b3ab9f"],
+      [16.55,0.45,0.35,"#b9b1a4"]
+    ],
+    "lesene": [[0.3,5.5,16.5,0.55,"#b8b0a6"]],
+    "apri": [
+      {"t":"f","x":[0.95],"y":0.2,"w":0.65,"h":1.3,"c":"#8d877d","p":"#2e2c2a"},
+      {"t":"arco","x":[3.5],"y":0,"w":2.6,"h":5,"c":"#6e747a","p":"#8b8f92","fr":0.45},
+      {"t":"arco","x":[6.75],"y":0,"w":1.15,"h":3,"c":"#b9b3a8","p":"#5d4232","fr":0.25},
+      {"t":"pf","x":[3.55],"y":6.05,"w":1.15,"h":3,"c":"#b6aea2","p":"#5b463a","tim":"cappello"},
+      {"t":"pf","x":[3.55],"y":11.25,"w":1.15,"h":2.8,"c":"#b6aea2","p":"#5b463a","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.55,5.55,6.05,0.85,"#8d857a","#2f2c2a"],
+      [2.15,4.95,11.25,0.6,"#8d857a","#2f2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 12 Via Garibaldi, ott 2025 (palazzo ocra, parte destra grigia)",
+    "nota": "Via Garibaldi, lato ovest, stesso palazzo, parte destra col piano terra grigio: portale ad arco con la lunetta di ferro battuto e la serranda, arco cieco con la finestrella a grata, portale ad arco con le lesene color crema e la serranda; sopra due porte-finestre per piano coi balconi in ferro sulle mensole; bugnato all'angolo destro. SV Via G. Garibaldi, ott 2025: pano raQOKYwwv5Mx4XYdFrh5_g e x3oKz_58Y4R90tydgQi_HQ (heading 250). Climatizzatore, contatori e cavi non modellati.",
+    "a": [429.6,112.45],
+    "b": [425.6,123.2],
+    "alto": 17.3,
+    "muro": "#c8beb6",
+    "base": [5.3,"#a49f98"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.35,0.25,0.18,"#b3ab9f"],
+      [10.75,0.25,0.18,"#b3ab9f"],
+      [16.55,0.45,0.35,"#b9b1a4"]
+    ],
+    "lesene": [[10.8,5.5,16.5,0.7,"#b8b0a6"]],
+    "apri": [
+      {"t":"arco","x":[1.85],"y":0,"w":2.45,"h":4.85,"c":"#aaa499","p":"#8d9193","fr":0.4},
+      {"t":"arco","x":[4.8],"y":1,"w":1.55,"h":2.6,"c":"#aaa499","p":"#a49f98","cieca":true},
+      {"t":"f","x":[4.75],"y":0.15,"w":0.65,"h":0.8,"c":"#8d877d","p":"#2e2c2a"},
+      {"t":"arco","x":[7.85],"y":0,"w":2.35,"h":4.95,"c":"#d8cda4","p":"#8d9193","fr":0.45},
+      {"t":"f","x":[10.15],"y":0.15,"w":0.55,"h":0.7,"c":"#8d877d","p":"#2e2c2a"},
+      {"t":"pf","x":[1.85,7.85],"y":6.05,"w":1.15,"h":3,"c":"#b6aea2","p":"#5b463a","tim":"cappello"},
+      {"t":"pf","x":[1.85,7.85],"y":11.25,"w":1.15,"h":2.8,"c":"#b6aea2","p":"#66736a","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.05,3.85,6.05,0.85,"#8d857a","#2f2c2a"],
+      [6.15,9.45,6.05,0.85,"#8d857a","#2f2c2a"],
+      [0.45,3.35,11.25,0.6,"#8d857a","#2f2c2a"],
+      [6.45,9.25,11.25,0.6,"#8d857a","#2f2c2a"]
+    ]
   }
 ]
 }
