@@ -8514,6 +8514,96 @@
     ]
   },
   {
+    "fonte": "SV 65 Corso Aldo Moro, ott 2025 (palazzo grigio)",
+    "nota": "Corso Aldo Moro, lato ovest: palazzo grigio a tre piani dopo il palazzo storico (SV «65 Corso Aldo Moro», ott 2025, pano VRWHO0JZZ_jaV8CMsFb6qw 40.8235066,16.4182997, heading 284, pitch 20/48): piano terra in intonaco graniglia con la serranda e il portone dorato con la sopraluce, tre piani con il balcone continuo (due ringhiere di ferro e al centro un pannello chiaro) e due porte-finestre per piano. Posizioni indicative (±0,5 m). Le porte-finestre del terzo piano sono nascoste dal balcone: INDICATIVE sugli assi dei piani sotto. Cassette postali e pluviali non modellati.",
+    "a": [405.38,673.5],
+    "b": [407.6,682.63],
+    "alto": 15,
+    "muro": "#d8d8d4",
+    "base": [4.1,"#b4b3ae"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [
+      [4.1,0.18,0.08,"#c4c3be"],
+      [14.65,0.35,0.3,"#c2c1bc"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.6],"y":0,"w":2.8,"h":3.3,"c":"#bdbab3","fr":0.14,"p":"#8e9296"},
+      {"t":"porta","x":[7.05],"y":0,"w":1.85,"h":3.35,"c":"#d9d2bd","fr":0.14,"p":"#b59a56"},
+      {"t":"pf","x":[2.65,7],"y":4.45,"w":1.25,"h":2.4,"c":"#e8e6e0","fr":0.1,"p":"#d9d4c8"},
+      {"t":"pf","x":[2.65,7],"y":8.05,"w":1.25,"h":2.4,"c":"#e8e6e0","fr":0.1,"p":"#8a4a34"},
+      {"t":"pf","x":[2.65,7],"y":11.55,"w":1.25,"h":2.4,"c":"#e8e6e0","fr":0.1,"p":"#d9d4c8"}
+    ],
+    "balconi": [
+      [1.2,4.1,4.4,0.9,"#d6d6d2","#48505a"],
+      [4.1,5.25,4.4,0.9,"#d6d6d2","=#c4cfd0"],
+      [5.25,8.8,4.4,0.9,"#d6d6d2","#48505a"],
+      [1.2,4.1,8,0.9,"#d6d6d2","#48505a"],
+      [4.1,5.25,8,0.9,"#d6d6d2","=#c4cfd0"],
+      [5.25,8.8,8,0.9,"#d6d6d2","#48505a"],
+      [1.2,4.1,11.5,0.9,"#d6d6d2","#48505a"],
+      [4.1,5.25,11.5,0.9,"#d6d6d2","=#c4cfd0"],
+      [5.25,8.8,11.5,0.9,"#d6d6d2","#48505a"]
+    ]
+  },
+  {
+    "fonte": "SV 122 Corso Aldo Moro, ott 2025 (palazzo bianco e blu)",
+    "nota": "Corso Aldo Moro, lato ovest: palazzo bianco con le fasce di piastrelle blu (SV «122 Corso Aldo Moro», ott 2025, pano ZeImJ8XnCAlFvAXAEyB6nA 40.8235936,16.4183284, heading 284, pitch 20/45): al piano terra il negozio, il portone chiaro e il garage, tutti con la cornice blu; sopra tre piani con un balcone lungo ciascuno, metà con pannelli di vetro azzurro e metà con ringhiera bianca, e in cima la terrazza con la ringhiera (attico arretrato reso sul filo). Posizioni indicative (±0,5 m). Le porte-finestre si vedono solo in parte (dietro alberi e balconi): la seconda colonna e i piani alti sono INDICATIVI. Cassoni e piante non modellati.",
+    "a": [407.6,682.63],
+    "b": [410.25,693.51],
+    "alto": 16.2,
+    "muro": "#e4e3de",
+    "base": [4.1,"#ded9cc"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [
+      [1.15,0.18,0.02,"#3f5f9a"],
+      [4.1,0.14,0.06,"#d2d0ca"],
+      [15.9,0.3,0.2,"#d8d6d0"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.5],"y":0,"w":2.2,"h":3,"c":"#d8d2c4","fr":0.14},
+      {"t":"porta","x":[5.6],"y":0,"w":2,"h":3.35,"c":"#3f5f9a","fr":0.22,"p":"#c49a55"},
+      {"t":"garage","x":[8.45],"y":0,"w":1.9,"h":2.95,"c":"#d8d2c4","fr":0.14,"p":"#9a9ea0"},
+      {"t":"pf","x":[2.8,8.5],"y":4.55,"w":1.4,"h":2.4,"c":"#4a6aa8","fr":0.08,"p":"#7d6a52"},
+      {"t":"pf","x":[2.8,8.2],"y":8.05,"w":1.4,"h":2.4,"c":"#e8e6e0","fr":0.08,"p":"#b9b7b0"},
+      {"t":"pf","x":[2.8,8.2],"y":11.5,"w":1.4,"h":2.4,"c":"#e8e6e0","fr":0.08,"p":"#b9b7b0"}
+    ],
+    "balconi": [
+      [1,4.2,4.5,0.95,"#dcdbd5","=#6d9cc4"],
+      [4.2,9.5,4.5,0.95,"#dcdbd5","#e8e8e4"],
+      [1,6.4,8,0.95,"#dcdbd5","#e8e8e4"],
+      [6.4,9.5,8,0.95,"#dcdbd5","=#5f8cc0"],
+      [1.1,4.4,11.45,0.95,"#dcdbd5","=#6d9cc4"],
+      [4.4,9.5,11.45,0.95,"#dcdbd5","#e8e8e4"],
+      [1.1,9.5,14.9,0.95,"#dcdbd5","#e8e8e4"]
+    ]
+  },
+  {
+    "fonte": "SV 71 Corso Aldo Moro, ott 2025 (palazzo pesca)",
+    "nota": "Corso Aldo Moro, lato ovest: palazzo color pesca col bar, all'angolo (SV «71 Corso Aldo Moro», ott 2025, pano wpBzWwxZwg2RBjsE1hGbRw 40.8236822,16.4183569, heading 284, pitch 20/48): piano terra rivestito di pietra chiara con la vetrata, la porta a vetri e una finestrella; due piani con due balconi ciascuno, e in cima le due tettoie sporgenti (senza ringhiera). Posizioni indicative (±0,5 m); alberi davanti: le porte-finestre si vedono solo nella colonna destra al primo piano, le altre INDICATIVE sugli stessi assi. Ombrelloni, tavolini e insegna non modellati.",
+    "a": [410.25,693.51],
+    "b": [412.5,702.75],
+    "alto": 13.2,
+    "muro": "#e8cda6",
+    "base": [4.2,"#d8cdb8"],
+    "corpo": [7,"#9d968a",9],
+    "cornici": [[4.2,0.2,0.1,"#c9b08c"]],
+    "apri": [
+      {"t":"f","x":[2.75],"y":0.9,"w":2.9,"h":2.4,"c":"#c9bda8","fr":0.14},
+      {"t":"f","x":[5.4],"y":0.5,"w":0.6,"h":0.65,"c":"#c9bda8","fr":0.06,"p":"#57534a"},
+      {"t":"vetrina","x":[6.95],"y":0,"w":1.7,"h":3.4,"c":"#c9b9a0","fr":0.14},
+      {"t":"pf","x":[2.8,6.8],"y":4.45,"w":1.4,"h":2.45,"c":"#efe6d6","fr":0.1,"p":"#e8e4da"},
+      {"t":"pf","x":[2.8,6.8],"y":7.95,"w":1.4,"h":2.45,"c":"#efe6d6","fr":0.1,"p":"#e8e4da"}
+    ],
+    "balconi": [
+      [0.7,4.8,4.4,1,"#e3c49a","#8a6a55"],
+      [5.4,9,4.4,1,"#e3c49a","#8a6a55"],
+      [0.7,4.8,7.9,1,"#e3c49a","#8a6a55"],
+      [5.4,9,7.9,1,"#e3c49a","#8a6a55"],
+      [0.7,4.8,11.9,1,"#d8ab7c","#8a6a55",null,"tettoia"],
+      [5.4,9,11.9,1,"#d8ab7c","#8a6a55",null,"tettoia"]
+    ]
+  },
+  {
     "fonte": "SV 126-136 Corso Aldo Moro, ott 2025 (palazzo rosa neoclassico)",
     "nota": "Corso Aldo Moro, lato ovest: grande palazzo rosa neoclassico fra Via Gianberardino Panni e Via Ferrante Maddalena (SV «126», «128» e «136 Corso Aldo Moro», ott 2025, pano ZvBIonu0EsPLiuzlMkqssQ 40.8238567,16.4184116; AQZYtTstJb23mmlqgdr1qg 40.8239462,16.4184382; 2cbn8IZFmhKOr7K_3DI1QA 40.8241158,16.4184894): zoccolo di pietra, lesene chiare, al piano terra finestre in cornice ad arco (una murata con la lapide, una cieca) e il portale grigio fra due colonne; al piano nobile sette porte-finestre col timpano (quello centrale triangolare) su balconi di pietra a balaustrini, il centrale bombato; cornicione a dentelli reso liscio e attico rialzato al centro. Posizioni indicative (±0,5 m). Lapide senza scritte; bandiere, catene, paletti, telecamere e insegne non modellati.",
     "a": [415.5,716],
