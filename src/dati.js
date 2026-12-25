@@ -50,7 +50,7 @@ import { Plane } from './util.js';
 const GEO = {};
 const CTR_ALTEZZE = [], CTR_UNITA = [], EARTH_TETTI = [], CTR_ZONE = [], EDIFICI = [], PROSPETTI = [], FOTO_CASE = { zona: [0, 0, 0, 0], case: [], fronti: [], quote: [], aggiunte: [] };
 const Dati = {
-  file: { geo: 'dati/geo.json?v=9b4c763ca6', opere: 'dati/opere.json?v=0405601f6c', quote: 'dati/quote.json?v=ba6f4afac0', ctr: 'dati/ctr.json?v=e827128472', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=d35237d04c', edifici: 'dati/edifici.json?v=b54962a0db', foto: 'dati/case-foto.json?v=a22fab0bac', prospetti: 'dati/prospetti.json?v=07a0479a8d' },
+  file: { geo: 'dati/geo.json?v=9b4c763ca6', opere: 'dati/opere.json?v=0405601f6c', quote: 'dati/quote.json?v=ba6f4afac0', ctr: 'dati/ctr.json?v=e827128472', tetti: 'dati/earth-tetti.json?v=227e965b3d', zone: 'dati/ctr-zone.json?v=d35237d04c', edifici: 'dati/edifici.json?v=b54962a0db', foto: 'dati/case-foto.json?v=a22fab0bac', prospetti: 'dati/prospetti.json?v=bdb3d62d45' },
   /** Dati divisi per zolla, caricati all'avvio (tools/zolle.py): l'elenco lo scrive tools/precarica.mjs da geo.json. */
   fileZolle: ['dati/zolle/citta.json?v=8ca772456c', 'dati/zolle/pip.json?v=a9c841c3ff', 'dati/zolle/bosco.json?v=e193608d2d', 'dati/zolle/vivaio.json?v=da6db339fb', 'dati/zolle/porta-est.json?v=8988872b00', 'dati/zolle/nord-ovest.json?v=b2128581cc'],
   _richiesta: null,

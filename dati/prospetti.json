@@ -9466,6 +9466,24 @@
       {"t":"f","x":[4.05],"y":12.45,"w":0.65,"h":1.15,"c":"#b5a88c","p":"#4c4238"}
     ],
     "balconi": [[0.1,2.5,11,0.65,"#a99d82","#40403c"]]
+  },
+  {
+    "fonte": "SV 8 Via S. Nicola, lug 2022 (palazzo di tufo, portale ad arco)",
+    "nota": "Via San Nicola, palazzo di tufo col portale ad arco (lato sud; SV 8 Via S. Nicola, lug 2022, pano GD-3I5R2vMhVfl-73zskHQ, heading 105). Visto di sbieco: portale ad arco con la lunetta, finestra incorniciata sopra, finestra in alto, cornice marcapiano. A est altri portali non leggibili. Indicativo.",
+    "a": [287.8,43],
+    "b": [280,39.7],
+    "alto": 14.2,
+    "muro": "#cbc1a9",
+    "chiaro": 0.06,
+    "cornici": [
+      [5,0.22,0.16,"#b7ac93"],
+      [13.8,0.45,0.25,"#b7ac93"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4.95],"y":0,"w":1.45,"h":3.9,"c":"#b9ad93","p":"#5a3a28"},
+      {"t":"f","x":[4.9],"y":6.1,"w":1.15,"h":2.5,"c":"#b5a88c","p":"#e4e4e0","tim":"cappello"},
+      {"t":"f","x":[4.6],"y":11,"w":0.9,"h":2.1,"c":"#b5a88c","p":"#4c4238"}
+    ]
   }
 ]
 }
