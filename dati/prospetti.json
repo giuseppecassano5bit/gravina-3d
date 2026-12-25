@@ -9072,6 +9072,46 @@
     ]
   },
   {
+    "fonte": "SV 19 Via Fornaci, ott 2025 (casa bianca, balconi sulle mensole)",
+    "nota": "Via Fornaci n. 25, casa bianca coi balconi sulle mensole (lato est; SV 19 Via Fornaci, ott 2025, pano mXvT-a4TSrln3Q-0CVBIVQ 40.8155032,16.4146583, heading 140). Si vede: portone di legno con la lunetta, cassette della posta, un arco murato intonacato di rosa, serranda, due balconi sulle mensole con la portafinestra, tettoia di legno (non modellata). Vista da meno di due metri: posizioni e quote indicative, cima non verificata.",
+    "a": [111.2,-209.4],
+    "b": [103.2,-214.5],
+    "alto": 9.5,
+    "muro": "#e6e3da",
+    "chiaro": 0.14,
+    "cornici": [[9.1,0.35,0.3,"#8a5a44"]],
+    "apri": [
+      {"t":"porta","x":[3.25],"y":0,"w":1.15,"h":2.9,"c":"#d9d6cc","p":"#8a4a2a","tim":"lunetta"},
+      {"t":"arco","x":[5.55],"y":0,"w":1,"h":2.8,"c":"#d9d6cc","p":"#d8a898","cieca":true},
+      {"t":"garage","x":[7.6],"y":0,"w":0.75,"h":3.1,"c":"#d9d6cc","p":"#8a867c"},
+      {"t":"pf","x":[2.6],"y":4.25,"w":1.1,"h":2.5,"c":"#d9d6cc","p":"#c8c4b8"},
+      {"t":"pf","x":[6.9],"y":4.25,"w":1,"h":2.5,"c":"#d9d6cc","p":"#7a5a3c"}
+    ],
+    "balconi": [
+      [1,4.9,4.2,0.75,"#c9c7c0","#e4e2dc",[1.6,3,4.4]],
+      [5.9,7.9,4.2,0.75,"#c9c7c0","#e4e2dc",[6.3,7.5]]
+    ]
+  },
+  {
+    "fonte": "SV 9 Via Fornaci, ott 2025 (n. 9, portone verde)",
+    "nota": "Via Fornaci n. 9, casa chiara col portone verde ad arco (lato est, in cima alla via; SV 9 Via Fornaci, ott 2025, pano 9L1DyVzj1cWku96N_0IOgA 40.8156185,16.4148688, heading 110). Si vede: grande portone verde ad arco con la raggiera, balcone sopra con la ringhiera di ferro battuto, secondo balcone più in alto. Non modellato: contatori e tubi. Cima non verificata.",
+    "a": [126.3,-196.8],
+    "b": [124.8,-200.9],
+    "alto": 10,
+    "muro": "#e4e0d2",
+    "chiaro": 0.12,
+    "cornici": [[9.4,0.3,0.2,"#d8d0bc"]],
+    "apri": [
+      {"t":"arco","x":[1.15],"y":0,"w":1.85,"h":3.6,"c":"#dcd8c8","p":"#1f6a48"},
+      {"t":"pf","x":[1.1],"y":4.45,"w":0.95,"h":2.4,"c":"#d9d2bc","p":"#c8ccd0"},
+      {"t":"pf","x":[1.1],"y":7.6,"w":0.95,"h":1.6,"c":"#d9d2bc","p":"#a09478"}
+    ],
+    "balconi": [
+      [0.15,2.15,4.4,0.65,"#c8c2b0","#2c2e30"],
+      [0.15,2.15,7.6,0.55,"#c8c2b0","#4a4238"]
+    ]
+  },
+  {
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
     "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
     "a": [202.5,95.2],
