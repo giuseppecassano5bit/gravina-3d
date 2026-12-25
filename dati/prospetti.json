@@ -6365,7 +6365,7 @@
   },
   {
     "fonte": "SV 17 Via S. Matteo, lug 2022 (civici 20-22)",
-    "nota": "Via San Matteo 20–22, lato est, tratto sud: casa alta di pietra intonacata e annerita. Al 20 il portone di legno ad arco, al 22 la porta grigia a due battenti e una finestrella con la grata; in mezzo il pluviale. Ai piani balconi in ferro arrugginito dentro nicchie ad arco (due sopra il 20, due verso il 22, col parapetto pieno al primo), una finestrella quadrata (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 90, pitch 20, 45 e 65). Il terzo piano e la cima si vedono solo di scorcio: altezza indicativa. Vicolo di circa 2 m: misure indicative (±0,5 m). Cavi e lampione non modellati.",
+    "nota": "Via San Matteo 20–22, lato est, tratto sud: casa alta di pietra intonacata e annerita. Al 20 il portone di legno ad arco, al 22 la porta grigia a due battenti e una finestrella con la grata; in mezzo il pluviale. Ai piani balconi in ferro arrugginito dentro nicchie ad arco (due sopra il 20, due verso il 22, col parapetto pieno al primo), una finestrella quadrata (SV 17 Via S. Matteo, lug 2022, pano znfvU1CLI-h-Gncrt-WW7w, posizione corretta di circa 2 m: 40.819056,16.416921, heading 90, pitch 20, 45 e 65). Il terzo piano e la cima si vedono solo di scorcio: altezza indicativa. Vicolo di circa 2 m: misure indicative (±0,5 m). Cavi e lampione non modellati. Balcone senza mensole (e alzato dove serve) per lasciare 3,2 m liberi sulla carreggiata.",
     "a": [298.2,188.4],
     "b": [297.7,181.8],
     "alto": 10,
@@ -6390,7 +6390,7 @@
       {"t":"pf","x":[1.1],"y":3.9,"w":0.95,"h":2.2,"c":"#c8bca2","p":"#a88a5c"}
     ],
     "balconi": [
-      [3.9,6.6,3.8,0.65,"#c8bca2","#5a3b30"],
+      [3.9,6.6,3.8,0.65,"#c8bca2","#5a3b30",[]],
       [4,6.45,6.85,0.6,"#c8bca2","#5a3b30"],
       [0.05,2.6,3.9,0.6,"#c8bca2","=#c4b89e"],
       [0.4,2.6,7.2,0.55,"#c8bca2","#5a3b30"]
@@ -6429,7 +6429,7 @@
   },
   {
     "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14)",
-    "nota": "Via San Matteo 14: casa alta e stretta arancione fino al secondo piano e bianca sopra: a terra la porta aperta coi gradini e la serranda marrone, al primo e al secondo piano un balcone in ferro con la porta-finestra (persiane bianche al primo), in alto una finestra piccola e il terrazzo (stesso panorama). Altezze dei piani indicative (visti dal basso, vicolo stretto).",
+    "nota": "Via San Matteo 14: casa alta e stretta arancione fino al secondo piano e bianca sopra: a terra la porta aperta coi gradini e la serranda marrone, al primo e al secondo piano un balcone in ferro con la porta-finestra (persiane bianche al primo), in alto una finestra piccola e il terrazzo (stesso panorama). Altezze dei piani indicative (visti dal basso, vicolo stretto). Balcone senza mensole (e alzato dove serve) per lasciare 3,2 m liberi sulla carreggiata.",
     "a": [295.3,179.9],
     "b": [293.85,181.85],
     "alto": 10.8,
@@ -6445,14 +6445,14 @@
       {"t":"f","x":[1.2],"y":9.1,"w":0.7,"h":0.7,"c":"#e08a30"}
     ],
     "balconi": [
-      [0.2,2.2,3.4,0.6,"#e08a40","#2b2723"],
+      [0.2,2.2,3.6,0.6,"#e08a40","#2b2723",[]],
       [0.1,2.35,6.3,0.6,"#e08a40","#2b2723"],
       [0.05,2.38,10.8,0,"#e08a30","#2b2723"]
     ]
   },
   {
     "fonte": "SV 17 Via S. Matteo, lug 2022 (civico 14, fianco)",
-    "nota": "Via San Matteo 14, fianco nord sul vicolo a scale (arancio): porta presso lo spigolo, al primo piano balcone con la porta-finestra; il resto del fianco si vede solo di sbieco: posizioni indicative, piani alti non verificati (stesso panorama).",
+    "nota": "Via San Matteo 14, fianco nord sul vicolo a scale (arancio): porta presso lo spigolo, al primo piano balcone con la porta-finestra; il resto del fianco si vede solo di sbieco: posizioni indicative, piani alti non verificati (stesso panorama). Balcone senza mensole (e alzato dove serve) per lasciare 3,2 m liberi sulla carreggiata.",
     "a": [293.9,181.9],
     "b": [286.3,176.9],
     "alto": 10.8,
@@ -6463,7 +6463,7 @@
       {"t":"porta","x":[1.4],"y":0,"w":0.9,"h":2.2,"p":"#6a3a2a","c":"#e8d8c0","fr":0.08},
       {"t":"pf","x":[4.6],"y":3.4,"w":0.9,"h":2.2,"c":"#e8dccc","p":"#f2f0ea"}
     ],
-    "balconi": [[3.7,5.5,3.4,0.55,"#e08a40","#2b2723"]]
+    "balconi": [[3.7,5.5,3.6,0.55,"#e08a40","#2b2723",[]]]
   },
   {
     "fonte": "SV 401 Via S. Matteo, lug 2022 (civico 40 e arco)",
@@ -7256,7 +7256,7 @@
   },
   {
     "fonte": "SV 2–8 Corso Aldo Moro, ott 2025",
-    "nota": "Corso Aldo Moro 2–8, palazzo a cinque campate alterne rosse e chiare, campata nord (rossa) (SV «2» e «8 Corso Aldo Moro», ott 2025, pano SYemPXkRidk1232EArpeCg 40.8203078,16.4172589 e 97KzJfNM2lA_QCCZAccC-w 40.8204948,16.4173251): al piano terra un grande arco (vetrina con la lunetta) e due grate del seminterrato, al primo piano la porta-finestra col balconcino e il timpano, cornicione. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: insegne (niente pubblicità), pluviali, lampioni, alberi.",
+    "nota": "Corso Aldo Moro 2–8, palazzo a cinque campate alterne rosse e chiare, campata nord (rossa) (SV «2» e «8 Corso Aldo Moro», ott 2025, pano SYemPXkRidk1232EArpeCg 40.8203078,16.4172589 e 97KzJfNM2lA_QCCZAccC-w 40.8204948,16.4173251): al piano terra un grande arco (vetrina con la lunetta) e due grate del seminterrato, al primo piano la porta-finestra col balconcino e il timpano, cornicione. Il muro OSM è più vicino alla via del vero: quote calcolate con la distanza stimata (9,5 m). Non modellati: insegne (niente pubblicità), pluviali, lampioni, alberi. Non modellata la finestrella bassa a x 0,95: sporgeva sulla carreggiata.",
     "a": [335.3,345],
     "b": [334.03,339.24],
     "alto": 12.5,
@@ -7269,7 +7269,7 @@
       [12.15,0.3,0.14,"#eee4cc"]
     ],
     "apri": [
-      {"t":"garage","x":[0.95,4.95],"y":0.45,"w":0.85,"h":0.8,"c":"#c3b59a","fr":0.08,"p":"#5d5a52"},
+      {"t":"garage","x":[4.95],"y":0.45,"w":0.85,"h":0.8,"c":"#c3b59a","fr":0.08,"p":"#5d5a52"},
       {"t":"arco","x":[2.95],"y":0,"w":2.4,"h":5.05,"c":"#eee4cc","fr":0.1,"p":"#aeb8b6"},
       {"t":"pf","x":[2.95],"y":6.75,"w":1.25,"h":2.85,"c":"#eee4cc","fr":0.24,"tim":"cappello"}
     ],
