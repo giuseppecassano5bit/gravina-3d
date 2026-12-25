@@ -9061,6 +9061,49 @@
       {"t":"porta","x":[5.6],"y":0,"w":1.2,"h":2.65,"c":"#a68c66","p":"#3a3830","fr":0.35},
       {"t":"f","x":[3.1],"y":5.4,"w":0.8,"h":0.95,"c":"#c0a880","p":"#3a3630"}
     ]
+  },
+  {
+    "fonte": "SV Via Garibaldi, ott 2025 (condominio chiaro coi balconi grandi)",
+    "nota": "Via Garibaldi, lato est, condominio moderno chiaro di cinque piani: piano terra rivestito di pietra con serrande scure, il portoncino di legno e i pilastri; ai piani, ai due lati, i grandi balconi a sbalzo con la ringhiera scura e le porte-finestre, al centro le finestre. SV Via G. Garibaldi, ott 2025: pano PkkA_TzMAsT-rzR0daEcWA e kma1n0KIsvVLzxWbZ9MByA (heading 70, pitch 10 e 48). I piani più alti si vedono di scorcio (quote indicative); condizionatori, piante e attico non modellati.",
+    "a": [416.7,176.9],
+    "b": [424.9,154.3],
+    "alto": 19.5,
+    "muro": "#cfc7ba",
+    "base": [4.2,"#bfb29c"],
+    "corpo": [5,"#b9b0a2"],
+    "cornici": [[4.2,0.2,0.12,"#c9bfae"]],
+    "lesene": [
+      [3.95,0,4.2,0.45,"#c9bda8"],
+      [7.75,0,4.2,0.55,"#c9bda8"],
+      [16.7,0,4.2,0.5,"#c9bda8"],
+      [20.3,0,4.2,0.55,"#c9bda8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.15],"y":0,"w":2.8,"h":3.3,"c":"#b7ab96","p":"#41464b"},
+      {"t":"garage","x":[5.1],"y":0,"w":1.7,"h":3.2,"c":"#b7ab96","p":"#3a4038"},
+      {"t":"garage","x":[8.85],"y":0,"w":1.6,"h":3.2,"c":"#b7ab96","p":"#3a4038"},
+      {"t":"porta","x":[15.2],"y":0,"w":1.15,"h":2.75,"c":"#b7ab96","p":"#6b4a32"},
+      {"t":"garage","x":[18.55],"y":0,"w":1.75,"h":3.1,"c":"#b7ab96","p":"#34423a"},
+      {"t":"garage","x":[22.1],"y":0,"w":1.9,"h":3.1,"c":"#b7ab96","p":"#34423a"},
+      {"t":"f","x":[9.4,14.9],"y":5.2,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"f","x":[9.4,14.9],"y":8.7,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"f","x":[9.4,14.9],"y":12.2,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"f","x":[9.4,14.9],"y":15.7,"w":1.55,"h":1.6,"c":"#d6d0c4","p":"#7d705c"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":4.45,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":7.95,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":11.45,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"},
+      {"t":"pf","x":[2.2,5.3,18.6,22],"y":14.95,"w":1.4,"h":2.4,"c":"#cfc7ba","p":"#7a6a50"}
+    ],
+    "balconi": [
+      [0.3,7.1,4.4,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,4.4,1.2,"#cfc7ba","#3c332b"],
+      [0.3,7.1,7.9,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,7.9,1.2,"#cfc7ba","#3c332b"],
+      [0.3,7.1,11.4,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,11.4,1.2,"#cfc7ba","#3c332b"],
+      [0.3,7.1,14.9,1.2,"#cfc7ba","#3c332b"],
+      [16.9,23.8,14.9,1.2,"#cfc7ba","#3c332b"]
+    ]
   }
 ]
 }
