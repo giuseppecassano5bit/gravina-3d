@@ -126,3 +126,416 @@
 <link rel="preload" href="./dati/ctr-zone.json?v=d35237d04c" as="fetch" crossorigin>
 <link rel="preload" href="./dati/edifici.json?v=b54962a0db" as="fetch" crossorigin>
 <link rel="preload" href="./dati/case-foto.json?v=a22fab0bac" as="fetch" crossorigin>
+<link rel="preload" href="./dati/prospetti.json?v=8829822e88" as="fetch" crossorigin>
+<link rel="preload" href="./dati/zolle/citta.json?v=8ca772456c" as="fetch" crossorigin>
+<link rel="preload" href="./dati/zolle/pip.json?v=a9c841c3ff" as="fetch" crossorigin>
+<link rel="preload" href="./dati/zolle/bosco.json?v=e193608d2d" as="fetch" crossorigin>
+<link rel="preload" href="./dati/zolle/vivaio.json?v=da6db339fb" as="fetch" crossorigin>
+<link rel="preload" href="./dati/zolle/porta-est.json?v=8988872b00" as="fetch" crossorigin>
+<link rel="preload" href="./dati/zolle/nord-ovest.json?v=b2128581cc" as="fetch" crossorigin>
+<link rel="modulepreload" href="./src/config.js">
+<link rel="modulepreload" href="./src/util.js">
+<link rel="modulepreload" href="./src/dati.js">
+<link rel="modulepreload" href="./src/cave.js">
+<link rel="modulepreload" href="./src/geo.js">
+<link rel="modulepreload" href="./src/campi.js">
+<link rel="modulepreload" href="./src/materia.js">
+<link rel="modulepreload" href="./src/landmark.js">
+<link rel="modulepreload" href="./src/mondo.js">
+<link rel="modulepreload" href="./src/celle.js">
+<link rel="modulepreload" href="./src/details/meninni.js">
+<link rel="modulepreload" href="./src/details/capotenda.js">
+<link rel="modulepreload" href="./src/details/casino-scacchi.js">
+<link rel="modulepreload" href="./src/details/sportland.js">
+<link rel="modulepreload" href="./src/istanze.js">
+<link rel="modulepreload" href="./src/muri.js">
+<link rel="modulepreload" href="./src/parco.js">
+<link rel="modulepreload" href="./src/tufara.js">
+<link rel="modulepreload" href="./src/canyon-nord.js">
+<link rel="modulepreload" href="./src/luoghi-bosco.js">
+<link rel="modulepreload" href="./src/stazione.js">
+<link rel="modulepreload" href="./src/details/villette.js">
+<link rel="modulepreload" href="./src/details/chiese.js">
+<link rel="modulepreload" href="./src/details/scuole.js">
+<link rel="modulepreload" href="./src/details/index.js">
+<link rel="modulepreload" href="./src/edifici.js">
+<link rel="modulepreload" href="./src/cimitero.js">
+<link rel="modulepreload" href="./src/ponti-ferro.js">
+<link rel="modulepreload" href="./src/pinete.js">
+<link rel="modulepreload" href="./src/trincee.js">
+<link rel="modulepreload" href="./src/bosco.js">
+<link rel="modulepreload" href="./src/querceto.js">
+<link rel="modulepreload" href="./src/riquadri.js">
+<link rel="modulepreload" href="./src/rete.js">
+<link rel="modulepreload" href="./src/terreno.js">
+<link rel="modulepreload" href="./src/alveo.js">
+<link rel="modulepreload" href="./src/paesaggio.js">
+<link rel="modulepreload" href="./src/details/san-michele.js">
+<link rel="modulepreload" href="./src/details/hortus.js">
+<link rel="modulepreload" href="./src/mezzi/pedone.js">
+<link rel="modulepreload" href="./src/scena.js">
+<link rel="modulepreload" href="./src/mezzi/mezzi.js">
+<link rel="modulepreload" href="./src/mezzi/conducente.js">
+<link rel="modulepreload" href="./src/mezzi/volo.js">
+<link rel="modulepreload" href="./src/mezzi/volo-osprey.js">
+<link rel="modulepreload" href="./src/camera.js">
+<link rel="modulepreload" href="./src/ui/minimappa.js">
+<link rel="modulepreload" href="./src/ui/mappa.js">
+<link rel="modulepreload" href="./src/ui/i18n.js">
+<link rel="modulepreload" href="./src/ui/interfaccia.js">
+<link rel="modulepreload" href="./src/audio/radio.js">
+<link rel="modulepreload" href="./src/audio/bosco.js">
+<link rel="modulepreload" href="./src/audio/motori.js">
+<link rel="modulepreload" href="./src/audio/bruciatore.js">
+<link rel="modulepreload" href="./src/audio/passi.js">
+<link rel="modulepreload" href="./src/fonti.js">
+<link rel="modulepreload" href="./src/mezzi/mongolfiera.js">
+<link rel="modulepreload" href="./src/mezzi/osprey.js">
+<link rel="modulepreload" href="./src/details/cattedrale.js">
+<link rel="modulepreload" href="./src/details/piazza-scacchi.js">
+<link rel="modulepreload" href="./src/details/centro-storico.js">
+<link rel="modulepreload" href="./src/details/cultura.js">
+<link rel="modulepreload" href="./src/details/villa.js">
+<link rel="modulepreload" href="./src/details/vie.js">
+<link rel="modulepreload" href="./src/details/parchi.js">
+<link rel="modulepreload" href="./src/details/bosco-da-vicino.js">
+<link rel="modulepreload" href="./src/details/botromagno.js">
+<link rel="modulepreload" href="./src/details/sport.js">
+<link rel="modulepreload" href="./src/details/fiera.js">
+<link rel="modulepreload" href="./src/details/tutti.js">
+<!-- @@PRECARICA-FINE@@ -->
+</head>
+<body>
+
+<!-- Tela WebGL -->
+<div id="app" aria-hidden="true"></div>
+
+<!-- Etichette dei monumenti (in pausa diventano pulsanti per il teletrasporto) -->
+<div class="labels" id="labels" aria-hidden="true"></div>
+
+<!-- Schermata iniziale: il mezzo è già parcheggiato vicino al Ponte Acquedotto -->
+<section class="start" id="start" aria-labelledby="start-title">
+  <div class="start__panel" id="start-panel">
+    <p class="eyebrow">Centro storico · 40°49′ N 16°25′ E</p>
+    <h1 id="start-title"><small>Benvenuti a</small>Gravina in Puglia</h1>
+    <p class="lede" id="start-lede">Si parte dal Ponte Acquedotto: scegli il mezzo e percorri le vie reali del centro storico, al calar del sole.</p>
+    <noscript>
+      <div class="noscript">
+        <p><strong>Gravina 3D</strong> è un diorama 3D interattivo del centro storico di Gravina in Puglia, costruito sulle vie e sugli edifici reali di OpenStreetMap. Per visitarlo servono JavaScript e WebGL attivi.</p>
+        <p>Codice, dati e fonti su <a href="https://github.com/giuseppecassano5bit/gravina-3d">github.com/giuseppecassano5bit/gravina-3d</a>.</p>
+      </div>
+      <style>#start-picker-label, #start-picker, .start__actions, .controls-hint, #btn-about, #btn-tour-start { display: none; }</style>
+    </noscript>
+    <div>
+      <p class="picker__legend" id="start-picker-label">Scegli il mezzo</p>
+      <div class="picker" id="start-picker" role="radiogroup" aria-labelledby="start-picker-label" aria-disabled="true"></div>
+      <!-- Blocco 4.5: l'acceleratore sul telefono si accende qui (o nella pausa), col consiglio di usare il computer -->
+      <label class="boost-opt" id="boost-opt" hidden>
+        <input type="checkbox" id="boost-check">
+        <span><strong>Acceleratore</strong> <span class="boost-opt__long">Se il telefono ha almeno 6&nbsp;GB di memoria, attivalo e porta i mezzi alla loro velocità massima. Per l’esperienza migliore usa un computer.</span><span class="boost-opt__short">con almeno 6&nbsp;GB di memoria · meglio un computer</span></span>
+      </label>
+    </div>
+    <div class="start__actions">
+      <button class="btn-primary" id="btn-start" type="button" disabled>Parti</button>
+      <button class="btn-secondary" id="btn-tour-start" type="button" disabled title="Inizia un giro guidato attraverso i principali monumenti di Gravina">Giro guidato</button>
+      <span class="status" id="status" role="status">Preparazione del diorama…</span>
+    </div>
+    <p class="controls-hint" id="controls-hint">Agli incroci scegli la via con <kbd>←</kbd> <kbd>→</kbd> · <kbd>Shift</kbd> tenuto per andare più veloce · <kbd>P</kbd> per la pausa: cambi mezzo o ti teletrasporti.</p>
+    <div class="credit">
+      <p class="credit__by">
+        <span class="credit__label" id="credit-label">Un progetto di</span>
+        <span class="credit__name">Giuseppe Cassano</span>
+      </p>
+      <div style="display: flex; align-items: center; gap: 0.55rem;">
+        <button class="btn-lang" id="btn-lang" type="button" aria-label="Cambia lingua (Italiano / English)" title="Switch language">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="10" cy="10" rx="3.6" ry="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 10h15M3.8 6h12.4M3.8 14h12.4" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span id="lang-current">IT</span>
+        </button>
+        <button class="btn-about" id="btn-about" type="button" aria-haspopup="dialog" aria-controls="about">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9v5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span id="btn-about-label">Il progetto</span>
+        </button>
+      </div>
+    </div>
+    <p class="attribution">Mappa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), via <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.<br>Quote del terreno: <span lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span>.<br>Canyon e centro storico: DTM © Regione Puglia, SIT Puglia, licenza <a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>.</p>
+  </div>
+</section>
+
+<!-- Pannello "Il progetto": cos'è, cosa si vede, come si usa, dati, crediti e licenze -->
+<dialog class="about" id="about" aria-labelledby="about-title">
+  <div class="about__sheet">
+    <header class="about__head">
+      <h2 class="about__title" id="about-title">Il progetto</h2>
+      <button class="about__close" id="about-close" type="button" aria-label="Chiudi e torna al diorama">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="about__body">
+      <p class="about__lede"><strong>Gravina 3D</strong> è il centro storico di Gravina in Puglia ricostruito come un diorama in 3D, da percorrere nel browser, anche dal telefono. Vie, incroci e sagome delle case sono quelli reali; lo stile è a blocchi, low-poly, con la luce del tramonto.</p>
+
+      <h3>Cosa si vede</h3>
+      <p>Il Ponte Acquedotto sulla gravina, la Cattedrale di Santa Maria Assunta, la Chiesa del Purgatorio con il portale degli orsi, il Palazzo Ducale Orsini, le chiese rupestri di San Michele delle Grotte e della Madonna della Stella, i rioni Piaggio e Fondovito con le loro scalinate. Passando vicino a un monumento compare una breve scheda storica.</p>
+
+      <h3>Come si usa</h3>
+      <dl class="about__keys">
+        <dt>Partenza</dt>
+        <dd>Scegli il mezzo (Fiat Panda del 2013, Audi RS Q8, Ferrari Monza SP2, trattore John Deere 8R, la mongolfiera o il convertiplano militare V-22 Osprey) e premi Parti.</dd>
+        <dt>In convertiplano V-22 Osprey</dt>
+        <dd>Volo libero in 3D sopra tutta Gravina senza percorsi fissi: con <kbd>W</kbd>/<kbd>S</kbd> o <kbd>↑</kbd>/<kbd>↓</kbd> acceleri avanti/indietro, con <kbd>A</kbd>/<kbd>D</kbd> viri, con <kbd>Spazio</kbd> sali di quota e con <kbd>C</kbd> scendi; con <kbd>Shift</kbd> acceleratore turbo. Sul telefono compaiono i comandi touch direzionali e di quota a schermo.</dd>
+        <dt>In mongolfiera</dt>
+        <dd>Si decolla da Botromagno per un giro di circa sette minuti sopra la necropoli, il Ponte Acquedotto e il centro storico, sempre ben sopra i tetti. Il pulsante Vista dalla cesta passa dalla vista esterna a quella del visitatore, e viceversa. Alla fine si atterra e si riparte in auto.</dd>
+        <dt>Agli incroci</dt>
+        <dd>Scegli la via con <kbd>←</kbd> <kbd>→</kbd> o toccando i cartelli marroni. Se non scegli, prosegue dritto.</dd>
+        <dt>Acceleratore</dt>
+        <dd>Sul computer, tieni premuto <kbd>Shift</kbd>: il mezzo va verso la sua velocità massima, sempre entro il limite della via, e agli incroci tira dritto (rallenta solo per le curve; se scegli un’altra via, la prende). Lasciando, torna al suo passo. Sul telefono si attiva nella schermata iniziale o nella pausa (meglio con almeno 6 GB di memoria) e si tiene premuto il pulsante «Accelera».</dd>
+        <dt>A piedi</dt>
+        <dd>I cartelli col pedone portano su passaggi e scalinate del centro storico: il mezzo si ferma, prosegui a piedi e lo ritrovi al tratto carrabile successivo.</dd>
+        <dt>Camera</dt>
+        <dd>Trascina per girare attorno al mezzo, usa la rotella o due dita per avvicinarti; la camera resta lì finché non premi Segui il mezzo.</dd>
+        <dt>Musica</dt>
+        <dd>Il pulsante Musica, o il tasto <kbd>M</kbd>, accende una radio di brani ambient originali, generati dal diorama stesso.</dd>
+        <dt>Nel bosco</dt>
+        <dd>Al Bosco Difesa Grande si sentono uccelli, grilli, cicale e, ogni tanto, un allocco o lupi lontani, solo dentro il bosco; al Casino di Meninni il vento e i corvi. Si spengono dalla pausa, con Suoni del bosco. Dall’area Quercus parte un giro a piedi sui sentieri veri.</dd>
+        <dt>In pausa</dt>
+        <dd>Con <kbd>P</kbd>, <kbd>Spazio</kbd> o il pulsante Pausa ti fermi: puoi cambiare mezzo o toccare un luogo sulla mappa per andarci.</dd>
+      </dl>
+
+      <h3>Dati e fonti</h3>
+      <p>Vie, edifici e torrente vengono da OpenStreetMap, tramite Overture Maps. Il mezzo percorre solo vie reali; l’unica eccezione è il Ponte Acquedotto, che nella realtà è pedonale. La mongolfiera vola su un giro fisso e non segue le vie. Marciapiedi, passaggi e scalinate si percorrono a piedi, solo dove si collegano ad altre vie. Le altezze delle case, che nei dati quasi sempre mancano, sono stimate per zona.</p>
+      <p>Le schede storiche riportano solo fatti verificati. Le fonti, tra cui Wikipedia, la Carta dei Beni Culturali della Regione Puglia, il FAI, il Museo Capitolare, GravinaLife e GravinaOggi, sono elencate nel <a href="https://github.com/giuseppecassano5bit/gravina-3d#fonti" target="_blank" rel="noopener">README del progetto</a>.</p>
+
+      <h3>Crediti e licenze</h3>
+      <p>Un progetto di <a href="https://github.com/giuseppecassano5bit" target="_blank" rel="author noopener">Giuseppe Cassano</a>. Il codice è pubblico su <a href="https://github.com/giuseppecassano5bit/gravina-3d" target="_blank" rel="noopener">GitHub</a>.</p>
+      <ul>
+        <li>Dati cartografici © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, con licenza <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL 1.0</a>, tramite <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</li>
+        <li>Quote del terreno: Copernicus WorldDEM-30 © DLR e.V. e © Airbus Defence and Space (programma Copernicus dell’Unione europea e dell’ESA); città, P.I.P. e canyon dal DTM a 8 m © Regione Puglia, SIT Puglia (fogli 454131, 454132, 454143 e 454144; binari dalla CTR 1:5000), licenza <a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>.</li>
+        <li>Grafica 3D con <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a> (licenza MIT). Caratteri Marcellus SC e Barlow (SIL Open Font License), da Google Fonts.</li>
+        <li>Fiat, Panda, Audi, RS Q8, Ferrari, Monza SP2, John Deere e Bell Boeing V-22 Osprey sono marchi dei rispettivi proprietari. I mezzi del diorama sono interpretazioni stilizzate e non ufficiali, senza loghi.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+<script>
+  // Refactor v2 (passo 2): il diorama è fatto di moduli e dati in file separati, che il browser non carica da file://.
+  // Aperto col doppio clic, invece dell'errore generico si spiega come aprirlo (script classico: gira anche da file://).
+  if (location.protocol === 'file:') {
+    const it = !navigator.language || navigator.language.startsWith('it');
+    document.getElementById('status').textContent = it
+      ? 'Il diorama si apre da un server locale: nella cartella del progetto lancia «npx serve .» (oppure «npm run serve» in tools/test) e apri http://localhost:3000.'
+      : 'Open the diorama from a local server: in the project folder run "npx serve ." (or "npm run serve" in tools/test) and open http://localhost:3000.';
+  }
+  // Pannello "Il progetto": script a parte, così si apre anche se il diorama non parte (niente WebGL).
+  (() => {
+    const dialog = document.getElementById('about'), opener = document.getElementById('btn-about');
+    opener.addEventListener('click', () => dialog.showModal());
+    document.getElementById('about-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (ev) => { if (ev.target === dialog) dialog.close(); });   // tocco sullo sfondo
+    dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+  })();
+</script>
+
+<!-- Interfaccia di guida -->
+<div class="hud" id="hud" hidden>
+  <div class="plaque" id="plaque" aria-live="polite">
+    <span class="plaque__street" id="plaque-street">Via Fontana la Stella</span>
+    <span class="plaque__dest" id="plaque-dest">Partenza</span>
+  </div>
+
+  <button class="minimap" id="minimap-btn" type="button" aria-label="Metti in pausa e apri la mappa">
+    <canvas id="minimap" width="352" height="352"></canvas>
+  </button>
+
+  <p class="attribution attribution--hud">© OpenStreetMap contributors · Copernicus WorldDEM-30 © DLR, Airbus<span class="attribution__dtm"> · © Regione Puglia</span></p>
+
+  <button class="pause-btn" id="btn-pause" type="button" aria-label="Metti in pausa" aria-keyshortcuts="P" title="Pausa (tasto P)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>
+    <span>Pausa</span>
+  </button>
+
+  <div class="radio" id="radio" role="group" aria-label="Radio">
+    <button class="pill radio__toggle" id="btn-radio" type="button" aria-pressed="false" aria-label="Musica" aria-keyshortcuts="M" title="Musica (tasto M)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.2 14 .8v10.1a2.3 2.3 0 1 1-1.6-2.2V4.2L7.6 5v7.9A2.3 2.3 0 1 1 6 10.7z" fill="currentColor"/></svg>
+      <span class="radio__label" id="radio-label">Musica</span>
+    </button>
+    <button class="radio__next" id="btn-next" type="button" aria-label="Brano successivo" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3l7 5-7 5zM9 3l6 5-6 5z" fill="currentColor"/></svg>
+    </button>
+    <input class="radio__vol" id="radio-vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume della musica" hidden>
+  </div>
+
+  <div class="engine" id="engine" role="group" aria-label="Motore">
+    <button class="pill engine__toggle" id="btn-engine" type="button" aria-pressed="true" aria-label="Rumore del motore" aria-keyshortcuts="V" title="Rumore del motore (tasto V)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 8l2.8-2.8M4 11a4.5 4.5 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="engine__label" id="engine-label">Motore</span>
+    </button>
+    <input class="engine__vol" id="engine-vol" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volume del motore" title="Volume del motore">
+  </div>
+
+  <button class="pill postcard-btn" id="btn-postcard" type="button" aria-label="Scatta una cartolina" aria-keyshortcuts="C" title="Scatta una cartolina ricordo (tasto C)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4A1.5 1.5 0 0 0 1 5.5v7A1.5 1.5 0 0 0 2.5 14h11a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 13.5 4h-2.172a1.5 1.5 0 0 1-1.06-.44l-.828-.828A1.5 1.5 0 0 0 8.38 2.293H7.62a1.5 1.5 0 0 0-1.06.44l-.828.828A1.5 1.5 0 0 1 4.672 4H2.5zm5.5 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="currentColor"/></svg>
+    <span id="postcard-label">Cartolina</span>
+  </button>
+
+  <button class="pill fullscreen-btn" id="btn-fullscreen" type="button" aria-label="Schermo intero" title="Schermo intero">
+    <svg viewBox="0 0 16 16" id="fs-icon-enter" aria-hidden="true"><path d="M1.5 1.5h4v1.5h-2.5v2.5h-1.5zM10.5 1.5h4v4h-1.5v-2.5h-2.5zM14.5 10.5v4h-4v-1.5h2.5v-2.5zM1.5 10.5h1.5v2.5h2.5v1.5h-4z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 16 16" id="fs-icon-exit" aria-hidden="true" hidden><path d="M5.5 5.5h-4v-1.5h2.5v-2.5h1.5zM10.5 5.5v-4h1.5v2.5h2.5v1.5zM10.5 10.5h4v1.5h-2.5v2.5h-1.5zM5.5 10.5v4h-1.5v-2.5h-2.5v-1.5z" fill="currentColor"/></svg>
+    <span id="fs-label">Schermo intero</span>
+  </button>
+
+  <button class="pill follow-btn" id="btn-follow" type="button" hidden aria-label="Segui il mezzo">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v2.2M8 12.8V15M1 8h2.2M12.8 8H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>
+    <span>Segui il mezzo</span>
+  </button>
+
+  <button class="pill view-btn" id="btn-view" type="button" hidden aria-label="Vista dalla cesta">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3c-2.9 0-5 2-5 4.6 0 2 1.5 3.6 3.6 4.9h2.8C11.5 9.5 13 7.9 13 5.9c0-2.6-2.1-4.6-5-4.6zM6.4 12h3.2l-.3 1H6.7zM6.6 13.6h2.8v1.6H6.6z" fill="currentColor"/></svg>
+    <span id="btn-view-label">Vista dalla cesta</span>
+  </button>
+
+  <button class="pill walk-btn" id="btn-walk" type="button" hidden aria-keyshortcuts="F" title="A piedi in libertà (tasto F)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="9" cy="2.6" r="1.7" fill="currentColor"/><path d="M8.6 5 6.8 9.4 9.6 11l.2 4M8.6 5.2 11.4 8l2 .6M6.8 9.4 5 14.6M8.4 5.4 5.4 6.8 4.6 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="btn-walk-label">A piedi</span>
+  </button>
+  <button class="pill view-btn" id="btn-walk-view" type="button" hidden aria-keyshortcuts="T" title="Cambia vista (tasto T)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>
+    <span id="btn-walk-view-label">Terza persona</span>
+  </button>
+  <div class="stick" id="stick" hidden aria-label="Levetta per camminare"><i></i></div>
+
+  <button class="btn-primary bench-btn" id="btn-bench" type="button" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9.5h11M4 9.5V13M12 9.5V13M3.2 9.5l.8-3.5h8l.8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="btn-bench-label">Esci dalla piazzetta · torna al mezzo</span>
+  </button>
+
+  <article class="card" id="card" aria-live="polite" aria-labelledby="card-title" tabindex="0">
+    <span class="card__kicker" id="card-kicker"></span>
+    <h2 class="card__title" id="card-title"></h2>
+    <p class="card__text" id="card-text"></p>
+  </article>
+
+  <div class="junction" id="junction" hidden>
+    <span class="junction__head" id="junction-head">Incrocio</span>
+    <div class="signs" id="signs" role="radiogroup" aria-label="Scegli la direzione"></div>
+    <p class="junction__hint"><kbd>←</kbd> <kbd>→</kbd> per scegliere · <kbd>↑</kbd> dritto</p>
+  </div>
+
+  <button class="touch-arrow touch-arrow--left" id="touch-left" type="button" aria-label="Scegli la via più a sinistra" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="touch-arrow touch-arrow--right" id="touch-right" type="button" aria-label="Scegli la via più a destra" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <!-- Blocco 4.5: acceleratore sul telefono, da tenere premuto (compare se è attivo nella schermata iniziale o nella pausa) -->
+  <button class="boost-btn" id="btn-boost" type="button" hidden aria-label="Accelera: tieni premuto">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13l6-6 6 6M6 19l6-6 6 6"/></svg>
+    <span>Accelera</span>
+  </button>
+
+  <!-- Volo libero V-22 Osprey: comandi touch smartphone -->
+  <div class="heli-touch" id="heli-touch" hidden>
+    <div class="heli-dpad">
+      <button class="heli-btn heli-btn--up" id="btn-heli-up" type="button" aria-label="Spinta avanti">▲</button>
+      <div class="heli-dpad__row">
+        <button class="heli-btn heli-btn--left" id="btn-heli-left" type="button" aria-label="Vira a sinistra">◀</button>
+        <button class="heli-btn heli-btn--down" id="btn-heli-down" type="button" aria-label="Frena o retromarcia">▼</button>
+        <button class="heli-btn heli-btn--right" id="btn-heli-right" type="button" aria-label="Vira a destra">▶</button>
+      </div>
+    </div>
+    <div class="heli-altitude">
+      <button class="heli-btn heli-btn--climb" id="btn-heli-climb" type="button" aria-label="Sali di quota">▲ Quota</button>
+      <button class="heli-btn heli-btn--descend" id="btn-heli-descend" type="button" aria-label="Scendi di quota">▼ Quota</button>
+    </div>
+  </div>
+
+  <div class="tour-hud" id="tour-hud" role="region" aria-label="Giro guidato" hidden>
+    <span class="tour-hud__badge"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4v4l2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Giro guidato</span>
+    <span class="tour-hud__info" id="tour-hud-info" aria-live="polite">Tappa 1 di 14: Ponte Acquedotto</span>
+    <div class="tour-hud__actions">
+      <button class="tour-hud__btn" id="btn-tour-skip" type="button" aria-label="Passa alla prossima tappa" title="Passa alla prossima tappa">Prossima</button>
+      <button class="tour-hud__btn tour-hud__btn--exit" id="btn-tour-exit" type="button" aria-label="Esci dal giro guidato" aria-keyshortcuts="Escape" title="Esci dal giro guidato (Esc)">Esci</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status">Cartolina salvata!</div>
+</div>
+
+<!-- Menu di pausa: compare solo quando il mezzo è fermo -->
+<div class="pause" id="pause" hidden>
+  <div class="pause__sheet" id="pause-sheet" role="dialog" aria-modal="false" aria-labelledby="pause-title">
+    <header class="pause__head">
+      <div>
+        <p class="eyebrow">In pausa</p>
+        <h2 class="pause__title" id="pause-title">Via Fontana la Stella</h2>
+      </div>
+      <button class="btn-primary btn-resume" id="btn-resume" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>
+        Riprendi
+      </button>
+    </header>
+
+    <section aria-labelledby="pause-picker-label">
+      <h3 class="pause__h" id="pause-picker-label">Cambia mezzo</h3>
+      <div class="picker" id="pause-picker" role="radiogroup" aria-labelledby="pause-picker-label"></div>
+    </section>
+
+    <section aria-labelledby="pause-tour-label">
+      <h3 class="pause__h" id="pause-tour-label">Giro guidato</h3>
+      <button class="sound-switch" id="btn-pause-tour" type="button" role="switch" aria-checked="false">
+        <span class="sound-switch__track" aria-hidden="true"><span class="sound-switch__dot"></span></span>
+        <span class="sound-switch__text"><strong>Giro dei monumenti</strong><small id="pause-tour-status">Percorso guidato tra le 14 tappe storiche e culturali</small></span>
+      </button>
+    </section>
+
+    <section aria-labelledby="pause-boost-label" id="pause-boost" hidden>
+      <h3 class="pause__h" id="pause-boost-label">Guida</h3>
+      <button class="sound-switch" id="btn-pause-boost" type="button" role="switch" aria-checked="false">
+        <span class="sound-switch__track" aria-hidden="true"><span class="sound-switch__dot"></span></span>
+        <span class="sound-switch__text"><strong>Acceleratore</strong><small>Con almeno 6&nbsp;GB di memoria: un pulsante da tenere premuto porta i mezzi alla loro velocità massima. Per l’esperienza migliore usa un computer.</small></span>
+      </button>
+    </section>
+
+    <section aria-labelledby="pause-sound-label">
+      <h3 class="pause__h" id="pause-sound-label">Suoni</h3>
+      <button class="sound-switch" id="btn-forest-sound" type="button" role="switch" aria-checked="true">
+        <span class="sound-switch__track" aria-hidden="true"><span class="sound-switch__dot"></span></span>
+        <span class="sound-switch__text"><strong id="forest-sound-title">Suoni del bosco</strong><small id="forest-sound-hint">Uccelli e animali dentro il Bosco Difesa Grande; vento e corvi al Casino di Meninni</small></span>
+      </button>
+    </section>
+
+    <section aria-labelledby="pause-lang-label">
+      <h3 class="pause__h" id="pause-lang-label">Lingua / Language</h3>
+      <div class="lang-pills" role="radiogroup" aria-labelledby="pause-lang-label">
+        <button class="pill-lang is-selected" id="btn-lang-it" type="button" role="radio" aria-checked="true">🇮🇹 Italiano</button>
+        <button class="pill-lang" id="btn-lang-en" type="button" role="radio" aria-checked="false">🇬🇧 English</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="pause-map-label">
+      <h3 class="pause__h" id="pause-map-label">Vai a un luogo</h3>
+      <p class="pause__hint">Trascina la mappa per spostarti e avvicinati con la rotella o con due dita. Tocca un luogo, una via, un’etichetta nel diorama o un nome qui sotto: il viaggio riprende da lì.</p>
+      <div class="bigmap">
+        <canvas id="bigmap" tabindex="0" aria-label="Mappa di Gravina con i luoghi d’interesse: frecce per spostarsi, più e meno per lo zoom"></canvas>
+        <div class="map-tools">
+          <button class="map-tool" id="map-in" type="button" aria-label="Avvicina la mappa">+</button>
+          <button class="map-tool" id="map-out" type="button" aria-label="Allontana la mappa">−</button>
+        </div>
+        <button class="map-home" id="map-home" type="button">Centro storico</button>
+        <p class="attribution attribution--overlay" aria-hidden="true">© OpenStreetMap contributors · Copernicus WorldDEM-30 © DLR, Airbus<span class="attribution__dtm"> · © Regione Puglia</span></p>
+      </div>
+      <p class="attribution attribution--map">Mappa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), via <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>. Quote del terreno: <span lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span>. Canyon e centro storico: DTM © Regione Puglia, SIT Puglia, licenza <a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>.</p>
+      <div class="map-pick" id="map-pick">
+        <span class="map-pick__name" id="map-pick-name">Nessun luogo selezionato</span>
+        <button class="btn-go" id="map-go" type="button" disabled>Vai qui</button>
+      </div>
+      <div class="poi-groups" id="poi-list"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Dissolvenza per il teletrasporto -->
+<div class="fade" id="fade" aria-hidden="true"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
