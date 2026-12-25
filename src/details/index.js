@@ -314,6 +314,13 @@ const Details = {
       }
       for (const [y, h, s, c] of F.cornici ?? []) f.box(L + s * 0.6, h, s, C(c ?? stone), 0, g0 + y, 0.08 + s / 2);
       for (const [x, y0, y1, w = 0.4, c] of F.lesene ?? []) f.box(w, y1 - y0, 0.12, C(c ?? stone), X(x), g0 + y0, 0.14);
+      if (F.frontone) {   // timpano triangolare sopra il cornicione: [x0, x1, quota della base, altezza, colore della cornice]
+        const [x0, x1, y, h, c] = F.frontone, w = x1 - x0, xm = X((x0 + x1) / 2), sh = new THREE.Shape();
+        sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.closePath();
+        far.add(new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false }), C(F.muro), xm, g0 + y, -0.22);
+        const lato = Math.hypot(w / 2, h), angolo = Math.atan2(h, w / 2);
+        for (const s of [-1, 1]) far.box(lato + 0.2, 0.22, 0.45, C(c ?? stone), xm + s * w / 4, g0 + y + h / 2 - 0.05, 0.02, -s * angolo);
+      }
       for (const o of F.apri ?? []) {
         for (const x of o.x) {
           const u = X(x), w = o.w, h = o.h, y = o.y === 0 ? street(x) : g0 + o.y;
@@ -370,10 +377,10 @@ const Details = {
           }
         }
       }
-      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; ringhiera «=#colore»: parapetto pieno alto 1 m; mens: assi delle mensole; tipo 'fasce': sbarre orizzontali, 'pieno': parapetto in muratura, 'tettoia': solo il solaio (pensilina)
+      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; ringhiera «=#colore»: parapetto pieno alto 1 m; mens: assi delle mensole; tipo 'fasce': sbarre orizzontali, 'pieno': parapetto in muratura, 'tettoia': solo il solaio (pensilina), 'cima': ringhiera in cima al muro
         const pieno = ring?.startsWith('=');
         const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring.replace('=', '')) : iron;
-        if (y > alto - 1.2) continue;
+        if (y > alto - 1.2 && tipo !== 'cima') continue;   // 'cima': ringhiera di terrazza posata in cima al muro
         if (pieno) {
           f.box(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
           f.box(w, 1.0, 0.08, rg, u, yy, 0.08 + d - 0.04);
