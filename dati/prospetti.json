@@ -8664,6 +8664,56 @@
     "balconi": [[1.6,9.8,4.2,0.85,"#cfc5ab","#9a938a"]]
   },
   {
+    "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (casa crema con la scala)",
+    "nota": "Via Nunzio Ingannamorte, casa crema con l'ingresso in cima alla scala (lato est, nello slargo; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ 40.8182224,16.4158154, heading 45-100). Si vede: porta rialzata sopra la scala, finestra col davanzale, nicchia, pluviale scuro, cornice marcapiano, finestra al secondo piano (col condizionatore, non modellato). La scala è resa a gradini sul muro. Quote indicative.",
+    "a": [206.7,95.6],
+    "b": [205.6,90.3],
+    "alto": 11.5,
+    "muro": "#d9ceb0",
+    "chiaro": 0.08,
+    "cornici": [
+      [7,0.3,0.15,"#c6b996"],
+      [11.1,0.35,0.2,"#c6b996"]
+    ],
+    "lesene": [
+      [1.55,0,1.75,0.5,"#b9b2a0"],
+      [2.05,0,1.45,0.5,"#b9b2a0"],
+      [2.55,0,1.15,0.5,"#b9b2a0"],
+      [3.05,0,0.85,0.5,"#b9b2a0"],
+      [3.55,0,0.55,0.5,"#b9b2a0"],
+      [4.05,0,0.28,0.5,"#b9b2a0"],
+      [3.75,0,11.3,0.14,"#4a4238"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.95],"y":1.85,"w":0.9,"h":2.3,"c":"#cfc4a8","p":"#7c2e24"},
+      {"t":"f","x":[2.3],"y":3.3,"w":0.95,"h":1.75,"c":"#d0c5a8","p":"#8a8468"},
+      {"t":"cieca","x":[3.15],"y":3.6,"w":0.35,"h":0.65,"c":"#c0b598","p":"#8a8268","fr":0.05},
+      {"t":"f","x":[2.5],"y":8,"w":1.05,"h":1.45,"c":"#d0c5a8","p":"#9a9282"}
+    ]
+  },
+  {
+    "fonte": "SV 64 Via N. Ingannamorte, gen 2012 (casa bianca al n. 64)",
+    "nota": "Via Nunzio Ingannamorte, casa bianca tra lo slargo della scala e Via Pasquale Cassese (lato est; SV 64 Via Nunzio Ingannamorte, gen 2012, pano 6LXgSq6ydW21N4H-Af5Fvw 40.8183009,16.4158372, heading 60-150). Si vede: pluviale chiaro, finestrella con la grata, porta, portafinestra bassa con la ringhiera bianca, sopra un balcone coi panni. Visto da un metro e mezzo: quote indicative.",
+    "a": [208.5,103.8],
+    "b": [206.7,95.6],
+    "alto": 8.3,
+    "muro": "#ded8c6",
+    "chiaro": 0.1,
+    "cornici": [[7.95,0.35,0.3,"#b98a5a"]],
+    "lesene": [[2.5,0,8.1,0.16,"#efede6"]],
+    "apri": [
+      {"t":"f","x":[3.6],"y":1.05,"w":1.15,"h":0.75,"c":"#c9c2ae","p":"#3a3630"},
+      {"t":"porta","x":[7.1],"y":0,"w":0.95,"h":2.2,"c":"#d6cfbc","p":"#8a3a28"},
+      {"t":"pf","x":[7.1],"y":2.55,"w":0.95,"h":2.1,"c":"#d6cfbc","p":"#9a6e48"},
+      {"t":"pf","x":[6.2],"y":5.2,"w":1,"h":2.2,"c":"#d6cfbc","p":"#7a5a3c"}
+    ],
+    "balconi": [
+      [6.35,7.95,2.55,0.5,"#cfc8b6","#e6e4de"],
+      [4.4,8.1,5.2,0.6,"#cfc8b6","#5c564c"],
+      [0,8.4,8.3,0.05,"#cfc8b6","#5c564c"]
+    ]
+  },
+  {
     "fonte": "SV 58 Via N. Ingannamorte, gen 2012 (n. 39, estremità nord)",
     "nota": "Via Nunzio Ingannamorte n. 39, estremità nord del palazzo con le logge (lato ovest; SV 58 Via Nunzio Ingannamorte, gen 2012, pano K99WiQq0Abn0aqTTeDU_rQ, heading 320). Si vede: fine del lungo balcone, porticina di lamiera, finestrella in alto. Quote indicative.",
     "a": [202.5,95.2],
