@@ -8942,6 +8942,65 @@
       [6.1,12.7,5.3,0.75,"#d9d9d6","#2a2a2c"]
     ],
     "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 154-156 Corso Aldo Moro, ott 2025 (villino)",
+    "nota": "Corso Aldo Moro, lato ovest: villino color crema col tetto scuro sporgente, dietro il giardino (SV «154» e «156 Corso Aldo Moro», ott 2025, pano g6ulwgd-dhEPMv3_VaUMXg 40.8247432,16.4186891 e 0V2_dEm-KdDDm9QXCnrrOg 40.8246475,16.4186596): portone ad arco sotto il balcone sorretto dalle colonne, parapetto a croci, finestre doppie con persiane marroni su due piani. Posizioni indicative (±0,6 m), la facciata è sul filo del dato. Cancellata, muretto e piante del giardino NON modellati.",
+    "alto": 11,
+    "muro": "#ead2c0",
+    "base": [0.9,"#cfc4b0"],
+    "cornici": [
+      [5.25,0.18,0.1,"#efebe1"],
+      [6.25,0.12,0.06,"#efebe1"],
+      [9.75,0.3,0.14,"#efebe1"],
+      [10.55,0.28,1,"#46362f"],
+      [10.83,0.17,0.8,"#5a4438"]
+    ],
+    "corpo": [8,"#5e4438",9],
+    "a": [433.75,807.25],
+    "b": [436.26,818.17],
+    "apri": [
+      {"t":"f","x":[1.05,2.3],"y":2.1,"w":0.95,"h":2.1,"c":"#efebe1","fr":0.12,"p":"#6b4a46"},
+      {"t":"arco","x":[7.05],"y":0.9,"w":1.8,"h":4.1,"c":"#efebe1","p":"#2d3530"},
+      {"t":"f","x":[1.05,2.3],"y":7.05,"w":0.95,"h":2.1,"c":"#efebe1","fr":0.12,"p":"#6b4a46"},
+      {"t":"pf","x":[7],"y":6.6,"w":1.4,"h":2.7,"c":"#efebe1","fr":0.14,"p":"#6b4a46"}
+    ],
+    "lesene": [
+      [5.3,0.9,6.4,0.55,"#e9e3d5"],
+      [8.7,0.9,6.4,0.55,"#e9e3d5"]
+    ],
+    "balconi": [[4.8,9.1,6.55,1.4,"#ddd5c2","#e6dfcd",[5.3,8.7],"fasce"]]
+  },
+  {
+    "fonte": "SV 156 Corso Aldo Moro, ott 2025 (villino, ala)",
+    "nota": "Corso Aldo Moro, lato ovest: ala destra del villino, più bassa, col terrazzo e la balaustra (SV «156 Corso Aldo Moro», ott 2025, pano g6ulwgd-dhEPMv3_VaUMXg 40.8247432,16.4186891, heading 284, pitch 22/40). Finestra del primo piano dietro l’albero: indicativa. Cancellata e muretto non modellati.",
+    "alto": 10.45,
+    "muro": "#ead2c0",
+    "base": [0.9,"#cfc4b0"],
+    "cornici": [
+      [5.25,0.18,0.1,"#efebe1"],
+      [10.15,0.3,0.14,"#efebe1"]
+    ],
+    "a": [436.26,818.17],
+    "b": [437.25,822.5],
+    "apri": [
+      {"t":"f","x":[0.5,1.45],"y":2.1,"w":0.75,"h":2.1,"c":"#efebe1","fr":0.12,"p":"#6b4a46"},
+      {"t":"f","x":[0.95],"y":6.7,"w":1.3,"h":2,"c":"#efebe1","fr":0.14,"p":"#6b4a46"}
+    ],
+    "lesene": [
+      [0.15,10.45,11.35,0.14,"#efebe1"],
+      [0.65,10.45,11.35,0.14,"#efebe1"],
+      [1.15,10.45,11.35,0.14,"#efebe1"],
+      [1.65,10.45,11.35,0.14,"#efebe1"],
+      [2.15,10.45,11.35,0.14,"#efebe1"],
+      [2.65,10.45,11.35,0.14,"#efebe1"],
+      [3.15,10.45,11.35,0.14,"#efebe1"],
+      [3.65,10.45,11.35,0.14,"#efebe1"],
+      [4.15,10.45,11.35,0.14,"#efebe1"],
+      [2.2,11.35,11.5,4.3,"#efebe1"]
+    ],
+    "balconi": [],
+    "corpo": [7,"#9d968a",9]
   }
 ]
 }
