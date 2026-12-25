@@ -8609,6 +8609,61 @@
       [0.45,3.35,11.25,0.6,"#8d857a","#2f2c2a"],
       [6.45,9.25,11.25,0.6,"#8d857a","#2f2c2a"]
     ]
+  },
+  {
+    "fonte": "SV 14 Via Garibaldi, ott 2025 (casa crema col portone di legno)",
+    "nota": "Via Garibaldi, lato ovest, casa chiara accanto al palazzo ocra: piano terra color crema col portone di legno ad arco e la grata bassa; al piano nobile porta-finestra con la tettoia di canne, finestrella e lungo balcone sulle mensole (continua sulla parte grigia); finestrella al secondo piano. SV 12-14 Via G. Garibaldi, ott 2025: pano x3oKz_58Y4R90tydgQi_HQ (heading 250, pitch 8/30/48). Tettoia, climatizzatore, targa e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [424.8,122.7],
+    "b": [423,127.5],
+    "alto": 14.2,
+    "muro": "#c7b4aa",
+    "base": [5.2,"#cbc0a2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.2,0.2,0.14,"#aca396"],
+      [13.8,0.35,0.28,"#b5aa9c"]
+    ],
+    "apri": [
+      {"t":"f","x":[2],"y":0.05,"w":0.8,"h":0.7,"c":"#8d877d","p":"#3a3630"},
+      {"t":"arco","x":[3.9],"y":0,"w":2.1,"h":4.1,"c":"#aaa79f","p":"#5a3c34","fr":0.3},
+      {"t":"f","x":[1.7],"y":6.4,"w":1.1,"h":1.1,"c":"#b6aea2","p":"#5b3f34"},
+      {"t":"pf","x":[4.2],"y":6,"w":1.3,"h":2.8,"c":"#b6aea2","p":"#6b4538"},
+      {"t":"f","x":[4],"y":10.3,"w":0.9,"h":1,"c":"#b6aea2","p":"#3a3634"}
+    ],
+    "balconi": [[0.6,5.13,6,0.9,"#8d857a","#2f2c2a"]]
+  },
+  {
+    "fonte": "SV 20 Via Garibaldi, ott 2025 (palazzina dai balconi verdi)",
+    "nota": "Via Garibaldi, lato ovest, palazzina a tre assi: porta grigia nella cornice chiara, grande portale ad arco con la lunetta di ferro, porticina bianca con la finestrella murata sopra e grate basse; tre balconcini per piano con le persiane verdi sulle mensole di pietra. SV 16-20 Via G. Garibaldi, ott 2025: pano l_9a3OT9colxiO2oMJxVqg e uI755fJhnOKlcj0bvaEsqQ (heading 250). Numero civico, contatori, tubi e cavi non modellati; il piano alto si vede di scorcio.",
+    "a": [421.01,135.02],
+    "b": [417.26,146.52],
+    "alto": 15.8,
+    "muro": "#c2b4a5",
+    "base": [5,"#b2aca2"],
+    "corpo": [4,"#a8876c"],
+    "cornici": [
+      [5.2,0.18,0.12,"#aca396"],
+      [15.4,0.35,0.3,"#b5aa9c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.6],"y":0,"w":1.15,"h":2.8,"c":"#cbc6bc","p":"#777b78","fr":0.3},
+      {"t":"arco","x":[5.75],"y":0,"w":2.35,"h":4.6,"c":"#a8a296","p":"#b9bdb6","fr":0.4},
+      {"t":"porta","x":[9.45],"y":0,"w":1.05,"h":2.45,"c":"#dcd8d0","p":"#9fb0aa","fr":0.4},
+      {"t":"cieca","x":[9.4],"y":3.2,"w":0.95,"h":0.9,"c":"#a59e92","p":"#6c645a"},
+      {"t":"f","x":[1.3],"y":0.05,"w":0.55,"h":0.55,"c":"#8d877d","p":"#3a3630"},
+      {"t":"f","x":[10.75],"y":0.05,"w":0.55,"h":0.55,"c":"#8d877d","p":"#3a3630"},
+      {"t":"pf","x":[2.6,5.75],"y":6,"w":1.15,"h":2.7,"c":"#bdb4a6","p":"#5f8a72"},
+      {"t":"pf","x":[9.45],"y":6,"w":1,"h":2.6,"c":"#bdb4a6","p":"#4f7a62"},
+      {"t":"pf","x":[2.6,5.75,9.45],"y":11,"w":1,"h":2.4,"c":"#bdb4a6","p":"#5f8a72"}
+    ],
+    "balconi": [
+      [1.5,3.7,6,0.75,"#8d857a","#2f2c2a"],
+      [4.35,7.15,6,0.75,"#8d857a","#2f2c2a"],
+      [8.45,10.45,6,0.7,"#8d857a","#2e3a30"],
+      [1.7,3.5,11,0.6,"#8d857a","#2f2c2a"],
+      [4.85,6.65,11,0.6,"#8d857a","#2f2c2a"],
+      [8.55,10.35,11,0.6,"#8d857a","#2f2c2a"]
+    ]
   }
 ]
 }
