@@ -9431,6 +9431,37 @@
       [9.5,12.3,4.4,0.8,"#dedbd2","#3d4146"]
     ],
     "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 4 Via Piave, mag 2025 (retro moderno in vetro scuro)",
+    "nota": "Via Piave, lato sud: retro moderno del palazzo grigio del Corso, in vetro scuro (SV «4» e «10 Via Piave», mag 2025, pano E8-L8QT3qjpiV3mo8s9cUw 40.8241628,16.4187257, heading 193, pitch 25): vetrate al piano terra, tre ordini di balconi coi parapetti di vetro scuro e lo spigolo bianco verso il Corso. Allo scatto era ancora un cantiere (recinzione e bagno chimico non modellati). Posizioni indicative (±0,6 m).",
+    "alto": 11.7,
+    "muro": "#2c3036",
+    "cornici": [],
+    "a": [453.98,744.59],
+    "b": [439.25,748.25],
+    "apri": [
+      {"t":"vetrina","x":[3.3],"y":0,"w":4.3,"h":3.9,"c":"#4a4d52","fr":0.08},
+      {"t":"vetrina","x":[10.1],"y":0,"w":6.9,"h":3.9,"c":"#4a4d52","fr":0.08},
+      {"t":"pf","x":[4.1,9.3,11.3],"y":4.3,"w":1.2,"h":2.3,"c":"#3c4047","fr":0.06},
+      {"t":"pf","x":[4.1,9.3,11.3],"y":7.2,"w":1.2,"h":2.3,"c":"#3c4047","fr":0.06}
+    ],
+    "lesene": [
+      [0.55,0,3.95,0.95,"#1f2125"],
+      [6,0,3.95,0.95,"#1f2125"],
+      [8.7,0.05,3.9,0.12,"#1f2125"],
+      [11.3,0.05,3.9,0.12,"#1f2125"],
+      [14.5,0,11.7,1.25,"#e8e6df"],
+      [14.5,4.75,5.1,1.45,"#dcd9d0"],
+      [14.5,10.35,10.85,1.45,"#dcd9d0"]
+    ],
+    "balconi": [
+      [1.7,12.5,4.2,1.25,"#d5d0c4","=#222a36"],
+      [1.7,5.3,7.1,1.25,"#d5d0c4","=#222a36"],
+      [7.6,12.5,7.1,1.25,"#d5d0c4","=#222a36"],
+      [1.7,12.6,10.1,1.3,"#d5d0c4","=#222a36"]
+    ],
+    "corpo": [7,"#9d968a",9]
   }
 ]
 }
