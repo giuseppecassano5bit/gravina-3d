@@ -9262,6 +9262,107 @@
     "corpo": [7,"#9d968a",9]
   },
   {
+    "fonte": "SV 75-81 Via Gianberardino Panni, mag 2025 (palazzo rosa, fianco sud)",
+    "nota": "Via Gianberardino Panni, lato nord: fianco del palazzo rosa neoclassico d’angolo col Corso (SV «75» e «81 Via Gianberardino Panni», mag 2025, pano CMtQ-2ad8zkebBJIHv0qBQ 40.8238485,16.4179443 e upNd99jdzGJAo8KAvm6YGw 40.8238035,16.4181777, heading 13, pitch 20/42): stessa architettura del fronte: finestre ad arco al piano terra (una grande con la finestrella), un portone di legno, sei porte-finestre col timpano alternato su balconi a balaustrini, lesene e cornicione. Posizioni indicative (±0,6 m). Cartelli, centraline e pluviali non modellati.",
+    "alto": 14.2,
+    "muro": "#e0957a",
+    "base": [0.9,"#cbbd9f"],
+    "cornici": [
+      [6.3,0.18,0.12,"#e6dfcc"],
+      [6.95,0.2,0.18,"#e6dfcc"],
+      [12.75,0.28,0.14,"#e6dfcc"],
+      [13.45,0.35,0.35,"#d9d0bb"],
+      [13.8,0.4,0.75,"#cfc5ae"]
+    ],
+    "corpo": [7,"#a39a8c",9],
+    "a": [380.78,723.35],
+    "b": [414.75,715.5],
+    "apri": [
+      {"t":"arco","x":[3.5,13.95,19.4,32.3],"y":1.6,"w":1.5,"h":2.6,"c":"#e6dfcc","p":"#dd9079","cieca":true},
+      {"t":"arco","x":[8.7],"y":1.6,"w":2.6,"h":3.9,"c":"#e6dfcc","p":"#dd9079","cieca":true},
+      {"t":"arco","x":[25.2],"y":0,"w":1.55,"h":4.05,"c":"#e6dfcc","p":"#6e4a2e"},
+      {"t":"pf","x":[3.5,13.95,25.2],"y":7.15,"w":1.4,"h":3.45,"c":"#e6dfcc","fr":0.22,"p":"#d9d8d2","tim":"cappello"},
+      {"t":"pf","x":[8.55,19.4,32.3],"y":7.15,"w":1.4,"h":3.45,"c":"#e6dfcc","fr":0.22,"p":"#d9d8d2","tim":"lunetta"}
+    ],
+    "lesene": [
+      [3.5,1.7,3.55,1.2,"#4b4e48"],
+      [13.95,1.7,3.55,1.2,"#4b4e48"],
+      [19.4,1.7,3.55,1.2,"#4b4e48"],
+      [32.3,1.7,3.55,1.2,"#4b4e48"],
+      [8.7,1.8,3.1,1.25,"#4b4e48"],
+      [0.45,0.9,6.4,0.55,"#e6dfcc"],
+      [0.45,7.1,12.8,0.55,"#e6dfcc"],
+      [6,0.9,6.4,0.55,"#e6dfcc"],
+      [6,7.1,12.8,0.55,"#e6dfcc"],
+      [11.5,0.9,6.4,0.55,"#e6dfcc"],
+      [11.5,7.1,12.8,0.55,"#e6dfcc"],
+      [16.8,0.9,6.4,0.55,"#e6dfcc"],
+      [16.8,7.1,12.8,0.55,"#e6dfcc"],
+      [22.2,0.9,6.4,0.55,"#e6dfcc"],
+      [22.2,7.1,12.8,0.55,"#e6dfcc"],
+      [34.4,0.9,6.4,0.55,"#e6dfcc"],
+      [34.4,7.1,12.8,0.55,"#e6dfcc"],
+      [28.6,0.9,6.4,1,"#e6dfcc"],
+      [28.6,7.1,12.8,1,"#e6dfcc"],
+      [3.5,10.78,11,2.1,"#e6dfcc"],
+      [8.55,10.78,11,2.1,"#e6dfcc"],
+      [13.95,10.78,11,2.1,"#e6dfcc"],
+      [19.4,10.78,11,2.1,"#e6dfcc"],
+      [25.2,10.78,11,2.1,"#e6dfcc"],
+      [32.3,10.78,11,2.1,"#e6dfcc"]
+    ],
+    "balconi": [
+      [1.9,5.1,7.15,0.8,"#e2dccb","#e6dfcc",[2.4,4.6]],
+      [6.95,10.15,7.15,0.8,"#e2dccb","#e6dfcc",[7.45,9.65]],
+      [12.35,15.55,7.15,0.8,"#e2dccb","#e6dfcc",[12.85,15.05]],
+      [17.8,21,7.15,0.8,"#e2dccb","#e6dfcc",[18.3,20.5]],
+      [23.6,26.8,7.15,0.8,"#e2dccb","#e6dfcc",[24.1,26.3]],
+      [30,34.4,7.15,0.8,"#e2dccb","#e6dfcc",[30.6,32.2,33.8]]
+    ]
+  },
+  {
+    "fonte": "SV 73 Via Gianberardino Panni, mag 2025 (palazzo moderno)",
+    "nota": "Via Gianberardino Panni, lato nord: palazzo moderno chiaro accanto al palazzo rosa (SV «73 Via Gianberardino Panni», mag 2025, pano vzMSFst35-coTfpmZNNxtg 40.8238663,16.4178263, heading 13, pitch 28): al piano terra quattro serrande e il portone dorato, tre piani di balconi con la ringhiera chiara ai lati e le finestre strette a coppie al centro, attico sporgente. Posizioni indicative (±0,5 m). Insegna, condizionatori e piante non modellati; le porte-finestre dietro le ringhiere sono indicative.",
+    "alto": 14.8,
+    "muro": "#e3ddcd",
+    "cornici": [
+      [2.45,0.14,0.08,"#d9d3c4"],
+      [13,1.6,0.6,"#d8cfba"],
+      [14.6,0.2,0.65,"#cbc4b0"]
+    ],
+    "corpo": [7,"#9d968a",9],
+    "a": [365,727],
+    "b": [380.78,723.35],
+    "apri": [
+      {"t":"garage","x":[1.6],"y":0,"w":2.3,"h":2.2,"c":"#d9d3c4","fr":0.12,"p":"#a7a9a6"},
+      {"t":"garage","x":[5.2,11,14.6],"y":0,"w":2.6,"h":2.2,"c":"#d9d3c4","fr":0.12,"p":"#a7a9a6"},
+      {"t":"porta","x":[8.1],"y":0,"w":1.5,"h":2.3,"c":"#d9d3c4","fr":0.12,"p":"#b59a56"},
+      {"t":"f","x":[1.6],"y":3.8,"w":1.1,"h":1.5,"c":"#d9d3c4","fr":0.08,"p":"#8a847a"},
+      {"t":"f","x":[14.8],"y":3.8,"w":1.25,"h":1.5,"c":"#d9d3c4","fr":0.08,"p":"#6b4a3a"},
+      {"t":"pf","x":[5.6,10.9],"y":2.95,"w":1.1,"h":2.45,"c":"#d9d3c4","fr":0.08,"p":"#8a847a"},
+      {"t":"f","x":[7.55,8.7],"y":3.85,"w":0.72,"h":1.5,"c":"#d9d3c4","fr":0.08,"p":"#8a847a"},
+      {"t":"f","x":[7.55,8.7],"y":7,"w":0.72,"h":1.55,"c":"#d9d3c4","fr":0.08,"p":"#6b4a3a"},
+      {"t":"f","x":[7.55,8.7],"y":10.45,"w":0.72,"h":1.45,"c":"#d9d3c4","fr":0.08,"p":"#6b4a3a"},
+      {"t":"pf","x":[2.2,5,11.4,14.6],"y":6.3,"w":1.2,"h":2.4,"c":"#d9d3c4","fr":0.08,"p":"#8a847a"},
+      {"t":"pf","x":[2.2,5,11.4,14.6],"y":9.75,"w":1.2,"h":2.4,"c":"#d9d3c4","fr":0.08,"p":"#8a847a"}
+    ],
+    "lesene": [
+      [3.2,0,2.55,0.75,"#cbbfa6"],
+      [7.1,0,2.55,0.75,"#cbbfa6"],
+      [9.3,0,2.55,0.75,"#cbbfa6"],
+      [12.8,0,2.55,0.75,"#cbbfa6"],
+      [16,0,2.55,0.75,"#cbbfa6"]
+    ],
+    "balconi": [
+      [4.2,6.9,2.85,0.8,"#d9d2c0","#e9e7e1"],
+      [9.55,12.45,2.85,0.8,"#d9d2c0","#e9e7e1"],
+      [0.3,6.9,6.25,1,"#d9d2c0","#e9e7e1"],
+      [9.55,16.15,6.25,1,"#d9d2c0","#e9e7e1"],
+      [0.3,6.6,9.7,1,"#d9d2c0","#e9e7e1"],
+      [9.75,16.15,9.7,1,"#d9d2c0","#e9e7e1"]
+    ]
+  },
+  {
     "fonte": "SV 4-10 Via Piave, mag 2025 (palazzo di pietra, fianco)",
     "nota": "Via Piave, lato sud: fianco del palazzo di pietra chiara all’angolo col Corso (SV «4» e «10 Via Piave», mag 2025, pano E8-L8QT3qjpiV3mo8s9cUw 40.8241628,16.4187257 e cgeVDKHZfS6LhakgtsfKQw 40.8241403,16.4188424, heading 13, pitch 22): a terra tre finestre con la grata in specchiature incorniciate e il portone grigio, al primo piano quattro aperture con la cornice (le due centrali su un balcone in ferro), cornicione a dentelli reso liscio. Posizioni indicative (±0,4 m); il muro vero è circa un metro davanti al filo del dato. L’attico arretrato con le finestrelle, pluviali e contatori non modellati.",
     "alto": 11,
