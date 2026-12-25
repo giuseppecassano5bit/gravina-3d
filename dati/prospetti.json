@@ -9072,6 +9072,75 @@
       [12.3,0,1.2,1.9,"#b79a78"]
     ],
     "balconi": []
+  },
+  {
+    "fonte": "SV 2 Via Ferrante Maddalena, mag 2025 (fianco del palazzo rosa)",
+    "nota": "Via Ferrante Maddalena, lato nord: fianco del palazzo rosa all’angolo col Corso (SV «2 Via Ferrante Maddalena», mag 2025, pano 6W1fTnM3qi8Q0O6qTuWPpA 40.8242243,16.4183748, heading 13, pitch 22/40): porta murata ad arco, riquadro cieco, due finestre in cornice sopra, cornicioni. Posizioni indicative (±0,4 m); intonaco scrostato e cavi non modellati.",
+    "alto": 12,
+    "muro": "#e9c1b3",
+    "base": [1.4,"#d8ccbb"],
+    "cornici": [
+      [4.7,0.45,0.14,"#e6ddcc"],
+      [11.2,0.2,0.1,"#e6ddcc"],
+      [11.85,0.15,0.18,"#e6ddcc"]
+    ],
+    "a": [420.9,765.26],
+    "b": [426.75,763.75],
+    "apri": [
+      {"t":"arco","x":[2.85],"y":0,"w":1.85,"h":3,"c":"#e6ddcc","p":"#e5bfae","cieca":true},
+      {"t":"cieca","x":[3],"y":3.4,"w":0.95,"h":1,"c":"#e6ddcc","fr":0.2,"p":"#e9c2b2"},
+      {"t":"f","x":[2.9],"y":5.9,"w":1.1,"h":1.95,"c":"#e6ddcc","fr":0.22,"p":"#d9d4c8","tim":"cappello"},
+      {"t":"f","x":[2.9],"y":9.2,"w":0.95,"h":1.5,"c":"#e6ddcc","fr":0.2,"p":"#8d877c"}
+    ],
+    "lesene": [
+      [0.3,0,12,0.4,"#e6ddcc"],
+      [5.8,0,12,0.45,"#e6ddcc"]
+    ],
+    "balconi": [],
+    "corpo": [7,"#9d968a",9]
+  },
+  {
+    "fonte": "SV 2 Via Ferrante Maddalena, mag 2025 (palazzo di cemento)",
+    "nota": "Via Ferrante Maddalena, lato nord: palazzo di cemento accanto al palazzo rosa (SV «2 Via Ferrante Maddalena», mag 2025, pano 6W1fTnM3qi8Q0O6qTuWPpA 40.8242243,16.4183748, heading 13, pitch 22/40): al piano terra l’officina aperta, la porticina e la serranda, due piani di balconi coi parapetti pieni e le porte scure, in cima la pensilina. Posizioni indicative (±0,6 m); a ovest dei primi 4 m non si vede (non verificato). Insegne dell’officina non modellate.",
+    "alto": 12.6,
+    "muro": "#c8bfb0",
+    "cornici": [
+      [4.85,0.2,0.1,"#dcd3c0"],
+      [11.9,0.55,0.8,"#dcd3c0"]
+    ],
+    "a": [406.37,769],
+    "b": [420.9,765.26],
+    "apri": [
+      {"t":"garage","x":[12.9],"y":0,"w":2.4,"h":3.9,"c":"#c9bfae","fr":0.12,"p":"#8f8d86"},
+      {"t":"porta","x":[7.95],"y":0,"w":0.8,"h":1.9,"c":"#c9bfae","fr":0.06,"p":"#8f9290"},
+      {"t":"f","x":[9.9],"y":0.55,"w":1.3,"h":0.8,"c":"#c9bfae","fr":0.06,"p":"#77776f"},
+      {"t":"vetrina","x":[3.9],"y":0,"w":4.4,"h":4,"c":"#c9bfae","fr":0.12},
+      {"t":"garage","x":[8.3],"y":3,"w":2.4,"h":0.35,"c":"#c9bfae","fr":0.06,"p":"#6d6a62"},
+      {"t":"pf","x":[4,8.4,12.9],"y":5.4,"w":1.7,"h":2.2,"c":"#c9bfae","fr":0.08,"p":"#8a4f35"},
+      {"t":"pf","x":[4,8.4,12.9],"y":8.9,"w":1.7,"h":2.2,"c":"#c9bfae","fr":0.08,"p":"#8a4f35"}
+    ],
+    "lesene": [],
+    "balconi": [
+      [2.4,3.3,5.35,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [3.3,4.7,5.35,0.95,"#dcd3c0","#4c4c4c"],
+      [4.7,5.6,5.35,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [6.8,7.7,5.35,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [7.7,9.1,5.35,0.95,"#dcd3c0","#4c4c4c"],
+      [9.1,10,5.35,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [10.8,11.7,5.35,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [11.7,13.9,5.35,0.95,"#dcd3c0","#4c4c4c"],
+      [13.9,14.8,5.35,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [2.4,3.3,8.85,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [3.3,4.7,8.85,0.95,"#dcd3c0","#4c4c4c"],
+      [4.7,5.6,8.85,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [6.8,7.7,8.85,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [7.7,9.1,8.85,0.95,"#dcd3c0","#4c4c4c"],
+      [9.1,10,8.85,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [10.8,11.7,8.85,0.95,"#dcd3c0","#dcd3c0",null,"pieno"],
+      [11.7,13.9,8.85,0.95,"#dcd3c0","#4c4c4c"],
+      [13.9,14.8,8.85,0.95,"#dcd3c0","#dcd3c0",null,"pieno"]
+    ],
+    "corpo": [7,"#9d968a",9]
   }
 ]
 }
