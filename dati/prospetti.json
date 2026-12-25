@@ -9141,6 +9141,34 @@
       [17.3,20.9,6,0.7,"#cfc6b0","#2b2a28"],
       [22.3,26,6,0.7,"#cfc6b0","#2b2a28"]
     ]
+  },
+  {
+    "fonte": "SV 16 Via Vittorio Veneto, ott 2025 (palazzina chiara a quattro campate)",
+    "nota": "Via Vittorio Veneto 16, lato ovest: palazzina intonacata chiara a quattro campate: al piano terra la finestra con la grata, il portone a inferriata color legno con la lapide accanto (senza scritte) e la serranda; marcapiano; al primo piano finestre e il balcone sul portone, al secondo quattro finestre, sotto il cornicione quattro finestrelle; pluviali. SV 16 Via Vittorio Veneto, ott 2025: pano KqCbhsQsC4f4vyYZ1hW99w (heading 297, pitch 30 e 55). Lapide, lampione e cavi non modellati; il piede del muro è fuori dalla foto.",
+    "a": [258.94,195.26],
+    "b": [266.8,211.5],
+    "alto": 13.7,
+    "muro": "#e3cfae",
+    "base": [3.9,"#d6c2a0"],
+    "corpo": [4,"#b9b0a2"],
+    "cornici": [
+      [3.75,0.25,0.16,"#cdbb9c"],
+      [13.35,0.35,0.25,"#e8dcc4"]
+    ],
+    "lesene": [
+      [4.1,0,13.3,0.14,"#b39a80"],
+      [13.1,0,13.3,0.14,"#8a7460"]
+    ],
+    "apri": [
+      {"t":"f","x":[6.6],"y":1.7,"w":0.85,"h":1.8,"c":"#c9b594","p":"#55483a"},
+      {"t":"porta","x":[10.9],"y":0,"w":1.6,"h":3.5,"c":"#d8ccb0","p":"#a5803e","fr":0.2},
+      {"t":"garage","x":[14.95],"y":0,"w":1,"h":3.3,"c":"#c9b594","p":"#a9a89e"},
+      {"t":"f","x":[2.5,6.6,15.15],"y":5.45,"w":0.95,"h":1.65,"c":"#d6c6a8","p":"#7d7466"},
+      {"t":"pf","x":[10.85],"y":5.2,"w":1.05,"h":1.95,"c":"#d6c6a8","p":"#5e7aa0"},
+      {"t":"f","x":[2.5,6.6,10.85,15.15],"y":9,"w":0.9,"h":1.9,"c":"#d6c6a8","p":"#8a8070"},
+      {"t":"f","x":[2.5,6.6,10.85,15.15],"y":11.9,"w":0.75,"h":0.75,"c":"#d6c6a8","p":"#6a6258"}
+    ],
+    "balconi": [[9.35,12.4,5.2,0.8,"#cfbc9c","#8c8880"]]
   }
 ]
 }
