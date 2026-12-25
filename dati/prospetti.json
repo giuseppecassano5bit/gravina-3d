@@ -9427,6 +9427,45 @@
       {"t":"pf","x":[3.7],"y":4.9,"w":1,"h":2.3,"c":"#d2ccbc","p":"#8a6a48"}
     ],
     "balconi": [[2.2,5.3,4.9,0.7,"#b9b7ae","#d8d6d0"]]
+  },
+  {
+    "fonte": "SV 8 Via S. Nicola, lug 2022 (portale a conci e balcone verde)",
+    "nota": "Via San Nicola, casa bianca col portale a conci e la lunetta a raggiera (lato sud; SV 8 Via S. Nicola, lug 2022, pano GD-3I5R2vMhVfl-73zskHQ 40.8177831,16.416651, heading 255). Si vede: portone di legno ad arco con la cornice di conci e la raggiera in ferro, lungo balcone di ferro a pancia con la portafinestra dalle persiane verdi, finestrella con la grata, finestrella in alto, pluviale. Non modellato: cassette, cavi, fioriere.",
+    "a": [271.4,38.2],
+    "b": [267.7,44.1],
+    "alto": 9.9,
+    "muro": "#e8e5da",
+    "chiaro": 0.12,
+    "cornici": [[9.6,0.3,0.16,"#d6d0c0"]],
+    "lesene": [[0.75,0,8.6,0.12,"#d8d4c8"]],
+    "apri": [
+      {"t":"arco","x":[3.55],"y":0,"w":1.95,"h":3.25,"c":"#d9d2bf","p":"#5a3c2e"},
+      {"t":"f","x":[1.6],"y":4.75,"w":0.75,"h":0.7,"c":"#d6cfbc","p":"#5a554a","fr":0.07},
+      {"t":"pf","x":[3.7],"y":4.45,"w":1.25,"h":2.75,"c":"#d8d4c6","p":"#2f7a4a"},
+      {"t":"f","x":[2],"y":8.6,"w":0.45,"h":0.6,"c":"#d6cfbc","p":"#8a8a82","fr":0.07}
+    ],
+    "balconi": [[1.35,6,4.45,0.85,"#cfc8b4","#2c2e30"]]
+  },
+  {
+    "fonte": "SV 8 Via S. Nicola, lug 2022 (palazzo di tufo, finestra col cappello)",
+    "nota": "Via San Nicola, palazzo di tufo con le finestre incorniciate (lato sud, tratto ovest; SV 8 Via S. Nicola, lug 2022, pano GD-3I5R2vMhVfl-73zskHQ, heading 105-160). Si vede: finestra con l'inferriata al piano terra, grande finestra con la cornice di pietra e il cappello, finestrella, balcone in alto, finestrella, cornice marcapiano, lampione (non modellato).",
+    "a": [280,39.7],
+    "b": [274.3,37.9],
+    "alto": 14.2,
+    "muro": "#c9bfa8",
+    "chiaro": 0.06,
+    "cornici": [
+      [5,0.22,0.16,"#b7ac93"],
+      [13.8,0.45,0.25,"#b7ac93"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.65],"y":2.25,"w":1.1,"h":1.95,"c":"#bfb49b","p":"#4c473c","fr":0.1},
+      {"t":"f","x":[1.9],"y":6.35,"w":1.25,"h":2.4,"c":"#b5a88c","p":"#e8e8e4","tim":"cappello"},
+      {"t":"f","x":[3.95],"y":6.25,"w":0.65,"h":1.25,"c":"#b5a88c","p":"#dcdcd8"},
+      {"t":"pf","x":[1.3],"y":11,"w":0.95,"h":2.2,"c":"#b5a88c","p":"#6c5a48"},
+      {"t":"f","x":[4.05],"y":12.45,"w":0.65,"h":1.15,"c":"#b5a88c","p":"#4c4238"}
+    ],
+    "balconi": [[0.1,2.5,11,0.65,"#a99d82","#40403c"]]
   }
 ]
 }
