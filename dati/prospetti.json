@@ -4438,6 +4438,1009 @@
       {"t":"f","x":[3.4],"y":5,"w":1.35,"h":2.2,"c":"#cdbb97","fr":0.24,"p":"#7a432c","tim":"triangolo"},
       {"t":"porta","x":[3.5],"y":0,"w":1.4,"h":3,"c":"#cdbb97","fr":0.24,"p":"#6f7466"}
     ]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (casa gialla)",
+    "nota": "Via Borgo n. 1-2, fianco della casa gialla all'angolo con Via Matteotti (SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg 40.8171427,16.4157179). Si vede: scala esterna in ferro battuto che sale al pianerottolo (2,9 m) con la porta di legno; sotto, porta di bottega in cornice di pietra; marcapiano chiaro a 7,6 m; finestra con persiane marroni a 8,8 m; pluviale; cornice in cima a 12,2 m. Non modellato: la scala (solo il pianerottolo con la ringhiera), la lapide, l'oculo e i cavi.",
+    "a": [198.9,-25.7],
+    "b": [198.2,-30.6],
+    "alto": 12.9,
+    "muro": "#e6c57d",
+    "chiaro": 0.15,
+    "cornici": [
+      [7.55,0.14,0.06,"#f0e8d4"],
+      [12.2,0.7,0.18,"#f0e8d4"]
+    ],
+    "lesene": [[1.4,3.2,11.7,0.12,"#6b4a3c"]],
+    "apri": [
+      {"t":"vetrina","x":[4],"y":0,"w":1.3,"h":1.85,"c":"#dcd0b2"},
+      {"t":"porta","x":[3.85],"y":2.9,"w":1,"h":2.1,"c":"#e4d9bc","p":"#8c5b34"},
+      {"t":"f","x":[2.65],"y":8.8,"w":0.9,"h":1.4,"c":"#efe9da","p":"#6a3f30"}
+    ],
+    "balconi": [[3.2,4.9,2.9,0.4,"#dccfae","#6b4a36",[]]]
+  },
+  {
+    "fonte": "SV 2-4 Via Borgo, mag 2025 (casa bianca)",
+    "nota": "Via Borgo n. 3-7, casa bianca (SV 2 e 4 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg e zNZUQ2gW7F3ilwxm86mzpQ 40.8170554,16.4156808). Si vede, da nord: portone ad arco del n. 3 con la lunetta in ferro, grande finestra ad arco vetrata e oculo sopra; porta ad arco del n. 5, porta vetrata, porta di legno del n. 7, zoccolo di conci chiari; al primo piano due portefinestre a grata con balconi a ringhiera panciuta e pluviale rosa in mezzo; al secondo due balconi (uno coi vasi). Cima: cornice a 13,2 m; l'attico è nella riga seguente. Non modellato: scritte e targa, vasi dei balconi, cavi. La portafinestra del balcone del secondo piano a sud è non verificata.",
+    "a": [198.1,-30.55],
+    "b": [192.79,-40.95],
+    "alto": 13.4,
+    "muro": "#eae5d7",
+    "chiaro": 0.2,
+    "cornici": [[12.9,0.45,0.16,"#d9d0b8"]],
+    "lesene": [
+      [5.15,0,2.35,1.4,"#d8ccb0"],
+      [7.6,0,2.35,1,"#d8ccb0"],
+      [10.15,0,2.35,0.2,"#d8ccb0"],
+      [11.4,0,2.35,0.5,"#d8ccb0"],
+      [7.65,3,9.8,0.14,"#c98f7e"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":1.5,"h":3.2,"c":"#dcd4bf","p":"#d9d0bc"},
+      {"t":"arco","x":[6.45],"y":0,"w":0.9,"h":2.55,"c":"#dcd4bf","p":"#4d5a5c"},
+      {"t":"vetrina","x":[9.1],"y":0,"w":1.7,"h":2.3,"c":"#d8ccb0"},
+      {"t":"porta","x":[10.7],"y":0,"w":0.85,"h":2.4,"c":"#e4ddca","p":"#5a3825"},
+      {"t":"arco","x":[1.85],"y":5.55,"w":1.9,"h":4.1,"c":"#e0d6bc","p":"#7c90a6"},
+      {"t":"arco","x":[1.85],"y":10.5,"w":1.15,"h":0.95,"c":"#e0d6bc","p":"#6b665c","cieca":true},
+      {"t":"pf","x":[6.25,9],"y":3.5,"w":1,"h":2.6,"c":"#ece8dd","p":"#55585a"},
+      {"t":"pf","x":[6.3],"y":6.6,"w":1,"h":2.6,"c":"#ece8dd","p":"#7a5038"},
+      {"t":"pf","x":[9],"y":6.6,"w":1,"h":2.5,"c":"#ece8dd","p":"#5a4a40"}
+    ],
+    "balconi": [
+      [5.25,7.3,3.5,0.55,"#e6e1d4","#5d5e62",[]],
+      [7.98,10.05,3.5,0.55,"#e6e1d4","#5d5e62",[]],
+      [5,7.2,6.6,0.6,"#e6e1d4","#54504c",[]],
+      [8.2,10.3,6.6,0.55,"#e6e1d4","#54504c",[]]
+    ]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (attico della casa bianca)",
+    "nota": "Via Borgo n. 3-5, attico arretrato sopra la casa bianca (SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg, pitch 55): grande arco cieco e ringhiera della terrazza sopra il marcapiano; cima a 16,6 m (CTR 17,1). Fianchi e retro non verificati.",
+    "a": [196.29,-34.1],
+    "b": [194.47,-37.66],
+    "da": 13.3,
+    "alto": 16.6,
+    "muro": "#eae5d7",
+    "chiaro": 0.2,
+    "cornici": [[16.2,0.4,0.14,"#d9d0b8"]],
+    "apri": [{"t":"arco","x":[2],"y":13.4,"w":2.6,"h":2.3,"c":"#e4ddc9","p":"#ddd4bd","cieca":true}],
+    "balconi": [[0.4,3.6,13.4,0.1,"#e6e1d4","#6a6a6c",[]]]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (casa gialla, lato ovest)",
+    "nota": "Via Borgo, casa gialla di fronte al n. 2-3 (lato ovest, SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg 40.8171427,16.4157179, heading 265). Si vede: muro giallo con sfiati in basso, finestrella con persiana a listelli a 5,2 m, unità del condizionatore; sopra gli 8,8 m la parte bianca con una finestrella stretta; in cima il cornicione sporgente con la ringhiera della terrazza. Non modellato: cavi, lampione (c'è quello generato), rete da cantiere. La casa con la veranda è nella riga seguente.",
+    "a": [189.3,-33.7],
+    "b": [192.4,-25.9],
+    "alto": 11.7,
+    "muro": "#ece6d6",
+    "base": [8.8,"#e3c787"],
+    "chiaro": 0.12,
+    "cornici": [[11,0.5,0.35,"#e8dfc8"]],
+    "lesene": [[5.1,3,3.85,1.2,"#cfcdc4"]],
+    "apri": [
+      {"t":"cieca","x":[2.2,5.2],"y":1.45,"w":0.45,"h":0.5,"c":"#8a6a4a","p":"#4a3020","fr":0.05},
+      {"t":"cieca","x":[1.85],"y":5.2,"w":0.95,"h":1.2,"c":"#6a3b25","p":"#4e2c1c","fr":0.07},
+      {"t":"f","x":[3.05],"y":9,"w":0.5,"h":1.35,"c":"#d9d1bd","p":"#b5ac9a"}
+    ],
+    "balconi": [[0.15,8.25,11.45,0.1,"#ddd2b4","#4a443e",[]]]
+  },
+  {
+    "fonte": "SV 2 Via Borgo, mag 2025 (casa con la veranda)",
+    "nota": "Via Borgo, casa gialla con la veranda (lato ovest, SV 2 Via Borgo, mag 2025, pano aUAAKrIq9u88jDSLwreMxg, heading 225): portone di legno rosso, serranda, balcone in ferro con sopra la veranda chiusa a vetri. In OSM il palazzo ocra accanto sporge di 1,8 m: la facciata è disegnata sul risvolto di 2 m (lì il filo non è come nel vero). Non modellato: cartello «vendesi», citofoni.",
+    "a": [191.1,-34.5],
+    "b": [189.3,-33.7],
+    "alto": 11.5,
+    "muro": "#e3c787",
+    "chiaro": 0.12,
+    "cornici": [[11,0.45,0.2,"#e8dfc8"]],
+    "lesene": [
+      [0.12,3.45,7.6,0.1,"#6e6a64"],
+      [0.98,3.45,7.6,0.08,"#6e6a64"],
+      [1.84,3.45,7.6,0.1,"#6e6a64"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.55],"y":0,"w":0.85,"h":2.9,"c":"#d7ccb0","p":"#6e241c"},
+      {"t":"garage","x":[1.5],"y":0,"w":0.65,"h":2.75,"c":"#d7ccb0","p":"#6b655c"},
+      {"t":"vetrina","x":[0.98],"y":3.45,"w":1.65,"h":4.1,"c":"#8a857c"},
+      {"t":"f","x":[0.98],"y":8.4,"w":0.6,"h":1.2,"c":"#ece6d4","p":"#8a5a3a"}
+    ],
+    "balconi": [[0.03,1.94,3.4,0.55,"#e6e1d4","#4a4440",[]]]
+  },
+  {
+    "fonte": "SV 4-15 Via Borgo, mag 2025 (casa ocra)",
+    "nota": "Via Borgo, casa ocra di fronte al n. 5-9 (lato ovest, SV 4 e 15 Via Borgo, mag 2025, pano zNZUQ2gW7F3ilwxm86mzpQ 40.8170554,16.4156808 e 2RN6b5re1O_iqLGcDQwXcw 40.8169791,16.4156326). Si vede: portone ad arco a sud, finestra con l'inferriata, lungo balcone al primo piano con il grande vano in cornice bianca, portafinestra stretta con la ringhiera; sopra due balconi (uno coi vasi) al secondo piano e una finestrella in alto. Cima: la gronda CTR (14,4 m); le quote oltre i 10 m sono indicative. Non modellato: tubi, cavi, vasi.",
+    "a": [186.6,-44.3],
+    "b": [191.1,-34.5],
+    "alto": 14.3,
+    "muro": "#d4a579",
+    "chiaro": 0.08,
+    "cornici": [[13.8,0.45,0.18,"#dcc7a4"]],
+    "lesene": [
+      [0.6,0,0.95,1.2,"#8c8478"],
+      [3.4,0,0.95,1.7,"#8c8478"],
+      [7.05,0,11,0.13,"#b09578"],
+      [7.4,3.2,11,0.08,"#b09578"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.9],"y":0,"w":1.15,"h":3,"c":"#e4ded0","p":"#6b6a66"},
+      {"t":"f","x":[5.55],"y":2.95,"w":0.75,"h":1.15,"c":"#cfa47c","p":"#3a3632"},
+      {"t":"pf","x":[4.55],"y":4.6,"w":3,"h":3.4,"c":"#e6e2da","p":"#d3ccba"},
+      {"t":"pf","x":[8.2],"y":4.9,"w":0.95,"h":2.9,"c":"#e4dccb","p":"#cfc7b4"},
+      {"t":"pf","x":[1.8],"y":7.6,"w":0.95,"h":2.1,"c":"#e4dccb","p":"#8a6a50"},
+      {"t":"pf","x":[8.3],"y":7.85,"w":0.95,"h":2,"c":"#e4dccb","p":"#8a6a50"},
+      {"t":"f","x":[3.6],"y":10.4,"w":0.85,"h":1.3,"c":"#e4dccb","p":"#c9bfa8"}
+    ],
+    "balconi": [
+      [2.1,7.2,4.6,0.75,"#ddd5c4","#6a6660",[]],
+      [7.7,8.7,5,0.12,"#ddd5c4","#4a443e",[]],
+      [0.8,2.8,7.6,0.6,"#ddd5c4","#54504c",[]],
+      [7.5,9.1,7.85,0.6,"#ddd5c4","#54504c",[]]
+    ]
+  },
+  {
+    "fonte": "SV 15 Via Borgo, mag 2025 (serranda ocra)",
+    "nota": "Via Borgo n. 15 circa, stessa casa alta color pesca (metà nord; SV 15 Via Borgo, mag 2025, pano 2RN6b5re1O_iqLGcDQwXcw 40.8169791,16.4156326 e pano AQKAQgS9QEd4pmKyys--Sw). Si vede: finestra bassa con la serranda e il davanzale di pietra, secondo balcone con la portafinestra in cornice chiara, al secondo piano un balcone coi fiori, terrazza in cima. Non modellato: vasi, cavi, lampione, intonaco scrostato.",
+    "a": [185.1,-48.5],
+    "b": [186.6,-44.3],
+    "alto": 12.6,
+    "muro": "#e3b487",
+    "chiaro": 0.1,
+    "base": [1,"#8f8a78"],
+    "cornici": [[12.25,0.35,0.18,"#e9e0cc"]],
+    "lesene": [[1.6,0.83,0.95,1.45,"#d9c3a2"]],
+    "apri": [
+      {"t":"garage","x":[1.6],"y":0.95,"w":1.05,"h":1.65,"c":"#d9c3a2","p":"#6b655c","fr":0.2},
+      {"t":"pf","x":[1.3],"y":4.5,"w":1.05,"h":2.55,"c":"#ece6d8","p":"#54504a"},
+      {"t":"pf","x":[1.45],"y":8.5,"w":0.95,"h":2.1,"c":"#ece6d8","p":"#5a4a3a"}
+    ],
+    "balconi": [
+      [0.35,2.35,4.4,0.6,"#e6dfce","#34322e",[]],
+      [0.55,2.45,8.45,0.6,"#e6dfce","#34322e",[]],
+      [0,4.4,12.65,0.1,"#e6dfce","#3a3832",[]]
+    ]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (arco sul vicolo)",
+    "nota": "Via Borgo / Via Meucci, casa alta color pesca accanto all'arco (lato ovest; SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw 40.8168945,16.4155869 e SV 15 Via Borgo, pano 2RN6b5re1O_iqLGcDQwXcw), metà verso l'arco. Si vede: pluviale sulla spalla dell'arco, contatore, porta a serranda grigia in cornice chiara col gradino, zoccolo grigio, primo balcone (coi vasi) con la portafinestra, in alto una finestrella e la terrazza coi fiori. Non modellato: vasi, cavi, lampione. Misure a grandi linee (pano a 3 m dal muro).",
+    "a": [182.8,-52.1],
+    "b": [185.1,-48.5],
+    "alto": 12.6,
+    "muro": "#e3b487",
+    "chiaro": 0.1,
+    "base": [1,"#8f8a78"],
+    "cornici": [[12.25,0.35,0.18,"#e9e0cc"]],
+    "lesene": [[0.3,0,12.3,0.16,"#c9956a"]],
+    "apri": [
+      {"t":"cieca","x":[1.1],"y":1.3,"w":0.22,"h":0.36,"c":"#cfc7b4","p":"#8a8a84","fr":0.04},
+      {"t":"garage","x":[2.55],"y":0.2,"w":1.15,"h":2.65,"c":"#ece6d8","p":"#8b8a86","fr":0.24},
+      {"t":"pf","x":[2.8],"y":4.4,"w":0.95,"h":2.4,"c":"#ece6d8","p":"#4e4a44"},
+      {"t":"f","x":[2.4],"y":10.3,"w":0.6,"h":1.1,"c":"#ece6d8","p":"#6a5a48"}
+    ],
+    "balconi": [
+      [1.6,4.3,4.35,0.8,"#e6dfce","#34322e",[]],
+      [0.2,4.3,12.65,0.1,"#e6dfce","#3a3832",[]]
+    ]
+  },
+  {
+    "fonte": "SV 36 Via Corrado, mag 2025 (casa bianca, portone ad arco)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado) n. 36-38, casa bianca (lato ovest, SV 36 Via Corrado, mag 2025, pano 28uIbI1lKHnsLd3nsQ6tQw 40.8165388,16.4153358). Si vede: finestra con l'inferriata, serranda, grande portone di legno ad arco; al primo piano due balconi a ringhiera panciuta con le portefinestre (la nord con la cornice a mensola sopra); in alto un balcone, una finestrella e il cornicione. Non modellato: tubi, cavi, contatori, panni stesi e bracci per i fili; le quote oltre i 9 m sono indicative (CTR 11,8 m).",
+    "a": [157.5,-98.6],
+    "b": [162.25,-90.26],
+    "alto": 12.3,
+    "muro": "#e4dfd3",
+    "chiaro": 0.18,
+    "cornici": [
+      [3.95,0.13,0.08,"#cfc8b8"],
+      [11.8,0.45,0.2,"#cfc6b2"]
+    ],
+    "lesene": [
+      [1.62,2.25,3.75,0.05,"#5f594e"],
+      [1.95,2.25,3.75,0.05,"#5f594e"],
+      [2.3,2.25,3.75,0.05,"#5f594e"],
+      [7.45,7.5,8.95,1.7,"#cdc5b2"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.95],"y":2.25,"w":1.15,"h":1.5,"c":"#d3ccbb","p":"#3a332c"},
+      {"t":"garage","x":[3.95],"y":0,"w":1.2,"h":2.35,"c":"#d8d2c2","p":"#8d877b"},
+      {"t":"arco","x":[7.45],"y":0,"w":2.15,"h":3.45,"c":"#ddd7c6","p":"#a0602e"},
+      {"t":"pf","x":[2.1],"y":4.25,"w":1.15,"h":3.3,"c":"#e8e3d6","p":"#c9c7c0"},
+      {"t":"pf","x":[7.45],"y":4.25,"w":1,"h":2.75,"c":"#e8e3d6","p":"#c9c7c0"},
+      {"t":"pf","x":[1.7],"y":8.3,"w":1,"h":2.3,"c":"#e8e3d6","p":"#8a5a3a"},
+      {"t":"f","x":[7.45],"y":9,"w":1,"h":1.3,"c":"#e8e3d6","p":"#d5d5d0"}
+    ],
+    "balconi": [
+      [0.8,3.7,4.25,0.65,"#d5cdbb","#34302c",[]],
+      [6.15,8.75,4.25,0.65,"#d5cdbb","#34302c",[]],
+      [0.4,2.9,8.3,0.55,"#d5cdbb","#4a443e",[]]
+    ]
+  },
+  {
+    "fonte": "SV 28-36 Via Corrado, mag 2025 (balcone sulle cinque mensole)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado) n. 30-32, casa vecchia di calce (lato ovest, SV 28 e 36 Via Corrado, mag 2025, pano jZeU7A0MszRUEZeJWIRkBQ 40.8166256,16.4154002). Si vede: serranda del n. 30, porticina con le persiane, archetti sotto il cornicione del primo piano, balcone su cinque mensole con la portafinestra e la sua cornice, finestrelle. Non modellato: cavi, pluviale, vasi, cartello stradale; le parti alte sono non verificate.",
+    "a": [162.25,-90.26],
+    "b": [164.8,-85.8],
+    "alto": 12,
+    "muro": "#dcd3be",
+    "chiaro": 0.12,
+    "cornici": [[11.5,0.45,0.2,"#cfc4a8"]],
+    "lesene": [
+      [0.3,3.6,4.15,0.22,"#c8bda4"],
+      [0.75,3.6,4.15,0.22,"#c8bda4"],
+      [1.2,3.6,4.15,0.22,"#c8bda4"],
+      [3.7,7.55,7.85,1.65,"#cfc4a8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.05],"y":0,"w":1.15,"h":2.25,"c":"#d6ccb4","p":"#7b766c"},
+      {"t":"porta","x":[4.85],"y":0,"w":0.4,"h":2,"c":"#d6ccb4","p":"#c9c2b0"},
+      {"t":"pf","x":[3.7],"y":4.3,"w":1.05,"h":3,"c":"#e0d6c0","p":"#b9805a"},
+      {"t":"f","x":[0.65],"y":5.55,"w":0.6,"h":1.25,"c":"#d8ceb6","p":"#7a6a52"},
+      {"t":"f","x":[0.7],"y":9.2,"w":0.7,"h":1,"c":"#d8ceb6","p":"#8a7a62"}
+    ],
+    "balconi": [[2.55,5.05,4.3,0.85,"#cfc6b0","#3f3a34",[2.85,3.4,3.95,4.45,4.9]]]
+  },
+  {
+    "fonte": "SV 28 Via Corrado, mag 2025 (n. 35, canna fumaria)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado) n. 35, casa intonacata chiara (lato est, SV 28 Via Corrado, mag 2025, pano jZeU7A0MszRUEZeJWIRkBQ). Si vede: serranda in vano ad arco con la grata sopra, balcone di pietra con la portafinestra, canna fumaria di acciaio, pluviale rosa; sopra un balconcino piccolo. Le parti oltre i 9 m sono non verificate.",
+    "a": [170.4,-86.3],
+    "b": [168.9,-88.4],
+    "alto": 11.8,
+    "muro": "#d9d4c8",
+    "chiaro": 0.12,
+    "lesene": [[0.25,2.6,11.6,0.3,"#b9bcc0"]],
+    "apri": [
+      {"t":"arco","x":[1.45],"y":0,"w":1.45,"h":3.25,"c":"#e2ddd0","p":"#7a6e5c"},
+      {"t":"pf","x":[1.4],"y":4.6,"w":0.95,"h":2.5,"c":"#e2ddd0","p":"#cfc8b8"},
+      {"t":"pf","x":[1.3],"y":8.6,"w":0.8,"h":2,"c":"#e2ddd0","p":"#8a7a62"}
+    ],
+    "balconi": [
+      [0.45,2.45,4.6,0.55,"#8f8a78","#3a362f",[]],
+      [0.65,2,8.6,0.4,"#bcb29c","#3a362f",[]]
+    ]
+  },
+  {
+    "fonte": "SV 36 Via Corrado, mag 2025 (n. 37-39 bianco)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado) n. 37-39, casa bianca (lato est, SV 36 Via Corrado, mag 2025, pano 28uIbI1lKHnsLd3nsQ6tQw). Si vede: portone ad arco di legno del n. 37, porta ad arco vetrata del n. 39, zoccolo di travertino, due sfiati tondi, finestrella con l'inferriata, finestra; a nord due balconi sovrapposti con le cornici a mensola; cornicione. Non modellato: cavi, contatori, pluviali sottili. Le quote oltre i 9 m sono indicative.",
+    "a": [168.2,-89.6],
+    "b": [164.95,-96.9],
+    "alto": 13.2,
+    "muro": "#e6e3da",
+    "base": [1.5,"#cfc3aa"],
+    "chiaro": 0.18,
+    "cornici": [
+      [3.9,0.14,0.07,"#cfc9bb"],
+      [12.65,0.45,0.2,"#d3cdbd"]
+    ],
+    "lesene": [
+      [2.5,7.1,7.55,2.55,"#d9d2c0"],
+      [2.5,11.05,11.5,2.4,"#d9d2c0"],
+      [7.9,0,12.6,0.14,"#3e3a36"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.6],"y":0,"w":1.45,"h":3.2,"c":"#d8d0bc","p":"#7c4a28"},
+      {"t":"cieca","x":[4.7,6.85],"y":1.7,"w":0.3,"h":0.3,"c":"#cfc6b0","p":"#5a3222","fr":0.08},
+      {"t":"arco","x":[5.85],"y":0,"w":1.1,"h":2.6,"c":"#d8d0bc","p":"#c8ccc8"},
+      {"t":"f","x":[6],"y":3.45,"w":0.7,"h":0.75,"c":"#d8d2c4","p":"#4a4a46"},
+      {"t":"f","x":[5.65],"y":5.45,"w":0.65,"h":1.35,"c":"#d9d2bf","p":"#6a6050"},
+      {"t":"pf","x":[2.85],"y":4.6,"w":0.95,"h":2.3,"c":"#d9d2bf","p":"#9a9486"},
+      {"t":"pf","x":[2.5],"y":8.7,"w":0.95,"h":2.2,"c":"#d9d2bf","p":"#9a9486"},
+      {"t":"f","x":[5.85],"y":8.7,"w":0.7,"h":1.2,"c":"#d9d2bf","p":"#6a6050"}
+    ],
+    "balconi": [
+      [1.2,3.8,4.6,0.65,"#b8ac92","#3a362f",[]],
+      [1.2,3.8,8.7,0.55,"#b8ac92","#3a362f",[]]
+    ]
+  },
+  {
+    "fonte": "SV 36 Via Corrado, mag 2025 (casa gialla, balcone bombato)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), casa gialla n. 40-42 (lato est, SV 36 Via Corrado, mag 2025, pano 28uIbI1lKHnsLd3nsQ6tQw). Si vede: piano terra in grigio con due serrande (una grande), unità del condizionatore, grande balcone a ringhiera bombata con piante sulle mensole, finestrella, balcone piccolo in alto con la nicchia ad arco, pluviali scuri. La portafinestra del balcone grande è nascosta dalle piante (non verificata); le quote oltre i 7 m sono indicative.",
+    "a": [164.95,-96.9],
+    "b": [162.22,-103.04],
+    "alto": 11.8,
+    "muro": "#e3cd8c",
+    "base": [3.4,"#bcb6a8"],
+    "chiaro": 0.1,
+    "cornici": [
+      [3.4,0.14,0.08,"#cfc9bb"],
+      [11.3,0.45,0.2,"#d8cda8"]
+    ],
+    "lesene": [
+      [1.55,2.3,3.1,1.15,"#d6d6d2"],
+      [0.15,0,11.3,0.12,"#3c3434"],
+      [0.4,3.4,11.3,0.1,"#3c3434"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.6],"y":0,"w":0.95,"h":2.5,"c":"#cdc7b8","p":"#6a5a4c"},
+      {"t":"garage","x":[3.3],"y":0,"w":1.95,"h":3,"c":"#cdc7b8","p":"#6a5a4c"},
+      {"t":"pf","x":[3.3],"y":4.6,"w":1,"h":2.3,"c":"#d8ceb0","p":"#7a5030"},
+      {"t":"f","x":[2.6],"y":5.6,"w":0.55,"h":0.8,"c":"#efe9da","p":"#8a7a62"},
+      {"t":"arco","x":[2.2],"y":8,"w":1.7,"h":2.6,"c":"#d8cda8","p":"#ded7c2"}
+    ],
+    "balconi": [
+      [0.8,4.4,4.6,0.85,"#bfb6a4","#4a2f28",[1.2,3.9]],
+      [0.95,3.4,8,0.5,"#bfb6a4","#4a443e",[]]
+    ]
+  },
+  {
+    "fonte": "SV 40 Via Corrado, mag 2025 (passaggio coperto con la scala)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), passaggio coperto con la scala (lato est, SV 40 Via Corrado, mag 2025, pano _xcXmnlWR-RMOmChvU11uw 40.8164561,16.4152762). Si vede: arco del sottopassaggio buio, sopra la ringhiera della scala, la porta di legno al pianerottolo, una finestra con le persiane verdi; muro chiaro. La scala vera sale di traverso: qui è solo la ringhiera.",
+    "a": [162.22,-103.04],
+    "b": [160.97,-105.8],
+    "alto": 11,
+    "muro": "#d9d4c6",
+    "chiaro": 0.1,
+    "apri": [
+      {"t":"loggia","x":[1.55],"y":0,"w":2.2,"h":3,"c":"#a89878"},
+      {"t":"porta","x":[1.05],"y":3.45,"w":0.95,"h":2.15,"c":"#e2ddce","p":"#7a3a2a"},
+      {"t":"f","x":[2.2],"y":4.3,"w":0.5,"h":0.75,"c":"#e2ddce","p":"#3a2c22"},
+      {"t":"f","x":[2.1],"y":7.4,"w":0.7,"h":1,"c":"#e2ddce","p":"#3f6a46"}
+    ],
+    "balconi": [[0.1,2.9,3.3,0.28,"#bfb6a4","#4a5a48",[]]]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (arco di Via Meucci, sopra la via)",
+    "nota": "Via Meucci, arco all'imbocco da Via Borgo (SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw): l'arco a sesto ribassato scavalca la via e regge la terrazza coi vasi, col cornicione bianco. Il costruttore non fa gli archi aperti: qui è una fascia a 4,1 m (luce vera sotto) con due mensoloni a gradino agli estremi; i vasi non sono modellati.",
+    "a": [180.4,-58.1],
+    "b": [182.8,-52.1],
+    "da": 4.1,
+    "alto": 5.9,
+    "muro": "#e3b98e",
+    "chiaro": 0.12,
+    "cornici": [
+      [4.85,0.32,0.34,"#efeae0"],
+      [5.75,0.18,0.14,"#ddc3a0"]
+    ],
+    "lesene": [
+      [0.25,3.45,4.1,0.5,"#e3b98e"],
+      [0.75,3.75,4.1,0.5,"#e3b98e"],
+      [6.2,3.45,4.1,0.5,"#e3b98e"],
+      [5.7,3.75,4.1,0.5,"#e3b98e"]
+    ]
+  },
+  {
+    "fonte": "SV 26-28 Via Corrado, mag 2025 (casa con la nicchia ad arco)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), casa crema con la grande nicchia ad arco (lato ovest, SV 26-28 Via Corrado, mag 2025, pano jZeU7A0MszRUEZeJWIRkBQ e S2W1w1IUjP-6F2hmsFga6g 40.8167106,16.415465). Si vede: lesena chiara col pluviale scuro, porta ad arco, balcone coi vasi con due porte con le persiane di legno dentro la grande nicchia ad arco, finestra in cornice di pietra, balcone in alto. Nicchia: qui solo l'arco sopra le porte. Le quote oltre i 9 m sono indicative (CTR 11,8 m).",
+    "a": [165.6,-86.1],
+    "b": [169.9,-79.4],
+    "alto": 12.6,
+    "muro": "#dfc99c",
+    "chiaro": 0.14,
+    "cornici": [[12.1,0.45,0.2,"#d9c8a2"]],
+    "lesene": [
+      [1.65,0,10.2,0.65,"#e6dcc0"],
+      [2.22,0,10.2,0.2,"#4c4542"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4],"y":0,"w":1.45,"h":2.8,"c":"#cdbb92","p":"#5a3a2a"},
+      {"t":"pf","x":[3.65,5.15],"y":4.3,"w":0.95,"h":2.55,"c":"#eadfbe","p":"#94512a"},
+      {"t":"arco","x":[4.4],"y":6.95,"w":4.2,"h":2.4,"c":"#cbb68a","p":"#c0a878","cieca":true},
+      {"t":"f","x":[7.3],"y":5.95,"w":0.7,"h":1.4,"c":"#d9c9a4","p":"#3c3a34"},
+      {"t":"pf","x":[6.9],"y":10,"w":0.9,"h":2.1,"c":"#d9c9a4","p":"#8a8070"}
+    ],
+    "balconi": [
+      [2.75,6.1,4.3,0.7,"#cfc0a0","#38322c",[]],
+      [5.9,7.9,10,0.55,"#cfc0a0","#4a443e",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via Corrado, mag 2025 (portale ad arco in conci)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), stessa casa crema col grande portale ad arco (lato ovest, SV 26 Via Corrado, mag 2025, pano S2W1w1IUjP-6F2hmsFga6g). Si vede: portale ad arco in conci con la porta vetrata, pluviale all'angolo; sopra, finestre e un balconcino. Le parti alte sono indicative.",
+    "a": [169.9,-79.4],
+    "b": [171.4,-75],
+    "alto": 12.6,
+    "muro": "#dfc99c",
+    "chiaro": 0.14,
+    "cornici": [
+      [5.1,0.12,0.08,"#cbb68c"],
+      [12.1,0.45,0.2,"#d9c8a2"]
+    ],
+    "lesene": [[4.45,0,11.8,0.09,"#8b8880"]],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":2.9,"h":3.2,"c":"#c8b894","p":"#6f6556"},
+      {"t":"f","x":[2.4],"y":8.6,"w":0.75,"h":1.1,"c":"#d9c9a4","p":"#6a5c46"}
+    ]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (palazzetto con le due arcate)",
+    "nota": "Via Borgo / Via Corrado, palazzetto bianco sulla piazzetta accanto alla chiesetta (SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw 40.8168945,16.4155869). Si vede: porta larga vetrata, finestrella; due grandi arcate incassate una sull'altra, ciascuna con la porta a persiane scure e il balcone (in alto coi fiori), sopra la balaustra bianca. Le arcate sono qui solo l'arco di fondo. Non modellato: fiori, cavi, targa.",
+    "a": [184.9,-70.6],
+    "b": [181,-67.6],
+    "alto": 13.6,
+    "muro": "#eeebe3",
+    "chiaro": 0.28,
+    "cornici": [
+      [2.9,0.18,0.14,"#dcd4c0"],
+      [12.3,0.3,0.22,"#dcd7ca"]
+    ],
+    "lesene": [
+      [2.65,3.45,6.2,1.15,"#2f3433"],
+      [2.55,8.35,10.95,1.5,"#262a2a"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.9],"y":0,"w":2,"h":2.15,"c":"#dfdbd0"},
+      {"t":"cieca","x":[1.2],"y":0.2,"w":0.7,"h":0.55,"c":"#dfdbd0","p":"#2b2e30","fr":0.07},
+      {"t":"arco","x":[2.45],"y":3.4,"w":3.6,"h":4,"c":"#e8e4da","p":"#d5cfc0","cieca":true},
+      {"t":"arco","x":[2.45],"y":8.3,"w":3,"h":3.65,"c":"#e8e4da","p":"#d5cfc0","cieca":true}
+    ],
+    "balconi": [
+      [0.05,4.85,3.45,0.75,"#d9d1bc","#3a3835",[]],
+      [0.4,4.3,8.3,0.65,"#d9d1bc","#3a3835",[]],
+      [0.05,4.85,12.6,0.1,"#efece4","#e8e5da",[]]
+    ]
+  },
+  {
+    "fonte": "SV 29 Via Corrado, mag 2025 (fianco bianco con la mensola)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), fianco bianco del palazzetto (lato est, SV 29 Via Corrado, mag 2025, pano 7k23Mqmm5HF3his9PWYAig 40.8168138,16.4155319, heading 115). Si vede: muro di calce pieno senza finestre, scatola e cavi, balcone in cima a una mensola di conci. Il muro è senza aperture perché nel vero non ce ne sono.",
+    "a": [180.4,-68.2],
+    "b": [177.6,-71.5],
+    "alto": 12.4,
+    "muro": "#e8e4d8",
+    "chiaro": 0.2,
+    "cornici": [[11.9,0.35,0.14,"#d9d3c4"]],
+    "lesene": [
+      [0.35,2.6,5.35,0.55,"#c9ae7e"],
+      [2,7.3,7.6,0.35,"#3c3a34"]
+    ],
+    "balconi": [[0.05,1.05,5.55,0.65,"#d8d0bc","#38342e",[]]]
+  },
+  {
+    "fonte": "SV 26 Via Corrado, mag 2025 (vetrata, porta di legno e balconcino)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), casa bianca a calce (lato est, SV 26 Via Corrado, mag 2025, pano S2W1w1IUjP-6F2hmsFga6g, heading 80-114). Si vede: porta vetrata e porta di legno in un vano basso ad arco, balconcino a ringhiera con la portafinestra e la sua cornice, balcone coi fiori verso nord, finestrelle, pluviali bianchi. Le parti alte sono indicative.",
+    "a": [177.6,-71.5],
+    "b": [175.6,-75.4],
+    "alto": 12,
+    "muro": "#e5e1d4",
+    "chiaro": 0.18,
+    "cornici": [[11.55,0.4,0.16,"#d3ccbb"]],
+    "lesene": [
+      [3.3,6,6.35,1.35,"#cfc7b2"],
+      [3.85,0,11.6,0.09,"#dcd9d0"],
+      [4.15,0,11.6,0.07,"#dcd9d0"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2.55],"y":0,"w":1.1,"h":2.2,"c":"#ddd8ca"},
+      {"t":"porta","x":[3.95],"y":0,"w":0.75,"h":2.35,"c":"#ddd8ca","p":"#5a3a26"},
+      {"t":"pf","x":[3.35],"y":3.9,"w":0.95,"h":2,"c":"#d9d2bf","p":"#d8d8d4"},
+      {"t":"pf","x":[0.75],"y":4.1,"w":0.9,"h":2,"c":"#d9d2bf","p":"#6a6050"},
+      {"t":"f","x":[2.3],"y":7,"w":0.6,"h":0.9,"c":"#d9d2bf","p":"#8a8a80"},
+      {"t":"f","x":[3],"y":9.4,"w":0.55,"h":0.8,"c":"#d9d2bf","p":"#8a8a80"}
+    ],
+    "balconi": [
+      [2.75,4,3.9,0.4,"#d5cdbb","#4a443e",[]],
+      [0.15,1.35,4.1,0.5,"#d5cdbb","#2f2b27",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via Corrado, mag 2025 (risvolto con la finestrella)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), risvolto della casa bianca verso sud (lato est, SV 26 Via Corrado, mag 2025, pano S2W1w1IUjP-6F2hmsFga6g). Si vede di sbieco: finestrella con la cornice a mensola, pluviali. Il resto non verificato.",
+    "a": [175.6,-75.4],
+    "b": [175,-77.7],
+    "alto": 12,
+    "muro": "#e2ded0",
+    "chiaro": 0.16,
+    "lesene": [
+      [1.15,5.3,5.55,1,"#cfc7b2"],
+      [0.2,0,11.6,0.1,"#dcd9d0"],
+      [0.5,0,11.6,0.08,"#dcd9d0"]
+    ],
+    "apri": [{"t":"f","x":[1.35],"y":6,"w":0.5,"h":0.75,"c":"#d9d2bf","p":"#8a8a80"}]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (angolo di Via Meucci con la porta)",
+    "nota": "Via Meucci, risvolto della casa bianca con la targa della via (lato sud, SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 235). Si vede: muro di calce con una porta, una cassetta; sopra il muro continua pieno. Niente finestre.",
+    "a": [180.4,-58.1],
+    "b": [175.3,-56.1],
+    "alto": 12,
+    "muro": "#e6dfcc",
+    "chiaro": 0.14,
+    "cornici": [[11.5,0.45,0.2,"#d6ccb2"]],
+    "apri": [{"t":"porta","x":[2.2],"y":0,"w":0.9,"h":2.5,"c":"#d6ccb2","p":"#8a7858"}]
+  },
+  {
+    "fonte": "SV 26 Via Corrado, mag 2025 (intonaco scrostato, balcone)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado) n. 26, casa scrostata (lato ovest, SV 26 Via Corrado, mag 2025, pano S2W1w1IUjP-6F2hmsFga6g, heading 294-340). Si vede: intonaco scrostato, sportelli dei contatori, griglia, balcone col solaio coperto di muschio e la portafinestra con le persiane scure. Le quote alte sono non verificate (gronda CTR).",
+    "a": [171.4,-75],
+    "b": [172.4,-72.6],
+    "muro": "#d6cbae",
+    "chiaro": 0.1,
+    "lesene": [
+      [0.45,0.15,1.15,0.4,"#e6e2d8"],
+      [0.95,0.15,1.15,0.3,"#e6e2d8"]
+    ],
+    "apri": [
+      {"t":"cieca","x":[2],"y":1.2,"w":0.4,"h":0.55,"c":"#b9ae95","p":"#4a4640","fr":0.07},
+      {"t":"pf","x":[1.4],"y":4.75,"w":0.95,"h":2.5,"c":"#dcd0b2","p":"#333c48"}
+    ],
+    "balconi": [[0.45,2.3,4.75,0.65,"#8f8a6e","#2f2b27",[]]]
+  },
+  {
+    "fonte": "SV 15 Via Borgo, mag 2025 (serranda del n. 15 e portone del n. 9)",
+    "nota": "Via Borgo n. 9-15, casa rosa chiaro (lato est, SV 15 Via Borgo, mag 2025, pano 2RN6b5re1O_iqLGcDQwXcw 40.8169791,16.4156326 e zNZUQ2gW7F3ilwxm86mzpQ). Si vede: portone di legno ad arco del n. 9 con la lunetta, serranda del n. 15 nel vano di pietra, marcapiano a 5 m; al primo piano un balcone a ringhiera dritta a nord e quello su mensola di pietra sopra il 15, con le portefinestre; sopra altri balconi sporgenti. Le quote oltre i 9 m sono indicative (CTR 14-19 m). Non modellato: cavi, scatole.",
+    "a": [192.72,-40.92],
+    "b": [187.82,-51.82],
+    "alto": 15.4,
+    "muro": "#e5d2bf",
+    "chiaro": 0.16,
+    "cornici": [
+      [4.95,0.2,0.12,"#dcccb6"],
+      [14.95,0.45,0.2,"#ddcdb6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.25],"y":0,"w":1.6,"h":3.4,"c":"#ddd2bf","p":"#6e3d24"},
+      {"t":"garage","x":[7],"y":0,"w":2.35,"h":3,"c":"#d6c8ae","p":"#4a3a30","fr":0.38},
+      {"t":"pf","x":[2.4],"y":5.2,"w":1.1,"h":3.1,"c":"#e8dfd0","p":"#2e3f6a"},
+      {"t":"pf","x":[6.45],"y":5.2,"w":1.15,"h":3.4,"c":"#e8dfd0","p":"#2e3540"},
+      {"t":"pf","x":[6.6],"y":9.4,"w":0.95,"h":2.3,"c":"#e8dfd0","p":"#3c4652"},
+      {"t":"pf","x":[2.4],"y":9.4,"w":1,"h":2.3,"c":"#e8dfd0","p":"#3c4652"}
+    ],
+    "balconi": [
+      [0.7,3.9,5.2,0.8,"#ddd4c4","#3a3e48",[]],
+      [5.6,7.4,5.2,0.6,"#c9b596","#2f3038",[5.9,7.1]],
+      [1.2,3.6,9.4,0.7,"#ddd4c4","#3a3e48",[]],
+      [5.9,7.5,9.4,0.5,"#ddd4c4","#3a3e48",[]],
+      [1,4,12.4,0.7,"#e4dccb","#3a3e48",[]]
+    ]
+  },
+  {
+    "fonte": "SV 29 Via Corrado, mag 2025 (bottega con la porta rossa)",
+    "nota": "Via Borgo, casa bianca all'angolo con Via Meucci, tratto sud (lato ovest, SV 29 e 25 Via Angelo Raffaele Corrado, mag 2025, pano 7k23Mqmm5HF3his9PWYAig 40.8168138,16.4155319 e AQKAQgS9QEd4pmKyys--Sw). Si vede: porta ad arco, bottega con la porta rossa in cornice di pietra, lungo balcone al primo piano con la portafinestra, balcone a parapetto pieno in alto. Non modellato: insegna, cavi.",
+    "a": [174.2,-69.1],
+    "b": [177.9,-64.8],
+    "alto": 12,
+    "muro": "#e6dfcc",
+    "chiaro": 0.18,
+    "cornici": [[11.5,0.45,0.2,"#d6ccb2"]],
+    "apri": [
+      {"t":"arco","x":[1.2],"y":0,"w":1.05,"h":2.7,"c":"#d6ccb2","p":"#6a5238"},
+      {"t":"vetrina","x":[3.9],"y":0,"w":1.55,"h":2.75,"c":"#d8ccaa","fr":0.3},
+      {"t":"porta","x":[3.9],"y":0,"w":0.75,"h":2.5,"c":"#8a2420","p":"#7a1c1a","fr":0.07},
+      {"t":"pf","x":[4.4],"y":4.7,"w":1,"h":2.7,"c":"#e0d8c2","p":"#4a4a40"},
+      {"t":"pf","x":[4.4],"y":8.6,"w":0.9,"h":2.1,"c":"#e0d8c2","p":"#3f6a46"}
+    ],
+    "balconi": [
+      [3,5.6,4.7,0.65,"#d8cfb6","#5a3a30",[]],
+      [3.5,5.2,8.6,0.55,"#d8cfb6","#c8c0aa",[]]
+    ]
+  },
+  {
+    "fonte": "SV 29 Via Corrado, mag 2025 (pluviale e balcone lungo)",
+    "nota": "Via Borgo, casa bianca all'angolo con Via Meucci, tratto centrale (lato ovest, SV 29 Via Corrado, mag 2025, pano 7k23Mqmm5HF3his9PWYAig). Si vede: pluviale, secondo balcone lungo al primo piano con la portafinestra verde, balcone a parapetto pieno in alto.",
+    "a": [177.9,-64.8],
+    "b": [179.5,-61.8],
+    "alto": 12,
+    "muro": "#e6dfcc",
+    "chiaro": 0.18,
+    "cornici": [[11.5,0.45,0.2,"#d6ccb2"]],
+    "lesene": [[0.55,0,11.5,0.1,"#d8d4c8"]],
+    "apri": [
+      {"t":"pf","x":[2.1],"y":4.7,"w":1,"h":2.7,"c":"#e0d8c2","p":"#3f6a46"},
+      {"t":"pf","x":[2.1],"y":8.6,"w":0.9,"h":2.1,"c":"#e0d8c2","p":"#3f6a46"}
+    ],
+    "balconi": [
+      [0.85,3.35,4.7,0.65,"#d8cfb6","#7a5040",[]],
+      [1.2,3,8.6,0.55,"#d8cfb6","#c8c0aa",[]]
+    ]
+  },
+  {
+    "fonte": "SV 29 Via Corrado, mag 2025 (serranda ad arco all angolo)",
+    "nota": "Via Borgo, casa bianca all'angolo con Via Meucci, tratto nord (lato ovest, SV 29 e 25 Via Corrado, mag 2025). Si vede: serranda ad arco. Il resto del tratto non è visibile di fronte: non verificato.",
+    "a": [179.5,-61.8],
+    "b": [180.4,-58.1],
+    "alto": 12,
+    "muro": "#e6dfcc",
+    "chiaro": 0.18,
+    "cornici": [[11.5,0.45,0.2,"#d6ccb2"]],
+    "apri": [{"t":"arco","x":[1.6],"y":0,"w":1.7,"h":3,"c":"#d6ccb2","p":"#8d877b"}]
+  },
+  {
+    "fonte": "SV 28 Via Corrado, mag 2025 (canna fumaria e sportello di ferro)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), casa di conci e calce con la canna fumaria (lato est, SV 28 Via Corrado, mag 2025, pano jZeU7A0MszRUEZeJWIRkBQ, heading 55). Si vede di sbieco: canna fumaria di acciaio, porta con la grata, pluviale rosa, sportello di ferro, porta di legno, balcone di pietra con la ringhiera, finestrella in alto. Posizioni ricavate dai pixel: indicative.",
+    "a": [174.31,-79.55],
+    "b": [170.31,-86.25],
+    "alto": 12,
+    "muro": "#d6ccb4",
+    "chiaro": 0.1,
+    "lesene": [
+      [6.2,2.45,11.8,0.32,"#b9bcc0"],
+      [3.5,0,11.6,0.1,"#c98f7e"],
+      [5.6,4.4,5.2,0.85,"#6e4434"]
+    ],
+    "apri": [
+      {"t":"porta","x":[6.85],"y":0,"w":0.75,"h":2.4,"c":"#d9d2bf","p":"#33332e"},
+      {"t":"porta","x":[4.45],"y":0,"w":0.7,"h":2,"c":"#d9d2bf","p":"#4e3b2a"},
+      {"t":"porta","x":[1.3],"y":0,"w":0.95,"h":2.7,"c":"#d9d2bf","p":"#4a3020"},
+      {"t":"pf","x":[1.1],"y":4.5,"w":0.95,"h":2.4,"c":"#d9d2bf","p":"#6a5a48"},
+      {"t":"f","x":[1.2],"y":9,"w":0.6,"h":0.9,"c":"#d9d2bf","p":"#4a4438"}
+    ],
+    "balconi": [[0.35,1.9,4.5,0.6,"#bfb49a","#34302a",[]]]
+  },
+  {
+    "fonte": "SV 26 Via Corrado, mag 2025 (rientranza senza aperture)",
+    "nota": "Via Borgo (Google: Via Angelo Raffaele Corrado), rientranza della sagoma fra la casa scrostata e l'angolo di Via Meucci (SV 26 Via Corrado, mag 2025, pano S2W1w1IUjP-6F2hmsFga6g, heading 340). Nel vero il muro continua intonacato senza aperture fino alla porta ad arco (che è nella riga vicina): qui solo il muro e il pluviale.",
+    "a": [170.5,-71.7],
+    "b": [171.7,-68.1],
+    "alto": 12,
+    "muro": "#d9ceb2",
+    "chiaro": 0.1,
+    "cornici": [[11.55,0.4,0.14,"#cfc4a8"]],
+    "lesene": [[0.3,0,11.5,0.1,"#bcb6a4"]]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (fianco su Via Meucci della casa alta)",
+    "nota": "Via Meucci, fianco sud della casa alta color pesca, sotto l'arco (SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 298-330). Si vede: zoccolo grigio, porta con la lunetta a grata in cornice chiara, finestrella quadrata con l'inferriata, balcone con la portafinestra; sopra l'arco il muro pieno, con una striscia bianca allo spigolo. Non verificato: il tratto oltre la porta verso ovest.",
+    "a": [177.9,-49.4],
+    "b": [182.8,-52.1],
+    "alto": 12.6,
+    "muro": "#e3b487",
+    "chiaro": 0.08,
+    "base": [1.3,"#8f8a78"],
+    "cornici": [[12.25,0.35,0.18,"#e9e0cc"]],
+    "lesene": [[5.25,5.8,12.25,0.5,"#e2ded2"]],
+    "apri": [
+      {"t":"arco","x":[3.15],"y":0.15,"w":1,"h":2.75,"c":"#ece6d8","p":"#8b8d88"},
+      {"t":"cieca","x":[5],"y":2.2,"w":0.55,"h":0.65,"c":"#cfae86","p":"#5a4a3c","fr":0.07},
+      {"t":"pf","x":[3.1],"y":3.65,"w":0.9,"h":1.9,"c":"#ece6d8","p":"#6a6258"}
+    ],
+    "balconi": [[1.8,4.35,3.6,0.55,"#d9d1bc","#54504c",[]]]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (casa rosa sotto l arco)",
+    "nota": "Via Meucci, casa rosa di fondo vista sotto l'arco (SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 298). Si vede: piano terra rivestito di pietre irregolari chiare, finestrella con l'inferriata, porta a due ante a vetri, al primo piano balcone con la portafinestra dalle persiane verdi, pluviali rossi, rientranza con la scala e una porta scura. Sopra i 6,5 m nascosta dall'arco: non verificata (gronda CTR). Non modellato: panni stesi, lampada, cassette.",
+    "a": [175,-51.8],
+    "b": [177.5,-45.7],
+    "muro": "#eccab4",
+    "chiaro": 0.12,
+    "base": [2.9,"#dcd5c8"],
+    "cornici": [[2.9,0.1,0.06,"#d2c9ba"]],
+    "lesene": [
+      [0.1,0,7.5,0.12,"#a9443c"],
+      [4.1,0,7.5,0.12,"#a9443c"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.1],"y":1.65,"w":0.55,"h":0.8,"c":"#cfc7b6","p":"#77746c","fr":0.07},
+      {"t":"vetrina","x":[2.75],"y":0,"w":1.4,"h":2.35,"c":"#e6e2da","fr":0.1},
+      {"t":"pf","x":[2.85],"y":3.65,"w":1.15,"h":2.5,"c":"#e6dfd2","p":"#2f5a44"},
+      {"t":"porta","x":[4.85],"y":0.9,"w":0.85,"h":2,"c":"#c9a89a","p":"#5a2620","fr":0.1}
+    ],
+    "balconi": [
+      [1.95,3.95,3.6,0.55,"#d9d1c2","#3f3b36",[]],
+      [4.25,5.6,0.9,0.12,"#cfc6b6","#54504c",[]]
+    ]
+  },
+  {
+    "fonte": "SV 4 Via G. Marconi, ott 2025 (palazzo rosso, fianco su Via Meucci)",
+    "nota": "Via Antonio Meucci, fianco del palazzo rosso di Piazza Benedetto XIII / Via Marconi (lato nord; SV 4 Via Guglielmo Marconi, ott 2025, pano vLM-93mPubhafcGnh7oR9A 40.8170715,16.4149319, heading 100-135). Si vede: zoccolo di pietra basso, due assi di finestre (portafinestre con la ringhiera al piano nobile, finestre al secondo), portone ad arco con la serranda grigia più avanti, lampione. Piani come sul fronte di Via Marconi (riga «Piazza Benedetto XIII»). Visto solo di sbieco: posizioni indicative, sottotetto non verificato. Oltre i 14 m il vicolo continua senza foto: non verificato.",
+    "a": [132.6,-36.3],
+    "b": [142.5,-46.2],
+    "alto": 16.8,
+    "muro": "#98453f",
+    "base": [1.6,"#d9cdb0"],
+    "corpo": [7,"#a8704f"],
+    "cornici": [
+      [9.3,0.16,0.1],
+      [13.55,0.5,0.28],
+      [16.3,0.5,0.3]
+    ],
+    "apri": [
+      {"t":"pf","x":[2.8,8.6],"y":4.7,"w":1.15,"h":2.95,"c":"#e9dfc6"},
+      {"t":"f","x":[2.8,8.6],"y":10.45,"w":1.1,"h":1.8,"c":"#e9dfc6"},
+      {"t":"arco","x":[12.3],"y":0,"w":1.6,"h":3.2,"c":"#d9cdb0","p":"#7a7a78"}
+    ],
+    "balconi": [
+      [2,3.6,4.62,0.14],
+      [7.8,9.4,4.62,0.14]
+    ]
+  },
+  {
+    "fonte": "SV 4 Via G. Marconi, ott 2025 (casa bianca, fianco su Via Meucci ovest)",
+    "nota": "Via Antonio Meucci, casa bianca all'angolo con Via Marconi, fianco sul vicolo, metà ovest (lato sud; SV 4 Via Guglielmo Marconi, ott 2025, pano vLM-93mPubhafcGnh7oR9A, heading 135-165). Si vede: piano terra chiaro all'angolo, balcone al secondo piano con la portafinestra; al piano terra l'ombrellone del bar copre il muro (non verificato), il murale non è modellato. Visto di sbieco: posizioni indicative.",
+    "a": [135.2,-46.4],
+    "b": [131.3,-43.1],
+    "alto": 12.8,
+    "muro": "#ddd6c6",
+    "chiaro": 0.1,
+    "base": [3.2,"#e2dccd"],
+    "cornici": [[12.35,0.4,0.2,"#d6ceb8"]],
+    "apri": [
+      {"t":"pf","x":[2.6],"y":8.6,"w":0.95,"h":2.3,"c":"#e6dfcf","p":"#3f5a45"},
+      {"t":"cieca","x":[4.3],"y":1.9,"w":0.35,"h":0.45,"c":"#cfc7b4","p":"#4a4a46","fr":0.05}
+    ],
+    "balconi": [[1.2,4.1,8.55,0.8,"#d8cfbc","#4a5a4e",[]]]
+  },
+  {
+    "fonte": "SV 4 Via G. Marconi, ott 2025 (casa bianca, fianco su Via Meucci est)",
+    "nota": "Via Antonio Meucci, casa bianca, fianco sul vicolo, metà est (lato sud; SV 4 Via Guglielmo Marconi, ott 2025, pano vLM-93mPubhafcGnh7oR9A, heading 135-165). Si vede: porta scura al piano terra (dietro l'ombrellone), portafinestra con le persiane verdi e balcone al primo piano, balcone al secondo. Visto di sbieco: posizioni indicative, cima non verificata.",
+    "a": [139.1,-48.9],
+    "b": [135.2,-46.4],
+    "alto": 12.8,
+    "muro": "#ddd6c6",
+    "chiaro": 0.1,
+    "cornici": [[12.35,0.4,0.2,"#d6ceb8"]],
+    "apri": [
+      {"t":"porta","x":[3.4],"y":0,"w":1,"h":2.5,"c":"#cfc6b0","p":"#3a3630"},
+      {"t":"pf","x":[3.4],"y":3.7,"w":1.1,"h":2.7,"c":"#e6dfcf","p":"#2f5a3e"},
+      {"t":"pf","x":[1.7],"y":8.6,"w":0.95,"h":2.3,"c":"#e6dfcf","p":"#3f5a45"}
+    ],
+    "balconi": [
+      [2.55,4.3,3.65,0.55,"#d8cfbc","#3a3832",[]],
+      [0.3,3.2,8.55,0.75,"#d8cfbc","#4a5a4e",[]]
+    ]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (muro crema dopo l arco, porta)",
+    "nota": "Via Antonio Meucci, muro crema dopo l'arco (lato sud; SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 280, zoom). Visto quasi di taglio: porta vicino all'arco e tubi. Posizioni indicative.",
+    "a": [175.3,-56.1],
+    "b": [171.4,-55.4],
+    "muro": "#d9c8a6",
+    "chiaro": 0.06,
+    "lesene": [[2.6,0,5.5,0.09,"#9a9484"]],
+    "apri": [{"t":"porta","x":[1.5],"y":0,"w":0.9,"h":2.3,"c":"#c9bea6","p":"#8a8a80"}]
+  },
+  {
+    "fonte": "SV 25 Via Corrado, mag 2025 (muro crema dopo l arco, finestrelle)",
+    "nota": "Via Antonio Meucci, muro crema dopo l'arco, tratto oltre la porta (lato sud; SV 25 Via Angelo Raffaele Corrado, mag 2025, pano AQKAQgS9QEd4pmKyys--Sw, heading 280, zoom). Visto quasi di taglio: due finestrelle strette (una sopra l'altra). Il resto del tratto (verso ovest) non è visibile: non verificato.",
+    "a": [171.4,-55.4],
+    "b": [159.2,-55.4],
+    "muro": "#d9c8a6",
+    "chiaro": 0.06,
+    "apri": [
+      {"t":"f","x":[3],"y":1.2,"w":0.55,"h":0.9,"c":"#c9bea6","p":"#5a4a3a"},
+      {"t":"f","x":[3],"y":4.4,"w":0.55,"h":1.2,"c":"#c9bea6","p":"#5a4a3a"}
+    ]
+  },
+  {
+    "fonte": "SV 11 Via N. Ingannamorte, mag 2025 (palazzo con le ringhiere azzurre)",
+    "nota": "Via Nunzio Ingannamorte, palazzo con le ringhiere verde-azzurro (lato ovest, n. 1 circa; SV 11 Via Nunzio Ingannamorte, mag 2025, pano z3FzNxoSDEaoBCI0kiX99Q 40.8173944,16.4158511 e SV 3, pano 9kwA0vHwWiVJfVvkSV1-Uw). Si vede: serranda ad arco ribassato, primo balcone con la portafinestra dalle persiane verdi in cornice bianca, vetrata a piano terra con il secondo balcone sopra, finestre al secondo piano, cornicione. Visto quasi di taglio: posizioni indicative, cima non verificata.",
+    "a": [204.4,-2.6],
+    "b": [202.3,3.4],
+    "alto": 11.5,
+    "muro": "#e8ddc6",
+    "chiaro": 0.1,
+    "cornici": [
+      [3.95,0.14,0.1,"#dccfb4"],
+      [11,0.45,0.22,"#dfd4bc"]
+    ],
+    "lesene": [[3.4,0,11,0.35,"#e3d6bc"]],
+    "apri": [
+      {"t":"arco","x":[1.4],"y":0,"w":2.1,"h":3,"c":"#e1d3b4","p":"#4e4038","cieca":true},
+      {"t":"pf","x":[1.55],"y":4.45,"w":1.4,"h":3.3,"c":"#f1ece0","p":"#3c7a52"},
+      {"t":"vetrina","x":[4.9],"y":0,"w":0.95,"h":2.7,"c":"#e1d3b4"},
+      {"t":"pf","x":[4.9],"y":4.45,"w":1.1,"h":3,"c":"#f1ece0","p":"#3c7a52"},
+      {"t":"f","x":[1.75,4.9],"y":8.9,"w":0.9,"h":1.3,"c":"#f1ece0","p":"#e9e4d6"}
+    ],
+    "balconi": [
+      [0.2,2.9,4.4,0.75,"#cfc4a8","#4d7c80",[]],
+      [4.1,5.75,4.4,0.55,"#cfc4a8","#4d7c80",[]]
+    ]
+  },
+  {
+    "fonte": "SV 11 Via N. Ingannamorte, mag 2025 (spigolo verso Via Matteotti)",
+    "nota": "Via Nunzio Ingannamorte, spigolo verso Via Matteotti del palazzo con le ringhiere verde-azzurro (lato ovest; SV 11, mag 2025, pano z3FzNxoSDEaoBCI0kiX99Q, heading 295). Si vede: muro liscio con la cassetta del contatore, cornicione. Niente aperture visibili in questo tratto.",
+    "a": [205.1,-6],
+    "b": [204.4,-2.6],
+    "alto": 11.5,
+    "muro": "#e8ddc6",
+    "chiaro": 0.1,
+    "cornici": [
+      [3.95,0.14,0.1,"#dccfb4"],
+      [11,0.45,0.22,"#dfd4bc"]
+    ],
+    "apri": [{"t":"cieca","x":[2.4],"y":2.6,"w":0.4,"h":0.5,"c":"#cfc6b0","p":"#d9d6cc","fr":0.06}]
+  },
+  {
+    "fonte": "SV 3 Via N. Ingannamorte, mag 2025 (n. 3 e portale ad arco)",
+    "nota": "Via Nunzio Ingannamorte n. 3 (lato ovest; SV 3 Via Nunzio Ingannamorte, mag 2025, pano 9kwA0vHwWiVJfVvkSV1-Uw 40.8175016,16.4158003, heading 225-270). Si vede: portafinestra con la tapparella marrone e il balconcino di ferro, serranda sotto, finestrella quadrata, portale ad arco in pietra con la serranda (insegna non modellata), sopra il balconcino, al secondo piano il lungo balcone sulle mensole. Visto da vicino (2 m): quote alte indicative. Non modellato: cavi, nastri della festa.",
+    "a": [199.9,7.6],
+    "b": [198.1,13.5],
+    "alto": 13.2,
+    "muro": "#e3ded2",
+    "chiaro": 0.1,
+    "base": [2.4,"#c4c0b6"],
+    "cornici": [[12.75,0.4,0.18,"#d8d2c2"]],
+    "lesene": [
+      [4.95,0.3,0.35,1.7,"#55514a"],
+      [4.95,0.64,0.69,1.7,"#55514a"],
+      [4.95,0.98,1.03,1.7,"#55514a"],
+      [4.95,1.32,1.37,1.7,"#55514a"],
+      [4.95,1.66,1.71,1.7,"#55514a"],
+      [4.95,2,2.05,1.7,"#55514a"],
+      [4.95,2.34,2.39,1.7,"#55514a"],
+      [4.95,2.68,2.73,1.7,"#55514a"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.75],"y":0,"w":1.15,"h":2.45,"c":"#cfc7b4","p":"#5a4a3c"},
+      {"t":"pf","x":[0.7],"y":3.25,"w":0.95,"h":3.1,"c":"#d9d2c2","p":"#9a5a44"},
+      {"t":"f","x":[2.35],"y":6.75,"w":0.45,"h":0.65,"c":"#d9d2c2","p":"#8a887e"},
+      {"t":"arco","x":[4.95],"y":0,"w":1.85,"h":4.35,"c":"#b8a582","p":"#8a857a","cieca":true},
+      {"t":"pf","x":[5.1],"y":6.05,"w":1,"h":2.4,"c":"#d9d2c2","p":"#d8d4ca"},
+      {"t":"pf","x":[2.1],"y":10.1,"w":1.05,"h":2.4,"c":"#d9d2c2","p":"#6a5a48"}
+    ],
+    "balconi": [
+      [0.15,1.3,3.2,0.18,"#bcb29c","#34302c",[]],
+      [4.3,6,6,0.55,"#d8d2c2","#d8d4ca",[]],
+      [0.15,4.4,10.05,0.75,"#c9b896","#d8d4ca",[0.45,1.35,2.25,3.15,4.05]]
+    ]
+  },
+  {
+    "fonte": "SV 8 Via N. Ingannamorte, mag 2025 (arco con la serranda e il balcone)",
+    "nota": "Via Nunzio Ingannamorte n. 6-8 (lato est; SV 8 Via Nunzio Ingannamorte, mag 2025, pano kdEISjiWUEGqJpcHvu-32Q 40.817593,16.4157742, heading 95-130). Si vede: intonaco macchiato di verde, finestrella stretta, grande pluviale chiaro, sfiato tondo, arco con la serranda, balcone con la portafinestra alta, finestrella con lo scuro, cassetta del contatore, porta ad arco verso sud; al secondo piano una finestra con le persiane azzurre. Quote alte indicative. Non modellato: cavi, lampione, nastri.",
+    "a": [201.1,26.4],
+    "b": [203.5,13.6],
+    "alto": 12,
+    "muro": "#d9d4c4",
+    "chiaro": 0.08,
+    "lesene": [
+      [3.75,2.3,10.5,0.22,"#b9bcc0"],
+      [6.55,4.35,4.45,12.9,"#5c554a"],
+      [7.4,0.3,0.35,1.8,"#55514a"],
+      [7.4,0.64,0.69,1.8,"#55514a"],
+      [7.4,0.98,1.03,1.8,"#55514a"],
+      [7.4,1.32,1.37,1.8,"#55514a"],
+      [7.4,1.66,1.71,1.8,"#55514a"],
+      [7.4,2,2.05,1.8,"#55514a"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.7],"y":6.2,"w":0.4,"h":0.85,"c":"#cfc9b8","p":"#3a362f","fr":0.06},
+      {"t":"cieca","x":[5.2],"y":2.85,"w":0.3,"h":0.3,"c":"#a89c80","p":"#5a5448","fr":0.05},
+      {"t":"arco","x":[7.4],"y":0,"w":1.95,"h":3,"c":"#d3ccba","p":"#77726a","cieca":true},
+      {"t":"pf","x":[7.3],"y":5,"w":1.35,"h":3.4,"c":"#d3ccba","p":"#e6e4dc"},
+      {"t":"f","x":[9.65],"y":6.3,"w":0.55,"h":0.95,"c":"#cfc9b8","p":"#7a5a3a","fr":0.07},
+      {"t":"cieca","x":[9.8],"y":1.7,"w":0.55,"h":0.75,"c":"#b9b4a4","p":"#a8a8a2","fr":0.05},
+      {"t":"arco","x":[11.55],"y":0,"w":1.15,"h":2.55,"c":"#cfc9b8","p":"#3a2c22"},
+      {"t":"f","x":[7.3],"y":10.1,"w":0.95,"h":1.4,"c":"#d3ccba","p":"#4a7a8a"}
+    ],
+    "balconi": [[6.4,8.55,4.95,0.45,"#c4bca8","#c9c6bc",[]]]
+  },
+  {
+    "fonte": "SV 14 Via N. Ingannamorte, mag 2025 (n. 12-16)",
+    "nota": "Via Nunzio Ingannamorte n. 12-16 (lato est; SV 14 Via Nunzio Ingannamorte, mag 2025, pano tz4OQVCPjbPFBgL0ZS4Ecg 40.8176848,16.4157552, heading 95). Si vede: n. 16 arco con la serranda rossiccia; n. 14 porta di legno in pietra con la feritoia sopra; n. 12 portale ad arco con la lunetta; balcone sulle mensole sopra il 12 con la portafinestra; balconcino con la tapparella marrone allo spigolo nord; al secondo piano due balconi sulle mensole. Non modellato: cavi, nastri, cassette.",
+    "a": [199.9,34.5],
+    "b": [201.1,26.4],
+    "alto": 13.8,
+    "muro": "#e6ddc4",
+    "chiaro": 0.1,
+    "cornici": [[13.35,0.4,0.2,"#d8cdb0"]],
+    "lesene": [
+      [1.65,4.2,4.75,0.45,"#cbbd9c"],
+      [1.8,0.3,0.35,1.1,"#4a2a20"],
+      [1.8,0.64,0.69,1.1,"#4a2a20"],
+      [1.8,0.98,1.03,1.1,"#4a2a20"],
+      [1.8,1.32,1.37,1.1,"#4a2a20"],
+      [1.8,1.66,1.71,1.1,"#4a2a20"],
+      [1.8,2,2.05,1.1,"#4a2a20"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.8],"y":0,"w":1.15,"h":2.95,"c":"#e0d6bc","p":"#7a3e30","cieca":true},
+      {"t":"porta","x":[3.8],"y":0,"w":1.4,"h":2.4,"c":"#d6cbb0","p":"#5a2e20","fr":0.22},
+      {"t":"cieca","x":[3.75],"y":2.8,"w":0.3,"h":0.45,"c":"#cfc4a8","p":"#3a342a","fr":0.05},
+      {"t":"arco","x":[6.85],"y":0,"w":1.45,"h":3.1,"c":"#e0d6bc","p":"#5a3626"},
+      {"t":"pf","x":[6.4],"y":4.75,"w":1.3,"h":3,"c":"#e9e2ce","p":"#d9d6cc"},
+      {"t":"pf","x":[0.6],"y":3.15,"w":0.85,"h":1.95,"c":"#d6cbb0","p":"#8a4636"},
+      {"t":"pf","x":[6.2],"y":10.25,"w":1.1,"h":2.4,"c":"#e9e2ce","p":"#8a8272"},
+      {"t":"pf","x":[0.8],"y":9.35,"w":0.95,"h":2.3,"c":"#e9e2ce","p":"#8a4636"}
+    ],
+    "balconi": [
+      [5,8.15,4.7,0.85,"#d8cdb0","#4a463e",[5.5,7.6]],
+      [0.05,1.3,3.1,0.4,"#d8cdb0","#4a2a20",[]],
+      [4.6,8,10.2,0.8,"#d8cdb0","#4a5a7a",[5,7.6]],
+      [0.1,1.9,9.3,0.65,"#d8cdb0","#4a463e",[]]
+    ]
+  },
+  {
+    "fonte": "SV 14 Via N. Ingannamorte, mag 2025 (casa bianca, due balconcini)",
+    "nota": "Via Nunzio Ingannamorte, casa bianca di fronte al n. 12-16 (lato ovest; SV 14 Via Nunzio Ingannamorte, mag 2025, pano tz4OQVCPjbPFBgL0ZS4Ecg, heading 275). Si vede: porta scura, due portafinestre con la tapparella grigia e il balconcino di ferro, una coi vasi; sopra un grande balcone sporgente al secondo piano (le porte dietro non si vedono: non disegnate). Cima non verificata.",
+    "a": [196.3,30.5],
+    "b": [194.4,40.2],
+    "alto": 12,
+    "muro": "#ded9cd",
+    "chiaro": 0.12,
+    "lesene": [[0.45,0,12,0.8,"#cfc3a6"]],
+    "apri": [
+      {"t":"porta","x":[2.3],"y":0,"w":1,"h":2.3,"c":"#cfc9bb","p":"#33302c"},
+      {"t":"pf","x":[2.3],"y":2.85,"w":1,"h":2.2,"c":"#cfc9bb","p":"#b9b6ae"},
+      {"t":"pf","x":[7.9],"y":2.9,"w":1.05,"h":2.25,"c":"#cfc9bb","p":"#b9b6ae"}
+    ],
+    "balconi": [
+      [1.5,3.45,2.8,0.45,"#d9d4c6","#3c3a36",[]],
+      [7,9.6,2.85,0.45,"#d9d4c6","#3c3a36",[]],
+      [2.2,9,8.3,0.9,"#e2ded4","#54504a",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (casa bianca, persiane marroni)",
+    "nota": "Via Nunzio Ingannamorte, casa bianca a nord del n. 26 (lato est; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ 40.8178685,16.4157217, heading 95). Si vede: portale ad arco col portone di legno, piccola apertura scura, portafinestra con le persiane marroni e il balcone, finestrella, secondo piano con la stessa portafinestra e il balcone sulle mensole, finestrella, ringhiera della terrazza. Non modellato: cavi, targa. Cima indicativa.",
+    "a": [198.1,58.8],
+    "b": [199.3,53.2],
+    "alto": 11.6,
+    "muro": "#eeebe4",
+    "chiaro": 0.2,
+    "cornici": [[11,0.3,0.2,"#d9d4c8"]],
+    "apri": [
+      {"t":"arco","x":[5.15],"y":0,"w":0.95,"h":2.45,"c":"#c8ae82","p":"#8a4a22"},
+      {"t":"cieca","x":[2.9],"y":1.7,"w":0.7,"h":0.75,"c":"#d8d2c4","p":"#4a3a30","fr":0.05},
+      {"t":"pf","x":[2.6],"y":3.45,"w":1,"h":2.35,"c":"#d8d2c4","p":"#8a5030"},
+      {"t":"f","x":[5],"y":4.5,"w":0.45,"h":0.7,"c":"#c8ae82","p":"#7a5a3a","fr":0.09},
+      {"t":"pf","x":[2.7],"y":8.4,"w":1,"h":1.9,"c":"#d8d2c4","p":"#8a5030"},
+      {"t":"f","x":[5.3],"y":8.45,"w":0.4,"h":0.65,"c":"#c8ae82","p":"#6a5a4a","fr":0.09}
+    ],
+    "balconi": [
+      [1.2,3.8,3.4,0.65,"#d9d4c8","#3c3a36",[]],
+      [1.3,3.9,8.35,0.7,"#d9d4c8","#3c3a36",[1.7,3.5]],
+      [0.2,5.5,11.35,0.08,"#d9d4c8","#4a4a48",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (casa rosa del n. 26)",
+    "nota": "Via Nunzio Ingannamorte n. 26, casa rosa scrostata (lato est; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ 40.8178685,16.4157217, heading 95 e 140). Si vede: grande portone marrone a due ante ad arco con le grate, finestra alta con la tapparella e l'inferriata, portafinestra di legno col balconcino di ferro, finestrella, portale ad arco in pietra con la lunetta, al secondo piano il grande balcone con le finestre dietro (la tettoia di cannucce non è modellata), terrazza in cima. Non modellato: cassette della posta, cavi.",
+    "a": [199.3,53.2],
+    "b": [198.9,47.2],
+    "alto": 13.2,
+    "muro": "#d9a98e",
+    "chiaro": 0.06,
+    "base": [2.6,"#d8d0c2"],
+    "cornici": [
+      [6.55,0.12,0.08,"#c9a890"],
+      [12.75,0.4,0.2,"#d9c2a8"]
+    ],
+    "lesene": [[1.6,0,2.55,0.07,"#6a2a18"]],
+    "apri": [
+      {"t":"arco","x":[1.6],"y":0,"w":1.65,"h":2.6,"c":"#d6cec0","p":"#9a4024","cieca":true},
+      {"t":"cieca","x":[1.2,2],"y":1.5,"w":0.5,"h":0.35,"c":"#7a3018","p":"#2a2018","fr":0.04},
+      {"t":"pf","x":[1.75],"y":3,"w":0.85,"h":2.55,"c":"#d6cec0","p":"#b9b6ae"},
+      {"t":"pf","x":[3.35],"y":3,"w":1.15,"h":2.6,"c":"#c9a890","p":"#5a2e20"},
+      {"t":"f","x":[5.35],"y":4.8,"w":0.55,"h":1.05,"c":"#d0b49c","p":"#6a5a4a","fr":0.09},
+      {"t":"arco","x":[5.15],"y":0,"w":1.25,"h":2.8,"c":"#e2dccd","p":"#6a3c22"},
+      {"t":"f","x":[3,3.95],"y":8.55,"w":0.7,"h":1.2,"c":"#e2dccd","p":"#e9e6dc"}
+    ],
+    "balconi": [
+      [1.25,2.4,3,0.14,"#d0c6b0","#8a8a84",[]],
+      [2.45,4.45,3,0.6,"#cfc4ac","#34302c",[]],
+      [1.9,5.3,8.3,1,"#c9bfa6","#d8d6cc",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (casa rosa, balcone coi fiori)",
+    "nota": "Via Nunzio Ingannamorte, casa rosa a sud del n. 26 (lato est; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ 40.8178685,16.4157217, heading 140). Vista di sbieco: porta scura ad arco, portafinestra col balcone di ferro al primo piano, balcone coi fiori al secondo, pluviale sul confine. Posizioni indicative, cima non verificata.",
+    "a": [198.9,47.2],
+    "b": [199.9,42.5],
+    "alto": 12.6,
+    "muro": "#cf9880",
+    "chiaro": 0.05,
+    "cornici": [[12.15,0.35,0.18,"#d9c2a8"]],
+    "lesene": [[0.15,0,12.1,0.14,"#a9563c"]],
+    "apri": [
+      {"t":"arco","x":[2.7],"y":0,"w":0.95,"h":2.5,"c":"#cdb8a2","p":"#4a2a1c"},
+      {"t":"pf","x":[3.1],"y":3.05,"w":0.9,"h":2.5,"c":"#d6c2ac","p":"#6a4030"},
+      {"t":"pf","x":[3.2],"y":7.05,"w":0.9,"h":2.3,"c":"#d6c2ac","p":"#6a4030"}
+    ],
+    "balconi": [
+      [2.1,4.3,3,0.65,"#cfc0a8","#5a5650",[]],
+      [2.3,4.1,7,0.55,"#cfc0a8","#3c4a34",[]]
+    ]
+  },
+  {
+    "fonte": "SV 26 Via N. Ingannamorte, mag 2025 (n. 19, balcone bombato)",
+    "nota": "Via Nunzio Ingannamorte n. 19, casa bianca di fronte al n. 26 (lato ovest; SV 26 Via Nunzio Ingannamorte, mag 2025, pano HCIwHZTzPX9ndhjGDoGSlQ, heading 275). Si vede: portone di legno ad arco, balcone con la tenda di cannucce gialla e la finestra bianca sopra, finestra a persiana grigia al piano terra, balcone bombato in ferro con le persiane marroni, balcone alto sulle mensole, pluviale rosso. Non modellato: cavi, lampione, targa, edicola. Cima non verificata.",
+    "a": [193.2,47.8],
+    "b": [193.1,55.7],
+    "alto": 11.5,
+    "muro": "#e6e3da",
+    "chiaro": 0.18,
+    "lesene": [
+      [7.45,0,3,0.16,"#b23a2c"],
+      [2.05,3.45,4.75,2.7,"#c99f44"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":1.55,"h":2.5,"c":"#cdbf9e","p":"#8a5a34","cieca":true},
+      {"t":"f","x":[2.45],"y":5,"w":1.05,"h":0.95,"c":"#e6e3da","p":"#c9c6c8"},
+      {"t":"garage","x":[6.25],"y":1.55,"w":1.1,"h":1,"c":"#d6d2c6","p":"#8d918c","fr":0.07},
+      {"t":"pf","x":[6.15],"y":3.25,"w":0.95,"h":2,"c":"#d6d2c6","p":"#a8763a"},
+      {"t":"pf","x":[5.9],"y":7.3,"w":1,"h":2.3,"c":"#d6d2c6","p":"#8a8a82"}
+    ],
+    "balconi": [
+      [0.65,3.45,3.35,0.7,"#e2dfd6","#b8924a",[]],
+      [5.3,7.75,3.15,0.75,"#d9d4c6","#4a302a",[]],
+      [4.3,7.9,7.2,0.85,"#d9d4c6","#dcd9d0",[4.6,5.5,6.4,7.4]]
+    ]
   }
 ]
 }
