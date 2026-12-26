@@ -13024,6 +13024,79 @@
     ]
   },
   {
+    "fonte": "SV Via Michelangelo Calderoni 36, ott 2025 (parete di conci col rombo di ferro)",
+    "nota": "Vicolo di Via Michelangelo Calderoni (oltre il 36), la lunga parete di conci col rombo di ferro: la finestra alta e stretta, le due finestrelle, i due balconi sulle mensole con le porte-finestre. SV 36 Via Michelangelo Calderoni, ott 2025: pano nmlxT5-pi89zUbomkFEDVA (heading 280 e 300, pitch 18 e 22). Lo sportello del gas, il lampione, cavi e anelli non modellati; il tratto ovest (x 0-8) è visto di taglio: non verificato.",
+    "a": [15.4,121.7],
+    "b": [31.8,114],
+    "alto": 13,
+    "muro": "#dbcfb4",
+    "base": [1.2,"#c2ae8c"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [[12.6,0.4,0.3,"#cdbf9e"]],
+    "apri": [
+      {"t":"f","x":[13.6],"y":2.35,"w":1,"h":2.45,"c":"#d3c4a2","p":"#4a463c"},
+      {"t":"cieca","x":[16.7],"y":4.2,"w":0.6,"h":0.6,"c":"#9a8a6c","p":"#6e5a44","fr":0.07},
+      {"t":"f","x":[9.6,10.5],"y":4.4,"w":0.45,"h":0.6,"c":"#c9b996","p":"#33302a","fr":0.07},
+      {"t":"pf","x":[15],"y":6,"w":1.1,"h":2.7,"c":"#d8caa9","p":"#8a8a82"},
+      {"t":"pf","x":[9.6],"y":5.9,"w":1,"h":2.5,"c":"#d8caa9","p":"#8a8a82"}
+    ],
+    "balconi": [
+      [13.7,16.4,6,0.8,"#cdbd98","#4a433c",[14.2,15.9]],
+      [8.4,10.7,5.9,0.7,"#cdbd98","#4a433c"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 36, ott 2025 (casa con la terrazza e la scala sul ciglio)",
+    "nota": "La casa sul ciglio di fronte alla parete del rombo: il basamento di conci con la porticina, la terrazza con la ringhiera e la porta sotto la tettoietta. SV 36 Via Michelangelo Calderoni, ott 2025: pano nmlxT5-pi89zUbomkFEDVA (heading 280 e 300, pitch 18 e 22). La scala esterna non modellata.",
+    "a": [20.1,108.1],
+    "b": [23.7,115.4],
+    "alto": 7,
+    "muro": "#e4ddce",
+    "base": [4,"#c6b08a"],
+    "corpo": [3,"#a9705a"],
+    "apri": [
+      {"t":"porta","x":[4.5],"y":0,"w":0.9,"h":1.85,"c":"#cbb692","p":"#b59a5a","fr":0.07},
+      {"t":"porta","x":[4.35],"y":4.1,"w":0.9,"h":1.9,"c":"#dcd4c2","p":"#8d9aa4","fr":0.07}
+    ],
+    "balconi": [
+      [0.1,4.5,4.1,0.9,"#cbbd9c","#6e655a"],
+      [3.3,5.4,6.1,0.55,"#8a5a44","#8a5a44",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 36, ott 2025 (torretta di conci sopra la casa sul ciglio)",
+    "nota": "La torretta di conci sopra la casa con la terrazza, con la finestrella quadrata. SV 36 Via Michelangelo Calderoni, ott 2025: pano nmlxT5-pi89zUbomkFEDVA (heading 300, pitch 22).",
+    "a": [21.21,110.34],
+    "b": [23.29,114.56],
+    "alto": 9.7,
+    "da": 7,
+    "muro": "#c9b48e",
+    "corpo": [2.6,"#a9705a",7],
+    "apri": [{"t":"f","x":[2.2],"y":8,"w":0.55,"h":0.65,"c":"#c2ae88","p":"#3a3428","fr":0.07}]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 36, ott 2025 (palazzo d’angolo coi balconi sulle mensole, lato est)",
+    "nota": "Il palazzo di conci d'angolo del vicolo di Via Michelangelo Calderoni, il lato est: il portoncino, il grande portale ad arco, la porta col verde, i balconi di ferro sulle mensole di pietra con le porte-finestre. SV 36 Via Michelangelo Calderoni, ott 2025: pano nmlxT5-pi89zUbomkFEDVA (heading 30 e 330, pitch 20 e 48). Lampione, cavi e targhe non modellati; visto di taglio: assi lungo il muro indicativi.",
+    "a": [31.8,114],
+    "b": [36.7,123.6],
+    "alto": 13,
+    "muro": "#dccfb4",
+    "base": [1.2,"#c2ae8c"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [[12.6,0.4,0.3,"#cdbf9e"]],
+    "apri": [
+      {"t":"porta","x":[2.6],"y":0,"w":1.15,"h":3,"c":"#d6c8a6","p":"#cfc3a4","fr":0.18},
+      {"t":"arco","x":[6],"y":0,"w":1.6,"h":3.9,"c":"#d3c29e","p":"#5a2e1e","fr":0.22},
+      {"t":"porta","x":[9.6],"y":0,"w":1,"h":2.8,"c":"#cfc0a0","p":"#2e4a3a","fr":0.14},
+      {"t":"pf","x":[1.6,6.1,9.3],"y":6.1,"w":1,"h":2.6,"c":"#d8caa9","p":"#8a8a82"}
+    ],
+    "balconi": [
+      [0.5,2.8,6.1,0.75,"#cdbd98","#2e2a26",[0.9,2.4]],
+      [5,7.2,6.1,0.75,"#cdbd98","#2e2a26",[5.4,6.8]],
+      [8.4,10.3,6.1,0.7,"#cdbd98","#2e2a26"]
+    ]
+  },
+  {
     "fonte": "SV Via Santa Sofia 43-45, apr 2025 (casa gialla col lungo balcone sulle mensole)",
     "nota": "Via Santa Sofia 43-45, lato nord: la casa gialla chiara a due piani: le due serrande nelle cornici con il concio in chiave, lo sportellino, lo zoccolo grigio, il lungo balcone sulle quattro mensole con le due porte-finestre a persiane verdi sotto i cappelli di pietra, il cornicione e il parapetto a colonnine. SV 47 Via Santa Sofia, apr 2025: pano eeTy-fRobQpNc-p8vaZ8Pw (heading 340, pitch -8, 20 e 48; heading 30). Panni, vasi, lampione e pluviali non modellati.",
     "a": [146.8,286],
