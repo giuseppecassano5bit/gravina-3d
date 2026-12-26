@@ -12130,6 +12130,23 @@
       {"t":"f","x":[3.9],"y":2.75,"w":0.8,"h":0.65,"c":"#ded8ca","p":"#3b332c","fr":0.07},
       {"t":"oculo","x":[3.8],"y":4.05,"w":0.25,"h":0.25,"c":"#a79d86"}
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia, apr 2025 (palazzo chiaro col portale di legno)",
+    "nota": "Via Santa Sofia, l'alto palazzo chiaro di fronte all'angolo di Via Donato Galeota: il portale ad arco di pietra col portone di legno, sopra il balcone sulle mensole con la porta-finestra a persiane marroni e in cima il cornicione. SV 1 Via San Giovanni Evangelista, apr 2025: pano -kQq7ddoaylVKtXKpGViOQ (heading 104, pitch 22). La metà sinistra del fronte è coperta dall'angolo vicino (non verificata, lasciata liscia); la targa, il quadro elettrico e i cavi non modellati.",
+    "a": [127,134.9],
+    "b": [124,122.9],
+    "alto": 14.2,
+    "muro": "#e0dcd1",
+    "base": [0.4,"#bab3a4"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [[13.8,0.4,0.3,"#cbc3b2"]],
+    "apri": [
+      {"t":"arco","x":[9.2],"y":0,"w":1.85,"h":3.15,"c":"#cfc5b0","p":"#5a3626","fr":0.4},
+      {"t":"ghiera","x":[9.2],"y":0,"w":2.35,"h":3.45,"c":"#c3b9a4"},
+      {"t":"pf","x":[9.7],"y":4.6,"w":1.05,"h":2.85,"c":"#d5cdbb","p":"#5c3b2c"}
+    ],
+    "balconi": [[8.35,10.9,4.6,0.5,"#c3baa6","#3b3a3c",[8.75,10.5]]]
   }
 ]
 }
