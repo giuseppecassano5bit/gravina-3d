@@ -13526,6 +13526,39 @@
     "corpo": [2.5,"#a8876c",7],
     "cornici": [[10.6,0.35,0.2,"#8a8478"]],
     "apri": [{"t":"porta","x":[0.9],"y":0,"w":1,"h":2.4,"c":"#a8a294","p":"#5a4434"}]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, sulla piazzetta (casa stretta coi due balconi)",
+    "nota": "Via Giovanni Lopez: alta casa stretta e chiara: serranda grigia, due balconi sovrapposti sulle mensole con le porte-finestre, cornicione e coronamento. Cartelli stradali non modellati. SV 35 Via Giacomo Lupi (piazzetta in fondo a Via Lopez), gen 2012, pano SS_3ofH3fsmWeWfvnUT0NA.",
+    "a": [326.2,113.5],
+    "b": [325.1,111.2],
+    "alto": 14,
+    "muro": "#d8d4c8",
+    "corpo": [2.5,"#a8876c",8],
+    "cornici": [
+      [12.4,0.25,0.18,"#bcb6a8"],
+      [13.6,0.4,0.25,"#bcb6a8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.62],"y":0,"w":1.15,"h":2.4,"c":"#d0cabc","p":"#8a8a86"},
+      {"t":"pf","x":[0.6],"y":3.75,"w":0.85,"h":2.7,"c":"#cfc8b6","p":"#d8d4ca","tim":"cappello"},
+      {"t":"pf","x":[0.65],"y":9.1,"w":0.9,"h":2.3,"c":"#cfc8b6","p":"#8a7a68","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.05,1.95,3.75,0.55,"#b8b0a0","#3a3a3a"],
+      [0.05,1.85,9.1,0.55,"#b8b0a0","#3a3a3a"]
+    ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, sulla piazzetta (muro col cancello ad arco)",
+    "nota": "Via Giovanni Lopez: vecchio muro di recinzione intonacato e scrostato, col cancello verde ad arco; la casa arretrata dietro non è modellata. Vista di sbieco, quote indicative. SV 35 Via Giacomo Lupi (piazzetta in fondo a Via Lopez), gen 2012, pano SS_3ofH3fsmWeWfvnUT0NA.",
+    "a": [324,110.1],
+    "b": [320.4,112],
+    "alto": 4.6,
+    "muro": "#bdb6a6",
+    "corpo": [0.6,"#a89a7a",3],
+    "cornici": [[4.35,0.25,0.1,"#a8a294"]],
+    "apri": [{"t":"arco","x":[2.95],"y":0,"w":1.6,"h":2.1,"c":"#a8a294","p":"#4a6a52"}]
   }
 ]
 }
