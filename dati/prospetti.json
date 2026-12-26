@@ -18446,6 +18446,39 @@
       [0.3,14.1,5,0.9,"#d9d2c0","#9a968e"],
       [0.3,14.1,8.3,0.9,"#d9d2c0","#9a968e"]
     ]
+  },
+  {
+    "fonte": "SV 21 Via XXIV Maggio, mag 2025 (palazzo con la balaustra)",
+    "nota": "Via Ventiquattro Maggio 17-19 (lato est): palazzo antico a due piani, due portali ad arco di pietra con la serranda e la lunetta, porticina ad arco (19) con la finestra a grata sopra, lungo balcone di ferro, due porte-finestre con gli scuri grigi sotto i cappelli di pietra e una specchiatura cieca al centro, cornicione e balaustra in cima. SV 22 e 21 Via XXIV Maggio, mag 2025, pano lh6n5Gdh-U2OuTthdDu-nQ e UnhVX1uAqh-OxMki5I_Lzg 40.8155297,16.4164518 (heading 63). Scritta spray non modellata.",
+    "a": [256.5,-196.8],
+    "b": [260.7,-205],
+    "alto": 11.7,
+    "muro": "#ded8cb",
+    "base": [1,"#c9c0ad"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [10.3,0.45,0.3,"#cfc7b4"],
+      [10.95,0.12,0.14,"#cfc7b4"],
+      [11.55,0.15,0.16,"#d4ccba"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.2,7],"y":0,"w":2,"h":4.2,"c":"#cabd9f","p":"#8b8b86","fr":0.3},
+      {"t":"arco","x":[4.5],"y":0,"w":1,"h":3,"c":"#cabd9f","p":"#8a5a36","fr":0.2},
+      {"t":"f","x":[4.5],"y":3.5,"w":0.7,"h":1.1,"c":"#c9bea6","p":"#5a5248","fr":0.1},
+      {"t":"pf","x":[1.9,7],"y":5.9,"w":1.2,"h":2.6,"c":"#d6cebc","p":"#9b9d9c","tim":"cappello"},
+      {"t":"cieca","x":[4.5],"y":6.2,"w":1.1,"h":2.2,"c":"#d6cebc","fr":0.08}
+    ],
+    "balconi": [[0.3,8.8,5.9,0.85,"#b9b2a0","#c2beb4"]],
+    "lesene": [
+      [0.4,11.05,11.55,0.18,"#d4ccba"],
+      [1.6,11.05,11.55,0.18,"#d4ccba"],
+      [2.8,11.05,11.55,0.18,"#d4ccba"],
+      [4,11.05,11.55,0.18,"#d4ccba"],
+      [5.2,11.05,11.55,0.18,"#d4ccba"],
+      [6.4,11.05,11.55,0.18,"#d4ccba"],
+      [7.6,11.05,11.55,0.18,"#d4ccba"],
+      [8.8,11.05,11.55,0.18,"#d4ccba"]
+    ]
   }
 ]
 }
