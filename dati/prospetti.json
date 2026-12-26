@@ -11607,6 +11607,79 @@
       [3,6.15,2.8,0.45,"#d5d0c6","#2f2d2b"],
       [3.1,5.9,7.5,0.55,"#d5d0c6","#3a3836",[3.55,4.5,5.45]]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 6, apr 2025 (casa chiara con la veranda)",
+    "nota": "Via Santa Sofia, lato sud-ovest, accanto alla casa bianca: casa chiara a tre piani. A terra la serranda grigia e il portone di metallo color bronzo coi vetri; al 1° piano la porta-finestra col balconcino ondulato a sinistra e il grande balcone con la veranda a vetri; al 2° il lungo balcone ondulato e sopra la tettoia a vetri. SV 6 Via San Giovanni Evangelista, apr 2025: pano fQvpiNziXmfNsJvZykTkDw (heading 221, pitch -10, 20, 55) e 7hKtTczWwa55S6udexkznA. La veranda è resa con tre porte-finestre sul muro e il balcone; panni, fili e targa non modellati.",
+    "a": [97.4,132.7],
+    "b": [90.9,135.8],
+    "alto": 10.4,
+    "muro": "#dcd7cf",
+    "base": [0.3,"#b3ab9e"],
+    "corpo": [3,"#a98068"],
+    "cornici": [[10.15,0.25,0.2,"#c8c0b2"]],
+    "apri": [
+      {"t":"garage","x":[2.2],"y":0,"w":1.9,"h":2.15,"c":"#d8d3ca","p":"#8d9092"},
+      {"t":"porta","x":[4.8],"y":0,"w":1.4,"h":3.2,"c":"#e3ded4","p":"#80663c"},
+      {"t":"pf","x":[1.35],"y":3.25,"w":1,"h":2.1,"c":"#e3ded4","p":"#7b756b"},
+      {"t":"pf","x":[3.25],"y":4.35,"w":1.05,"h":2.4,"c":"#eeeae2","p":"#8e9a98"},
+      {"t":"pf","x":[4.35],"y":4.35,"w":0.85,"h":2.4,"c":"#eeeae2","p":"#8e9a98"},
+      {"t":"pf","x":[5.4],"y":4.35,"w":1,"h":2.4,"c":"#eeeae2","p":"#8e9a98"},
+      {"t":"pf","x":[3.6],"y":7.55,"w":1,"h":2.1,"c":"#e3ded4","p":"#7b756b"}
+    ],
+    "balconi": [
+      [0.35,2.45,3.25,0.35,"#d5d0c6","#54504a"],
+      [1.6,6.45,4.35,0.75,"#dcd7cf","#4a4744"],
+      [1.3,6.4,7.55,0.75,"#d8d3ca","#4a4744"],
+      [1.5,6.45,10,0.8,"#b5bcbc","#b5bcbc",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 4, apr 2025 (palazzo rosa, porticina e finestrella)",
+    "nota": "Via Santa Sofia 4, lato nord-ovest: il grande palazzo rosa (primo tratto). A terra la porticina di ferro grigia e la finestrella quadrata, verso lo spigolo la finestra con le sbarre; il marcapiano; al 1° piano la porta-finestra col balconcino sulla soletta di pietra, al 2° la finestra sul davanzale sporgente con la ringhierina e il balconcino alto. SV 4 Via Santa Sofia, apr 2025: pano 6ajNifX34Ckolwb6aT_-PQ (heading 320, pitch -10, 20, 50). Vicolo stretto: i piani alti sono visti di sotto e indicativi (±0,8 m). Cavi, pluviali, contatori e panni non modellati.",
+    "a": [69.8,230.4],
+    "b": [77.3,235],
+    "alto": 12.4,
+    "muro": "#d8a696",
+    "base": [0.8,"#aba497"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [4.85,0.16,0.1,"#c9b9a0"],
+      [12.1,0.3,0.2,"#c9a08c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.2],"y":0,"w":1,"h":2.05,"c":"#cf9d8c","p":"#5c5e62"},
+      {"t":"f","x":[4.35],"y":2.45,"w":0.35,"h":0.5,"c":"#c99585","p":"#3a2c28","fr":0.07},
+      {"t":"cieca","x":[0.3],"y":3.35,"w":0.35,"h":0.9,"c":"#c99585","p":"#3c3836","fr":0.07},
+      {"t":"pf","x":[6.85],"y":5,"w":1,"h":2.7,"c":"#c9947e","p":"#d9d6cc"},
+      {"t":"f","x":[0.35],"y":7.2,"w":0.4,"h":0.6,"c":"#c99585","p":"#3a2c28","fr":0.07},
+      {"t":"f","x":[2.6],"y":8.15,"w":1.05,"h":2.4,"c":"#cdb5a2","p":"#6e6a66"}
+    ],
+    "balconi": [
+      [5.9,7.8,5,0.45,"#cdc4b4","#343230"],
+      [1.95,3.3,8.15,0.25,"#cdb5a2","#343230"],
+      [6.3,8.2,9.6,0.45,"#cdc4b4","#343230"]
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 4-5, apr 2025 (palazzo rosa, porta ad arco)",
+    "nota": "Via Santa Sofia 4-5, lato nord-ovest: il seguito del palazzo rosa prima della casa di pietra: porta ad arco a filo strada e al 1° piano la porta-finestra col balcone in ferro. SV 9 Via Santa Sofia, apr 2025: pano Wc2xR0Yt_98wtrg5XIQ7-w (heading 312, pitch -10, 20, 50) e 6ajNifX34Ckolwb6aT_-PQ (heading 320). Visto di sbieco: posizioni indicative; panni, condizionatore e cavi non modellati.",
+    "a": [77.2,235.5],
+    "b": [81.54,240.34],
+    "alto": 12.4,
+    "muro": "#d8a696",
+    "base": [0.5,"#aba497"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [4,0.14,0.08,"#c9b9a0"],
+      [12.1,0.3,0.2,"#c9a08c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4.45],"y":0,"w":1.15,"h":2.75,"c":"#c59082","p":"#4a4b50"},
+      {"t":"pf","x":[5],"y":4.2,"w":1.1,"h":2.55,"c":"#e2ddd2","p":"#cfcabe"},
+      {"t":"f","x":[2.2],"y":8.1,"w":0.9,"h":1.4,"c":"#cdb5a2","p":"#6e6a66"}
+    ],
+    "balconi": [[3.9,6.3,4.2,0.55,"#d6cbbb","#2e2c2a"]]
   }
 ]
 }
