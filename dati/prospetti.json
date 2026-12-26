@@ -12197,6 +12197,128 @@
       {"t":"pf","x":[4.2],"y":5.8,"w":1.2,"h":2.7,"c":"#cfc3a8","p":"#8f9a80"}
     ],
     "balconi": [[2.3,6.3,5.8,0.85,"#a99a7c","#35312c",[2.7,5.8]]]
+  },
+  {
+    "fonte": "SV 19 Via Pasquale Cassese, gen 2012 (casa del n. 19)",
+    "nota": "Via Pasquale Cassese n. 19: serranda, finestra con le persiane verdi al primo piano, lungo balcone di pietra al secondo; a destra le bugne a conci che lo separano dal n. 21. SV 19 Via Pasquale Cassese, gen 2012, pano Z_wVXw4S29wGm9grrUNtAQ (heading 230). Parti alte non verificate.",
+    "a": [246.3,67.5],
+    "b": [244.7,70.3],
+    "alto": 12.5,
+    "muro": "#d2c8b0",
+    "base": [0.45,"#bcae92"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.2,0.3,0.2,"#c4b698"]],
+    "apri": [
+      {"t":"garage","x":[0.75],"y":0,"w":1.25,"h":2.4,"c":"#cfc3a8","p":"#8d8f8c","fr":0.12},
+      {"t":"f","x":[0.75],"y":4.05,"w":1.15,"h":1.75,"c":"#cfc3a8","p":"#3f6a58"},
+      {"t":"pf","x":[1.6],"y":9.15,"w":0.95,"h":2.2,"c":"#cfc3a8","p":"#3f6a58"}
+    ],
+    "balconi": [[0.05,3.15,9.1,0.85,"#b0a488","#35312c"]]
+  },
+  {
+    "fonte": "SV 19 Via Pasquale Cassese, gen 2012 (n. 19, parte accanto alle bugne)",
+    "nota": "Via Pasquale Cassese n. 19-21: a sinistra il resto del n. 19 (serranda, finestra verde, balcone), al centro il pilastro di bugne, a destra il n. 21 col portale ad arco, la finestrella, la finestra col cappello e le persiane verdi, il balcone di ferro bianco-verde a intreccio e il balcone del secondo piano. SV 19 Via Pasquale Cassese, gen 2012, pano Z_wVXw4S29wGm9grrUNtAQ (heading 230) e SV 23 (heading 185). Cima non verificata.",
+    "a": [244.7,70.3],
+    "b": [242.77,72.58],
+    "alto": 12.5,
+    "muro": "#d2c8b0",
+    "base": [0.45,"#bcae92"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.2,0.3,0.2,"#c4b698"]],
+    "apri": [
+      {"t":"garage","x":[0.75],"y":0,"w":1.2,"h":2.4,"c":"#cfc3a8","p":"#8d8f8c","fr":0.12},
+      {"t":"f","x":[0.7],"y":4.05,"w":0.95,"h":1.7,"c":"#cfc3a8","p":"#3f6a58"}
+    ],
+    "balconi": [[0.05,0.6,9.1,0.85,"#b0a488","#35312c"]]
+  },
+  {
+    "fonte": "SV 19 Via Pasquale Cassese, gen 2012 (casa del n. 21)",
+    "nota": "Via Pasquale Cassese n. 19-21: a sinistra il resto del n. 19 (serranda, finestra verde, balcone), al centro il pilastro di bugne, a destra il n. 21 col portale ad arco, la finestrella, la finestra col cappello e le persiane verdi, il balcone di ferro bianco-verde a intreccio e il balcone del secondo piano. SV 19 Via Pasquale Cassese, gen 2012, pano Z_wVXw4S29wGm9grrUNtAQ (heading 230) e SV 23 (heading 185). Cima non verificata.",
+    "a": [242.77,72.58],
+    "b": [239.2,76.8],
+    "alto": 12.8,
+    "muro": "#d9cfb8",
+    "base": [0.45,"#bcae92"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [8.55,0.35,0.25,"#c2b292"],
+      [12.5,0.3,0.25,"#c2b292"]
+    ],
+    "lesene": [[0.35,0,8.55,0.55,"#c3b18c"]],
+    "apri": [
+      {"t":"arco","x":[1.7],"y":0,"w":1.15,"h":2.9,"c":"#d3c6a8","p":"#5a3426"},
+      {"t":"f","x":[1.55],"y":5.6,"w":0.3,"h":0.45,"c":"#cfc3a8","p":"#3a342c","fr":0.06},
+      {"t":"pf","x":[4.45],"y":3.8,"w":1.15,"h":3.15,"c":"#cfc3a8","p":"#3f6a58","tim":"cappello"},
+      {"t":"f","x":[1.4],"y":10.1,"w":0.7,"h":1.2,"c":"#cfc3a8","p":"#4a4438","fr":0.08},
+      {"t":"pf","x":[4.4],"y":9.6,"w":1.1,"h":2.55,"c":"#cfc3a8","p":"#e4e0d4"}
+    ],
+    "balconi": [
+      [3.35,5.45,3.8,0.45,"#b3a68c","#c9d3c4"],
+      [3.25,5.45,9.55,0.7,"#b3a68c","#35312c"]
+    ]
+  },
+  {
+    "fonte": "SV 6 Via Pasquale Cassese, ott 2025 (casa antica, portone con la lunetta)",
+    "nota": "Via Pasquale Cassese, lato est, casa antica: pian terreno intonacato chiaro con la finestrella quadrata, il grande portone di legno con la lunetta e la finestra con la grata; sopra in conci di tufo coi due balconi di pietra e le portefinestre; a sud il pilastro sporgente su mensola e una serranda. SV 6 e 15 Via Pasquale Cassese, ott 2025, pano UmDDv7ZOilyNCpNRK-yT2g e Y6ckPgppxcuGH_nXaVhkTA (heading 60-150). Pluviale, fanale e cavi non modellati; la parte sud oltre il pilastro è vista di sbieco (serranda e balconcino indicativi), cima non verificata.",
+    "a": [252.8,39],
+    "b": [251.4,27.9],
+    "alto": 12,
+    "muro": "#d2bc92",
+    "base": [5.7,"#ddd7ca"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [5.7,0.12,0.1,"#c4ae86"],
+      [11.7,0.3,0.2,"#c4ae86"]
+    ],
+    "lesene": [
+      [7.9,5.6,12,1.3,"#cbb084"],
+      [7.9,4.9,5.6,0.9,"#c2a77c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.1],"y":0,"w":1.75,"h":4.55,"c":"#d4ccba","p":"#5b3b2c"},
+      {"t":"f","x":[4.55],"y":2.35,"w":0.95,"h":1.65,"c":"#cdc4b0","p":"#4a2c22","fr":0.08},
+      {"t":"garage","x":[9.7],"y":0,"w":1.4,"h":2.9,"c":"#cdc4b0","p":"#b4b4b0","fr":0.1},
+      {"t":"pf","x":[2.75],"y":7.5,"w":1.05,"h":2.35,"c":"#cbb48a","p":"#8c8a80"},
+      {"t":"pf","x":[10],"y":7.6,"w":0.9,"h":2.2,"c":"#cbb48a","p":"#8c8a80"}
+    ],
+    "balconi": [
+      [1,4.45,7.5,0.8,"#b49a74","#3a342e"],
+      [9.3,10.85,7.6,0.45,"#b49a74","#3a342e"]
+    ]
+  },
+  {
+    "fonte": "SV 6 Via Pasquale Cassese, ott 2025 (casa antica, tratto di mezzo)",
+    "nota": "Via Pasquale Cassese, lato est, casa antica: pian terreno intonacato chiaro con la finestrella quadrata, il grande portone di legno con la lunetta e la finestra con la grata; sopra in conci di tufo coi due balconi di pietra e le portefinestre; a sud il pilastro sporgente su mensola e una serranda. SV 6 e 15 Via Pasquale Cassese, ott 2025, pano UmDDv7ZOilyNCpNRK-yT2g e Y6ckPgppxcuGH_nXaVhkTA (heading 60-150). Pluviale, fanale e cavi non modellati; la parte sud oltre il pilastro è vista di sbieco (serranda e balconcino indicativi), cima non verificata.",
+    "a": [253,43],
+    "b": [252.8,39],
+    "alto": 12,
+    "muro": "#d2bc92",
+    "base": [5.7,"#ddd7ca"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [5.7,0.12,0.1,"#c4ae86"],
+      [11.7,0.3,0.2,"#c4ae86"]
+    ],
+    "balconi": [[0.02,2.3,7.5,0.8,"#b49a74","#3a342e"]]
+  },
+  {
+    "fonte": "SV 6 Via Pasquale Cassese, ott 2025 (casa antica, lato nord)",
+    "nota": "Via Pasquale Cassese, lato est, casa antica: pian terreno intonacato chiaro con la finestrella quadrata, il grande portone di legno con la lunetta e la finestra con la grata; sopra in conci di tufo coi due balconi di pietra e le portefinestre; a sud il pilastro sporgente su mensola e una serranda. SV 6 e 15 Via Pasquale Cassese, ott 2025, pano UmDDv7ZOilyNCpNRK-yT2g e Y6ckPgppxcuGH_nXaVhkTA (heading 60-150). Pluviale, fanale e cavi non modellati; la parte sud oltre il pilastro è vista di sbieco (serranda e balconcino indicativi), cima non verificata.",
+    "a": [253.75,45.37],
+    "b": [253,43],
+    "alto": 12,
+    "muro": "#d2bc92",
+    "base": [5.7,"#ddd7ca"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [5.7,0.12,0.1,"#c4ae86"],
+      [11.7,0.3,0.2,"#c4ae86"]
+    ],
+    "apri": [
+      {"t":"f","x":[1.55],"y":3.75,"w":0.65,"h":0.85,"c":"#cdc4b0","p":"#3a342c","fr":0.06},
+      {"t":"pf","x":[1.1],"y":7.5,"w":1,"h":2.3,"c":"#cbb48a","p":"#8c8a80"}
+    ],
+    "balconi": [[0.05,2.45,7.5,0.8,"#b49a74","#3a342e"]]
   }
 ]
 }
