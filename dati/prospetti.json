@@ -18352,6 +18352,31 @@
       [0.4,13.2,4.6,0.9,"#ddd4c0","#6a6660"],
       [0.4,13.2,7.7,0.9,"#ddd4c0","#6a6660"]
     ]
+  },
+  {
+    "fonte": "SV 8 Via XXIV Maggio, giu 2016 (balconi col filo rosso)",
+    "nota": "Via Ventiquattro Maggio 8 (lato ovest, fino all'angolo): piano terra di travertino con due serrande, lesena chiara con la pluviale, intonaco crema; tre balconi a tutta larghezza col filo rosso e la ringhiera nera; al primo piano tre porte-finestre con le tapparelle rosse (larga, stretta, larga). SV 8 Via XXIV Maggio, giu 2016, pano jFt6-kHglsZsAKwn46LpHg 40.8158525,16.4162466 (heading 244) e SV 7, mag 2025. Aperture del secondo e terzo piano indicative (nascoste dai solai); bandiera, cartello e condizionatori non modellati.",
+    "a": [238.5,-178.3],
+    "b": [233.8,-168.7],
+    "alto": 13.6,
+    "muro": "#ebe2c6",
+    "base": [4.1,"#cbbfa6"],
+    "corpo": [4,"#b09478"],
+    "lesene": [[0.4,0,13.6,0.7,"#e6ddc6"]],
+    "apri": [
+      {"t":"garage","x":[3.1,7.7],"y":0,"w":1.9,"h":3.4,"c":"#bfb399","p":"#4e4a46"},
+      {"t":"pf","x":[2.7,8.5],"y":4.5,"w":1.5,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[5.8],"y":4.5,"w":0.9,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[2.7,8.5],"y":7.6,"w":1.5,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[5.8],"y":7.6,"w":0.9,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[2.7,8.5],"y":10.7,"w":1.5,"h":2.3,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[5.8],"y":10.7,"w":0.9,"h":2.3,"c":"#ddd2b6","p":"#8a3028"}
+    ],
+    "balconi": [
+      [0.8,10.4,4.5,0.85,"#b06a5c","#2e2a28"],
+      [0.8,10.4,7.6,0.85,"#b06a5c","#2e2a28"],
+      [0.8,10.4,10.7,0.8,"#b06a5c","#2e2a28"]
+    ]
   }
 ]
 }
