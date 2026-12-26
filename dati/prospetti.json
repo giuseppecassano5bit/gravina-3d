@@ -18553,9 +18553,31 @@
       {"t":"pf","x":[9.1],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#3e6a50","tim":"cappello"},
       {"t":"pf","x":[13.2],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#7890a8","tim":"cappello"},
       {"t":"pf","x":[18.4],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#4a7a58","tim":"cappello"},
-      {"t":"pf","x":[25.3],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#8c8aae","tim":"cappello"}
+      {"t":"pf","x":[25.3],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#5a8462","tim":"cappello"}
     ],
     "balconi": [[0.5,27.6,4.45,0.85,"#a8957a","#bdb6a6",[1,3.6,6.2,8.8,11.4,14,16.6,19.2,21.8,24.4,27]]]
+  },
+  {
+    "fonte": "SV 65 Via Matteotti, ott 2025 (cantonale di bugne e balcone)",
+    "nota": "Via Matteotti 65-67, lato nord: palazzo rosa chiaro col cantonale di bugne chiare, due porte ad arco incorniciate di bianco, un balcone di ferro con due porte-finestre (scuri verdi e bianchi), cornicione su mensole e attico. SV 65 Via Matteotti, ott 2025, pano 5ULHChSCjDYQOWAanxkQ0w 40.8171497,16.4180157 (heading 10, pitch 22 e 48). Il capo est è visto solo in parte: la seconda porta è indicativa. Insegna e cavi non modellati.",
+    "a": [389.8,-25.3],
+    "b": [397.3,-26.8],
+    "alto": 9.8,
+    "muro": "#dea88e",
+    "base": [1.2,"#cdb594"],
+    "corpo": [3,"#b09478"],
+    "cornici": [
+      [8.3,0.35,0.55,"#d4b498"],
+      [9.65,0.15,0.14,"#d8c0a4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.6],"y":0,"w":1.3,"h":3.3,"c":"#ede4d4","p":"#3c4a50","fr":0.25},
+      {"t":"arco","x":[5.1],"y":0,"w":1.3,"h":3.3,"c":"#ede4d4","p":"#6a5a48","fr":0.25},
+      {"t":"pf","x":[2.3],"y":4.45,"w":1.3,"h":2.7,"c":"#e6d6c0","p":"#3c6a48"},
+      {"t":"pf","x":[5.1],"y":4.45,"w":1.1,"h":2.7,"c":"#e6d6c0","p":"#e6e2d6"}
+    ],
+    "balconi": [[0.8,7.2,4.45,0.8,"#d9c6a8","#c2bcae",[1.4,4,6.6]]],
+    "lesene": [[0.15,0,9.8,0.6,"#eadcc8"]]
   }
 ]
 }
