@@ -18377,6 +18377,33 @@
       [0.8,10.4,7.6,0.85,"#b06a5c","#2e2a28"],
       [0.8,10.4,10.7,0.8,"#b06a5c","#2e2a28"]
     ]
+  },
+  {
+    "fonte": "SV 8 Via XXIV Maggio, giu 2016 (palazzo bianco con la loggia)",
+    "nota": "Via Ventiquattro Maggio, lato est, palazzo moderno bianco all'angolo nord: tre vetrine con le grate fra pilastri grigi, parapetto pieno del primo piano, loggia con i pilastri di cemento, seconda fascia piena e una fila di sei finestrelle quadrate. SV 8 Via XXIV Maggio, giu 2016, pano jFt6-kHglsZsAKwn46LpHg 40.8158525,16.4162466 (heading 63) e SV 7, mag 2025. Insegna e lampade non modellate. Posizioni lungo il muro ±1 m.",
+    "a": [240.7,-165.6],
+    "b": [245.6,-175.2],
+    "alto": 13,
+    "muro": "#e4dfd0",
+    "base": [3.9,"#a9a79f"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [3.9,2.3,0.3,"#ded8c8"],
+      [8.7,1.7,0.2,"#e0dacb"],
+      [12.75,0.25,0.25,"#d2ccbc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2,5.5,9],"y":0,"w":3,"h":3.5,"c":"#8a8a86","p":"#6c746a","fr":0.1},
+      {"t":"cieca","x":[2,5.5,9],"y":6.2,"w":2.7,"h":2.4,"c":"#c9c2b0","p":"#3e4a46","fr":0.05},
+      {"t":"f","x":[0.9,2.8,4.8,6.8,8.6,10.1],"y":11,"w":0.85,"h":0.95,"c":"#cfc9b8","p":"#8c9a9c","fr":0.08}
+    ],
+    "lesene": [
+      [3.75,0,3.9,0.3,"#8a8a86"],
+      [7.25,0,3.9,0.5,"#8a8a86"],
+      [0.2,6.2,8.7,0.4,"#b6ae98"],
+      [7.25,6.2,8.7,0.45,"#b6ae98"],
+      [10.55,6.2,8.7,0.45,"#b6ae98"]
+    ]
   }
 ]
 }
