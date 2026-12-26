@@ -18678,6 +18678,43 @@
       {"t":"cieca","x":[1.75,4.95],"y":5.65,"w":2.7,"h":0.65,"c":"#e4dfd4","fr":0.07}
     ],
     "lesene": [[4.25,0,5.35,0.14,"#e8e4da"]]
+  },
+  {
+    "fonte": "SV 58 Via Salvatore Fighera, ott 2025 (palazzo crema col grande arco)",
+    "nota": "Via Fighera 58 verso est, lato nord: parte ovest del palazzo crema di cinque piani: grande arco dipinto di bianco col passaggio chiuso dal cancello, porticina con la grata, al primo piano un lungo balcone con due porte-finestre, sopra balconcini. SV 58 Via Salvatore Fighera, ott 2025, pano 460Z9XS7wL8Sbzowz_UvkA (heading 332, pitch 22 e 45). Terzo e quarto piano indicativi (come il resto del palazzo), il volume arretrato a ovest non modellato.",
+    "a": [406.8,70.3],
+    "b": [412.8,73.5],
+    "alto": 17.6,
+    "muro": "#dcd7cc",
+    "base": [1,"#cfc7b6"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [5.1,0.22,0.14,"#f0ece4"],
+      [8.45,0.14,0.1,"#f0ece4"],
+      [11.55,0.14,0.1,"#f0ece4"],
+      [17.3,0.25,0.25,"#e8e3d8"]
+    ],
+    "apri": [
+      {"t":"ghiera","x":[3.6],"y":0,"w":3.8,"h":4.9,"c":"#f0ece4"},
+      {"t":"porta","x":[2.1],"y":0,"w":0.9,"h":3,"c":"#e4ded0","p":"#77746c","fr":0.1},
+      {"t":"loggia","x":[4.2],"y":0,"w":2,"h":4.2,"c":"#cfc6b2","p":"#35302a"},
+      {"t":"pf","x":[1.75,4.9],"y":5.4,"w":1.05,"h":2.6,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.75,4.9],"y":8.7,"w":1,"h":2.4,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.75,4.9],"y":11.8,"w":1,"h":2.4,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.75,4.9],"y":14.8,"w":0.95,"h":2.1,"c":"#efebe2","p":"#dcd8ce"}
+    ],
+    "balconi": [
+      [3.15,5.25,0.1,0.05,"#2e2c2a","#2e2c2a"],
+      [3.15,5.25,1.1,0.05,"#2e2c2a","#2e2c2a"],
+      [3.15,5.25,2.1,0.05,"#2e2c2a","#2e2c2a"],
+      [1,5.8,5.4,0.75,"#e6e1d6","#2e2c2a"],
+      [1,2.6,8.7,0.6,"#e6e1d6","#2e2c2a"],
+      [3.9,5.8,8.7,0.6,"#e6e1d6","#2e2c2a"],
+      [1,2.6,11.8,0.6,"#e6e1d6","#2e2c2a"],
+      [3.9,5.8,11.8,0.6,"#e6e1d6","#2e2c2a"],
+      [1.1,2.5,14.8,0.5,"#e6e1d6","#2e2c2a"],
+      [4.1,5.6,14.8,0.5,"#e6e1d6","#2e2c2a"]
+    ]
   }
 ]
 }
