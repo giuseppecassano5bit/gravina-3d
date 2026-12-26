@@ -13128,6 +13128,52 @@
     ]
   },
   {
+    "fonte": "SV Via Museo, 9 (palazzo rosa, lato ovest)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): alto palazzo dall’intonaco rosa scrostato: grata e porticine al piano terra, due file di porte-finestre coi balconi su due piani, finestrella, cornicione. Vista di sbieco, quote indicative. SV 9 e 2 Via Santa Maria la Nova, giu 2022, pano qKGTV0l2CcAnoWPVvnvO6A e cHaEeP1F2Dyxwo1FfgWKxw. Posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [153.9,158.9],
+    "b": [155.1,169.2],
+    "alto": 13.2,
+    "muro": "#d9c3ac",
+    "corpo": [2.5,"#b5a48a",7],
+    "cornici": [
+      [4,0.14,0.08,"#c8b49c"],
+      [12.8,0.4,0.3,"#bfae92"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.9],"y":0,"w":0.9,"h":2.3,"c":"#d8ccb4","p":"#6a3a2a"},
+      {"t":"f","x":[2.6],"y":1.8,"w":1,"h":1.7,"c":"#d8ccb4","p":"#5a6068"},
+      {"t":"porta","x":[5],"y":0,"w":0.9,"h":1.8,"c":"#d8ccb4","p":"#6a4a32"},
+      {"t":"pf","x":[3.1,8.6],"y":4.4,"w":1,"h":2.4,"c":"#e0d4bc","p":"#8a8a82","tim":"cappello"},
+      {"t":"f","x":[5.6],"y":8.3,"w":0.5,"h":0.7,"c":"#d8ccb4","p":"#4a443c"},
+      {"t":"pf","x":[3.1,8.6],"y":8.6,"w":1,"h":2.4,"c":"#e0d4bc","p":"#35584a","tim":"cappello"}
+    ],
+    "balconi": [
+      [2,4.3,4.4,0.6,"#c8b89c","#8a3a2a"],
+      [7.5,9.9,4.4,0.6,"#c8b89c","#2b2723"],
+      [2,4.3,8.6,0.6,"#c8b89c","#8a3a2a"],
+      [7.5,9.9,8.6,0.6,"#c8b89c","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Museo, 9 (palazzo rosa, fronte nord)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): fronte d’angolo: porta ad arco col portone verde, balcone con la porta-finestra sotto il cappello, secondo balconcino con le persiane verdi. SV 9 e 2 Via Santa Maria la Nova, giu 2022, pano qKGTV0l2CcAnoWPVvnvO6A e cHaEeP1F2Dyxwo1FfgWKxw. Posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [155.1,169.2],
+    "b": [150.9,170.6],
+    "alto": 13.5,
+    "muro": "#d9c3ac",
+    "corpo": [2.5,"#b5a48a",7],
+    "cornici": [[13.1,0.4,0.3,"#bfae92"]],
+    "apri": [
+      {"t":"arco","x":[2.2],"y":0,"w":1.4,"h":3.2,"c":"#d8ccb4","p":"#2e5040"},
+      {"t":"pf","x":[2.2],"y":4.6,"w":1,"h":2.4,"c":"#e0d4bc","p":"#e0dcd0","tim":"cappello"},
+      {"t":"pf","x":[2.4],"y":9.1,"w":1.6,"h":2.2,"c":"#e0d4bc","p":"#35584a","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.9,3.5,4.6,0.65,"#c8b89c","#2b2723"],
+      [1.3,3.4,9.1,0.3,"#c8b89c","#2b2723"]
+    ]
+  },
+  {
     "fonte": "SV Via Giovanni Lopez, di fronte al 39 (casa col portale ad arco)",
     "nota": "Via Giovanni Lopez: casa intonacata grigia: portale ad arco, finestrella profonda in basso, marcapiano, finestra col davanzale e finestra murata. SV 39 Via Giovanni Lopez, gen 2012, pano Nr9k1rQ27bQCnbo6IIi9rw (punto di vista di Google spostato, quote indicative). Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
     "a": [340.1,150.1],
