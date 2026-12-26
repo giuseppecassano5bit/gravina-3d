@@ -75,6 +75,14 @@ const VIE_ALBERI = [
   { via: 'Via Bari', lato: 'nord', tipo: 'palla', est: [1160, 1260], passo: 10 },                     // 150 Via Bari (lug 2019)
   { via: 'Via Falcone e Borsellino', lato: 'nord', tipo: 'palla', nord: [950, 1300], passo: 24 },     // filari radi ai due lati
   { via: 'Via Falcone e Borsellino', lato: 'sud', tipo: 'palla', nord: [950, 1300], passo: 24 },
+  // blocco 10, quarto giro (mag, apr e ott 2025)
+  { via: 'Via Trieste', lato: 'est', tipo: 'palla', nord: [-260, -150], passo: 12 },                  // 40 Via Trieste
+  { via: 'Via Trieste', lato: 'ovest', tipo: 'palla', nord: [-260, -150], passo: 12 },
+  { via: 'Via Ludovico Maiorana', lato: 'nord', tipo: 'palla', est: [370, 420], passo: 14 },          // 71 Via L. Maiorana
+  { via: 'Via Ludovico Maiorana', lato: 'sud', tipo: 'palla', est: [370, 420], passo: 14 },
+  { via: 'Via Maurizio Lettieri', lato: 'est', tipo: 'palla', nord: [640, 720], passo: 14 },          // 59 Via M. Lettieri
+  { via: 'Via Maurizio Lettieri', lato: 'ovest', tipo: 'palla', nord: [640, 720], passo: 14 },
+  { via: 'Via Luigi Cadorna', lato: 'est', tipo: 'palla', nord: [430, 500], passo: 14 },              // 70 Via L. Cadorna
 ];
 for (const fila of FILE_VILLA) {
   for (const [u0, u1] of fila.seg) {
@@ -116,6 +124,14 @@ const VIE_ARREDO = [
   { via: 'Viale Regina Margherita', lati: ['nord'], tipo: 'palo', est: [270, 600], passo: 40 },    // 4 e 22
   { via: 'Via Tripoli', lati: ['nord'], tipo: 'palo', est: [340, 900], passo: 45 },                // 131 e incrocio a est di 341
   { via: 'Via Pozzo Pateo', lati: ['sud'], tipo: 'palo', nord: [1040, 1280], passo: 45 },          // i pini ci sono già (pineta)
+  { via: 'Via Novella', tipo: 'sospesa', nord: [-400, -170], passo: 50 },                          // 1 Via Novella
+  { via: 'Via Luigi Cadorna', tipo: 'sospesa', nord: [220, 320], passo: 40 },                      // 35 Via L. Cadorna
+  { via: 'Via Armando Diaz', tipo: 'sospesa', nord: [200, 420], passo: 55 },                       // 37 Via Archiola, 101 Via F. Meninni
+  { via: 'Via Luigi Cadorna', lati: ['est'], tipo: 'palo', nord: [420, 520], passo: 40 },          // 70
+  { via: 'Via Armando Diaz', lati: ['ovest'], tipo: 'panchina', nord: [465, 482], passo: 9 },      // 76 Via A. Diaz
+  { via: 'Via Ludovico Maiorana', lati: ['sud'], tipo: 'palo', est: [60, 300], passo: 45 },        // 01 e capo ovest
+  { via: 'Via Ludovico Maiorana', lati: ['sud'], tipo: 'pastorale', est: [350, 420], passo: 30 },  // 71
+  { via: 'Via Maurizio Lettieri', lati: ['est'], tipo: 'palo', nord: [740, 880], passo: 45 },      // 67 e 128
   { via: 'Via Cassese', lati: ['est'], tipo: 'dissuasore', nord: [68, 108], passo: 3 },            // 29 Via P. Cassese (gen 2012): paletti neri
 ];
 /**

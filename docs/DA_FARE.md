@@ -1,3 +1,12 @@
+**Vie viste dal vero, sesto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto4`)**: nove vie lunghe vicine al centro.
+- Modellati: lampade sospese in Via Novella, Cadorna e Diaz; alberi e pali in Via Trieste, Maiorana, Lettieri e Cadorna; una panchina in Via Diaz.
+  Via Fornaci, Via San Sebastiano e Piazza Cavour: niente da cambiare.
+- **Non verificato**: Via Marsala (i panorami mostrano un muro o un'altra via); piani, colori, marciapiedi e pavimentazione; un panorama ogni 80-100 m circa,
+  non sempre nelle due direzioni dallo stesso punto, quindi estremi e passi dei filari sono indicativi. Paletti di Via Fornaci e albero dietro il muro di Via Maiorana non modellati.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi (`interazioni` al secondo lancio: al
+  primo era scaduta l'attesa di 300 s per la città completa, col Mac carico). PC «alta» 494 574 e «centro» 453 419 triangoli, telefono «centro» 343 473,
+  massimo 72 draw call; memoria JS nel giro di `scarico` fino a 94,4 MB sul PC.
+
 **Vie viste dal vero, quinto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto3`)**: dieci corsi e viali della città.
 - Modellati: Corso C. Musacchio (lampade sospese), Via A. De Gasperi, Viale R. Margherita, Via Tripoli e Via Bari (alberi, pali; a Via Bari anche lampade
   sospese e una panchina), Via Falcone e Borsellino (filari radi), Via Pozzo Pateo (pali). Spinazzola, Goito e Viale Cimitero: niente da cambiare.
