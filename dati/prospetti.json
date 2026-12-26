@@ -13462,6 +13462,21 @@
       {"t":"f","x":[3.75],"y":9.9,"w":0.8,"h":0.65,"c":"#d8ceb6","p":"#6a4a36","fr":0.08},
       {"t":"f","x":[4.25],"y":5.3,"w":0.8,"h":0.9,"c":"#d8ceb6","p":"#6a4a36","fr":0.08}
     ]
+  },
+  {
+    "fonte": "SV Via Casalnuovo 27, gen 2012 (seguito grigio e crema con la porta a due ante)",
+    "nota": "Via Casalnuovo, lato sud, il seguito della casa grigia e crema di fronte al 27: la porta grigia a due ante e la finestrella al 1° piano. SV 27 Via Casalnuovo, gen 2012: pano bHaZxqpQY2nvw7EZ4nsK0g (heading 225, pitch 18). Cavi e pluviale non modellati; visto di taglio (assi lungo il muro indicativi).",
+    "a": [89.8,289.2],
+    "b": [81,286],
+    "alto": 9.2,
+    "muro": "#dacfba",
+    "base": [4.6,"#b6b0a4"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[8.85,0.3,0.2,"#c9bda4"]],
+    "apri": [
+      {"t":"porta","x":[5.4],"y":0,"w":1.8,"h":2.1,"c":"#bdb7aa","p":"#a2a6a8","fr":0.08},
+      {"t":"f","x":[3.35],"y":3.6,"w":0.85,"h":1.05,"c":"#d6cfbe","p":"#8a4a34","fr":0.1}
+    ]
   }
 ]
 }
