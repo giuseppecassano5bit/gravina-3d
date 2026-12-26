@@ -94,6 +94,7 @@ const VIE_ARREDO = [
     escludi: [[104, -135, 24], [118, -147, 13]] },                                                   // sulla piazzetta di Sant'Agostino ci sono quelli veri (PIAZZETTA)
   // blocco 10 della coda
   { via: 'Via Fontana la Stella', lati: ['nord'], tipo: 'pastorale', est: [125, 305], passo: 30 },  // 1, 10 e 44 Via Fontana la Stella
+  { via: 'Via Michelangelo Calderoni', lati: ['sud'], tipo: 'dissuasore', est: [49, 90], passo: 3 }, // 24 Via M. Calderoni: paletti neri
 ];
 /**
  * Vie dove si sono viste lanterne a braccio appese ai muri (blocco 10 della coda: Calderoni ott 2025, Santa Sofia apr 2025, Casalnuovo e

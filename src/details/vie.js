@@ -18,7 +18,7 @@ const metodiVie = {
     const C = (h) => new THREE.Color(h), BUSSOLA = { nord: [0, 1], sud: [0, -1], est: [1, 0], ovest: [-1, 0] };
     const verdi = [C('#6f9a4a'), C('#7aa551'), C('#648e44')], rossi = [C('#74403e'), C('#7c4641'), C('#5f8440')], scuri = [C('#2f4a2c'), C('#37532f')];
     const corteccia = C('#4a3b2d'), ferro = C('#2c3a30'), testa = C('#8c8f8c'), legno = C('#7a5a3a'), vaso = C('#2d2c2b'), pianta = C('#4f6f35');
-    this.vieCount = { cubo: 0, palla: 0, grande: 0, lampione2: 0, braccio: 0, palo: 0, panchina: 0, fioriera: 0, sospesa: 0, pastorale: 0 };
+    this.vieCount = { cubo: 0, palla: 0, grande: 0, lampione2: 0, braccio: 0, palo: 0, panchina: 0, fioriera: 0, sospesa: 0, pastorale: 0, dissuasore: 0 };
 
     /** I punti di una riga: su una linea, o lungo i tratti della via con quel nome, sul lato chiesto, ogni `passo` metri. */
     const punti = (riga, lato, scosta, gap = 0.8) => {
@@ -120,6 +120,8 @@ const metodiVie = {
             f.add(new THREE.CylinderGeometry(0.07, 0.12, H, 5), ferro, 0, y + H / 2, 0);
             f.add(new THREE.BoxGeometry(0.08, 0.08, b).rotateX(-0.35), ferro, 0, y + H + 0.18, b * 0.45);
             f.add(new THREE.BoxGeometry(0.22, 0.09, 0.62), testa, 0, y + H + 0.3, b * 0.95);
+          } else if (riga.tipo === 'dissuasore') {
+            tb.addGeometry(new THREE.CylinderGeometry(0.05, 0.07, 0.95, 5).translate(q.e, y + 0.47, -q.n), ferro);
           } else if (riga.tipo === 'panchina') {
             const f = wallFrame(tb, [q.e, q.n], verso);
             for (const x of [-0.7, 0.7]) f.box(0.07, 0.45, 0.4, ferro, x, y, 0);
