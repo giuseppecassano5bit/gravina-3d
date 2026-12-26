@@ -18925,6 +18925,27 @@
       [0.3,0,11.7,0.5,"#b25c42"],
       [10.75,0,11.7,0.45,"#b25c42"]
     ]
+  },
+  {
+    "fonte": "SV 45 Via XXIV Maggio, ott 2025 (palazzo chiaro dai balconi bianchi)",
+    "nota": "Via Ventiquattro Maggio 45-47 (lato est): palazzo moderno rivestito di pietra chiara, portone ad arco incorniciato di bianco e grande porta grigia a due ante col sopraluce a grata, due lunghi balconi bianchi. SV 45 Via XXIV Maggio, ott 2025, pano Uk1olGHFQZPlKV4fwRefAw 40.8148221,16.4169427 (heading 63, pitch 26). Assi delle porte-finestre indicativi; cassette e cartelli non modellati.",
+    "a": [298.5,-280.3],
+    "b": [304.2,-291.4],
+    "alto": 12.2,
+    "muro": "#d8d2c6",
+    "base": [4.1,"#cbbfa8"],
+    "corpo": [4,"#a89c8a"],
+    "cornici": [[11.9,0.3,0.4,"#e8e4da"]],
+    "apri": [
+      {"t":"arco","x":[3.6],"y":0,"w":2.3,"h":3.6,"c":"#ece7dc","p":"#2a3230","fr":0.35},
+      {"t":"porta","x":[9.2],"y":0,"w":3,"h":3.2,"c":"#dcd4c2","p":"#8a9694"},
+      {"t":"pf","x":[3.6,9.2],"y":5.2,"w":1.3,"h":2.6,"c":"#e4dfd4","p":"#a8825a"},
+      {"t":"pf","x":[3.6,9.2],"y":8.8,"w":1.3,"h":2.6,"c":"#e4dfd4","p":"#a8825a"}
+    ],
+    "balconi": [
+      [0.3,12.2,5.2,0.85,"#e8e5de","#e2dfd8"],
+      [0.3,12.2,8.8,0.85,"#e8e5de","#e2dfd8"]
+    ]
   }
 ]
 }
