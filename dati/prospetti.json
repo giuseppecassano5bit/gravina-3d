@@ -11947,6 +11947,22 @@
       [9.6,11.6,3.25,0.4,"#b08568","#2e2b29"],
       [9.55,12,6.35,0.2,"#a9795a","#a9795a",[],"tettoia"]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 1, apr 2025 (angolo col balcone a balaustrini)",
+    "nota": "Via Santa Sofia / angolo Via Donato Galeota, lato nord-est: il muro d'angolo scrostato col balcone di pietra a balaustrini sulle mensole scolpite e la porta dietro. SV 1 Via San Giovanni Evangelista, apr 2025: pano -kQq7ddoaylVKtXKpGViOQ (heading 25 e 40, pitch -10, 20, 45). Visto di sotto da vicino: le misure del balcone sono indicative; il cartello turistico, lo specchio e il pluviale non sono modellati.",
+    "a": [114.6,128.9],
+    "b": [117.9,126.4],
+    "alto": 9,
+    "muro": "#cfc2ae",
+    "base": [0.9,"#a8936f"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[8.7,0.3,0.2,"#c6b79f"]],
+    "apri": [{"t":"pf","x":[2.05],"y":4.4,"w":1.1,"h":2.4,"c":"#d6ccb8","p":"#5c3c2a"}],
+    "balconi": [
+      [0.55,3.6,4.4,0.6,"#d9d1be","#e0d9c6",[0.7,1.15,1.6,2.05,2.5,2.95,3.4]],
+      [0.55,3.6,5.45,0.55,"#d9d1be","#d9d1be",[],"tettoia"]
+    ]
   }
 ]
 }
