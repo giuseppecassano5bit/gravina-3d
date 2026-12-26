@@ -12559,7 +12559,7 @@
   },
   {
     "fonte": "SV Via Casalnuovo 27, gen 2012 (casa gialla col portone verde)",
-    "nota": "Via Casalnuovo 27, lato nord: casa gialla, la parte ovest. Il portone verde a due ante con le grate, sopra il balcone sulle due mensole con la ringhiera rossa e la porta-finestra a persiane verdi; al 2° piano il balconcino sulla cornice; il cornicione in cima. SV 27 Via Casalnuovo, gen 2012: pano bHaZxqpQY2nvw7EZ4nsK0g (heading 335, pitch 18 e 55; heading 290 e 20). Cavi, lampione e le piante sul balcone non modellati; altezze indicative (vista da vicino).",
+    "nota": "Via Casalnuovo 27, lato nord: casa gialla, la parte ovest. Il portone verde a due ante con le grate, sopra il balcone sulle due mensole con la ringhiera rossa e la porta-finestra a persiane verdi; al 2° piano il balconcino sulla cornice; il cornicione in cima. SV 27 Via Casalnuovo, gen 2012: pano bHaZxqpQY2nvw7EZ4nsK0g (heading 335, pitch 18 e 55; heading 290 e 20). Cavi, lampione e le piante sul balcone non modellati; altezze indicative (vista da vicino). Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 4 a 4.25 m con le aperture sopra.",
     "a": [84.9,292.2],
     "b": [88.7,293.3],
     "alto": 11.6,
@@ -12572,17 +12572,17 @@
     ],
     "apri": [
       {"t":"porta","x":[2.45],"y":0,"w":1.45,"h":2.95,"c":"#c9b083","p":"#2e6650","fr":0.14},
-      {"t":"pf","x":[2.35],"y":4.05,"w":1.3,"h":3,"c":"#d5c092","p":"#3c6a52"},
+      {"t":"pf","x":[2.35],"y":4.3,"w":1.3,"h":3,"c":"#d5c092","p":"#3c6a52"},
       {"t":"pf","x":[2.35],"y":7.45,"w":1.1,"h":2.55,"c":"#d5c092","p":"#3c6a52"}
     ],
     "balconi": [
-      [1.1,3.75,4,0.75,"#c2a978","#7a3b32",[1.45,3.4]],
+      [1.1,3.75,4.25,0.75,"#c2a978","#7a3b32",[1.45,3.4]],
       [1.6,3.2,7.45,0.55,"#c2a978","#7a3b32"]
     ]
   },
   {
     "fonte": "SV Via Casalnuovo 27, gen 2012 (casa gialla con l’arco murato)",
-    "nota": "Via Casalnuovo 27, la parte est della casa gialla, fino allo slargo: l'arco murato con la finestrella con la grata, la griglia di aerazione, sopra il balcone sulle mensole con la ringhiera rossa e la porta-finestra a persiane verdi; al 2° piano il balconcino. SV 27 Via Casalnuovo, gen 2012: pano bHaZxqpQY2nvw7EZ4nsK0g (heading 335, pitch 18 e 55; heading 20, pitch 15). Sportelli dei contatori, cavi e lampione non modellati; altezze indicative.",
+    "nota": "Via Casalnuovo 27, la parte est della casa gialla, fino allo slargo: l'arco murato con la finestrella con la grata, la griglia di aerazione, sopra il balcone sulle mensole con la ringhiera rossa e la porta-finestra a persiane verdi; al 2° piano il balconcino. SV 27 Via Casalnuovo, gen 2012: pano bHaZxqpQY2nvw7EZ4nsK0g (heading 335, pitch 18 e 55; heading 20, pitch 15). Sportelli dei contatori, cavi e lampione non modellati; altezze indicative. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 4.4 a 4.6 m con le aperture sopra.",
     "a": [88.7,293.3],
     "b": [93.2,295.4],
     "alto": 11.6,
@@ -12598,11 +12598,11 @@
       {"t":"ghiera","x":[3.85],"y":0,"w":1.7,"h":3.1,"c":"#c9b083"},
       {"t":"f","x":[3.95],"y":1.5,"w":0.85,"h":1.1,"c":"#ddd5c4","p":"#5a5040","fr":0.07},
       {"t":"cieca","x":[0.3],"y":5.95,"w":0.45,"h":0.55,"c":"#c9b88e","p":"#7a7a62","fr":0.07},
-      {"t":"pf","x":[3.95],"y":4.45,"w":1.25,"h":3,"c":"#d5c092","p":"#3c6a52"},
+      {"t":"pf","x":[3.95],"y":4.65,"w":1.25,"h":3,"c":"#d5c092","p":"#3c6a52"},
       {"t":"pf","x":[3.9],"y":8.25,"w":1.1,"h":2.45,"c":"#d5c092","p":"#3c6a52"}
     ],
     "balconi": [
-      [2.4,4.9,4.4,0.85,"#c2a978","#7a3b32",[2.7,4.55]],
+      [2.4,4.9,4.6,0.85,"#c2a978","#7a3b32",[2.7,4.55]],
       [3,4.75,8.25,0.55,"#c2a978","#7a3b32"]
     ]
   },
@@ -12945,7 +12945,7 @@
   },
   {
     "fonte": "SV Via Michelangelo Calderoni 10, ott 2025 (casa sabbia col garage rosso e il lungo balcone)",
-    "nota": "Via Michelangelo Calderoni di fronte al 10, lato sud: casa intonacata color sabbia col grande garage di legno rosso nel telaio, il portone scuro a punte di diamante e il portoncino, il lungo balcone coi vasi e il balcone del piano sopra. SV 10 Via Michelangelo Calderoni, ott 2025: pano 8L4i4ISkFMf_LJroWR6MtQ (heading 145, 190 e 235). Contatori, cavi e vasi non modellati; visto da vicinissimo: quote dei balconi indicative.",
+    "nota": "Via Michelangelo Calderoni di fronte al 10, lato sud: casa intonacata color sabbia col grande garage di legno rosso nel telaio, il portone scuro a punte di diamante e il portoncino, il lungo balcone coi vasi e il balcone del piano sopra. SV 10 Via Michelangelo Calderoni, ott 2025: pano 8L4i4ISkFMf_LJroWR6MtQ (heading 145, 190 e 235). Contatori, cavi e vasi non modellati; visto da vicinissimo: quote dei balconi indicative. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 4.2 a 4.4 m con le aperture sopra.",
     "a": [101.8,73],
     "b": [94.5,76.4],
     "alto": 10.6,
@@ -12956,11 +12956,11 @@
       {"t":"porta","x":[2.4],"y":0,"w":3,"h":3.15,"c":"#7a3a26","p":"#a5482c","fr":0.12},
       {"t":"porta","x":[6.05],"y":0,"w":1.6,"h":2.85,"c":"#cbbba2","p":"#3b302a","fr":0.1},
       {"t":"porta","x":[7.6],"y":0,"w":0.6,"h":2.5,"c":"#cbbba2","p":"#5a3a2a","fr":0.07},
-      {"t":"pf","x":[2.4,5.2],"y":4.25,"w":1.1,"h":2.4,"c":"#d8cbb4","p":"#8a5a3a"},
+      {"t":"pf","x":[2.4,5.2],"y":4.45,"w":1.1,"h":2.4,"c":"#d8cbb4","p":"#8a5a3a"},
       {"t":"pf","x":[3.2],"y":7.4,"w":1.1,"h":2.2,"c":"#d8cbb4","p":"#8a5a3a"}
     ],
     "balconi": [
-      [0.8,6.8,4.2,0.8,"#d6c8b0","#2e2824"],
+      [0.8,6.8,4.4,0.8,"#d6c8b0","#2e2824"],
       [1.4,5,7.4,0.7,"#d6c8b0","#8a4a34"]
     ]
   },
@@ -14752,7 +14752,7 @@
   },
   {
     "fonte": "SV Via Giovanni Lopez, 65 (casa di pietra col balcone schermato)",
-    "nota": "Via Giovanni Lopez: casa di pietra intonacata: porta di legno, finestra con le persiane verdi e la ringhiera, al primo piano balcone schermato dal verde con la pensilina, sopra un balcone con la ringhiera curva e la tendina, cornicione. SV 65 Via Giovanni Lopez, mag 2025, pano 6NYtmlVo6Nd41L6jTrS8sg. Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "nota": "Via Giovanni Lopez: casa di pietra intonacata: porta di legno, finestra con le persiane verdi e la ringhiera, al primo piano balcone schermato dal verde con la pensilina, sopra un balcone con la ringhiera curva e la tendina, cornicione. SV 65 Via Giovanni Lopez, mag 2025, pano 6NYtmlVo6Nd41L6jTrS8sg. Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 3.5 a 3.7 m con le aperture sopra.",
     "a": [374.4,190.2],
     "b": [381.1,195.7],
     "alto": 12,
@@ -14762,14 +14762,14 @@
     "apri": [
       {"t":"porta","x":[0.55],"y":0,"w":1,"h":2.4,"c":"#d6cab0","p":"#8a5030"},
       {"t":"arco","x":[4.25],"y":0,"w":0.8,"h":2.9,"c":"#d6cab0","p":"#6a3a2a"},
-      {"t":"pf","x":[0.75],"y":3.5,"w":0.9,"h":2.3,"c":"#d6cab0","p":"#35483c"},
+      {"t":"pf","x":[0.75],"y":3.7,"w":0.9,"h":2.3,"c":"#d6cab0","p":"#35483c"},
       {"t":"f","x":[3.6],"y":3.8,"w":1.05,"h":1.9,"c":"#d6cab0","p":"#35483c"},
       {"t":"f","x":[7.7],"y":3.9,"w":1,"h":1.7,"c":"#d6cab0","p":"#35483c"},
       {"t":"pf","x":[0.75],"y":8.1,"w":0.9,"h":2.2,"c":"#d6cab0","p":"#8a8478"},
       {"t":"pf","x":[3.6],"y":8.6,"w":1,"h":2.2,"c":"#d6cab0","p":"#8a8478"}
     ],
     "balconi": [
-      [0.05,1.9,3.5,0.75,"#c2b498","=#4a5236"],
+      [0.05,1.9,3.7,0.75,"#c2b498","=#4a5236"],
       [0.1,1.9,6,0.7,"#6a6a66","#6a6a66",[],"tettoia"],
       [3.1,4.3,3.8,0.12,"#c2b498","#2b2723"],
       [0.1,1.7,8.1,0.6,"#b4a68a","#2b2723"],
@@ -15485,7 +15485,7 @@
   },
   {
     "fonte": "SV Via Giovanni Lopez, 61 di fronte (muro di roccia e intonaco)",
-    "nota": "Via Giovanni Lopez: lungo balcone sulle mensole con la porta-finestra, due porte ad arco sotto (quella rossa verso sud), muro in parte di roccia a vista con un pluviale e uno sfiato a quattro fori. SV 61 Via Giovanni Lopez, mag 2025, pano te5Fr8jwmsDgAiJR95Cutw; vista di sbieco da 1,3 m, quote indicative; contatori, tubi e panni stesi non modellati.",
+    "nota": "Via Giovanni Lopez: lungo balcone sulle mensole con la porta-finestra, due porte ad arco sotto (quella rossa verso sud), muro in parte di roccia a vista con un pluviale e uno sfiato a quattro fori. SV 61 Via Giovanni Lopez, mag 2025, pano te5Fr8jwmsDgAiJR95Cutw; vista di sbieco da 1,3 m, quote indicative; contatori, tubi e panni stesi non modellati. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 3.6 a 3.9 m con le aperture sopra.",
     "a": [372.9,181.2],
     "b": [369.3,174.3],
     "alto": 9,
@@ -15495,10 +15495,10 @@
     "apri": [
       {"t":"arco","x":[1.5],"y":0,"w":1,"h":2.7,"c":"#cfc6b0","p":"#5a4434"},
       {"t":"arco","x":[4.2],"y":0,"w":1.2,"h":2.9,"c":"#cfc6b0","p":"#6a2a24"},
-      {"t":"pf","x":[4.5],"y":3.6,"w":1,"h":2.4,"c":"#c8c0ac","p":"#3a5a8a"},
+      {"t":"pf","x":[4.5],"y":3.9,"w":1,"h":2.4,"c":"#c8c0ac","p":"#3a5a8a"},
       {"t":"f","x":[6],"y":6,"w":0.4,"h":0.4,"c":"#d8d4c8","p":"#3a342c","fr":0.06}
     ],
-    "balconi": [[0.15,5.2,3.6,0.8,"#8a847c","#4a443c"]]
+    "balconi": [[0.15,5.2,3.9,0.8,"#8a847c","#4a443c"]]
   },
   {
     "fonte": "SV Via Museo, in fondo verso sud (casa bianca con la loggia)",
@@ -16843,7 +16843,7 @@
   },
   {
     "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa d’angolo crema, serranda)",
-    "nota": "Via Scale Lunghe, casa d’angolo crema sullo slargo, lato est verso il passaggio: a terra la serranda marrone, al primo e al secondo piano la portafinestra con la persiana marrone e il balcone di ferro, una finestrella in alto a sinistra. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ 40.8181274,16.4171938 (heading 300 e 335). Il primo balcone nel vero è a circa 3 m: alzato a 3,6 m per non sporgere sulla carreggiata. Pluviale, cavi e piastrella non modellati.",
+    "nota": "Via Scale Lunghe, casa d’angolo crema sullo slargo, lato est verso il passaggio: a terra la serranda marrone, al primo e al secondo piano la portafinestra con la persiana marrone e il balcone di ferro, una finestrella in alto a sinistra. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ 40.8181274,16.4171938 (heading 300 e 335). Il primo balcone nel vero è a circa 3 m: alzato a 3,6 m per non sporgere sulla carreggiata. Pluviale, cavi e piastrella non modellati. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 3.6 a 3.75 m con le aperture sopra.",
     "a": [316.5,81.1],
     "b": [316.3,85.4],
     "alto": 10.3,
@@ -16853,12 +16853,12 @@
     "cornici": [[10.05,0.25,0.15,"#d0c3a4"]],
     "apri": [
       {"t":"garage","x":[3.25],"y":0,"w":1.6,"h":2.25,"c":"#7a5a46","p":"#8a6458","fr":0.1},
-      {"t":"pf","x":[3.45],"y":3.6,"w":0.95,"h":2,"c":"#ece6d8","p":"#7a3e2e","tim":"cappello"},
+      {"t":"pf","x":[3.45],"y":3.75,"w":0.95,"h":2,"c":"#ece6d8","p":"#7a3e2e","tim":"cappello"},
       {"t":"pf","x":[3.45],"y":6.35,"w":0.95,"h":1.8,"c":"#ece6d8","p":"#7a3e2e","tim":"cappello"},
       {"t":"f","x":[0.6],"y":8.15,"w":0.3,"h":0.4,"c":"#b0603c","p":"#6a3a28","fr":0.06}
     ],
     "balconi": [
-      [2.65,4.25,3.6,0.55,"#c9bda2","#2e2a26"],
+      [2.65,4.25,3.75,0.55,"#c9bda2","#2e2a26"],
       [2.7,4.25,6.35,0.55,"#c9bda2","#2e2a26"]
     ]
   },
@@ -17116,7 +17116,7 @@
   },
   {
     "fonte": "SV 18 Via Scale Lunghe, gen 2012 (casa rosata con le finestre ad arco)",
-    "nota": "Via Scale Lunghe, casa rosata allo spigolo del vicolo: al primo piano la portafinestra col balconcino bianco dei vasi e due grandi finestre ad arco, al secondo le finestre con gli scuri e il balconcino di ferro nero, a terra una porta e la grata di cantina, ricorso in pietra e terrazza in cima. SV 18 Via Scale Lunghe, gen 2012, pano bsF8E12GucV7aUEHqMJ0vQ 40.8180445,16.4174647 (heading 255). Il balconcino bianco nel vero è a circa 2,9 m: alzato a 3,6 m per non sporgere sulla carreggiata. Vasi, pluviale, cavi e lampione non modellati. Scatto del 2012.",
+    "nota": "Via Scale Lunghe, casa rosata allo spigolo del vicolo: al primo piano la portafinestra col balconcino bianco dei vasi e due grandi finestre ad arco, al secondo le finestre con gli scuri e il balconcino di ferro nero, a terra una porta e la grata di cantina, ricorso in pietra e terrazza in cima. SV 18 Via Scale Lunghe, gen 2012, pano bsF8E12GucV7aUEHqMJ0vQ 40.8180445,16.4174647 (heading 255). Il balconcino bianco nel vero è a circa 2,9 m: alzato a 3,6 m per non sporgere sulla carreggiata. Vasi, pluviale, cavi e lampione non modellati. Scatto del 2012. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 3.6 a 3.95 m con le aperture sopra.",
     "a": [342,68.9],
     "b": [335,73.05],
     "alto": 12.3,
@@ -17129,7 +17129,7 @@
     ],
     "lesene": [[6.4,2.95,3.15,3.4,"#c4b49a"]],
     "apri": [
-      {"t":"pf","x":[2.25],"y":3.6,"w":1.05,"h":2,"c":"#d0c4a8","p":"#ddd8ca"},
+      {"t":"pf","x":[2.25],"y":3.95,"w":1.05,"h":2,"c":"#d0c4a8","p":"#ddd8ca"},
       {"t":"f","x":[3.3],"y":2,"w":0.5,"h":0.45,"c":"#a89880","p":"#3a322a","fr":0.05},
       {"t":"porta","x":[6.1],"y":0,"w":1.05,"h":2.3,"c":"#c4b49a","p":"#3a3430","fr":0.1},
       {"t":"arco","x":[5.65,7.3],"y":3.2,"w":1.35,"h":2.05,"c":"#c9bda2","p":"#b9c2c4"},
@@ -17137,13 +17137,13 @@
       {"t":"f","x":[7.3],"y":9,"w":0.9,"h":1.55,"c":"#b8a890","p":"#5a4a40"}
     ],
     "balconi": [
-      [1.5,3.05,3.6,0.35,"#c6b89c","#e8e6e0"],
+      [1.5,3.05,3.95,0.35,"#c6b89c","#e8e6e0"],
       [1.65,2.9,7.95,0.25,"#b8a890","#26221e"]
     ]
   },
   {
     "fonte": "SV 22 Via Scale Lunghe, gen 2012 (casa del balcone verde, verso il vicolo)",
-    "nota": "Via Scale Lunghe, casa chiara col lungo balcone verde a ricciolo al primo piano, pannello bianco e sopra il grande balcone color crema. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ 40.8180986,16.417328 (heading 175 e 240). Visto da vicino e di sbieco: posizioni indicative. Pluviali, cavi, contatori non modellati. Scatto del 2012.",
+    "nota": "Via Scale Lunghe, casa chiara col lungo balcone verde a ricciolo al primo piano, pannello bianco e sopra il grande balcone color crema. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ 40.8180986,16.417328 (heading 175 e 240). Visto da vicino e di sbieco: posizioni indicative. Pluviali, cavi, contatori non modellati. Scatto del 2012. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 3.7 a 4.05 m.",
     "a": [335,73.05],
     "b": [331.3,75.5],
     "alto": 10.3,
@@ -17153,13 +17153,13 @@
     "cornici": [[10.05,0.25,0.2,"#c6bca4"]],
     "apri": [{"t":"f","x":[2.3],"y":5.3,"w":1.2,"h":1.55,"c":"#d2ccbc","p":"#e6e3da","fr":0.06}],
     "balconi": [
-      [0.1,4.4,3.7,0.9,"#bdb4a0","#2f5e4c"],
+      [0.1,4.4,4.05,0.9,"#bdb4a0","#2f5e4c"],
       [2.7,4.4,8.4,0.75,"#cfc3a6","#3a4440"]
     ]
   },
   {
     "fonte": "SV 22 Via Scale Lunghe, gen 2012 (casa del balcone verde, verso lo slargo)",
-    "nota": "Via Scale Lunghe, casa del balcone verde, verso lo slargo: due portefinestre verdi (quella in fondo con la cornice sulle mensole), finestrella, grata di cantina e il balcone color crema in alto. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ (heading 175 e 240). Posizioni indicative. Scatto del 2012.",
+    "nota": "Via Scale Lunghe, casa del balcone verde, verso lo slargo: due portefinestre verdi (quella in fondo con la cornice sulle mensole), finestrella, grata di cantina e il balcone color crema in alto. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ (heading 175 e 240). Posizioni indicative. Scatto del 2012. Alzato per la carreggiata (controllo di simula: nulla sotto 3,2 m sulla via): balcone da 3.7 a 4.05 m con le aperture sopra.",
     "a": [331.3,75.5],
     "b": [326.7,77.6],
     "alto": 10.3,
@@ -17168,13 +17168,13 @@
     "corpo": [3,"#a8876c"],
     "cornici": [[10.05,0.25,0.2,"#c6bca4"]],
     "apri": [
-      {"t":"pf","x":[0.75],"y":3.7,"w":1.2,"h":2.35,"c":"#d2ccbc","p":"#2f5e4c"},
+      {"t":"pf","x":[0.75],"y":4.05,"w":1.2,"h":2.35,"c":"#d2ccbc","p":"#2f5e4c"},
       {"t":"f","x":[2.3],"y":4.55,"w":0.35,"h":0.35,"c":"#d2ccbc","p":"#e6e3da","fr":0.05},
       {"t":"f","x":[0.7],"y":1.7,"w":0.75,"h":0.7,"c":"#c2baa6","p":"#4a4038","fr":0.08},
-      {"t":"pf","x":[4.1],"y":3.7,"w":1.1,"h":2.35,"c":"#cfc3a6","p":"#2f5e4c","tim":"cappello"}
+      {"t":"pf","x":[4.1],"y":4.05,"w":1.1,"h":2.35,"c":"#cfc3a6","p":"#2f5e4c","tim":"cappello"}
     ],
     "balconi": [
-      [0.02,5.04,3.7,0.9,"#bdb4a0","#2f5e4c"],
+      [0.02,5.04,4.05,0.9,"#bdb4a0","#2f5e4c"],
       [0.02,5,8.4,0.75,"#cfc3a6","#3a4440"]
     ]
   },
@@ -17433,9 +17433,9 @@
   },
   {
     "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (n. 10, portale ad arco col portone verde)",
-    "nota": "Via San Vito Vecchio n. 10, casa intonacata chiara con la cima a timpano: portale ad arco in pietra con la chiave e il portone verde, a sinistra una porta ad arco più bassa e una finestra alta e stretta, finestrelle nel muro e cornicione modanato. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng 40.8155575,16.414053 (heading 265). Timpano, cavi, cassetta della posta e numero non modellati.",
-    "a": [49.35,-208.7],
-    "b": [52.45,-201.3],
+    "nota": "Via San Vito Vecchio n. 10, casa intonacata chiara con la cima a timpano: portale ad arco in pietra con la chiave e il portone verde, a sinistra una porta ad arco più bassa e una finestra alta e stretta, finestrelle nel muro e cornicione modanato. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng 40.8155575,16.414053 (heading 265). Timpano, cavi, cassetta della posta e numero non modellati. Fronte arretrato di 0,25 m (resta davanti alla sagoma OSM): cornici e portali sporgevano sulla carreggiata.",
+    "a": [49.12,-208.6],
+    "b": [52.22,-201.2],
     "alto": 12.6,
     "muro": "#e3d6bb",
     "base": [0.3,"#c9bb9c"],

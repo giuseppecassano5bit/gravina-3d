@@ -1,3 +1,11 @@
+**Facciate dentro i limiti (26/12/2026, branch `coda-6-facciate`, solo in locale)**: 805 righe, con `origin/main` unito (blocco 03 e muretti), nessuna riga tolta.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 492 718 e «centro» 451 243 triangoli
+  (erano 508 834 e 493 853), telefono «centro» 342 377 (era 368 847), massimo 74 draw call; memoria JS nel giro di `scarico` 94,1 MB sul PC (era 99,9) e 84 sul telefono.
+- Come: dai parallelepipedi e dalle sagome vicine dei prospetti si tolgono le facce che non si vedono (contro il muro, coperte o di pochi centimetri);
+  disegnati i fronti, di `PROSPETTI` restano solo gli spigoli; i file grezzi scaricati non restano più in memoria (`Dati._richiesta`).
+- Per la carreggiata: balconi alzati di 0,15–0,35 m (con le porte-finestre) in Via Calderoni 10, Casalnuovo 27, Scale Lunghe 18, 22 e 23, Giovanni Lopez 61 e 65;
+  il fronte di Via San Vito Vecchio 10 arretrato di 0,25 m. Scritto nel campo `nota` di ogni riga.
+
 **Muretti a secco a nord-ovest (26/12/2026, blocco 08 della coda, branch `coda-8-main`)**: i muretti della CTR (volo 2006) nella campagna a
 nord-ovest, solo da vicino; altezza 0,7 m e colore indicativi. `simula` 0 case sulla strada, `interazioni` 88/88, `pages`, `difetti`, `prestazioni`
 (telefono «centro» 358 913 su 360 000) e `scarico` (memoria JS 95,4 / 84,8 MB) verdi. **Non fatti i filari dei vigneti**: margine di memoria finito.
