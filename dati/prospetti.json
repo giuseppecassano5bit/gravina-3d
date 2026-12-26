@@ -12574,6 +12574,69 @@
     "balconi": [[1.1,2.4,3.6,0.3,"#b8ac90","#6a4a3a"]]
   },
   {
+    "fonte": "SV Via Giovanni Lopez, 71 (palazzo rosso, verso l’attacco con la casa chiara)",
+    "nota": "Via Giovanni Lopez: palazzo rosso del civico 71: portali ad arco con la cornice chiara, due piani di finestre con le persiane verdi, marcapiano, cornicione grande e attico. SV 71 Via Giovanni Lopez, mag 2025, pano BrCnH4xLOM9VNQ2jPEa9Mw. Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [381.1,195.7],
+    "b": [384.44,198.41],
+    "alto": 11.6,
+    "muro": "#b4564e",
+    "corpo": [2.5,"#a8876c",9],
+    "base": [6.3,"#d5c9b2"],
+    "cornici": [
+      [6.3,0.18,0.12,"#cfc4b0"],
+      [9.45,0.75,0.45,"#cbbfa6"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.6],"y":0,"w":1,"h":2.9,"c":"#d8ceba","p":"#4a3c30"},
+      {"t":"f","x":[2],"y":2,"w":0.9,"h":1.6,"c":"#d8ceba","p":"#4a443c"},
+      {"t":"pf","x":[2.1],"y":6.5,"w":1.1,"h":2.3,"c":"#e8e0cc","p":"#35584a"}
+    ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 71 (palazzo rosso)",
+    "nota": "Via Giovanni Lopez: palazzo rosso del civico 71: portali ad arco con la cornice chiara, due piani di finestre con le persiane verdi, marcapiano, cornicione grande e attico. SV 71 Via Giovanni Lopez, mag 2025, pano BrCnH4xLOM9VNQ2jPEa9Mw. Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [384.44,198.41],
+    "b": [395,207],
+    "alto": 11.6,
+    "muro": "#b4564e",
+    "corpo": [2.5,"#a8876c",9],
+    "cornici": [
+      [6.25,0.18,0.14,"#cfc4b0"],
+      [9.45,0.75,0.45,"#cbbfa6"],
+      [11.4,0.25,0.15,"#cbbfa6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.3,6.1,10.1],"y":0,"w":1.2,"h":3.2,"c":"#e4dcca","p":"#4a2e24"},
+      {"t":"f","x":[2.2,6.1,10.1],"y":4.2,"w":1.05,"h":1.8,"c":"#e4dcca","p":"#35584a"},
+      {"t":"f","x":[4.4],"y":5.05,"w":0.6,"h":0.5,"c":"#8a6a5a","p":"#3a3630"},
+      {"t":"pf","x":[2.2,6.1,10.2],"y":6.55,"w":1.15,"h":2.35,"c":"#e4dcca","p":"#35584a","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.5,2.9,6.55,0.12,"#cfc4b0","#2b2723"],
+      [5.4,6.8,6.55,0.12,"#cfc4b0","#2b2723"],
+      [9.5,10.9,6.55,0.12,"#cfc4b0","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 65 di fronte (casa arancio con la finestra con la ringhiera)",
+    "nota": "Via Giovanni Lopez: casa intonacata d’arancio: finestra alta con l’inferriata bianca, finestrella, grande balcone continuo al primo piano con la ringhiera e le piante. SV 65 Via Giovanni Lopez, mag 2025, pano 6NYtmlVo6Nd41L6jTrS8sg (piante non modellate). Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [384.2,191.7],
+    "b": [374.9,183.6],
+    "alto": 10,
+    "muro": "#c8714e",
+    "corpo": [2.5,"#a8876c",8],
+    "cornici": [[9.6,0.35,0.2,"#b8a088"]],
+    "apri": [
+      {"t":"f","x":[8.7],"y":1.2,"w":1.5,"h":2.8,"c":"#e0d8cc","p":"#cfc8bc"},
+      {"t":"f","x":[11.6],"y":3.3,"w":0.7,"h":0.7,"c":"#e0d8cc","p":"#8a8478"},
+      {"t":"pf","x":[3,8],"y":4.9,"w":1.2,"h":2.5,"c":"#d8a088","p":"#6a4a3a"}
+    ],
+    "balconi": [
+      [8,9.5,1.2,0.12,"#e8e4dc","#e8e4dc"],
+      [0.4,11.8,4.9,1,"#d8d4cc","#5a3a34"]
+    ]
+  },
+  {
     "fonte": "SV 43 Via Fontana la Stella, ott 2025 (testata di pietra del condominio beige)",
     "nota": "Via Fontana la Stella, lato nord: la testata di 3 m del condominio con le lastre beige, accanto al vicolo: finestrella con la grata a terra, finestrella quadrata e finestra. SV 43 Via Fontana la Stella, ott 2025, pano qBol95W-BJOh02uKI46-uQ. Il pluviale non è modellato.",
     "a": [184.4,343.3],
@@ -12587,6 +12650,30 @@
       {"t":"f","x":[2.8],"y":4.3,"w":0.55,"h":0.5,"c":"#c9bd9e","p":"#4a443c","fr":0.06},
       {"t":"f","x":[1.6],"y":7.5,"w":1.4,"h":1.2,"c":"#e0d8c4","p":"#c8ccc8"}
     ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 71 di fronte (palazzo arancio con le persiane verdi)",
+    "nota": "Via Giovanni Lopez, lato sud-est all’inizio della via: palazzo arancio: due porte ad arco con la cornice di pietra, finestrella con l’inferriata lavorata, marcapiano grigio, finestre con le persiane verdi sotto il cappello, cantonale a bugne e cornicione. SV 71 Via Giovanni Lopez, mag 2025, pano BrCnH4xLOM9VNQ2jPEa9Mw. L’insegna del negozio, i condizionatori e le capochiavi non sono modellati; piede del muro indicativo.",
+    "a": [399.3,198],
+    "b": [385.5,192.7],
+    "alto": 13,
+    "muro": "#c4604a",
+    "corpo": [2.5,"#a8876c",9],
+    "base": [0.5,"#a8988a"],
+    "cornici": [
+      [5.65,0.45,0.2,"#9a928c"],
+      [11.4,0.5,0.25,"#a89890"],
+      [12.55,0.45,0.5,"#b8a89a"]
+    ],
+    "lesene": [[0.4,0,12.6,0.55,"#a8a09a"]],
+    "apri": [
+      {"t":"arco","x":[2.85],"y":0,"w":1.55,"h":3.15,"c":"#d8cab0","p":"#77706a","fr":0.35},
+      {"t":"f","x":[8.1],"y":1.6,"w":0.95,"h":1.65,"c":"#d8cab0","p":"#2e2b27"},
+      {"t":"arco","x":[10.5],"y":0,"w":1.55,"h":3.2,"c":"#d8cab0","p":"#3a3c40","fr":0.35},
+      {"t":"f","x":[8.2],"y":7.6,"w":0.25,"h":0.3,"c":"#8a5a48","p":"#2e2b27","fr":0.04},
+      {"t":"pf","x":[2.6,10.55,14.2],"y":6.35,"w":1.2,"h":3.3,"c":"#c9b8a0","p":"#35483c","tim":"cappello"}
+    ],
+    "balconi": []
   },
   {
     "fonte": "SV Via Museo, 8 (casa crema con le tettoie di coppi e le persiane verdi)",
