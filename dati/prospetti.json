@@ -12623,6 +12623,270 @@
       [0.15,1.85,5.15,0.4,"#a4603c","#a4603c",[],"tettoia"],
       [0.45,1.8,7.75,0.4,"#a4603c","#a4603c",[],"tettoia"]
     ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa bianca con la porta verde)",
+    "nota": "Via Scale Lunghe, casa bianca sullo slargo: portone nell’arco ribassato, lungo balcone di ferro con la porta verde sotto la tettoia bianca, al secondo piano il balconcino bombato e la tettoia in cima. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ (heading 90), vista da circa 9 m. Condizionatore, fili e auto non modellati.",
+    "a": [324.7,88.7],
+    "b": [329.2,87.1],
+    "alto": 11.6,
+    "muro": "#ece8df",
+    "base": [0.3,"#d6d0c2"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[11.3,0.3,0.25,"#cfc8b6"]],
+    "apri": [
+      {"t":"arco","x":[2.2],"y":0,"w":2.5,"h":3.3,"c":"#e2ded2","p":"#3a3634"},
+      {"t":"pf","x":[1.35],"y":4.15,"w":1.05,"h":2.15,"c":"#dcd8cc","p":"#2f4a34"},
+      {"t":"f","x":[1.35],"y":8.3,"w":0.65,"h":1.55,"c":"#dcd8cc","p":"#5a2a22","fr":0.1}
+    ],
+    "balconi": [
+      [0.05,4.6,4.15,0.75,"#dcd8cc","#2e2a26"],
+      [0.1,4.7,6.95,0.7,"#e8e5dc","#e8e5dc",[],"tettoia"],
+      [0.75,2.15,8,0.35,"#cfc8b6","#e8e8e8"],
+      [0.7,2.4,10.8,0.45,"#dcd8cc","#dcd8cc",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa bianca con la tettoia di coppi)",
+    "nota": "Via Scale Lunghe, casa bianca sullo slargo: portone nell’arco ribassato, lungo balcone di ferro con la porta verde sotto la tettoia bianca, al secondo piano il balconcino bombato e la tettoia in cima. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ (heading 90), vista da circa 9 m. Condizionatore, fili e auto non modellati.",
+    "a": [330.1,89.8],
+    "b": [334.5,87.6],
+    "alto": 11.2,
+    "muro": "#e9e5dc",
+    "base": [0.3,"#d6d0c2"],
+    "corpo": [3,"#a8876c"],
+    "apri": [
+      {"t":"porta","x":[4.15],"y":0,"w":0.8,"h":2.5,"c":"#dcd8cc","p":"#3a3634"},
+      {"t":"arco","x":[1.5],"y":8.4,"w":1,"h":1.7,"c":"#dcd8cc","p":"#2c2a28"},
+      {"t":"f","x":[3.6],"y":8.9,"w":0.6,"h":1.1,"c":"#dcd8cc","p":"#3a3f48","fr":0.08}
+    ],
+    "balconi": [
+      [0.02,1.6,4.3,0.55,"#dcd8cc","#2e2a26"],
+      [3.4,4.85,3.6,0.35,"#a4603c","#a4603c",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa bianca con la scala)",
+    "nota": "Via Scale Lunghe, casa bianca con la scala esterna sullo slargo (accanto al passaggio a volta): in cima alla scala la porta con la tettoia di coppi, a terra il portoncino marrone e sopra la finestrella con la grata, al primo e al secondo piano la portafinestra col balcone di ferro, due finestrelle a sinistra, attico in cima. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ 40.8181274,16.4171938 (heading 10). La sagoma OSM è smussata a sinistra: il fronte della scala è accostato di circa 1 m (posizioni indicative). Scala esterna, ringhiere, vasi e cartello non modellati.",
+    "a": [320,87.6],
+    "b": [324.7,88.7],
+    "alto": 11.6,
+    "muro": "#e6e1d4",
+    "base": [0.3,"#cfc6b2"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [8.5,0.12,0.08,"#d2cab6"],
+      [11.3,0.3,0.2,"#d2cab6"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.55],"y":2.55,"w":0.8,"h":1.75,"c":"#ded7c6","p":"#4a3428"},
+      {"t":"porta","x":[2.45],"y":0.1,"w":1.45,"h":1.9,"c":"#d6cdb8","p":"#5a3d2c"},
+      {"t":"f","x":[2.7],"y":2.45,"w":0.65,"h":0.95,"c":"#d6cdb8","p":"#5a4a38","fr":0.08},
+      {"t":"f","x":[0.45],"y":5.4,"w":0.4,"h":0.55,"c":"#d6cdb8","p":"#5a4a38","fr":0.07},
+      {"t":"f","x":[0.45],"y":8.7,"w":0.55,"h":0.75,"c":"#ded7c6","p":"#8a8474","tim":"cappello","fr":0.08},
+      {"t":"pf","x":[2.6],"y":4.3,"w":0.95,"h":2.15,"c":"#ded7c6","p":"#efece4"},
+      {"t":"pf","x":[2.7],"y":8.2,"w":0.95,"h":1.8,"c":"#ded7c6","p":"#efece4","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.65,4.35,4.3,0.7,"#cfc6b2","#2e2a26"],
+      [1.8,4.3,8.2,0.65,"#cfc6b2","#2e2a26"],
+      [0.05,1.3,4.85,0.35,"#a4603c","#a4603c",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa con la scala, spigolo)",
+    "nota": "Via Scale Lunghe, spigolo smussato della casa con la scala: intonaco liscio. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ (heading 10). Nessuna apertura visibile.",
+    "a": [319.6,88.8],
+    "b": [320,87.6],
+    "alto": 11.6,
+    "muro": "#e6e1d4",
+    "base": [2.4,"#bfb197"]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa d’angolo crema, serranda)",
+    "nota": "Via Scale Lunghe, casa d’angolo crema sullo slargo, lato est verso il passaggio: a terra la serranda marrone, al primo e al secondo piano la portafinestra con la persiana marrone e il balcone di ferro, una finestrella in alto a sinistra. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ 40.8181274,16.4171938 (heading 300 e 335). Il primo balcone nel vero è a circa 3 m: alzato a 3,6 m per non sporgere sulla carreggiata. Pluviale, cavi e piastrella non modellati.",
+    "a": [316.5,81.1],
+    "b": [316.3,85.4],
+    "alto": 10.3,
+    "muro": "#e4d8bd",
+    "base": [1.1,"#c4beb0"],
+    "corpo": [2,"#a8876c"],
+    "cornici": [[10.05,0.25,0.15,"#d0c3a4"]],
+    "apri": [
+      {"t":"garage","x":[3.25],"y":0,"w":1.6,"h":2.25,"c":"#7a5a46","p":"#8a6458","fr":0.1},
+      {"t":"pf","x":[3.45],"y":3.6,"w":0.95,"h":2,"c":"#ece6d8","p":"#7a3e2e","tim":"cappello"},
+      {"t":"pf","x":[3.45],"y":6.35,"w":0.95,"h":1.8,"c":"#ece6d8","p":"#7a3e2e","tim":"cappello"},
+      {"t":"f","x":[0.6],"y":8.15,"w":0.3,"h":0.4,"c":"#b0603c","p":"#6a3a28","fr":0.06}
+    ],
+    "balconi": [
+      [2.65,4.25,3.6,0.55,"#c9bda2","#2e2a26"],
+      [2.7,4.25,6.35,0.55,"#c9bda2","#2e2a26"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa d’angolo crema, verso il passaggio)",
+    "nota": "Via Scale Lunghe, casa d’angolo crema, tratto verso il passaggio a volta: porticina scura, finestrella marrone e tettoia di coppi. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ (heading 335). Visto di sbieco: posizioni indicative; parte alta liscia; lampada e cavi non modellati.",
+    "a": [316.3,85.4],
+    "b": [315.1,89],
+    "alto": 10.3,
+    "muro": "#e4d8bd",
+    "base": [1.1,"#c4beb0"],
+    "corpo": [2,"#a8876c"],
+    "cornici": [[10.05,0.25,0.15,"#d0c3a4"]],
+    "apri": [
+      {"t":"porta","x":[3],"y":0,"w":0.75,"h":2.1,"c":"#b8ab90","p":"#4a3a30"},
+      {"t":"f","x":[2.9],"y":3.75,"w":0.65,"h":0.95,"c":"#cfc4aa","p":"#6a3424"}
+    ],
+    "balconi": [[2.3,3.6,5.3,0.3,"#a4603c","#a4603c",[],"tettoia"]]
+  },
+  {
+    "fonte": "SV 30 Via Scale Lunghe, lug 2022 (n. 27, porta grigia e terrazza)",
+    "nota": "Via Scale Lunghe n. 27, corpo basso di pietra a ovest del passaggio: porta a due ante grigie nel telaio di pietra, lapide, muro di conci e sopra la terrazza con la ringhiera azzurra. SV 30 Via Scale Lunghe, lug 2022, pano ROCoGpVpJS3k5NmDraSQcA 40.8182453,16.4171506 (heading 215). Vasi, cavi, lapide e numero civico non modellati.",
+    "a": [315.1,89],
+    "b": [313.6,96.5],
+    "alto": 4.85,
+    "muro": "#c9b48e",
+    "base": [0.4,"#a8987a"],
+    "corpo": [2,"#a8987a"],
+    "cornici": [[4.65,0.2,0.12,"#b5a07c"]],
+    "apri": [{"t":"porta","x":[1.75],"y":0,"w":1.5,"h":2.6,"c":"#b59a72","p":"#b9b7b0","fr":0.25}],
+    "balconi": [[0.02,7.6,4.85,0.05,"#b5a07c","#6f97b8",[],"cima"]]
+  },
+  {
+    "fonte": "SV 35 Via Giacomo Lupi, gen 2012 (casa di pietra a nord del passaggio)",
+    "nota": "Via Scale Lunghe, casa di pietra a nord del passaggio a volta: sotto l’arco una porticina con la serranda e una grata; fuori dall’arco la serranda grigia nell’arco ribassato, al primo piano la finestra con le ante bianche e il balcone coi vasi, marcapiano, al secondo la portafinestra col balcone di ferro, timpano in cima. SV 35 Via Giacomo Lupi, gen 2012, pano SS_3ofH3fsmWeWfvnUT0NA 40.8184513,16.4171795 (heading 200). Timpano, pluviali, cavi, scritte sul muro e panni non modellati. Scatto del 2012.",
+    "a": [313,103.7],
+    "b": [311.7,111.9],
+    "alto": 12.6,
+    "muro": "#c3b8a2",
+    "base": [1.5,"#b09c7c"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [4.4,0.18,0.14,"#b4a78e"],
+      [12.35,0.25,0.2,"#b4a78e"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.8],"y":0,"w":0.8,"h":1.8,"c":"#8a8272","p":"#6a665e","fr":0.06},
+      {"t":"f","x":[0.8],"y":1.45,"w":0.75,"h":0.35,"c":"#8a8272","p":"#3a3530","fr":0.05},
+      {"t":"arco","x":[6.65],"y":0,"w":1.8,"h":2.65,"c":"#cdc4b0","p":"#9a9892"},
+      {"t":"garage","x":[6.65],"y":0,"w":1.7,"h":2.15,"c":"#9a9892","p":"#a5a39d","fr":0.03},
+      {"t":"pf","x":[6.6],"y":4,"w":1.1,"h":2.1,"c":"#d8d0bd","p":"#e8e6e0","tim":"cappello"},
+      {"t":"pf","x":[6.45],"y":9.1,"w":0.95,"h":1.75,"c":"#d8d0bd","p":"#6a3a2c"}
+    ],
+    "balconi": [
+      [4.85,7.45,4,0.65,"#c6bca6","#3f5a38"],
+      [4.8,7.4,9.1,0.65,"#c6bca6","#2e2a26"]
+    ]
+  },
+  {
+    "fonte": "SV 30 Via Scale Lunghe, lug 2022 (muro di pietra oltre il n. 27)",
+    "nota": "Via Scale Lunghe, pietra tra il n. 27 e la volta: muro liscio di conci con un pluviale. SV 30 Via Scale Lunghe, lug 2022, pano ROCoGpVpJS3k5NmDraSQcA (heading 215 e 320). Pluviale e cavi non modellati.",
+    "a": [313.6,96.5],
+    "b": [313,99.7],
+    "alto": 4.85,
+    "muro": "#c9b48e",
+    "base": [0.4,"#a8987a"],
+    "corpo": [2,"#a8987a"],
+    "balconi": [[0.02,3.2,4.85,0.05,"#b5a07c","#6f97b8",[],"cima"]]
+  },
+  {
+    "fonte": "SV 35 Via Giacomo Lupi, gen 2012 (muro diroccato col cancello ad arco)",
+    "nota": "Via Scale Lunghe, muro basso diroccato a est del passaggio: intonaco consumato, porticina scura e arco col cancello verde, sopra il muretto di una terrazza. SV 35 Via Giacomo Lupi, gen 2012, pano SS_3ofH3fsmWeWfvnUT0NA 40.8184513,16.4171795 (heading 150). Visto di sbieco: posizioni indicative; cartello, panni e rete non modellati.",
+    "a": [318.8,105.8],
+    "b": [320.4,112],
+    "alto": 4.7,
+    "muro": "#bfb9ab",
+    "base": [0.6,"#a9a08c"],
+    "corpo": [1.5,"#8f8a7c"],
+    "cornici": [[4.45,0.25,0.15,"#a8a294"]],
+    "apri": [
+      {"t":"porta","x":[0.6],"y":0,"w":0.75,"h":1.8,"c":"#a39a86","p":"#33322c"},
+      {"t":"arco","x":[5.45],"y":0,"w":1.45,"h":2.85,"c":"#b0a894","p":"#4f6e4c"}
+    ]
+  },
+  {
+    "fonte": "SV 35 Via Giacomo Lupi, gen 2012 (casa col portone di legno ad arco)",
+    "nota": "Via Scale Lunghe, casa chiara di fronte alla volta, lato nord: portone di legno ad arco, al primo piano la portafinestra con la tenda rossa e il balcone bianco, al secondo la finestra col balconcino, in cima la terrazza con la balaustra. SV 35 Via Giacomo Lupi, gen 2012, pano SS_3ofH3fsmWeWfvnUT0NA 40.8184513,16.4171795 (heading 150 e 200). La sagoma OSM ha solo 1,6 m su questo lato (nel vero circa 5 m): messe le aperture in colonna. Scatto del 2012. Panni, tettoia, cavi e antenne non modellati.",
+    "a": [317.2,105.9],
+    "b": [318.8,105.8],
+    "alto": 10.6,
+    "muro": "#d0cabb",
+    "base": [0.6,"#b3aa94"],
+    "corpo": [1.5,"#a8876c"],
+    "cornici": [[9.6,0.2,0.15,"#c0b8a6"]],
+    "apri": [
+      {"t":"arco","x":[0.8],"y":0,"w":1.3,"h":2.85,"c":"#c6beaa","p":"#8a5a3a"},
+      {"t":"pf","x":[0.8],"y":3.7,"w":0.95,"h":2,"c":"#ded8ca","p":"#e6e2d8"},
+      {"t":"f","x":[0.8],"y":7.3,"w":0.85,"h":1.35,"c":"#ded8ca","p":"#a0603c"}
+    ],
+    "balconi": [
+      [0.02,1.58,3.7,0.45,"#c9c2b0","#e8e6e0"],
+      [0.2,1.4,7.3,0.15,"#c9c2b0","#3a4046"],
+      [0.02,1.58,10.6,0.05,"#c9c2b0","#d8d4c6",[],"cima"]
+    ]
+  },
+  {
+    "fonte": "SV 35 Via Giacomo Lupi, gen 2012 (casa bianca con le persiane verdi)",
+    "nota": "Via Scale Lunghe, casa bianca in fondo alla via (angolo con Via Giacomo Lupi): a terra la finestra e la porta con le serrande grigie, al primo e al secondo piano due portefinestre con le persiane verdi e il lungo balcone di ferro, cornicione sporgente in cima. SV 35 Via Giacomo Lupi, gen 2012, pano SS_3ofH3fsmWeWfvnUT0NA 40.8184513,16.4171795 (heading 285). Scatto del 2012. Antenne, tubi e auto non modellati.",
+    "a": [310.7,115.9],
+    "b": [309.6,122.6],
+    "alto": 10,
+    "muro": "#e2ddd0",
+    "base": [0.3,"#bdb5a3"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[9.05,0.2,0.45,"#c9c2b2"]],
+    "apri": [
+      {"t":"garage","x":[1.9],"y":1.15,"w":1.1,"h":1.4,"c":"#c9c2b2","p":"#8f8d88","fr":0.06},
+      {"t":"garage","x":[5.7],"y":0,"w":0.95,"h":2.55,"c":"#c9c2b2","p":"#8f8d88","fr":0.06},
+      {"t":"pf","x":[1.92],"y":3.25,"w":1.1,"h":2.3,"c":"#d8d2c4","p":"#2f7a52","fr":0.05},
+      {"t":"pf","x":[5.75],"y":3.25,"w":1,"h":2.25,"c":"#d8d2c4","p":"#2f7a52","fr":0.05},
+      {"t":"pf","x":[1.92],"y":6.65,"w":1.1,"h":1.9,"c":"#d8d2c4","p":"#2f7a52","fr":0.05},
+      {"t":"pf","x":[5.75],"y":6.65,"w":1,"h":1.85,"c":"#d8d2c4","p":"#2f7a52","fr":0.05}
+    ],
+    "balconi": [
+      [0.05,6.75,3.25,0.85,"#c9c2b2","#4f6a62"],
+      [0.05,6.75,6.6,0.85,"#c9c2b2","#4f6a62"]
+    ]
+  },
+  {
+    "fonte": "SV 19 Via Giacomo Lupi, lug 2022 (lato delle due serrande)",
+    "nota": "Via Scale Lunghe, in fondo, lato su Via Giacomo Lupi della casa con le persiane verdi (n. 19 di Via Lupi): due grandi serrande marroni nel piano terra bianco, ricorso scuro e muro liscio color crema fino al cornicione. SV 19 Via Giacomo Lupi, lug 2022, pano a 40.818418,16.417065 (heading 330 e 20). Cavi e numero civico non modellati.",
+    "a": [304.5,115.1],
+    "b": [310.7,115.9],
+    "alto": 10,
+    "muro": "#ddceae",
+    "base": [4.45,"#e3ded2"],
+    "corpo": [2,"#a8876c"],
+    "cornici": [
+      [4.45,0.15,0.1,"#857a68"],
+      [9.75,0.25,0.35,"#c9c2b2"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.8],"y":0,"w":1.45,"h":3.35,"c":"#cfc3a6","p":"#8a7660","fr":0.1},
+      {"t":"garage","x":[5.2],"y":0,"w":1.35,"h":3.3,"c":"#cfc3a6","p":"#8a7660","fr":0.1}
+    ]
+  },
+  {
+    "fonte": "SV 35 Via Giacomo Lupi, gen 2012 (casa grigia, lato di taglio)",
+    "nota": "Via Scale Lunghe, in fondo oltre Via Giacomo Lupi, casa grigia col basamento di pietra e il ricorso grigio-azzurro: visto solo di taglio, due portefinestre con balconcino verso lo spigolo sud. SV 35 Via Giacomo Lupi, gen 2012, pano SS_3ofH3fsmWeWfvnUT0NA 40.8184513,16.4171795 (heading 335). Numero, forma e posizione delle aperture non verificati (vista radente).",
+    "a": [314.9,127.8],
+    "b": [318.8,118.5],
+    "alto": 10.8,
+    "muro": "#d2cec2",
+    "base": [1.6,"#bdb4a2"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [
+      [3.9,0.22,0.12,"#6e7e88"],
+      [9.4,0.2,0.12,"#6e7e88"]
+    ],
+    "apri": [
+      {"t":"pf","x":[8.4],"y":4.2,"w":0.9,"h":2,"c":"#d8d4c8","p":"#e8e6e0"},
+      {"t":"pf","x":[8.4],"y":7,"w":0.9,"h":1.9,"c":"#d8d4c8","p":"#e8e6e0"}
+    ],
+    "balconi": [
+      [7.7,9.1,4.2,0.35,"#c6c0b0","#3a4046"],
+      [7.7,9.1,7,0.35,"#c6c0b0","#3a4046"]
+    ]
   }
 ]
 }
