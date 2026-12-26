@@ -18,7 +18,7 @@ const metodiVie = {
     const C = (h) => new THREE.Color(h), BUSSOLA = { nord: [0, 1], sud: [0, -1], est: [1, 0], ovest: [-1, 0] };
     const verdi = [C('#6f9a4a'), C('#7aa551'), C('#648e44')], rossi = [C('#74403e'), C('#7c4641'), C('#5f8440')], scuri = [C('#2f4a2c'), C('#37532f')];
     const corteccia = C('#4a3b2d'), ferro = C('#2c3a30'), testa = C('#8c8f8c'), legno = C('#7a5a3a'), vaso = C('#2d2c2b'), pianta = C('#4f6f35');
-    this.vieCount = { cubo: 0, palla: 0, grande: 0, lampione2: 0, braccio: 0, palo: 0, panchina: 0, fioriera: 0, sospesa: 0, pastorale: 0, dissuasore: 0 };
+    this.vieCount = { cubo: 0, palla: 0, grande: 0, cipresso: 0, lampione2: 0, braccio: 0, palo: 0, panchina: 0, fioriera: 0, sospesa: 0, pastorale: 0, dissuasore: 0 };
 
     /** I punti di una riga: su una linea, o lungo i tratti della via con quel nome, sul lato chiesto, ogni `passo` metri. */
     const punti = (riga, lato, scosta, gap = 0.8) => {
@@ -75,6 +75,11 @@ const metodiVie = {
           if (r < 0.85) return;
           add(new THREE.CylinderGeometry(0.08, 0.12, h, 5).translate(q.e, y + h / 2, -q.n), corteccia);
           add(new THREE.IcosahedronGeometry(r, 0).scale(1, 0.95, 1).translate(q.e, y + h + r * 0.55, -q.n), foglie[k % foglie.length]);
+        } else if (tipo === 'cipresso') {
+          const h = 7 + jit * 1.5, r = Math.min(0.95, this.net.conformerClearance(q.e, q.n) - 0.2);
+          if (r < 0.5) return;
+          add(new THREE.CylinderGeometry(0.1, 0.16, 0.8, 5).translate(q.e, y + 0.4, -q.n), corteccia);
+          add(new THREE.ConeGeometry(r, h, 6).translate(q.e, y + h / 2 + 0.7, -q.n), scuri[k % scuri.length]);
         } else {
           const h = 4.8 + jit * 0.8, r = 2.4 + jit * 0.5;
           add(new THREE.CylinderGeometry(0.15, 0.24, h, 5).translate(q.e, y + h / 2, -q.n), corteccia);
