@@ -13659,6 +13659,353 @@
       [0.95,0,2.7,0.55,"#7a4632"],
       [2.95,0,2.7,0.55,"#7a4632"]
     ]
+  },
+  {
+    "fonte": "SV 48 Via S. Vito Vecchio, ott 2025 (casa col portone azzurro ad arco)",
+    "nota": "Via San Vito Vecchio, casa bianca col portone azzurro ad arco: al primo piano la porta con le persiane verdi sul balcone di ferro sulle mensole, secondo balcone in alto, cornice sopra la porta, grate di cantina. SV 17 e 48 Via S. Vito Vecchio, ott 2025, pano XFxsqtX68Nl2l5kBFviCkw (heading 165) e gENLyaKWNyoHRqwiHxUKdw 40.8152611,16.4137858 (heading 130). Contatori, tubi e cavi non modellati.",
+    "a": [41.2,-231.2],
+    "b": [35.6,-238.9],
+    "alto": 12.6,
+    "muro": "#e4e0d4",
+    "base": [1,"#d0c8b0"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[11.9,0.35,0.3,"#d6d0c0"]],
+    "apri": [
+      {"t":"porta","x":[1.2],"y":0,"w":0.95,"h":2.55,"c":"#c9bc98","p":"#6a4a34"},
+      {"t":"arco","x":[6.4],"y":0,"w":1.85,"h":4,"c":"#d6d0c0","p":"#8f9cc0"},
+      {"t":"f","x":[8.2],"y":0.9,"w":0.55,"h":0.45,"c":"#c9bc98","p":"#4a4038","fr":0.06},
+      {"t":"pf","x":[6.35],"y":5.6,"w":1.3,"h":2.15,"c":"#d8d4c8","p":"#5a8a6a","tim":"cappello"},
+      {"t":"pf","x":[6.2],"y":9,"w":1.1,"h":2,"c":"#d8d4c8","p":"#8c928c"}
+    ],
+    "balconi": [
+      [3.9,8,5.6,0.8,"#dcd8cc","#5a4a44",[4.6,7.4]],
+      [3,9,8.9,0.8,"#d6d2c8","#9a5a5a"]
+    ]
+  },
+  {
+    "fonte": "SV 48 Via S. Vito Vecchio, ott 2025 (casa stretta di conci)",
+    "nota": "Via San Vito Vecchio, casa alta e stretta di conci: porta di ferro, finestrella con la grata, portafinestra col balconcino, finestrella quadrata e finestra bianca in alto. SV 48 Via S. Vito Vecchio, ott 2025, pano gENLyaKWNyoHRqwiHxUKdw 40.8152611,16.4137858 (heading 130). Contatori, pluviale e cavi non modellati.",
+    "a": [35.6,-238.9],
+    "b": [33.6,-241.6],
+    "alto": 12,
+    "muro": "#cfcabc",
+    "base": [2.8,"#c2bcac"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[11.75,0.25,0.2,"#bdb7a6"]],
+    "apri": [
+      {"t":"porta","x":[0.9],"y":0,"w":0.8,"h":2.85,"c":"#bfb9a8","p":"#7a8490","fr":0.14},
+      {"t":"f","x":[0.95],"y":4.7,"w":0.4,"h":0.4,"c":"#bfb9a8","p":"#4a4a48","fr":0.05},
+      {"t":"pf","x":[0.95],"y":5.6,"w":0.75,"h":1.8,"c":"#d0ccbe","p":"#6a3a32"},
+      {"t":"f","x":[2.5],"y":6.25,"w":0.4,"h":0.5,"c":"#d0ccbe","p":"#4a4a48","fr":0.06},
+      {"t":"f","x":[0.95],"y":10,"w":0.75,"h":1.05,"c":"#d0ccbe","p":"#e8e6e0"}
+    ],
+    "balconi": [[0.4,1.5,5.6,0.25,"#c6c0b0","#22242a"]]
+  },
+  {
+    "fonte": "SV 31 Via S. Vito Vecchio, ott 2025 (fianco bianco)",
+    "nota": "Via San Vito Vecchio, lato est: fianco bianco liscio accanto al civico 33. SV 31 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g 40.8150239,16.4136109 (heading 110).",
+    "a": [24.3,-258.2],
+    "b": [23.1,-260.9],
+    "alto": 10,
+    "muro": "#e6e2da",
+    "base": [0.4,"#c9c2b0"],
+    "corpo": [3,"#a8876c"]
+  },
+  {
+    "fonte": "SV 31 Via S. Vito Vecchio, ott 2025 (casa rivestita di pietra)",
+    "nota": "Via San Vito Vecchio, casa nuova col piano terra rivestito di pietra e lesene di pietra ai lati: feritoie orizzontali, due balconi al primo e al secondo piano con le serrande avvolgibili, parapetto bianco in cima. SV 31 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g (heading 110). Pluviale, allarme e auto non modellati.",
+    "a": [23.1,-260.9],
+    "b": [20.9,-265.9],
+    "alto": 10.4,
+    "muro": "#ebe8e0",
+    "base": [3.4,"#a8906a"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[9.6,0.15,0.1,"#e8e4dc"]],
+    "lesene": [
+      [0.22,0,10.4,0.42,"#a8906a"],
+      [5.25,0,10.4,0.42,"#a8906a"]
+    ],
+    "apri": [
+      {"t":"pf","x":[1.35],"y":3.6,"w":0.95,"h":2.1,"c":"#cfc6b4","p":"#c6b9a0","fr":0.08},
+      {"t":"pf","x":[4.05],"y":3.6,"w":1,"h":2.1,"c":"#cfc6b4","p":"#c6b9a0","fr":0.08},
+      {"t":"pf","x":[1.3],"y":6.8,"w":0.95,"h":1.85,"c":"#cfc6b4","p":"#c6b9a0","fr":0.08},
+      {"t":"pf","x":[4.05],"y":6.95,"w":1,"h":1.85,"c":"#cfc6b4","p":"#c6b9a0","fr":0.08}
+    ],
+    "balconi": [
+      [0.2,2.15,3.6,0.45,"#d8d4cc","#26282c"],
+      [3,5.05,3.6,0.45,"#d8d4cc","#26282c"],
+      [0.05,2.15,6.8,0.8,"#d8d4cc","#26282c"],
+      [2.65,4.95,7,0.8,"#d8d4cc","#26282c"]
+    ]
+  },
+  {
+    "fonte": "SV 31 Via S. Vito Vecchio, ott 2025 (n. 33, cancello del cortile)",
+    "nota": "Via San Vito Vecchio n. 33, cancello scuro a stecche del cortile e, oltre, il muro bianco. SV 31 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g (heading 110). Il cortile aperto non è modellato (resta il muro); targhe e piante non modellate.",
+    "a": [20.9,-265.9],
+    "b": [19.2,-269.8],
+    "alto": 9,
+    "muro": "#dddad2",
+    "base": [0.4,"#c9c2b0"],
+    "corpo": [3,"#a8876c"],
+    "apri": [{"t":"garage","x":[0.85],"y":0,"w":1.5,"h":2.5,"c":"#e8e6e0","p":"#2e3034","fr":0.1}]
+  },
+  {
+    "fonte": "SV 31 Via S. Vito Vecchio, ott 2025 (casa bianca coi balconi)",
+    "nota": "Via San Vito Vecchio, casa bianca oltre il cortile del n. 33: finestra a terra, due piani di balconi con le porte dalle persiane marroni, cornicione in cima. SV 31 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g (heading 110). Vista di sbieco: posizioni e numero a sud non verificati. Cavi non modellati.",
+    "a": [19.2,-269.8],
+    "b": [16.8,-279],
+    "alto": 12,
+    "muro": "#e8e4da",
+    "base": [0.5,"#c9c2b0"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[11.6,0.3,0.25,"#d8d2c2"]],
+    "apri": [
+      {"t":"f","x":[2],"y":2.4,"w":0.9,"h":1,"c":"#c9bc98","p":"#8a6a44"},
+      {"t":"pf","x":[2.45],"y":4.3,"w":1,"h":2.6,"c":"#d6cfbc","p":"#8a6440"},
+      {"t":"pf","x":[2.25],"y":8.6,"w":0.9,"h":2,"c":"#d6cfbc","p":"#c9c4b4"}
+    ],
+    "balconi": [
+      [1.4,5,4.3,0.75,"#dcd8cc","#c2c2be"],
+      [1.3,7.5,8.6,0.8,"#dcd8cc","#8a8a86"]
+    ]
+  },
+  {
+    "fonte": "SV 31 Via S. Vito Vecchio, ott 2025 (ovest, casa bianca con le porte azzurre)",
+    "nota": "Via San Vito Vecchio, lato ovest, casa bianca a sud del lungo palazzo: porte azzurre a terra e finestre in alto. SV 31 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g 40.8150239,16.4136109 (heading 235). Vista di scorcio e da lontano: posizioni indicative, parte alta non verificata.",
+    "a": [3.2,-285.7],
+    "b": [6.27,-279.08],
+    "alto": 10.5,
+    "muro": "#e4e4e4",
+    "base": [0.6,"#cfcfcc"],
+    "corpo": [3,"#a8876c"],
+    "apri": [
+      {"t":"porta","x":[3.05],"y":0,"w":1.5,"h":2.75,"c":"#d0d0cc","p":"#5a7ea8"},
+      {"t":"porta","x":[6.1],"y":0,"w":1.15,"h":2.6,"c":"#d0d0cc","p":"#5a7ea8"},
+      {"t":"pf","x":[2.75],"y":7.1,"w":1.15,"h":2.1,"c":"#d8d8d4","p":"#6a7a86"}
+    ]
+  },
+  {
+    "fonte": "SV 31 Via S. Vito Vecchio, ott 2025 (ovest, lungo palazzo di conci)",
+    "nota": "Via San Vito Vecchio, lato ovest, lungo palazzo di conci a tre piani: serranda, finestra con gli scuri di legno, portone grigio, finestre con le persiane, portefinestre verdi sui balconi e due ricorsi di pietra. SV 31 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g (heading 235, 290 e 335). Pluviali, cavi, lampione e cartelli non modellati.",
+    "a": [6.27,-279.08],
+    "b": [16.95,-256.04],
+    "alto": 13.9,
+    "muro": "#d9d2bf",
+    "base": [4.35,"#cec3a6"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [4.35,0.2,0.12,"#c6bba0"],
+      [8.95,0.2,0.12,"#c6bba0"],
+      [13.6,0.3,0.25,"#c6bba0"]
+    ],
+    "apri": [
+      {"t":"f","x":[4],"y":1.9,"w":1.35,"h":1.1,"c":"#c9bc98","p":"#8a7a5c"},
+      {"t":"garage","x":[11.1],"y":0,"w":2.5,"h":3.5,"c":"#c9c1aa","p":"#9a9ea0","fr":0.1},
+      {"t":"f","x":[17.75],"y":1.95,"w":1.3,"h":1,"c":"#c9bc98","p":"#b5a890"},
+      {"t":"porta","x":[22.55],"y":0,"w":1.65,"h":3.5,"c":"#c6bba0","p":"#8c908c","fr":0.14},
+      {"t":"f","x":[8.65,13.25],"y":5.9,"w":1.3,"h":1.6,"c":"#d6cdb6","p":"#8a8a80"},
+      {"t":"pf","x":[4],"y":5.8,"w":1.35,"h":1.85,"c":"#d6cdb6","p":"#4a7a5e"},
+      {"t":"pf","x":[17.7],"y":5.7,"w":1.4,"h":1.95,"c":"#d6cdb6","p":"#4a7a5e"},
+      {"t":"f","x":[19.9],"y":5.9,"w":0.65,"h":1,"c":"#d6cdb6","p":"#8a8a80","fr":0.08},
+      {"t":"f","x":[23.25],"y":5.95,"w":1.45,"h":1.25,"c":"#d6cdb6","p":"#8c948c"},
+      {"t":"f","x":[4,8.65,13.2],"y":10.5,"w":1.2,"h":1.75,"c":"#d6cdb6","p":"#a08a64"},
+      {"t":"pf","x":[17.6],"y":10.4,"w":1.3,"h":2.2,"c":"#d6cdb6","p":"#c9c4b4"},
+      {"t":"f","x":[23.25],"y":10.6,"w":1.35,"h":1.3,"c":"#d6cdb6","p":"#8c948c"}
+    ],
+    "balconi": [
+      [0.2,5.6,5.8,0.85,"#c4bca8","#5a3a30"],
+      [16,19.35,5.7,0.85,"#c4bca8","#5a3a30"],
+      [0.05,5.6,9.9,0.85,"#c4bca8","#e8e4da"],
+      [15.75,19.5,10.4,0.85,"#d8d4c8","#e8e4da"]
+    ]
+  },
+  {
+    "fonte": "SV 31 Via S. Vito Vecchio, ott 2025 (ovest, corpo basso con la serranda marrone)",
+    "nota": "Via San Vito Vecchio, lato ovest, corpo basso dopo il lungo palazzo: serranda marrone nella cornice scura sotto la mensola di pietra. SV 31 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g (heading 335). Cavi non modellati.",
+    "a": [16.95,-256.04],
+    "b": [19,-251.6],
+    "alto": 5.6,
+    "muro": "#d3cab2",
+    "base": [0.5,"#c2b698"],
+    "corpo": [2,"#a8876c"],
+    "cornici": [[5.35,0.25,0.15,"#c6bba0"]],
+    "apri": [{"t":"garage","x":[2.15],"y":0,"w":2.2,"h":3.55,"c":"#6a4a34","p":"#8a6a3a","fr":0.12}],
+    "balconi": [[0.3,3.9,4.75,0.5,"#c4bca8","#c4bca8",[],"tettoia"]]
+  },
+  {
+    "fonte": "SV 31 e 48 Via S. Vito Vecchio, ott 2025 (palazzo moderno coi balconi di vetro)",
+    "nota": "Via San Vito Vecchio, lato est, palazzo moderno alto: piano terra di pietra con pilastri, serranda, porte e ingresso, cinque piani di balconi lunghi col parapetto di vetro, fasce di mattoncini ai lati. SV 31 e 48 Via S. Vito Vecchio, ott 2025, pano GhDt_zPVmb4-QIyvvkZB8g (heading 40) e gENLyaKWNyoHRqwiHxUKdw (heading 130). Visto di scorcio: quote indicative; le porte sui balconi dei piani alti non si vedono e non sono modellate. Condizionatori, cavi e pluviali non modellati.",
+    "a": [33.6,-241.6],
+    "b": [27.2,-255.7],
+    "alto": 19.2,
+    "muro": "#e2ded4",
+    "base": [3.7,"#bcb09a"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[18.9,0.3,0.3,"#d6d2c8"]],
+    "lesene": [
+      [0.7,0,19.2,0.9,"#b99c6c"],
+      [15,0,19.2,0.8,"#b99c6c"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.95],"y":0,"w":1.4,"h":3.4,"c":"#d0cabc","p":"#b4b6b8","fr":0.08},
+      {"t":"porta","x":[5.8],"y":0,"w":1.2,"h":2.9,"c":"#d0cabc","p":"#3a4050"},
+      {"t":"porta","x":[9.35],"y":0,"w":0.6,"h":3,"c":"#d0cabc","p":"#3a4050","fr":0.08},
+      {"t":"porta","x":[11.8],"y":0,"w":0.8,"h":3,"c":"#d0cabc","p":"#33405a","fr":0.1},
+      {"t":"porta","x":[13.75],"y":0,"w":1.5,"h":2.5,"c":"#cfc6b0","p":"#5a5c60","fr":0.1},
+      {"t":"pf","x":[4.4],"y":4,"w":1,"h":2.3,"c":"#d8d4ca","p":"#c6c2b8"},
+      {"t":"garage","x":[9],"y":4,"w":1.6,"h":2.6,"c":"#d8d4ca","p":"#c9c6bc","fr":0.05}
+    ],
+    "balconi": [
+      [1.3,14.6,4,1.2,"#c4c0b6","#dfe6ea"],
+      [1.3,7.7,7.2,1.2,"#c4c0b6","#dfe6ea"],
+      [7.9,14.6,7.2,1.2,"#c4c0b6","#dfe6ea"],
+      [1.3,7.7,10.4,1.2,"#c4c0b6","#dfe6ea"],
+      [7.9,14.6,10.4,1.2,"#c4c0b6","#dfe6ea"],
+      [1.3,7.7,13.6,1.2,"#c4c0b6","#dfe6ea"],
+      [7.9,14.6,13.6,1.2,"#c4c0b6","#dfe6ea"],
+      [1.3,7.7,16.6,1.2,"#c4c0b6","#dfe6ea"],
+      [7.9,14.6,16.6,1.2,"#c4c0b6","#dfe6ea"]
+    ]
+  },
+  {
+    "fonte": "SV 68 Via S. Vito Vecchio, ott 2025 (n. 39, balconi verdi)",
+    "nota": "Via San Vito Vecchio n. 39, palazzina chiara col piano terra a fasce di marmo: serranda, portoncino a sbarre, tre piani di balconi di ferro verde con le porte dalle persiane verdi. SV 68 Via S. Vito Vecchio, ott 2025, pano ZMT0GM_gwAiB0qxC1Nj9cQ 40.8147574,16.4135006 (heading 100). Teli verdi sui balconi alti, contatori, cavi e pluviali non modellati. Il lotto vuoto accanto a sud resta com’è.",
+    "a": [15.2,-284.3],
+    "b": [12.7,-293.4],
+    "alto": 13.6,
+    "muro": "#e4ddcb",
+    "base": [3.8,"#d6c7a8"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[13.35,0.25,0.25,"#c6bda8"]],
+    "lesene": [
+      [4.7,0.9,1.05,9.3,"#a89680"],
+      [4.7,1.7,1.85,9.3,"#a89680"],
+      [4.7,2.5,2.65,9.3,"#a89680"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4],"y":0,"w":1.45,"h":3.6,"c":"#7a6a54","p":"#c9b48a","fr":0.1},
+      {"t":"porta","x":[7.65],"y":0,"w":0.95,"h":3.65,"c":"#d6c7a8","p":"#8a7440","fr":0.1},
+      {"t":"pf","x":[3.9,7.6],"y":4.6,"w":0.9,"h":2.25,"c":"#d8d2c2","p":"#2f7a5a"},
+      {"t":"pf","x":[3.9,7.6],"y":7.9,"w":0.9,"h":2.2,"c":"#d8d2c2","p":"#2f7a5a"}
+    ],
+    "balconi": [
+      [0.05,9.2,4.6,1,"#cfc6b2","#2e5a46"],
+      [0.05,9.2,7.9,1,"#cfc6b2","#2e5a46"],
+      [0.05,9.2,11.1,0.9,"#cfc6b2","#2e5a46"]
+    ]
+  },
+  {
+    "fonte": "SV 68 Via S. Vito Vecchio, ott 2025 (casa crema con le persiane verdi)",
+    "nota": "Via San Vito Vecchio, casa crema d’angolo col vicolo: serranda grigia, finestrella, due balconi di ferro con le portefinestre dalle persiane verdi, due finestre con le persiane a destra. SV 68 Via S. Vito Vecchio, ott 2025, pano ZMT0GM_gwAiB0qxC1Nj9cQ 40.8147574,16.4135006 (heading 270). Contatore, tubi, cavi e auto non modellati.",
+    "a": [1.2,-293.2],
+    "b": [3.2,-285.7],
+    "alto": 13,
+    "muro": "#e0d6bd",
+    "base": [1.75,"#c2b596"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.6,0.25,0.2,"#cdc2a4"]],
+    "apri": [
+      {"t":"garage","x":[6.95],"y":0,"w":1.25,"h":4,"c":"#c8cdd2","p":"#aaaeae","fr":0.1},
+      {"t":"f","x":[2.35],"y":3.3,"w":1.2,"h":0.6,"c":"#c9bc98","p":"#5a5040","fr":0.07},
+      {"t":"pf","x":[2.4],"y":5,"w":1.15,"h":3.1,"c":"#d6ccb0","p":"#5a8a70"},
+      {"t":"f","x":[7.1],"y":6.2,"w":1.15,"h":1.9,"c":"#d6ccb0","p":"#5a8a70"},
+      {"t":"pf","x":[2.2],"y":9.4,"w":1.75,"h":2.2,"c":"#d6ccb0","p":"#2f6a50"},
+      {"t":"f","x":[6.85],"y":9.75,"w":1.75,"h":1.85,"c":"#d6ccb0","p":"#2f6a50"}
+    ],
+    "balconi": [
+      [0.02,4.05,5,0.8,"#c9bea2","#b9bcb4"],
+      [0.02,4.05,9.4,0.8,"#c9bea2","#8a9094"]
+    ]
+  },
+  {
+    "fonte": "SV 68 Via S. Vito Vecchio, ott 2025 (casa d’angolo coi balconi verdi)",
+    "nota": "Via San Vito Vecchio, casa crema d’angolo col vicolo (lato ovest): porta bianca, due piani di lunghi balconi di ferro verde, al primo la loggia con la porta, tenda blu in alto. SV 68 Via S. Vito Vecchio, ott 2025, pano ZMT0GM_gwAiB0qxC1Nj9cQ 40.8147574,16.4135006 (heading 235 e 270). Vista di scorcio: posizioni indicative. Contatori, condizionatori, piante e auto non modellati.",
+    "a": [-2.1,-307.4],
+    "b": [0.1,-298.2],
+    "alto": 13,
+    "muro": "#e2d8be",
+    "base": [0.6,"#c4b290"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.7,0.25,0.2,"#d0c6aa"]],
+    "apri": [
+      {"t":"porta","x":[5.2],"y":0,"w":0.95,"h":3.2,"c":"#d0c6aa","p":"#dfe2dc","fr":0.12},
+      {"t":"pf","x":[0.8],"y":4.7,"w":0.95,"h":2.4,"c":"#d8ceb0","p":"#5a8a6a"},
+      {"t":"pf","x":[5.6],"y":4.7,"w":1.1,"h":2.4,"c":"#d8ceb0","p":"#5a6a5e"},
+      {"t":"pf","x":[5.6],"y":9,"w":1,"h":2.3,"c":"#d8ceb0","p":"#5a8a6a"}
+    ],
+    "lesene": [[7.3,4.7,8.9,0.35,"#e8e0ca"]],
+    "balconi": [
+      [0.05,9.4,4.7,1.1,"#d2c8ac","#7aa890"],
+      [0.1,8.4,9,1,"#d2c8ac","#7aa890"],
+      [0.3,8,8.55,1,"#3a5aa0","#3a5aa0",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV 68 Via S. Vito Vecchio, ott 2025 (casa col grande portone grigio)",
+    "nota": "Via San Vito Vecchio, casa chiara accanto a quella d’angolo (lato ovest): grande porta grigia, porta marrone, balconi lunghi su due piani con la porta verde e la tettoia. SV 68 Via S. Vito Vecchio, ott 2025, pano ZMT0GM_gwAiB0qxC1Nj9cQ (heading 235). Vista molto di scorcio: posizioni indicative. Auto, cavi e tubi non modellati.",
+    "a": [-4.23,-316.35],
+    "b": [-2.1,-307.4],
+    "alto": 12.6,
+    "muro": "#ded2b8",
+    "base": [0.6,"#c4b290"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.3,0.25,0.2,"#c8bc9e"]],
+    "apri": [
+      {"t":"garage","x":[6],"y":0,"w":2.6,"h":4.05,"c":"#b9ac8c","p":"#6a7078","fr":0.1},
+      {"t":"porta","x":[8.55],"y":0,"w":0.95,"h":3.45,"c":"#c8bc9e","p":"#7a4a30"},
+      {"t":"pf","x":[5.4],"y":4.6,"w":1,"h":2.4,"c":"#d8ceb0","p":"#5a8a5a"},
+      {"t":"pf","x":[5.4],"y":8.9,"w":1,"h":2.3,"c":"#d8ceb0","p":"#5a8a5a"}
+    ],
+    "balconi": [
+      [0.3,8.4,4.6,1,"#cabf9e","#6a7a68"],
+      [0.05,8.3,8.9,1,"#cabf9e","#8a988a"],
+      [6.6,9,8.1,0.6,"#8a6a4a","#8a6a4a",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV 78 Via S. Vito Vecchio, ott 2025 (nn. 78-80, portone intagliato)",
+    "nota": "Via San Vito Vecchio nn. 78-80, casa di conci con la serranda grigia e il portone di legno intagliato con la grata, due piani di lunghi balconi con le tende. SV 78 Via S. Vito Vecchio, ott 2025, pano iqM1AOGmR0w5SnRk8aIlnQ 40.8144057,16.4133839 (heading 280). Condizionatori, vasi, contatori, cartelli, tubi e auto non modellati.",
+    "a": [-8.6,-340],
+    "b": [-7.2,-328.8],
+    "alto": 13.2,
+    "muro": "#e6dec8",
+    "base": [5.6,"#cdbf9c"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.9,0.25,0.2,"#cabfa0"]],
+    "apri": [
+      {"t":"garage","x":[3.55],"y":0,"w":2.7,"h":4.4,"c":"#d0c3a0","p":"#9a9c9e","fr":0.14},
+      {"t":"porta","x":[8.55],"y":0,"w":2.05,"h":4.3,"c":"#d0c3a0","p":"#6a5a52","fr":0.16},
+      {"t":"f","x":[3.5],"y":7.9,"w":1,"h":1,"c":"#d8d2c0","p":"#d8d6d0","fr":0.08},
+      {"t":"pf","x":[6.5],"y":5.8,"w":0.9,"h":2.3,"c":"#d8d2c0","p":"#6a3a30"},
+      {"t":"pf","x":[8.9],"y":5.8,"w":1.1,"h":2.3,"c":"#d8d2c0","p":"#d8d6d0"},
+      {"t":"pf","x":[8.6],"y":9.8,"w":1,"h":2.2,"c":"#d8d2c0","p":"#d8d6d0"}
+    ],
+    "balconi": [
+      [0.2,10.45,5.8,1.15,"#c8bea4","#8a3a3a"],
+      [0.3,11,9.8,1.1,"#c8bea4","#8a3a3a"]
+    ]
+  },
+  {
+    "fonte": "SV 78 Via S. Vito Vecchio, ott 2025 (casa con la serranda verde)",
+    "nota": "Via San Vito Vecchio, casa di conci con la porta a serranda verde e la tenda, due balconi in ferro chiaro con la pergola di legno in alto. SV 78 Via S. Vito Vecchio, ott 2025, pano iqM1AOGmR0w5SnRk8aIlnQ (heading 280). Vasi, tubi, cavi e auto non modellati.",
+    "a": [-7.2,-328.8],
+    "b": [-4.23,-316.35],
+    "alto": 12.6,
+    "muro": "#e8e1cc",
+    "base": [5,"#d2c4a2"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.3,0.25,0.2,"#cabfa0"]],
+    "apri": [
+      {"t":"porta","x":[2.2],"y":0,"w":2.55,"h":4.1,"c":"#3e6a52","p":"#ece8de","fr":0.14},
+      {"t":"garage","x":[2.2],"y":2.6,"w":2.4,"h":1.45,"c":"#3e6a52","p":"#4a7a60","fr":0.03},
+      {"t":"pf","x":[2.6],"y":5.4,"w":1.1,"h":2.3,"c":"#d8d2c0","p":"#d8d6d0"},
+      {"t":"pf","x":[2.6],"y":9.6,"w":1.1,"h":2.2,"c":"#d8d2c0","p":"#d8d6d0"}
+    ],
+    "balconi": [
+      [0.65,5.5,5.4,1,"#d2ccbc","#c6c6c0"],
+      [0.6,5.5,9.6,1,"#d2ccbc","#c6c6c0"],
+      [0.6,5,12.2,1,"#8a4a30","#8a4a30",[],"tettoia"]
+    ]
   }
 ]
 }
