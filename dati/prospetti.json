@@ -12666,6 +12666,56 @@
     "balconi": [[4.7,5.9,5.7,0.4,"#c4bba5","#4a4640"]]
   },
   {
+    "fonte": "SV Via Casalnuovo 21, gen 2012 (casa bassa col portone di legno e la terrazza)",
+    "nota": "Via Casalnuovo 21, lato nord: casa bassa intonacata e scrostata col grande portone di legno ad arco ribassato, la finestrella in alto e in cima la terrazza con la lunga ringhiera di ferro. SV 22 Via Casalnuovo, gen 2012: pano et7LfDMyxyrLzlnewfwM6Q (heading 330, pitch -8 e 22; heading 250). Contatori, tubi e cavi non modellati; il muro curvo è reso piano; la casa arretrata sopra la terrazza non è modellata.",
+    "a": [72,285.4],
+    "b": [76.6,288.2],
+    "alto": 5.7,
+    "muro": "#cfc4b2",
+    "base": [1,"#b3a892"],
+    "corpo": [3,"#a9705a"],
+    "apri": [
+      {"t":"arco","x":[2.6],"y":0,"w":2.4,"h":3.2,"c":"#d6ccba","p":"#5a3522","fr":0.18},
+      {"t":"f","x":[2.5],"y":4.55,"w":0.7,"h":0.8,"c":"#c9bea9","p":"#2e2823","fr":0.07}
+    ],
+    "balconi": [[0.1,4.55,5.7,0.25,"#9b9282","#34312d",[],"cima"]]
+  },
+  {
+    "fonte": "SV Via Casalnuovo 23, gen 2012 (casa rosata con la porta scura e il balcone alto)",
+    "nota": "Via Casalnuovo 23, lato nord: casa rosata scrostata: la porta di legno scuro, il portoncino grigio ad arco, al 1° piano la finestra e in alto il balcone sulla soletta. SV 22 Via Casalnuovo, gen 2012: pano et7LfDMyxyrLzlnewfwM6Q (heading 330, pitch -8 e 22). Il telo sul balcone, il pluviale obliquo, anelli e cavi non modellati; altezze del piano alto indicative.",
+    "a": [76.6,288.2],
+    "b": [81,290.5],
+    "alto": 10,
+    "muro": "#d2bfb0",
+    "base": [1.2,"#bcae99"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[9.65,0.3,0.2,"#c4b4a2"]],
+    "apri": [
+      {"t":"porta","x":[2],"y":0,"w":1.45,"h":2.4,"c":"#d8cdbc","p":"#4a2a1e","fr":0.2},
+      {"t":"arco","x":[4.3],"y":0,"w":1.05,"h":2.45,"c":"#d3c3b0","p":"#6b6a68","fr":0.2},
+      {"t":"f","x":[2.35],"y":3.6,"w":1,"h":1.55,"c":"#d6c9b6","p":"#7b848a"},
+      {"t":"pf","x":[3.1],"y":6.55,"w":1,"h":2.4,"c":"#d6c9b6","p":"#5a4436"}
+    ],
+    "balconi": [[1.9,4.2,6.55,0.65,"#b7a690","#3a3430"]]
+  },
+  {
+    "fonte": "SV Via Casalnuovo 24, gen 2012 (casa di conci col portone del garage verde-azzurro)",
+    "nota": "Via Casalnuovo 24, lato sud: casa di conci consumati e annerite: il portone verde-azzurro del garage con le grate, la finestra con la sbarra, sopra la finestrella, la porta del 24 nella cornice chiara. SV 22 Via Casalnuovo, gen 2012: pano et7LfDMyxyrLzlnewfwM6Q (heading 150, pitch -12 e 22; heading 250, pitch 25). Tubi, cavi e lampione non modellati; il tratto ovest oltre la porta (x 6-9,7) non verificato.",
+    "a": [81,286],
+    "b": [72.7,280.9],
+    "alto": 9,
+    "muro": "#b9b1a1",
+    "base": [0.9,"#a59d8d"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[8.7,0.3,0.18,"#a9a191"]],
+    "apri": [
+      {"t":"garage","x":[3.05],"y":0,"w":1.95,"h":2.3,"c":"#aca493","p":"#2f7a78","fr":0.1},
+      {"t":"f","x":[3.6],"y":2.8,"w":0.7,"h":1.3,"c":"#c3bbaa","p":"#8c8676"},
+      {"t":"f","x":[3.9],"y":4.95,"w":0.9,"h":1.2,"c":"#c3bbaa","p":"#6e675a"},
+      {"t":"porta","x":[5.3],"y":0,"w":0.95,"h":2.15,"c":"#d6d0c2","p":"#5a4c3c","fr":0.16}
+    ]
+  },
+  {
     "fonte": "SV Via Santa Sofia 15, apr 2025 (palazzo di conci, parte col portone scuro)",
     "nota": "Il grande palazzo di conci di Via Santa Sofia (lato est, prima del cortiletto degli ipogei), parte nord: il portone di legno scuro nella nicchia e la finestra ferrata al 1° piano. SV 15 Via Santa Sofia, apr 2025: pano 6WDnBJ0-fPdGCYCdZNA0wQ (heading 135, pitch 20 e 45). Telecamere, cartelli e fasce di intonaco non modellati; visto di sbieco (indicativo).",
     "a": [103.8,251.6],
