@@ -2111,15 +2111,6 @@
     "apri": [{"t":"f","x":[4.6,10.4,14.5,17.7],"y":0.15,"w":0.9,"h":0.65,"p":"#4a3b2e"}]
   },
   {
-    "fonte": "SV 19 Piazza Benedetto XIII, mag 2025",
-    "a": [-17.9,-19.25],
-    "b": [-27.4,-20.35],
-    "da": 6,
-    "alto": 15.6,
-    "muro": "#c6b999",
-    "corpo": [8.5,"#a8977a"]
-  },
-  {
     "fonte": "SV 23 Piazza Benedetto XIII, mag 2025",
     "nota": "… il corpo del monastero dietro i due muri, col tetto",
     "a": [-1.4,-17.3],
