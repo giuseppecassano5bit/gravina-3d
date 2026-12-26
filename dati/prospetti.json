@@ -12716,6 +12716,56 @@
     ]
   },
   {
+    "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (casa di conci col balcone di ferro, n. 3)",
+    "nota": "Via Casalnuovo (angolo di Vico Nicolò Paganini), casa di conci col numero 3: la porta di legno arancio, il balcone di ferro battuto rugginoso sulle tre mensole con la porta-finestra sotto il cappello di pietra, la finestrella in alto e le cornici marcapiano. SV 13 Vico Nicolò Paganini, lug 2022: pano C6ht_p6gwo-w6e3dM373Kw (heading 270, pitch 18) e xkXRXLnwQll2W5wTiyhYBQ (heading 260). Anelli, cartelli e cavi non modellati; la posizione dei pano è incerta di un paio di metri: assi lungo il muro indicativi.",
+    "a": [60,254.9],
+    "b": [60.4,260.9],
+    "alto": 12.4,
+    "muro": "#dccfb0",
+    "base": [0.9,"#c4b394"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [4.75,0.15,0.1,"#cfc0a0"],
+      [11,0.2,0.15,"#cfc0a0"],
+      [12.05,0.35,0.22,"#d2c4a5"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.6],"y":0,"w":1.1,"h":2.8,"c":"#d9ccae","p":"#b0663c","fr":0.1},
+      {"t":"pf","x":[3],"y":5.1,"w":1.4,"h":3.2,"c":"#d9ccae","p":"#8a7a64","tim":"cappello"},
+      {"t":"f","x":[3.2],"y":10.3,"w":0.8,"h":0.95,"c":"#d9ccae","p":"#4a4038"}
+    ],
+    "balconi": [[1.2,5.2,5.1,0.8,"#cdbc98","#6b4434",[1.65,3.2,4.75]]]
+  },
+  {
+    "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (casa di conci col portone ad arco)",
+    "nota": "Il seguito verso nord della casa di conci: il grande portone ad arco con la grata nella lunetta e la finestrella in alto. SV 13 Vico Nicolò Paganini, lug 2022: pano C6ht_p6gwo-w6e3dM373Kw (heading 270, pitch 18) e xkXRXLnwQll2W5wTiyhYBQ (heading 260). Visto di sbieco: indicativo.",
+    "a": [60.4,260.9],
+    "b": [63.2,263.85],
+    "alto": 12.4,
+    "muro": "#dccfb0",
+    "base": [0.9,"#c4b394"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [4.75,0.15,0.1,"#cfc0a0"],
+      [12.05,0.35,0.22,"#d2c4a5"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.65],"y":0,"w":2,"h":3.15,"c":"#d9ccae","p":"#a89a8c","fr":0.2},
+      {"t":"f","x":[2.6],"y":6,"w":0.6,"h":0.95,"c":"#d9ccae","p":"#8a98a4"}
+    ]
+  },
+  {
+    "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (testata bianca senza aperture)",
+    "nota": "Testata della casa bianca a punta di Vico Nicolò Paganini, il lato che guarda Via Casalnuovo: muro senza aperture, intonaco chiaro sopra e tufo rappezzato sotto. SV 13 Vico Nicolò Paganini, lug 2022: pano C6ht_p6gwo-w6e3dM373Kw (heading 90, pitch 18). Il contatore, il lampione e il comignolo non modellati.",
+    "a": [70.3,262.9],
+    "b": [69.1,259.7],
+    "alto": 6.7,
+    "muro": "#e6e2d6",
+    "base": [3,"#cdbd9e"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[6.45,0.25,0.12,"#d8d2c2"]]
+  },
+  {
     "fonte": "SV Via Santa Sofia 15, apr 2025 (palazzo di conci, parte col portone scuro)",
     "nota": "Il grande palazzo di conci di Via Santa Sofia (lato est, prima del cortiletto degli ipogei), parte nord: il portone di legno scuro nella nicchia e la finestra ferrata al 1° piano. SV 15 Via Santa Sofia, apr 2025: pano 6WDnBJ0-fPdGCYCdZNA0wQ (heading 135, pitch 20 e 45). Telecamere, cartelli e fasce di intonaco non modellati; visto di sbieco (indicativo).",
     "a": [103.8,251.6],
