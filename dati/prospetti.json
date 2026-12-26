@@ -18479,6 +18479,32 @@
       [7.6,11.05,11.55,0.18,"#d4ccba"],
       [8.8,11.05,11.55,0.18,"#d4ccba"]
     ]
+  },
+  {
+    "fonte": "SV 25 Via XXIV Maggio, mag 2025 (palazzetto bianco coi tre balconi)",
+    "nota": "Via Ventiquattro Maggio 23-25 (lato est, fino all'angolo): palazzetto ottocentesco intonacato di bianco: porta ad arco, portone ad arco con la grata a lunetta, porta ad arco murata; tre porte-finestre coi cappelli di pietra su tre balconi di ferro battuto con le mensole (piccolo, lungo, piccolo), marcapiano, cornicione a dentelli e fila di coppi. SV 21 e 25 Via XXIV Maggio, mag 2025, pano UnhVX1uAqh-OxMki5I_Lzg e PB4bsVdPErtynYtmhv3uoA 40.8154451,16.4165048 (heading 63). Insegna del locale (non riportata), lanterne e tubi non modellati.",
+    "a": [260.7,-205],
+    "b": [267.2,-217.9],
+    "alto": 11.4,
+    "muro": "#e8e2d7",
+    "base": [1.2,"#cdbf9f"],
+    "corpo": [4,"#a4644a"],
+    "cornici": [
+      [5.4,0.25,0.14,"#ddd6c6"],
+      [10.3,0.5,0.4,"#ddd6c6"],
+      [11.2,0.2,0.3,"#a8684a"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.8],"y":0,"w":1.4,"h":3.1,"c":"#f0ece4","p":"#7a6c54","fr":0.25},
+      {"t":"arco","x":[7.7],"y":0,"w":2.2,"h":4.3,"c":"#e6e0d2","p":"#3a3430","fr":0.35},
+      {"t":"arco","x":[12.6],"y":0,"w":1.5,"h":3.3,"c":"#f0ece4","p":"#e4ded2","fr":0.22,"cieca":true},
+      {"t":"pf","x":[2.8,7.7,12.6],"y":5.85,"w":1.15,"h":2.85,"c":"#efebe2","p":"#aab4b8","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.4,4.3,5.85,0.75,"#e0d9ca","#4a4440"],
+      [5.6,9.8,5.85,0.75,"#e0d9ca","#4a4440"],
+      [11.2,14,5.85,0.75,"#e0d9ca","#4a4440"]
+    ]
   }
 ]
 }
