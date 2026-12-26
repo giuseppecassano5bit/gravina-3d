@@ -18946,6 +18946,34 @@
       [0.3,12.2,5.2,0.85,"#e8e5de","#e2dfd8"],
       [0.3,12.2,8.8,0.85,"#e8e5de","#e2dfd8"]
     ]
+  },
+  {
+    "fonte": "SV 54 Via XXIV Maggio, mag 2025 (palazzetto rosa dai balconi verdi)",
+    "nota": "Via Ventiquattro Maggio 49-53 (lato est, fino all'angolo): palazzetto rosa dell'Ottocento coi balconi su solai verde menta: a terra una porta ad arco, il portone di legno ad arco con la lunetta a raggi e una finestra con la persiana dentro un arco cieco; tre porte-finestre con gli scuri verdi e i cappelli chiari, marcapiano e cornicione verdi, bugne d'angolo. SV 54 Via XXIV Maggio, mag 2025, pano ilScUZKW88dvvsC1_gY6wg 40.814672,16.4170259 (heading 63). Cavi e contatori non modellati.",
+    "a": [304.2,-291.4],
+    "b": [312.1,-306.9],
+    "alto": 11.8,
+    "muro": "#e6c2b2",
+    "base": [0.7,"#d2c2b0"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [5.1,0.32,0.22,"#86bf9c"],
+      [10,0.45,0.35,"#86bf9c"],
+      [11.55,0.2,0.2,"#e4dccb"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":1.9,"h":3.9,"c":"#efe7da","p":"#6e3a2a","fr":0.3},
+      {"t":"arco","x":[7.45],"y":0,"w":2.1,"h":4.2,"c":"#efe7da","p":"#b2804c","fr":0.3},
+      {"t":"ghiera","x":[14.1],"y":0,"w":1.9,"h":3.9,"c":"#efe7da"},
+      {"t":"f","x":[14.1],"y":1.2,"w":1.5,"h":1.6,"c":"#efe7da","p":"#5a2e22"},
+      {"t":"pf","x":[1.8,7.45,13.6],"y":5.7,"w":1.25,"h":2.95,"c":"#efe7da","p":"#2e5844","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.2,4.1,5.7,0.75,"#82bc99","#2c2e2c"],
+      [4.6,9.3,5.7,0.75,"#82bc99","#2c2e2c"],
+      [11.3,16,5.7,0.75,"#82bc99","#2c2e2c"]
+    ],
+    "lesene": [[17.05,0,10,0.5,"#e8e2d4"]]
   }
 ]
 }
