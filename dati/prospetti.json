@@ -18424,6 +18424,28 @@
       [4.75,0,6.2,0.16,"#6a4c3e"],
       [9.5,0,5,0.55,"#dcc0a8"]
     ]
+  },
+  {
+    "fonte": "SV 11 Via XXIV Maggio, mag 2025 (palazzo crema col travertino)",
+    "nota": "Via Ventiquattro Maggio 11-15 (lato est): palazzo moderno crema col piano terra di travertino (garage aperto, portone a vetri dorato, serranda), due balconi a tutta larghezza con la ringhiera chiara e le porte-finestre con gli scuri di legno, attico arretrato con il solaio sporgente. SV 11 e 22 Via XXIV Maggio, mag 2025, pano Y8aL3dH7Gp_pZx2o8vLAig 40.8156967,16.4163393 e lh6n5Gdh-U2OuTthdDu-nQ (heading 63). Assi delle porte-finestre indicativi (±1 m); condizionatori, panni e cartelli non modellati.",
+    "a": [250,-184],
+    "b": [256.5,-196.8],
+    "alto": 12.2,
+    "muro": "#e3dccb",
+    "base": [4,"#d2c5ab"],
+    "corpo": [4,"#b09478"],
+    "cornici": [[11.5,0.35,0.55,"#ddd6c6"]],
+    "apri": [
+      {"t":"garage","x":[1.8],"y":0,"w":2.4,"h":3.6,"c":"#c4b89e","p":"#3a332c"},
+      {"t":"porta","x":[6.8],"y":0,"w":1.9,"h":2.9,"c":"#c4b89e","p":"#8a6a34"},
+      {"t":"garage","x":[11],"y":0,"w":2.3,"h":3.5,"c":"#c4b89e","p":"#8c8a80"},
+      {"t":"pf","x":[2,5.3,8.2,11.5],"y":5,"w":1.1,"h":2.4,"c":"#d8d0bc","p":"#a07c4c"},
+      {"t":"pf","x":[2,5.3,8.2,11.5],"y":8.3,"w":1.1,"h":2.4,"c":"#d8d0bc","p":"#a07c4c"}
+    ],
+    "balconi": [
+      [0.3,14.1,5,0.9,"#d9d2c0","#9a968e"],
+      [0.3,14.1,8.3,0.9,"#d9d2c0","#9a968e"]
+    ]
   }
 ]
 }
