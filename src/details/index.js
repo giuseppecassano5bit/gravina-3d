@@ -92,6 +92,11 @@ const VIE_ALBERI = [
   { via: 'Via Annibale Moles', lato: 'sud', tipo: 'palla', est: [340, 400], passo: 11, colore: 'rosso' }, // 104 C.so A. Moro
   { via: 'Via Annibale Moles', lato: 'nord', tipo: 'palla', est: [340, 400], passo: 11 },
   { via: 'Via Casale', lato: 'sud', tipo: 'palla', est: [1050, 1190], passo: 9 },                     // 251 Via Casale: filare fitto
+  // blocco 10, sesto giro (mag e ott 2025)
+  { via: 'Via Loreto', lato: 'sud', tipo: 'cipresso', est: [80, 135], passo: 4 },                     // 54° verso nord-est da Via Loreto: filare di cipressi
+  { via: 'Via Nazario Sauro', lato: 'est', tipo: 'palla', nord: [530, 575], passo: 11 },              // 1b Via V. Alfieri
+  { via: 'Via Gianberardino Panni', lato: 'sud', tipo: 'palla', est: [285, 330], passo: 11 },         // 54 Via G. Panni
+  { via: 'Via Gianberardino Panni', lato: 'nord', tipo: 'palla', est: [325, 370], passo: 11, colore: 'rosso' },
 ];
 for (const fila of FILE_VILLA) {
   for (const [u0, u1] of fila.seg) {
@@ -146,6 +151,10 @@ const VIE_ARREDO = [
   { via: 'Via Antonio Punzi', lati: ['ovest'], tipo: 'palo', nord: [590, 650], passo: 40 },        // 93
   { via: 'Via Cardinale Fini', lati: ['est'], tipo: 'palo', nord: [585, 690], passo: 45 },         // 4 Via L. Maiorana
   { via: 'Via Francesco Baracca', lati: ['ovest'], tipo: 'palo', nord: [500, 600], passo: 45 },    // 73 Via F. Baracca
+  { via: 'Via Nazario Sauro', tipo: 'sospesa', nord: [360, 460], passo: 50 },                      // 64 Via N. Sauro
+  { via: 'Via Cesare Battisti', tipo: 'sospesa', nord: [230, 320], passo: 55 },                    // 149 Via V. Ragni
+  { via: 'Via Primo Maggio', tipo: 'sospesa', est: [90, 190], passo: 50 },                         // 11 Via Primo Maggio
+  { via: 'Via Orti', tipo: 'sospesa', est: [200, 280], passo: 50 },                                // 50 Via Orti
   { via: 'Via Cassese', lati: ['est'], tipo: 'dissuasore', nord: [68, 108], passo: 3 },            // 29 Via P. Cassese (gen 2012): paletti neri
 ];
 /**
@@ -158,7 +167,9 @@ const VIE_LANTERNE = new Set(['Via Michelangelo Calderoni', 'Via Santa Sofia', '
   // secondo giro del blocco 10: Cassese, Scale Lunghe (gen 2012), Fighera, Orsini, Meucci (ott e mag 2025), Lopez (mag 2025),
   // Seminario Vecchio e Larghetto San Francesco (lug 2022), Santa Cecilia (gen 2012)
   'Via Cassese', 'Via Salvatore Fighera', 'Via Scale Lunghe', 'Via Giovanni Lopez', 'Via Del Seminario Vecchio', 'Via Orsini',
-  'Via Santa Cecilia', 'Via Antonio Meucci', 'Larghetto San Francesco']);
+  'Via Santa Cecilia', 'Via Antonio Meucci', 'Larghetto San Francesco',
+  // sesto giro: Ponticelli (lug 2022), Paranza Vigilanza (ott 2025), Aquila (gen 2012)
+  'Via Ponticelli', 'Via Paranza Vigilanza', 'Via Aquila']);
 const VIE_FACCIATE = [
   [94, -62, '#e8c9bc'], [110, -68, '#e8c9bc'], [110, -78, '#e4bdae'], [104, -78, '#e4bdae'], [89, -102, '#efebe2'],  // 20 Via G. Marconi: rosa, salmone e bianco
   [296, 230.3, '#efece4'],                                                                                           // 29 Via S. Matteo: intonaco bianco

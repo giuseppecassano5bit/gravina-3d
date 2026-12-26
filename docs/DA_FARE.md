@@ -1,3 +1,11 @@
+**Vie viste dal vero, ottavo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto6`)**: quindici traverse e vie del centro.
+- Modellati: cipressi in Via Loreto (tipo `cipresso` di `VIE_ALBERI`), alberelli in Via Panni e Sauro, lampade sospese in Sauro, Battisti, Primo Maggio e
+  Orti, lanterne a muro in Via Ponticelli, Paranza Vigilanza e Aquila. Via G. Lupi, Lopriore, Quattro Novembre, Matera, Trento e Lucca: niente da cambiare.
+- **Non verificato**: Via Pietro Ianora (il panorama cade su Via V. Veneto); un panorama ogni 110 m circa e in una direzione sola, quindi estremi e passi
+  sono indicativi; piani, colori, marciapiedi e pavimentazione.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 494 754 e «centro» 453 839
+  triangoli, telefono «centro» 343 653, massimo 72 draw call; memoria JS nel giro di `scarico` fino a 93,9 MB sul PC.
+
 **Vie viste dal vero, settimo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto5`)**: dieci vie lunghe della città.
 - Modellati: alberi in Via A. Punzi, Cardinale Fini, A. Moles e Casale; lampade sospese in Via Punzi e San Domenico; pali in Via Punzi, Fini e Baracca.
   Via Genova, Milano, G. Bruno e Alchimia: niente da cambiare.
