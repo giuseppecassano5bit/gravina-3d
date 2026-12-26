@@ -70,6 +70,9 @@ async function identita() {
     };
     const stato = () => ({
       istanze: g.Istanze.insiemi.map((I) => `${I.nome}:${I.gruppi.length}:${I.parti.map((p) => p.s.n).join('+')}`).join(' '),
+      // bosco-reale: le istanze del bosco fitto se ne vanno col riquadro: rifatte, devono essere le stesse una per una
+      bosco: T.list.filter((t) => t.bosco).map((t) => `${t.i},${t.j}:${t.bosco.alberi.length}:${t.bosco.gruppi.reduce((h, x) => x.s.reduce((k, q) => fnv(new Uint8Array(q.A.buffer), fnv(new Uint8Array(q.M.buffer), k)), h), 0x811c9dc5)}`).join(' '),
+      querceto: T.list.filter((t) => t.querceto).map((t) => `${t.i},${t.j}:${t.querceto.reduce((n, x) => n + x.n, 0)}:${t.querceto.reduce((h, x) => fnv(x.T, fnv(new Uint8Array(x.P.buffer), h)), 0x811c9dc5)}`).join(' '),
       celle: g.Celle.lista.length, strati: JSON.stringify(T.stats),
     });
     const liberi = T.list.filter((t) => !t.fisso);
@@ -77,14 +80,18 @@ async function identita() {
     let scaricati = 0;
     for (const t of T.list) if (T.scarica(t)) scaricati++;
     const rimasti = T.list.filter((t) => t.mesh).length;
+    // zero residui: a riquadri scaricati restano solo le istanze del bosco dei riquadri fissi
+    const B = g.Forest.insieme, vivi = T.list.filter((t) => t.bosco), residui = { riquadri: vivi.filter((t) => !t.mesh).length,
+      gruppi: B.gruppi.length - vivi.reduce((n, t) => n + t.bosco.gruppi.length, 0), querceto: (g.Querceto?.gruppi.length ?? 0) - T.list.reduce((n, t) => n + (t.querceto?.length ?? 0), 0), alberi: [...g.Forest.grid.values()].flat().length - vivi.reduce((n, t) => n + t.bosco.alberi.length, 0),
+      buffer: B.gruppi.length ? 0 : B.parti.filter((p) => p.mesh).length, gruppiFissi: B.gruppi.length };
     g.buildAll();
     const b = liberi.map(impronta), s1 = stato();
     const diversi = liberi.map((t, k) => (a[k] === b[k] ? null : `${t.i},${t.j} [${a[k]} → ${b[k]}]`)).filter(Boolean);
-    return { riquadri: T.list.length, fissi: T.list.length - liberi.length, scaricati, rimasti, diversi, stato0: s0, stato1: s1 };
+    return { riquadri: T.list.length, fissi: T.list.length - liberi.length, scaricati, rimasti, residui, diversi, stato0: s0, stato1: s1 };
   });
   const ok = report(logs);
   await browser.close();
-  return r && { ...r, ok: ok && !r.diversi.length && JSON.stringify(r.stato0) === JSON.stringify(r.stato1) };
+  return r && { ...r, ok: ok && !r.diversi.length && !r.residui.riquadri && !r.residui.querceto && !r.residui.gruppi && !r.residui.alberi && !r.residui.buffer && JSON.stringify(r.stato0) === JSON.stringify(r.stato1) };
 }
 
 /** Le viste rialzate: lì il raggio in pianta non basta, contano anche gli angoli dell'inquadratura. */
@@ -219,7 +226,7 @@ async function misura(profile) {
       await cdp.send('HeapProfiler.collectGarbage');
       await page.waitForTimeout(300);
       const r = await page.evaluate(conta);
-      r.jsMb = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1048576));
+      r.jsMb = await page.evaluate(() => +(performance.memory.usedJSHeapSize / 1048576).toFixed(1));
       righe.push({ giro, tappa: nome, ...r });
     }
   }
@@ -233,7 +240,7 @@ if (!args.includes('--solo-giro')) {
   const r = await identita();
   if (r) {
     out.identita = r;
-    console.log(`\n[ricostruzione] ${r.riquadri} riquadri, ${r.fissi} fissi, ${r.scaricati} scaricati e rifatti · diversi: ${r.diversi.length ? r.diversi.join(' ') : 'nessuno'}`);
+    console.log(`\n[ricostruzione] ${r.riquadri} riquadri, ${r.fissi} fissi, ${r.scaricati} scaricati e rifatti · diversi: ${r.diversi.length ? r.diversi.join(' ') : 'nessuno'} · residui ${JSON.stringify(r.residui)}`);
     console.log(`  istanze, celle e conteggi ${JSON.stringify(r.stato0) === JSON.stringify(r.stato1) ? 'invariati' : `CAMBIATI: ${JSON.stringify(r.stato0)} → ${JSON.stringify(r.stato1)}`}`);
   }
 }

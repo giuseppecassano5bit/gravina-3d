@@ -14,7 +14,9 @@ import { CODEC, GEO } from './dati.js';
 const PASSO = 1.5;            // m: lato delle celle della griglia
 const Campi = {
   // 5 e 6: il suolo del cimitero (viali) e le sue aiuole, anche loro della CTR
-  TIPO: { VUOTO: 0, INCOLTO: 1, SEMINATIVO: 2, ULIVETO: 3, VIGNETO: 4, VIALI: 5, AIUOLA: 6, FRUTTETO: 7 },
+  // 8–13 solo nel bosco (branch bosco-reale): ghiaia, terra battuta e sterrati, prato, pista, sottobosco, fascia verde del torrente
+  TIPO: { VUOTO: 0, INCOLTO: 1, SEMINATIVO: 2, ULIVETO: 3, VIGNETO: 4, VIALI: 5, AIUOLA: 6, FRUTTETO: 7, GHIAIA: 8, TERRA: 9, PRATO: 10, PISTA: 11, BOSCO: 12, GRETO: 13 },
+  BOSCO: 2,                     // da questa zona in poi (GEO.campi) sono quelle del bosco: fuori dai poligoni resta il suolo di prima
   RIGHE: 3, PASSO, NIENTE: { tipo: 0, ang: 0 },
   lista: [], zone: [],          // lista: tutti i campi, una zona dopo l'altra; zone: { e0, e1, n0, n1, nx, ny, id, lista, texture }
 
@@ -88,9 +90,13 @@ const Campi = {
     }
   },
 
-  _in(e, n) { for (const z of this.zone) if (e >= z.e0 && e < z.e1 && n >= z.n0 && n < z.n1) return z; return null; },
+  _in(e, n, da = 0, a = this.zone.length) { for (let i = da; i < Math.min(a, this.zone.length); i++) { const z = this.zone[i]; if (e >= z.e0 && e < z.e1 && n >= z.n0 && n < z.n1) return z; } return null; },
   /** Il punto sta in una zona coi campi della CTR? */
-  dentro(e, n) { return !!this._in(e, n); },
+  dentro(e, n) { return n > -1000 && !!this._in(e, n, 0, this.BOSCO); },
+  /** Il punto sta in una delle due zone del bosco (area Quercus con la masseria, vivaio)? */
+  nelBosco(e, n) { return n < -1000 && !!this._in(e, n, this.BOSCO); },
+  /** Nel bosco, dove la CTR dice che non è bosco né incolto (campi, spiazzi, sterrati, prati): lì niente alberi sparsi. */
+  radura(e, n) { if (!this.nelBosco(e, n)) return false; const { tipo } = this.at(e, n); return tipo > 1 && tipo < this.TIPO.BOSCO; },
   /** Il campo nel punto: { tipo, ang, ring }, tipo 0 se non c'è niente. */
   at(e, n) {
     const z = this._in(e, n);
@@ -100,10 +106,10 @@ const Campi = {
   /** Campo coltivato (seminativo, uliveto, vigneto, frutteto) nel punto. */
   coltivato(e, n) { const { tipo } = this.at(e, n); return (tipo > 1 && tipo < 5) || tipo === this.TIPO.FRUTTETO; },
 
-  /** Uniform per lo shader della città: due zone (a nord-ovest e a sud). */
+  /** Uniform per lo shader della città: nord-ovest, sud e le due del bosco. */
   uniforms(sh) {
     this._vuota ??= new THREE.DataTexture(new Uint8Array(4), 1, 1);
-    ['uCampi', 'uCampiSud'].forEach((nome, i) => {
+    ['uCampi', 'uCampiSud', 'uCampiBosco', 'uCampiVivaio'].forEach((nome, i) => {
       const z = this.zone[i];
       sh.uniforms[nome] = { value: z?.texture ?? this._vuota };
       sh.uniforms[`${nome}Box`] = { value: new THREE.Vector4(z?.e0 ?? 0, z?.n0 ?? 0, z?.nx ?? 0, z?.ny ?? 0) };
@@ -112,8 +118,8 @@ const Campi = {
 
   /** Dichiarazioni GLSL: `campoIn(en)` = vec4(tipo, verso in radianti, caso 0–1, distanza dal confine: 0 sul confine, 1 dentro). */
   GLSL: `
-    uniform highp sampler2D uCampi, uCampiSud;
-    uniform vec4 uCampiBox, uCampiSudBox;
+    uniform highp sampler2D uCampi, uCampiSud, uCampiBosco, uCampiVivaio;
+    uniform vec4 uCampiBox, uCampiSudBox, uCampiBoscoBox, uCampiVivaioBox;
     vec2 campoCella(highp sampler2D T, ivec2 p) { return floor(texelFetch(T, p, 0).rg * 255.0 + 0.5); }
     // Fra le quattro celle attorno vince il numero più «dentro» (distanza dal confine interpolata): linea netta, niente scaletta.
     vec4 campoDa(highp sampler2D T, vec4 box, vec2 en) {
@@ -127,7 +133,8 @@ const Campi = {
       int c = int(id), r = int(box.w);
       return vec4(campoCella(T, ivec2(c, r)).x, radians(campoCella(T, ivec2(c, r + 1)).x), campoCella(T, ivec2(c, r + 2)).x / 255.0, 2.0 * m - dot(w, vec4(1.0)));
     }
-    vec4 campoIn(vec2 en) { return en.y < uCampiSudBox.y + uCampiSudBox.w * ${PASSO.toFixed(1)} ? campoDa(uCampiSud, uCampiSudBox, en) : campoDa(uCampi, uCampiBox, en); }
+    vec4 campoBosco(vec2 en) { return en.y < uCampiVivaioBox.y + uCampiVivaioBox.w * ${PASSO.toFixed(1)} && en.x < uCampiVivaioBox.x + uCampiVivaioBox.z * ${PASSO.toFixed(1)} ? campoDa(uCampiVivaio, uCampiVivaioBox, en) : campoDa(uCampiBosco, uCampiBoscoBox, en); }
+    vec4 campoIn(vec2 en) { return en.y < -1000.0 ? campoBosco(en) : en.y < uCampiSudBox.y + uCampiSudBox.w * ${PASSO.toFixed(1)} ? campoDa(uCampiSud, uCampiSudBox, en) : campoDa(uCampi, uCampiBox, en); }
     // solchi o filari ogni "passo" m nel verso a: da 0 a 1, spenti con la distanza
     float campoSolchi(vec2 en, float a, float passo, float lo, float hi) {
       float s = dot(en, vec2(-sin(a), cos(a))) / passo;

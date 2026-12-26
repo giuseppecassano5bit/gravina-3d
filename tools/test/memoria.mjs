@@ -78,7 +78,7 @@ function conta() {
   }
   walk(T.list, 'riquadri: cache negli oggetti riquadro');
   for (const n of ['Celle', 'Terrain', 'Relief', 'Guida', 'Ravine', 'Buildings', 'Details', 'Scenery', 'network', 'GEO', 'DATA', 'Tiles',
-    'Botromagno', 'Sottopassi', 'Balconi', 'Forest', 'Volo', 'landmarks', 'MeshFit', 'Raddrizza', 'pauseMap', 'driver', 'walk', 'flight', 'heli']) if (g[n]) walk(g[n], n);
+    'Botromagno', 'Sottopassi', 'Balconi', 'Forest', 'Querceto', 'Volo', 'landmarks', 'MeshFit', 'Raddrizza', 'pauseMap', 'driver', 'walk', 'flight', 'heli']) if (g[n]) walk(g[n], n);
   walk(g, 'altro');
   const voci = Object.fromEntries(Object.entries(conti).map(([k, v]) => [k, +(v / 1048576).toFixed(1)]).sort((a, b) => b[1] - a[1]));
   const m = g.renderer.info.memory;

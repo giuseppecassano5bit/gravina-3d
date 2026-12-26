@@ -345,7 +345,7 @@ Con `?senza-glb` nell'indirizzo il diorama usa solo i monumenti procedurali.
 * **DTM della Regione Puglia** (analisi nel blocco 5 della fase 4, nel diorama dal blocco 6: `quota0` 352, terreno dentro i fogli,
   canyon in `GEO.canyon` (pareti, gradoni e fondo), Botromagno, testate del ponte, raccordo a Copernicus oltre il bordo nord):
   Modello Digitale del Terreno, griglia ASCII a 8 m, voli 2006–2007, edizione 2008, UTM 33N WGS84 (EPSG:32633), titolare
-  Regione Puglia (metadati curati da InnovaPuglia Spa), scaricato dal SIT Puglia (fogli 454131, 454132, 454143 e 454144: i due a nord dal branch `quote-dtm`). Licenza
+  Regione Puglia (metadati curati da InnovaPuglia Spa), scaricato dal SIT Puglia (fogli 454131, 454132, 454143 e 454144: i due a nord dal branch `quote-dtm`; per il Bosco 472012, 472013, 472051 e 472054). Licenza
   [Italian Open Data License (IODL 2.0)](https://www.dati.gov.it/content/italian-open-data-license-v20), verificata sulla
   [scheda dei metadati](https://geodati.gov.it/resource/id/r_puglia:85898eba-d4b0-4c3b-a2c7-6ea666522591) l'11/12/2026:
   chiede di citare fonte e titolare e la licenza e di non suggerire un avallo. I file `.asc` non stanno nel repository.
@@ -497,6 +497,10 @@ Dati geografici della città intera (fase 3.4):
   Piazzetta e palazzi attorno: Street View, ottobre 2025 (`CVK-ykNjSOiGWsAhzkZ46Q`, `87Vpe5MoFgxCUDp40jxGbw`, `Sbsrx9ZDeRTLi0HdmPz88w`, `sfhhNttcWWWOEKs57fjXVQ`); arredo con posizioni stimate (1–2 m).
   Via Angelo Corrado (`_xcXmnlWR-RMOmChvU11uw`), Via XXIV Maggio (`oknvD0qAERzSezxvBJeKTA`) e Via Lopriore (`PxqR16Fm1U039ZNKWrEGuQ`, `28YFgnxW-_tu85MpembDwA`, maggio 2025), casa a est della scuola (`ddDJBGjYuKtG2SCfpQNI6w`, `t269RpI97Z_4ExRbpXp4ow`) e Via Marconi (`4yVdrG5E9lrbhQYqZLWNrQ`), ottobre 2025; Via Fighera (`LX7L7Pp4i2ypZ5r4yc9brg`, `k2pu9v1wa2rZWkcSYaUyGw`) e Via Santa Cecilia (`twWKE-yx48iWSWZH8iUJ5A`) **gennaio 2012**: possono essere cambiate. Numero e forma delle aperture confrontati col diorama, misure a grandi linee.
 * Aggiunte del 10/12/2026 sera, Street View (solo riferimento visivo): palazzo bianco della farmacia in Piazza Pellicciari e testata del palazzo giallo (maggio e ottobre 2025; `e0qP73TF9xkOnSHsSLi-RQ`, `Li4fusdVFujzVWsLOpODfQ`); civici 34 e 38 di Via Fighera (ottobre 2025; `ugULpy9xm1DCtYrUpiQXig`, `qk8W0HbKAUBiBiddUYGc2g`); Via Marconi, lato ovest verso nord (ottobre 2025; `4yVdrG5E9lrbhQYqZLWNrQ`, `gJRP3pJu-cOL1LbOrlAx6A`).
+* Bosco Difesa Grande, Area Quercus e masseria (`bosco-reale`, 16/12/2026): rilievo dal DTM e suoli, contorni del bosco, muri, siepi e pista
+  dalla CTR, fogli 472012, 472013, 472051 e 472054 (volo 2006). Teloni, piazzale, colori e masseria da dodici viste di Google Earth (giugno 2024)
+  e Street View (2012) del committente, solo riferimento visivo. **Indicativi**: altezze, passo e specie degli alberi, aperture degli edifici,
+  posto di teloni e lampioni, capannone a nord-est della masseria (non è nella CTR) e corso del Pentecchia ai lati della strada.
 * Case su Ponte Acquedotto e Belvedere (`canyon-nord-ponte`, 14/12/2026, `dati/case-foto.json`): sagome e altezze dalla CTR; tinte, tetti e
   aperture da una vista di Google Earth 3D del committente (immagini del 6 giugno 2024, solo riferimento visivo), letti con `tools/foto_case.py`.
   Lati non visibili **indicativi**. Boschi, alberi isolati e gradoni fino allo Stadio: CTR, fogli 454132 e 454131; specie e passo indicativi.

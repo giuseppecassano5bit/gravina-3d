@@ -23,6 +23,7 @@ import { FACCIATE } from './details/chiese.js';
 import { SCUOLE } from './details/scuole.js';
 import { Landmark } from './landmark.js';
 import { Forest, forestAmount } from './bosco.js';
+import { Querceto } from './querceto.js';
 import { VEHICLES, VehicleFactory } from './mezzi/mezzi.js';
 import { Soste, Walker } from './mezzi/pedone.js';
 import { Driver } from './mezzi/conducente.js';
@@ -196,7 +197,8 @@ async function main() {
   scene.add(Cascata.build());              // blocco N2: il filo d'acqua sotto il ponticello di San Michele
   const corvi = Corvi.build();             // blocco N4: i corvi sopra il Casino di Meninni (una draw call, solo vicino)
   if (corvi) scene.add(corvi);
-  scene.add(Forest.build(network, mobile));
+  Querceto.init(mobile);                     // gli alberi di Difesa Grande fuori dai sentieri
+  Forest.init(network, mobile);              // bosco fitto: le istanze le fa ogni riquadro
   Buildings.placeWindows();
   scene.add(Balconi.build(mobile));          // blocco N1: balconi, ringhiere e vasi (solo vicino alla camera)
   Buildings.liberaElenchi();
@@ -1248,7 +1250,7 @@ async function main() {
         driver.place(r.edge, r.dir, Math.max(0, r.s - back));
         return r.edge.name;
       },
-      roadWalls, Balconi, Dati, Istanze, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
+      roadWalls, Balconi, Dati, Istanze, Raddrizza, SpondaOvest, Passi, Walker, useVehicle, pause, resume, teleport, pauseMap, Radio, EngineAudio, Forest, Querceto, ForestSound, flight, Volo, Burner, heli, OspreyAudio, VehicleFactory, forestAmount,
       get mode() { return mode; },
       /** Il mezzo disegnato (root, body, animate): per le prove sul tremolio (blocco 4.5). */
       get vehicle() { return car; },

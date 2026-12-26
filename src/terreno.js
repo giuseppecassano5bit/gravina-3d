@@ -359,13 +359,15 @@ const Relief = {
     Object.assign(this, { cover, cstep: C.passo, cnx: C.nx, cny: C.ny });
     this.fasce = (GEO.fascia ?? []).map((F) => leggi(F, F.e0, F.n0));
     this.ripe = (GEO.ripe ?? []).map((F) => leggi(F, F.e0, F.n0));
+    this.boschi = (GEO.boschi ?? []).map((F) => leggi(F, F.e0, F.n0));
   },
   /**
    * Canyon a nord-ovest, a sud di San Michele e a nord del Ponte Acquedotto: scarto (m) del DTM grezzo dalla griglia fine, a 7,5 m, lungo il torrente e la
    * valletta nord (GEO.fascia, tools/genera_dati.py `quote_fascia`); zero fuori dalle fasce, che non si sovrappongono.
+   * Nelle zolle del bosco (GEO.boschi, `rilievo_bosco`) gli scarti che danno all'area Quercus e al vivaio la forma del DTM.
    * Nella gola a sud, e dal ponte alla pineta, si aggiungono le ripe delle linee quotate della CTR, a 3,75 m (GEO.ripe, `quote_ripe`).
    */
-  scarto(e, n) { return this._legge(this.fasce, e, n) + this._legge(this.ripe, e, n); },
+  scarto(e, n) { return this._legge(this.fasce, e, n) + this._legge(this.ripe, e, n) + this._legge(this.boschi, e, n); },
   _legge(griglie, e, n) {
     for (const G of griglie) {
       if (e < G.e0 || e >= G.e1 || n < G.n0 || n >= G.n1) continue;

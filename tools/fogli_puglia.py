@@ -4,6 +4,7 @@ userà, in un posto solo. Li leggono tools/genera_dati.py (DTM, attribuzione e `
 tools/ctr_puglia.py (zip predefiniti e fonte).
 
 - `attivo`: i suoi zip sono nei Download del committente (fuori dal repository) e i dati entrano nel diorama;
+- `bosco`: come `attivo`, ma solo per le zone a scala reale del bosco (il diorama lì è spostato: non si mescolano alla città);
 - `previsto`: posto pronto, nessun dato. I confini non si scrivono qui a mano: quando gli zip arrivano li danno i file
   stessi (intestazione dei `.asc`, shapefile della CTR). Per farlo entrare: stato `attivo`, una zolla nuova in
   `ELENCO_ZOLLE` di genera_dati.py (con l'ok del committente) e i dati in un file suo (`dati/zolle/<id>.json`, Dati.zolla).
@@ -17,7 +18,13 @@ FOGLI = (
     {'id': '454143', 'stato': 'attivo', 'nota': ''},
     {'id': '454131', 'stato': 'attivo', 'nota': 'fascia nord della città e del P.I.P.: quote (DTM) e quote dei binari (CTR)'},
     {'id': '454144', 'stato': 'attivo', 'nota': 'fascia nord della città e del P.I.P.: quote (DTM) e quote dei binari (CTR)'},
+    # bosco-reale: le due zone a scala reale del Bosco Difesa Grande. Le leggono solo le funzioni del bosco (`BOSCO`), non quelle della città.
+    {'id': '472012', 'stato': 'bosco', 'nota': 'area Quercus, vivaio a nord-est e masseria sulla strada'},
+    {'id': '472013', 'stato': 'bosco', 'nota': 'vivaio, a nord-ovest'},
+    {'id': '472051', 'stato': 'bosco', 'nota': 'vivaio, a sud-est'},
+    {'id': '472054', 'stato': 'bosco', 'nota': 'vivaio, a sud-ovest (il DTM è vuoto oltre, verso la Basilicata)'},
 )
+BOSCO = [f['id'] for f in FOGLI if f['stato'] == 'bosco']
 
 
 def attivi():

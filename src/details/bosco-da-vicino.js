@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Plane, TAU, hash2, rng } from '../util.js';
 import { COVER, DATA, GEO } from '../dati.js';
 import { Relief, Terrain } from '../terreno.js';
+import { Campi } from '../campi.js';
 import { wallFrame } from '../mondo.js';
 
 /** Metodi di Details per questo luogo: li aggiunge details/tutti.js. */
@@ -96,7 +97,7 @@ const metodiBoscoDaVicino = {
         tb.addGeometry(new THREE.BoxGeometry(r.L, 0.45 * (k + 1), r.W / 3).rotateY(r.a).translate(p[0], y + 0.22 * (k + 1), -p[1]), col.concrete);
       }
     }
-    const q = B.quercus, sport = (p) => Relief.coverAt(...p) === COVER.SPORT;
+    const q = B.quercus, sport = (p) => Relief.coverAt(...p) === COVER.SPORT && Campi.at(...p).tipo !== Campi.TIPO.PISTA;
     // Blocco M1: il committente ha detto che maneggio e giochi non ci sono; restano i tavoli.
     for (const [k, p] of spots(q, 14, 40, 5, 6, 77, sport).entries()) table(this.near(p), p, hash2(k, 5) * TAU);
 

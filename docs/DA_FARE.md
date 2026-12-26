@@ -1,3 +1,29 @@
+**Memoria JS (25/12/2026, blocco 02, branch `coda-2-memoria`)**: negli strati tenuti dei riquadri `aInfo` è a tabella, senza perdite (`impronta` identica).
+Nel giro di `scarico` il massimo sul PC scende da 96,0 a 93,8 MB (telefono 84). `simula`, `interazioni`, `pages`, `prestazioni` e `scarico` verdi.
+
+**Facciate, primo giro della coda (24-25/12/2026, branch `coda-6-facciate`)**: Via Libertà, Corso Aldo Moro sud, Via Borgo, Meucci (in parte), Ingannamorte (fino a n 56),
+Giardini, San Matteo, Seminario Vecchio e Garibaldi (in parte): da 213 a 369 righe. `simula` 0/0/0 senza dettagli sulla strada, `interazioni`, `pages`, `prestazioni`
+e `scarico` verdi (PC «centro» 478 687 e «alta» 485 672 triangoli su 500 000, memoria nel giro fino a 94,9 MB). Cosa non è verificato sta nel campo `nota` di ogni riga.
+**Difetto aperto**: sopra le case basse spunta il volume procedurale dell'isolato (stimato 17 m), con finestre inventate.
+
+**Altezze dalla CTR fuori dalla fascia stadio (24-25/12/2026, blocchi 05 e 07 della coda, branch `coda-7-altezze-sud`)**: le righe in serie del 4.8c a sud di
+nord 740 (211 edifici, 148 di oltre 3 m) e la città a sud di 870 m (489 edifici cambiati, 148 di oltre 3 m) seguono l'altezza CTR (CTR del 2006: indicativa).
+Prove: `simula` 0/0/0, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC: «centro» 455 335 e «alta» 480 950 triangoli, massimo 74 draw call,
+memoria JS nel giro di `scarico` fino a 96,0 MB (limite 96: margine zero).
+
+**Bosco reale (16/12/2026, branch `bosco-reale`, finito in locale: né push né PR)**: dettagli in `docs/DESIGN.md`, «Il bosco reale».
+- Prove finali: `simula` 0/0/0, `giunture` 379 lati e 0 m di fessure, `rasoio`, `interazioni`, `pages` e `richiesta` verdi, `scarico` con 169 riquadri
+  rifatti identici (41 fissi), 0 residui, 0 pixel diversi, nessun buco in volo. `difetti` sotto 26 (decorative 2), galleggia 19 (`main` 18).
+- `prestazioni` (PC / telefono): «centro» 454 482 / 354 373 triangoli, «alta» 479 754 / 306 078; massimo 73 / 41 draw call; memoria JS 86 / 82 MB dopo
+  la pulizia. **Nel giro di `scarico` fino a 96,0 MB sul PC** (limite 96, margine zero) e 86 sul telefono.
+- **6 018 alberi e non di più**: in media al bosco non spostano la memoria (94,8 MB con e senza), ma il massimo tocca il limite.
+- Scatti: `tools/test/shots/bosco-reale-prima-dopo.jpg` (`main` a sinistra, branch a destra).
+- **Indicativi**: altezze, passo e specie degli alberi; aperture degli edifici; posto di teloni e lampioni; della masseria tutto tranne le sagome (il
+  capannone a nord-est non è nella CTR del 2006); corso del Pentecchia ai lati della strada; sterrati della CTR, visibili ma non percorribili.
+- **Da raccordare**: un punto «galleggia» nuovo a (262, −1724), «Strada nel bosco», 0,77 m sopra il terreno.
+- **`difetti`, 5 «scarpate» in più di `main`**: i punti nuovi sono sull'anello di Quercus, 7-10 m sopra la via (altezza da chiome); non guardati uno per uno.
+- Escluso il complesso rurale più a sud (cadrebbe dentro il bosco di Quercus, per via della strada compressa); l'uliveto della masseria è accorciato.
+
 **Stadio, due ponti, Pineta Vecchia e Grottesolagne (15/12/2026, branch `stadio-ponti-grottesolagne`, approvato dal committente, PR verso `main` da unire)**:
 dettagli in `docs/DESIGN.md` 2b-bis.
 - Prove finali: `simula` 0 mancanti, `rasoio` uguale a `main`, `difetti` sotto 26 (decorative 2) e galleggia 18 come `main`, `giunture` 379 lati e 0 m di
@@ -94,9 +120,10 @@ PC e 360 000 sul telefono (provvisorio); oggi tutte le viste ci stanno. In ordin
   - **muretti a secco** a nord-ovest: 160 tratti nella CTR; sono istanze, quindi peso fisso;
   - **altezze CTR della città a sud** di 870 m: 963 edifici su 1 327 hanno l'altezza, 450 cambierebbero di oltre 3 m;
   - filari dei vigneti a nord-ovest (oggi solo la terra); ponte della SP243, che si può fare come quello della provinciale (`PONTI_VIE`).
-- **Primo requisito di `bosco-reale`: rendere scaricabile il bosco fitto.** Oggi `Forest` si costruisce all'avvio e resta sempre in
-  memoria e nella scena (192 000 triangoli sul PC, 104 000 sul telefono). Prima di aggiungere un solo albero: caricarlo e scaricarlo a
-  riquadri come la città, con la ricostruzione identica, misurato con `scarico.mjs` e `memoria.mjs`.
+- ~~Primo requisito di `bosco-reale`: rendere scaricabile il bosco fitto~~: fatto (branch `bosco-reale`, passi 0-3). `Forest` nasce e se ne va
+  col riquadro, i 4 riquadri del bosco con i dettagli da vicino si scaricano (169 scaricabili, 41 fissi), il V-22 è passato da 18 mesh a 4.
+- **Micro-branch dopo `bosco-reale`: cave a sud.** Nei riquadri (−120, −1380) e (120, −1380), solo campi e senza la strada compressa, manca
+  il pezzo di parete descritto sotto «Parete sud delle cave tagliata». Va fatto a parte, non dentro `bosco-reale`.
 
 **Zolle e streaming (13/12/2026, branch `zolle-streaming`, PR 64 unita)**: dettagli in `docs/DESIGN.md` 1b.
 - Dati per zolla in `dati/zolle/`; i riquadri lontani si scaricano dalla memoria della scheda e si rifanno identici.

@@ -52,6 +52,8 @@
   e prosegue con la stessa regola fino al vivaio forestale (3,2 km reali, circa 670 m). Gli angoli
   di svolta restano quelli reali, le lunghezze si accorciano. Le zone attorno all'area Quercus e
   al vivaio restano a scala reale (`ZONA_Q`, `ZONA_V`), e i sentieri del bosco non si comprimono.
+  Dal branch `bosco-reale` il rilievo di quelle due zone è quello vero del DTM, abbassato in blocco; gli sterrati della CTR si vedono ma non si
+  percorrono. Limiti approvati per quel branch: 96 MB di memoria JS nel giro di `scarico` e 75 draw call sul PC.
   Nessun'altra via si comprime: la strada del P.I.P. - Zona Artigianale resta a scala reale.
 - **A piedi nel bosco** (blocco L): i sentieri reali OSM attorno all'area Quercus
   (`QUERCUS_SENTIERI` in `genera_dati.py`) si percorrono con la figurina, come nel centro storico.

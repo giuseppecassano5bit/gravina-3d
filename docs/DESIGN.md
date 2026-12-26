@@ -73,8 +73,9 @@ materiali, stili e pixel di tre inquadrature uguali a prima dopo ogni passo).
 - **Nota per 2b (perimetro-nord) e 3 (bosco-reale)**: edifici generici e terreno nuovi finiscono nei riquadri liberi e pesano
   solo quando sono vicini o inquadrati. Ma **non tutto**: le case disegnate come villette (tipo 13) mettono balconi,
   terrazze e giardini nelle celle e nelle istanze, che restano; alberi e muretti restano come istanze; ogni facciata o luogo
-  curato rende fisso il suo riquadro; un bosco fatto come `Forest` si costruisce all'avvio e resta tutto. Quindi sul telefono:
-  le zone nuove di sole case generiche costano poco; villette e bosco fitto aggiungono peso fisso, da misurare
+  curato rende fisso il suo riquadro; il bosco fitto (`Forest`) invece da `bosco-reale` si
+  scarica col riquadro. Quindi sul telefono:
+  le zone nuove di sole case generiche costano poco; le villette aggiungono peso fisso, da misurare
   (`scarico.mjs`, `memoria.mjs`) e, se serve, da rendere a loro volta scaricabile prima di estenderli.
 - **In locale** serve un server (`npm run serve` in `tools/test`); da `file://` la pagina lo dice.
 - **Peso**: 59 file, 1 802 KB (647 KB compressi file per file come li serve Pages) contro 1 756 KB (603 KB compressi) del
@@ -446,7 +447,7 @@ reale ha un'ancora (`ZONA_Q`, `ZONA_V`): un punto reale dentro la zona va nel di
 compressa. Tratti di strada: 950 m fino all'area Quercus, 674 m fino al vivaio (8,5 km reali).
 Zolle: il Bosco si allarga a ovest (−120, 600, −1860, −1140) e si aggiunge `VIVAIO`
 (−600, 360, −2340, −1860); 11 riquadri in più. Le quote lì sotto sono di un altro posto (la valle
-a sud della città): si smussano molto e si dimezza il rilievo.
+a sud della città): si smussano molto e si dimezza il rilievo. **Da `bosco-reale` non più nelle due zone a scala reale** (sotto).
 
 **Area Quercus** (ex area ristoro «Marcuccio», in OSM «Rifugio Bosco Difesa Grande»): ristorante
 col tetto rosso (w411141350), i tre campi OSM (tennis al centro, calcetto ai lati, con le righe, le
@@ -476,6 +477,29 @@ bruciate, arbusti, tronchi caduti, sassi e foglie a terra di cinque colori. Sei 
 (una draw call ciascuna, solo in vista), ombre delle querce solo su PC (le macchie di luce).
 Gli alberi tra la camera e la figura si abbassano in 0,3 s e tornano quando la vista è libera.
 Nel bosco la nebbia si avvicina (foschia) e la targa dice «Bosco Difesa Grande».
+**bosco-reale, passo 2**: non sono più mesh fisse ma istanze del riquadro (insieme «scaricabile» di `src/istanze.js`): nascono in
+`Tiles._finish`, se ne vanno in `Tiles.scarica` (con l'ultimo gruppo anche i buffer) e tornano identiche. Un gruppo per cella da
+60 m: oltre 130 m (80 sul telefono) querce, querce morte e arbusti hanno una forma semplice (104 → 46, 52 → 6, 40 → 20 triangoli);
+tronchi, sassi e foglie non si disegnano. Al bosco circa 140 000 triangoli in meno sul PC, 34-84 000 sul telefono.
+
+### Il bosco reale (`bosco-reale`, passi 4-6, 16/12/2026)
+
+**Rilievo** (`rilievo_bosco`, `GEO.boschi`): nelle zone Quercus e vivaio le quote sono quelle vere del DTM a 8 m (fogli 472012, 472013,
+472051 e 472054), abbassate di 75 m a Quercus e di 45 m al vivaio (`RILIEVO_GIU`) e raccordate in 130 m (`RILIEVO_STACCO`) al paesaggio
+compresso. Gli abbassamenti sono scelti perché la strada resti sotto il 12% (mai oltre il 15%). La rete percorribile cambia in un punto solo:
+la via di servizio di Quercus (w647001048) torna sulla strada e fa l'anello vero di 271 m, con due sbocchi.
+
+**Suoli** (`bosco_suoli`, zone 3 e 4 di `GEO.campi`): contorni di bosco, campi, sterrati e greti della CTR, letti dallo shader di `campi.js`.
+Gli sterrati della CTR si vedono e non si percorrono.
+
+**Area Quercus, masseria, torrente** (`src/luoghi-bosco.js`, tutto nella mesh dei riquadri): piazzale in ghiaia, pista col bordo scuro e due
+isole, prato e siepi basse, edificio chiaro, struttura coi teloni verdi, muri e gradinata con la ringhiera, cipressi e pini; masseria con sei
+edifici lungo la strada compressa (`masseria_posto`: progressiva 4 116 m su 5 397, a scala reale e girata di 11 gradi), muri, cipressi e ulivi;
+Torrente Pentecchia con gli alberi sulle rive. Muri e siepi si aprono dove passa un sentiero (`_tratti`).
+
+**Alberi** (`src/querceto.js`, `Querceto`): circa 6 000 sul PC, su una griglia sfalsata di 9,2 m (13 m sul telefono) dentro i contorni del
+bosco; lungo i sentieri resta `Forest`. Una sola copia dei dati, 24 byte per albero (141 KB in tutto), tenuta dal gruppo del riquadro e
+scaricata con lui. Due forme, due draw call al massimo: 46 triangoli da vicino, 23 oltre 130 m (80 sul telefono); ombre solo da vicino e su PC.
 
 ---
 

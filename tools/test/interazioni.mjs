@@ -651,6 +651,30 @@ const engineCheck = await page.evaluate(async () => {
 check('motore: tasto V spegne, pulsante HUD riaccende e volume regolabile', engineCheck.initOn && engineCheck.offWithV && engineCheck.onWithBtn && engineCheck.volOk);
 
 const errors = logs.filter((l) => /error/i.test(l));
+// V-22 (bosco-reale): gondole e rotori sono due mesh per lato. Le pale girano in versi opposti, le gondole si inclinano coi valori del volo.
+const v22 = await page.evaluate(() => {
+  const g = window.gravina, h = g.heli;
+  if (g.phase === 'pause') g.resume();
+  g.useVehicle('osprey');
+  h.position.y = 250; h.grounded = false; h.speed = 0; h.vy = 0; h.tilt = Math.PI / 2;      // in quota, gondole in verticale
+  h.start();
+  const mesh = (nome) => { const L = []; g.vehicle.root.traverse((o) => { if (o.name === nome) L.push(o); }); return L; };
+  const gondole = mesh('gondola'), rotori = mesh('rotore'), T = 2 * Math.PI, giro = (x) => ((x % T) + T) % T;
+  const stato = () => ({ tilt: h.tilt, angolo: h.rotorAngle, gondole: gondole.map((o) => o.parent.rotation.x), rotori: rotori.map((o) => o.rotation.z) });
+  const coerente = (s) => s.gondole.every((x) => Math.abs(x + s.tilt) < 1e-6) && Math.abs(giro(s.rotori[0]) - giro(s.angolo)) < 1e-6 && Math.abs(giro(s.rotori[0] + s.rotori[1] + 1e-9)) < 1e-6;
+  g.advance(1);
+  const fermo = stato();
+  g.advance(1 / 30);
+  const dopo = stato();
+  h.input.throttle = 1; h.input.boost = true;
+  g.advance(8);
+  const crociera = stato();
+  h.input.throttle = 0; h.input.boost = false;
+  return { mesh: [gondole.length, rotori.length], ok: [fermo, dopo, crociera].map(coerente), gira: fermo.angolo !== dopo.angolo, tilt: [fermo.tilt, crociera.tilt] };
+});
+check('V-22: pale controrotanti e gondole che si inclinano passando in crociera', v22.mesh.join() === '2,2' && v22.ok.every(Boolean) && v22.gira && v22.tilt[0] > 1.5 && v22.tilt[1] < 0.6,
+  `gondole da ${(v22.tilt[0] * 57.3).toFixed(0)}° a ${(v22.tilt[1] * 57.3).toFixed(0)}°`);
+
 check('nessun errore in console', errors.length === 0, errors.join(' | '));
 await browser.close();
 
