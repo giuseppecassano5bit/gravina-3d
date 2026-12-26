@@ -11976,6 +11976,75 @@
       [6.2,9.4,9.45,0.7,"#cbbd9a","#2e2b28"],
       [1.1,3.1,12.75,0.35,"#cbbd9a","#2e2b28"]
     ]
+  },
+  {
+    "fonte": "SV 29 Via Pasquale Cassese, gen 2012 (palazzetto crema, civici 24-26)",
+    "nota": "Via Pasquale Cassese, lato nord-est, palazzetto crema dopo il palazzo rosso (civici 22-26): a terra il portone verde (n. 26), la finestrella ad arco con l’inferriata, il portone ad arco (n. 24) e la porta ad arco (n. 22) nel muro di tufo; al primo piano due portefinestre coi balconi di ferro battuto e il riquadro di tufo in mezzo, al secondo tre finestre; a destra la terrazza più bassa con la ringhiera. SV 29 Via Pasquale Cassese e 23 Via Pasquale Cassese, gen 2012, pano VVIDrfIW_Wyl3dO5Dzpsug, uWdfspyF4rEwERyPDNchwQ e j9Ox4PbOo64i2y4OsVS8NA. Scatti del 2012: posizioni lungo la via ±1,5 m, quote indicative. Lampioni, cavi e targhe non modellati.",
+    "a": [228.87,93.98],
+    "b": [233.29,89.23],
+    "alto": 9.6,
+    "muro": "#dfd0aa",
+    "base": [0.5,"#c6b596"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [3.85,0.18,0.12,"#c8ab78"],
+      [6.75,0.22,0.2,"#c8ab78"],
+      [9.2,0.4,0.35,"#c8ab78"]
+    ],
+    "lesene": [
+      [2.6,4.3,6.55,0.22,"#c8ab78"],
+      [3.45,4.3,6.55,0.22,"#c8ab78"],
+      [0.15,3.9,9.2,0.28,"#c8ab78"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.45],"y":0,"w":1.65,"h":3,"c":"#cfc3a6","p":"#6b7360"},
+      {"t":"arco","x":[3.75],"y":0.45,"w":0.7,"h":2.1,"c":"#cfc3a6","p":"#3b372f"},
+      {"t":"arco","x":[5.6],"y":0,"w":1.3,"h":3.45,"c":"#cfc3a6","p":"#6b7360"},
+      {"t":"pf","x":[1.4],"y":4.35,"w":1.05,"h":2.05,"c":"#c8ab78","p":"#a5a48c","tim":"cappello"},
+      {"t":"pf","x":[4.75],"y":4.35,"w":1.05,"h":2.05,"c":"#c8ab78","p":"#a5a48c","tim":"triangolo"},
+      {"t":"f","x":[1.25,3.1,4.95],"y":7.35,"w":0.85,"h":1.35,"c":"#c8ab78","p":"#8c8a78","fr":0.1}
+    ],
+    "balconi": [
+      [0.3,2.5,4.35,0.65,"#bfae8e","#35312c"],
+      [3.45,6.1,4.35,0.65,"#bfae8e","#35312c"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Pasquale Cassese, gen 2012 (terrazza accanto al civico 24)",
+    "nota": "Via Pasquale Cassese, lato nord-est, palazzetto crema dopo il palazzo rosso (civici 22-26): a terra il portone verde (n. 26), la finestrella ad arco con l’inferriata, il portone ad arco (n. 24) e la porta ad arco (n. 22) nel muro di tufo; al primo piano due portefinestre coi balconi di ferro battuto e il riquadro di tufo in mezzo, al secondo tre finestre; a destra la terrazza più bassa con la ringhiera. SV 29 Via Pasquale Cassese e 23 Via Pasquale Cassese, gen 2012, pano VVIDrfIW_Wyl3dO5Dzpsug, uWdfspyF4rEwERyPDNchwQ e j9Ox4PbOo64i2y4OsVS8NA. Scatti del 2012: posizioni lungo la via ±1,5 m, quote indicative. Lampioni, cavi e targhe non modellati.",
+    "a": [233.29,89.23],
+    "b": [235,87.4],
+    "alto": 7.2,
+    "muro": "#dfd0aa",
+    "base": [3.4,"#c8ab78"],
+    "corpo": [3,"#b59a7e"],
+    "cornici": [
+      [3.45,0.22,0.16,"#bfa273"],
+      [4.05,0.25,0.22,"#bfa273"],
+      [6.95,0.25,0.18,"#c8ab78"]
+    ],
+    "lesene": [[0.35,0,4,0.55,"#b99a66"]],
+    "balconi": [[0.05,2.45,7.2,0.05,"#c8ab78","#35312c",[],"cima"]]
+  },
+  {
+    "fonte": "SV 23 Via Pasquale Cassese, gen 2012 (muro di tufo col n. 22)",
+    "nota": "Via Pasquale Cassese, lato nord-est, palazzetto crema dopo il palazzo rosso (civici 22-26): a terra il portone verde (n. 26), la finestrella ad arco con l’inferriata, il portone ad arco (n. 24) e la porta ad arco (n. 22) nel muro di tufo; al primo piano due portefinestre coi balconi di ferro battuto e il riquadro di tufo in mezzo, al secondo tre finestre; a destra la terrazza più bassa con la ringhiera. SV 29 Via Pasquale Cassese e 23 Via Pasquale Cassese, gen 2012, pano VVIDrfIW_Wyl3dO5Dzpsug, uWdfspyF4rEwERyPDNchwQ e j9Ox4PbOo64i2y4OsVS8NA. Scatti del 2012: posizioni lungo la via ±1,5 m, quote indicative. Lampioni, cavi e targhe non modellati.",
+    "a": [235,87.4],
+    "b": [239.2,83.8],
+    "alto": 4.7,
+    "muro": "#cbb28a",
+    "base": [0.5,"#b7a282"],
+    "corpo": [2.5,"#b59a7e"],
+    "cornici": [
+      [3.55,0.22,0.2,"#bfa273"],
+      [4.35,0.35,0.3,"#bfa273"]
+    ],
+    "lesene": [
+      [0.35,0,4.3,0.5,"#b99a66"],
+      [2.3,3.7,4.35,0.3,"#b99a66"],
+      [5.25,0,4.3,0.4,"#b99a66"]
+    ],
+    "apri": [{"t":"arco","x":[3.85],"y":0,"w":1.15,"h":2.95,"c":"#c9ad7b","p":"#6b7360"}]
   }
 ]
 }
