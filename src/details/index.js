@@ -89,12 +89,14 @@ const VIE_ARREDO = [
   { via: 'Via Federico Meninni', tipo: 'sospesa', est: [1262, 1335], passo: 40 },                   // 294 e 304 Via F. Meninni
   { via: 'Via Firenze', tipo: 'sospesa', est: [338, 417], passo: 40 },                              // 47 Via A. De Gasperi
   { via: 'Via Federico Meninni', tipo: 'sospesa', est: [640, 900], passo: 55 },                    // blocco 10: 130, 137 e 163 Via F. Meninni
+  { via: 'Via Federico Meninni', tipo: 'sospesa', est: [1025, 1100], passo: 55 },                  // blocco 10: 255 Via F. Meninni (mag 2025)
   { via: 'Via Firenze', lati: ['sud'], tipo: 'palo', est: [417, 545], passo: 45 },                  // 11 Via Firenze, 94 Via Trieste
   { via: 'Piazza Giuseppe Pellicciari', lati: ['nord', 'sud'], tipo: 'pastorale', passo: 30,         // 6 Via S. Vito Vecchio, 21 e 33 P.za Pellicciari
     escludi: [[104, -135, 24], [118, -147, 13]] },                                                   // sulla piazzetta di Sant'Agostino ci sono quelli veri (PIAZZETTA)
   // blocco 10 della coda
   { via: 'Via Fontana la Stella', lati: ['nord'], tipo: 'pastorale', est: [125, 305], passo: 30 },  // 1, 10 e 44 Via Fontana la Stella
   { via: 'Via Michelangelo Calderoni', lati: ['sud'], tipo: 'dissuasore', est: [49, 90], passo: 3 }, // 24 Via M. Calderoni: paletti neri
+  { via: 'Via Cassese', lati: ['est'], tipo: 'dissuasore', nord: [68, 108], passo: 3 },            // 29 Via P. Cassese (gen 2012): paletti neri
 ];
 /**
  * Vie dove si sono viste lanterne a braccio appese ai muri (blocco 10 della coda: Calderoni ott 2025, Santa Sofia apr 2025, Casalnuovo e
