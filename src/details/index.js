@@ -102,7 +102,11 @@ const VIE_ARREDO = [
  * dai monumenti. Sono le istanze che ci sono già, nessuna mesh in più.
  */
 const VIE_LANTERNE = new Set(['Via Michelangelo Calderoni', 'Via Santa Sofia', 'Via Casalnuovo', 'Via Ingannamorte',
-  'Via San Nicola', "Via D'Ales", 'Via Donato Cristiani', 'Via Borgo']);
+  'Via San Nicola', "Via D'Ales", 'Via Donato Cristiani', 'Via Borgo',
+  // secondo giro del blocco 10: Cassese, Scale Lunghe (gen 2012), Fighera, Orsini, Meucci (ott e mag 2025), Lopez (mag 2025),
+  // Seminario Vecchio e Larghetto San Francesco (lug 2022), Santa Cecilia (gen 2012)
+  'Via Cassese', 'Via Salvatore Fighera', 'Via Scale Lunghe', 'Via Giovanni Lopez', 'Via Del Seminario Vecchio', 'Via Orsini',
+  'Via Santa Cecilia', 'Via Antonio Meucci', 'Larghetto San Francesco']);
 const VIE_FACCIATE = [
   [94, -62, '#e8c9bc'], [110, -68, '#e8c9bc'], [110, -78, '#e4bdae'], [104, -78, '#e4bdae'], [89, -102, '#efebe2'],  // 20 Via G. Marconi: rosa, salmone e bianco
   [296, 230.3, '#efece4'],                                                                                           // 29 Via S. Matteo: intonaco bianco
