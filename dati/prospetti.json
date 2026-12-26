@@ -11853,6 +11853,45 @@
       {"t":"f","x":[2.3],"y":3.45,"w":0.55,"h":0.95,"c":"#d4d0c7","p":"#2f5240"},
       {"t":"f","x":[2.25],"y":0.8,"w":0.55,"h":1.3,"c":"#d4d0c7","p":"#4a4438","fr":0.07}
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 31, apr 2025 (portale ad arco con la chiave scolpita)",
+    "nota": "Via Santa Sofia 31, lato nord-ovest: corpo basso di conci scrostati col portale ad arco modanato, la chiave di pietra scolpita e il portone di legno consumato; in cima la cornice e la ringhiera della terrazza. SV 31 Via Santa Sofia, apr 2025: pano GWfp28Cav79oomnFWzA3_A (heading 319, pitch 18 e 50). Le piante che crescono nel muro non sono modellate.",
+    "a": [120.3,265.4],
+    "b": [124.31,268.87],
+    "alto": 5.45,
+    "muro": "#cbb598",
+    "base": [0.4,"#a8977c"],
+    "cornici": [[5.1,0.3,0.2,"#b9a68a"]],
+    "apri": [
+      {"t":"arco","x":[2.9],"y":0,"w":1.3,"h":3.4,"c":"#bdb3a2","p":"#9a6c4c","fr":0.45},
+      {"t":"ghiera","x":[2.9],"y":0,"w":2,"h":3.8,"c":"#a59c8c"}
+    ],
+    "balconi": [[0.3,5.2,5.45,0.06,"#b9a68a","#6b665c",[],"cima"]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 38, apr 2025 (palazzo scrostato coi balconi e la serranda)",
+    "nota": "Via Santa Sofia 33-38, lato nord-ovest: il palazzo di intonaco scrostato a due piani alti accanto al portale. A terra il portone rosso, la serranda grigia del 38 e a destra la porta; al 1° piano il balconcino con la porta-finestra a persiana rossa e il lungo balcone panciuto; al 2° il grande balcone sulle mensole di pietra. SV 31 e 20 Via Santa Sofia, apr 2025: pano GWfp28Cav79oomnFWzA3_A (heading 319) e w53L3s1_KurNnWzqEFDmOA (heading 270, 318, 319; pitch 8, 30, 50). Le aperture del 2° piano dietro il balcone non sono visibili (non verificato); cartelli, pluviali e cavi non modellati.",
+    "a": [124.31,268.87],
+    "b": [133.8,277.1],
+    "alto": 11.2,
+    "muro": "#ccbba8",
+    "base": [0.5,"#a8977f"],
+    "corpo": [3,"#a87058"],
+    "cornici": [[10.9,0.3,0.25,"#bfae94"]],
+    "apri": [
+      {"t":"porta","x":[1.4],"y":0,"w":1,"h":2.95,"c":"#c7b79e","p":"#7e3c2c"},
+      {"t":"garage","x":[6.2],"y":0,"w":2.75,"h":2.8,"c":"#9b958a","p":"#8e8b85","fr":0.1},
+      {"t":"porta","x":[11.15],"y":0,"w":0.95,"h":3.05,"c":"#c9bfae","p":"#5b4236"},
+      {"t":"pf","x":[1.25],"y":4.2,"w":0.95,"h":2.5,"c":"#d0c2ac","p":"#8a3f36"},
+      {"t":"pf","x":[6.35],"y":4,"w":1.1,"h":2.45,"c":"#d0c2ac","p":"#a5503f"},
+      {"t":"pf","x":[9.5],"y":4,"w":1.1,"h":2.45,"c":"#d0c2ac","p":"#d5cfc2"}
+    ],
+    "balconi": [
+      [0.05,2.1,4.2,0.4,"#bfb19b","#6f6a62"],
+      [4.5,11.6,4,0.8,"#bdb4a6","#7d7a70"],
+      [0.2,12.2,8.55,0.75,"#a98a6c","#5a5248",[0.8,2.9,5,7.1,9.2,11.3]]
+    ]
   }
 ]
 }
