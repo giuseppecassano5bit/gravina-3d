@@ -12147,6 +12147,29 @@
       {"t":"pf","x":[9.7],"y":4.6,"w":1.05,"h":2.85,"c":"#d5cdbb","p":"#5c3b2c"}
     ],
     "balconi": [[8.35,10.9,4.6,0.5,"#c3baa6","#3b3a3c",[8.75,10.5]]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia, apr 2025 (casa bianca col balcone a tondi)",
+    "nota": "Via Santa Sofia (per Google «Via San Giovanni Evangelista» 22), casa bianca d'angolo: lo zoccolo, la finestra quadrata con la grata nella cornice di pietra, il portoncino sul gradino a destra; al 1° piano il lungo balcone sulle tre mensole con la ringhiera a tondi, al 2° il balcone più piccolo e in cima la finestra con la ringhierina. SV 22 Via San Giovanni Evangelista, apr 2025: pano nQwI9DrLKNpzT2mRtk5DVw (heading 75, pitch -8, 45). La targa della via, i contatori, i tubi, il lampione e la ringhiera del gradino non modellati; le porte-finestre dietro i balconi non si vedono (indicative).",
+    "a": [54.5,187.3],
+    "b": [56.5,180.7],
+    "alto": 14.4,
+    "muro": "#dddad2",
+    "base": [0.9,"#c3bdb0"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[14,0.35,0.3,"#cfc9bc"]],
+    "apri": [
+      {"t":"f","x":[3],"y":3.05,"w":1.05,"h":0.95,"c":"#d6d1c6","p":"#2f2b26","fr":0.2},
+      {"t":"porta","x":[6.25],"y":0,"w":0.75,"h":2.5,"c":"#d9d4c8","p":"#8a6a3c"},
+      {"t":"pf","x":[3],"y":5.6,"w":1.2,"h":2.6,"c":"#d6d1c6","p":"#6a5a4a"},
+      {"t":"pf","x":[3.3],"y":9.4,"w":1.1,"h":2.2,"c":"#d6d1c6","p":"#6a5a4a"},
+      {"t":"f","x":[3.1],"y":12.3,"w":1.6,"h":1.2,"c":"#d6d1c6","p":"#4c4842"}
+    ],
+    "balconi": [
+      [0.8,5.3,5.6,0.8,"#bdb6a8","#3c4248",[1.35,2.9,4.45]],
+      [1.9,4.9,9.4,0.65,"#bdb6a8","#3c4248"],
+      [2.1,4.1,12.3,0.2,"#bdb6a8","#3c4248"]
+    ]
   }
 ]
 }
