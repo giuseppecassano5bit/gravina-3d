@@ -1,3 +1,8 @@
+**Muretti dei tratti a piedi (26/12/2026, blocco 03 della coda, branch `coda-3-main`)**: anche i sentieri lastricati sospesi hanno il muretto e il piede
+arriva alla scarpata a 60 cm dal bordo: `difetti` «galleggia» da 19 a 11. Memoria: note dei prospetti non caricate e griglia dei riquadri liberata dopo la
+costruzione; archi di facciata meno fitti sul telefono. `simula` 0 case sulla strada, `interazioni` 88/88, `pages`, `prestazioni` (telefono «centro» 356 529)
+e `scarico` verdi (memoria JS 94,7 / 84,5 MB). **Non su `main`**: il secondo e terzo giro di facciate (branch `coda-6-*`), oltre il limite di memoria.
+
 **Memoria JS (25/12/2026, blocco 02, branch `coda-2-memoria`)**: negli strati tenuti dei riquadri `aInfo` è a tabella, senza perdite (`impronta` identica).
 Nel giro di `scarico` il massimo sul PC scende da 96,0 a 93,8 MB (telefono 84). `simula`, `interazioni`, `pages`, `prestazioni` e `scarico` verdi.
 
