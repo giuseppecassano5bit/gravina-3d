@@ -62,6 +62,8 @@ const VIE_ALBERI = [
   { via: 'Piazza Giuseppe Pellicciari', linea: [[118.0, -121.5], [157.0, -130.5]], tipo: 'cubo', interno: true, passo: 5.4, escludi: [[162, -137, 3.5]] },
   { via: 'Piazza Giuseppe Pellicciari', linea: [[121.4, -133.4], [153.5, -140.1]], tipo: 'cubo', interno: true, passo: 5.4, fase: 1.4, escludi: [[162, -137, 3.5]] },
   { via: 'Piazza Giuseppe Pellicciari', linea: [[113.2, -122.4], [116.0, -129.4]], tipo: 'cubo', interno: true, passo: 3.6, fase: 0.8 },
+  // blocco 10 della coda: 1, 10, 44 e 53 Via Fontana la Stella (ott 2025), alberi sul marciapiede nord
+  { via: 'Via Fontana la Stella', lato: 'nord', tipo: 'palla', est: [95, 290], passo: 10 },
 ];
 for (const fila of FILE_VILLA) {
   for (const [u0, u1] of fila.seg) {
@@ -89,6 +91,8 @@ const VIE_ARREDO = [
   { via: 'Via Firenze', lati: ['sud'], tipo: 'palo', est: [417, 545], passo: 45 },                  // 11 Via Firenze, 94 Via Trieste
   { via: 'Piazza Giuseppe Pellicciari', lati: ['nord', 'sud'], tipo: 'pastorale', passo: 30,         // 6 Via S. Vito Vecchio, 21 e 33 P.za Pellicciari
     escludi: [[104, -135, 24], [118, -147, 13]] },                                                   // sulla piazzetta di Sant'Agostino ci sono quelli veri (PIAZZETTA)
+  // blocco 10 della coda
+  { via: 'Via Fontana la Stella', lati: ['nord'], tipo: 'pastorale', est: [125, 305], passo: 30 },  // 1, 10 e 44 Via Fontana la Stella
 ];
 const VIE_FACCIATE = [
   [94, -62, '#e8c9bc'], [110, -68, '#e8c9bc'], [110, -78, '#e4bdae'], [104, -78, '#e4bdae'], [89, -102, '#efebe2'],  // 20 Via G. Marconi: rosa, salmone e bianco
