@@ -12887,6 +12887,267 @@
       [7.7,9.1,4.2,0.35,"#c6c0b0","#3a4046"],
       [7.7,9.1,7,0.35,"#c6c0b0","#3a4046"]
     ]
+  },
+  {
+    "fonte": "SV 22 Via Scale Lunghe, gen 2012 (portale ad arco murato)",
+    "nota": "Via Scale Lunghe n. 22, corpo basso di pietra col grande portale ad arco murato e la porticina scura. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ 40.8180986,16.417328 (heading 40). La sagoma OSM qui è a spicchi: portale accostato allo spigolo, posizioni indicative. Cavi, piante e numero civico non modellati. Scatto del 2012.",
+    "a": [329.9,81.8],
+    "b": [332.9,79.5],
+    "alto": 7,
+    "muro": "#bab09a",
+    "base": [1.4,"#a9a291"],
+    "corpo": [2,"#8f887a"],
+    "cornici": [[6.75,0.25,0.15,"#a59c88"]],
+    "apri": [
+      {"t":"arco","x":[1.15],"y":0,"w":2.1,"h":4.6,"c":"#a39a84","p":"#cfc8b8","cieca":true,"fr":0.28},
+      {"t":"porta","x":[0.75],"y":0,"w":0.75,"h":2.35,"c":"#b5ad9c","p":"#4a3028","fr":0.05}
+    ]
+  },
+  {
+    "fonte": "SV 22 Via Scale Lunghe, gen 2012 (muro con la finestra con l’inferriata)",
+    "nota": "Via Scale Lunghe n. 22, alto muro di pietra ocra e grigia: una sola finestra con l’inferriata nella cornice di pietra, in alto un avanzo di cornicione e la terrazza. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ 40.8180986,16.417328 (heading 40 e 80). Cavi e staffa non modellati. Scatto del 2012.",
+    "a": [332.9,79.5],
+    "b": [338.2,76.1],
+    "alto": 9,
+    "muro": "#b7aa8e",
+    "base": [1.7,"#a7a192"],
+    "corpo": [2,"#8f887a"],
+    "cornici": [[8.8,0.2,0.1,"#a59c88"]],
+    "lesene": [[3.55,7.55,8.2,2.65,"#a89d85"]],
+    "apri": [{"t":"f","x":[4.55],"y":3.05,"w":0.95,"h":1.65,"c":"#b5a98e","p":"#3a332c","fr":0.3}]
+  },
+  {
+    "fonte": "SV 22 Via Scale Lunghe, gen 2012 (casa crema con la gronda scura)",
+    "nota": "Via Scale Lunghe, casa crema grigia oltre il pluviale: nicchia ad arco con la porta a terra, una cornice, una finestrella in alto e la gronda scura. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ (heading 80) e SV 18 (pano bsF8E12GucV7aUEHqMJ0vQ, heading 305). Vista di sbieco: posizioni indicative. Lampione, pluviale e cavi non modellati.",
+    "a": [338.2,76.1],
+    "b": [342.8,73.1],
+    "alto": 10.3,
+    "muro": "#bfb8a8",
+    "base": [1.2,"#a8a294"],
+    "corpo": [2.5,"#8f7a68"],
+    "cornici": [[10.05,0.25,0.35,"#5a4e46"]],
+    "lesene": [[4.4,5.8,6.1,1.8,"#c6c0b0"]],
+    "apri": [
+      {"t":"arco","x":[4.4],"y":0,"w":1.6,"h":3.55,"c":"#c2bbaa","p":"#aaa494","cieca":true,"fr":0.14},
+      {"t":"porta","x":[4.6],"y":0,"w":0.7,"h":2.4,"c":"#b5ae9e","p":"#3a302a","fr":0.05},
+      {"t":"f","x":[4.7],"y":7,"w":0.55,"h":0.8,"c":"#c2bbaa","p":"#4a443c","fr":0.08}
+    ]
+  },
+  {
+    "fonte": "SV 18 Via Scale Lunghe, gen 2012 (n. 20, porta e balcone)",
+    "nota": "Via Scale Lunghe n. 20, muro grigio scrostato: porta ribassata bianca, al primo piano il balcone di ferro su lastra di pietra e una finestrella. SV 18 Via Scale Lunghe, gen 2012, pano bsF8E12GucV7aUEHqMJ0vQ 40.8180445,16.4174647 (heading 20 e 65). La portafinestra del balcone non si vede (scatto troppo vicino): non modellata. Lampione, numero civico e cavi non modellati. Scatto del 2012.",
+    "a": [342.8,73.1],
+    "b": [346.3,71.7],
+    "alto": 10.3,
+    "muro": "#b9b1a0",
+    "base": [2.2,"#a39d8d"],
+    "corpo": [2.5,"#8f887a"],
+    "apri": [
+      {"t":"porta","x":[0.75],"y":0,"w":1.15,"h":2.95,"c":"#b3a48a","p":"#c9c9c4","fr":0.2},
+      {"t":"f","x":[0.85],"y":6.3,"w":0.4,"h":0.5,"c":"#a89e8a","p":"#3a332c","fr":0.05}
+    ],
+    "balconi": [[0.05,2.8,3.95,0.8,"#8e877a","#2e2a26"]]
+  },
+  {
+    "fonte": "SV 16 Via Scale Lunghe, gen 2012 (casa rossa n. 18)",
+    "nota": "Via Scale Lunghe n. 18, casa rossa a metà altezza: finestra con la cornice bianca e le ante bianche, al primo piano la portafinestra con la serranda e il balcone bianco bombato, intonaco crema sopra il rosso. SV 16/18 Via Scale Lunghe, gen 2012, pano klf5pKK1Jj31TViGhiBC8g 40.8180191,16.4175524 (heading 10) e bsF8E12GucV7aUEHqMJ0vQ (heading 65). Quote indicative (vista dal basso). Addobbi, cartello, bocchetta e numero civico non modellati. Scatto del 2012.",
+    "a": [346.3,71.7],
+    "b": [349.7,71],
+    "alto": 10.5,
+    "muro": "#d3c6aa",
+    "base": [4.4,"#9c3a30"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[10.3,0.2,0.15,"#c6baa0"]],
+    "apri": [
+      {"t":"f","x":[2],"y":0.95,"w":1.15,"h":1.6,"c":"#e8e4da","p":"#eeece6","fr":0.28},
+      {"t":"pf","x":[1.9],"y":4.1,"w":1.1,"h":2.8,"c":"#d8cfba","p":"#e8e4da"}
+    ],
+    "balconi": [[0.85,2.95,4.1,0.55,"#e6e2d8","#eeece6"]]
+  },
+  {
+    "fonte": "SV 16 Via Scale Lunghe, gen 2012 (casa rossa, parete liscia)",
+    "nota": "Via Scale Lunghe n. 18, seguito della casa rossa: parete liscia rossa in basso e crema sopra, senza aperture. SV 16 Via Scale Lunghe, gen 2012, pano klf5pKK1Jj31TViGhiBC8g (heading 10). Tubi non modellati.",
+    "a": [349.7,71],
+    "b": [354.4,70.8],
+    "alto": 10.5,
+    "muro": "#d3c6aa",
+    "base": [4.4,"#9c3a30"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[10.3,0.2,0.15,"#c6baa0"]]
+  },
+  {
+    "fonte": "SV 18 Via Scale Lunghe, gen 2012 (casa rosata con le finestre ad arco)",
+    "nota": "Via Scale Lunghe, casa rosata allo spigolo del vicolo: al primo piano la portafinestra col balconcino bianco dei vasi e due grandi finestre ad arco, al secondo le finestre con gli scuri e il balconcino di ferro nero, a terra una porta e la grata di cantina, ricorso in pietra e terrazza in cima. SV 18 Via Scale Lunghe, gen 2012, pano bsF8E12GucV7aUEHqMJ0vQ 40.8180445,16.4174647 (heading 255). Il balconcino bianco nel vero è a circa 2,9 m: alzato a 3,6 m per non sporgere sulla carreggiata. Vasi, pluviale, cavi e lampione non modellati. Scatto del 2012.",
+    "a": [342,68.9],
+    "b": [335,73.05],
+    "alto": 12.3,
+    "muro": "#c9b7a4",
+    "base": [0.5,"#b5a890"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [7.55,0.2,0.12,"#b8a890"],
+      [12.05,0.25,0.2,"#b8a890"]
+    ],
+    "lesene": [[6.4,2.95,3.15,3.4,"#c4b49a"]],
+    "apri": [
+      {"t":"pf","x":[2.25],"y":3.6,"w":1.05,"h":2,"c":"#d0c4a8","p":"#ddd8ca"},
+      {"t":"f","x":[3.3],"y":2,"w":0.5,"h":0.45,"c":"#a89880","p":"#3a322a","fr":0.05},
+      {"t":"porta","x":[6.1],"y":0,"w":1.05,"h":2.3,"c":"#c4b49a","p":"#3a3430","fr":0.1},
+      {"t":"arco","x":[5.65,7.3],"y":3.2,"w":1.35,"h":2.05,"c":"#c9bda2","p":"#b9c2c4"},
+      {"t":"f","x":[2.25],"y":8.85,"w":0.95,"h":1.55,"c":"#b8a890","p":"#5a4a40"},
+      {"t":"f","x":[7.3],"y":9,"w":0.9,"h":1.55,"c":"#b8a890","p":"#5a4a40"}
+    ],
+    "balconi": [
+      [1.5,3.05,3.6,0.35,"#c6b89c","#e8e6e0"],
+      [1.65,2.9,7.95,0.25,"#b8a890","#26221e"]
+    ]
+  },
+  {
+    "fonte": "SV 22 Via Scale Lunghe, gen 2012 (casa del balcone verde, verso il vicolo)",
+    "nota": "Via Scale Lunghe, casa chiara col lungo balcone verde a ricciolo al primo piano, pannello bianco e sopra il grande balcone color crema. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ 40.8180986,16.417328 (heading 175 e 240). Visto da vicino e di sbieco: posizioni indicative. Pluviali, cavi, contatori non modellati. Scatto del 2012.",
+    "a": [335,73.05],
+    "b": [331.3,75.5],
+    "alto": 10.3,
+    "muro": "#d8d2c2",
+    "base": [1.1,"#cbc4b2"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[10.05,0.25,0.2,"#c6bca4"]],
+    "apri": [{"t":"f","x":[2.3],"y":5.3,"w":1.2,"h":1.55,"c":"#d2ccbc","p":"#e6e3da","fr":0.06}],
+    "balconi": [
+      [0.1,4.4,3.7,0.9,"#bdb4a0","#2f5e4c"],
+      [2.7,4.4,8.4,0.75,"#cfc3a6","#3a4440"]
+    ]
+  },
+  {
+    "fonte": "SV 22 Via Scale Lunghe, gen 2012 (casa del balcone verde, verso lo slargo)",
+    "nota": "Via Scale Lunghe, casa del balcone verde, verso lo slargo: due portefinestre verdi (quella in fondo con la cornice sulle mensole), finestrella, grata di cantina e il balcone color crema in alto. SV 22 Via Scale Lunghe, gen 2012, pano 44yeRJJZaeJXg4Q3ZELkxQ (heading 175 e 240). Posizioni indicative. Scatto del 2012.",
+    "a": [331.3,75.5],
+    "b": [326.7,77.6],
+    "alto": 10.3,
+    "muro": "#d8d2c2",
+    "base": [1.1,"#cbc4b2"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[10.05,0.25,0.2,"#c6bca4"]],
+    "apri": [
+      {"t":"pf","x":[0.75],"y":3.7,"w":1.2,"h":2.35,"c":"#d2ccbc","p":"#2f5e4c"},
+      {"t":"f","x":[2.3],"y":4.55,"w":0.35,"h":0.35,"c":"#d2ccbc","p":"#e6e3da","fr":0.05},
+      {"t":"f","x":[0.7],"y":1.7,"w":0.75,"h":0.7,"c":"#c2baa6","p":"#4a4038","fr":0.08},
+      {"t":"pf","x":[4.1],"y":3.7,"w":1.1,"h":2.35,"c":"#cfc3a6","p":"#2f5e4c","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.02,5.04,3.7,0.9,"#bdb4a0","#2f5e4c"],
+      [0.02,5,8.4,0.75,"#cfc3a6","#3a4440"]
+    ]
+  },
+  {
+    "fonte": "SV 16 Via Scale Lunghe, gen 2012 (n. 15, portoncino ad arco)",
+    "nota": "Via Scale Lunghe n. 15, casa bianca con il portoncino a sesto acuto di legno scuro, sopra due finestrelle una sull’altra. SV 16 Via Scale Lunghe, gen 2012, pano klf5pKK1Jj31TViGhiBC8g 40.8180191,16.4175524 (heading 200). Luminarie, cavi e numero civico non modellati. Scatto del 2012.",
+    "a": [350.8,66.7],
+    "b": [345.8,67.6],
+    "alto": 11.2,
+    "muro": "#d3ccbc",
+    "base": [1.6,"#b9b1a0"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [
+      [3.55,0.15,0.08,"#b0a892"],
+      [10.95,0.25,0.2,"#c0b8a2"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.2],"y":0,"w":1.15,"h":2.85,"c":"#d8d0bc","p":"#5a2e26"},
+      {"t":"f","x":[2.45],"y":4.45,"w":0.85,"h":0.6,"c":"#b8a890","p":"#a9bcc4","fr":0.07},
+      {"t":"f","x":[2.45],"y":5.2,"w":0.65,"h":0.65,"c":"#cfc6b0","p":"#3a342c","fr":0.05}
+    ]
+  },
+  {
+    "fonte": "SV 16 Via Scale Lunghe, gen 2012 (grande arco e balcone a disegni)",
+    "nota": "Via Scale Lunghe, casa di pietra grigia dopo il n. 15: grande arco in pietra a terra, porticina ad arco, al primo piano il balcone di ferro a disegni geometrici e in alto la finestra col balconcino di pietra. SV 16 Via Scale Lunghe, gen 2012, pano klf5pKK1Jj31TViGhiBC8g 40.8180191,16.4175524 (heading 120). Vista di sbieco: posizioni indicative. Cavi e lampione non modellati. Scatto del 2012.",
+    "a": [356.6,66.9],
+    "b": [350.8,66.7],
+    "alto": 12,
+    "muro": "#c6bdab",
+    "base": [3.6,"#c9bca6"],
+    "corpo": [2.5,"#8f887a"],
+    "cornici": [
+      [7,0.15,0.1,"#b0a792"],
+      [11.75,0.25,0.2,"#b0a792"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.95],"y":0,"w":2.6,"h":3.55,"c":"#d0c6b0","p":"#8a8270"},
+      {"t":"arco","x":[5],"y":0,"w":0.9,"h":2.2,"c":"#c6bba4","p":"#4a3e32"},
+      {"t":"pf","x":[4.65],"y":4.6,"w":1,"h":2.1,"c":"#d0c6b0","p":"#b9bcb4"},
+      {"t":"f","x":[4.3],"y":9.2,"w":1.6,"h":1.4,"c":"#d8d2c2","p":"#e6e3da"}
+    ],
+    "balconi": [
+      [2.25,5.55,4.6,0.7,"#8e8a78","#35312c"],
+      [3.4,5.3,9.15,0.2,"#a09884","#a09884"]
+    ]
+  },
+  {
+    "fonte": "SV 16 Via Scale Lunghe, gen 2012 (balcone lungo verso est)",
+    "nota": "Via Scale Lunghe, seguito verso est: finestra con la grata a terra, porta ad arco, finestrelle, lungo balcone di ferro al primo piano e finestra alta con l’architrave chiaro. SV 16 Via Scale Lunghe, gen 2012, pano klf5pKK1Jj31TViGhiBC8g (heading 120). Vista di sbieco: posizioni e misure indicative. Scatto del 2012.",
+    "a": [364,67.9],
+    "b": [356.6,66.9],
+    "alto": 12,
+    "muro": "#c9c1b0",
+    "base": [1,"#b3ac9c"],
+    "corpo": [2.5,"#8f887a"],
+    "cornici": [
+      [7,0.15,0.1,"#b0a792"],
+      [11.75,0.25,0.2,"#b0a792"]
+    ],
+    "lesene": [[5.7,10.85,11.2,2.6,"#d8d0bc"]],
+    "apri": [
+      {"t":"f","x":[2.6],"y":0.9,"w":1.4,"h":1.25,"c":"#b8b0a0","p":"#6a6458","fr":0.08},
+      {"t":"arco","x":[6.15],"y":0,"w":1,"h":2.7,"c":"#c6bba4","p":"#c4c2b8"},
+      {"t":"pf","x":[3.6],"y":4.1,"w":0.95,"h":2.35,"c":"#cfc6b0","p":"#d8d8d0"},
+      {"t":"f","x":[6.25],"y":5,"w":0.85,"h":1.15,"c":"#cfc6b0","p":"#c8ccd0","fr":0.08},
+      {"t":"f","x":[5.65],"y":5.8,"w":0.3,"h":0.45,"c":"#a89e8a","p":"#3a342c","fr":0.04},
+      {"t":"f","x":[5.8],"y":9.1,"w":1.55,"h":1.65,"c":"#cfc6b0","p":"#4a4a48"}
+    ],
+    "balconi": [[0.05,4.7,4.1,0.6,"#8e8a78","#35312c"]]
+  },
+  {
+    "fonte": "SV 18 Via Scale Lunghe, gen 2012 (fondo del vicolo)",
+    "nota": "Via Scale Lunghe, fondo del vicolo cieco a sud: cancello di ferro e porta con l’inferriata a terra, al primo piano la finestra col balconcino, in alto la finestra con l’anta bianca. SV 18 Via Scale Lunghe, gen 2012, pano bsF8E12GucV7aUEHqMJ0vQ 40.8180445,16.4174647 (heading 200). Vista parziale da lontano: posizioni indicative; il resto del muro non verificato. Cartello, panni e pluviale non modellati.",
+    "a": [342,61.4],
+    "b": [339.4,66.7],
+    "alto": 11,
+    "muro": "#bcab90",
+    "base": [1,"#a89c84"],
+    "corpo": [2.5,"#8f887a"],
+    "apri": [
+      {"t":"porta","x":[3.7],"y":0,"w":0.9,"h":2,"c":"#a89c84","p":"#2e2a26","fr":0.06},
+      {"t":"f","x":[3.9],"y":2.2,"w":0.65,"h":1.95,"c":"#a89c84","p":"#3a3028"},
+      {"t":"pf","x":[3.9],"y":5.3,"w":0.8,"h":1.7,"c":"#c6bba4","p":"#c9c6bc"},
+      {"t":"f","x":[4.1],"y":9,"w":0.7,"h":1.2,"c":"#c6bba4","p":"#e6e3da"}
+    ],
+    "balconi": [[3.3,4.5,5.3,0.3,"#a89c84","#c9c6bc"]]
+  },
+  {
+    "fonte": "SV 18 Via Scale Lunghe, gen 2012 (fianco del vicolo col muschio)",
+    "nota": "Via Scale Lunghe, fianco est del vicolo cieco: muro con le macchie di muschio, una grata alta e in cima la ringhiera della terrazza. SV 18 Via Scale Lunghe, gen 2012, pano bsF8E12GucV7aUEHqMJ0vQ (heading 200). Pluviali e sfiati non modellati.",
+    "a": [344.2,66.9],
+    "b": [345.8,64.1],
+    "alto": 9.2,
+    "muro": "#aaa58e",
+    "base": [3,"#b9b2a0"],
+    "corpo": [2,"#8f887a"],
+    "apri": [{"t":"f","x":[1.2],"y":5.2,"w":0.4,"h":0.45,"c":"#a8a290","p":"#3a342c","fr":0.05}],
+    "balconi": [[0.02,3.2,9.2,0.05,"#9a9480","#4a4a48",[],"cima"]]
+  },
+  {
+    "fonte": "SV 18 Via Scale Lunghe, gen 2012 (casa con la tenda bianca)",
+    "nota": "Via Scale Lunghe, casa bianca all’imbocco del vicolo: porta marrone a terra e finestra con la grande tenda bianca al primo piano. SV 18 Via Scale Lunghe, gen 2012, pano bsF8E12GucV7aUEHqMJ0vQ (heading 200) e SV 22 (pano 44yeRJJZaeJXg4Q3ZELkxQ, heading 80). Fronte di soli 1,7 m nella sagoma: aperture accostate, misure indicative. Panni e luminarie non modellati.",
+    "a": [345.8,67.6],
+    "b": [344.2,66.9],
+    "alto": 11.2,
+    "muro": "#d3ccbc",
+    "base": [1.6,"#b9b1a0"],
+    "corpo": [2,"#a8876c"],
+    "apri": [
+      {"t":"porta","x":[0.85],"y":0,"w":1.1,"h":2.3,"c":"#c9bfa8","p":"#6a3a2a"},
+      {"t":"pf","x":[0.85],"y":3.9,"w":0.9,"h":2.1,"c":"#d8d2c2","p":"#eeede8"}
+    ]
   }
 ]
 }
