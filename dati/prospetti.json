@@ -13042,6 +13042,51 @@
     "apri": [{"t":"f","x":[3.3,7.55],"y":8,"w":0.45,"h":0.6,"c":"#d8d8d4","p":"#2e2b27","fr":0.05}]
   },
   {
+    "fonte": "SV Via Museo, di fronte al 13 (casa bassa col garage)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa chiara bassa: garage a due ante marroni, muretto alto in cima e cornice. SV 13 Via Santa Maria la Nova, giu 2022, pano 6A71WmNOU4lCWkzb-aFzWw (raddrizzata, quasi frontale). Posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [155.9,180.2],
+    "b": [156.96,182.35],
+    "alto": 8.1,
+    "muro": "#e4e0d4",
+    "corpo": [2.5,"#b5a48a",7],
+    "cornici": [
+      [6.75,0.45,0.22,"#d2c4a0"],
+      [7.9,0.2,0.1,"#d8d0bc"]
+    ],
+    "apri": [{"t":"garage","x":[1.35],"y":0,"w":1.9,"h":2.4,"c":"#cfc8b6","p":"#6a3a2a"}]
+  },
+  {
+    "fonte": "SV Via Museo, di fronte al 13 (casa col balcone rosso e la terrazza)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa chiara: finestrella con la persiana marrone, porta-finestra con la persiana sul balcone e terrazza con la ringhiera sopra il cornicione. SV 13 Via Santa Maria la Nova, giu 2022, pano 6A71WmNOU4lCWkzb-aFzWw (raddrizzata, quasi frontale). Posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [156.96,182.35],
+    "b": [159.42,187.38],
+    "alto": 7.1,
+    "muro": "#e4e0d4",
+    "corpo": [2.5,"#b5a48a",7],
+    "cornici": [[6.75,0.4,0.22,"#d2c4a0"]],
+    "apri": [
+      {"t":"f","x":[0.45],"y":4.2,"w":0.6,"h":0.95,"c":"#c89a80","p":"#8a4a30"},
+      {"t":"pf","x":[4.1],"y":3.5,"w":1,"h":2.25,"c":"#e4ded0","p":"#8a4a30"}
+    ],
+    "balconi": [
+      [2.1,5.5,3.5,0.7,"#d8d0bc","#2b2723"],
+      [0.05,5.55,7.15,0.05,"#d8d0bc","#4a443c",[],"cima"]
+    ]
+  },
+  {
+    "fonte": "SV Via Museo, di fronte al 13 (corpo alto)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): corpo più alto intonacato con la cornice alla quota dei vicini; in basso non inquadrato (aperture non verificate). SV 13 Via Santa Maria la Nova, giu 2022, pano 6A71WmNOU4lCWkzb-aFzWw (raddrizzata, quasi frontale). Posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [159.42,187.38],
+    "b": [161.1,190.8],
+    "alto": 10.5,
+    "muro": "#e8e4da",
+    "corpo": [2.5,"#b5a48a",7],
+    "cornici": [
+      [6.75,0.4,0.22,"#d2c4a0"],
+      [10.2,0.3,0.18,"#cfc6b0"]
+    ]
+  },
+  {
     "fonte": "SV Via Giovanni Lopez, di fronte al 39 (casa col portale ad arco)",
     "nota": "Via Giovanni Lopez: casa intonacata grigia: portale ad arco, finestrella profonda in basso, marcapiano, finestra col davanzale e finestra murata. SV 39 Via Giovanni Lopez, gen 2012, pano Nr9k1rQ27bQCnbo6IIi9rw (punto di vista di Google spostato, quote indicative). Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
     "a": [340.1,150.1],
