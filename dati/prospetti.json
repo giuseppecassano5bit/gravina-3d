@@ -12053,6 +12053,42 @@
       [1.45,3.9,14.35,0.3,"#c2bdb0","#c2bdb0",[1.7,3.65],"tettoia"],
       [4.85,7.3,14.35,0.3,"#c2bdb0","#c2bdb0",[5.1,7.05],"tettoia"]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 24, apr 2025 (palazzo col portale ad arco e i balconi sulle mensole)",
+    "nota": "Via Santa Sofia (per Google «Via Abate Clemente» 22 e 24): palazzo di conci chiari a tre piani. A terra il portale ad arco modanato del 24 col portone grigio e la lunetta di ferro, la finestra con le imposte bianche dentro l'arco murato del 22, la finestra con la grata; i marcapiani; al 1° piano il balcone sulle mensole coi panni, la finestra con le persiane bianche e il balcone di sinistra; al 2° le finestre scure e due balconi sulle mensole; il cornicione. SV 9 Via Abate Clemente, apr 2025: pano d3yJXg3gD841V2GeyQ_QPA (heading 97, pitch -10, 22, 52). Panni, targhe, cartello, cavi e contatori non modellati.",
+    "a": [54.3,215],
+    "b": [52.6,200.8],
+    "alto": 13.2,
+    "muro": "#d6cfbf",
+    "base": [0.55,"#b7ad99"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [3.6,0.25,0.14,"#b3a993"],
+      [8.15,0.2,0.12,"#bfb59f"],
+      [12.65,0.4,0.3,"#c5bba6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[5.4],"y":0,"w":1.4,"h":3,"c":"#c9bfab","p":"#66707c","fr":0.4},
+      {"t":"ghiera","x":[5.4],"y":0,"w":1.95,"h":3.25,"c":"#b9af9a"},
+      {"t":"ghiera","x":[8.9],"y":0,"w":1.75,"h":2.85,"c":"#c6bca8"},
+      {"t":"f","x":[8.9],"y":1.05,"w":1.35,"h":1.4,"c":"#d8d2c4","p":"#e6e3dc","fr":0.07},
+      {"t":"f","x":[11],"y":2.05,"w":0.65,"h":1.1,"c":"#c2b8a4","p":"#34312c","fr":0.1},
+      {"t":"pf","x":[1.6],"y":3.85,"w":1.1,"h":2.5,"c":"#d9d2c2","p":"#e6e3dc"},
+      {"t":"f","x":[5.3],"y":4.7,"w":1.1,"h":2,"c":"#c9bfab","p":"#e6e3dc"},
+      {"t":"pf","x":[8.9],"y":3.85,"w":1.45,"h":2.85,"c":"#d9d2c2","p":"#e6e3dc"},
+      {"t":"pf","x":[1.5],"y":8.6,"w":1.1,"h":2.65,"c":"#cfc6b2","p":"#3a3d42"},
+      {"t":"f","x":[5.2],"y":9.45,"w":1.05,"h":1.9,"c":"#cfc6b2","p":"#33363b"},
+      {"t":"pf","x":[8.7],"y":8.6,"w":1.1,"h":2.65,"c":"#cfc6b2","p":"#3a3d42"},
+      {"t":"f","x":[11.05],"y":9.2,"w":0.85,"h":1.75,"c":"#cfc6b2","p":"#33363b"}
+    ],
+    "balconi": [
+      [0.5,3.7,3.85,0.55,"#bdb39e","#34322f"],
+      [7.4,10.5,3.85,0.65,"#bdb39e","#34322f",[7.85,10.05]],
+      [4.55,6.05,4.65,0.2,"#bdb39e","#bdb39e",[],"tettoia"],
+      [0.4,3.3,8.6,0.6,"#bdb39e","#34322f",[0.8,2.9]],
+      [7.5,10.2,8.6,0.6,"#bdb39e","#34322f",[7.9,9.8]]
+    ]
   }
 ]
 }
