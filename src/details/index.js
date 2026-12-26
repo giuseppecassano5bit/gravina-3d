@@ -88,6 +88,7 @@ const VIE_ARREDO = [
   { via: 'Via Ventiquattro Maggio', tipo: 'sospesa', nord: [-262, -160], passo: 40 },               // 15 e 34 Via XXIV Maggio
   { via: 'Via Federico Meninni', tipo: 'sospesa', est: [1262, 1335], passo: 40 },                   // 294 e 304 Via F. Meninni
   { via: 'Via Firenze', tipo: 'sospesa', est: [338, 417], passo: 40 },                              // 47 Via A. De Gasperi
+  { via: 'Via Federico Meninni', tipo: 'sospesa', est: [640, 900], passo: 55 },                    // blocco 10: 130, 137 e 163 Via F. Meninni
   { via: 'Via Firenze', lati: ['sud'], tipo: 'palo', est: [417, 545], passo: 45 },                  // 11 Via Firenze, 94 Via Trieste
   { via: 'Piazza Giuseppe Pellicciari', lati: ['nord', 'sud'], tipo: 'pastorale', passo: 30,         // 6 Via S. Vito Vecchio, 21 e 33 P.za Pellicciari
     escludi: [[104, -135, 24], [118, -147, 13]] },                                                   // sulla piazzetta di Sant'Agostino ci sono quelli veri (PIAZZETTA)
