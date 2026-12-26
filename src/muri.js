@@ -1,8 +1,27 @@
 // Muri di cinta e arcate in pietra (14/12/2026): attrezzi comuni a cimitero, Parco di Bruno e ponte della SP 243.
+import * as THREE from 'three';
 import { Terrain } from './terreno.js';
+import { DATA, GEO } from './dati.js';
 
 /** Tutto va nella mesh dei riquadri (TileBuilder): niente istanze, niente draw call in più. Da lontano campate più lunghe. */
 const Muri = {
+  /**
+   * Coda 08: i muretti a secco della CTR nella campagna a nord-ovest (GEO.muretti_no), bassi e solo da vicino. Altezza 0,7 m e
+   * colore INDICATIVI; la carta è del volo 2006.
+   */
+  muretti(t, tb, Tiles) {
+    if (!GEO.muretti_no || t.e0 > -840 || t.n1 < 780) return;
+    this._no ??= GEO.muretti_no.map((f) => {
+      const P = DATA.pairs(f), e = P.map((p) => p[0]), n = P.map((p) => p[1]);
+      return { P, box: [Math.min(...e), Math.max(...e), Math.min(...n), Math.max(...n)] };
+    });
+    const pietra = this._pietra ??= new THREE.Color('#b3a98f'), cima = this._cima ??= new THREE.Color('#c6bda2');
+    for (const { P, box: [e0, e1, n0, n1] } of this._no) {
+      if (e1 < t.e0 || e0 > t.e1 || n1 < t.n0 || n0 > t.n1) continue;
+      this.muro(tb, P, t, Tiles, false, { alto: 0.7, spess: 0.25, passo: 6, colore: pietra, cima });
+    }
+  },
+
   /**
    * Muro lungo la linea P ([est, nord]…) che segue il terreno, solo le campate del riquadro t. `alto` m sul terreno più alto dei due
    * lati, `spess` mezzo spessore, `passo` campata da vicino, `colore` e `cima` THREE.Color; `pannelli`: colori alternati per campata.

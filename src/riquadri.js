@@ -1344,6 +1344,7 @@ const Tiles = {
     Parco.build(t, tb, this);                          // muro, ingresso e bosco del Parco di Bruno
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
+    Muri.muretti(t, tb, this);                        // coda 08: muretti a secco a nord-ovest, solo da vicino
     LuoghiBosco.build(t, tb, this);                    // area Quercus, masseria e Torrente Pentecchia
     Pinete.build(t, tb, this);                         // Pineta Vecchia, Grottesolagne e boschi della lama
     const s3 = tb.n;                                   // da qui: parti comuni

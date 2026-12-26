@@ -1,3 +1,6 @@
+**Muretti a secco a nord-ovest (26/12/2026, blocco 08 della coda, branch `coda-8-main`)**: i muretti della CTR (volo 2006) nella campagna a
+nord-ovest, solo da vicino; altezza 0,7 m e colore indicativi. `simula` 0 case sulla strada, `interazioni` 88/88, `pages`, `difetti`, `prestazioni`
+(telefono «centro» 358 913 su 360 000) e `scarico` (memoria JS 95,4 / 84,8 MB) verdi. **Non fatti i filari dei vigneti**: margine di memoria finito.
 **Muretti dei tratti a piedi (26/12/2026, blocco 03 della coda, branch `coda-3-main`)**: anche i sentieri lastricati sospesi hanno il muretto e il piede
 arriva alla scarpata a 60 cm dal bordo: `difetti` «galleggia» da 19 a 11. Memoria: note dei prospetti non caricate e griglia dei riquadri liberata dopo la
 costruzione; archi di facciata meno fitti sul telefono. `simula` 0 case sulla strada, `interazioni` 88/88, `pages`, `prestazioni` (telefono «centro» 356 529)
