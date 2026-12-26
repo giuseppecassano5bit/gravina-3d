@@ -12481,6 +12481,33 @@
     "balconi": [[6.5,8.5,4.9,0.55,"#d0c6b4","#2b2723"]]
   },
   {
+    "fonte": "SV Via Museo, lato ovest in cima al vicolo (muro cieco)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): muro intonacato chiaro senza aperture, con un pluviale e due scarichi (non modellati). SV 16 Via Paranza Vigilanza, ott 2025, pano RN33Mn6gShPkRbWoyIt7TA; la cima del muro non si vede (non verificata). Vicolo largo circa 4 m: posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [155.2,253.5],
+    "b": [152.7,258.5],
+    "alto": 11.5,
+    "muro": "#e4d2ac",
+    "corpo": [2.5,"#b5a48a",8],
+    "apri": []
+  },
+  {
+    "fonte": "SV Via Museo, casa con le due porte ad arco",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa chiara: grande porta ad arco col cancello grigio, porticina ad arco accanto, un balcone con la porta-finestra, finestrella e porta-finestra in alto. SV 16 Via Paranza Vigilanza, ott 2025, pano RN33Mn6gShPkRbWoyIt7TA; vista di sbieco, quote indicative. Vicolo largo circa 4 m: posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [150.3,261.7],
+    "b": [151.8,263.6],
+    "alto": 10.9,
+    "muro": "#e4d2ac",
+    "corpo": [2.5,"#b5a48a",8],
+    "apri": [
+      {"t":"arco","x":[0.7],"y":0,"w":1.05,"h":3.4,"c":"#e8dcc0","p":"#8a8a86"},
+      {"t":"arco","x":[1.95],"y":0,"w":0.45,"h":2.6,"c":"#e8dcc0","p":"#7a7468"},
+      {"t":"pf","x":[0.85],"y":4.05,"w":0.9,"h":2.4,"c":"#e8dcc0","p":"#d8d4ca"},
+      {"t":"f","x":[0.35],"y":6.9,"w":0.4,"h":0.5,"c":"#e8dcc0","p":"#6a645a"},
+      {"t":"pf","x":[1],"y":8.2,"w":0.8,"h":1.6,"c":"#e8dcc0","p":"#8a8478"}
+    ],
+    "balconi": [[0.15,1.75,4.05,0.6,"#cbbc98","#2b2723"]]
+  },
+  {
     "fonte": "SV Via Museo, 17 Via Paranza Vigilanza (palazzo crema)",
     "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): palazzo crema in testa al vicolo: serramento a due ante chiare, finestrella con la grata e due finestre con le persiane marroni sotto il cappello di pietra. SV 17 Via Paranza Vigilanza, ott 2025, pano m8-_yNo8oijlmwA7NSAF2w. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, insegne e targhe non modellati.",
     "a": [152.9,265.1],
