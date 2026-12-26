@@ -1419,6 +1419,7 @@ const Tiles = {
     this.daInviare.push(mesh);
     Celle.chiudi(t, this.material);                    // fase 4, blocco 2: le celle da 60 m dentro il riquadro
     this._pesoCache?.clear();                          // memoria: serve solo mentre il riquadro si costruisce (i valori non cambiano)
+    t._fg = null;                                      // memoria (coda 03): la griglia si ricalcola identica se serve ancora
     if (t.fisso) t.roads = t.roadsFar = null;          // un riquadro fisso non si rifà mai
     this._corrente = null;
   },
@@ -1947,7 +1948,11 @@ const Tiles = {
       pal.stone ??= new THREE.Color('#dcd6c8');
       // blocco M3: nel sottopassaggio pedonale della stazione, da vicino, gradini veri dove la rampa supera il 12%
       if (edge.walk && !far && edge.under?.chain.walk && this._steps(tb, La, Ra, Lb, Rb, pal, plain)) continue;
-      if (edge.walk && !edge.dirt) { tb.quad(La, Ra, Rb, Lb, pal.stone, plain, [0, 1, 0]); continue; }
+      if (edge.walk && !edge.dirt) {                    // coda 03: anche i tratti a piedi hanno il muretto dove resterebbero sospesi
+        tb.quad(La, Ra, Rb, Lb, pal.stone, plain, [0, 1, 0]);
+        if (!far) { this._wall(t, tb, La, Lb, S, a, b); this._wall(t, tb, Ra, Rb, S, a, b); }
+        continue;
+      }
       const sa = a * edge.step, sb = b * edge.step, h = half + dash;
       const info = [kind, -half, h, sa, kind, half, h, sa, kind, half, h, sb, kind, -half, h, sb];
       tb.quad(La, Ra, Rb, Lb, white, info, [0, 1, 0]);
@@ -2021,11 +2026,13 @@ const Tiles = {
     // branch quote-dtm: anche a metà del tratto, dove la scarpata può essere più bassa che ai capi
     const me = (P[0] + Q[0]) / 2, mz = (P[2] + Q[2]) / 2, ym = this._meshY(me + (oa[0] + ob[0]) * 0.15, -(mz + (oa[1] + ob[1]) * 0.15));
     const giu = Math.max(0, (Math.min(ya, P[1]) + Math.min(yb, Q[1])) / 2 - ym);
-    if (P[1] - ya < 0.65 && Q[1] - yb < 0.65 && (P[1] + Q[1]) / 2 - ym < 0.65) return;
+    // coda 03: la scarpata può scendere ancora a 60 cm dal bordo, e il piede del muretto deve arrivare fin lì
+    const la = this._meshY(P[0] + oa[0] * 0.6, -(P[2] + oa[1] * 0.6)), lb = this._meshY(Q[0] + ob[0] * 0.6, -(Q[2] + ob[1] * 0.6));
+    if (P[1] - Math.min(ya, la) < 0.65 && Q[1] - Math.min(yb, lb) < 0.65 && (P[1] + Q[1]) / 2 - ym < 0.65) return;
     const c = this._wallCol ??= new THREE.Color('#c4ad80');
     const nx = (oa[0] + ob[0]) / 2, nz = (oa[1] + ob[1]) / 2;
-    tb.quad([P[0], Math.min(ya, P[1]) - 0.25 - giu, P[2]], [Q[0], Math.min(yb, Q[1]) - 0.25 - giu, Q[2]], [Q[0], Q[1], Q[2]], [P[0], P[1], P[2]], c, null, [nx, 0, nz]);
-    (t.walls ??= []).push([P[0], -P[2], Q[0], -Q[2], Math.min(ya, yb) - 0.25 - giu]);
+    tb.quad([P[0], Math.min(ya, la, P[1]) - 0.25 - giu, P[2]], [Q[0], Math.min(yb, lb, Q[1]) - 0.25 - giu, Q[2]], [Q[0], Q[1], Q[2]], [P[0], P[1], P[2]], c, null, [nx, 0, nz]);
+    (t.walls ??= []).push([P[0], -P[2], Q[0], -Q[2], Math.min(ya, yb, la, lb) - 0.25 - giu]);
   },
 
   /**

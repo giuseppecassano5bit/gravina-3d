@@ -95,7 +95,7 @@ const Dati = {
     CTR_ZONE.push(...d.zone.zone.map((z) => z.zona));
     EDIFICI.push(...d.edifici.edifici);
     Object.assign(FOTO_CASE, d.foto);
-    PROSPETTI.push(...d.prospetti.prospetti);
+    PROSPETTI.push(...d.prospetti.prospetti.map(({ nota, ...riga }) => riga));   // le note (quasi 200 mila caratteri) non servono a disegnare
   },
 
   /*
