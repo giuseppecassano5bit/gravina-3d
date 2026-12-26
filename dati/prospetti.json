@@ -11550,6 +11550,63 @@
       [1.6,10.2,6.6,0.8,"#a48f66","#a48f66",[],"tettoia"],
       [1.25,10.9,8.4,0.65,"#c98a70","#2c2a28"]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 10, apr 2025 (casa bianca alta con le nicchie ad arco)",
+    "nota": "Via Santa Sofia, lato nord-est (civico 10 per Google, «Via San Giovanni Evangelista»): casa alta e stretta intonacata di bianco. A terra la serranda grigia sotto la tettoietta di coppi, sul marcapiano il balcone col la porta-finestra a persiane marroni dentro la nicchia ad arco col cappello di pietra; sopra il secondo marcapiano un altro balcone con la porta-finestra dentro la nicchia col timpano spezzato; in cima la cornice e il parapetto della terrazza. SV 10 Via San Giovanni Evangelista, apr 2025: pano 5TFkKD6ZeolIpTRw_apLOg (heading 41, pitch -10, 20, 50). Contatori, cavi, lampione, cartello e auto non modellati; il portone ad arco a sinistra è un altro corpo (non modellato).",
+    "a": [77.3,161.3],
+    "b": [82.5,157.5],
+    "alto": 14.6,
+    "muro": "#e3ddd4",
+    "base": [0.45,"#bdb6aa"],
+    "corpo": [3,"#a98068"],
+    "cornici": [
+      [3.6,0.18,0.12,"#cfc7b8"],
+      [8.12,0.2,0.16,"#c6bcab"],
+      [12.9,0.5,0.35,"#cabfae"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.45],"y":0,"w":1.55,"h":2.9,"c":"#d3ccc0","p":"#8b8e91"},
+      {"t":"pf","x":[3.45],"y":4,"w":1.15,"h":2.1,"c":"#ebe5da","p":"#6c3f30","tim":"cappello"},
+      {"t":"ghiera","x":[3.45],"y":4,"w":2.2,"h":3.6,"c":"#d5ccbd"},
+      {"t":"pf","x":[3.45],"y":8.4,"w":0.95,"h":1.35,"c":"#ebe5da","p":"#6c3f30","tim":"triangolo"},
+      {"t":"ghiera","x":[3.45],"y":8.4,"w":2.1,"h":3.45,"c":"#d5ccbd"}
+    ],
+    "balconi": [
+      [1.75,4.65,3.45,0.35,"#8a6550","#8a6550",[],"tettoia"],
+      [1.95,4.75,4,0.45,"#cfc7ba","#2f2c2a"],
+      [2,4.75,8.35,0.45,"#cfc7ba","#2f2c2a"],
+      [0.15,6.25,14.6,0.06,"#c9bfae","#c9bfae",[],"cima"]
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 4, apr 2025 (casa bianca col portale e il balcone sulle mensole)",
+    "nota": "Via Santa Sofia, lato sud-ovest (civico 4 per Google, «Via San Giovanni Evangelista»): casa bianca di conci a tre piani. A terra il portale ad arco bianco col portone scuro e una finestrella a grata verso lo spigolo; al 1° piano la porta-finestra col balcone in ferro coi vasi, una finestrella a sinistra e una stretta a destra; al 2° il balcone sulle tre mensole di pietra, finestre ai lati e un marcapiano. SV 4 Via San Giovanni Evangelista, apr 2025: pano 7hKtTczWwa55S6udexkznA (heading 206, pitch -10, 20, 50). Il lampione, il pluviale, il cartello e le piante nei vasi non sono modellati; le finestre vicine allo spigolo sinistro e la quota del tetto sono indicative.",
+    "a": [105.3,129],
+    "b": [97.4,132.7],
+    "alto": 12.6,
+    "muro": "#dfdbd3",
+    "base": [0.45,"#b8b1a4"],
+    "corpo": [3,"#a98068"],
+    "cornici": [
+      [6.45,0.16,0.1,"#ebe7df"],
+      [12.3,0.3,0.2,"#cfc6b6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4.95],"y":0,"w":1.35,"h":2.6,"c":"#e6e2da","p":"#2c211c","fr":0.4},
+      {"t":"f","x":[0.55],"y":0.5,"w":0.75,"h":0.75,"c":"#d6d0c4","p":"#3a3630"},
+      {"t":"f","x":[0.6],"y":3.9,"w":0.8,"h":1.3,"c":"#d9d3c8","p":"#8c847a"},
+      {"t":"pf","x":[4.75],"y":2.8,"w":0.95,"h":2.35,"c":"#ece8e0","p":"#6e6a62"},
+      {"t":"f","x":[7.95],"y":3.35,"w":0.45,"h":0.95,"c":"#d9d3c8","p":"#5c5a54"},
+      {"t":"f","x":[0.95],"y":8.4,"w":0.9,"h":1.3,"c":"#ece8e0","p":"#8d867c","tim":"cappello"},
+      {"t":"f","x":[7.75],"y":5.7,"w":0.35,"h":0.4,"c":"#d9d3c8","p":"#6a665e"},
+      {"t":"pf","x":[4.55],"y":7.5,"w":0.9,"h":1.9,"c":"#ece8e0","p":"#bdb7ab"},
+      {"t":"f","x":[6.85],"y":7.9,"w":0.75,"h":0.75,"c":"#d9d3c8","p":"#76808a"}
+    ],
+    "balconi": [
+      [3,6.15,2.8,0.45,"#d5d0c6","#2f2d2b"],
+      [3.1,5.9,7.5,0.55,"#d5d0c6","#3a3836",[3.55,4.5,5.45]]
+    ]
   }
 ]
 }
