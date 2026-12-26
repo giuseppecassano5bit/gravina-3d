@@ -12961,6 +12961,27 @@
     "balconi": []
   },
   {
+    "fonte": "SV Via Giovanni Lopez, 29 (casa bianca con la finestra e il balcone alto)",
+    "nota": "Via Giovanni Lopez, lato sud-est verso il fondo: casa intonacata chiara: porta ad arco, balconcino, finestra alta, persiana bassa rossa e balcone con la porta-finestra in alto. SV 29 Via Giovanni Lopez, ott 2008 (l’unica copertura del tratto), pano ukyY1mfQcTJiqZWEcVABtw: posizioni indicative (±0,8 m). Cavi e fanali non modellati.",
+    "a": [339.3,134.9],
+    "b": [330.7,126],
+    "alto": 13.5,
+    "muro": "#dcd9d0",
+    "corpo": [2.5,"#a8876c",9],
+    "cornici": [[13.1,0.4,0.3,"#bcb6a8"]],
+    "apri": [
+      {"t":"arco","x":[0.55],"y":0,"w":0.95,"h":2.4,"c":"#cfcabc","p":"#3a3c38"},
+      {"t":"f","x":[6],"y":2.9,"w":1,"h":2.8,"c":"#cfcabc","p":"#a8884a"},
+      {"t":"garage","x":[6.4],"y":0,"w":1.6,"h":1.4,"c":"#cfcabc","p":"#8a3a30"},
+      {"t":"pf","x":[0.8],"y":4.3,"w":0.9,"h":2,"c":"#cfcabc","p":"#6a665c"},
+      {"t":"pf","x":[6.1],"y":9.3,"w":1.05,"h":2.8,"c":"#cfcabc","p":"#6a5a4a"}
+    ],
+    "balconi": [
+      [0.1,2.1,4.3,0.6,"#bcb6a8","#2b2723"],
+      [5,7.7,9.3,0.6,"#bcb6a8","#2b2723"]
+    ]
+  },
+  {
     "fonte": "SV Via Museo, 8 (casa crema con le tettoie di coppi e le persiane verdi)",
     "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Santa Maria la Nova): casa crema del civico 8: serranda da garage con la finestrella, due porte, due piani di balconi con le porte-finestre dalle persiane verdi, ognuna sotto la sua tettoia di coppi. La tettoia sopra la porta, vista a circa 2,8 m, è alzata a 3,25 m. SV 9 Via Santa Maria la Nova, giu 2022, pano qKGTV0l2CcAnoWPVvnvO6A. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, cartelli e piante non modellati.",
     "a": [161,173.6],
@@ -13335,6 +13356,29 @@
     "balconi": [
       [0.1,2.7,3.7,0.75,"#b8b0a0","#9a6a60"],
       [0.1,2.9,6.2,0.75,"#b8b0a0","#8aa090"]
+    ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 3 lato sud-est (muro col balcone di ferro)",
+    "nota": "Via Giovanni Lopez: muro intonacato ocra-grigio: finestra bassa e larga con la grata, due balconi di ferro battuto con la porta-finestra, vecchia porta di legno grigio ad arco verso sud, due fasce in alto. SV 3 Via Giovanni Lopez, gen 2012, pano SrWCaTDU6OiJpiA3XyULdA. Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [330.7,126],
+    "b": [327.4,121],
+    "alto": 12,
+    "muro": "#bab09c",
+    "corpo": [2.5,"#a8876c",8],
+    "cornici": [
+      [8.1,0.2,0.12,"#8a8272"],
+      [9.5,0.25,0.14,"#8a8272"]
+    ],
+    "apri": [
+      {"t":"pf","x":[1.8],"y":3.6,"w":1,"h":2.5,"c":"#c8c2b0","p":"#c8c4b4"},
+      {"t":"f","x":[3.3],"y":0.6,"w":1.4,"h":0.75,"c":"#c8c2b0","p":"#4a5250"},
+      {"t":"arco","x":[5.25],"y":0,"w":0.95,"h":2.6,"c":"#b8b0a0","p":"#8a8e8c"},
+      {"t":"pf","x":[5],"y":3.6,"w":1,"h":2.4,"c":"#c8c2b0","p":"#c8c4b4"}
+    ],
+    "balconi": [
+      [0.9,2.7,3.6,0.6,"#a89c84","#3a3a3a"],
+      [4.15,5.95,3.6,0.6,"#a89c84","#3a3a3a"]
     ]
   },
   {
