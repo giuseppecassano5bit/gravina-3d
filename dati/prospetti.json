@@ -13448,6 +13448,29 @@
       {"t":"f","x":[6],"y":6,"w":0.4,"h":0.4,"c":"#d8d4c8","p":"#3a342c","fr":0.06}
     ],
     "balconi": [[0.15,5.2,3.6,0.8,"#8a847c","#4a443c"]]
+  },
+  {
+    "fonte": "SV Via Museo, in fondo verso sud (casa bianca con la loggia)",
+    "nota": "Via Museo, il fronte che chiude il vicolo a sud del civico 2: casa bianca con la grande loggia ad arco chiusa dall’inferriata, porta scura sopra, finestrella con la grata al piano terra. SV 2 Via Santa Maria la Nova, giu 2022, pano cHaEeP1F2Dyxwo1FfgWKxw (raddrizzata sulla corda del fronte curvo, vista di sbieco a circa 14 m); la parte sinistra del fronte è coperta dalla casa vicina (non verificata).",
+    "a": [159.1,134.1],
+    "b": [151.6,141.3],
+    "alto": 11.5,
+    "muro": "#ded8c8",
+    "corpo": [2.5,"#b5a48a",8],
+    "cornici": [
+      [7.3,0.14,0.08,"#cfc6b0"],
+      [11.2,0.3,0.2,"#c8bfa8"]
+    ],
+    "apri": [
+      {"t":"loggia","x":[8.55],"y":3.3,"w":2.9,"h":3.5,"c":"#d8d0bc","p":"#4a4238"},
+      {"t":"pf","x":[9.6],"y":7.6,"w":0.9,"h":2.1,"c":"#cfc8b6","p":"#5a3a2a"},
+      {"t":"f","x":[9.5],"y":0.7,"w":0.8,"h":0.75,"c":"#b8ac90","p":"#3a342c"}
+    ],
+    "balconi": [
+      [7.15,9.95,3.3,0.12,"#cfc6b0","#4a443c"],
+      [7.15,9.95,4.25,0.12,"#cfc6b0","#4a443c"],
+      [7.15,9.95,5.2,0.12,"#cfc6b0","#4a443c"]
+    ]
   }
 ]
 }
