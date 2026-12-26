@@ -18830,6 +18830,23 @@
       [0.2,6.3,7.5,1,"#dcd6c8","#dcd6c8",null,"tettoia"],
       [0.8,5.8,8,0.45,"#cfc0a0","#3a3430"]
     ]
+  },
+  {
+    "fonte": "SV 48 Via XXIV Maggio, ott 2025 (casa ocra con la pergola)",
+    "nota": "Via Ventiquattro Maggio 42-44 (lato ovest): casa ocra col portone bruno, finestra con gli scuri al primo piano e terrazza in cima (la pergola di legno non è modellata, solo la ringhiera). SV 48 Via XXIV Maggio, ott 2025, pano prS9Yr3Zyl8WCZKryt6VpQ (heading 244). Posizioni ±1 m.",
+    "a": [287.4,-276.9],
+    "b": [284.4,-271.1],
+    "alto": 10.4,
+    "muro": "#d9b06e",
+    "base": [1,"#c4a274"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [[10.2,0.2,0.2,"#c99c62"]],
+    "apri": [
+      {"t":"porta","x":[2.8],"y":0,"w":2.2,"h":3.4,"c":"#cdb084","p":"#5e3a2c","fr":0.22},
+      {"t":"f","x":[3.7],"y":5.9,"w":1.15,"h":1.6,"c":"#e2cfa4","p":"#dcd8cc"},
+      {"t":"f","x":[5.7],"y":4.8,"w":0.5,"h":0.6,"c":"#e2cfa4","p":"#4a4438","fr":0.06}
+    ],
+    "balconi": [[0.1,6.4,10.4,0.05,"#c99c62","#6a3428",null,"cima"]]
   }
 ]
 }
