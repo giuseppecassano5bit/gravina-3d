@@ -83,6 +83,15 @@ const VIE_ALBERI = [
   { via: 'Via Maurizio Lettieri', lato: 'est', tipo: 'palla', nord: [640, 720], passo: 14 },          // 59 Via M. Lettieri
   { via: 'Via Maurizio Lettieri', lato: 'ovest', tipo: 'palla', nord: [640, 720], passo: 14 },
   { via: 'Via Luigi Cadorna', lato: 'est', tipo: 'palla', nord: [430, 500], passo: 14 },              // 70 Via L. Cadorna
+  // blocco 10, quinto giro (mag e ott 2025)
+  { via: 'Via Antonio Punzi', lato: 'ovest', tipo: 'palla', nord: [400, 540], passo: 12 },            // 68 e 99 Via A. Punzi
+  { via: 'Via Antonio Punzi', lato: 'est', tipo: 'palla', nord: [590, 650], passo: 12 },              // 93
+  { via: 'Via Cardinale Fini', lato: 'est', tipo: 'palla', nord: [585, 660], passo: 12 },             // 4 Via L. Maiorana
+  { via: 'Via Annibale Moles', lato: 'nord', tipo: 'palla', est: [-40, 70], passo: 11 },              // 4 Via Dante: sui due lati
+  { via: 'Via Annibale Moles', lato: 'sud', tipo: 'palla', est: [-40, 70], passo: 11 },
+  { via: 'Via Annibale Moles', lato: 'sud', tipo: 'palla', est: [340, 400], passo: 11, colore: 'rosso' }, // 104 C.so A. Moro
+  { via: 'Via Annibale Moles', lato: 'nord', tipo: 'palla', est: [340, 400], passo: 11 },
+  { via: 'Via Casale', lato: 'sud', tipo: 'palla', est: [1050, 1190], passo: 9 },                     // 251 Via Casale: filare fitto
 ];
 for (const fila of FILE_VILLA) {
   for (const [u0, u1] of fila.seg) {
@@ -132,6 +141,11 @@ const VIE_ARREDO = [
   { via: 'Via Ludovico Maiorana', lati: ['sud'], tipo: 'palo', est: [60, 300], passo: 45 },        // 01 e capo ovest
   { via: 'Via Ludovico Maiorana', lati: ['sud'], tipo: 'pastorale', est: [350, 420], passo: 30 },  // 71
   { via: 'Via Maurizio Lettieri', lati: ['est'], tipo: 'palo', nord: [740, 880], passo: 45 },      // 67 e 128
+  { via: 'Via Antonio Punzi', tipo: 'sospesa', nord: [380, 470], passo: 45 },                      // 68 Via A. Punzi
+  { via: 'Via San Domenico', tipo: 'sospesa', est: [640, 800], passo: 55 },                        // 47 Via S. Domenico
+  { via: 'Via Antonio Punzi', lati: ['ovest'], tipo: 'palo', nord: [590, 650], passo: 40 },        // 93
+  { via: 'Via Cardinale Fini', lati: ['est'], tipo: 'palo', nord: [585, 690], passo: 45 },         // 4 Via L. Maiorana
+  { via: 'Via Francesco Baracca', lati: ['ovest'], tipo: 'palo', nord: [500, 600], passo: 45 },    // 73 Via F. Baracca
   { via: 'Via Cassese', lati: ['est'], tipo: 'dissuasore', nord: [68, 108], passo: 3 },            // 29 Via P. Cassese (gen 2012): paletti neri
 ];
 /**
