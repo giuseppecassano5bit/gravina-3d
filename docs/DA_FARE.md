@@ -1,3 +1,7 @@
+**Muretti a secco a nord-ovest (26/12/2026, blocco 08 della coda, branch `coda-8-main`)**: i muretti della CTR (volo 2006) nella campagna a
+nord-ovest, solo da vicino; altezza 0,7 m e colore indicativi. `simula` 0 case sulla strada, `interazioni` 88/88, `pages`, `difetti`, `prestazioni`
+(telefono «centro» 358 913 su 360 000) e `scarico` (memoria JS 95,4 / 84,8 MB) verdi. **Non fatti i filari dei vigneti**: margine di memoria finito.
+
 **Memoria JS (25/12/2026, blocco 02, branch `coda-2-memoria`)**: negli strati tenuti dei riquadri `aInfo` è a tabella, senza perdite (`impronta` identica).
 Nel giro di `scarico` il massimo sul PC scende da 96,0 a 93,8 MB (telefono 84). `simula`, `interazioni`, `pages`, `prestazioni` e `scarico` verdi.
 
