@@ -12170,6 +12170,55 @@
       [1.9,4.9,9.4,0.65,"#bdb6a8","#3c4248"],
       [2.1,4.1,12.3,0.2,"#bdb6a8","#3c4248"]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia, apr 2025 (magazzino di conci col portone rosso)",
+    "nota": "Via Santa Sofia 5 (per Google «Via Abate Clemente»), lato ovest: il vecchio magazzino basso di conci col portone rosso ad arco sotto la ghiera, le modanature e la cornice annerita in cima. SV 6 Via Abate Clemente, apr 2025: pano aWHtfCL_7tOL7WHcCW4S2Q (heading 263 e 270, pitch -10, 20, 48). Il pluviale, i fili, la targa e le scritte sul muro non modellati.",
+    "a": [48.4,194.6],
+    "b": [48.5,200.4],
+    "alto": 6.1,
+    "muro": "#d6cfbe",
+    "base": [1.1,"#b9b4a8"],
+    "corpo": [2.5,"#9d8a72"],
+    "cornici": [
+      [3.9,0.12,0.07,"#bfb8a6"],
+      [4.7,0.14,0.09,"#b3ab98"],
+      [5.65,0.45,0.18,"#8d877a"]
+    ],
+    "apri": [{"t":"arco","x":[2.55],"y":0,"w":1.3,"h":2.8,"c":"#e0dac9","p":"#7e2f26","fr":0.25}]
+  },
+  {
+    "fonte": "SV Via Santa Sofia, apr 2025 (seguito del magazzino di conci)",
+    "nota": "Via Santa Sofia, lato ovest, il seguito del magazzino: breve tratto di conci con la cornice annerita. SV 6 Via Abate Clemente, apr 2025: pano aWHtfCL_7tOL7WHcCW4S2Q (heading 270 e 300). Visto di sbieco: nessuna apertura rilevata.",
+    "a": [48.5,202.4],
+    "b": [48.6,204.4],
+    "alto": 6.1,
+    "muro": "#d6cfbe",
+    "base": [1.1,"#b9b4a8"],
+    "corpo": [2,"#9d8a72"],
+    "cornici": [
+      [4.7,0.14,0.09,"#b3ab98"],
+      [5.65,0.45,0.18,"#8d877a"]
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 3, apr 2025 (casa gialla col lungo balcone)",
+    "nota": "Via Santa Sofia 1-3 (per Google «Via Abate Clemente»), lato ovest: casa gialla ristrutturata con la porta del 1 e la serranda, il portone marrone del 3, la lesena chiara d'angolo, il lungo balcone del 1° piano con la ringhiera a rombi e la porta-finestra. SV 6 Via Abate Clemente, apr 2025: pano aWHtfCL_7tOL7WHcCW4S2Q (heading 263, pitch -10, 20, 48). Visto di sbieco: misure indicative; condizionatore, cassette e fili non modellati.",
+    "a": [47.2,186.6],
+    "b": [48.5,193.4],
+    "alto": 8.4,
+    "muro": "#e2cc94",
+    "base": [0.35,"#bfae86"],
+    "corpo": [3,"#a9705a"],
+    "lesene": [[6.25,0,4,0.55,"#eadfd2"]],
+    "cornici": [[8.1,0.3,0.2,"#cbb98e"]],
+    "apri": [
+      {"t":"porta","x":[1.6],"y":0,"w":0.85,"h":2.5,"c":"#d8c08a","p":"#5a3a30"},
+      {"t":"garage","x":[2.5],"y":0,"w":0.8,"h":2.5,"c":"#d8c08a","p":"#8b8d8f"},
+      {"t":"porta","x":[5.15],"y":0,"w":1,"h":2.3,"c":"#e6d8c4","p":"#5d3b2f"},
+      {"t":"pf","x":[5.45],"y":4.1,"w":0.9,"h":2.4,"c":"#e6d8c4","p":"#dfe3e4"}
+    ],
+    "balconi": [[0.1,5.9,4.1,0.8,"#e9e2d2","#3b3633"]]
   }
 ]
 }
