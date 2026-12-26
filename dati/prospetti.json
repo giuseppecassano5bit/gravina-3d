@@ -18764,6 +18764,31 @@
       [2.1,4.8,8.6,0.65,"#d9cfb6","#3a3632"]
     ],
     "lesene": [[6.55,0,11.8,0.45,"#efe7d2"]]
+  },
+  {
+    "fonte": "SV 54 Via XXIV Maggio, mag 2025 (palazzina beige coi balconi rossi)",
+    "nota": "Via Ventiquattro Maggio 50-54 (lato ovest): palazzina moderna rivestita di lastre beige: serranda, portone e garage a piano terra; al primo e al secondo piano un lungo balcone col parapetto in muratura a sinistra e la ringhiera rossa (ondulata al secondo), tetto piano sporgente. SV 54 Via XXIV Maggio, mag 2025, pano ilScUZKW88dvvsC1_gY6wg (heading 244, pitch 24 e 50). Aperture del secondo piano indicative (nascoste dal solaio); fregi di metallo sulle ringhiere non modellati. Posizioni ±1 m.",
+    "a": [302.7,-306.3],
+    "b": [296.8,-294.8],
+    "alto": 12,
+    "muro": "#cfc6b4",
+    "base": [3.9,"#b7ad9c"],
+    "corpo": [4,"#a89c8a"],
+    "cornici": [[11.3,0.35,0.6,"#ece7da"]],
+    "apri": [
+      {"t":"garage","x":[2.3],"y":0,"w":2.3,"h":3.2,"c":"#d8d0bc","p":"#c4c2bc"},
+      {"t":"porta","x":[5.9],"y":0,"w":1.2,"h":3,"c":"#d8cda8","p":"#7a4a30"},
+      {"t":"garage","x":[9.9],"y":0,"w":2.3,"h":3.2,"c":"#d8d0bc","p":"#c4c2bc"},
+      {"t":"f","x":[1.9,10.8],"y":5.5,"w":1.1,"h":1.6,"c":"#ddd5c0","p":"#8a7a5c"},
+      {"t":"pf","x":[5.2,8.1],"y":4.5,"w":1.1,"h":2.6,"c":"#ddd5c0","p":"#8a6a3c"},
+      {"t":"pf","x":[1.9,5.2,8.1,10.8],"y":7.9,"w":1.1,"h":2.5,"c":"#ddd5c0","p":"#8a6a3c"}
+    ],
+    "balconi": [
+      [0.1,3.5,4.5,0.9,"#e8e3d6","#c9c0ae",null,"pieno"],
+      [3.5,12.8,4.5,0.9,"#e8e3d6","#a4553c"],
+      [0.1,3.6,7.9,0.9,"#e8e3d6","#c9c0ae",null,"pieno"],
+      [3.6,12.8,7.9,0.9,"#e8e3d6","#a4553c"]
+    ]
   }
 ]
 }
