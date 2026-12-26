@@ -12399,6 +12399,25 @@
     ]
   },
   {
+    "fonte": "SV Via Museo, civico 5 (casa rosa col balcone)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa rosa su zoccolo di pietra: finestra con la grata, balcone sui modiglioni con la porta-finestra. SV 5 Via Paranza Vigilanza, ott 2025, pano 5J5jA9RuZ_mjgaF-skh7DQ. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, insegne e targhe non modellati.",
+    "a": [159.31,239.49],
+    "b": [156.61,230.39],
+    "alto": 11,
+    "muro": "#e2b2aa",
+    "corpo": [2.5,"#b5a48a",8],
+    "base": [4.85,"#d2ba8a"],
+    "cornici": [
+      [4.85,0.18,0.1,"#e8d8d0"],
+      [10.6,0.35,0.2,"#e8d8d0"]
+    ],
+    "apri": [
+      {"t":"f","x":[6.3],"y":2.75,"w":1,"h":1.5,"c":"#c9b488","p":"#6a7a5a"},
+      {"t":"pf","x":[6.6],"y":5.2,"w":1,"h":2.5,"c":"#eee4dc","p":"#d8d4ca"}
+    ],
+    "balconi": [[5.2,8.6,5.2,0.55,"#c8bca4","#2b2723"]]
+  },
+  {
     "fonte": "SV Via Museo, civico 7 di fronte (casa rosa con la serranda)",
     "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa rosa: serranda con la cornice chiara, finestra sul davanzale e terrazza con la ringhiera. SV 7 Via Paranza Vigilanza, ott 2025, pano YzMqNL4_BwIZDJOSRrnx7Q. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, insegne e targhe non modellati.",
     "a": [161.7,246.5],
