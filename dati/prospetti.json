@@ -12557,6 +12557,72 @@
       [0.6,3.25,4.6,0.6,"#c6b89a","#3f4a4c"],
       [0.9,2.95,9.85,0.5,"#c6b89a","#3f4a4c"]
     ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (porta verde col balcone di ferro)",
+    "nota": "Via Scale Lunghe, angolo dello slargo: palazzo alto di pietra chiara col portale ad arco in conci (serranda), il balcone al primo piano con la portafinestra, la finestrella e la grata, al secondo il balcone rosso; a sinistra la porta-finestra verde col balcone di ferro e la finestra blu in alto. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ 40.8181274,16.4171938 (heading 180). Cartello stradale, avvisi di vendita, cavi e pluviali non modellati.",
+    "a": [325.1,77.8],
+    "b": [319.1,77.2],
+    "alto": 14.5,
+    "muro": "#d8cfbd",
+    "base": [0.6,"#bfb29a"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [9.2,0.15,0.1,"#c6bba4"],
+      [14.1,0.35,0.3,"#c6bba4"]
+    ],
+    "apri": [
+      {"t":"pf","x":[0.95],"y":4.2,"w":1.15,"h":2.8,"c":"#cfc4aa","p":"#2f5a3e"},
+      {"t":"f","x":[0.85],"y":10.3,"w":1,"h":2.4,"c":"#cfc4aa","p":"#565070"}
+    ],
+    "balconi": [
+      [0.05,2.55,4.2,0.75,"#b9ad93","#2e2a26"],
+      [0.05,1.9,7.95,0.5,"#b9ad93","#b9ad93",[],"tettoia"],
+      [5.05,5.98,4.35,0.75,"#b9ad93","#2e2a26"],
+      [5.3,5.98,9,0.7,"#a89c84","#8a2a22"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (portale ad arco in conci)",
+    "nota": "Via Scale Lunghe, angolo dello slargo: palazzo alto di pietra chiara col portale ad arco in conci (serranda), il balcone al primo piano con la portafinestra, la finestrella e la grata, al secondo il balcone rosso; a sinistra la porta-finestra verde col balcone di ferro e la finestra blu in alto. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ 40.8181274,16.4171938 (heading 180). Cartello stradale, avvisi di vendita, cavi e pluviali non modellati.",
+    "a": [319.1,77.2],
+    "b": [314.93,76.13],
+    "alto": 14.5,
+    "muro": "#d8cfbd",
+    "base": [3.9,"#d0bd93"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[14.1,0.35,0.3,"#c6bba4"]],
+    "apri": [
+      {"t":"arco","x":[1],"y":0,"w":1.75,"h":3.1,"c":"#cdb888","p":"#6a5a48"},
+      {"t":"pf","x":[0.85],"y":4.4,"w":1.2,"h":2.85,"c":"#cfc4aa","p":"#e4e0d6"},
+      {"t":"f","x":[2.9],"y":5,"w":0.45,"h":0.75,"c":"#cfc4aa","p":"#4a4038","fr":0.08},
+      {"t":"f","x":[3.15],"y":0.3,"w":0.5,"h":2.35,"c":"#cfc4aa","p":"#4a4038","fr":0.08},
+      {"t":"pf","x":[1],"y":9,"w":1.1,"h":2.6,"c":"#cfc4aa","p":"#7a3a2a"}
+    ],
+    "balconi": [
+      [0.02,2.6,4.35,0.75,"#b9ad93","#2e2a26"],
+      [0.02,2.9,9,0.7,"#a89c84","#8a2a22"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Scale Lunghe, lug 2022 (casa bassa con le tettoie di coppi)",
+    "nota": "Via Scale Lunghe, angolo dello slargo: palazzo alto di pietra chiara col portale ad arco in conci (serranda), il balcone al primo piano con la portafinestra, la finestrella e la grata, al secondo il balcone rosso; a sinistra la porta-finestra verde col balcone di ferro e la finestra blu in alto. SV 23 Via Scale Lunghe, lug 2022, pano FAW4U2v3-xn13oBvVowcCQ 40.8181274,16.4171938 (heading 180). Cartello stradale, avvisi di vendita, cavi e pluviali non modellati.",
+    "a": [314.93,76.13],
+    "b": [312.1,75.4],
+    "alto": 9.5,
+    "muro": "#e6e0d2",
+    "base": [0.5,"#c6b89c"],
+    "corpo": [2,"#a8876c"],
+    "cornici": [[9.2,0.25,0.2,"#b5764e"]],
+    "apri": [
+      {"t":"porta","x":[1],"y":0,"w":0.9,"h":2.4,"c":"#d8ceb6","p":"#6a4a34"},
+      {"t":"f","x":[1.1],"y":6,"w":0.65,"h":1.35,"c":"#d8ceb6","p":"#7a6450","fr":0.08},
+      {"t":"f","x":[0.9],"y":3.95,"w":0.7,"h":0.95,"c":"#d8ceb6","p":"#5a4a3a","fr":0.08}
+    ],
+    "balconi": [
+      [0.15,1.85,5.15,0.4,"#a4603c","#a4603c",[],"tettoia"],
+      [0.45,1.8,7.75,0.4,"#a4603c","#a4603c",[],"tettoia"]
+    ]
   }
 ]
 }
