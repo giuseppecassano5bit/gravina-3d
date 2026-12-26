@@ -1,3 +1,13 @@
+**Vie viste dal vero, terzo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-rilievo`, solo in locale)**: dieci vie guardate su Street View nelle due direzioni.
+- Modellati: Via Fontana la Stella (alberi e lampioni a pastorale sul marciapiede nord), Via F. Meninni (lampade sospese fra est 640 e 900), lanterne a muro in
+  Via Santa Sofia, Calderoni, Casalnuovo, Borgo, D. Cristiani, San Nicola, D'Ales e Ingannamorte (`VIE_LANTERNE`), paletti lungo il parapetto di Via Calderoni.
+  Sono nello strato dettagli o nelle lanterne a istanze già esistenti: nessuna mesh nuova.
+- **Non verificato / non fatto**: piani, marciapiedi, pavimentazione e colori delle dieci vie; giardini dietro il muro di Via Fontana la Stella; vasi di Via Calderoni;
+  casa gialla di Via Calderoni e palazzo rosso fra Via D'Ales e Via Cassese (colori non modellati); Via Casalnuovo e Via Ingannamorte solo su panorami del 2012.
+  Il resto delle vie di `docs/vie_4_12.csv` resta `non verificato` (alcune righe hanno ancora testi scritti senza fonte: non usarli).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 493 982 e «centro» 452 387
+  triangoli, telefono «centro» 342 881, massimo 74 draw call; memoria JS nel giro di `scarico` fino a 94,5 MB sul PC.
+
 **Facciate dentro i limiti (26/12/2026, branch `coda-6-facciate`, solo in locale)**: 805 righe, con `origin/main` unito (blocco 03 e muretti), nessuna riga tolta.
 - Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 492 718 e «centro» 451 243 triangoli
   (erano 508 834 e 493 853), telefono «centro» 342 377 (era 368 847), massimo 74 draw call; memoria JS nel giro di `scarico` 94,1 MB sul PC (era 99,9) e 84 sul telefono.
