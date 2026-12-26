@@ -18302,6 +18302,30 @@
       [0.1,5.6,7.6,0.85,"#e2dcc6","#55524e"],
       [0.1,5.6,10.7,0.85,"#e2dcc6","#55524e"]
     ]
+  },
+  {
+    "fonte": "SV 11 Via XXIV Maggio, mag 2025 (16-18, portone ad arco grigio)",
+    "nota": "Via Ventiquattro Maggio 16-18 (lato ovest): intonaco crema, porticina ad arco (18) con la finestrella con la grata sopra, grande portone ad arco grigio-verde con la cornice e la chiave (16), tre balconi di ferro bruno (il primo più largo) con due porte-finestre con gli scuri di legno al primo piano. SV 11 Via XXIV Maggio, mag 2025, pano Y8aL3dH7Gp_pZx2o8vLAig 40.8156967,16.4163393 (heading 244, pitch 22 e 48) e pano lh6n5Gdh-U2OuTthdDu-nQ. Porte-finestre del secondo e terzo piano indicative (nascoste dai solai); cassette, cavi e cartelli non modellati. Posizioni lungo il muro ±1 m.",
+    "a": [247.1,-195.8],
+    "b": [244.5,-190.4],
+    "alto": 13.2,
+    "muro": "#e6dabe",
+    "base": [1.1,"#d9d2c2"],
+    "corpo": [4,"#b09478"],
+    "cornici": [[13,0.2,0.2,"#d6ccb0"]],
+    "apri": [
+      {"t":"arco","x":[0.9],"y":0,"w":0.8,"h":2.6,"c":"#ddd2b8","p":"#8b958e"},
+      {"t":"f","x":[0.9],"y":3.2,"w":0.65,"h":0.8,"c":"#ddd2b8","p":"#5a5248"},
+      {"t":"arco","x":[3.6],"y":0,"w":1.8,"h":3.6,"c":"#ddd2b6","p":"#7f8a82","fr":0.3},
+      {"t":"pf","x":[1.8,4.2],"y":4.5,"w":1,"h":2.4,"c":"#d9ceb2","p":"#8a5a32"},
+      {"t":"pf","x":[1.8,4.2],"y":7.7,"w":1,"h":2.3,"c":"#d9ceb2","p":"#8a5a32"},
+      {"t":"pf","x":[1.8,4.2],"y":10.7,"w":1,"h":2.2,"c":"#d9ceb2","p":"#8a5a32"}
+    ],
+    "balconi": [
+      [0.6,5.6,4.5,0.85,"#d8cfb8","#6e4a3a"],
+      [1,5.6,7.7,0.8,"#d8cfb8","#6e4a3a"],
+      [1.2,5.6,10.7,0.75,"#d8cfb8","#6e4a3a"]
+    ]
   }
 ]
 }
