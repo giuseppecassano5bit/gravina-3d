@@ -1,4 +1,12 @@
-**Vie viste dal vero, quarto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto2`, solo in locale)**: altre dieci vie e un tratto di Via F. Meninni.
+**Vie viste dal vero, quinto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto3`)**: dieci corsi e viali della città.
+- Modellati: Corso C. Musacchio (lampade sospese), Via A. De Gasperi, Viale R. Margherita, Via Tripoli e Via Bari (alberi, pali; a Via Bari anche lampade
+  sospese e una panchina), Via Falcone e Borsellino (filari radi), Via Pozzo Pateo (pali). Spinazzola, Goito e Viale Cimitero: niente da cambiare.
+- **Non verificato**: un panorama ogni 150-300 m, non ogni 60-80 m: estremi dei filari e passi sono indicativi. Piani, colori, marciapiedi e pavimentazione
+  non guardati. Via Spinazzola non vista nel tratto a sud del civico 24.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 494 414 e «centro» 452 939
+  triangoli, telefono «centro» 343 313, massimo 72 draw call; memoria JS nel giro di `scarico` fino a 94,4 MB sul PC.
+
+**Vie viste dal vero, quarto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto2`)**: altre dieci vie e un tratto di Via F. Meninni.
 - Modellati: lanterne a muro in Via Cassese, Fighera, Scale Lunghe, Lopez, Seminario Vecchio, Orsini, Santa Cecilia, Meucci e Larghetto San Francesco
   (`VIE_LANTERNE`), paletti in Via Cassese, lampada sospesa al civico 255 di Via Meninni. Via Civita: niente da cambiare. Nessuna mesh nuova.
 - **Non verificato / non fatto**: piani, marciapiedi, pavimentazione e colori; arco e panchina di Larghetto San Francesco; vasi di Via Santa Cecilia; paletti
@@ -7,7 +15,7 @@
 - Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 494 414 e «centro» 452 819
   triangoli, telefono «centro» 343 313, massimo 74 draw call; memoria JS nel giro di `scarico` fino a 94,4 MB sul PC.
 
-**Vie viste dal vero, terzo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-rilievo`, solo in locale)**: dieci vie guardate su Street View nelle due direzioni.
+**Vie viste dal vero, terzo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-rilievo`)**: dieci vie guardate su Street View nelle due direzioni.
 - Modellati: Via Fontana la Stella (alberi e lampioni a pastorale sul marciapiede nord), Via F. Meninni (lampade sospese fra est 640 e 900), lanterne a muro in
   Via Santa Sofia, Calderoni, Casalnuovo, Borgo, D. Cristiani, San Nicola, D'Ales e Ingannamorte (`VIE_LANTERNE`), paletti lungo il parapetto di Via Calderoni.
   Sono nello strato dettagli o nelle lanterne a istanze già esistenti: nessuna mesh nuova.
@@ -17,7 +25,7 @@
 - Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 493 982 e «centro» 452 387
   triangoli, telefono «centro» 342 881, massimo 74 draw call; memoria JS nel giro di `scarico` fino a 94,5 MB sul PC.
 
-**Facciate dentro i limiti (26/12/2026, branch `coda-6-facciate`, solo in locale)**: 805 righe, con `origin/main` unito (blocco 03 e muretti), nessuna riga tolta.
+**Facciate dentro i limiti (26/12/2026, branch `coda-6-facciate`)**: 805 righe, con `origin/main` unito (blocco 03 e muretti), nessuna riga tolta.
 - Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 492 718 e «centro» 451 243 triangoli
   (erano 508 834 e 493 853), telefono «centro» 342 377 (era 368 847), massimo 74 draw call; memoria JS nel giro di `scarico` 94,1 MB sul PC (era 99,9) e 84 sul telefono.
 - Come: dai parallelepipedi e dalle sagome vicine dei prospetti si tolgono le facce che non si vedono (contro il muro, coperte o di pochi centimetri);
