@@ -11963,6 +11963,44 @@
       [0.55,3.6,4.4,0.6,"#d9d1be","#e0d9c6",[0.7,1.15,1.6,2.05,2.5,2.95,3.4]],
       [0.55,3.6,5.45,0.55,"#d9d1be","#d9d1be",[],"tettoia"]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 14, apr 2025 (casa di conci imbiancati con le grate)",
+    "nota": "Via Santa Sofia 14, lato nord-est: casa di conci imbiancati con lo zoccolo grigio. A terra la porta del 14, lo sportello, la finestrella con la grata e la finestra con la grata nella cornice di pietra; la cornice marcapiano; al 1° piano le finestre con le imposte marroni; in alto i balconcini. SV 27 Via San Giovanni Evangelista, apr 2025: pano tkrAnNXFvklw5NfvFNDegQ (heading 45 e 90, pitch -10, 22, 52). Vicolo stretto: piani alti visti di sotto, indicativi. Cassette, tubi e cavi non modellati.",
+    "a": [64,170.5],
+    "b": [72.95,161.63],
+    "alto": 12.6,
+    "muro": "#d6d4cd",
+    "base": [2,"#a9a49a"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [5.05,0.3,0.16,"#b5b0a3"],
+      [12.1,0.45,0.25,"#bcb4a3"]
+    ],
+    "apri": [
+      {"t":"porta","x":[7.7],"y":0,"w":0.9,"h":2.5,"c":"#cfcbc0","p":"#4a2620"},
+      {"t":"f","x":[11.05],"y":2.05,"w":0.5,"h":0.7,"c":"#c3bfb5","p":"#2e2b28","fr":0.07},
+      {"t":"f","x":[7.6],"y":5.5,"w":1.2,"h":1.85,"c":"#dcd8cd","p":"#5a3327"},
+      {"t":"f","x":[11.35],"y":5.45,"w":0.95,"h":1.25,"c":"#dcd8cd","p":"#5a3327"},
+      {"t":"pf","x":[1.3],"y":8.85,"w":0.95,"h":2.2,"c":"#d4cfc2","p":"#5a3327"},
+      {"t":"pf","x":[7.4],"y":9,"w":0.95,"h":2.2,"c":"#d4cfc2","p":"#5a3327"}
+    ],
+    "balconi": [
+      [0.35,2.3,8.85,0.45,"#b9b2a2","#4a4642"],
+      [6.3,8.6,9,0.45,"#b9b2a2","#4a4642"]
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 14, apr 2025 (terrazza con la ringhiera rossa)",
+    "nota": "Via Santa Sofia 14, il seguito della casa imbiancata con la terrazza: la finestra con la grata nella cornice di pietra e sopra la ringhiera rossa della terrazza. SV 27 Via San Giovanni Evangelista, apr 2025: pano tkrAnNXFvklw5NfvFNDegQ (heading 45 e 90). Il corpo arretrato oltre la terrazza, con la tettoia e gli archi, non è modellato.",
+    "a": [72.95,161.63],
+    "b": [75.4,159.2],
+    "alto": 5.35,
+    "muro": "#d6d4cd",
+    "base": [2,"#a9a49a"],
+    "cornici": [[5.05,0.3,0.16,"#b5b0a3"]],
+    "apri": [{"t":"f","x":[1.4],"y":2.05,"w":0.95,"h":0.85,"c":"#d3cfc4","p":"#2e2b28","fr":0.3}],
+    "balconi": [[0.15,3.3,5.35,0.08,"#b5b0a3","#7a3a30",[],"cima"]]
   }
 ]
 }
