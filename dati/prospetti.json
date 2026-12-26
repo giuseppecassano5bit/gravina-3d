@@ -12508,6 +12508,35 @@
     "balconi": [[0.15,1.75,4.05,0.6,"#cbbc98","#2b2723"]]
   },
   {
+    "fonte": "SV Via Museo, civico 16 (porta ad arco e balcone)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa del civico 16: porta di legno con la finestrella sopra, porta col timpano in pietra al centro sotto il balcone sui modiglioni, porta-finestra, finestrella in alto. SV 16 Via Paranza Vigilanza, ott 2025, pano RN33Mn6gShPkRbWoyIt7TA (il punto di vista di Google è spostato: camera corretta a E 155,97 N 258,15). Vicolo largo circa 4 m: posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [156.3,262.4],
+    "b": [158.1,256.7],
+    "alto": 10.8,
+    "muro": "#e6d8bc",
+    "corpo": [2.5,"#b5a48a",8],
+    "cornici": [[10.4,0.35,0.2,"#cfc2a0"]],
+    "apri": [
+      {"t":"porta","x":[1.15],"y":0,"w":1,"h":3,"c":"#d8ccb0","p":"#5a3a28"},
+      {"t":"f","x":[1],"y":3.45,"w":0.6,"h":0.6,"c":"#e0d8c4","p":"#4a443c"},
+      {"t":"arco","x":[3.9],"y":0,"w":0.95,"h":3.35,"c":"#e8e0cc","p":"#5a3a28"},
+      {"t":"pf","x":[3.4],"y":3.75,"w":1,"h":2.5,"c":"#e8e0cc","p":"#d8d4ca"},
+      {"t":"f","x":[0.75],"y":6.3,"w":0.6,"h":1.2,"c":"#e8e0cc","p":"#7a5a40"},
+      {"t":"garage","x":[5.6],"y":0,"w":0.75,"h":2.9,"c":"#d8ccb0","p":"#6a3a2a"}
+    ],
+    "balconi": [[2.6,4.9,3.75,0.6,"#b0a488","#2b2723"]]
+  },
+  {
+    "fonte": "SV Via Museo, garage a destra del civico 16",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): continuazione della casa: un garage di legno marrone, sopra muro intonacato. SV 16 Via Paranza Vigilanza, ott 2025, pano RN33Mn6gShPkRbWoyIt7TA; la parte alta non è verificata. Vicolo largo circa 4 m: posizioni indicative (±0,6 m). Tubi, cavi, fanali, condizionatori, insegne e targhe non modellati.",
+    "a": [158.1,256.7],
+    "b": [159.3,254.8],
+    "alto": 10.8,
+    "muro": "#e6d8bc",
+    "corpo": [2.5,"#b5a48a",8],
+    "apri": [{"t":"garage","x":[0.5],"y":0,"w":0.9,"h":2.9,"c":"#d8ccb0","p":"#6a3a2a"}]
+  },
+  {
     "fonte": "SV Via Museo, 17 Via Paranza Vigilanza (palazzo crema)",
     "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): palazzo crema in testa al vicolo: serramento a due ante chiare, finestrella con la grata e due finestre con le persiane marroni sotto il cappello di pietra. SV 17 Via Paranza Vigilanza, ott 2025, pano m8-_yNo8oijlmwA7NSAF2w. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, insegne e targhe non modellati.",
     "a": [152.9,265.1],
