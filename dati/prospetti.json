@@ -18618,6 +18618,47 @@
       [8.2,9.65,14.8,0.5,"#e6e1d6","#2e2c2a"]
     ],
     "lesene": [[12.35,0,17.55,0.9,"#f0ece4"]]
+  },
+  {
+    "fonte": "SV Piazza Scacchi, mag 2025 (palazzo ocra d angolo su Via Fighera)",
+    "nota": "Via Fighera all'angolo con Piazza Scacchi, lato nord: palazzo antico di tre piani color ocra con le bugne agli angoli e le lesene; tre finestre a piano terra con le persiane verdi e sopra ciascuna una finestrella con la grata (al centro dentro un grande arco cieco), basse grate delle cantine; al primo e al secondo piano tre porte-finestre su tre balconi di ferro a mensoloni (quello centrale del primo più largo), coi cappelli e il timpano al centro; grande cornicione. SV Piazza Arcangelo Scacchi, mag 2025, pano 1kclALs6qpn1lBeu7G-9og 40.8181011,16.4185882 (heading 332, pitch 22 e 48). Intonaco scrostato, cassetta e targa non modellati.",
+    "a": [424.5,79],
+    "b": [439.1,86.7],
+    "alto": 16.6,
+    "muro": "#d3b190",
+    "base": [1.7,"#c8ad88"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [5.55,0.2,0.16,"#c29a76"],
+      [10,0.18,0.14,"#c29a76"],
+      [15.25,0.75,0.4,"#b9906c"],
+      [16.4,0.2,0.25,"#c8a480"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.7,8,12.25],"y":2.4,"w":1.35,"h":1.45,"c":"#c9a380","p":"#3e6650"},
+      {"t":"f","x":[3.7,8,12.25],"y":4.55,"w":0.75,"h":0.62,"c":"#c9a380","p":"#4c4038","fr":0.1},
+      {"t":"ghiera","x":[8],"y":0,"w":2.7,"h":5.5,"c":"#c4926e"},
+      {"t":"f","x":[2.2,10.7,13.7],"y":1.45,"w":0.6,"h":0.5,"p":"#3a302a","c":"#b89c78","fr":0.05},
+      {"t":"pf","x":[3.7],"y":6.1,"w":1.2,"h":3,"c":"#c29a74","p":"#4a5866","tim":"cappello"},
+      {"t":"pf","x":[8],"y":6.1,"w":1.2,"h":3,"c":"#c29a74","p":"#3e6650","tim":"triangolo"},
+      {"t":"pf","x":[12.25],"y":6.1,"w":1.2,"h":3,"c":"#c29a74","p":"#b4a282","tim":"cappello"},
+      {"t":"pf","x":[3.7,12.25],"y":10.25,"w":1.15,"h":2.9,"c":"#c29a74","p":"#46566a","tim":"cappello"},
+      {"t":"pf","x":[8],"y":10.25,"w":1.15,"h":2.9,"c":"#c29a74","p":"#46566a","tim":"triangolo"}
+    ],
+    "balconi": [
+      [2.15,5.25,6.1,0.8,"#b0957a","#3a2c26",[2.6,4.8]],
+      [6,10,6.1,0.85,"#b0957a","#3a2c26",[6.5,9.5]],
+      [10.85,13.65,6.1,0.8,"#b0957a","#3a2c26",[11.3,13.2]],
+      [2.45,4.95,10.25,0.65,"#b0957a","#3a2c26",[2.9,4.5]],
+      [6.75,9.25,10.25,0.65,"#b0957a","#3a2c26",[7.2,8.8]],
+      [11,13.5,10.25,0.65,"#b0957a","#3a2c26",[11.45,13.05]]
+    ],
+    "lesene": [
+      [0.45,0,15.3,0.8,"#c9a884"],
+      [5.9,5.75,15.25,0.35,"#c9a884"],
+      [10.1,5.75,15.25,0.35,"#c9a884"],
+      [15.75,0,15.3,0.9,"#cbae8a"]
+    ]
   }
 ]
 }
