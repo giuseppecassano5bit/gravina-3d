@@ -12556,6 +12556,74 @@
       {"t":"f","x":[9.2],"y":8.1,"w":1.1,"h":1.95,"c":"#e2ddd2","p":"#9a9a94"}
     ],
     "balconi": [[2.4,6.8,4.8,1,"#a79d8a","#7a4a3c"]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 15, apr 2025 (palazzo di conci, parte col portone scuro)",
+    "nota": "Il grande palazzo di conci di Via Santa Sofia (lato est, prima del cortiletto degli ipogei), parte nord: il portone di legno scuro nella nicchia e la finestra ferrata al 1° piano. SV 15 Via Santa Sofia, apr 2025: pano 6WDnBJ0-fPdGCYCdZNA0wQ (heading 135, pitch 20 e 45). Telecamere, cartelli e fasce di intonaco non modellati; visto di sbieco (indicativo).",
+    "a": [103.8,251.6],
+    "b": [100.9,248.5],
+    "alto": 11.6,
+    "muro": "#c6baa0",
+    "base": [1.4,"#b3a284"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [9,0.22,0.18,"#b7ab90"],
+      [11.2,0.4,0.3,"#beb297"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.6],"y":0,"w":1.2,"h":2.7,"c":"#bfb194","p":"#4a2a1e","fr":0.18},
+      {"t":"f","x":[2.4],"y":5.4,"w":1,"h":1,"c":"#b9ae93","p":"#2e3440"}
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 15, apr 2025 (palazzo di conci con le bifore)",
+    "nota": "Il grande palazzo di conci di Via Santa Sofia, parte centrale e sud: lo sportello grigio, la griglia di aerazione, la finestrella con l'inferriata al 1° piano, le due bifore con la cornice a ghiera sulla destra, le due finestrelle sotto il cornicione. SV 15 Via Santa Sofia, apr 2025: pano 6WDnBJ0-fPdGCYCdZNA0wQ (heading 135, pitch 20 e 45; heading 210). Telecamere, cartelli, fasce rettangolari di intonaco e archetti non modellati.",
+    "a": [100.9,248.5],
+    "b": [98.1,244.3],
+    "alto": 11.6,
+    "muro": "#c6baa0",
+    "base": [1.4,"#b3a284"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [9,0.22,0.18,"#b7ab90"],
+      [11.2,0.4,0.3,"#beb297"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.8],"y":0,"w":1.1,"h":2.45,"c":"#bfb194","p":"#a9adab","fr":0.1},
+      {"t":"f","x":[0.55],"y":2.1,"w":0.95,"h":0.45,"c":"#b3a68a","p":"#5a5448","fr":0.07},
+      {"t":"f","x":[1.72],"y":5.35,"w":1.05,"h":0.8,"c":"#b9ae93","p":"#2e3440"},
+      {"t":"arco","x":[4.72,5.12],"y":3.2,"w":0.3,"h":1.35,"c":"#d0c4a8","p":"#232b38","fr":0.07},
+      {"t":"arco","x":[4.55,5.05],"y":6.2,"w":0.35,"h":1.35,"c":"#d0c4a8","p":"#232b38","fr":0.07},
+      {"t":"f","x":[1.7,4.3],"y":9.85,"w":0.55,"h":0.45,"c":"#b9ae93","p":"#3a362e","fr":0.07}
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 15, apr 2025 (palazzo di conci, spigolo verso il cortiletto)",
+    "nota": "L'ultimo tratto a sud del palazzo di conci di Via Santa Sofia, prima del cortiletto: muro di conci senza aperture. SV 15 Via Santa Sofia, apr 2025: pano 6WDnBJ0-fPdGCYCdZNA0wQ (heading 210, pitch 18).",
+    "a": [98.1,244.3],
+    "b": [96.9,243.35],
+    "alto": 11.6,
+    "muro": "#c6baa0",
+    "base": [1.4,"#b3a284"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [9,0.22,0.18,"#b7ab90"],
+      [11.2,0.4,0.3,"#beb297"]
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 15, apr 2025 (fianco bianco sul cortiletto degli ipogei)",
+    "nota": "Il fianco bianco della casa di Via Santa Sofia 9 verso il cortiletto: in basso il muretto di conci, in alto la finestrella con l'inferriata. SV 15 Via Santa Sofia, apr 2025: pano 6WDnBJ0-fPdGCYCdZNA0wQ (heading 210, pitch 18). La pergola di legno sul tetto non modellata.",
+    "a": [96.9,243.35],
+    "b": [91.9,239.4],
+    "alto": 11.6,
+    "muro": "#e6e3dc",
+    "base": [0.6,"#b3a284"],
+    "corpo": [3,"#a9705a"],
+    "apri": [
+      {"t":"cieca","x":[2.3],"y":0,"w":3.6,"h":2.9,"c":"#b3a68a","p":"#a99c80","fr":0.07},
+      {"t":"f","x":[0.35],"y":5.4,"w":0.45,"h":0.8,"c":"#d8d4ca","p":"#3a3832","fr":0.07}
+    ]
   }
 ]
 }
