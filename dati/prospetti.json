@@ -13382,6 +13382,28 @@
     ]
   },
   {
+    "fonte": "SV Via Fontana la Stella, 46 (fianco cieco della casa bianca)",
+    "nota": "Via Fontana la Stella: alto muro di calce senza aperture, fianco sud-est della casa sul terrapieno. SV 46 Via Fontana la Stella, ott 2025, pano RgrFfvloJbOI5UKdicw7iw.",
+    "a": [79.5,328.2],
+    "b": [92.9,335.7],
+    "alto": 10.5,
+    "muro": "#dcd8cc",
+    "corpo": [2.5,"#b5a48a",6],
+    "base": [1.2,"#c8c2b2"]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, 23 (muro di roccia con la ringhiera)",
+    "nota": "Via Fontana la Stella: taglio nella roccia, sopra il muro chiaro di contenimento con la ringhiera; dietro gli alberi (già nel diorama). SV 23 Via Fontana la Stella, ott 2025, pano L2U0iKSlTWW-mV1-ZZNDig. Il contrafforte a destra è fuori da questo tratto.",
+    "a": [236.9,328.9],
+    "b": [243.2,326.6],
+    "alto": 6.6,
+    "muro": "#d2cab8",
+    "corpo": [1.2,"#a89a7a",3],
+    "base": [4.9,"#b49a68"],
+    "cornici": [[6.45,0.18,0.16,"#c8c0ac"]],
+    "balconi": [[0.05,6.65,6.65,0.05,"#c8c0ac","#5a4638",[],"cima"]]
+  },
+  {
     "fonte": "SV Via Giovanni Lopez, 39 (accanto al muro: porta grigia e balcone)",
     "nota": "Via Giovanni Lopez: SV 39 Via Giovanni Lopez, gen 2012, pano Nr9k1rQ27bQCnbo6IIi9rw. Casa di calce accanto al muro delle cornici: porta grigia e, sopra, balcone con la porta-finestra; vista di sbieco, quote indicative. Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
     "a": [351.7,149],
