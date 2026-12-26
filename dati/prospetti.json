@@ -12045,6 +12045,158 @@
       [5.25,0,4.3,0.4,"#b99a66"]
     ],
     "apri": [{"t":"arco","x":[3.85],"y":0,"w":1.15,"h":2.95,"c":"#c9ad7b","p":"#6b7360"}]
+  },
+  {
+    "fonte": "SV 43 Via Vittorio Veneto, ott 2025 (casa gialla, porta ad arco)",
+    "nota": "Via Pasquale Cassese, casa gialla d’angolo: il tratto rientrato a est della serranda, con la porta scura ad arco. SV 43 Via Vittorio Veneto, ott 2025 (NN0RRGDV7dSXJdKgy-MTgg, heading 165-170); finestrella con la cornice arancio da SV 32 Via Pasquale Cassese, gen 2012. Parti alte di questo tratto non verificate.",
+    "a": [215.3,99.8],
+    "b": [212.9,99.8],
+    "alto": 9,
+    "muro": "#e3c988",
+    "base": [1.2,"#b5552f"],
+    "corpo": [2,"#9a5a3c"],
+    "cornici": [[8.6,0.35,0.2,"#c4643f"]],
+    "apri": [
+      {"t":"arco","x":[1.2],"y":0,"w":1.05,"h":3.1,"c":"#c9b48e","p":"#4a3d34"},
+      {"t":"f","x":[1.2],"y":3.9,"w":0.6,"h":0.8,"c":"#d27a3e","p":"#3a3026"}
+    ]
+  },
+  {
+    "fonte": "SV 43 Via Vittorio Veneto, ott 2025 (casa gialla d’angolo, lato Via Cassese)",
+    "nota": "Via Pasquale Cassese, casa gialla coi fregi rossi allo spigolo con Via Nunzio Ingannamorte, lato verso Via Cassese (n. 41-43): serranda grigia, pilastro rosso d’angolo, zoccolo rosso, al primo piano la portafinestra col balcone pieno di piante, sopra due finestrelle sotto il tetto di legno. SV 43 Via Vittorio Veneto, ott 2025, pano NN0RRGDV7dSXJdKgy-MTgg (heading 165-170). Cartelli stradali, piante e tubi non modellati. Il lato su Via Ingannamorte ha già la sua riga.",
+    "a": [213.5,101.2],
+    "b": [208.5,103.8],
+    "alto": 11.1,
+    "muro": "#e3c988",
+    "base": [1.25,"#b5552f"],
+    "corpo": [3,"#9a5a3c"],
+    "cornici": [
+      [4.25,0.18,0.1,"#c4643f"],
+      [8.25,0.4,0.2,"#c4643f"],
+      [10.9,0.25,0.5,"#7a4a30"]
+    ],
+    "lesene": [
+      [4.55,0,8.3,0.75,"#c4643f"],
+      [2,7.55,7.9,2.9,"#c4643f"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.95],"y":0,"w":2.05,"h":3.35,"c":"#8d8a82","p":"#b9b6ae","fr":0.1},
+      {"t":"pf","x":[1.7],"y":4.6,"w":1.25,"h":2.6,"c":"#d9c5a0","p":"#e8e2d2"},
+      {"t":"f","x":[1.6,2.95],"y":9.3,"w":0.85,"h":1.1,"c":"#c4643f","p":"#8a4a32","fr":0.1}
+    ],
+    "balconi": [[0.05,3.45,4.55,0.6,"#c9b48e","#35312c"]]
+  },
+  {
+    "fonte": "SV 32 Via Pasquale Cassese, gen 2012 (palazzetto a un piano, n. 37-38)",
+    "nota": "Via Pasquale Cassese n. 37-41, palazzetto crema a un piano sopra il terreno: serranda grigia (n. 37), portale a sesto acuto col portone di legno (n. 38), serranda rossa (n. 41) con la ventola; al primo piano il lungo balcone di ferro a rombi su mensole con due finestre e il cornicione in cima. SV 32 Via Pasquale Cassese, gen 2012, pano 9Aqcym0ClBakaYeJplVcFQ (heading 205-223) e SV 35 (j9Ox4PbOo64i2y4OsVS8NA, heading 223-268). Scatti del 2012: quote indicative. Targhe, lampioni, tubi non modellati.",
+    "a": [220.1,94],
+    "b": [216.8,98.4],
+    "alto": 7.6,
+    "muro": "#d8cdb0",
+    "base": [0.5,"#bfb297"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [
+      [6.95,0.2,0.2,"#cbbc9a"],
+      [7.3,0.3,0.4,"#cbbc9a"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.45],"y":0,"w":1.7,"h":3,"c":"#cfc2a4","p":"#8b8a86"},
+      {"t":"arco","x":[4.1],"y":0,"w":1.2,"h":3.2,"c":"#d6cab0","p":"#9a6a3a"},
+      {"t":"pf","x":[1.6,4.1],"y":4.35,"w":0.95,"h":2,"c":"#d6cab0","p":"#8f9a80","tim":"triangolo"}
+    ],
+    "balconi": [[0.25,5.3,4.35,0.65,"#c2b396","#35312c",[0.6,1.7,2.8,3.9,4.95]]]
+  },
+  {
+    "fonte": "SV 32 Via Pasquale Cassese, gen 2012 (palazzetto a un piano, serranda rossa n. 41)",
+    "nota": "Via Pasquale Cassese n. 37-41, palazzetto crema a un piano sopra il terreno: serranda grigia (n. 37), portale a sesto acuto col portone di legno (n. 38), serranda rossa (n. 41) con la ventola; al primo piano il lungo balcone di ferro a rombi su mensole con due finestre e il cornicione in cima. SV 32 Via Pasquale Cassese, gen 2012, pano 9Aqcym0ClBakaYeJplVcFQ (heading 205-223) e SV 35 (j9Ox4PbOo64i2y4OsVS8NA, heading 223-268). Scatti del 2012: quote indicative. Targhe, lampioni, tubi non modellati.",
+    "a": [216.8,98.4],
+    "b": [215.3,99.8],
+    "alto": 7.6,
+    "muro": "#d8cdb0",
+    "base": [0.5,"#bfb297"],
+    "corpo": [2,"#a8876c"],
+    "cornici": [
+      [6.95,0.2,0.2,"#cbbc9a"],
+      [7.3,0.3,0.4,"#cbbc9a"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1],"y":0,"w":1.55,"h":2.9,"c":"#e4ded0","p":"#9b3124","fr":0.12},
+      {"t":"oculo","x":[1],"y":3.9,"w":0.35,"h":0.35,"c":"#bfb297"}
+    ]
+  },
+  {
+    "fonte": "SV 29 Via Pasquale Cassese, gen 2012 (casa del n. 29)",
+    "nota": "Via Pasquale Cassese n. 27-35, due case accostate con l’intonaco chiaro scrostato. A sud-est il portale ad arco (n. 27), la serranda del n. 29, il balcone di pietra su mensole al primo piano e il balconcino sopra; a nord-ovest la casa con la porta ad arco (cartello di vendita, non modellato), due serrande, la finestrella, i balconi del primo e del secondo piano e le portefinestre con le persiane verdi. SV 29 Via Pasquale Cassese (VVIDrfIW_Wyl3dO5Dzpsug, heading 223), SV 35 (j9Ox4PbOo64i2y4OsVS8NA, heading 178-268) e SV 23 (uWdfspyF4rEwERyPDNchwQ, heading 240), gen 2012. Scatti del 2012 da punti incerti: posizioni lungo la via ±1,5 m, quote indicative; macchie rosse dell’intonaco, lampione e cavi non modellati.",
+    "a": [231.6,83.6],
+    "b": [226.41,88.3],
+    "alto": 10.4,
+    "muro": "#d6c9ac",
+    "base": [0.45,"#bcae92"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [4.35,0.12,0.08,"#c4b698"],
+      [10.1,0.3,0.25,"#c4b698"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.05],"y":0,"w":1.25,"h":3.55,"c":"#d0c4a8","p":"#66705c"},
+      {"t":"garage","x":[3.65],"y":0,"w":1.75,"h":3,"c":"#cfc3a8","p":"#6e5a4a"},
+      {"t":"pf","x":[3.6],"y":4.55,"w":1.1,"h":2.6,"c":"#cfc3a8","p":"#8f9a80"},
+      {"t":"pf","x":[4.35],"y":7.75,"w":0.9,"h":2.1,"c":"#cfc3a8","p":"#7a6a52"}
+    ],
+    "balconi": [
+      [2.45,5,4.55,0.75,"#b3a68c","#35312c"],
+      [3.5,5.25,7.75,0.45,"#b3a68c","#35312c"]
+    ]
+  },
+  {
+    "fonte": "SV 35 Via Pasquale Cassese, gen 2012 (casa della porta ad arco)",
+    "nota": "Via Pasquale Cassese n. 27-35, due case accostate con l’intonaco chiaro scrostato. A sud-est il portale ad arco (n. 27), la serranda del n. 29, il balcone di pietra su mensole al primo piano e il balconcino sopra; a nord-ovest la casa con la porta ad arco (cartello di vendita, non modellato), due serrande, la finestrella, i balconi del primo e del secondo piano e le portefinestre con le persiane verdi. SV 29 Via Pasquale Cassese (VVIDrfIW_Wyl3dO5Dzpsug, heading 223), SV 35 (j9Ox4PbOo64i2y4OsVS8NA, heading 178-268) e SV 23 (uWdfspyF4rEwERyPDNchwQ, heading 240), gen 2012. Scatti del 2012 da punti incerti: posizioni lungo la via ±1,5 m, quote indicative; macchie rosse dell’intonaco, lampione e cavi non modellati.",
+    "a": [226.41,88.3],
+    "b": [220.1,94],
+    "alto": 10.4,
+    "muro": "#dcd3c0",
+    "base": [0.45,"#bcae92"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [4.2,0.1,0.06,"#c9bea6"],
+      [10.1,0.3,0.2,"#c9bea6"]
+    ],
+    "apri": [
+      {"t":"garage","x":[1.55],"y":0,"w":1.6,"h":2.9,"c":"#d8ceb6","p":"#6e5a4a"},
+      {"t":"arco","x":[3.3],"y":0,"w":1.35,"h":2.9,"c":"#d8ceb6","p":"#6e3a22"},
+      {"t":"garage","x":[6.05],"y":0,"w":2,"h":3.05,"c":"#d8ceb6","p":"#8e8c86"},
+      {"t":"f","x":[3.1],"y":5.7,"w":0.5,"h":1.05,"c":"#cfc3a8","p":"#4a4438"},
+      {"t":"pf","x":[6.45],"y":4.8,"w":1.05,"h":2.8,"c":"#cfc3a8","p":"#e8e4da"},
+      {"t":"pf","x":[6.4],"y":8.3,"w":0.9,"h":1.7,"c":"#cfc3a8","p":"#7a6a52"},
+      {"t":"pf","x":[1],"y":5,"w":1.1,"h":2.9,"c":"#cfc3a8","p":"#73866a"},
+      {"t":"pf","x":[1],"y":8.5,"w":0.85,"h":1.6,"c":"#cfc3a8","p":"#73866a"}
+    ],
+    "balconi": [
+      [5.4,7.35,4.8,0.55,"#a99c82","#5d6b5c"],
+      [5.35,7.5,8.3,0.45,"#b3a68c","#35312c"],
+      [0.05,2,5,0.5,"#b3a68c","#5d6b5c"],
+      [0.25,1.75,8.5,0.35,"#b3a68c","#35312c"]
+    ]
+  },
+  {
+    "fonte": "SV 23 Via Pasquale Cassese, gen 2012 (casa del n. 25)",
+    "nota": "Via Pasquale Cassese n. 25: serranda grigia con la cornice di pietra ad arco, al primo piano il grande balcone di pietra su mensole con la portafinestra; finestrella-bacheca e contatori non modellati. SV 23 Via Pasquale Cassese, gen 2012, pano uWdfspyF4rEwERyPDNchwQ (heading 223-240). Lato destro visto di sbieco; parti alte oltre il balcone non verificate.",
+    "a": [239.2,76.8],
+    "b": [233.5,82],
+    "alto": 11,
+    "muro": "#d3c9b4",
+    "base": [0.45,"#bcae92"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [4.9,0.14,0.1,"#c4b698"],
+      [10.7,0.3,0.25,"#c4b698"]
+    ],
+    "lesene": [[1.55,0,4.9,0.45,"#c0b294"]],
+    "apri": [
+      {"t":"garage","x":[4.2],"y":0,"w":2,"h":3.45,"c":"#c9bda0","p":"#7d8188","fr":0.3},
+      {"t":"pf","x":[4.2],"y":5.8,"w":1.2,"h":2.7,"c":"#cfc3a8","p":"#8f9a80"}
+    ],
+    "balconi": [[2.3,6.3,5.8,0.85,"#a99a7c","#35312c",[2.7,5.8]]]
   }
 ]
 }
