@@ -11483,6 +11483,548 @@
       [0.05,4.55,4.15,0.4,"#7c4c2c","=#8a5836"],
       [4.6,6.75,4.15,0.4,"#7c4c2c","#2b2a28"]
     ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (casa d'angolo crema con le persiane verdi)",
+    "nota": "Via Fontana la Stella, angolo est: casa crema con due finestre dalle persiane verdi e il cappello di pietra, lesene, cornici e cornicione. Panorami 1A8MkNeldP1XDwwlN-r67A (ott 2025). Piano terra coperto da un furgone e dai cartelli: non verificato, non modellato. Cartelli e insegne non modellati.",
+    "a": [302.5,285],
+    "b": [297.52,287.78],
+    "alto": 15.45,
+    "muro": "#ddd3bd",
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [
+      [8.55,0.22,0.14,"#cfc4aa"],
+      [14.05,0.3,0.2,"#cfc4aa"],
+      [14.95,0.45,0.3,"#c4b89d"]
+    ],
+    "lesene": [
+      [0.6,0,14.95,0.4,"#d6ccb4"],
+      [5.4,0,14.95,0.3,"#d6ccb4"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.9],"y":5.15,"w":1.1,"h":2.2,"c":"#cfc4aa","p":"#4f7457","tim":"cappello"},
+      {"t":"f","x":[2.9],"y":9.95,"w":1.1,"h":2.2,"c":"#cfc4aa","p":"#4f7457","tim":"cappello"}
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (casa vecchia col balcone verde)",
+    "nota": "Via Fontana la Stella, lato sud: casa vecchia chiara: portone di legno ad arco, serranda grigia ad arco, porta blu ad arco, balcone col parapetto verde, balconcino al secondo piano con porta-finestra di legno, finestrelle e cornicione. Panorami 1A8MkNeldP1XDwwlN-r67A ed eLuFKNGfXAfjxPzu8Yc1RA (ott 2025). Condizionatore, cavi e tubi non modellati.",
+    "a": [297.52,287.78],
+    "b": [289.93,292.03],
+    "alto": 15.45,
+    "muro": "#cfcabd",
+    "corpo": [3,"#a8876c",9.5],
+    "base": [0.95,"#bdb7a8"],
+    "cornici": [
+      [8.85,0.18,0.12,"#bfb8a6"],
+      [14.75,0.5,0.25,"#b8ae97"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.75],"y":0,"w":1.4,"h":3.15,"c":"#d6cfbd","p":"#9d998e"},
+      {"t":"arco","x":[4.4],"y":0,"w":1.8,"h":3.45,"c":"#d6cfbd","p":"#85888a","cieca":true},
+      {"t":"arco","x":[7.95],"y":0,"w":1.1,"h":3.35,"c":"#d6cfbd","p":"#2f3a52"},
+      {"t":"f","x":[4],"y":3.45,"w":0.6,"h":0.6,"c":"#cfc8b6","p":"#2e2b27"},
+      {"t":"f","x":[1],"y":9.95,"w":0.6,"h":0.8,"c":"#cfc8b6","p":"#3a352e"},
+      {"t":"f","x":[7.35],"y":8.75,"w":0.55,"h":1.5,"c":"#cfc8b6","p":"#2e2b27"},
+      {"t":"f","x":[7.4],"y":11.25,"w":0.6,"h":0.8,"c":"#cfc8b6","p":"#2e2b27"},
+      {"t":"pf","x":[4],"y":5.35,"w":1.1,"h":2.6,"c":"#d6cfbd","p":"#8d9092"},
+      {"t":"pf","x":[4.15],"y":9.15,"w":1,"h":2.5,"c":"#d6cfbd","p":"#a86f40"}
+    ],
+    "balconi": [
+      [1.7,6.1,5.35,0.75,"#c9c2b0","=#557565"],
+      [3,5.3,9.15,0.6,"#c9c2b0","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (casa chiara con la serranda rossa)",
+    "nota": "Via Fontana la Stella, lato sud: casa grigio chiara: serranda rossa ad arco, finestrella, due balconi con la porta-finestra uno sopra l'altro (quello alto con la tettoia) e cornicione. Panorami eLuFKNGfXAfjxPzu8Yc1RA (ott 2025). Pluviali e cavi non modellati.",
+    "a": [289.93,292.03],
+    "b": [284.87,294.86],
+    "alto": 15.65,
+    "muro": "#cdc7b7",
+    "corpo": [3,"#a8876c",9.5],
+    "base": [0.95,"#bbb4a3"],
+    "cornici": [[15.05,0.45,0.25,"#b8ae97"]],
+    "apri": [
+      {"t":"arco","x":[2.75],"y":0,"w":1.85,"h":3.65,"c":"#d6cfbd","p":"#8c2f2a","cieca":true},
+      {"t":"f","x":[2.55],"y":4.05,"w":0.6,"h":0.7,"c":"#d6cfbd","p":"#2e2b27"},
+      {"t":"pf","x":[2.8],"y":5.85,"w":1.1,"h":2.6,"c":"#d6cfbd","p":"#8d9092"},
+      {"t":"pf","x":[2.8],"y":10.05,"w":1.1,"h":2.4,"c":"#d6cfbd","p":"#6e5a48"}
+    ],
+    "balconi": [
+      [0.7,4.4,5.85,0.75,"#c2bcae","#2b2723"],
+      [0.5,4.7,10.05,0.85,"#8f9498","#2b2723"],
+      [1.2,3.9,12.75,0.55,"#9a6a50","#9a6a50",[],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 5 (palazzo di tufo a conci col timpano)",
+    "nota": "Via Fontana la Stella, civico 5 circa: palazzo di conci di tufo a vista: portale ad arco col portone di legno, finestrella con inferriata, porta-finestra con la ringhiera, finestrelle, tre piani di coppie di balconi sulle mensole e il timpano sopra la parte est. Panorami eLuFKNGfXAfjxPzu8Yc1RA (ott 2025). Sotto i 3,2 m la ringhiera e disegnata a filo del muro. Altezze indicative (±0,6 m).",
+    "a": [284.87,294.86],
+    "b": [276,299.5],
+    "alto": 17.25,
+    "muro": "#d6c4a0",
+    "corpo": [3,"#6a4636",9.5],
+    "base": [1.15,"#cfc0a2"],
+    "frontone": [0.1,5,17.15,1.7,"#5a3a2e"],
+    "cornici": [
+      [5.75,0.14,0.1,"#cdbb96"],
+      [10.2,0.2,0.15,"#cdbb96"],
+      [16.95,0.3,0.25,"#5a3a2e"]
+    ],
+    "apri": [
+      {"t":"f","x":[2.3],"y":0.8,"w":0.8,"h":0.85,"c":"#cdbb96","p":"#2e2b27"},
+      {"t":"pf","x":[2.4],"y":2.45,"w":1.1,"h":2.4,"c":"#cdbb96","p":"#e8e4da"},
+      {"t":"arco","x":[7.75],"y":0,"w":2.4,"h":4.05,"c":"#cdbb96","p":"#8a4a2a"},
+      {"t":"f","x":[7.8],"y":4.85,"w":0.6,"h":0.6,"c":"#cdbb96","p":"#2e2b27"},
+      {"t":"f","x":[4.85],"y":7.15,"w":0.45,"h":0.55,"c":"#cdbb96","p":"#e8e4da"},
+      {"t":"f","x":[9.3],"y":7.15,"w":0.45,"h":0.55,"c":"#cdbb96","p":"#e8e4da"},
+      {"t":"pf","x":[2.4,8.1],"y":6.65,"w":1.1,"h":2.6,"c":"#cdbb96","p":"#d8d4cc"},
+      {"t":"pf","x":[2.4,8.1],"y":10.45,"w":1.1,"h":2.6,"c":"#cdbb96","p":"#b9a48c"},
+      {"t":"pf","x":[2.4,8.1],"y":13.95,"w":1.1,"h":2.3,"c":"#cdbb96","p":"#8a6a52"},
+      {"t":"f","x":[4.3,5.5],"y":15.45,"w":0.5,"h":0.6,"c":"#cdbb96","p":"#2e2b27"}
+    ],
+    "balconi": [
+      [1.35,3.45,2.45,0.02,"#cdbb96","#2b2723"],
+      [0.8,4.1,6.65,0.75,"#d6c4a0","#2b2723"],
+      [6.4,9.8,6.65,0.75,"#d6c4a0","#2b2723"],
+      [0.8,4.1,10.45,0.75,"#d6c4a0","#2b2723"],
+      [6.4,9.8,10.45,0.75,"#d6c4a0","#2b2723"],
+      [0.8,4.1,13.95,0.7,"#d6c4a0","#2b2723"],
+      [6.6,9.8,13.95,0.7,"#d6c4a0","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (palazzo bianco coi balconi fioriti)",
+    "nota": "Via Fontana la Stella, lato sud: palazzo bianco: porta verde, finestrelle con grata, portoncino a vetri, balconcino sopra la porta, porta-finestra ad arco col balcone, due piani di coppie di balconi con vasi, cornicione e sottotetto con le finestrelle. Panorami qquUc2bPDqtpcRqwhfpsqw ed eLuFKNGfXAfjxPzu8Yc1RA (ott 2025). Balcone sopra la porta alzato a 3,3 m (misurato circa 2,7 m). Insegna e vasi non modellati.",
+    "a": [276,299.5],
+    "b": [267.43,304.45],
+    "alto": 18.45,
+    "muro": "#e4dfd2",
+    "corpo": [3,"#8a5a48",9.5],
+    "chiaro": 0.08,
+    "base": [1.05,"#d2cabb"],
+    "cornici": [
+      [15.65,0.4,0.3,"#c9a48c"],
+      [18.05,0.3,0.2,"#6a4a3c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.2],"y":0,"w":1.1,"h":2.75,"c":"#cfc6b2","p":"#46584a"},
+      {"t":"f","x":[3.35,5.4,8.2],"y":1.55,"w":0.6,"h":0.9,"c":"#cfc6b2","p":"#2e2b27"},
+      {"t":"vetrina","x":[6.8],"y":0,"w":1.3,"h":3.05,"c":"#cfc6b2"},
+      {"t":"pf","x":[2.4],"y":3.75,"w":1,"h":2.2,"c":"#d8d1c0","p":"#5a5048"},
+      {"t":"pf","x":[6.8],"y":3.9,"w":1,"h":2.5,"c":"#d8d1c0","p":"#5a5048","tim":"lunetta"},
+      {"t":"pf","x":[2.6,7.4],"y":6.65,"w":1,"h":2.6,"c":"#d8d1c0","p":"#8a8a84","tim":"cappello"},
+      {"t":"pf","x":[2.6,7.4],"y":10.35,"w":1,"h":2.6,"c":"#d8d1c0","p":"#8a8a84","tim":"cappello"},
+      {"t":"f","x":[2.6,7.4],"y":13.65,"w":0.8,"h":1.1,"c":"#d8d1c0","p":"#5a5048"},
+      {"t":"f","x":[2.6,7.4],"y":16.55,"w":0.7,"h":0.8,"c":"#d8d1c0","p":"#3a352e"}
+    ],
+    "balconi": [
+      [1.6,3.3,3.75,0.35,"#d8d1c0","#2b2723"],
+      [5.7,8,3.9,0.5,"#d8d1c0","#2b2723"],
+      [1,4.4,6.65,0.75,"#c9c1ae","#2b2723"],
+      [5.6,9.4,6.65,0.75,"#c9c1ae","#2b2723"],
+      [1.2,4.2,10.35,0.7,"#c9c1ae","#2b2723"],
+      [5.9,9.2,10.35,0.7,"#c9c1ae","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 11 (palazzo crema coi due portali ad arco)",
+    "nota": "Via Fontana la Stella, civici 11-13: palazzo ridipinto color crema: due portali ad arco col sopraluce a raggiera, tre piani di coppie di finestre (timpano curvo al primo, cappello al secondo), marcapiani e cornicione dentellato. Panorami qquUc2bPDqtpcRqwhfpsqw (ott 2025). Targa, pluviale e anelli non modellati.",
+    "a": [267.43,304.45],
+    "b": [258.5,309.6],
+    "alto": 20.25,
+    "muro": "#e6dabc",
+    "corpo": [3,"#a8876c",9.5],
+    "chiaro": 0.08,
+    "base": [0.85,"#d6cbb0"],
+    "cornici": [
+      [4.5,0.28,0.2,"#f0e8d2"],
+      [9.7,0.2,0.14,"#f0e8d2"],
+      [19.55,0.3,0.2,"#f0e8d2"],
+      [19.9,0.35,0.4,"#e8ddc0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3.2,7.4],"y":0,"w":2,"h":4.2,"c":"#cfc3a6","p":"#4a3226","fr":0.3},
+      {"t":"f","x":[2.3,7.2],"y":5.75,"w":1.05,"h":2.35,"c":"#f0e8d2","tim":"lunetta"},
+      {"t":"f","x":[2.3,7.2],"y":10.9,"w":1,"h":2.2,"c":"#f0e8d2","tim":"cappello"},
+      {"t":"f","x":[2.3,7.2],"y":15.45,"w":0.95,"h":2,"c":"#f0e8d2"}
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 46 (palazzo di pietra col portale ad arco del B&B)",
+    "nota": "Via Fontana la Stella, lato sud: palazzo alto di pietra: porta stretta, ingresso chiaro col sopraluce, portale ad arco col portone di legno, lunetta cieca, finestrelle con grata e quattro piani di balconi (i primi piccoli, poi piu larghi) sulle mensole. Panorami RgrFfvloJbOI5UKdicw7iw (pitch 22 e 50, ott 2025). Insegna, tubi e tiranti non modellati; quote degli ultimi piani indicative (±1 m).",
+    "a": [97.2,327.5],
+    "b": [84.23,319.57],
+    "alto": 19.35,
+    "muro": "#cbc5b6",
+    "corpo": [3,"#8a5a4a",9.5],
+    "cornici": [
+      [5.35,0.18,0.14,"#b7b1a2"],
+      [18.95,0.4,0.3,"#8a5a4a"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.1],"y":0,"w":1,"h":3.55,"c":"#d2ccbd","p":"#5f6f82"},
+      {"t":"f","x":[2.9],"y":4.35,"w":1.2,"h":0.7,"c":"#d2ccbd","p":"#3a352e"},
+      {"t":"porta","x":[8.2],"y":0,"w":2,"h":3.8,"c":"#d2ccbd","p":"#e6e2d8"},
+      {"t":"f","x":[8.2],"y":3.1,"w":2,"h":0.7,"c":"#d2ccbd","p":"#8a9296"},
+      {"t":"f","x":[8.2],"y":4.55,"w":1.2,"h":0.65,"c":"#d2ccbd","p":"#2e2b27"},
+      {"t":"arco","x":[12.8],"y":0,"w":1.9,"h":4.4,"c":"#d2ccbd","p":"#6a4030","fr":0.3},
+      {"t":"arco","x":[12.8],"y":4.65,"w":1.9,"h":0.95,"c":"#d2ccbd","p":"#cbc5b6","cieca":true},
+      {"t":"pf","x":[2.7,8.2,13],"y":5.85,"w":1,"h":2.7,"c":"#d2ccbd","p":"#8a8a86"},
+      {"t":"pf","x":[2.6,8.2,13],"y":9.45,"w":1,"h":2.7,"c":"#d2ccbd","p":"#6e665a"},
+      {"t":"pf","x":[2.6,8.2,13],"y":12.85,"w":1,"h":2.5,"c":"#d2ccbd","p":"#5a4a3c"},
+      {"t":"pf","x":[2.6,8.2,13],"y":16.25,"w":0.95,"h":2.2,"c":"#d2ccbd","p":"#6e665a"}
+    ],
+    "balconi": [
+      [1.6,3.8,5.85,0.55,"#bdb7a8","#2b2723"],
+      [7.2,9.3,5.85,0.55,"#bdb7a8","#2b2723"],
+      [11.9,14.2,5.85,0.55,"#bdb7a8","#2b2723"],
+      [0.6,4.4,9.45,0.85,"#bdb7a8","#2b2723"],
+      [6.4,10.1,9.45,0.85,"#bdb7a8","#2b2723"],
+      [11.9,14.3,9.45,0.65,"#bdb7a8","#2b2723"],
+      [0.8,4.3,12.85,0.8,"#bdb7a8","#2b2723"],
+      [6.6,10,12.85,0.8,"#bdb7a8","#2b2723"],
+      [12,14,12.85,0.55,"#bdb7a8","#2b2723"],
+      [1.5,3.8,16.25,0.55,"#bdb7a8","#2b2723"],
+      [7,9.4,16.25,0.55,"#bdb7a8","#2b2723"],
+      [11.9,14.1,16.25,0.55,"#bdb7a8","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 53 (palazzo chiaro coi balconi lunghi)",
+    "nota": "Via Fontana la Stella, civico 53: palazzo chiaro: due serrande (quella di destra con la grata sopra), due piani con un balcone lungo e due porte-finestre con le persiane marroni, sopra due piani di balconi separati. Panorami Q9kV4FCm6-YoZPkEGOnO-w (pitch 18 e 50, ott 2025). Targhe, cavi e condizionatori non modellati; quote alte indicative (±1 m).",
+    "a": [84.23,319.57],
+    "b": [75.3,314.1],
+    "alto": 19.4,
+    "muro": "#dcd6c6",
+    "corpo": [3,"#8a5a4a",9.5],
+    "cornici": [
+      [4.5,0.16,0.1,"#c9c2b0"],
+      [19,0.4,0.3,"#8a5a4a"]
+    ],
+    "apri": [
+      {"t":"cieca","x":[7],"y":3.3,"w":1.9,"h":1,"c":"#d8d1c0","p":"#b9b6ae"},
+      {"t":"garage","x":[1.4],"y":0,"w":2.1,"h":4.3,"c":"#d8d1c0","p":"#8a8c8c"},
+      {"t":"garage","x":[7],"y":0,"w":1.9,"h":3.3,"c":"#d8d1c0","p":"#8a8c8c"},
+      {"t":"f","x":[7],"y":3.7,"w":1.3,"h":0.85,"c":"#d8d1c0","p":"#2e2b27"},
+      {"t":"pf","x":[1.9,7.2],"y":5.1,"w":1.2,"h":2.6,"c":"#d8d1c0","p":"#7a4a30"},
+      {"t":"pf","x":[1.9,7.2],"y":8.6,"w":1.2,"h":2.6,"c":"#d8d1c0","p":"#7a4a30"},
+      {"t":"pf","x":[1.7,7.4],"y":12.3,"w":1.1,"h":2.4,"c":"#d8d1c0","p":"#6e5a48"},
+      {"t":"pf","x":[1.7,7.4],"y":15.7,"w":1,"h":2.2,"c":"#d8d1c0","p":"#6e5a48"}
+    ],
+    "balconi": [
+      [0.05,9.4,5.1,1,"#cfc8b6","#2b2723"],
+      [0.05,9.4,8.6,1,"#cfc8b6","#2b2723"],
+      [0.2,3.6,12.3,0.8,"#cfc8b6","#2b2723"],
+      [5.5,10,12.3,0.8,"#cfc8b6","#2b2723"],
+      [0.4,3.3,15.7,0.6,"#cfc8b6","#2b2723"],
+      [5.9,9,15.7,0.6,"#cfc8b6","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (casa di pietra con la porta di metallo, di fronte al 44)",
+    "nota": "Via Fontana la Stella, lato sud: casa stretta di pietra: porta di metallo grigia, finestrella con grata, porta-finestra con la ringhiera, balcone al secondo piano e balconcino al terzo. Panorami t7Ra0TgjOCyZPTFXHKVXMw (pitch 22 e 55, ott 2025). Cavi, cassette e tubi non modellati.",
+    "a": [115.2,328.6],
+    "b": [109.91,328.28],
+    "alto": 18,
+    "muro": "#c6bfac",
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [
+      [4.1,0.14,0.1,"#b7af9a"],
+      [8,0.14,0.1,"#b7af9a"],
+      [12.6,0.16,0.12,"#b7af9a"],
+      [17.6,0.4,0.25,"#aaa28c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.55],"y":0,"w":1.9,"h":2.9,"c":"#d0c9b6","p":"#8e98a4"},
+      {"t":"f","x":[2.6],"y":3,"w":0.8,"h":0.55,"c":"#d0c9b6","p":"#2e2b27"},
+      {"t":"pf","x":[2.6],"y":4.5,"w":1,"h":2.5,"c":"#d0c9b6","p":"#6e665a"},
+      {"t":"pf","x":[2.5],"y":8.4,"w":1,"h":2.5,"c":"#d0c9b6","p":"#7a3c30"},
+      {"t":"pf","x":[2.5],"y":11.9,"w":1,"h":2.4,"c":"#d0c9b6","p":"#7a3c30"}
+    ],
+    "balconi": [
+      [2,3.2,4.5,0.03,"#d0c9b6","#2b2723"],
+      [0.5,3.9,8.4,0.85,"#bdb5a2","#d8d6d0"],
+      [1.2,3.6,11.9,0.6,"#bdb5a2","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (palazzo bianco col portone ad arco e la loggia in cima)",
+    "nota": "Via Fontana la Stella, lato sud: palazzo bianco alto: zoccolo di pietra, portale ad arco col portone di legno fra due finestre con grata, due piani di finestre (col cappello al primo), un piano di balconi con le porte sotto le lunette e in cima due grandi arcate di loggia. Panorami t7Ra0TgjOCyZPTFXHKVXMw (pitch 22 e 55, ott 2025). Pluviali e piante in cima non modellati; quote alte indicative (±1 m).",
+    "a": [109.91,328.28],
+    "b": [97.2,327.5],
+    "alto": 23.2,
+    "muro": "#e7e4da",
+    "corpo": [3,"#a8876c",9.5],
+    "chiaro": 0.08,
+    "base": [1.6,"#c3bba8"],
+    "cornici": [
+      [4.4,0.16,0.14,"#cfc8b6"],
+      [8.5,0.16,0.12,"#cfc8b6"],
+      [12.8,0.18,0.12,"#cfc8b6"],
+      [18,0.3,0.25,"#cfc8b6"],
+      [22.8,0.4,0.25,"#cfc8b6"]
+    ],
+    "apri": [
+      {"t":"arco","x":[6.4],"y":0,"w":2.2,"h":3.85,"c":"#cfc7b2","p":"#6a4632","fr":0.3},
+      {"t":"f","x":[3.8,9.2],"y":1.6,"w":0.85,"h":1.2,"c":"#cfc7b2","p":"#2e2b27"},
+      {"t":"f","x":[3.8,9.2],"y":5.8,"w":0.95,"h":1.65,"c":"#d8d1c0","p":"#4a443c","tim":"cappello"},
+      {"t":"f","x":[3.8,9.2],"y":10,"w":0.95,"h":1.65,"c":"#d8d1c0","p":"#b8b4aa"},
+      {"t":"pf","x":[3.9,9.4],"y":13.1,"w":1.1,"h":2.5,"c":"#d8d1c0","p":"#5a4a3c","tim":"lunetta"},
+      {"t":"loggia","x":[3.8,9.2],"y":18.6,"w":3,"h":3.6,"c":"#d8d1c0"}
+    ],
+    "balconi": [
+      [2.5,5.6,13.1,0.85,"#cfc8b6","#2b2723"],
+      [7.7,11.6,13.1,0.85,"#cfc8b6","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (roccia con la casetta gialla)",
+    "nota": "Via Fontana la Stella, slargo cieco accanto al civico 44: parete di roccia alta con due finestrelle, sopra la casetta gialla e quella grigia; dietro la torretta col tetto di legno. Panorama kvV0fspFg60L5xpkGxQ_VA (ott 2025). La vegetazione e il tubo non sono modellati; la torretta arretrata e messa sul filo del fronte (indicativa).",
+    "a": [125.7,322.6],
+    "b": [119.11,322.22],
+    "alto": 16.4,
+    "muro": "#dccf9e",
+    "base": [13.1,"#b7a883"],
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [[16.1,0.25,0.2,"#8a6a50"]],
+    "apri": [
+      {"t":"f","x":[0.5],"y":14,"w":0.6,"h":1.1,"c":"#cfc3a0","p":"#3a4350"},
+      {"t":"f","x":[4.6],"y":13.6,"w":1.4,"h":1.35,"c":"#cfc3a0","p":"#3a4350"},
+      {"t":"f","x":[0.45],"y":10.6,"w":0.55,"h":0.7,"c":"#a89a78","p":"#2e2b27"}
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (roccia con la casetta grigia)",
+    "nota": "Via Fontana la Stella, slargo cieco accanto al civico 44: parete di roccia alta con due finestrelle, sopra la casetta gialla e quella grigia; dietro la torretta col tetto di legno. Panorama kvV0fspFg60L5xpkGxQ_VA (ott 2025). La vegetazione e il tubo non sono modellati; la torretta arretrata e messa sul filo del fronte (indicativa).",
+    "a": [119.11,322.22],
+    "b": [115.2,322],
+    "alto": 15,
+    "muro": "#c2bdae",
+    "base": [12.6,"#aa9e80"],
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [[14.75,0.22,0.18,"#8a6a50"]],
+    "apri": [
+      {"t":"f","x":[0.75],"y":13.4,"w":0.4,"h":0.5,"c":"#b0aa9a","p":"#2e2b27"},
+      {"t":"f","x":[2.9],"y":13.6,"w":0.65,"h":0.75,"c":"#b0aa9a","p":"#2e2b27"},
+      {"t":"f","x":[0.35],"y":10.7,"w":0.55,"h":0.75,"c":"#a89a78","p":"#2e2b27"}
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (torretta col tetto di legno sopra la roccia)",
+    "nota": "Via Fontana la Stella, slargo cieco accanto al civico 44: parete di roccia alta con due finestrelle, sopra la casetta gialla e quella grigia; dietro la torretta col tetto di legno. Panorama kvV0fspFg60L5xpkGxQ_VA (ott 2025). La vegetazione e il tubo non sono modellati; la torretta arretrata e messa sul filo del fronte (indicativa).",
+    "a": [121.41,322.35],
+    "b": [115.82,322.04],
+    "alto": 21,
+    "da": 15.2,
+    "muro": "#bcb4a0",
+    "cornici": [
+      [19.2,0.15,0.1,"#8a6a50"],
+      [20.6,0.4,0.4,"#8a4a38"]
+    ],
+    "lesene": [
+      [0.3,19.3,20.7,0.18,"#7a5238"],
+      [2.8,19.3,20.7,0.18,"#7a5238"],
+      [5.3,19.3,20.7,0.18,"#7a5238"]
+    ],
+    "apri": [{"t":"f","x":[2.6],"y":16,"w":0.9,"h":1.3,"c":"#d8d1c0","p":"#e8e6e0"}]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 (casa sulla roccia a est del palazzo alto)",
+    "nota": "Via Fontana la Stella, di fronte ai civici 30-36: case alte sulla parete di roccia, con porte e finestrelle scavate, dietro il muraglione della strada (il muraglione non e una sagoma OSM e non e modellato qui). Panorami VXYOzeBrc3xSBcbi-beW4g, uPcQc_2aM12KsPzJ2EC9yA e QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). La parte coperta dal muraglione non e verificata; quote indicative (±1 m).",
+    "a": [149,326.1],
+    "b": [144.05,325.38],
+    "alto": 19,
+    "muro": "#cfc7b0",
+    "base": [8.8,"#b9a57c"],
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [[18.6,0.4,0.3,"#8c8270"]],
+    "apri": [
+      {"t":"pf","x":[2.6],"y":9.2,"w":1,"h":2.1,"c":"#d6ceb8","p":"#8fa0b4"},
+      {"t":"f","x":[1.7],"y":12.4,"w":1.1,"h":1.4,"c":"#d6ceb8","p":"#4a6a9a"},
+      {"t":"f","x":[4],"y":13.8,"w":0.45,"h":0.55,"c":"#d6ceb8","p":"#2e2b27"},
+      {"t":"f","x":[1.1,2.8],"y":16.8,"w":1.2,"h":1.35,"c":"#8c8270","p":"#5a6e8a","fr":0.08}
+    ],
+    "balconi": [[1.1,4.1,9.2,0.35,"#c2b9a2","#2b2723"]]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 36 (palazzo alto sulla roccia, parte est)",
+    "nota": "Via Fontana la Stella, di fronte ai civici 30-36: case alte sulla parete di roccia, con porte e finestrelle scavate, dietro il muraglione della strada (il muraglione non e una sagoma OSM e non e modellato qui). Panorami VXYOzeBrc3xSBcbi-beW4g, uPcQc_2aM12KsPzJ2EC9yA e QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). La parte coperta dal muraglione non e verificata; quote indicative (±1 m).",
+    "a": [144.05,325.38],
+    "b": [134.5,324],
+    "alto": 24.3,
+    "muro": "#d3ccb8",
+    "base": [8.3,"#b9a57c"],
+    "corpo": [3,"#a8876c",9.5],
+    "chiaro": 0.04,
+    "cornici": [
+      [11.4,0.18,0.12,"#bdb49c"],
+      [15,0.16,0.1,"#bdb49c"],
+      [23.9,0.4,0.3,"#a89e86"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.4],"y":3,"w":1,"h":1.4,"c":"#d8ceb0","p":"#3f6a4a"},
+      {"t":"f","x":[2.55],"y":6.1,"w":0.9,"h":1,"c":"#c9bc94","p":"#2a2620"},
+      {"t":"garage","x":[7.4],"y":2.5,"w":1.8,"h":1.9,"c":"#c9bc94","p":"#b4b2aa"},
+      {"t":"f","x":[2.2,6.9],"y":9.4,"w":0.8,"h":1.2,"c":"#dcd6c4","p":"#6a7486"},
+      {"t":"pf","x":[2.2,6.8],"y":11.9,"w":1,"h":2.3,"c":"#dcd6c4","p":"#7a4a3a","tim":"cappello"},
+      {"t":"pf","x":[2.2,6.9],"y":15.5,"w":1,"h":2.3,"c":"#dcd6c4","p":"#c8c4ba","tim":"cappello"},
+      {"t":"f","x":[2.2],"y":20.9,"w":0.8,"h":1.25,"c":"#dcd6c4","p":"#e8e6e0"},
+      {"t":"f","x":[6.9],"y":20.9,"w":1.2,"h":1.2,"c":"#dcd6c4","p":"#3a3a3a"}
+    ],
+    "balconi": [
+      [1.2,3.3,11.9,0.6,"#c6bea8","#2b2723"],
+      [5.8,8.2,11.9,0.6,"#c6bea8","#2b2723"],
+      [1.2,3.2,15.5,0.55,"#c6bea8","#2b2723"],
+      [5.9,8.2,15.5,0.55,"#c6bea8","#4e7040"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 36 (palazzo alto sulla roccia, parte ovest)",
+    "nota": "Via Fontana la Stella, di fronte ai civici 30-36: case alte sulla parete di roccia, con porte e finestrelle scavate, dietro il muraglione della strada (il muraglione non e una sagoma OSM e non e modellato qui). Panorami VXYOzeBrc3xSBcbi-beW4g, uPcQc_2aM12KsPzJ2EC9yA e QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). La parte coperta dal muraglione non e verificata; quote indicative (±1 m).",
+    "a": [134.5,324],
+    "b": [125.6,323.2],
+    "alto": 24.3,
+    "muro": "#d3ccb8",
+    "base": [8.3,"#b9a57c"],
+    "corpo": [3,"#a8876c",9.5],
+    "chiaro": 0.04,
+    "cornici": [
+      [11.4,0.18,0.12,"#bdb49c"],
+      [15,0.16,0.1,"#bdb49c"],
+      [23.9,0.4,0.3,"#a89e86"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.6],"y":2.4,"w":1.4,"h":1.8,"c":"#c9bc94","p":"#9a6238"},
+      {"t":"f","x":[2.3],"y":5.9,"w":0.65,"h":0.8,"c":"#d0c4a0","p":"#2e2b27"},
+      {"t":"f","x":[7],"y":5.4,"w":0.75,"h":1,"c":"#d0c4a0","p":"#2e2b27"},
+      {"t":"f","x":[4.8],"y":2.7,"w":0.6,"h":0.6,"c":"#c9bc94","p":"#2e2b27"},
+      {"t":"f","x":[0.75],"y":9,"w":0.8,"h":0.7,"c":"#c8b490","p":"#7a3c30"},
+      {"t":"f","x":[0.75],"y":10.6,"w":0.4,"h":0.55,"c":"#dcd6c4","p":"#2e2b27"},
+      {"t":"f","x":[2.4,6.1],"y":9.3,"w":0.8,"h":1.3,"c":"#dcd6c4","p":"#e8e6e0"},
+      {"t":"pf","x":[2.4,6.2],"y":11.9,"w":1,"h":2.3,"c":"#dcd6c4","p":"#8a9ab0","tim":"cappello"},
+      {"t":"pf","x":[2.4,6.1],"y":15.5,"w":1,"h":2.3,"c":"#dcd6c4","p":"#c8c4ba","tim":"cappello"},
+      {"t":"f","x":[2.4],"y":21.1,"w":0.7,"h":0.9,"c":"#dcd6c4","p":"#2e2b27"},
+      {"t":"f","x":[6],"y":21.1,"w":0.6,"h":0.8,"c":"#dcd6c4","p":"#3a3a3a"}
+    ],
+    "balconi": [
+      [1.4,3.7,11.9,0.6,"#c6bea8","#2b2723"],
+      [5.2,7.5,11.9,0.6,"#c6bea8","#2b2723"],
+      [1.4,3.5,15.5,0.55,"#c6bea8","#2b2723"],
+      [5.1,7.2,15.5,0.55,"#c6bea8","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 30 (casa sulla roccia col balcone, parte est)",
+    "nota": "Via Fontana la Stella, di fronte ai civici 30-36: case alte sulla parete di roccia, con porte e finestrelle scavate, dietro il muraglione della strada (il muraglione non e una sagoma OSM e non e modellato qui). Panorami VXYOzeBrc3xSBcbi-beW4g, uPcQc_2aM12KsPzJ2EC9yA e QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). La parte coperta dal muraglione non e verificata; quote indicative (±1 m).",
+    "a": [164.3,325.8],
+    "b": [161.3,325.74],
+    "alto": 17.4,
+    "muro": "#cbbf9e",
+    "base": [8.6,"#b9a57c"],
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [[17.1,0.3,0.2,"#a89878"]],
+    "apri": [{"t":"pf","x":[1.5],"y":12.6,"w":0.9,"h":2.2,"c":"#d6caa8","p":"#6e5a48"}],
+    "balconi": [[0.3,2.7,12.6,0.6,"#bdb092","#2b2723"]]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 30 (torre di pietra coi balconi sulla roccia)",
+    "nota": "Via Fontana la Stella, di fronte ai civici 30-36: case alte sulla parete di roccia, con porte e finestrelle scavate, dietro il muraglione della strada (il muraglione non e una sagoma OSM e non e modellato qui). Panorami VXYOzeBrc3xSBcbi-beW4g, uPcQc_2aM12KsPzJ2EC9yA e QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). La parte coperta dal muraglione non e verificata; quote indicative (±1 m).",
+    "a": [161.3,325.74],
+    "b": [155.3,325.62],
+    "alto": 21,
+    "muro": "#cdc3a4",
+    "base": [8.6,"#b9a57c"],
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [[20.6,0.4,0.3,"#a89878"]],
+    "apri": [
+      {"t":"f","x":[4.2],"y":10.2,"w":0.45,"h":1,"c":"#d6caa8","p":"#2e2b27"},
+      {"t":"pf","x":[2.8],"y":12.6,"w":0.9,"h":2.3,"c":"#d6caa8","p":"#d8d4ca"},
+      {"t":"pf","x":[2],"y":17.6,"w":1.6,"h":2.1,"c":"#d6caa8","p":"#4a3a30"}
+    ],
+    "balconi": [
+      [1.2,3.6,12.6,0.65,"#a89474","#2b2723"],
+      [0.3,3.6,17.6,0.8,"#9a6a48","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 30 (casa di pietra con due porte-finestre sulla roccia)",
+    "nota": "Via Fontana la Stella, di fronte ai civici 30-36: case alte sulla parete di roccia, con porte e finestrelle scavate, dietro il muraglione della strada (il muraglione non e una sagoma OSM e non e modellato qui). Panorami VXYOzeBrc3xSBcbi-beW4g, uPcQc_2aM12KsPzJ2EC9yA e QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). La parte coperta dal muraglione non e verificata; quote indicative (±1 m).",
+    "a": [155.3,325.62],
+    "b": [149,325.5],
+    "alto": 17.6,
+    "muro": "#d0c6a8",
+    "base": [8.6,"#a8966f"],
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [[17.2,0.4,0.25,"#a89878"]],
+    "apri": [
+      {"t":"pf","x":[2.5],"y":8.9,"w":1,"h":2.2,"c":"#dcd2b4","p":"#5a6e8a"},
+      {"t":"f","x":[2.5],"y":13.6,"w":1,"h":1.9,"c":"#dcd2b4","p":"#4a5a7a","tim":"cappello"}
+    ],
+    "balconi": [[1,3.9,8.9,0.45,"#bdb092","#2b2723"]]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 22 (palazzo crema con le persiane verdi sopra il muraglione)",
+    "nota": "Via Fontana la Stella, di fronte al civico 22: sopra il muraglione il palazzo crema con le persiane verdi, la torre di pietra e la casa bassa con la balaustrata. Panorama QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). Il piano terra e la roccia sono coperti dal muraglione: non verificati, senza aperture. Lampioni e pergola non modellati; quote indicative (±1 m).",
+    "a": [189.3,325.3],
+    "b": [177.91,324.94],
+    "alto": 24,
+    "muro": "#e6dcb8",
+    "base": [7.6,"#b9a57c"],
+    "corpo": [3,"#a8876c",9.5],
+    "cornici": [
+      [12.6,0.2,0.14,"#efe8d0"],
+      [19,0.2,0.14,"#efe8d0"],
+      [23.6,0.4,0.3,"#cfc4a2"]
+    ],
+    "apri": [
+      {"t":"f","x":[9.2],"y":9.8,"w":1,"h":1.45,"c":"#efe8d0","p":"#3a4a6a"},
+      {"t":"pf","x":[2.6,9.2],"y":13.5,"w":1.15,"h":2.6,"c":"#efe8d0","p":"#3f6e4e","tim":"cappello"},
+      {"t":"f","x":[6],"y":13.9,"w":1,"h":1.05,"c":"#efe8d0","p":"#3f6e4e"},
+      {"t":"arco","x":[9.2],"y":16.6,"w":2.2,"h":1.2,"c":"#efe8d0","p":"#dcc070","cieca":true},
+      {"t":"f","x":[2.8,9],"y":19.8,"w":1.15,"h":1.85,"c":"#efe8d0","p":"#3f6e4e"}
+    ],
+    "balconi": [
+      [0.5,4.3,13.5,0.7,"#d8cda8","#3a3a30"],
+      [6.8,10.8,13.5,0.7,"#d8cda8","#3a3a30"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 22 (torre di pietra sopra il muraglione)",
+    "nota": "Via Fontana la Stella, di fronte al civico 22: sopra il muraglione il palazzo crema con le persiane verdi, la torre di pietra e la casa bassa con la balaustrata. Panorama QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). Il piano terra e la roccia sono coperti dal muraglione: non verificati, senza aperture. Lampioni e pergola non modellati; quote indicative (±1 m).",
+    "a": [177.91,324.94],
+    "b": [170.01,324.68],
+    "alto": 25.4,
+    "muro": "#c2bba6",
+    "base": [7.6,"#a8966f"],
+    "corpo": [3,"#8a7a68",9.5],
+    "cornici": [
+      [13,0.25,0.18,"#d8d0b8"],
+      [18.7,0.25,0.18,"#d8d0b8"],
+      [25,0.4,0.3,"#aaa28c"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.7],"y":9,"w":1,"h":2.1,"c":"#e0d6ba","p":"#6a4030","tim":"cappello"},
+      {"t":"f","x":[3.9],"y":12.3,"w":0.8,"h":0.45,"c":"#e0d6ba","p":"#2e2b27"},
+      {"t":"pf","x":[3.9],"y":13.6,"w":1.1,"h":2.3,"c":"#e0d6ba","p":"#6a3a30"},
+      {"t":"arco","x":[3.9],"y":16.3,"w":2.4,"h":1.7,"c":"#e0d6ba","p":"#c9a060","cieca":true},
+      {"t":"f","x":[3.7],"y":19.8,"w":0.95,"h":1.95,"c":"#e0d6ba","p":"#3a4a7a","tim":"cappello"}
+    ],
+    "balconi": [[2,5.4,13.6,0.65,"#c8bea0","#2b2723"]]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 22 (casa bassa con la terrazza a balaustrata)",
+    "nota": "Via Fontana la Stella, di fronte al civico 22: sopra il muraglione il palazzo crema con le persiane verdi, la torre di pietra e la casa bassa con la balaustrata. Panorama QPLfWBNlcYWlIl3ZnS9-kQ (ott 2025). Il piano terra e la roccia sono coperti dal muraglione: non verificati, senza aperture. Lampioni e pergola non modellati; quote indicative (±1 m).",
+    "a": [170.01,324.68],
+    "b": [164.3,324.5],
+    "alto": 13.6,
+    "muro": "#ded2b0",
+    "base": [6.6,"#b9a57c"],
+    "corpo": [3,"#b8a684",9.5],
+    "cornici": [[13,0.35,0.3,"#cfc2a0"]],
+    "apri": [{"t":"f","x":[1.9],"y":9.6,"w":1,"h":1.65,"c":"#e6dcc0","p":"#7a8270","tim":"cappello"}],
+    "balconi": [[0.1,5.6,13.6,0.06,"#d8ceae","#d8ceae",[],"cima"]]
   }
 ]
 }
