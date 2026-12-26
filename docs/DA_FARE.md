@@ -1,3 +1,11 @@
+**Vie viste dal vero, nono lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto7`)**: diciassette vie.
+- Modellati: alberelli in Via Ragni, Padova e Fazzatoia; lampade sospese in Via Pisa, Solferino e Livorno; pali in Via Ragni, Guida, Indipendenza,
+  Fazzatoia e Lecce. Via Pompei, Mameli, Pola, D'Annunzio, Filzi, Pupilli, Arezzo e Sciesa: niente da cambiare.
+- **Non verificato**: Via Marsala (il panorama mostra un muro); un panorama ogni 130 m circa e in una sola direzione, quindi estremi e passi sono
+  indicativi, e nelle vie lunghe (Ragni, Guida, Indipendenza) restano tratti non guardati; piani, colori, marciapiedi e pavimentazione.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 494 754 e «centro» 453 839
+  triangoli, telefono «centro» 343 653, massimo 72 draw call; memoria JS nel giro di `scarico` fino a 94,1 MB sul PC.
+
 **Vie viste dal vero, ottavo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto6`)**: quindici traverse e vie del centro.
 - Modellati: cipressi in Via Loreto (tipo `cipresso` di `VIE_ALBERI`), alberelli in Via Panni e Sauro, lampade sospese in Sauro, Battisti, Primo Maggio e
   Orti, lanterne a muro in Via Ponticelli, Paranza Vigilanza e Aquila. Via G. Lupi, Lopriore, Quattro Novembre, Matera, Trento e Lucca: niente da cambiare.
