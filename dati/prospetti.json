@@ -18326,6 +18326,32 @@
       [1,5.6,7.7,0.8,"#d8cfb8","#6e4a3a"],
       [1.2,5.6,10.7,0.75,"#d8cfb8","#6e4a3a"]
     ]
+  },
+  {
+    "fonte": "SV 7 e 11 Via XXIV Maggio, mag 2025 (palazzo salmone)",
+    "nota": "Via Ventiquattro Maggio 10-14 (lato ovest): palazzo salmone con lo zoccolo di pietra bianca; portone doppio scuro col sopraluce a grata, pilastro di pietra, porta di legno, portone ad arco bruno (10) con la finestra con la grata sopra; mezzanino con un balconcino di ferro panciuto, finestra larga e finestra; due grandi balconi di ferro su solai chiari, tetto piano sporgente. SV 11 e 7 Via XXIV Maggio, mag 2025, pano Y8aL3dH7Gp_pZx2o8vLAig e XH8Aj5wpk_8aVFo9niqaGA 40.8157812,16.4162851 (heading 200, 244, 290). Numero e assi delle porte-finestre dietro i balconi indicativi (±1 m); tubi e quadri non modellati.",
+    "a": [244.5,-190.4],
+    "b": [238.5,-178.3],
+    "alto": 11.2,
+    "muro": "#e2b294",
+    "base": [2.9,"#ddd6c8"],
+    "corpo": [4,"#b09478"],
+    "cornici": [[10.9,0.3,0.55,"#dcd2bc"]],
+    "apri": [
+      {"t":"porta","x":[3.1],"y":0,"w":2,"h":2.75,"c":"#d6cdba","p":"#4a2e2a"},
+      {"t":"porta","x":[5],"y":0,"w":0.85,"h":2.7,"c":"#d6cdba","p":"#7a4e2e"},
+      {"t":"arco","x":[9.2],"y":0,"w":1.5,"h":2.7,"c":"#e6c4a8","p":"#4c2a28"},
+      {"t":"f","x":[9.3],"y":3.1,"w":0.6,"h":0.85,"c":"#e8cdb2","p":"#4a4038"},
+      {"t":"pf","x":[2.6],"y":3.45,"w":1.9,"h":1.15,"c":"#d8c2a8","p":"#cfcabd"},
+      {"t":"pf","x":[4.9],"y":3.45,"w":1,"h":1.15,"c":"#d8c2a8","p":"#cfcabd"},
+      {"t":"pf","x":[2.6,4.2,7.6,10.2],"y":4.6,"w":1,"h":2.3,"c":"#d9bea4","p":"#c49a62"},
+      {"t":"pf","x":[2.6,4.2,7.6,10.2],"y":7.7,"w":1,"h":2.3,"c":"#d9bea4","p":"#c49a62"}
+    ],
+    "balconi": [
+      [1.6,5.8,3.45,0.35,"#c8b8a0","#4a4642"],
+      [0.4,13.2,4.6,0.9,"#ddd4c0","#6a6660"],
+      [0.4,13.2,7.7,0.9,"#ddd4c0","#6a6660"]
+    ]
   }
 ]
 }
