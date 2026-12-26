@@ -12757,13 +12757,15 @@
   },
   {
     "fonte": "SV Via Giovanni Lopez, 55 (corpo di pietra accanto alla casa verdina)",
-    "nota": "Via Giovanni Lopez: casa di un verde chiarissimo: finestrella con la grata, portone di ferro a due ante, balcone con la pensilina di ferri e la porta-finestra, ballatoio in alto. SV 55 Via Giovanni Lopez, mag 2025, pano eIj_rP1uuWEuZ4dcBh6o6g. Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "nota": "Via Giovanni Lopez: corpo di pietra accanto alla casa verdina: piano terra bianco con la finestrella con la grata, sopra conci a vista. SV 55 Via Giovanni Lopez, mag 2025, pano eIj_rP1uuWEuZ4dcBh6o6g. Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
     "a": [361.9,161.9],
     "b": [362.41,165.46],
     "alto": 11.5,
     "muro": "#cbc0a6",
     "corpo": [2.5,"#a8876c",8],
-    "cornici": [[11.1,0.35,0.2,"#b8ac92"]]
+    "cornici": [[11.1,0.35,0.2,"#b8ac92"]],
+    "base": [2.9,"#dadad4"],
+    "apri": [{"t":"f","x":[1.75],"y":1.75,"w":0.65,"h":0.75,"c":"#b8b4a8","p":"#4a4a46","fr":0.08}]
   },
   {
     "fonte": "SV Via Giovanni Lopez, 55 (casa verdina col balcone)",
@@ -12838,6 +12840,37 @@
       [8,9.5,1.2,0.12,"#e8e4dc","#e8e4dc"],
       [0.4,11.8,4.9,1,"#d8d4cc","#5a3a34"]
     ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 53 di fronte (muro di pietra con l’arco e la porta rossa)",
+    "nota": "Via Giovanni Lopez: corpo basso di pietra: porta ad arco con il cancello di legno, porticina rossa, sopra la casa bianca arretrata con le finestre. SV 55 Via Giovanni Lopez, mag 2025, pano eIj_rP1uuWEuZ4dcBh6o6g (la casa arretrata è messa sul filo del muro, indicativa). Vicolo stretto: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [369.7,173.9],
+    "b": [367.7,167.5],
+    "alto": 8.4,
+    "muro": "#bfae8e",
+    "corpo": [2.5,"#a8876c",7],
+    "base": [4.4,"#b09c7c"],
+    "cornici": [
+      [4.4,0.2,0.2,"#8a7e68"],
+      [8,0.35,0.25,"#c9c2b0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[3],"y":0,"w":1.5,"h":3.1,"c":"#c9b894","p":"#3a2c22"},
+      {"t":"porta","x":[4.7],"y":0,"w":1.15,"h":2.3,"c":"#c9b894","p":"#8a2e2a"},
+      {"t":"f","x":[1.9],"y":5.2,"w":2.2,"h":1.4,"c":"#e8e4da","p":"#5a6068"},
+      {"t":"f","x":[5.3],"y":5.4,"w":0.8,"h":1.2,"c":"#e8e4da","p":"#5a5a5a"}
+    ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 53 di fronte (muro bianco con la finestra rossa a punta)",
+    "nota": "Via Giovanni Lopez: muro di calce bianca con una finestra a punta dal telaio rosso; accanto, un cancello sul cortile (non modellato: la sagoma è chiusa). SV 55 Via Giovanni Lopez, mag 2025, pano eIj_rP1uuWEuZ4dcBh6o6g. Vicolo stretto: posizioni indicative (±0,6 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [367.7,167.5],
+    "b": [370.1,164.8],
+    "alto": 4.3,
+    "muro": "#dcd8ce",
+    "corpo": [2.5,"#a8876c",4],
+    "cornici": [[4.1,0.2,0.15,"#8a7e68"]],
+    "apri": [{"t":"arco","x":[0.75],"y":0.9,"w":0.65,"h":1.75,"c":"#8a2e2a","p":"#3a4048","cieca":true}]
   },
   {
     "fonte": "SV Via Giovanni Lopez, 49 (casa col portale ad arco a raggiera)",
