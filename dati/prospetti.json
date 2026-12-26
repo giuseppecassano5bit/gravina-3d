@@ -18659,6 +18659,25 @@
       [10.1,5.75,15.25,0.35,"#c9a884"],
       [15.75,0,15.3,0.9,"#cbae8a"]
     ]
+  },
+  {
+    "fonte": "SV 58 Via Salvatore Fighera, ott 2025 (corpo basso col portone a lunetta)",
+    "nota": "Via Fighera 58, lato nord: corpo basso di un piano color tortora col portone ad arco a lunetta vetrata e la cornice con la chiave, pluviale, attico a due specchiature. SV 58 Via Salvatore Fighera, ott 2025, pano 460Z9XS7wL8Sbzowz_UvkA 40.8179909,16.4182531 (heading 332). Cassette postali, vaso e cavi non modellati.",
+    "a": [400.7,67],
+    "b": [406.8,70.3],
+    "alto": 6.7,
+    "muro": "#cdc6ba",
+    "base": [1.5,"#c2b7a2"],
+    "corpo": [2.5,"#a89c8a"],
+    "cornici": [
+      [5.35,0.14,0.1,"#e4dfd4"],
+      [6.55,0.15,0.22,"#e4dfd4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.65],"y":0,"w":1.5,"h":3.9,"c":"#e0d9ca","p":"#423634","fr":0.3},
+      {"t":"cieca","x":[1.75,4.95],"y":5.65,"w":2.7,"h":0.65,"c":"#e4dfd4","fr":0.07}
+    ],
+    "lesene": [[4.25,0,5.35,0.14,"#e8e4da"]]
   }
 ]
 }
