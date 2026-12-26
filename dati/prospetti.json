@@ -18404,6 +18404,26 @@
       [7.25,6.2,8.7,0.45,"#b6ae98"],
       [10.55,6.2,8.7,0.45,"#b6ae98"]
     ]
+  },
+  {
+    "fonte": "SV 7 Via XXIV Maggio, mag 2025 (corpo rosso a due portoni)",
+    "nota": "Via Ventiquattro Maggio 7-9 (lato est): corpo basso di un piano, intonaco rosso mattone, due portoni ad arco con la serranda e la cornice chiara, marcapiano, pluviale al centro e bugne d'angolo a destra. SV 7 Via XXIV Maggio, mag 2025, pano XH8Aj5wpk_8aVFo9niqaGA 40.8157812,16.4162851 (heading 63). Sopra il corpo basso si vedono i fianchi di pietra dei vicini: resi come un muro cieco color pietra sul filo (arretrati nel vero). Cartelli e cavi non modellati.",
+    "a": [245.6,-175.2],
+    "b": [250,-184],
+    "alto": 11.4,
+    "muro": "#c46a4c",
+    "base": [0.4,"#a8765c"],
+    "corpo": [2,"#a8765c"],
+    "cornici": [
+      [5,0.35,0.2,"#d9b79e"],
+      [6.2,0.2,0.12,"#d9b79e"],
+      [6.4,5,0.02,"#c3b8a2"]
+    ],
+    "apri": [{"t":"arco","x":[2.1,7],"y":0,"w":1.9,"h":4.1,"c":"#e4cdb4","p":"#a9a59c","fr":0.25}],
+    "lesene": [
+      [4.75,0,6.2,0.16,"#6a4c3e"],
+      [9.5,0,5,0.55,"#dcc0a8"]
+    ]
   }
 ]
 }
