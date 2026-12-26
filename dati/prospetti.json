@@ -2113,18 +2113,11 @@
   {
     "fonte": "SV 19 Piazza Benedetto XIII, mag 2025",
     "a": [-17.9,-19.25],
-    "b": [-27.9,-20.4],
-    "alto": 15.8,
+    "b": [-27.4,-20.35],
+    "da": 6,
+    "alto": 15.6,
     "muro": "#c6b999",
-    "cornici": [[5.9,0.16,0.14,"#b3a283"]],
-    "apri": [
-      {"t":"arco","x":[0.1],"y":0,"w":1.6,"h":2.2,"p":"#7a3a28"},
-      {"t":"f","x":[-0.5],"y":3.8,"w":1.7,"h":0.85,"p":"#6b4a34"},
-      {"t":"f","x":[1.55,7.45],"y":7.15,"w":1,"h":2.1,"p":"#7a4634"},
-      {"t":"f","x":[4.55],"y":3.8,"w":0.65,"h":1,"p":"#4a3328"},
-      {"t":"f","x":[7.3],"y":3.85,"w":0.8,"h":1.7,"p":"#4a3328"},
-      {"t":"f","x":[1.65],"y":12.5,"w":0.7,"h":0.8}
-    ]
+    "corpo": [8.5,"#a8977a"]
   },
   {
     "fonte": "SV 23 Piazza Benedetto XIII, mag 2025",
@@ -12412,6 +12405,57 @@
       {"t":"f","x":[2.8],"y":4.3,"w":0.55,"h":0.5,"c":"#c9bd9e","p":"#4a443c","fr":0.06},
       {"t":"f","x":[1.6],"y":7.5,"w":1.4,"h":1.2,"c":"#e0d8c4","p":"#c8ccc8"}
     ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 59 (palazzo bianco col portale di legno e la raggiera)",
+    "nota": "Via Fontana la Stella, civico 59, estremo ovest: palazzo bianco su zoccolo di pietra: portale di legno con la raggiera sotto un grande arco di pietra, portone grigio ad arco, due piani di balconi in ferro con le porte-finestre e in cima il balcone lungo. SV 53 Via Fontana la Stella, ott 2025, pano H_nKPk64mrk5wvJmhY4yFw (pitch 22 e 25). Lo stemma, il citofono, i vasi e i fanali non sono modellati; ultimi piani indicativi (±1 m).",
+    "a": [75.3,314.1],
+    "b": [64.7,308.5],
+    "alto": 19,
+    "muro": "#e2e2dc",
+    "corpo": [3,"#8a5a4a",9.5],
+    "chiaro": 0.05,
+    "base": [4.2,"#cbc7bc"],
+    "cornici": [
+      [4.1,0.2,0.14,"#cfc9ba"],
+      [9.75,0.22,0.16,"#d5cfc0"],
+      [18.6,0.4,0.3,"#c8bfa8"]
+    ],
+    "lesene": [
+      [0.35,0,18.6,0.5,"#d8d4c8"],
+      [11.6,0,18.6,0.5,"#d8d4c8"]
+    ],
+    "apri": [
+      {"t":"ghiera","x":[3.4],"y":0,"w":3,"h":5.4,"c":"#c9c4b6"},
+      {"t":"porta","x":[3.4],"y":0,"w":1.75,"h":3.15,"c":"#ddd8ca","p":"#8a4a20"},
+      {"t":"arco","x":[3.4],"y":3.3,"w":1.7,"h":1.15,"c":"#ddd8ca","p":"#2e2b27","cieca":true},
+      {"t":"arco","x":[8.8],"y":0,"w":2,"h":4.7,"c":"#cfc9ba","p":"#6a6e78","fr":0.3},
+      {"t":"pf","x":[3.4,8.9],"y":6.4,"w":1.1,"h":2.7,"c":"#d8d2c2","p":"#4a4038"},
+      {"t":"pf","x":[3.45,8.9],"y":10.3,"w":1.1,"h":2.8,"c":"#d8d2c2","p":"#4a4038"},
+      {"t":"pf","x":[3.45,8.9],"y":14.9,"w":1.1,"h":2.5,"c":"#d8d2c2","p":"#6a5a48"}
+    ],
+    "balconi": [
+      [2.4,4.4,6.4,0.55,"#c4beb0","#2b2723"],
+      [8,10.2,6.4,0.55,"#c4beb0","#2b2723"],
+      [2.3,4.6,10.3,0.65,"#c4beb0","#2b2723"],
+      [7.9,10.4,10.3,0.65,"#c4beb0","#2b2723"],
+      [2,11,14.9,0.85,"#c4beb0","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Fontana la Stella, ott 2025 53 di fronte (casa bianca sopra il muro del terrapieno)",
+    "nota": "Via Fontana la Stella, lato nord all’estremo ovest: casa bianca con due finestrelle quadrate, sopra il muro grigio del terrapieno. SV 53 Via Fontana la Stella, ott 2025, pano H_nKPk64mrk5wvJmhY4yFw. Piante e antenne non modellate; il muro del terrapieno (a filo strada) è disegnato come zoccolo della casa, indicativo.",
+    "a": [74.9,336.6],
+    "b": [79.5,328.2],
+    "alto": 10.5,
+    "muro": "#e6e8ea",
+    "base": [4.1,"#8e8a82"],
+    "corpo": [2.5,"#a8a49c",0.1],
+    "cornici": [
+      [4,0.25,0.15,"#9a9488"],
+      [10.3,0.2,0.12,"#c8c6c0"]
+    ],
+    "apri": [{"t":"f","x":[3.3,7.55],"y":8,"w":0.45,"h":0.6,"c":"#d8d8d4","p":"#2e2b27","fr":0.05}]
   }
 ]
 }
