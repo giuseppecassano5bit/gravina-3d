@@ -12392,6 +12392,69 @@
     ]
   },
   {
+    "fonte": "SV Via Museo, civico 7 di fronte (casa rosa con la serranda)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa rosa: serranda con la cornice chiara, finestra sul davanzale e terrazza con la ringhiera. SV 7 Via Paranza Vigilanza, ott 2025, pano YzMqNL4_BwIZDJOSRrnx7Q. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, insegne e targhe non modellati.",
+    "a": [161.7,246.5],
+    "b": [159.6,239.4],
+    "alto": 10.8,
+    "muro": "#e2b2aa",
+    "corpo": [2.5,"#b5a48a",8],
+    "cornici": [
+      [4.1,0.12,0.08,"#e8d8d0"],
+      [7.9,0.3,0.2,"#e8d8d0"],
+      [10.4,0.35,0.2,"#e8d8d0"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.5],"y":0,"w":2.3,"h":3.4,"c":"#f0e8e0","p":"#b8b4aa"},
+      {"t":"f","x":[3.25],"y":5,"w":1.15,"h":1.55,"c":"#f0e8e0","p":"#d8d4ca"},
+      {"t":"pf","x":[5.6],"y":8.3,"w":1,"h":2,"c":"#f0e8e0","p":"#d8d4ca"}
+    ],
+    "balconi": [[2.9,7.2,8.3,0.5,"#d8c8bc","#2b2723"]]
+  },
+  {
+    "fonte": "SV Via Museo, lato ovest (casa beige con le finestrelle)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa beige: finestrelle con la cornice di pietra, finestra col davanzale sopra il marcapiano e terrazza con la ringhiera in cima. SV 5 Via Paranza Vigilanza, ott 2025, pano 5J5jA9RuZ_mjgaF-skh7DQ. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, insegne e targhe non modellati.",
+    "a": [152.9,231.3],
+    "b": [154.6,238],
+    "alto": 10.25,
+    "muro": "#ddcfb4",
+    "corpo": [2.5,"#b5a48a",8],
+    "cornici": [
+      [4.6,0.24,0.12,"#d0cabc"],
+      [10,0.25,0.18,"#c8bea8"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.6],"y":2.75,"w":0.55,"h":0.8,"c":"#d8d4c8","p":"#4a443c"},
+      {"t":"f","x":[6.2],"y":2.6,"w":0.65,"h":0.65,"c":"#d8d4c8","p":"#4a443c"},
+      {"t":"f","x":[0.6],"y":5.05,"w":0.55,"h":0.8,"c":"#d8d4c8","p":"#6a5a48"},
+      {"t":"f","x":[4.6],"y":6.1,"w":0.9,"h":1.45,"c":"#d8d4c8","p":"#7a7060"}
+    ],
+    "balconi": [
+      [3.9,5.5,6.1,0.18,"#cfc8b8","#2b2723"],
+      [2,5.6,10.25,0.05,"#6a5a50","#3a3a3a",[],"cima"]
+    ]
+  },
+  {
+    "fonte": "SV Via Museo, civici 7-9 (casa col balcone)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Paranza Vigilanza / Via Santa Maria la Nova): casa dei civici 7 e 9: due porte di legno con la cornice chiara, finestrella e balcone con la porta-finestra. SV 7 Via Paranza Vigilanza, ott 2025, pano YzMqNL4_BwIZDJOSRrnx7Q (l’insegna del B&B non è modellata). Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, insegne e targhe non modellati.",
+    "a": [154.6,238],
+    "b": [157.5,246.1],
+    "alto": 11.5,
+    "muro": "#e0ccae",
+    "corpo": [2.5,"#b5a48a",8],
+    "cornici": [
+      [4.2,0.14,0.1,"#d8d0c0"],
+      [11.1,0.35,0.2,"#c8bea8"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.8],"y":2.6,"w":0.55,"h":0.55,"c":"#e8e2d6","p":"#4a443c"},
+      {"t":"porta","x":[5.6],"y":0,"w":1,"h":3.2,"c":"#e8e2d6","p":"#7a4a2a"},
+      {"t":"porta","x":[7.8],"y":0,"w":1.15,"h":3.4,"c":"#e8e2d6","p":"#9a5e30"},
+      {"t":"pf","x":[7.6],"y":4.9,"w":1,"h":2.5,"c":"#e8e2d6","p":"#d8d4ca"}
+    ],
+    "balconi": [[6.5,8.5,4.9,0.55,"#d0c6b4","#2b2723"]]
+  },
+  {
     "fonte": "SV 43 Via Fontana la Stella, ott 2025 (testata di pietra del condominio beige)",
     "nota": "Via Fontana la Stella, lato nord: la testata di 3 m del condominio con le lastre beige, accanto al vicolo: finestrella con la grata a terra, finestrella quadrata e finestra. SV 43 Via Fontana la Stella, ott 2025, pano qBol95W-BJOh02uKI46-uQ. Il pluviale non è modellato.",
     "a": [184.4,343.3],
