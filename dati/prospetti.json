@@ -18974,6 +18974,33 @@
       [11.3,16,5.7,0.75,"#82bc99","#2c2e2c"]
     ],
     "lesene": [[17.05,0,10,0.5,"#e8e2d4"]]
+  },
+  {
+    "fonte": "SV 34 Via XXIV Maggio, mag 2025 (casa giallina col tratto rosso)",
+    "nota": "Via Ventiquattro Maggio 25-29 (lato est, dall'angolo di Via XX Settembre): casa intonacata giallina consumata col primo tratto rosso, serranda e finestra ad arco a terra, balconi di ferro su mensole. SV 34 e 38 Via XXIV Maggio, mag 2025 e dic 2020, pano DaMQu4f_dK5mZ74WLE9ceg 40.815364,16.4165561 e G4DvtmVGiQ5PDlGkA0Rsag 40.8152394,16.4166448 (heading 63). Posizioni ±1 m.",
+    "a": [270.4,-223.7],
+    "b": [274.5,-231.9],
+    "alto": 12.4,
+    "muro": "#dccca2",
+    "base": [1.1,"#c6b48e"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [5,0.2,0.14,"#c4ae84"],
+      [12.1,0.25,0.25,"#c4ae84"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.8],"y":0,"w":2.1,"h":2.6,"c":"#d2c29a","p":"#85827a"},
+      {"t":"arco","x":[6.7],"y":0,"w":1.1,"h":3,"c":"#a84a3a","p":"#6a6258","fr":0.2},
+      {"t":"pf","x":[3.6,6.7],"y":5.3,"w":1.1,"h":2.8,"c":"#e2d6b4","p":"#e0dccf"},
+      {"t":"pf","x":[3.6,6.7],"y":9,"w":1,"h":2.4,"c":"#e2d6b4","p":"#e0dccf"}
+    ],
+    "balconi": [
+      [2.4,4.8,5.3,0.75,"#cbb68c","#4a443c"],
+      [5.5,8.1,5.3,0.75,"#cbb68c","#4a443c"],
+      [2.5,4.7,9,0.65,"#cbb68c","#4a443c"],
+      [5.6,8,9,0.65,"#cbb68c","#4a443c"]
+    ],
+    "lesene": [[0.45,0,5,0.85,"#a03a34"]]
   }
 ]
 }
