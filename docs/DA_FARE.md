@@ -1,3 +1,11 @@
+**Vie viste dal vero, quinto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto3`, solo in locale)**: dieci corsi e viali della città.
+- Modellati: Corso C. Musacchio (lampade sospese), Via A. De Gasperi, Viale R. Margherita, Via Tripoli e Via Bari (alberi, pali; a Via Bari anche lampade
+  sospese e una panchina), Via Falcone e Borsellino (filari radi), Via Pozzo Pateo (pali). Spinazzola, Goito e Viale Cimitero: niente da cambiare.
+- **Non verificato**: un panorama ogni 150-300 m, non ogni 60-80 m: estremi dei filari e passi sono indicativi. Piani, colori, marciapiedi e pavimentazione
+  non guardati. Via Spinazzola non vista nel tratto a sud del civico 24.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 494 414 e «centro» 452 939
+  triangoli, telefono «centro» 343 313, massimo 72 draw call; memoria JS nel giro di `scarico` fino a 94,4 MB sul PC.
+
 **Vie viste dal vero, quarto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto2`, solo in locale)**: altre dieci vie e un tratto di Via F. Meninni.
 - Modellati: lanterne a muro in Via Cassese, Fighera, Scale Lunghe, Lopez, Seminario Vecchio, Orsini, Santa Cecilia, Meucci e Larghetto San Francesco
   (`VIE_LANTERNE`), paletti in Via Cassese, lampada sospesa al civico 255 di Via Meninni. Via Civita: niente da cambiare. Nessuna mesh nuova.
