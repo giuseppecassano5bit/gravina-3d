@@ -18505,6 +18505,27 @@
       [5.6,9.8,5.85,0.75,"#e0d9ca","#4a4440"],
       [11.2,14,5.85,0.75,"#e0d9ca","#4a4440"]
     ]
+  },
+  {
+    "fonte": "SV 45 Via Matteotti, ott 2025 (palazzo di tufo con la serranda)",
+    "nota": "Via Matteotti 45, lato nord: palazzo antico di tufo a vista con la serranda nel portale a architrave, due balconi di ferro su mensoloni e la fascia di bugne sul confine col palazzo rosa. SV 45 Via Matteotti, ott 2025, pano 4qrMLXfPCWvzPQR6VFv6vg 40.8171999,16.4176885 (heading 10, pitch 22 e 48). Porte-finestre dietro i balconi indicative; cavi, insegne e stemma non modellati. Posizioni lungo il muro ±1 m.",
+    "a": [354.8,-18.6],
+    "b": [361.6,-19.9],
+    "alto": 9.8,
+    "muro": "#cbb995",
+    "base": [1.2,"#bba882"],
+    "corpo": [3,"#b09478"],
+    "cornici": [
+      [8.5,0.3,0.3,"#b9a682"],
+      [9.7,0.14,0.12,"#b9a682"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.4],"y":0,"w":2,"h":3.7,"c":"#d8caa8","p":"#8a7450"},
+      {"t":"pf","x":[3.4],"y":4.55,"w":1.1,"h":2.4,"c":"#d8caa8","p":"#8a8272"},
+      {"t":"pf","x":[3.8],"y":8.85,"w":0.9,"h":0.85,"c":"#d8caa8","p":"#8a8272","fr":0.06}
+    ],
+    "balconi": [[0.4,6.1,4.55,0.75,"#8c7c66","#5e3c30",[1.4,3.2,5]]],
+    "lesene": [[6.55,0,9.8,0.55,"#d3c29c"]]
   }
 ]
 }
