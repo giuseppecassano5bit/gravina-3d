@@ -12258,6 +12258,61 @@
     ]
   },
   {
+    "fonte": "SV Via Michelangelo Calderoni 20, ott 2025 (palazzo col portale modanato e i balconi in ferro battuto)",
+    "nota": "Via Michelangelo Calderoni 20-22, lato nord: il grande palazzo di pietra chiara. Zoccolo di conci, il portale ad arco modanato con la chiave scolpita e il portone di legno con la lunetta a raggi, a sinistra la serranda del 22 e la finestrella; al 1° piano i tre balconi sulle mensole scolpite con le ringhiere di ferro battuto; al 2° i tre balconcini; in cima il cornicione. SV 20 Via Michelangelo Calderoni, ott 2025: pano BgA036pulO0zQB-KaWonEA (heading 0, pitch -10, 20, 48) e ejLu67UrMroPPWFbCp283w. Piani alti visti di sotto (indicativi); volute delle ringhiere, pluviali, cavi e lampione non modellati; a destra il portone di legno del 18 col suo balcone. Altezze (cornicione a 17,6 m) dalla vista da lontano, pano QcuhtGBATekSp3lALYUEsg (heading 300, pitch 32): la gronda CTR (10 m) è troppo bassa.",
+    "a": [61.5,85.5],
+    "b": [81.5,84.9],
+    "alto": 17.6,
+    "muro": "#e6ddc8",
+    "base": [2.1,"#d3c2a2"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [5.95,0.16,0.08,"#d9cdb2"],
+      [17.1,0.5,0.35,"#d6c9ac"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.35],"y":0,"w":1.9,"h":2.95,"c":"#d9cfb8","p":"#c3c6c8"},
+      {"t":"f","x":[1.5],"y":4,"w":0.75,"h":0.85,"c":"#dcd2bb","p":"#6b5a48"},
+      {"t":"arco","x":[10.95],"y":0,"w":2.3,"h":4.5,"c":"#eee6d4","p":"#b5754a","fr":0.45},
+      {"t":"ghiera","x":[10.95],"y":0,"w":2.95,"h":4.85,"c":"#e2d8c2"},
+      {"t":"pf","x":[3.1,11.05],"y":6.45,"w":1.25,"h":2.85,"c":"#e2d9c4","p":"#7a6a52"},
+      {"t":"porta","x":[17.2],"y":0,"w":2.3,"h":4,"c":"#e2d8c2","p":"#9a4f30","fr":0.1},
+      {"t":"pf","x":[17.2],"y":4.9,"w":1.3,"h":2.9,"c":"#e2d9c4","p":"#4a4a44"},
+      {"t":"arco","x":[2.2,4.2,6.2,8.2,10.2,12.2,14.2,16.2,18.2],"y":15.4,"w":0.7,"h":0.95,"c":"#d9cdb2","p":"#8a7a62","cieca":true},
+      {"t":"pf","x":[2.8,11,17.2],"y":11.5,"w":1.05,"h":2.4,"c":"#e2d9c4","p":"#7a6a52"}
+    ],
+    "balconi": [
+      [1.2,5.2,6.45,0.9,"#d9ceb4","#564a40",[1.7,3.2,4.7]],
+      [8.9,13.2,6.45,0.9,"#d9ceb4","#564a40",[9.4,11.05,12.7]],
+      [16.1,18.65,4.9,0.85,"#d9ceb4","#564a40",[16.5,18.2]],
+      [1.6,4,11.5,0.55,"#d9ceb4","#564a40"],
+      [9.9,12.2,11.5,0.55,"#d9ceb4","#564a40"],
+      [16.2,18.2,11.5,0.5,"#d9ceb4","#564a40"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 16, ott 2025 (casa bianca col portone verde ad arco)",
+    "nota": "Via Michelangelo Calderoni 16, lato nord, casa d'angolo bianca: il portoncino del 18, il portone verde ad arco con la lunetta e la cornice di bugne, il balcone di ferro battuto sulle mensole con la porta-finestra a persiane verdi, sopra il balconcino, a destra la finestra; la cornice in cima. SV 16 Via Michelangelo Calderoni, ott 2025: pano ejLu67UrMroPPWFbCp283w (heading 0, pitch 20 e 48). Le piante davanti al portone non sono modellate; la metà destra è vista di sbieco (indicativa).",
+    "a": [81.5,84.9],
+    "b": [89.6,82.7],
+    "alto": 12.4,
+    "muro": "#ece7da",
+    "base": [1.4,"#d6c6a8"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[11.9,0.45,0.3,"#ddd2b8"]],
+    "apri": [
+      {"t":"porta","x":[0.45],"y":0,"w":0.9,"h":2.7,"c":"#d5cab0","p":"#7a6a58","fr":0.07},
+      {"t":"arco","x":[2.1],"y":0,"w":1.3,"h":3.55,"c":"#dcd2bb","p":"#5e7a5c","fr":0.35},
+      {"t":"pf","x":[2.05],"y":5.05,"w":1.15,"h":2.55,"c":"#e2dac8","p":"#47604a"},
+      {"t":"pf","x":[2.2],"y":9.4,"w":0.85,"h":1.7,"c":"#e2dac8","p":"#6a6456"},
+      {"t":"f","x":[6.3],"y":6.3,"w":1.5,"h":1.8,"c":"#e8e2d2","p":"#c8ccce"}
+    ],
+    "balconi": [
+      [0.75,3.35,5.05,0.85,"#d9ceb4","#564a40",[1.15,2.95]],
+      [1.45,2.95,9.4,0.4,"#d9ceb4","#564a40"]
+    ]
+  },
+  {
     "fonte": "SV Via Santa Sofia 47, apr 2025 (palazzo chiaro coi tre balconi e il timpano)",
     "nota": "Via Santa Sofia, di fronte al n. 47 (slargo di Via Pietro Canova): palazzo chiaro a quattro piani. A terra tre porte di legno nelle cornici di pietra (la centrale più larga) e la finestrella verde; al 1° piano tre balconi con le porte-finestre a persiane verdi e il cappello di pietra; al 2° due balconi, il centrale col timpano; la cornice e al 3° le due finestrelle. SV 47 Via Santa Sofia, apr 2025: pano eeTy-fRobQpNc-p8vaZ8Pw (heading 115, pitch 22). L'insegna del ristorante e le scritte non modellate (niente pubblicità), così condizionatori, pluviali e lampione; il balcone destro del 2° piano è coperto dal balcone vicino (non verificato).",
     "a": [166.2,278.4],
@@ -12363,6 +12418,70 @@
       [0.3,1.8,10,0.5,"#d9bf96","#3c3834"],
       [5.2,7.2,10,0.5,"#d9bf96","#3c3834"]
     ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 12, ott 2025 (casa chiara col portoncino verde e la pensilina)",
+    "nota": "Via Michelangelo Calderoni 12, lato sud: casa intonacata chiara con lo zoccolo a lastre: il portoncino verde ad arco con la sopraluce sotto la pensilina curva, la finestrella con la grata e la grata di aerazione, la finestra con gli infissi di legno rosso, al 1° piano la finestrella stretta e il balcone col ringhierone panciuto e le piante. SV 12 Via Michelangelo Calderoni, ott 2025: pano QcuhtGBATekSp3lALYUEsg (heading 190, pitch -10, 22). Pensilina alzata a 3,45 m (sopra lo spazio dei mezzi); lanterna, cassetta, vasi e cavi non modellati; visto da vicino, misure indicative.",
+    "a": [89.8,77.8],
+    "b": [80.7,78.3],
+    "alto": 9.8,
+    "muro": "#ddd8cd",
+    "base": [1.7,"#d3cec2"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [1.68,0.08,0.05,"#e2ded4"],
+      [9.45,0.35,0.22,"#d2ccbd"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.3],"y":0,"w":0.9,"h":2.95,"c":"#e4e0d7","p":"#1e5646","fr":0.1},
+      {"t":"f","x":[0.3],"y":2.15,"w":0.5,"h":0.45,"c":"#d8d3c8","p":"#5a3a2a","fr":0.07},
+      {"t":"cieca","x":[0.3],"y":2.85,"w":0.4,"h":0.25,"c":"#b9b4a8","p":"#8f8b80","fr":0.07},
+      {"t":"f","x":[2.8],"y":0.95,"w":0.85,"h":1.25,"c":"#e4e0d7","p":"#8a4a2a"},
+      {"t":"f","x":[1.2],"y":4.9,"w":0.95,"h":0.3,"c":"#e4e0d7","p":"#4c5250","fr":0.07}
+    ],
+    "balconi": [
+      [0.5,2.1,3.45,0.55,"#b5a994","#5a4a3c",[],"tettoia"],
+      [1.3,3.3,4.35,0.6,"#cfc4ae","#8a8d82"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 12, ott 2025 (casa chiara con la porta marrone)",
+    "nota": "Via Michelangelo Calderoni 12, il seguito verso est: la porta marrone con la grata di aerazione sopra e al 1° piano la finestra sotto la tettoietta di coppi. SV 12 Via Michelangelo Calderoni, ott 2025: pano QcuhtGBATekSp3lALYUEsg (heading 190 e 200). Visto di sbieco: misure indicative; pluviali, contatori e cavi non modellati.",
+    "a": [94.5,76.4],
+    "b": [89.8,77.8],
+    "alto": 9.8,
+    "muro": "#ddd8cd",
+    "base": [1.7,"#d3cec2"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [1.68,0.08,0.05,"#e2ded4"],
+      [9.45,0.35,0.22,"#d2ccbd"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.7],"y":0,"w":0.85,"h":2.35,"c":"#d8d3c8","p":"#4a2a20","fr":0.07},
+      {"t":"cieca","x":[3.7],"y":2.85,"w":0.4,"h":0.25,"c":"#b9b4a8","p":"#8f8b80","fr":0.07},
+      {"t":"f","x":[3.6],"y":4.9,"w":1,"h":0.9,"c":"#e4e0d7","p":"#e8e6e0"}
+    ],
+    "balconi": [[3,4.2,6,0.4,"#7a4632","#7a4632",[],"tettoia"]]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 28, ott 2025 (portone grigio e lungo balcone sulle mensole)",
+    "nota": "Via Michelangelo Calderoni 28, lato ovest: palazzetto col piano terra di conci: il portoncino del 28/A e la finestrella con la grata, il grande portone grigio ad arco con la lunetta a griglia, il lungo balcone sulle mensole di pietra con la ringhiera sottile, due porte-finestre con le inferriate sotto il cappello e le finestre in alto. SV 28 Via Michelangelo Calderoni, ott 2025: pano 711RmEOf-f8jaQzxkXk4iQ (heading 80 e 90, pitch 20, 48). Anelli di ferro, targa e lampione non modellati; posizioni lungo il muro indicative (±0,5 m).",
+    "a": [42,102.9],
+    "b": [43.7,94.2],
+    "alto": 10.8,
+    "muro": "#e5dfd3",
+    "base": [4,"#d6c29c"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [[10.4,0.4,0.3,"#d5c9b0"]],
+    "apri": [
+      {"t":"porta","x":[0.45],"y":0,"w":0.55,"h":2.25,"c":"#d0bc98","p":"#b8b4a8","fr":0.07},
+      {"t":"f","x":[0.5],"y":2.55,"w":0.5,"h":0.55,"c":"#d0bc98","p":"#3a3832","fr":0.07},
+      {"t":"arco","x":[2.85],"y":0,"w":2.2,"h":3.45,"c":"#d3bf99","p":"#8d949a","fr":0.1},
+      {"t":"pf","x":[1.05,3.05],"y":4.1,"w":1.15,"h":2.85,"c":"#ddd3be","p":"#7c858c","tim":"cappello"},
+      {"t":"f","x":[1.1,3.1],"y":8.2,"w":0.9,"h":1.55,"c":"#ddd3be","p":"#7c858c"}
+    ],
+    "balconi": [[0.2,5.8,4.1,0.8,"#cdb790","#33322f",[0.7,2.95,5.3]]]
   },
   {
     "fonte": "SV Via Casalnuovo 36, gen 2012 (palazzo di conci col portone rosso)",
