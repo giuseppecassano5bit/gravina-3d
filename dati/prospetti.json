@@ -13291,6 +13291,132 @@
       {"t":"f","x":[0.3],"y":4.8,"w":0.3,"h":0.45,"c":"#cdbb94","p":"#4a3c2c","fr":0.04},
       {"t":"f","x":[1.55],"y":8.8,"w":0.85,"h":1.2,"c":"#e8ddc4","p":"#d8d6d0","fr":0.07}
     ]
+  },
+  {
+    "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (n. 10, portale ad arco col portone verde)",
+    "nota": "Via San Vito Vecchio n. 10, casa intonacata chiara con la cima a timpano: portale ad arco in pietra con la chiave e il portone verde, a sinistra una porta ad arco più bassa e una finestra alta e stretta, finestrelle nel muro e cornicione modanato. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng 40.8155575,16.414053 (heading 265). Timpano, cavi, cassetta della posta e numero non modellati.",
+    "a": [49.35,-208.7],
+    "b": [52.45,-201.3],
+    "alto": 12.6,
+    "muro": "#e3d6bb",
+    "base": [0.3,"#c9bb9c"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[12.2,0.3,0.2,"#d6c9ac"]],
+    "apri": [
+      {"t":"arco","x":[0.5],"y":0,"w":1,"h":2.2,"c":"#d9ccb0","p":"#5f736a","fr":0.18},
+      {"t":"f","x":[0.3],"y":3.15,"w":0.5,"h":2.35,"c":"#d9ccb0","p":"#7a8a8c","fr":0.1},
+      {"t":"arco","x":[2.75],"y":0,"w":1.3,"h":3.15,"c":"#cfc4aa","p":"#5f736a","fr":0.5},
+      {"t":"f","x":[0.6],"y":8.15,"w":0.55,"h":1.4,"c":"#d9ccb0","p":"#7a6448","fr":0.1},
+      {"t":"f","x":[6.3],"y":6.05,"w":1,"h":1.4,"c":"#d9ccb0","p":"#4a3e30","fr":0.1}
+    ]
+  },
+  {
+    "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (casa crema col finestrino)",
+    "nota": "Via San Vito Vecchio, casa crema col finestrino quadrato e i ricorsi di pietra. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng (heading 350). Vista di sbieco; pluviale e cavi non modellati.",
+    "a": [51.9,-196.8],
+    "b": [53.62,-193.64],
+    "alto": 11.2,
+    "muro": "#d8c59c",
+    "base": [1.2,"#c2b08c"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [
+      [6.6,0.18,0.1,"#cdb98e"],
+      [8.55,0.25,0.14,"#cdb98e"],
+      [10.85,0.3,0.22,"#cdb98e"]
+    ],
+    "apri": [{"t":"f","x":[1.5],"y":3.7,"w":0.85,"h":0.8,"c":"#d0bd96","p":"#4a4438","fr":0.07}]
+  },
+  {
+    "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (edificio coi murales e la cancellata)",
+    "nota": "Via San Vito Vecchio, edificio coi murales (nastri rosa e verde) rialzato dietro la cancellata nera: porta scura, grande apertura col cancello, finestrella; in cima il profilo scuro del tetto a spioventi. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng (heading 350 e 20). Il timpano a spioventi, i disegni dei murales, le lampade e le insegne non sono modellati (murales resi a fasce di colore). Scala della rampa non modellata.",
+    "a": [53.62,-193.64],
+    "b": [59.6,-182.7],
+    "alto": 8.2,
+    "muro": "#ddd2a8",
+    "base": [1.85,"#cfc3a2"],
+    "corpo": [3,"#6a6e72"],
+    "cornici": [[7.95,0.25,0.25,"#3c434a"]],
+    "lesene": [
+      [1.3,5.85,6.25,2.3,"#c46aa6"],
+      [8.2,6.15,6.55,4,"#94bd4e"]
+    ],
+    "apri": [
+      {"t":"porta","x":[3.5],"y":1.95,"w":0.8,"h":3.3,"c":"#b8b09a","p":"#3a3834"},
+      {"t":"porta","x":[8.4],"y":1.95,"w":4.7,"h":3.9,"c":"#3c3a36","p":"#4a443c","fr":0.1},
+      {"t":"f","x":[11.85],"y":3.5,"w":0.95,"h":1.2,"c":"#b8b09a","p":"#4a443c","fr":0.07}
+    ],
+    "balconi": [[0.1,12.4,1.9,0.05,"#cfc3a2","#26262a",[],"cima"]]
+  },
+  {
+    "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (casa bianca col timpano)",
+    "nota": "Via San Vito Vecchio all’angolo con Via Giosuè Carducci, casa bianca col timpano a spioventi: portone ad arco scuro nella cornice bianca, al primo piano la portafinestra con la ringhiera e il cappello, al secondo la finestra col cappello e il davanzale. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng 40.8155575,16.414053 (heading 130). Timpano (muro portato alla gronda), travetti decorativi, piante e pluviale non modellati.",
+    "a": [58.2,-213.2],
+    "b": [54.1,-217],
+    "alto": 10.4,
+    "muro": "#ece9e0",
+    "base": [0.3,"#d6d0c2"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[10.15,0.25,0.2,"#4a4e52"]],
+    "apri": [
+      {"t":"arco","x":[3.05],"y":0,"w":1.7,"h":2.95,"c":"#f2f0ea","p":"#22302c","fr":0.26},
+      {"t":"pf","x":[3.15],"y":3.6,"w":0.9,"h":1.85,"c":"#e8e4da","p":"#4a4a44","tim":"cappello"},
+      {"t":"f","x":[3.15],"y":7.85,"w":0.9,"h":1.2,"c":"#e8e4da","p":"#7a8a90","tim":"cappello"}
+    ],
+    "balconi": [[2.65,3.65,3.6,0.08,"#e2ded4","#2e2a26"]]
+  },
+  {
+    "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (palazzina bianca coi due balconi)",
+    "nota": "Via San Vito Vecchio, palazzina bianca accanto alla casa col timpano: due balconi di ferro con la portafinestra, finestrella in mezzo, cornicione e attico. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng (heading 130). Parte destra coperta dalla foto: non verificata. Cavi e pluviale non modellati.",
+    "a": [54.1,-217],
+    "b": [51.1,-219.7],
+    "alto": 12.4,
+    "muro": "#e9e5da",
+    "base": [0.3,"#d6d0c2"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [11.05,0.35,0.28,"#e2dccc"],
+      [12.15,0.25,0.12,"#d6d0c0"]
+    ],
+    "apri": [
+      {"t":"pf","x":[2.15],"y":3.65,"w":0.85,"h":2.45,"c":"#e8e4da","p":"#8c928c"},
+      {"t":"f","x":[2.2],"y":7,"w":0.9,"h":0.45,"c":"#e8e4da","p":"#7a8a90","fr":0.08},
+      {"t":"pf","x":[2],"y":8.5,"w":0.75,"h":1.85,"c":"#e8e4da","p":"#5a6a74"}
+    ],
+    "balconi": [
+      [0.8,3.9,3.65,0.6,"#e2ded4","#3a3e42"],
+      [0.75,4,8.5,0.8,"#e2ded4","#3a3e42"]
+    ]
+  },
+  {
+    "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (casa crema col balcone bombato)",
+    "nota": "Via San Vito Vecchio, casa crema rientrata col balcone: porta a terra, portafinestra con la cornice a cappello sul balcone di ferro bombato, finestra più in alto. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng (heading 310 e 350). Il balcone nel vero è più basso: alzato a 3,6 m per non sporgere sulla carreggiata. Cavi e pluviale non modellati.",
+    "a": [51.5,-201],
+    "b": [53.4,-197.9],
+    "alto": 11.2,
+    "muro": "#d8c59c",
+    "base": [1.2,"#c2b08c"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [
+      [6.6,0.18,0.1,"#cdb98e"],
+      [10.85,0.3,0.22,"#cdb98e"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.65],"y":0,"w":0.9,"h":2.2,"c":"#cdbb94","p":"#2f3e34"},
+      {"t":"pf","x":[1.65],"y":3.6,"w":1,"h":2.3,"c":"#e0d2ae","p":"#3a4a40","tim":"cappello"},
+      {"t":"f","x":[1.65],"y":7.5,"w":0.75,"h":1.7,"c":"#e0d2ae","p":"#8c94a0"}
+    ],
+    "balconi": [[0.4,2.9,3.6,0.45,"#c6b48e","#2e2a26"]]
+  },
+  {
+    "fonte": "SV 14 Via S. Vito Vecchio, ott 2025 (spalla della casa crema)",
+    "nota": "Via San Vito Vecchio, spalla della casa crema col finestrino, sul lato nord del rientro: parete liscia. SV 14 Via S. Vito Vecchio, ott 2025, pano gImD-bZoNHtJaAZp0liNng (heading 310 e 350). Nessuna apertura visibile.",
+    "a": [53.4,-197.9],
+    "b": [51.9,-196.8],
+    "alto": 11.2,
+    "muro": "#d8c59c",
+    "base": [1.2,"#c2b08c"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [[10.85,0.3,0.22,"#cdb98e"]]
   }
 ]
 }
