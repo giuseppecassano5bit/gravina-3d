@@ -11892,6 +11892,32 @@
       [4.5,11.6,4,0.8,"#bdb4a6","#7d7a70"],
       [0.2,12.2,8.55,0.75,"#a98a6c","#5a5248",[0.8,2.9,5,7.1,9.2,11.3]]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 8, apr 2025 (casa di conci col portone verde)",
+    "nota": "Via Santa Sofia 8, lato nord-est, all'angolo col cancello: casa di conci con l'intonaco scrostato. A terra il portone verde scuro con le specchiature e la porta di metallo, al 1° piano la porta-finestra col balconcino di rampicanti e due finestrelle, sopra il balcone di ferro e la porta nella nicchia ad arco. SV 6 Via San Giovanni Evangelista, apr 2025: pano fQvpiNziXmfNsJvZykTkDw (heading 60, pitch 20). Il cancello di ferro ad arco accanto, la cassetta grigia, il pluviale e i cavi non modellati; il piano alto è visto di sbieco (indicativo).",
+    "a": [94.5,141.1],
+    "b": [100.8,136.4],
+    "alto": 9.4,
+    "muro": "#c8bea9",
+    "base": [1,"#b7ab93"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [3.15,0.14,0.1,"#b4a890"],
+      [9.1,0.3,0.2,"#b4a890"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.5],"y":0,"w":1.75,"h":2.85,"c":"#a89c84","p":"#1f3a2c"},
+      {"t":"porta","x":[6.8],"y":0,"w":1.35,"h":1.75,"c":"#a89c84","p":"#34332f"},
+      {"t":"f","x":[2.3],"y":4.4,"w":0.35,"h":0.5,"c":"#e4ded0","p":"#4a3f36","fr":0.1},
+      {"t":"pf","x":[3.95],"y":3.4,"w":0.9,"h":2.35,"c":"#c0b298","p":"#8a867a"},
+      {"t":"f","x":[6.75],"y":3.5,"w":0.55,"h":0.85,"c":"#c0b298","p":"#6c6258"},
+      {"t":"arco","x":[6.4],"y":5.6,"w":1.6,"h":2.6,"c":"#b7aa91","p":"#6e6356","cieca":true}
+    ],
+    "balconi": [
+      [3.45,4.55,3.4,0.25,"#c0b298","#2f5a34",[],"pieno"],
+      [4.9,7.8,5.6,0.7,"#bdb09a","#384258"]
+    ]
   }
 ]
 }
