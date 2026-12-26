@@ -13148,6 +13148,149 @@
       {"t":"porta","x":[0.85],"y":0,"w":1.1,"h":2.3,"c":"#c9bfa8","p":"#6a3a2a"},
       {"t":"pf","x":[0.85],"y":3.9,"w":0.9,"h":2.1,"c":"#d8d2c2","p":"#eeede8"}
     ]
+  },
+  {
+    "fonte": "SV 16 Via Scale Lunghe, gen 2012 e Via Fighera, ott 2025 (casa alta col portone grigio)",
+    "nota": "Via Scale Lunghe, tratto sud, lato est in fondo alla via: casa alta di tufo col piano terra imbiancato; portone grigio ad arco, finestre su due colonne (una alta in cima), finestrella con la grata. SV 16 Via Scale Lunghe, gen 2012, pano klf5pKK1Jj31TViGhiBC8g 40.8180191,16.4175524 (heading 80, da circa 18 m) e SV 32 Via Salvatore Fighera, ott 2025, pano aHfyyvtjgG8ij_ZAa_7sRQ (heading 340, di taglio). Posizioni indicative. Cavi, pluviale e cancellata non modellati.",
+    "a": [367.9,70.2],
+    "b": [369.1,64.2],
+    "alto": 14.4,
+    "muro": "#d6c3a0",
+    "base": [1.85,"#b9a684"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [4.3,0.2,0.1,"#c2a67c"],
+      [8,0.22,0.14,"#c2a67c"],
+      [14.1,0.3,0.25,"#c2a67c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.2],"y":0,"w":1.15,"h":2.9,"c":"#d8ceb8","p":"#8c928c"},
+      {"t":"f","x":[0.4],"y":2,"w":0.4,"h":1.15,"c":"#c9b890","p":"#3a3228","fr":0.06},
+      {"t":"f","x":[0.5],"y":5.3,"w":0.55,"h":1.1,"c":"#c9b890","p":"#6a5a48","fr":0.08},
+      {"t":"f","x":[2.1],"y":9,"w":0.9,"h":1.25,"c":"#ded4c0","p":"#4a4438"},
+      {"t":"f","x":[1.95],"y":12.55,"w":0.9,"h":1.3,"c":"#ded4c0","p":"#4a4438"},
+      {"t":"cieca","x":[5.3],"y":4.8,"w":0.95,"h":2.9,"c":"#c9a86e","p":"#c9a86e"}
+    ]
+  },
+  {
+    "fonte": "SV 32 Via Salvatore Fighera, ott 2025 (Via Scale Lunghe sud, cancelletto di ferro)",
+    "nota": "Via Scale Lunghe, tratto sud, lato est verso Via Fighera: cancelletto di ferro scuro con la porta, ricorsi di pietra, finestrella in alto e balconcino allo spigolo. SV 32 Via Salvatore Fighera, ott 2025, pano aHfyyvtjgG8ij_ZAa_7sRQ (heading 340). Contatore, pluviali, lampione e cartello non modellati.",
+    "a": [369.1,64.2],
+    "b": [371.9,56.4],
+    "alto": 13.4,
+    "muro": "#d9bd92",
+    "base": [1.85,"#b79a6e"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [4.3,0.2,0.1,"#c2a67c"],
+      [8.5,0.2,0.1,"#c2a67c"],
+      [13.1,0.3,0.25,"#c2a67c"]
+    ],
+    "apri": [
+      {"t":"porta","x":[5.8],"y":0.6,"w":1.45,"h":2.1,"c":"#cbb187","p":"#22201e","fr":0.06},
+      {"t":"f","x":[3.7],"y":11.5,"w":1,"h":0.8,"c":"#c9ad82","p":"#4a3e30","fr":0.06}
+    ],
+    "balconi": [[7,8.2,11.6,0.45,"#b89a70","#3a342e"]]
+  },
+  {
+    "fonte": "SV 32 Via Salvatore Fighera, ott 2025 (casa col portale ad arco del civico 32)",
+    "nota": "Via Scale Lunghe (civico 32 di Via Salvatore Fighera all’imbocco sud), casa stretta di tufo col portale ad arco bugnato e il portone di legno a raggiera, al primo piano la portafinestra con le ante marroni sul balcone di pietra, al secondo la finestra col balconcino. SV 32 Via Salvatore Fighera, ott 2025, pano aHfyyvtjgG8ij_ZAa_7sRQ 40.817859,16.4178043 (heading 100). Targa, pluviale, panni e vasi non modellati.",
+    "a": [373.1,50.6],
+    "b": [372.7,46.5],
+    "alto": 11.8,
+    "muro": "#ddd0b0",
+    "base": [0.4,"#b9a47c"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [[11.55,0.25,0.2,"#c8b898"]],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":1.5,"h":3.6,"c":"#c9a86e","p":"#7a2e24","fr":0.3},
+      {"t":"pf","x":[2.05],"y":4.8,"w":0.95,"h":1.8,"c":"#d8cbae","p":"#5a3a38"},
+      {"t":"f","x":[2.15],"y":8.7,"w":1.15,"h":1.85,"c":"#d8cbae","p":"#3a4a3c"}
+    ],
+    "balconi": [
+      [1.15,3.15,4.8,0.55,"#cdbb94","#6a5a4c"],
+      [1.3,2.9,8.7,0.4,"#cdbb94","#8a8478"]
+    ]
+  },
+  {
+    "fonte": "SV 32 Via Salvatore Fighera, ott 2025 (casa del civico 32, spigolo)",
+    "nota": "Via Scale Lunghe, spigolo nord della casa del portale ad arco: parete liscia di tufo. SV 32 Via Salvatore Fighera, ott 2025, pano aHfyyvtjgG8ij_ZAa_7sRQ (heading 50 e 100). Targa e pluviale non modellati.",
+    "a": [374.7,51.9],
+    "b": [373.1,50.6],
+    "alto": 11.8,
+    "muro": "#ddd0b0",
+    "base": [0.4,"#b9a47c"],
+    "corpo": [2.5,"#a8876c"],
+    "cornici": [[11.55,0.25,0.2,"#c8b898"]]
+  },
+  {
+    "fonte": "SV 32 Via Salvatore Fighera, ott 2025 (muro bianco dietro il cancello)",
+    "nota": "Via Scale Lunghe, muro bianco oltre il cancello verde accanto al civico 32: finestrella con la grata in alto. SV 32 Via Salvatore Fighera, ott 2025, pano aHfyyvtjgG8ij_ZAa_7sRQ (heading 170). Visto di taglio dal cancello; cancello e scala non modellati.",
+    "a": [371.7,43.6],
+    "b": [369.8,48],
+    "alto": 10,
+    "muro": "#e6e0d0",
+    "base": [0.4,"#cfc6b0"],
+    "corpo": [2,"#a8876c"],
+    "apri": [{"t":"f","x":[2.6],"y":6,"w":0.6,"h":1.2,"c":"#d8d0bc","p":"#5a5248","fr":0.08}]
+  },
+  {
+    "fonte": "SV 7 Via Scale Lunghe, ott 2008 (casa d’angolo con gli scuri marroni)",
+    "nota": "Via Scale Lunghe, tratto sud, lato ovest all’angolo con Via Fighera: portone a terra, al primo piano la portafinestra con gli scuri marroni e il balcone di ferro nero, al secondo la finestra col balconcino, cornici a cappello; a destra del pluviale la casa accanto con la porta ad arco e la finestrella. SV 7 Via Scale Lunghe, ott 2008, pano MnQ5JdN1EJ5fW4FrVwbcWA (heading 290). Posizioni lungo la via indicative (panorama del 2008 spostato di alcuni metri). Il primo balcone nel vero è a circa 2,7 m: alzato a 3,6 m per non sporgere sulla carreggiata. Cartelli, cavi e vasi non modellati.",
+    "a": [368.5,53.7],
+    "b": [366,60.2],
+    "alto": 10.4,
+    "muro": "#d6cbbb",
+    "base": [2.4,"#aaa18c"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [6,0.12,0.06,"#c4b89e"],
+      [10.15,0.25,0.25,"#c4b89e"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.3],"y":0,"w":1.15,"h":2.25,"c":"#c6bba4","p":"#8a8884","fr":0.14},
+      {"t":"pf","x":[2.2],"y":3.6,"w":1.05,"h":2,"c":"#d8d0bc","p":"#6a3a28","tim":"cappello"},
+      {"t":"pf","x":[2.1],"y":6.55,"w":0.95,"h":1.95,"c":"#d8d0bc","p":"#d8d4c8","tim":"cappello"},
+      {"t":"porta","x":[5.4],"y":0,"w":0.85,"h":2.3,"c":"#c6bba4","p":"#6a4a30"},
+      {"t":"f","x":[5.7],"y":4.1,"w":0.5,"h":0.6,"c":"#c0b49c","p":"#6a5438","fr":0.07}
+    ],
+    "balconi": [
+      [1.45,2.95,3.6,0.55,"#b8ae98","#26221e"],
+      [1.5,2.75,6.55,0.35,"#b8ae98","#3a302a"]
+    ]
+  },
+  {
+    "fonte": "SV 7 Via Scale Lunghe, ott 2008 (balcone sulle mensole verso l’incrocio)",
+    "nota": "Via Scale Lunghe, tratto sud, lato ovest verso l’incrocio: lungo balcone sulle mensole di pietra con la porta. SV 7 Via Scale Lunghe, ott 2008, pano MnQ5JdN1EJ5fW4FrVwbcWA (heading 290). Visto di taglio e da lontano: posizione e numero delle aperture non verificati.",
+    "a": [366,60.2],
+    "b": [364,67.9],
+    "alto": 10.4,
+    "muro": "#d0c4b0",
+    "base": [2.4,"#b3a994"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [[10.15,0.25,0.25,"#c4b89e"]],
+    "apri": [{"t":"pf","x":[2.2],"y":6.2,"w":0.95,"h":1.9,"c":"#d8d0bc","p":"#c9c4b8"}],
+    "balconi": [[0.5,4.2,6.2,0.6,"#c2b69e","#e2ded2",[0.8,1.6,2.4,3.2,4]]]
+  },
+  {
+    "fonte": "SV 2 Via Pasquale Cassese, ott 2025 (casa crema del n. 2)",
+    "nota": "Via Pasquale Cassese n. 2, casa alta intonacata crema: serranda, pilastrino di conci accanto, finestrella nel muro, finestra bianca al secondo piano; il resto liscio. SV 2 Via Pasquale Cassese, ott 2025, pano nExpAQiUkEAzHp1KKWonCA 40.8176278,16.4163576 (heading 60, 80 e 100). Quadro dei contatori, sfiato, scritte, lampione e cavi non modellati. Cima non verificata (altezza indicativa).",
+    "a": [251.4,27.9],
+    "b": [250.9,20.3],
+    "alto": 12.8,
+    "muro": "#e2cfa6",
+    "base": [0.3,"#c9b48a"],
+    "corpo": [3,"#a8876c"],
+    "cornici": [
+      [11.3,0.18,0.1,"#cdb98e"],
+      [12.55,0.25,0.2,"#cdb98e"]
+    ],
+    "lesene": [[1.6,0,6,0.35,"#d6c096"]],
+    "apri": [
+      {"t":"garage","x":[0.7],"y":0,"w":1.3,"h":3.2,"c":"#cdbb94","p":"#8c8478","fr":0.08},
+      {"t":"f","x":[0.3],"y":4.8,"w":0.3,"h":0.45,"c":"#cdbb94","p":"#4a3c2c","fr":0.04},
+      {"t":"f","x":[1.55],"y":8.8,"w":0.85,"h":1.2,"c":"#e8ddc4","p":"#d8d6d0","fr":0.07}
+    ]
   }
 ]
 }
