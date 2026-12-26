@@ -13495,6 +13495,23 @@
       {"t":"porta","x":[5.4],"y":0,"w":1.8,"h":2.1,"c":"#bdb7aa","p":"#a2a6a8","fr":0.08},
       {"t":"f","x":[3.35],"y":3.6,"w":0.85,"h":1.05,"c":"#d6cfbe","p":"#8a4a34","fr":0.1}
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 19, apr 2025 (palazzo di conci con le due bifore accanto alla chiesa)",
+    "nota": "Via Santa Sofia, il palazzo di conci accanto alla chiesa (ex monastero), il fronte sulla scalinata: le due bifore ad arco, la lapide, la lesena d'angolo di conci, l'intonaco ocra in basso e il cornicione. SV 19 Via Santa Sofia, apr 2025: pano WNhfgpYcppUJKnHynlUylA (heading 130, pitch 25 e 50). La scala esterna col portone del 10, la lapide senza scritta e le telecamere non modellate; la chiesa non è toccata.",
+    "a": [109.4,256.2],
+    "b": [104.9,250.1],
+    "alto": 14.5,
+    "muro": "#d4c6a6",
+    "base": [3.8,"#cdb68c"],
+    "corpo": [3.5,"#a9705a"],
+    "lesene": [[0.45,0,13.9,0.85,"#c8b992"]],
+    "cornici": [[13.95,0.45,0.35,"#c4b590"]],
+    "apri": [
+      {"t":"arco","x":[2.8,3.62],"y":3.3,"w":0.52,"h":2.1,"c":"#e0d6bc","p":"#c9d2d6","fr":0.1},
+      {"t":"arco","x":[2.85,3.68],"y":8.45,"w":0.5,"h":1.85,"c":"#e0d6bc","p":"#9fb0bc","fr":0.1},
+      {"t":"cieca","x":[4.75],"y":3.95,"w":0.75,"h":0.45,"p":"#bfae88"}
+    ]
   }
 ]
 }
