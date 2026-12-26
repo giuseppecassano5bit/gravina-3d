@@ -13327,6 +13327,48 @@
     "balconi": [[1.95,3.25,4.05,0.15,"#d6ccb4","#d8d6d0"]]
   },
   {
+    "fonte": "SV Via Abate Clemente 15, apr 2025 (muro bianco con la serranda del 19)",
+    "nota": "Muro bianco col garage (civico 19) all'incrocio di Via Casalnuovo e Vico Nicolò Paganini: la serranda grigia e il coronamento scuro. SV 15 Via Abate Clemente, apr 2025: pano CHKtk4uHKOWsxIKD0IIJUA (heading 320, pitch 20). Il pluviale e il cartello non modellati; posizione del pano incerta (indicativo).",
+    "a": [51.4,224.8],
+    "b": [51.8,230.5],
+    "alto": 3.7,
+    "muro": "#ebe9e3",
+    "corpo": [3,"#a9705a"],
+    "cornici": [[3.55,0.16,0.12,"#3a302c"]],
+    "apri": [{"t":"garage","x":[3.8],"y":0,"w":2.6,"h":2.45,"c":"#e4e2dc","p":"#98999a","fr":0.08}]
+  },
+  {
+    "fonte": "SV Via Abate Clemente 15, apr 2025 (casetta stretta col balconcino nella nicchia)",
+    "nota": "La casetta stretta accanto: la porticina di legno, il balconcino sulle mensole con la porta-finestra a persiane verdi nella nicchia ad arco. SV 15 Via Abate Clemente, apr 2025: pano CHKtk4uHKOWsxIKD0IIJUA (heading 320, pitch 20). Il comignolo, il condizionatore e il pluviale non modellati; il balconcino è alzato a 3,9 m; posizione del pano incerta (indicativo).",
+    "a": [51.8,230.5],
+    "b": [54.3,230],
+    "alto": 7.2,
+    "muro": "#e6e2d8",
+    "corpo": [2.6,"#a9705a"],
+    "apri": [
+      {"t":"porta","x":[1.7],"y":0,"w":0.9,"h":2.05,"c":"#dcd7cc","p":"#9a8a74","fr":0.07},
+      {"t":"ghiera","x":[1.35],"y":3.9,"w":1.6,"h":2.3,"c":"#dcd7cc"},
+      {"t":"pf","x":[1.35],"y":3.9,"w":0.9,"h":2,"c":"#e2a88c","p":"#3c6a48"}
+    ],
+    "balconi": [[0.15,2.45,3.9,0.55,"#dcd7cc","#3a3c3a",[0.4,0.95,1.65,2.2]]]
+  },
+  {
+    "fonte": "SV Via Abate Clemente 15, apr 2025 (fianco con le serrande strette)",
+    "nota": "Il fianco della casetta lungo il vico: le serrande strette, la finestrella e la finestra con le persiane verdi. SV 15 Via Abate Clemente, apr 2025: pano CHKtk4uHKOWsxIKD0IIJUA (heading 320, pitch 20). Visto di taglio (indicativo).",
+    "a": [54.3,230],
+    "b": [55,238],
+    "alto": 7.2,
+    "muro": "#e6e2d8",
+    "base": [0.6,"#cfc9ba"],
+    "corpo": [3,"#a9705a"],
+    "apri": [
+      {"t":"garage","x":[3.6],"y":0,"w":1.7,"h":2.35,"c":"#dcd7cc","p":"#8a887e","fr":0.07},
+      {"t":"garage","x":[6.3],"y":0,"w":1.2,"h":2.35,"c":"#dcd7cc","p":"#8a887e","fr":0.07},
+      {"t":"f","x":[3.5],"y":5.3,"w":0.55,"h":0.75,"c":"#dcd7cc","p":"#8a867a","fr":0.07},
+      {"t":"f","x":[6.9],"y":4.6,"w":0.75,"h":1.3,"c":"#dcd7cc","p":"#3c6a48"}
+    ]
+  },
+  {
     "fonte": "SV Vico Nicolò Paganini, lug 2022 (fianco rosa col n. 4)",
     "nota": "Il fianco rosa della casa di Via Santa Sofia 23-25 lungo Vico Nicolò Paganini (n. 4): la serranda, la finestra con la grata in alto, lo scudo di pietra, la lapide, la finestra ferrata nella cornice chiara e il marcapiano. SV 13 Vico Nicolò Paganini, lug 2022: pano SmXe2U4pYVkj-dFKvhJBYA (heading 50, 110 e 160). Stemma e lapide senza figure né scritte; la posizione del pano è incerta di qualche metro: assi lungo il muro indicativi.",
     "a": [66.5,253.7],
