@@ -97,6 +97,11 @@ const VIE_ALBERI = [
   { via: 'Via Nazario Sauro', lato: 'est', tipo: 'palla', nord: [530, 575], passo: 11 },              // 1b Via V. Alfieri
   { via: 'Via Gianberardino Panni', lato: 'sud', tipo: 'palla', est: [285, 330], passo: 11 },         // 54 Via G. Panni
   { via: 'Via Gianberardino Panni', lato: 'nord', tipo: 'palla', est: [325, 370], passo: 11, colore: 'rosso' },
+  // blocco 10, settimo giro (mag e ott 2025)
+  { via: 'Via Vincenzo Ragni', lato: 'nord', tipo: 'palla', est: [1040, 1130], passo: 12 },           // 183 Via V. Ragni
+  { via: 'Via Padova', lato: 'est', tipo: 'palla', nord: [-230, -180], passo: 9, colore: 'rosso' },   // 14 Via Padova: nel giardino della scuola
+  { via: 'Via Fazzatoia', lato: 'est', tipo: 'palla', nord: [800, 900], passo: 12 },                  // 32 Via Fazzatoia
+  { via: 'Via Fazzatoia', lato: 'ovest', tipo: 'palla', nord: [800, 900], passo: 12 },
 ];
 for (const fila of FILE_VILLA) {
   for (const [u0, u1] of fila.seg) {
@@ -155,6 +160,14 @@ const VIE_ARREDO = [
   { via: 'Via Cesare Battisti', tipo: 'sospesa', nord: [230, 320], passo: 55 },                    // 149 Via V. Ragni
   { via: 'Via Primo Maggio', tipo: 'sospesa', est: [90, 190], passo: 50 },                         // 11 Via Primo Maggio
   { via: 'Via Orti', tipo: 'sospesa', est: [200, 280], passo: 50 },                                // 50 Via Orti
+  { via: 'Via Pisa', tipo: 'sospesa', est: [760, 860], passo: 55 },                                // 18 Via Pisa
+  { via: 'Via Solferino', tipo: 'sospesa', est: [90, 190], passo: 55 },                            // 1 Via Solferino
+  { via: 'Via Livorno', tipo: 'sospesa', est: [700, 830], passo: 55 },                             // 14 Via Livorno
+  { via: 'Via Vincenzo Ragni', lati: ['nord'], tipo: 'palo', est: [1000, 1060], passo: 45 },       // 183
+  { via: 'Via Emilio Guida', lati: ['nord'], tipo: 'palo', est: [1260, 1320], passo: 45 },         // 215 Via E. Guida
+  { via: 'Via Indipendenza', lati: ['sud'], tipo: 'palo', est: [750, 1100], passo: 60 },           // 55 e 1 Via F.P. Schubert
+  { via: 'Via Fazzatoia', lati: ['est'], tipo: 'palo', nord: [820, 900], passo: 45 },              // 32
+  { via: 'Via Lecce', lati: ['est'], tipo: 'palo', nord: [-560, -500], passo: 45 },                // 9 Via Lecce
   { via: 'Via Cassese', lati: ['est'], tipo: 'dissuasore', nord: [68, 108], passo: 3 },            // 29 Via P. Cassese (gen 2012): paletti neri
 ];
 /**
