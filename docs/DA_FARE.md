@@ -1,3 +1,11 @@
+**Facciate di Via XXIV Maggio, Matteotti e Fighera (26/12/2026, blocco 06, branch `coda-6-giro4`)**: 33 righe nuove (838 in tutto), ognuna guardata con `confronto.mjs`.
+- Via Ventiquattro Maggio dal n. 8 al n. 58 circa sui due lati (22 righe); Via Matteotti lato nord 45–67 e lato sud 48–68 (6 righe); Via Fighera 37–41, 58, il palazzo d'angolo su Piazza Scacchi e il fabbricato di fronte (5 righe).
+- **Non verificato**: posizioni lungo il muro ±1 m (il contorno OSM corre spesso sul filo dei balconi e i punti dei panorami hanno errore di 1–2 m); porte-finestre nascoste dai solai dei piani alti indicative; bugne, pergole, tettoie, panni, insegne e cavi non modellati.
+- **Senza riga** (nessuna foto presa, giro chiuso per richiesta del committente): XXIV Maggio capo sud (F01–F03, F11–F12) e i fronti di 6–12 m F06–F09 (lato
+  ovest, fra est 256 e 272); Matteotti F15–F17 e F39–F40 (est 336–357) e il tratto fra est 228 e 268 (Street View non entra); Fighera F05 (23 m), F16, F27 e
+  i fronti corti. I numeri F sono quelli di `node tools/facciata.mjs fronti --via "…"` di questo giro (cambiano quando si aggiungono righe).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 328 e «centro» 455 215 triangoli, telefono «centro» 344 227, massimo 74 draw call; memoria JS nel giro di `scarico` fino a 94,1 MB sul PC e 84 sul telefono (tutto entro i limiti; `scarico` e `prestazioni` misurati prima dell'ultimo ritocco a un balcone).
+
 **Vie viste dal vero, nono lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto7`)**: diciassette vie.
 - Modellati: alberelli in Via Ragni, Padova e Fazzatoia; lampade sospese in Via Pisa, Solferino e Livorno; pali in Via Ragni, Guida, Indipendenza,
   Fazzatoia e Lecce. Via Pompei, Mameli, Pola, D'Annunzio, Filzi, Pupilli, Arezzo e Sciesa: niente da cambiare.
