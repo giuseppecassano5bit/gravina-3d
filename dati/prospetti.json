@@ -13022,6 +13022,58 @@
       {"t":"arco","x":[4.4],"y":3.85,"w":0.55,"h":0.85,"c":"#e8e3d8","p":"#8a8880","cieca":true,"fr":0.07},
       {"t":"f","x":[4.6,7.2],"y":8.1,"w":1,"h":1.65,"c":"#c49a7a","p":"#b4683c"}
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 43-45, apr 2025 (casa gialla col lungo balcone sulle mensole)",
+    "nota": "Via Santa Sofia 43-45, lato nord: la casa gialla chiara a due piani: le due serrande nelle cornici con il concio in chiave, lo sportellino, lo zoccolo grigio, il lungo balcone sulle quattro mensole con le due porte-finestre a persiane verdi sotto i cappelli di pietra, il cornicione e il parapetto a colonnine. SV 47 Via Santa Sofia, apr 2025: pano eeTy-fRobQpNc-p8vaZ8Pw (heading 340, pitch -8, 20 e 48; heading 30). Panni, vasi, lampione e pluviali non modellati.",
+    "a": [146.8,286],
+    "b": [155.22,288.39],
+    "alto": 9.75,
+    "muro": "#eadcab",
+    "base": [1.3,"#c9c4b4"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [4.05,0.16,0.14,"#e8dfc4"],
+      [8.55,0.35,0.3,"#e6dcc0"],
+      [9.5,0.25,0.2,"#e6dcc0"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.7],"y":1.3,"w":1.35,"h":1.25,"c":"#efe6c6","p":"#8f9094","fr":0.1},
+      {"t":"garage","x":[6.05],"y":0,"w":1.3,"h":2.45,"c":"#efe6c6","p":"#8f9094","fr":0.1},
+      {"t":"cieca","x":[0.65],"y":2.15,"w":0.35,"h":0.45,"c":"#d9cc9e","p":"#6a6454","fr":0.07},
+      {"t":"cieca","x":[2.75,6.05],"y":2.95,"w":0.3,"h":0.45,"p":"#f0ead6"},
+      {"t":"pf","x":[2.15,6.2],"y":4.2,"w":1.2,"h":2.55,"c":"#eee4c2","p":"#2f5a44","tim":"cappello"},
+      {"t":"cieca","x":[0.6,1.1,1.6,2.1,2.6,3.1,3.6,4.1,4.6,5.1,5.6,6.1,6.6,7.1,7.6,8.1],"y":8.95,"w":0.2,"h":0.45,"p":"#b9ae88"}
+    ],
+    "balconi": [[1.45,7.4,4.2,0.75,"#e6dcbc","#4a4640",[2.1,3.7,5.35,6.7]]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 41, apr 2025 (serranda sotto la terrazza)",
+    "nota": "Via Santa Sofia, il corpo basso accanto al 45: la serranda grande sotto la terrazza con la ringhiera. SV 47 Via Santa Sofia, apr 2025: pano eeTy-fRobQpNc-p8vaZ8Pw (heading 340 e 30). Vasi e pluviale non modellati; la casa arretrata dietro la terrazza non è modellata.",
+    "a": [155.22,288.39],
+    "b": [157.96,289.17],
+    "alto": 3.95,
+    "muro": "#eadcab",
+    "base": [0.6,"#c9c4b4"],
+    "corpo": [3,"#a9705a"],
+    "apri": [{"t":"garage","x":[1.35],"y":0,"w":1.9,"h":2.75,"c":"#6a3f30","p":"#9a9b9e","fr":0.08}],
+    "balconi": [[0.05,2.7,3.95,0.25,"#d8cda8","#3c3834",[],"cima"]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia, apr 2025 (casetta bianca col portone marrone)",
+    "nota": "Via Santa Sofia, la casetta bianca all'angolo di Via Pietro Canova: il portone marrone, le porticine strette e gli sportelli in basso. SV 47 Via Santa Sofia, apr 2025: pano eeTy-fRobQpNc-p8vaZ8Pw (heading 30, pitch 20). Il cartello stradale non modellato; visto di taglio (indicativo).",
+    "a": [157.96,289.17],
+    "b": [166.2,291.5],
+    "alto": 4.3,
+    "muro": "#e9e6de",
+    "base": [0.5,"#c9c4b4"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[4.05,0.25,0.18,"#d8d4ca"]],
+    "apri": [
+      {"t":"porta","x":[2],"y":0,"w":1.3,"h":2.75,"c":"#f0ede6","p":"#4a3224","fr":0.1},
+      {"t":"porta","x":[4.3,6.9],"y":0,"w":0.6,"h":2.45,"c":"#f0ede6","p":"#4a3224","fr":0.07},
+      {"t":"cieca","x":[0.6,3.2],"y":0.25,"w":0.4,"h":0.8,"p":"#4a3224"}
+    ]
   }
 ]
 }
