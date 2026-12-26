@@ -13559,6 +13559,18 @@
     "corpo": [0.6,"#a89a7a",3],
     "cornici": [[4.35,0.25,0.1,"#a8a294"]],
     "apri": [{"t":"arco","x":[2.95],"y":0,"w":1.6,"h":2.1,"c":"#a8a294","p":"#4a6a52"}]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 65 di fronte (arancio col portone ad arco)",
+    "nota": "Via Giovanni Lopez: continuazione della casa arancio: portone ad arco e coda del lungo balcone. SV 65 Via Giovanni Lopez, mag 2025, pano 6NYtmlVo6Nd41L6jTrS8sg; vista di sbieco, quote indicative.",
+    "a": [374.9,183.6],
+    "b": [372.9,181.2],
+    "alto": 10,
+    "muro": "#c8714e",
+    "corpo": [2.5,"#a8876c",8],
+    "cornici": [[9.6,0.35,0.2,"#b8a088"]],
+    "apri": [{"t":"arco","x":[1],"y":0,"w":1,"h":2.7,"c":"#e0d8cc","p":"#3a2620"}],
+    "balconi": [[0.05,1.5,4.9,0.9,"#d8d4cc","#5a3a34"]]
   }
 ]
 }
