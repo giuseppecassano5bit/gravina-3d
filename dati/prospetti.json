@@ -18715,6 +18715,31 @@
       [1.1,2.5,14.8,0.5,"#e6e1d6","#2e2c2a"],
       [4.1,5.6,14.8,0.5,"#e6e1d6","#2e2c2a"]
     ]
+  },
+  {
+    "fonte": "SV 58 e 37 Via Salvatore Fighera, ott 2025 (fabbricato crema a due fasce ocra)",
+    "nota": "Via Fighera, lato sud di fronte ai palazzi: lungo fabbricato di due piani intonacato crema con due fasce color ocra: al piano terra grande portone di legno con la cornice (65), altri due portoni, finestrelle a grata e finestre basse larghe; al primo piano quattro finestre larghe con le tapparelle. SV 58, 37 e 41 Via Salvatore Fighera, ott 2025, pano 460Z9XS7wL8Sbzowz_UvkA, gV7T_ViRdg2ZqW_Z4j--Tw e NlIWDzIjkIO3GeinRQ0z6Q (heading 159). Lampione a braccio, condizionatori, cartelli e cavi non modellati.",
+    "a": [431.6,71.3],
+    "b": [406.4,61.6],
+    "alto": 11,
+    "muro": "#ddd3b8",
+    "base": [0.8,"#c4b594"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [5.4,0.2,0.14,"#c6a468"],
+      [6.05,0.35,0.2,"#c6a468"],
+      [10.6,0.4,0.3,"#cbab72"]
+    ],
+    "apri": [
+      {"t":"f","x":[5.1,13.3],"y":7,"w":2.6,"h":1.9,"c":"#cfc0a0","p":"#8a9284"},
+      {"t":"f","x":[19.4,24.6],"y":7.6,"w":2.9,"h":2.1,"c":"#cfc0a0","p":"#8aa89a"},
+      {"t":"porta","x":[13.3],"y":0,"w":2.7,"h":3.6,"c":"#c9aa6c","p":"#5a564e","fr":0.32},
+      {"t":"porta","x":[18],"y":0,"w":1.7,"h":3.6,"c":"#cfc0a0","p":"#4e4c46"},
+      {"t":"porta","x":[25.2],"y":0,"w":1.7,"h":3.6,"c":"#cfc0a0","p":"#4e4c46"},
+      {"t":"f","x":[7.4,12.7,14.2],"y":4.3,"w":0.62,"h":0.42,"c":"#cfc0a0","p":"#6a6458","fr":0.06},
+      {"t":"f","x":[17.6],"y":4.4,"w":1.4,"h":0.55,"c":"#cfc0a0","p":"#6a6458","fr":0.06},
+      {"t":"f","x":[24.6],"y":4.7,"w":2.9,"h":0.62,"c":"#cfc0a0","p":"#55605c","fr":0.06}
+    ]
   }
 ]
 }
