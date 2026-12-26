@@ -19021,6 +19021,27 @@
       [0.3,10.3,5.3,0.9,"#e6c08a","#5a4a3a"],
       [0.3,10.3,9.1,0.9,"#e6c08a","#5a4a3a"]
     ]
+  },
+  {
+    "fonte": "SV 44 Via XXIV Maggio, mag 2025 (palazzo grigio col parapetto pieno)",
+    "nota": "Via Ventiquattro Maggio 35-41 (lato est): palazzo intonacato grigio chiaro con le bugne d'angolo, grande arco con la serranda, al primo piano il lungo balcone col parapetto pieno modanato, porte-finestre coi cappelli. SV 44 Via XXIV Maggio, mag 2025, pano fqaxbPqAFzqazqbmfxIEvg 40.8150372,16.4167861 (heading 63). Estremo nord e secondo piano non verificati (porte-finestre indicative).",
+    "a": [282.9,-249.2],
+    "b": [290,-262.6],
+    "alto": 12.4,
+    "muro": "#cdc8be",
+    "base": [0.9,"#bdb2a0"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [5,0.2,0.15,"#bcb4a4"],
+      [12.1,0.3,0.3,"#bcb4a4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[7.35],"y":0,"w":1.9,"h":3.8,"c":"#d8d0bc","p":"#5a524a","fr":0.3},
+      {"t":"pf","x":[2.6,7.3,12.4],"y":5.4,"w":1.15,"h":2.8,"c":"#d4cec0","p":"#8a8478","tim":"cappello"},
+      {"t":"pf","x":[2.6,7.3,12.4],"y":9.3,"w":1.1,"h":2.3,"c":"#d4cec0","p":"#8a8478"}
+    ],
+    "balconi": [[0.3,14.3,5.4,0.85,"#c6bfae","#c8c2b4",null,"pieno"]],
+    "lesene": [[14.85,0,12.1,0.55,"#d6ccb6"]]
   }
 ]
 }
