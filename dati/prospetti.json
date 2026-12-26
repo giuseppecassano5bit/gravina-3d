@@ -12991,6 +12991,47 @@
     ]
   },
   {
+    "fonte": "SV Via Museo, 10 (casa bianca col grande balcone)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Santa Maria la Nova): casa bianca del civico 10: portone a vetri, lungo balcone con due porte-finestre (una sotto il timpano), sopra un balcone alto. La parte nord è vista solo di scorcio: indicativa. SV 10 Via Santa Maria la Nova, giu 2022, pano K0wMGkD9VyOzV9hL-F4tYQ. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, cartelli e piante non modellati.",
+    "a": [172.9,200.5],
+    "b": [166.71,188.5],
+    "alto": 14,
+    "muro": "#e2dac8",
+    "corpo": [2.5,"#a8876c",8],
+    "cornici": [
+      [7.25,0.2,0.14,"#cfc6b0"],
+      [13.6,0.4,0.3,"#bfb49a"]
+    ],
+    "apri": [
+      {"t":"porta","x":[11.2],"y":0,"w":2,"h":2.85,"c":"#e6e0d0","p":"#4a342a"},
+      {"t":"pf","x":[4.6],"y":3.75,"w":1.1,"h":2.5,"c":"#eae4d4","p":"#e8e6e0"},
+      {"t":"pf","x":[11],"y":3.75,"w":1.2,"h":2.55,"c":"#eae4d4","p":"#d8d4ca","tim":"triangolo"},
+      {"t":"pf","x":[10.9],"y":9.85,"w":1.1,"h":1.9,"c":"#eae4d4","p":"#8a8a82"},
+      {"t":"porta","x":[7],"y":0,"w":1.2,"h":2.8,"c":"#e6e0d0","p":"#8a8a86"},
+      {"t":"pf","x":[8.2],"y":9.85,"w":0.9,"h":1.9,"c":"#eae4d4","p":"#8a8a82"}
+    ],
+    "balconi": [
+      [3,13,3.75,0.7,"#d2c8b0","#2b2723"],
+      [8,13.1,9.85,0.7,"#d2c8b0","#2b2723"]
+    ]
+  },
+  {
+    "fonte": "SV Via Museo, 10 accanto (corpo di pietra con la terrazza)",
+    "nota": "Via Museo, tratto a vicoli a nord del Museo (in Street View: Via Santa Maria la Nova): corpo di pietra a vista accanto al civico 10: due finestrelle e terrazza con la ringhiera; dietro, il muro alto. SV 10 Via Santa Maria la Nova, giu 2022, pano K0wMGkD9VyOzV9hL-F4tYQ. Vicolo largo circa 4 m: posizioni indicative (±0,6 m), piede del muro spesso fuori dall’inquadratura. Tubi, cavi, fanali, cartelli e piante non modellati.",
+    "a": [166.71,188.5],
+    "b": [164.8,184.8],
+    "alto": 10,
+    "muro": "#d2c4a4",
+    "corpo": [2.5,"#b8a684",8],
+    "cornici": [[9.7,0.3,0.2,"#bfb08c"]],
+    "apri": [
+      {"t":"f","x":[1.7],"y":3,"w":0.7,"h":1.4,"c":"#d8ccb0","p":"#7a7a72"},
+      {"t":"f","x":[1.9],"y":6.7,"w":0.7,"h":0.65,"c":"#d8ccb0","p":"#5a4434"},
+      {"t":"f","x":[3.6],"y":0.5,"w":0.6,"h":0.4,"c":"#bfb08c","p":"#5a4434"}
+    ],
+    "balconi": [[0.1,4,10.05,0.05,"#8a7a5a","#4a443c",[],"cima"]]
+  },
+  {
     "fonte": "SV Via Fontana la Stella, ott 2025 59 (palazzo bianco col portale di legno e la raggiera)",
     "nota": "Via Fontana la Stella, civico 59, estremo ovest: palazzo bianco su zoccolo di pietra: portale di legno con la raggiera sotto un grande arco di pietra, portone grigio ad arco, due piani di balconi in ferro con le porte-finestre e in cima il balcone lungo. SV 53 Via Fontana la Stella, ott 2025, pano H_nKPk64mrk5wvJmhY4yFw (pitch 22 e 25). Lo stemma, il citofono, i vasi e i fanali non sono modellati; ultimi piani indicativi (±1 m).",
     "a": [75.3,314.1],
