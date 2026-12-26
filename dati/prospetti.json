@@ -12763,29 +12763,6 @@
     ]
   },
   {
-    "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (palazzina alta con la serranda verde)",
-    "nota": "Palazzina alta di Via Casalnuovo all'angolo con Vico Nicolò Paganini, il fronte sul vico: la serranda verde del garage, le finestre con le persiane bianche ai piani, le finestrelle a destra e la porta marrone. SV 13 Vico Nicolò Paganini, lug 2022: pano xkXRXLnwQll2W5wTiyhYBQ (heading 290, pitch 15 e 45). Tubi, lampione e cassette non modellati; la parte destra in ombra è vista di sbieco (indicativa).",
-    "a": [65.4,266.1],
-    "b": [66,276],
-    "alto": 16.5,
-    "muro": "#e4dac4",
-    "base": [1,"#d5c9ae"],
-    "corpo": [3.5,"#a9705a"],
-    "cornici": [
-      [3.9,0.15,0.06,"#d2c4a4"],
-      [16.1,0.35,0.2,"#d8ccb0"]
-    ],
-    "apri": [
-      {"t":"garage","x":[3.1],"y":0,"w":2.4,"h":2.85,"c":"#8fae5a","p":"#a3c36e","fr":0.1},
-      {"t":"porta","x":[9.5],"y":0,"w":1.1,"h":2.6,"c":"#d8ceb6","p":"#4a1e1e","fr":0.1},
-      {"t":"f","x":[3.2],"y":5.9,"w":1.25,"h":1.65,"c":"#efeee8","p":"#f2f0ea","fr":0.08},
-      {"t":"f","x":[3.2],"y":9.4,"w":1.15,"h":1.6,"c":"#efeee8","p":"#f2f0ea","fr":0.08},
-      {"t":"f","x":[3.2],"y":12.8,"w":1,"h":1.35,"c":"#efeee8","p":"#f2f0ea","fr":0.08},
-      {"t":"f","x":[8.9],"y":9.9,"w":0.8,"h":0.65,"c":"#d8ceb6","p":"#6a4a36","fr":0.08},
-      {"t":"f","x":[9.5],"y":5.3,"w":0.9,"h":0.9,"c":"#d8ceb6","p":"#6a4a36","fr":0.08}
-    ]
-  },
-  {
     "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (casa di conci col balcone di ferro, n. 3)",
     "nota": "Via Casalnuovo (angolo di Vico Nicolò Paganini), casa di conci col numero 3: la porta di legno arancio, il balcone di ferro battuto rugginoso sulle tre mensole con la porta-finestra sotto il cappello di pietra, la finestrella in alto e le cornici marcapiano. SV 13 Vico Nicolò Paganini, lug 2022: pano C6ht_p6gwo-w6e3dM373Kw (heading 270, pitch 18) e xkXRXLnwQll2W5wTiyhYBQ (heading 260). Anelli, cartelli e cavi non modellati; la posizione dei pano è incerta di un paio di metri: assi lungo il muro indicativi.",
     "a": [60,254.9],
@@ -13175,7 +13152,7 @@
   },
   {
     "fonte": "SV Via Santa Sofia 39, apr 2025 (casa col portale bianco a lunetta di ferro)",
-    "nota": "Via Santa Sofia 39-41: la casa di conci col portoncino rosso, il portale ad arco «GF» con la lunetta di ferro, la finestra al 1° piano, i balconi e il balconcino in alto. SV 41 Via Santa Sofia, apr 2025: pano PXrE84QM1TUnszT7L6l_7w (heading 330, pitch -12, 20 e 48). Il primo balcone, che in foto pende a circa 3 m sulla carreggiata, è alzato a 3,6 m; il lampione, il pluviale, la rete verde e le lettere sull'arco non modellati.",
+    "nota": "Via Santa Sofia 39-41: la casa di conci col portoncino rosso, il portale ad arco «GF» con la lunetta di ferro, la finestra al 1° piano, i balconi e il balconcino in alto. SV 41 Via Santa Sofia, apr 2025: pano PXrE84QM1TUnszT7L6l_7w (heading 330, pitch -12, 20 e 48). Il primo balcone, che in foto pende a circa 3 m sulla carreggiata, è alzato a 3,7 m; il lampione, il pluviale, la rete verde e le lettere sull'arco non modellati.",
     "a": [133.8,277.1],
     "b": [138.7,279.6],
     "alto": 13.2,
@@ -13190,7 +13167,7 @@
       {"t":"pf","x":[2.1],"y":8.65,"w":0.9,"h":2.1,"c":"#d9cfb8","p":"#4a6a50"}
     ],
     "balconi": [
-      [0.3,2.45,3.6,0.6,"#d9d3c6","#cfccc4"],
+      [0.3,2.45,3.7,0.6,"#d9d3c6","#cfccc4"],
       [1.2,3,8.65,0.5,"#d9cfb8","#3a5a40"]
     ]
   },
@@ -13217,7 +13194,7 @@
   },
   {
     "fonte": "SV Via Casalnuovo 43, gen 2012 (casa con la serranda nella rientranza, di fronte al 47)",
-    "nota": "Via Casalnuovo di fronte al 47, lato sud: casa di conci imbiancata: la finestra, il balcone coi vasi e la porta-finestra, la finestrella in alto e la serranda del garage nella rientranza. SV 43 Via Casalnuovo, gen 2012: pano owYOdKtTaBnfwawQT5uD1g (heading 180, pitch 20). Vasi, contatori, pluviale e l'antenna non modellati; la rientranza è resa sul filo del muro.",
+    "nota": "Via Casalnuovo di fronte al 47, lato sud: casa di conci imbiancata: la finestra, il balcone coi vasi e la porta-finestra, la finestrella in alto e la serranda del garage nella rientranza. SV 43 Via Casalnuovo, gen 2012: pano owYOdKtTaBnfwawQT5uD1g (heading 180, pitch 20). Vasi, contatori, pluviale e l'antenna non modellati; la rientranza è resa sul filo del muro; il balcone (visto a circa 3,6 m) è portato a 3,7 m per lo spazio dei mezzi.",
     "a": [109.3,293.2],
     "b": [98.8,290.1],
     "alto": 7.4,
@@ -13227,11 +13204,11 @@
     "cornici": [[7.1,0.3,0.15,"#bfb6a2"]],
     "apri": [
       {"t":"f","x":[4.5],"y":1.35,"w":0.9,"h":1.2,"c":"#d8d0bc","p":"#4a3428"},
-      {"t":"pf","x":[4.45],"y":3.6,"w":1.15,"h":2.3,"c":"#d8d0bc","p":"#e4e0d4"},
+      {"t":"pf","x":[4.45],"y":3.7,"w":1.15,"h":2.3,"c":"#d8d0bc","p":"#e4e0d4"},
       {"t":"garage","x":[7.55],"y":0,"w":1.25,"h":2.65,"c":"#c2b9a4","p":"#6e6a62","fr":0.1},
       {"t":"f","x":[8.35],"y":5.3,"w":0.45,"h":0.55,"c":"#c2b9a4","p":"#3a3832","fr":0.07}
     ],
-    "balconi": [[3.35,5.95,3.6,0.8,"#cbc3ae","#4a524a"]]
+    "balconi": [[3.35,5.95,3.7,0.8,"#cbc3ae","#4a524a"]]
   },
   {
     "fonte": "SV Via Santa Sofia 29, apr 2025 (casa bianca a torre, il portone con la tettoia)",
@@ -13348,6 +13325,67 @@
       {"t":"pf","x":[2.6],"y":4.05,"w":1.1,"h":2.7,"c":"#e2dac6","p":"#e4e2dc"}
     ],
     "balconi": [[1.95,3.25,4.05,0.15,"#d6ccb4","#d8d6d0"]]
+  },
+  {
+    "fonte": "SV Vico Nicolò Paganini, lug 2022 (fianco rosa col n. 4)",
+    "nota": "Il fianco rosa della casa di Via Santa Sofia 23-25 lungo Vico Nicolò Paganini (n. 4): la serranda, la finestra con la grata in alto, lo scudo di pietra, la lapide, la finestra ferrata nella cornice chiara e il marcapiano. SV 13 Vico Nicolò Paganini, lug 2022: pano SmXe2U4pYVkj-dFKvhJBYA (heading 50, 110 e 160). Stemma e lapide senza figure né scritte; la posizione del pano è incerta di qualche metro: assi lungo il muro indicativi.",
+    "a": [66.5,253.7],
+    "b": [62,243.9],
+    "alto": 11,
+    "muro": "#d9a18a",
+    "base": [0.6,"#cfa892"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [4,0.2,0.1,"#e4ddd0"],
+      [10.65,0.35,0.2,"#e4ddd0"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2],"y":0,"w":1.7,"h":2.65,"c":"#d8c4b4","p":"#a9aaac","fr":0.1},
+      {"t":"f","x":[1.75],"y":4.5,"w":0.85,"h":1.3,"c":"#e4ddd0","p":"#4a4640"},
+      {"t":"cieca","x":[6],"y":3,"w":0.4,"h":0.6,"p":"#d8d0c0"},
+      {"t":"cieca","x":[5.2],"y":2.2,"w":0.75,"h":0.45,"p":"#c9bca8"},
+      {"t":"f","x":[5.6],"y":0.75,"w":0.35,"h":0.4,"c":"#cfa892","p":"#4a3a30","fr":0.07},
+      {"t":"f","x":[9.8],"y":1.15,"w":0.85,"h":1.45,"c":"#d8d2c4","p":"#4a4038","fr":0.22}
+    ]
+  },
+  {
+    "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (palazzina alta con la serranda verde)",
+    "nota": "Palazzina alta di Via Casalnuovo all'angolo con Vico Nicolò Paganini, il fronte sul vico, parte sud: la serranda verde del garage e le tre finestre con le persiane bianche ai piani. SV 13 Vico Nicolò Paganini, lug 2022: pano xkXRXLnwQll2W5wTiyhYBQ (heading 290, pitch 15 e 45). Tubi, lampione e cassette non modellati. Il fronte è spezzato sui vertici della sagoma per non nascondere le aperture.",
+    "a": [65.4,266.1],
+    "b": [66,271.2],
+    "alto": 16.5,
+    "muro": "#e4dac4",
+    "base": [1,"#d5c9ae"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [3.9,0.15,0.06,"#d2c4a4"],
+      [16.1,0.35,0.2,"#d8ccb0"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.1],"y":0,"w":2.4,"h":2.85,"c":"#8fae5a","p":"#a3c36e","fr":0.1},
+      {"t":"f","x":[3.2],"y":5.9,"w":1.25,"h":1.65,"c":"#efeee8","p":"#f2f0ea","fr":0.08},
+      {"t":"f","x":[3.2],"y":9.4,"w":1.15,"h":1.6,"c":"#efeee8","p":"#f2f0ea","fr":0.08},
+      {"t":"f","x":[3.2],"y":12.8,"w":1,"h":1.35,"c":"#efeee8","p":"#f2f0ea","fr":0.08}
+    ]
+  },
+  {
+    "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (palazzina alta, la porta marrone e le finestrelle)",
+    "nota": "La stessa palazzina, la parte nord del fronte sul vico: le finestrelle e la porta marrone. SV 13 Vico Nicolò Paganini, lug 2022: pano xkXRXLnwQll2W5wTiyhYBQ (heading 290, pitch 15). In ombra e vista di sbieco (indicativa).",
+    "a": [66,271.2],
+    "b": [66,276],
+    "alto": 16.5,
+    "muro": "#e4dac4",
+    "base": [1,"#d5c9ae"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [3.9,0.15,0.06,"#d2c4a4"],
+      [16.1,0.35,0.2,"#d8ccb0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.25],"y":0,"w":1,"h":2.6,"c":"#d8ceb6","p":"#4a1e1e","fr":0.1},
+      {"t":"f","x":[3.75],"y":9.9,"w":0.8,"h":0.65,"c":"#d8ceb6","p":"#6a4a36","fr":0.08},
+      {"t":"f","x":[4.25],"y":5.3,"w":0.8,"h":0.9,"c":"#d8ceb6","p":"#6a4a36","fr":0.08}
+    ]
   }
 ]
 }
