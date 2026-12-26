@@ -11918,6 +11918,35 @@
       [3.45,4.55,3.4,0.25,"#c0b298","#2f5a34",[],"pieno"],
       [4.9,7.8,5.6,0.7,"#bdb09a","#384258"]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 4, apr 2025 (casa chiara coi balconcini fioriti e i timpani)",
+    "nota": "Via Santa Sofia 4, lato nord-est: casa di intonaco chiaro con lo zoccolo ocra. A terra il portoncino marrone ad arco del «4»; il marcapiano rosato; al 1° piano due porte-finestre con la cornice di pietra bruna e il timpano sopra, coi balconcini in ferro coi fiori; al 2° il balconcino di sinistra e a destra la finestra col davanzale. SV 4 e 1 Via San Giovanni Evangelista, apr 2025: pano 7hKtTczWwa55S6udexkznA (heading 28 e 70, pitch -10, 20, 30, 50) e -kQq7ddoaylVKtXKpGViOQ. Il condizionatore, i fiori e i cavi non modellati; la seconda porta-finestra è vista di sbieco (indicativa).",
+    "a": [101.5,136.2],
+    "b": [114.6,128.9],
+    "alto": 11.8,
+    "muro": "#ddd5c6",
+    "base": [0.8,"#a98a68"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [2.95,0.3,0.1,"#ab7f62"],
+      [8.05,0.18,0.08,"#b89478"],
+      [11.5,0.3,0.22,"#c9bca8"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.7],"y":0,"w":1.1,"h":2.45,"c":"#ddd5c6","p":"#59301f","fr":0.1},
+      {"t":"pf","x":[2.75,10.6],"y":3.25,"w":1.15,"h":2.3,"c":"#a9795a","p":"#ded7c8","fr":0.3,"tim":"cappello"},
+      {"t":"pf","x":[2.5],"y":7.5,"w":0.95,"h":2,"c":"#c6b49a","p":"#6c6156"},
+      {"t":"f","x":[10.1],"y":9.2,"w":0.95,"h":1.35,"c":"#b08262","p":"#d8d2c4"},
+      {"t":"porta","x":[9.2],"y":0,"w":1,"h":2.45,"c":"#ddd5c6","p":"#6a4634"}
+    ],
+    "balconi": [
+      [1.75,3.85,3.25,0.4,"#b08568","#2e2b29"],
+      [1.65,4.2,6.35,0.2,"#a9795a","#a9795a",[],"tettoia"],
+      [1.75,3.35,7.5,0.55,"#b08568","#2e2b29"],
+      [9.6,11.6,3.25,0.4,"#b08568","#2e2b29"],
+      [9.55,12,6.35,0.2,"#a9795a","#a9795a",[],"tettoia"]
+    ]
   }
 ]
 }
