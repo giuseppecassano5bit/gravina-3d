@@ -95,6 +95,13 @@ const VIE_ARREDO = [
   // blocco 10 della coda
   { via: 'Via Fontana la Stella', lati: ['nord'], tipo: 'pastorale', est: [125, 305], passo: 30 },  // 1, 10 e 44 Via Fontana la Stella
 ];
+/**
+ * Vie dove si sono viste lanterne a braccio appese ai muri (blocco 10 della coda: Calderoni ott 2025, Santa Sofia apr 2025, Casalnuovo e
+ * Ingannamorte gen 2012, San Nicola lug 2022, Abbrazzo D'Ales, Donato Cristiani e Borgo ott 2025): le mette `placeLanterns`, anche lontano
+ * dai monumenti. Sono le istanze che ci sono già, nessuna mesh in più.
+ */
+const VIE_LANTERNE = new Set(['Via Michelangelo Calderoni', 'Via Santa Sofia', 'Via Casalnuovo', 'Via Ingannamorte',
+  'Via San Nicola', "Via D'Ales", 'Via Donato Cristiani', 'Via Borgo']);
 const VIE_FACCIATE = [
   [94, -62, '#e8c9bc'], [110, -68, '#e8c9bc'], [110, -78, '#e4bdae'], [104, -78, '#e4bdae'], [89, -102, '#efebe2'],  // 20 Via G. Marconi: rosa, salmone e bianco
   [296, 230.3, '#efece4'],                                                                                           // 29 Via S. Matteo: intonaco bianco
@@ -758,7 +765,7 @@ const Details = {
       const near = (i) => majors.some((lm) => Math.hypot(S[i * 3] - lm.at[0], -S[i * 3 + 2] - lm.at[1]) < 70);
       const step = Math.max(1, Math.round(16 / edge.step));
       for (let i = Math.round(step / 2), k = 0; i < edge.count; i += step, k++) {
-        if (!near(i)) continue;
+        if (!near(i) && !VIE_LANTERNE.has(edge.name)) continue;
         const i0 = Math.max(0, i - 1), i1 = Math.min(edge.count, i + 1);
         let te = S[i1 * 3] - S[i0 * 3], tn = -(S[i1 * 3 + 2] - S[i0 * 3 + 2]);
         const tl = Math.hypot(te, tn) || 1;
