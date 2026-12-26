@@ -11792,6 +11792,35 @@
     ],
     "apri": [{"t":"arco","x":[1.25],"y":0,"w":0.95,"h":2.35,"c":"#e6d5b8","p":"#8a5232"}],
     "balconi": [[0.4,2.2,2.55,0.35,"#8c5a44","#8c5a44",[],"tettoia"]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 19, apr 2025 (casa di tufo col balcone panciuto)",
+    "nota": "Via Santa Sofia 19, in fondo allo slargo: casa di conci di tufo a tre piani. A terra le due porte con le imposte marroni e a destra il portoncino dorato; al 1° piano il balcone panciuto sulla soletta di pietra con la porta-finestra a persiane marroni e sopra la mensola modanata; al 2° la porta-finestra con le persiane e la ringhierina; la feritoia obliqua, la finestrella a destra e in cima la cornice a dentelli. SV 19 Via Santa Sofia, apr 2025: pano WNhfgpYcppUJKnHynlUylA (heading 300 e 330, pitch -10, 20, 48). Il terrazzino con la ringhiera davanti all'ingresso, targa, telecamere e cavi non modellati.",
+    "a": [100.3,257.5],
+    "b": [103.6,265.4],
+    "alto": 12.4,
+    "muro": "#cdb58e",
+    "base": [0.3,"#a99a7e"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [7.05,0.1,0.06,"#bda882"],
+      [11.45,0.45,0.3,"#d6c6a4"],
+      [12.1,0.3,0.22,"#c3ae88"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.45],"y":0,"w":2.2,"h":2.05,"c":"#8a7458","p":"#6f3e34","fr":0.08},
+      {"t":"porta","x":[5.5],"y":0,"w":2.3,"h":2.15,"c":"#8a7458","p":"#7a4436","fr":0.08},
+      {"t":"porta","x":[8.2],"y":0,"w":0.6,"h":2.45,"c":"#e2dccd","p":"#9c8040"},
+      {"t":"pf","x":[3],"y":3.7,"w":1.15,"h":3.1,"c":"#c9b38c","p":"#8a5030"},
+      {"t":"pf","x":[3.05],"y":8.05,"w":1,"h":2.55,"c":"#c9b38c","p":"#9c6238"},
+      {"t":"f","x":[5.65],"y":8.2,"w":0.7,"h":0.2,"p":"#2c2622"},
+      {"t":"f","x":[8],"y":4.5,"w":0.55,"h":0.7,"c":"#e2dccd","p":"#77706a"}
+    ],
+    "balconi": [
+      [1.35,5.45,3.7,0.65,"#d4c9b0","#6e3c2c"],
+      [2.15,4.6,7.75,0.3,"#cbbb98","#cbbb98",[],"tettoia"],
+      [2.35,3.75,8.05,0.15,"#3a2c24","#3a2c24"]
+    ]
   }
 ]
 }
