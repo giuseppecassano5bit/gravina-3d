@@ -18740,6 +18740,30 @@
       {"t":"f","x":[17.6],"y":4.4,"w":1.4,"h":0.55,"c":"#cfc0a0","p":"#6a6458","fr":0.06},
       {"t":"f","x":[24.6],"y":4.7,"w":2.9,"h":0.62,"c":"#cfc0a0","p":"#55605c","fr":0.06}
     ]
+  },
+  {
+    "fonte": "SV 54 Via XXIV Maggio, mag 2025 (palazzetto crema col portone ad arco)",
+    "nota": "Via Ventiquattro Maggio 56-58 (lato ovest, capo sud): palazzetto antico crema col portone ad arco e la serranda, balconi di ferro su mensole al primo e secondo piano con porte-finestre dagli scuri verdi, cornicione. SV 54 Via XXIV Maggio, mag 2025, pano ilScUZKW88dvvsC1_gY6wg 40.814672,16.4170259 (heading 244, pitch 24 e 50). Fili e targhe non modellati. Posizioni ±1 m.",
+    "a": [305.9,-312.4],
+    "b": [302.7,-306.3],
+    "alto": 11.8,
+    "muro": "#e5dcc4",
+    "base": [1.2,"#cfc0a0"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [8.3,0.18,0.14,"#d8cdb0"],
+      [11.4,0.35,0.32,"#d8cdb0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4.3],"y":0,"w":1.9,"h":3.6,"c":"#d6c8a8","p":"#a5a197","fr":0.3},
+      {"t":"pf","x":[1.5,3.9],"y":5.1,"w":1.15,"h":2.7,"c":"#ded2b4","p":"#2f4a3c","tim":"cappello"},
+      {"t":"pf","x":[3.4],"y":8.6,"w":1.1,"h":2.4,"c":"#ded2b4","p":"#2f4a3c"}
+    ],
+    "balconi": [
+      [0.3,5.3,5.1,0.75,"#d9cfb6","#3a3632"],
+      [2.1,4.8,8.6,0.65,"#d9cfb6","#3a3632"]
+    ],
+    "lesene": [[6.55,0,11.8,0.45,"#efe7d2"]]
   }
 ]
 }
