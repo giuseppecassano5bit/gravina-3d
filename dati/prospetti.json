@@ -13258,6 +13258,24 @@
     ]
   },
   {
+    "fonte": "SV Via Santa Sofia, apr 2025 (casa bianca col portico davanti al 25)",
+    "nota": "La casa bianca con l'ingresso sotto il portico di fronte al 25 di Via Santa Sofia: il vano d'ingresso con la scala, le finestre con le persiane bianche, la finestrella con la grata. SV 25 Via Santa Sofia, apr 2025: pano 9laL6DZ4C3invOCb-j7V2w (heading 350, pitch 18). Lo stemma, i tubi e i contatori non modellati; visto di taglio (indicativo).",
+    "a": [105.8,262.2],
+    "b": [110.7,273.4],
+    "alto": 8.3,
+    "muro": "#e8e4da",
+    "base": [1.2,"#d6d0c2"],
+    "corpo": [3,"#a9705a"],
+    "apri": [
+      {"t":"ghiera","x":[4.6],"y":0,"w":2.5,"h":2.6,"c":"#dcd8cc"},
+      {"t":"porta","x":[4.2],"y":0,"w":0.9,"h":2.05,"c":"#dcd8cc","p":"#6a4a34","fr":0.07},
+      {"t":"f","x":[1.75],"y":3.9,"w":1.1,"h":1.35,"c":"#f0ede6","p":"#e4e2dc"},
+      {"t":"f","x":[5],"y":3.85,"w":1.2,"h":1.4,"c":"#f0ede6","p":"#e4e2dc"},
+      {"t":"f","x":[9],"y":4.4,"w":0.65,"h":1.15,"c":"#f0ede6","p":"#8a8c8a"},
+      {"t":"f","x":[9.3],"y":1.7,"w":0.55,"h":1.1,"c":"#dcd8ce","p":"#4a4844","fr":0.07}
+    ]
+  },
+  {
     "fonte": "SV Via Casalnuovo 63, giu 2022 (casa bianca con la loggia a due archi, parte ovest)",
     "nota": "Via Casalnuovo 63, lato nord: la casa bianca con la loggia a due archi, la parte ovest: le porte a terra, il primo arco della loggia col lungo balcone, il balcone in alto. SV 2 Via Pietro Mascagni, giu 2022: pano 6lY0UmQghZGIylyZxiBeqQ (heading 320, pitch 18 e 48). Panni, pluviale e cavi non modellati; visto di taglio (indicativo).",
     "a": [126.8,300.1],
