@@ -64,6 +64,17 @@ const VIE_ALBERI = [
   { via: 'Piazza Giuseppe Pellicciari', linea: [[113.2, -122.4], [116.0, -129.4]], tipo: 'cubo', interno: true, passo: 3.6, fase: 0.8 },
   // blocco 10 della coda: 1, 10, 44 e 53 Via Fontana la Stella (ott 2025), alberi sul marciapiede nord
   { via: 'Via Fontana la Stella', lato: 'nord', tipo: 'palla', est: [95, 290], passo: 10 },
+  // blocco 10, terzo giro (corsi e viali della città, panorami mag e ott 2025; Via Bari lug 2019): passi letti dalle foto
+  { via: 'Via Alcide De Gasperi', lato: 'est', tipo: 'palla', nord: [-650, -500], passo: 11 },        // 113 Via A. De Gasperi
+  { via: 'Via Alcide De Gasperi', lato: 'nord', tipo: 'palla', est: [150, 290], passo: 12 },          // verso il cimitero: chiome potate
+  { via: 'Viale Regina Margherita', lato: 'nord', tipo: 'palla', est: [480, 600], passo: 12 },        // 4 V.le R. Margherita
+  { via: 'Viale Regina Margherita', lato: 'sud', tipo: 'palla', est: [480, 600], passo: 12 },
+  { via: 'Via Tripoli', lato: 'sud', tipo: 'palla', est: [540, 700], passo: 14 },                     // 71 Via Tripoli
+  { via: 'Via Tripoli', lato: 'nord', tipo: 'palla', est: [840, 930], passo: 12 },                    // 131 Via Tripoli: sui due lati
+  { via: 'Via Tripoli', lato: 'sud', tipo: 'palla', est: [840, 930], passo: 12 },
+  { via: 'Via Bari', lato: 'nord', tipo: 'palla', est: [1160, 1260], passo: 10 },                     // 150 Via Bari (lug 2019)
+  { via: 'Via Falcone e Borsellino', lato: 'nord', tipo: 'palla', nord: [950, 1300], passo: 24 },     // filari radi ai due lati
+  { via: 'Via Falcone e Borsellino', lato: 'sud', tipo: 'palla', nord: [950, 1300], passo: 24 },
 ];
 for (const fila of FILE_VILLA) {
   for (const [u0, u1] of fila.seg) {
@@ -96,6 +107,15 @@ const VIE_ARREDO = [
   // blocco 10 della coda
   { via: 'Via Fontana la Stella', lati: ['nord'], tipo: 'pastorale', est: [125, 305], passo: 30 },  // 1, 10 e 44 Via Fontana la Stella
   { via: 'Via Michelangelo Calderoni', lati: ['sud'], tipo: 'dissuasore', est: [49, 90], passo: 3 }, // 24 Via M. Calderoni: paletti neri
+  { via: 'Corso Canio Musacchio', tipo: 'sospesa', est: [460, 680], passo: 45 },                   // 7 e 71 C.so C. Musacchio
+  { via: 'Via Bari', tipo: 'sospesa', est: [850, 1000], passo: 45 },                               // 2 Via Bari
+  { via: 'Via Bari', lati: ['nord'], tipo: 'palo', est: [1150, 1260], passo: 35 },                 // 150 Via Bari
+  { via: 'Via Bari', lati: ['nord'], tipo: 'panchina', est: [1190, 1205], passo: 9 },
+  { via: 'Via Alcide De Gasperi', lati: ['est'], tipo: 'palo', nord: [-680, -450], passo: 40 },    // 113
+  { via: 'Via Alcide De Gasperi', lati: ['sud'], tipo: 'palo', est: [150, 290], passo: 40 },
+  { via: 'Viale Regina Margherita', lati: ['nord'], tipo: 'palo', est: [270, 600], passo: 40 },    // 4 e 22
+  { via: 'Via Tripoli', lati: ['nord'], tipo: 'palo', est: [340, 900], passo: 45 },                // 131 e incrocio a est di 341
+  { via: 'Via Pozzo Pateo', lati: ['sud'], tipo: 'palo', nord: [1040, 1280], passo: 45 },          // i pini ci sono già (pineta)
   { via: 'Via Cassese', lati: ['est'], tipo: 'dissuasore', nord: [68, 108], passo: 3 },            // 29 Via P. Cassese (gen 2012): paletti neri
 ];
 /**
