@@ -18847,6 +18847,30 @@
       {"t":"f","x":[5.7],"y":4.8,"w":0.5,"h":0.6,"c":"#e2cfa4","p":"#4a4438","fr":0.06}
     ],
     "balconi": [[0.1,6.4,10.4,0.05,"#c99c62","#6a3428",null,"cima"]]
+  },
+  {
+    "fonte": "SV 44 Via XXIV Maggio, mag 2025 (casa ocra con la loggia)",
+    "nota": "Via Ventiquattro Maggio 38-44 (lato ovest): casa ocra con due finestre basse ad arco a piano terra, lungo balcone di ferro, loggia col pilastro e la porta incorniciata, terrazza in cima con la ringhiera. SV 44 Via XXIV Maggio, mag 2025, pano fqaxbPqAFzqazqbmfxIEvg 40.8150372,16.4167861 (heading 244, pitch 24 e 48). Murale con la palma, panni e torretta in cima non modellati. Posizioni ±1 m.",
+    "a": [284.4,-271.1],
+    "b": [280.4,-263.4],
+    "alto": 10.2,
+    "muro": "#dcac62",
+    "base": [4.2,"#cdaa72"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [8,0.35,0.3,"#cdb58a"],
+      [10,0.2,0.2,"#c99c5c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2,5.9],"y":1.3,"w":1.8,"h":1.7,"c":"#d8bc88","p":"#3a2e26","fr":0.2,"cieca":true},
+      {"t":"loggia","x":[3.3],"y":4.5,"w":3.6,"h":3.2,"c":"#d09a52","p":"#8a6a42"},
+      {"t":"pf","x":[6.6],"y":4.5,"w":1.1,"h":2.7,"c":"#ede6d4","p":"#7a2e24","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.3,8.4,4.5,0.75,"#d6bc8c","#2e2826"],
+      [0.3,8.4,10.2,0.05,"#c99c5c","#4a3a30",null,"cima"]
+    ],
+    "lesene": [[3.9,4.5,8,0.5,"#e2b86c"]]
   }
 ]
 }
