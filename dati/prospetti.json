@@ -13074,6 +13074,31 @@
       {"t":"porta","x":[4.3,6.9],"y":0,"w":0.6,"h":2.45,"c":"#f0ede6","p":"#4a3224","fr":0.07},
       {"t":"cieca","x":[0.6,3.2],"y":0.25,"w":0.4,"h":0.8,"p":"#4a3224"}
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 23-25, apr 2025 (casa rosa coi due portali bianchi e l’oculo)",
+    "nota": "Via Santa Sofia 23-25, lato nord-est: la casa rosa coi due portali ad arco nelle cornici bianche (al 23 la serranda, al 25 il vecchio portone con la lunetta a raggi), le finestrelle in basso, l'oculo, il lungo balcone sulle sei mensole con le porte-finestre sotto i cappelli, i due balconcini e il cornicione. SV 1 Via Santa Sofia, apr 2025: pano 7lu3dJCpes260TxOzctzzw (heading 40, pitch -10, 20 e 48). Cartelli, cassette, vasi e panni non modellati; la posizione del pano è incerta (quote a terra indicative).",
+    "a": [61.8,235.8],
+    "b": [68.4,230.6],
+    "alto": 13,
+    "muro": "#d9a18a",
+    "base": [1.2,"#c9c2ae"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [[12.6,0.4,0.25,"#e4ddd0"]],
+    "apri": [
+      {"t":"arco","x":[2.45],"y":0,"w":1.75,"h":3.1,"c":"#e8e4da","p":"#8f9296","fr":0.25},
+      {"t":"arco","x":[6.6],"y":0,"w":1.7,"h":3.2,"c":"#e8e4da","p":"#8a8680","fr":0.25},
+      {"t":"f","x":[4.45],"y":0.15,"w":0.6,"h":0.55,"c":"#c9c2ae","p":"#3a3630","fr":0.07},
+      {"t":"f","x":[8.1],"y":0.35,"w":0.45,"h":0.6,"c":"#c9c2ae","p":"#3a3630","fr":0.07},
+      {"t":"oculo","x":[6.55],"y":3.75,"w":0.9,"h":0.9,"c":"#e8e4da"},
+      {"t":"pf","x":[2.15,6.65],"y":5.15,"w":1.2,"h":3.05,"c":"#ece7da","p":"#e8e6e0","tim":"cappello"},
+      {"t":"pf","x":[2.1,6.65],"y":9.65,"w":0.95,"h":2,"c":"#ece7da","p":"#5a3a2a"}
+    ],
+    "balconi": [
+      [0.55,8.3,5.15,0.85,"#e4ddd0","#2e2a28",[1.5,2.4,3.75,5,6.7,7.8]],
+      [1.2,3,9.65,0.45,"#e4ddd0","#2e2a28"],
+      [5.75,7.55,9.65,0.45,"#e4ddd0","#2e2a28"]
+    ]
   }
 ]
 }
