@@ -12089,6 +12089,29 @@
       [0.4,3.3,8.6,0.6,"#bdb39e","#34322f",[0.8,2.9]],
       [7.5,10.2,8.6,0.6,"#bdb39e","#34322f",[7.9,9.8]]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 28, apr 2025 (casa crema con le persiane verdi)",
+    "nota": "Via Santa Sofia (per Google «Via Abate Clemente» 28 e 30): casa di conci con il piano terra intonacato crema. A terra l'arco murato del 28 con la finestrella; il marcapiano; al 1° piano la porta-finestra con le persiane verdi e il balconcino in ferro rosso sulla soletta di pietra; in cima il lungo terrazzino sulle mensole. SV 28 Via Abate Clemente, apr 2025: pano DpZKNaru0KjVJqicEyH7dA (heading 105, pitch -10, 25, 52). Tubi, cavi e targhe non modellati; la porta del 30 a sinistra non è visibile (non verificata); il piano alto è visto di sotto (indicativo).",
+    "a": [57.6,223.6],
+    "b": [54.3,215],
+    "alto": 11.4,
+    "muro": "#d5c6a2",
+    "base": [3.55,"#e0d1a4"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [3.6,0.28,0.2,"#a99f8a"],
+      [11.1,0.3,0.25,"#b7a98c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[5.15],"y":0,"w":2.45,"h":2.35,"c":"#c9c2b2","p":"#ded0a6","cieca":true},
+      {"t":"f","x":[5.2],"y":1.65,"w":0.4,"h":0.4,"c":"#c9c2b2","p":"#35302a","fr":0.07},
+      {"t":"pf","x":[5.2],"y":3.9,"w":1.3,"h":3.15,"c":"#cbbc98","p":"#3f7a62"}
+    ],
+    "balconi": [
+      [4.3,7,3.9,0.55,"#b9ad94","#7a4a3a"],
+      [0.6,6.5,9.7,0.6,"#b3a58a","#4a4440",[1,2.5,4,5.5]]
+    ]
   }
 ]
 }
