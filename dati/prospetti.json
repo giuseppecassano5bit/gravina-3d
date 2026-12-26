@@ -18895,6 +18895,36 @@
       [1.2,4.1,4.5,0.65,"#cfc8b4","#c2beb2"],
       [6.3,9.2,4.5,0.65,"#cfc8b4","#c2beb2"]
     ]
+  },
+  {
+    "fonte": "SV 43 Via XXIV Maggio, ott 2025 (casa con le fasce rosso mattone)",
+    "nota": "Via Ventiquattro Maggio 43 (lato est): casa intonacata chiara con le fasce e le lesene rosso mattone, porta ad arco incorniciata, balconi di ferro con le porte-finestre dagli scuri bruni. SV 48 Via XXIV Maggio, ott 2025, pano prS9Yr3Zyl8WCZKryt6VpQ 40.8149017,16.41689 (heading 63, pitch 26). Il secondo piano è visto solo in parte: aperture indicative. Cartelli non modellati.",
+    "a": [293.5,-270.5],
+    "b": [298.5,-280.3],
+    "alto": 12,
+    "muro": "#d6cab4",
+    "base": [1.2,"#bfae92"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [5.15,0.35,0.2,"#b25c42"],
+      [9.1,0.2,0.15,"#b25c42"],
+      [11.7,0.3,0.3,"#b25c42"]
+    ],
+    "apri": [
+      {"t":"arco","x":[8.75],"y":0,"w":1.2,"h":3.3,"c":"#b25c42","p":"#7a5a44","fr":0.3},
+      {"t":"pf","x":[2.5,8.8],"y":5.6,"w":1.2,"h":2.9,"c":"#b25c42","p":"#74361f"},
+      {"t":"pf","x":[2.5,8.8],"y":9.3,"w":1.1,"h":2.1,"c":"#b25c42","p":"#74361f"}
+    ],
+    "balconi": [
+      [0.7,4.3,5.6,0.75,"#c98a6c","#38302c"],
+      [7.1,10.4,5.6,0.75,"#c98a6c","#38302c"],
+      [0.7,4.3,9.3,0.7,"#c98a6c","#38302c"],
+      [7.1,10.4,9.3,0.7,"#c98a6c","#38302c"]
+    ],
+    "lesene": [
+      [0.3,0,11.7,0.5,"#b25c42"],
+      [10.75,0,11.7,0.45,"#b25c42"]
+    ]
   }
 ]
 }
