@@ -1,3 +1,12 @@
+**Vie viste dal vero, quarto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto2`, solo in locale)**: altre dieci vie e un tratto di Via F. Meninni.
+- Modellati: lanterne a muro in Via Cassese, Fighera, Scale Lunghe, Lopez, Seminario Vecchio, Orsini, Santa Cecilia, Meucci e Larghetto San Francesco
+  (`VIE_LANTERNE`), paletti in Via Cassese, lampada sospesa al civico 255 di Via Meninni. Via Civita: niente da cambiare. Nessuna mesh nuova.
+- **Non verificato / non fatto**: piani, marciapiedi, pavimentazione e colori; arco e panchina di Larghetto San Francesco; vasi di Via Santa Cecilia; paletti
+  bianchi di Via Fighera; capo ovest di Via Meucci; il resto di Via Meninni senza lampade viste (est 900-1025 e oltre 1100, fuori dalla riga del 4.14).
+  Diversi panorami sono del 2012 o del 2022 (indicativi).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 494 414 e «centro» 452 819
+  triangoli, telefono «centro» 343 313, massimo 74 draw call; memoria JS nel giro di `scarico` fino a 94,4 MB sul PC.
+
 **Vie viste dal vero, terzo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-rilievo`, solo in locale)**: dieci vie guardate su Street View nelle due direzioni.
 - Modellati: Via Fontana la Stella (alberi e lampioni a pastorale sul marciapiede nord), Via F. Meninni (lampade sospese fra est 640 e 900), lanterne a muro in
   Via Santa Sofia, Calderoni, Casalnuovo, Borgo, D. Cristiani, San Nicola, D'Ales e Ingannamorte (`VIE_LANTERNE`), paletti lungo il parapetto di Via Calderoni.
