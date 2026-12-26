@@ -18526,6 +18526,36 @@
     ],
     "balconi": [[0.4,6.1,4.55,0.75,"#8c7c66","#5e3c30",[1.4,3.2,5]]],
     "lesene": [[6.55,0,9.8,0.55,"#d3c29c"]]
+  },
+  {
+    "fonte": "SV 57 Via Matteotti, ott 2025 (palazzo rosa dal lungo balcone)",
+    "nota": "Via Matteotti 55-65, lato nord: lungo palazzo rosa con lo zoccolo di pietra; a piano terra portoni ad arco (serranda, portone bruno con la lunetta, serranda crema, porta, porta rosso scuro, cancello di ferro, porta di legno); un unico lungo balcone di ferro chiaro a disegni su mensoloni, sei porte-finestre con gli scuri (azzurri, bianchi, verdi, lilla) sotto i cappelli di pietra, grande cornicione su mensole e attico. SV 45, 57, 63 e 65 Via Matteotti, ott 2025, pano 4qrMLXfPCWvzPQR6VFv6vg, 94F5hJEAx1coUYjBv9k0tg 40.817182,16.4178078, HJ8cTxxO_mJ9dGitTCBhfQ 40.8171639,16.417925 e 5ULHChSCjDYQOWAanxkQ0w 40.8171497,16.4180157 (heading 10). Vasi, condizionatori, targhe e cartelli non modellati. Posizioni ±0,8 m.",
+    "a": [361.6,-19.9],
+    "b": [389.8,-25.3],
+    "alto": 10,
+    "muro": "#e2a58e",
+    "base": [1.3,"#cfb28e"],
+    "corpo": [3,"#b09478"],
+    "cornici": [
+      [8.45,0.35,0.6,"#c9a582"],
+      [9.85,0.16,0.16,"#d8c0a4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.75],"y":0,"w":1.7,"h":3.7,"c":"#cbb08a","p":"#7a6648","fr":0.25},
+      {"t":"arco","x":[6.3],"y":0,"w":1.9,"h":3.9,"c":"#cbb08a","p":"#7a3426","fr":0.3},
+      {"t":"arco","x":[9.4],"y":0,"w":1.6,"h":3.5,"c":"#cbb08a","p":"#d6c49c","fr":0.2},
+      {"t":"arco","x":[12.8],"y":0,"w":1.4,"h":3.4,"c":"#d8cdb8","p":"#6e2c20","fr":0.25},
+      {"t":"arco","x":[19.35],"y":0,"w":1.3,"h":3.4,"c":"#d8c4a4","p":"#6e2a22","fr":0.2},
+      {"t":"arco","x":[24.4],"y":0,"w":2.4,"h":3.6,"c":"#e8dcc4","p":"#5a5652","fr":0.25},
+      {"t":"arco","x":[27],"y":0,"w":1.1,"h":3.2,"c":"#e8dcc4","p":"#98501f","fr":0.2},
+      {"t":"pf","x":[1.6],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#7890a8","tim":"cappello"},
+      {"t":"pf","x":[5],"y":4.45,"w":1.1,"h":2.9,"c":"#d9c2a0","p":"#e6e2d6","tim":"cappello"},
+      {"t":"pf","x":[9.1],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#3e6a50","tim":"cappello"},
+      {"t":"pf","x":[13.2],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#7890a8","tim":"cappello"},
+      {"t":"pf","x":[18.4],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#4a7a58","tim":"cappello"},
+      {"t":"pf","x":[25.3],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#8c8aae","tim":"cappello"}
+    ],
+    "balconi": [[0.5,27.6,4.45,0.85,"#a8957a","#bdb6a6",[1,3.6,6.2,8.8,11.4,14,16.6,19.2,21.8,24.4,27]]]
   }
 ]
 }
