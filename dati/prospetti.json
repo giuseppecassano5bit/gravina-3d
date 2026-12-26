@@ -12256,6 +12256,187 @@
       {"t":"garage","x":[1.95],"y":0,"w":2.6,"h":2.55,"c":"#e3cf9f","p":"#4f2d1f","fr":0.08},
       {"t":"f","x":[1.7],"y":3.9,"w":1.25,"h":2.85,"c":"#f0e2c2","p":"#3f241c","tim":"cappello"}
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 47, apr 2025 (palazzo chiaro coi tre balconi e il timpano)",
+    "nota": "Via Santa Sofia, di fronte al n. 47 (slargo di Via Pietro Canova): palazzo chiaro a quattro piani. A terra tre porte di legno nelle cornici di pietra (la centrale più larga) e la finestrella verde; al 1° piano tre balconi con le porte-finestre a persiane verdi e il cappello di pietra; al 2° due balconi, il centrale col timpano; la cornice e al 3° le due finestrelle. SV 47 Via Santa Sofia, apr 2025: pano eeTy-fRobQpNc-p8vaZ8Pw (heading 115, pitch 22). L'insegna del ristorante e le scritte non modellate (niente pubblicità), così condizionatori, pluviali e lampione; il balcone destro del 2° piano è coperto dal balcone vicino (non verificato).",
+    "a": [166.2,278.4],
+    "b": [161.4,272.6],
+    "alto": 15.9,
+    "muro": "#e2dbcb",
+    "base": [3.45,"#e8e5dc"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [3.45,0.2,0.1,"#c9bfa8"],
+      [12.45,0.3,0.2,"#cbc2ad"],
+      [15.5,0.4,0.3,"#cbc2ad"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.85],"y":0,"w":2.1,"h":3.05,"c":"#cdc3ae","p":"#6b4c38","fr":0.22},
+      {"t":"porta","x":[5.9],"y":0,"w":1.4,"h":2.8,"c":"#cdc3ae","p":"#46302a","fr":0.22},
+      {"t":"pf","x":[1.8],"y":4,"w":1.15,"h":2.75,"c":"#d3cab5","p":"#2f4a38"},
+      {"t":"pf","x":[5.9],"y":4,"w":1,"h":2.45,"c":"#d3cab5","p":"#2f4a38"},
+      {"t":"pf","x":[1.8],"y":8.1,"w":1.05,"h":2.35,"c":"#d3cab5","p":"#d9dee0","tim":"triangolo"},
+      {"t":"f","x":[1.9],"y":12.85,"w":0.85,"h":1.85,"c":"#cfc6b2","p":"#b9c2c8"}
+    ],
+    "balconi": [
+      [0.2,3.3,3.95,0.5,"#bfb6a2","#3a3a3c"],
+      [5.05,6.95,3.95,0.45,"#bfb6a2","#3a3a3c"],
+      [0.3,3.1,8.05,0.5,"#bfb6a2","#3a3a3c"]
+    ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 47, apr 2025 (palazzo chiaro, l’ala sinistra)",
+    "nota": "Via Santa Sofia, di fronte al n. 47: la parte sinistra del palazzo dei tre balconi: la porta di legno, la finestrella verde, i due balconi con le porte-finestre sotto i cappelli di pietra e la finestrella in cima. SV 47 Via Santa Sofia, apr 2025: pano eeTy-fRobQpNc-p8vaZ8Pw (heading 115, pitch 22). Insegna, pluviali e lampione non modellati.",
+    "a": [170,281.6],
+    "b": [166.2,278.4],
+    "alto": 15.9,
+    "muro": "#e2dbcb",
+    "base": [3.45,"#e8e5dc"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [3.45,0.2,0.1,"#c9bfa8"],
+      [12.45,0.3,0.2,"#cbc2ad"],
+      [15.5,0.4,0.3,"#cbc2ad"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.85],"y":0,"w":1.25,"h":2.75,"c":"#cdc3ae","p":"#54352a","fr":0.22},
+      {"t":"f","x":[4.45],"y":1.2,"w":0.4,"h":0.75,"c":"#d8d2c2","p":"#3f7a68","fr":0.07},
+      {"t":"pf","x":[2.7],"y":4,"w":1.25,"h":2.2,"c":"#d3cab5","p":"#2f4a38","tim":"cappello"},
+      {"t":"pf","x":[2.7],"y":8.05,"w":1.25,"h":2.2,"c":"#d3cab5","p":"#2f4a38","tim":"cappello"},
+      {"t":"f","x":[3],"y":12.85,"w":0.85,"h":1.85,"c":"#cfc6b2","p":"#b9c2c8"}
+    ],
+    "balconi": [
+      [1.7,3.75,3.95,0.45,"#bfb6a2","#3a3a3c"],
+      [1.75,3.75,8,0.45,"#bfb6a2","#3a3a3c"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 24, ott 2025 (palazzo bianco col balcone sulle mensole di pietra)",
+    "nota": "Via Michelangelo Calderoni 24, lato nord-est: palazzo bianco con lo zoccolo di pietra ocra. A terra la finestra con l'inferriata a losanghe nella cornice di pietra; il marcapiano; al 1° piano il grande balcone sulle mensole di pietra con la porta-finestra e a destra la finestrella quadrata; al 2° il balconcino. SV 24 Via Michelangelo Calderoni, ott 2025: pano PwMEiKnpIUxzLhBFqEuyaw (heading 15, 20 e 330; pitch 20, 48). Sportelli del gas, tubi, cavi e lampione non modellati; vista di sbieco: posizioni indicative (±0,5 m).",
+    "a": [43.7,94.2],
+    "b": [52.6,87.4],
+    "alto": 12.6,
+    "muro": "#ebe6da",
+    "base": [1.9,"#d8c29c"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [5,0.18,0.1,"#d5c3a2"],
+      [12.2,0.4,0.3,"#d9c9aa"]
+    ],
+    "apri": [
+      {"t":"f","x":[6.3],"y":2.95,"w":1.25,"h":1.7,"c":"#d8c29c","p":"#5d564c","fr":0.3},
+      {"t":"pf","x":[6.35],"y":5.75,"w":1.25,"h":2.75,"c":"#e6dccb","p":"#d7dbd4"},
+      {"t":"f","x":[8.95],"y":6.75,"w":0.45,"h":0.6,"c":"#e3dccb","p":"#8d8a80","fr":0.07},
+      {"t":"pf","x":[6.3],"y":9.5,"w":1,"h":2.1,"c":"#e6dccb","p":"#8a8578"}
+    ],
+    "balconi": [
+      [4.2,8.55,5.75,0.8,"#d9bf96","#3c3834",[4.9,7.8]],
+      [5.3,7.3,9.5,0.5,"#d9bf96","#3c3834"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 24, ott 2025 (portale di bugne e finestra con l’inferriata)",
+    "nota": "Via Michelangelo Calderoni 24, lato nord, accanto al grande palazzo ocra: il portale ad arco di bugne rustiche, la finestra con l'inferriata nella cornice di pietra, i tre anelli di ferro sulle piastre, lo zoccolo di pietra e il marcapiano; al 1° piano due balconi sulle mensole con le porte-finestre, al 2° i balconcini. SV 24 Via Michelangelo Calderoni, ott 2025: pano Zf3frFsWYk0f_6RZWfeVYQ (heading 0 e 320, pitch 18, 20, 50). Cavi, contatori e la forma degli anelli non modellati (piastre quadrate); il portale continua in parte sul muro vicino.",
+    "a": [52.6,87.4],
+    "b": [61.5,85.5],
+    "alto": 13.4,
+    "muro": "#ebe6da",
+    "base": [1.9,"#d8c29c"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [4.95,0.18,0.1,"#d5c3a2"],
+      [13,0.4,0.3,"#d9c9aa"]
+    ],
+    "apri": [
+      {"t":"arco","x":[0.75],"y":0,"w":1.3,"h":3.75,"c":"#d8c19c","p":"#c9cbc8","fr":0.55},
+      {"t":"ghiera","x":[0.75],"y":0,"w":1.75,"h":4.35,"c":"#cfb58e"},
+      {"t":"f","x":[6.15],"y":2.9,"w":1.25,"h":1.65,"c":"#d8c29c","p":"#5d564c","fr":0.3},
+      {"t":"cieca","x":[3.95,5.9,7.85],"y":2.35,"w":0.3,"h":0.3,"c":"#d6c29c","p":"#6a5e4a","fr":0.07},
+      {"t":"pf","x":[1.15],"y":5.65,"w":1.15,"h":2.85,"c":"#e6dccb","p":"#d7dbd4"},
+      {"t":"pf","x":[6.2],"y":5.65,"w":1.2,"h":2.9,"c":"#e6dccb","p":"#d7dbd4"},
+      {"t":"pf","x":[1,6.2],"y":10,"w":0.95,"h":2.05,"c":"#e6dccb","p":"#8a8578"}
+    ],
+    "balconi": [
+      [0.1,2.5,5.65,0.85,"#d9bf96","#3c3834",[0.5,2.1]],
+      [4.7,7.85,5.65,0.9,"#d9bf96","#3c3834",[5.2,7.35]],
+      [0.3,1.8,10,0.5,"#d9bf96","#3c3834"],
+      [5.2,7.2,10,0.5,"#d9bf96","#3c3834"]
+    ]
+  },
+  {
+    "fonte": "SV Via Casalnuovo 36, gen 2012 (palazzo di conci col portone rosso)",
+    "nota": "Via Casalnuovo, lato sud (di fronte al 57): palazzo di conci grigi: il grande portone marrone-rosso coi due finestrini, il balcone col la porta-finestra a serranda rossa sotto il cappello di pietra, le finestre con le persiane bianche in alto. SV 36 Via Casalnuovo, gen 2012: pano Jp8hzAOJ4I5_3KQLDjI2Xg (heading 185, pitch 22). La parte est del fronte è fuori dallo scatto (non verificata, liscia).",
+    "a": [137.9,295.3],
+    "b": [124.6,292.2],
+    "alto": 13,
+    "muro": "#bfb39d",
+    "base": [0.3,"#8f877a"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[12.6,0.4,0.3,"#b7ab95"]],
+    "apri": [
+      {"t":"porta","x":[11.2],"y":0,"w":1.75,"h":2.95,"c":"#d0c6b2","p":"#6c2a1c","fr":0.25},
+      {"t":"f","x":[10.75,11.65],"y":1.55,"w":0.45,"h":0.45,"c":"#d9d3c6","p":"#8a7a6a","fr":0.07},
+      {"t":"pf","x":[10.8],"y":4.15,"w":0.95,"h":2.15,"c":"#cdc3ae","p":"#a5503a"},
+      {"t":"f","x":[10.6],"y":9.5,"w":0.85,"h":1.45,"c":"#d9d2c2","p":"#e2ded6"},
+      {"t":"f","x":[8.6],"y":9.7,"w":0.85,"h":1.3,"c":"#d9d2c2","p":"#e2ded6"}
+    ],
+    "balconi": [
+      [9.55,11.55,4.15,0.65,"#a79c88","#3b3734"],
+      [9.9,11.7,7.2,0.25,"#bdb39e","#bdb39e",[10.1,11.5],"tettoia"]
+    ]
+  },
+  {
+    "fonte": "SV Via Casalnuovo 36, gen 2012 (casa coi balconcini sulle mensole e la porticina verde)",
+    "nota": "Via Casalnuovo 36, lato sud: la casa di conci consumati. A terra la porticina verde, la finestra marrone col davanzale, la grata, la finestra con le sbarre e il portone di legno ad arco; al 1° piano il balconcino sulle mensole, la feritoia, la finestra chiara e il balcone coi vasi; al 2° il balconcino con la ringhiera verde e la finestrella in alto. SV 36 Via Casalnuovo, gen 2012: pano Jp8hzAOJ4I5_3KQLDjI2Xg (heading 185, pitch -8, 22). Pluviali, lampione, quadro elettrico, vasi e il muretto davanti non modellati.",
+    "a": [124.6,292.2],
+    "b": [115.3,292.5],
+    "alto": 11.8,
+    "muro": "#c9bda4",
+    "base": [0.35,"#9a8f7c"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [6.9,0.14,0.08,"#b2a68e"],
+      [11.3,0.45,0.25,"#a99d86"]
+    ],
+    "apri": [
+      {"t":"porta","x":[0.3],"y":0,"w":0.75,"h":1.75,"c":"#c0b39a","p":"#1f5c40","fr":0.07},
+      {"t":"f","x":[2.05],"y":1,"w":0.8,"h":1.35,"c":"#c8bca4","p":"#6d3527"},
+      {"t":"f","x":[3.6],"y":1.9,"w":0.4,"h":0.55,"c":"#b7ab93","p":"#43403a","fr":0.07},
+      {"t":"f","x":[6.45],"y":1.55,"w":0.75,"h":1.05,"c":"#c8bca4","p":"#2d2b27","fr":0.1},
+      {"t":"arco","x":[8.65],"y":0,"w":1.3,"h":2.6,"c":"#cfc4ad","p":"#9a6a44","fr":0.2},
+      {"t":"f","x":[0.25],"y":4.8,"w":0.35,"h":0.8,"p":"#25221e"},
+      {"t":"pf","x":[2.1],"y":4.3,"w":0.85,"h":1.85,"c":"#c8bca4","p":"#2a2622"},
+      {"t":"f","x":[6.45],"y":4.4,"w":0.75,"h":1.25,"c":"#d2c8b4","p":"#b9b4a8"},
+      {"t":"pf","x":[8.6],"y":3.9,"w":0.9,"h":2.25,"c":"#c8bca4","p":"#8a7452"},
+      {"t":"pf","x":[2.1],"y":7.35,"w":0.8,"h":2,"c":"#c8bca4","p":"#5a2f24"},
+      {"t":"f","x":[5.3],"y":8.55,"w":0.45,"h":0.5,"c":"#b7ab93","p":"#3a352e","fr":0.07}
+    ],
+    "balconi": [
+      [1.15,2.85,4.3,0.4,"#b6aa91","#3b3734",[1.4,2.6]],
+      [7.3,9.3,3.9,0.6,"#c2b69e","#45332c"],
+      [1.25,2.75,7.35,0.35,"#b6aa91","#2e6a5a"]
+    ]
+  },
+  {
+    "fonte": "SV Via Casalnuovo 57, gen 2012 (garage e portale ad arco sotto il balcone profondo)",
+    "nota": "Via Casalnuovo 55-59, lato nord: la porta grigia del 55, il garage del 57 con la finestrella a grata, il portale ad arco del 59 con la chiave di pietra; al 1° piano il grande balcone profondo con la porta-finestra e in alto la finestra di destra. SV 36 Via Casalnuovo, gen 2012: pano Jp8hzAOJ4I5_3KQLDjI2Xg (heading 5, pitch 22). Pluviale obliquo, cartelli, fili e anelli non modellati.",
+    "a": [115.5,299.3],
+    "b": [126.8,300.1],
+    "alto": 11.2,
+    "muro": "#c6bba6",
+    "base": [0.3,"#8f877a"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[10.85,0.35,0.2,"#b9ae98"]],
+    "apri": [
+      {"t":"porta","x":[1.7],"y":0,"w":1,"h":2.65,"c":"#cfc5b1","p":"#8c8a84"},
+      {"t":"garage","x":[5.3],"y":0,"w":2.6,"h":2.4,"c":"#c9bfab","p":"#98a0a6","fr":0.07},
+      {"t":"f","x":[4.95],"y":2.75,"w":0.5,"h":0.45,"c":"#bcb29e","p":"#4a3c34","fr":0.07},
+      {"t":"arco","x":[9],"y":0,"w":1.1,"h":2.75,"c":"#d3cab6","p":"#6e767c","fr":0.45},
+      {"t":"pf","x":[5.3],"y":4.8,"w":1.25,"h":2.8,"c":"#d9d2c2","p":"#d2ccbe"},
+      {"t":"f","x":[9.2],"y":8.1,"w":1.1,"h":1.95,"c":"#e2ddd2","p":"#9a9a94"}
+    ],
+    "balconi": [[2.4,6.8,4.8,1,"#a79d8a","#7a4a3c"]]
   }
 ]
 }
