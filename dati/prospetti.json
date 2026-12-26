@@ -12925,6 +12925,103 @@
       {"t":"cieca","x":[2.3],"y":0,"w":3.6,"h":2.9,"c":"#b3a68a","p":"#a99c80","fr":0.07},
       {"t":"f","x":[0.35],"y":5.4,"w":0.45,"h":0.8,"c":"#d8d4ca","p":"#3a3832","fr":0.07}
     ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 10, ott 2025 (casa col balcone e la porta di legno)",
+    "nota": "Via Michelangelo Calderoni 10, lato nord: casa intonacata chiara con lo zoccolo di tufo attorno alla porta di legno grigio-verde, la finestrella quadrata, il balcone con la ringhiera di ferro chiaro e la porta-finestra, il balconcino in alto; a destra il portone di legno rosso dell'8 con la grata. SV 10 Via Michelangelo Calderoni, ott 2025: pano 8L4i4ISkFMf_LJroWR6MtQ (heading 10, pitch 18 e 45; heading 60). Il pluviale di rame, la telecamera, la cassetta e i panni non modellati; visto da vicino (indicativo).",
+    "a": [99.9,78.4],
+    "b": [102.7,77.1],
+    "alto": 12.6,
+    "muro": "#e9e1d0",
+    "base": [2.6,"#d8bd8e"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[12.2,0.4,0.25,"#d6ccb8"]],
+    "apri": [
+      {"t":"porta","x":[0.7],"y":0,"w":1.15,"h":2.7,"c":"#d3b98c","p":"#6e6a58","fr":0.16},
+      {"t":"porta","x":[2.55],"y":0,"w":0.75,"h":3.35,"c":"#ded4c0","p":"#7a3a28","fr":0.07},
+      {"t":"cieca","x":[0.3],"y":3.45,"w":0.35,"h":0.35,"c":"#cbbd9e","p":"#3a342a","fr":0.07},
+      {"t":"pf","x":[1],"y":4.25,"w":1,"h":2.4,"c":"#dcd3c0","p":"#d8ccb0"},
+      {"t":"pf","x":[1.1],"y":9.6,"w":0.9,"h":2,"c":"#dcd3c0","p":"#8a8478"}
+    ],
+    "balconi": [
+      [0.05,1.95,4.2,0.6,"#ddd5c4","#b9b9b4"],
+      [0.1,2.3,9.6,0.5,"#ddd5c4","#b9b9b4"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 8, ott 2025 (portoncino ad arco e serranda grigia)",
+    "nota": "Via Michelangelo Calderoni 8, lato nord: il seguito della stessa casa chiara: il portoncino ad arco, la serranda grigia, le finestrelle ai piani e il cornicione sulle mensole. SV 10 Via Michelangelo Calderoni, ott 2025: pano 8L4i4ISkFMf_LJroWR6MtQ (heading 60, pitch 18; heading 10, pitch 45). Il lampione e le cassette non modellati; visto di sbieco (indicativo).",
+    "a": [102.7,77.1],
+    "b": [109.9,75.5],
+    "alto": 10.2,
+    "muro": "#ece6da",
+    "base": [0.9,"#d8ccb4"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[9.6,0.55,0.45,"#ded5c2"]],
+    "apri": [
+      {"t":"arco","x":[1.1],"y":0,"w":0.95,"h":2.65,"c":"#e3dccc","p":"#7a4a2c","fr":0.16},
+      {"t":"garage","x":[5.2],"y":0,"w":1.9,"h":2.55,"c":"#d8d0c0","p":"#aaaca8","fr":0.1},
+      {"t":"f","x":[0.55],"y":5.9,"w":0.65,"h":0.95,"c":"#e3dccc","p":"#5a554c"},
+      {"t":"f","x":[1.75],"y":5.6,"w":0.65,"h":1,"c":"#e3dccc","p":"#5a554c"},
+      {"t":"f","x":[5.7],"y":5.45,"w":0.7,"h":1.2,"c":"#e3dccc","p":"#5a554c"}
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 10, ott 2025 (casa sabbia col garage rosso e il lungo balcone)",
+    "nota": "Via Michelangelo Calderoni di fronte al 10, lato sud: casa intonacata color sabbia col grande garage di legno rosso nel telaio, il portone scuro a punte di diamante e il portoncino, il lungo balcone coi vasi e il balcone del piano sopra. SV 10 Via Michelangelo Calderoni, ott 2025: pano 8L4i4ISkFMf_LJroWR6MtQ (heading 145, 190 e 235). Contatori, cavi e vasi non modellati; visto da vicinissimo: quote dei balconi indicative.",
+    "a": [101.8,73],
+    "b": [94.5,76.4],
+    "alto": 10.6,
+    "muro": "#e2d3bd",
+    "base": [0.4,"#cbbba2"],
+    "corpo": [3,"#a9705a"],
+    "apri": [
+      {"t":"porta","x":[2.4],"y":0,"w":3,"h":3.15,"c":"#7a3a26","p":"#a5482c","fr":0.12},
+      {"t":"porta","x":[6.05],"y":0,"w":1.6,"h":2.85,"c":"#cbbba2","p":"#3b302a","fr":0.1},
+      {"t":"porta","x":[7.6],"y":0,"w":0.6,"h":2.5,"c":"#cbbba2","p":"#5a3a2a","fr":0.07},
+      {"t":"pf","x":[2.4,5.2],"y":4.25,"w":1.1,"h":2.4,"c":"#d8cbb4","p":"#8a5a3a"},
+      {"t":"pf","x":[3.2],"y":7.4,"w":1.1,"h":2.2,"c":"#d8cbb4","p":"#8a5a3a"}
+    ],
+    "balconi": [
+      [0.8,6.8,4.2,0.8,"#d6c8b0","#2e2824"],
+      [1.4,5,7.4,0.7,"#d6c8b0","#8a4a34"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 36, ott 2025 (casa bianca con le cornici marroni, testata)",
+    "nota": "Vicoletto di Via Michelangelo Calderoni (davanti al 36), la casa bianca con le cornici marroni, la testata: muro liscio con lo zoccolo e la cassetta, la cornice sulle mensoline. SV 36 Via Michelangelo Calderoni, ott 2025: pano nmlxT5-pi89zUbomkFEDVA (heading 100, pitch 18; heading 30, pitch 20 e 48). Cavi e cassetta non modellati.",
+    "a": [38.1,117.3],
+    "b": [35.6,112.4],
+    "alto": 10.8,
+    "muro": "#efece5",
+    "base": [1.35,"#d9c9aa"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [6.2,0.18,0.12,"#8a4a34"],
+      [6.38,0.3,0.3,"#e6e1d6"],
+      [10.4,0.3,0.25,"#8a4a34"]
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 36, ott 2025 (casa bianca con le cornici marroni, i portoni)",
+    "nota": "La stessa casa bianca, il lato verso lo slargo: i portoni marroni nella cornice chiara, la finestrella ad arco, la cornice sulle mensoline e al piano alto le finestre con le imposte arancio. SV 36 Via Michelangelo Calderoni, ott 2025: pano nmlxT5-pi89zUbomkFEDVA (heading 100, pitch 18; heading 30). Lampione e cavi non modellati; visto di sbieco (indicativo).",
+    "a": [35.6,112.4],
+    "b": [43.3,108.2],
+    "alto": 10.8,
+    "muro": "#efece5",
+    "base": [1,"#d9c9aa"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [6.2,0.18,0.12,"#8a4a34"],
+      [6.38,0.3,0.3,"#e6e1d6"],
+      [10.4,0.3,0.25,"#8a4a34"]
+    ],
+    "apri": [
+      {"t":"porta","x":[4.6],"y":0,"w":1.7,"h":2.85,"c":"#e2dccc","p":"#7a5440","fr":0.14},
+      {"t":"porta","x":[7.6],"y":0,"w":0.9,"h":2.65,"c":"#e2dccc","p":"#7a5440","fr":0.1},
+      {"t":"arco","x":[4.4],"y":3.85,"w":0.55,"h":0.85,"c":"#e8e3d8","p":"#8a8880","cieca":true,"fr":0.07},
+      {"t":"f","x":[4.6,7.2],"y":8.1,"w":1,"h":1.65,"c":"#c49a7a","p":"#b4683c"}
+    ]
   }
 ]
 }
