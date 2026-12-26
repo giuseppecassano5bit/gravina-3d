@@ -12022,6 +12022,37 @@
       [2.8,5.8,3.55,0.75,"#b0a896","#38383c"],
       [3.3,5.6,6.6,0.4,"#2e2c2a","#2e2c2a",[],"tettoia"]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia, apr 2025 (palazzo col passaggio ad arco e le finestre coi cappelli)",
+    "nota": "Via Santa Sofia (per Google «Via San Giovanni Evangelista»), il palazzo di conci imbiancati a tre piani che chiude lo slargo col passaggio ad arco: a terra la porta murata ad arco, la finestrella con la grata e la serranda ad arco; il marcapiano; al 1° piano la finestra con le persiane verdi e quella murata, al 2° la finestra rossa e quella murata, tutte con la cornice di pietra e il cappello; il cornicione. SV 6 Via Abate Clemente, apr 2025: pano aWHtfCL_7tOL7WHcCW4S2Q (heading 148, pitch 28). Il passaggio ad arco a sinistra, il pluviale, il lampione, l'auto e i cartelli non modellati.",
+    "a": [61.6,192.4],
+    "b": [54.5,187.3],
+    "alto": 16.6,
+    "muro": "#d8d5cb",
+    "base": [0.45,"#b7b1a3"],
+    "corpo": [3.5,"#a9705a"],
+    "cornici": [
+      [5.05,0.4,0.18,"#aaa598"],
+      [15.7,0.4,0.3,"#bdb7a8"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.7],"y":0,"w":1,"h":2.55,"c":"#cfcac0","p":"#5a3328"},
+      {"t":"ghiera","x":[2.7],"y":0,"w":1.45,"h":2.75,"c":"#c4bfb3"},
+      {"t":"f","x":[2.72],"y":3.55,"w":0.5,"h":0.75,"c":"#c9c4b8","p":"#2f2e2a","fr":0.07},
+      {"t":"arco","x":[6.1],"y":0,"w":1.65,"h":2.65,"c":"#cfcac0","p":"#8c8f92","cieca":true},
+      {"t":"oculo","x":[7.5],"y":1.15,"w":0.25,"h":0.25,"c":"#b7b1a3"},
+      {"t":"f","x":[2.65],"y":6.5,"w":1.2,"h":2.1,"c":"#dbd7cc","p":"#23372c","fr":0.35},
+      {"t":"cieca","x":[6.05],"y":6.4,"w":1.2,"h":2.3,"c":"#dbd7cc","p":"#bfb49c","fr":0.35},
+      {"t":"f","x":[2.65],"y":11.35,"w":1,"h":1.6,"c":"#dbd7cc","p":"#6f4446","fr":0.35},
+      {"t":"cieca","x":[6.1],"y":11.4,"w":1.15,"h":2,"c":"#dbd7cc","p":"#bfb49c","fr":0.35}
+    ],
+    "balconi": [
+      [1.45,3.9,9.35,0.3,"#c2bdb0","#c2bdb0",[1.7,3.65],"tettoia"],
+      [4.85,7.3,9.35,0.3,"#c2bdb0","#c2bdb0",[5.1,7.05],"tettoia"],
+      [1.45,3.9,14.35,0.3,"#c2bdb0","#c2bdb0",[1.7,3.65],"tettoia"],
+      [4.85,7.3,14.35,0.3,"#c2bdb0","#c2bdb0",[5.1,7.05],"tettoia"]
+    ]
   }
 ]
 }
