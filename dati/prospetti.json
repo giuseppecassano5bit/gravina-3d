@@ -13242,6 +13242,28 @@
     "cornici": [[10.4,0.35,0.2,"#cfc2a0"]]
   },
   {
+    "fonte": "SV Via Giovanni Lopez, 61 (casa con la scala esterna)",
+    "nota": "Via Giovanni Lopez: casa di calce scrostata: porta in cima alla scala esterna sotto la tettoia, finestra con le persiane verdi, finestrella sotto la scala, porta verde acqua in basso, grande balcone con la porta-finestra in alto. La scala non è modellata. SV 61 Via Giovanni Lopez, mag 2025, pano te5Fr8jwmsDgAiJR95Cutw (raddrizzata, quasi frontale). Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [361.9,175.5],
+    "b": [365.4,181.2],
+    "alto": 11.6,
+    "muro": "#d8d0be",
+    "corpo": [2.5,"#a8876c",8],
+    "base": [3.3,"#e0dacb"],
+    "cornici": [[11.2,0.35,0.22,"#c0b49c"]],
+    "apri": [
+      {"t":"porta","x":[1.5],"y":3.8,"w":0.85,"h":2.1,"c":"#d0c6b0","p":"#3a2c22"},
+      {"t":"f","x":[2.9],"y":2.2,"w":0.4,"h":1,"c":"#c8bea6","p":"#3a342c"},
+      {"t":"f","x":[4.1],"y":4.8,"w":1,"h":1.75,"c":"#d8d0bc","p":"#2e5048"},
+      {"t":"porta","x":[5.7],"y":0,"w":1,"h":2.9,"c":"#c8bea6","p":"#2e6058"},
+      {"t":"pf","x":[3.8],"y":8.15,"w":1,"h":2.5,"c":"#d8d0bc","p":"#8a4a3a"}
+    ],
+    "balconi": [
+      [1.2,5.55,8.15,0.8,"#b8ac94","#2b2723"],
+      [0.4,2.1,6.9,0.5,"#6a6a66","#6a6a66",[],"tettoia"]
+    ]
+  },
+  {
     "fonte": "SV Via Giovanni Lopez, di fronte al 39 (casa col portale ad arco)",
     "nota": "Via Giovanni Lopez: casa intonacata grigia: portale ad arco, finestrella profonda in basso, marcapiano, finestra col davanzale e finestra murata. SV 39 Via Giovanni Lopez, gen 2012, pano Nr9k1rQ27bQCnbo6IIi9rw (punto di vista di Google spostato, quote indicative). Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
     "a": [340.1,150.1],
@@ -13343,6 +13365,23 @@
       [9.3,0.6,0.35,"#6a6050"],
       [13.1,0.4,0.3,"#9a8e74"]
     ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 61 di fronte (muro di roccia e intonaco)",
+    "nota": "Via Giovanni Lopez: lungo balcone sulle mensole con la porta-finestra, due porte ad arco sotto (quella rossa verso sud), muro in parte di roccia a vista con un pluviale e uno sfiato a quattro fori. SV 61 Via Giovanni Lopez, mag 2025, pano te5Fr8jwmsDgAiJR95Cutw; vista di sbieco da 1,3 m, quote indicative; contatori, tubi e panni stesi non modellati.",
+    "a": [372.9,181.2],
+    "b": [369.3,174.3],
+    "alto": 9,
+    "muro": "#c2b294",
+    "corpo": [2.5,"#a8876c",6],
+    "cornici": [[8.7,0.3,0.18,"#a89a7e"]],
+    "apri": [
+      {"t":"arco","x":[1.5],"y":0,"w":1,"h":2.7,"c":"#cfc6b0","p":"#5a4434"},
+      {"t":"arco","x":[4.2],"y":0,"w":1.2,"h":2.9,"c":"#cfc6b0","p":"#6a2a24"},
+      {"t":"pf","x":[4.5],"y":3.6,"w":1,"h":2.4,"c":"#c8c0ac","p":"#3a5a8a"},
+      {"t":"f","x":[6],"y":6,"w":0.4,"h":0.4,"c":"#d8d4c8","p":"#3a342c","fr":0.06}
+    ],
+    "balconi": [[0.15,5.2,3.6,0.8,"#8a847c","#4a443c"]]
   }
 ]
 }
