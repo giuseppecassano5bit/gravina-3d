@@ -13159,6 +13159,35 @@
       [0.1,2.7,3.7,0.75,"#b8b0a0","#9a6a60"],
       [0.1,2.9,6.2,0.75,"#b8b0a0","#8aa090"]
     ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 39 (accanto al muro: porta grigia e balcone)",
+    "nota": "Via Giovanni Lopez: SV 39 Via Giovanni Lopez, gen 2012, pano Nr9k1rQ27bQCnbo6IIi9rw. Casa di calce accanto al muro delle cornici: porta grigia e, sopra, balcone con la porta-finestra; vista di sbieco, quote indicative. Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [351.7,149],
+    "b": [348.1,148],
+    "alto": 11,
+    "muro": "#c9c4b4",
+    "corpo": [2.5,"#a8876c",8],
+    "cornici": [[10.6,0.35,0.2,"#a8987c"]],
+    "apri": [
+      {"t":"porta","x":[0.9],"y":0,"w":1,"h":2.2,"c":"#b8b2a2","p":"#6a726c"},
+      {"t":"pf","x":[1.5],"y":4.6,"w":1,"h":2.5,"c":"#d0cab8","p":"#8a7a5a"}
+    ],
+    "balconi": [[0.3,2.8,4.6,0.7,"#a89e8a","#3a3a3a"]]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 39 (alto muro con le cornici, risvolto sud)",
+    "nota": "Via Giovanni Lopez: SV 39 Via Giovanni Lopez, gen 2012, pano Nr9k1rQ27bQCnbo6IIi9rw. Le due cornici del muro proseguono oltre lo spigolo sud; nessuna apertura in vista. Vicolo stretto: posizioni indicative (±0,8 m). Cavi, tubi, fanali, condizionatori, insegne e cartelli non modellati.",
+    "a": [340.5,144.6],
+    "b": [339.8,142.5],
+    "alto": 13.5,
+    "muro": "#b9ae96",
+    "corpo": [2.5,"#a8876c",9],
+    "cornici": [
+      [6.6,0.2,0.14,"#7a7060"],
+      [9.3,0.6,0.35,"#6a6050"],
+      [13.1,0.4,0.3,"#9a8e74"]
+    ]
   }
 ]
 }
