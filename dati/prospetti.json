@@ -13391,6 +13391,40 @@
     ]
   },
   {
+    "fonte": "SV Via Michelangelo Calderoni 4, ott 2025 (casa gialla col marcapiano bianco)",
+    "nota": "Via Michelangelo Calderoni 4, lato sud: la casa gialla: la finestra con lo scuro di legno, al 1° piano la finestra a persiane verdi coi vasi, il marcapiano bianco e lo zoccolo di pietra. SV 4 Via Michelangelo Calderoni, ott 2025: pano e-RuHCrA2DsZRE2VIb00hw (heading 150, pitch 18). Pluviale, contatore e vasi non modellati; visto da vicino (indicativo).",
+    "a": [121.8,69.6],
+    "b": [118.4,69.8],
+    "alto": 7.6,
+    "muro": "#ebd7a6",
+    "base": [0.85,"#c8b898"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [4.05,0.22,0.1,"#efeae0"],
+      [7.3,0.3,0.3,"#5a4436"]
+    ],
+    "apri": [
+      {"t":"cieca","x":[1.2],"y":2.6,"w":0.65,"h":1.1,"c":"#e8dcb8","p":"#6a4a2e","fr":0.07},
+      {"t":"f","x":[0.6],"y":4.85,"w":0.8,"h":1.2,"c":"#e8dcb8","p":"#2f4a36"}
+    ]
+  },
+  {
+    "fonte": "SV Via Michelangelo Calderoni 4, ott 2025 (casa gialla, la porta verde)",
+    "nota": "Via Michelangelo Calderoni 4, il seguito verso est: la porta verde sotto la tettoietta. SV 4 Via Michelangelo Calderoni, ott 2025: pano e-RuHCrA2DsZRE2VIb00hw (heading 150, pitch 18). Visto di taglio (indicativo).",
+    "a": [125.6,68.6],
+    "b": [121.8,69.6],
+    "alto": 7.6,
+    "muro": "#ebd7a6",
+    "base": [0.85,"#c8b898"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [4.05,0.22,0.1,"#efeae0"],
+      [7.3,0.3,0.3,"#5a4436"]
+    ],
+    "apri": [{"t":"porta","x":[2.65],"y":0,"w":0.85,"h":2.25,"c":"#d8c8a0","p":"#2f4a36","fr":0.1}],
+    "balconi": [[2,3.3,3.35,0.4,"#8a5a44","#8a5a44",[],"tettoia"]]
+  },
+  {
     "fonte": "SV Vico Nicolò Paganini 13, lug 2022 (palazzina alta con la serranda verde)",
     "nota": "Palazzina alta di Via Casalnuovo all'angolo con Vico Nicolò Paganini, il fronte sul vico, parte sud: la serranda verde del garage e le tre finestre con le persiane bianche ai piani. SV 13 Vico Nicolò Paganini, lug 2022: pano xkXRXLnwQll2W5wTiyhYBQ (heading 290, pitch 15 e 45). Tubi, lampione e cassette non modellati. Il fronte è spezzato sui vertici della sagoma per non nascondere le aperture.",
     "a": [65.4,266.1],
