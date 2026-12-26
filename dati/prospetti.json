@@ -12558,6 +12558,29 @@
     "balconi": [[2.4,6.8,4.8,1,"#a79d8a","#7a4a3c"]]
   },
   {
+    "fonte": "SV Via Casalnuovo 27, gen 2012 (casa gialla col portone verde)",
+    "nota": "Via Casalnuovo 27, lato nord: casa gialla, la parte ovest. Il portone verde a due ante con le grate, sopra il balcone sulle due mensole con la ringhiera rossa e la porta-finestra a persiane verdi; al 2° piano il balconcino sulla cornice; il cornicione in cima. SV 27 Via Casalnuovo, gen 2012: pano bHaZxqpQY2nvw7EZ4nsK0g (heading 335, pitch 18 e 55; heading 290 e 20). Cavi, lampione e le piante sul balcone non modellati; altezze indicative (vista da vicino).",
+    "a": [84.9,292.2],
+    "b": [88.7,293.3],
+    "alto": 11.6,
+    "muro": "#d9c393",
+    "base": [1.2,"#bfae8c"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [7.1,0.18,0.15,"#d0b47a"],
+      [11.2,0.35,0.25,"#d0b47a"]
+    ],
+    "apri": [
+      {"t":"porta","x":[2.45],"y":0,"w":1.45,"h":2.95,"c":"#c9b083","p":"#2e6650","fr":0.14},
+      {"t":"pf","x":[2.35],"y":4.05,"w":1.3,"h":3,"c":"#d5c092","p":"#3c6a52"},
+      {"t":"pf","x":[2.35],"y":7.45,"w":1.1,"h":2.55,"c":"#d5c092","p":"#3c6a52"}
+    ],
+    "balconi": [
+      [1.1,3.75,4,0.75,"#c2a978","#7a3b32",[1.45,3.4]],
+      [1.6,3.2,7.45,0.55,"#c2a978","#7a3b32"]
+    ]
+  },
+  {
     "fonte": "SV Via Casalnuovo 47, gen 2012 (palazzo ocra col lungo balcone su sette mensole)",
     "nota": "Via Casalnuovo 47, lato nord: il palazzo ocra scrostato. Il grande portone grigio ad arco con lo sportello, la porta di legno nella cornice di pietra, le due finestre con le grate; al 1° piano il lungo balcone su sette mensole con la ringhiera di ferro a losanghe e le porte-finestre sotto i cappelli; al 2° i due balconcini sulle mensole scolpite; il cornicione. SV 43 e 49 Via Casalnuovo, gen 2012: pano owYOdKtTaBnfwawQT5uD1g (heading 0, 330, 30; pitch -15, 18, 50) e jvMvhF80AcBwIRrhlcr1nQ (heading 300, pitch 30). Scritta sul portone, tubi, cavi e targhe non modellati; altezze del 2° piano indicative.",
     "a": [98,297.1],
@@ -12623,6 +12646,24 @@
       {"t":"f","x":[2.5],"y":2.8,"w":0.5,"h":0.75,"c":"#cdbfae","p":"#5a5048","fr":0.07},
       {"t":"f","x":[1.3],"y":9.1,"w":0.45,"h":1.4,"c":"#cdbfae","p":"#5a5048","fr":0.07}
     ]
+  },
+  {
+    "fonte": "SV Via Casalnuovo 27, gen 2012 (casa grigia e crema di fronte, col portoncino ad arco)",
+    "nota": "Via Casalnuovo di fronte al 27, lato sud: casa col piano basso intonacato di grigio e il resto crema: il portoncino ad arco, le due finestre con le persiane marroni (una aperta), in alto il balconcino sotto il cornicione. SV 27 Via Casalnuovo, gen 2012: pano bHaZxqpQY2nvw7EZ4nsK0g (heading 155, pitch 18 e 50). Tubi, cavi e sportelli non modellati; il tratto ovest (x 0-3) non ha aperture nei due scatti.",
+    "a": [97,291.9],
+    "b": [89.8,289.2],
+    "alto": 9.6,
+    "muro": "#dacfba",
+    "base": [4.6,"#b6b0a4"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[9.2,0.3,0.2,"#c9bda4"]],
+    "apri": [
+      {"t":"arco","x":[6.1],"y":0,"w":1.05,"h":2.1,"c":"#c6c0b3","p":"#a9adad","fr":0.08},
+      {"t":"f","x":[4.45],"y":3.5,"w":0.9,"h":1.05,"c":"#cbc3b0","p":"#8a6a2e","fr":0.07},
+      {"t":"f","x":[6.05],"y":3.45,"w":1.1,"h":1.15,"c":"#cbc3b0","p":"#8a6a2e","fr":0.07},
+      {"t":"pf","x":[5.3],"y":5.7,"w":0.9,"h":2.2,"c":"#cbc3b0","p":"#8a6a2e"}
+    ],
+    "balconi": [[4.7,5.9,5.7,0.4,"#c4bba5","#4a4640"]]
   },
   {
     "fonte": "SV Via Santa Sofia 15, apr 2025 (palazzo di conci, parte col portone scuro)",
