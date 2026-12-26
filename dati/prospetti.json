@@ -13471,6 +13471,61 @@
       [7.15,9.95,4.25,0.12,"#cfc6b0","#4a443c"],
       [7.15,9.95,5.2,0.12,"#cfc6b0","#4a443c"]
     ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, di fronte al 29 (casa con lo zoccolo giallo)",
+    "nota": "Via Giovanni Lopez: casa intonacata chiara su zoccolo giallo ocra, porta-finestra con la ringhiera sopra lo zoccolo e balcone in alto. SV 29 Via Giovanni Lopez, ott 2008 (l’unica copertura, immagine sovraesposta), pano ukyY1mfQcTJiqZWEcVABtw: il punto di vista di Google è spostato di circa 10 m, camera stimata a E 334,5 N 136; quote molto indicative, parte a sinistra non verificata. Cavi e tubi non modellati.",
+    "a": [329.7,131.9],
+    "b": [332.5,138.2],
+    "alto": 10,
+    "muro": "#dfd6d0",
+    "corpo": [2.5,"#a8876c",7],
+    "base": [2.7,"#c9aa62"],
+    "cornici": [
+      [2.7,0.14,0.1,"#8a7e68"],
+      [9.6,0.3,0.2,"#bcb6a8"]
+    ],
+    "apri": [
+      {"t":"pf","x":[4.85],"y":2.95,"w":0.95,"h":2.6,"c":"#cfcabc","p":"#c8c6c0"},
+      {"t":"pf","x":[4.3],"y":6,"w":0.95,"h":2.3,"c":"#cfcabc","p":"#8a8478"}
+    ],
+    "balconi": [
+      [4.3,5.4,2.95,0.12,"#bcb6a8","#4a443c"],
+      [3.55,5.1,6,0.7,"#bcb6a8","#4a443c"]
+    ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 29 verso nord (casa d’angolo coi tre balconi)",
+    "nota": "Via Giovanni Lopez: alta casa bianca d’angolo: porta e finestra in basso, tre balconi sovrapposti con le porte-finestre dalle persiane verdi. SV 29 Via Giovanni Lopez, ott 2008 (l’unica copertura, sovraesposta), pano ukyY1mfQcTJiqZWEcVABtw: punto di vista di Google spostato di circa 10 m, camera stimata a E 335 N 136; quote molto indicative. Cavi, fanali e panni stesi non modellati.",
+    "a": [334.1,142.2],
+    "b": [336.4,145.4],
+    "alto": 13.5,
+    "muro": "#e4e0da",
+    "corpo": [2.5,"#a8876c",8],
+    "cornici": [[13.1,0.35,0.25,"#c0bab0"]],
+    "apri": [
+      {"t":"porta","x":[0.8],"y":0,"w":0.9,"h":2.5,"c":"#d0cabc","p":"#6a665c"},
+      {"t":"porta","x":[2.6],"y":0,"w":0.9,"h":2.3,"c":"#d0cabc","p":"#5a5a52"},
+      {"t":"pf","x":[2],"y":3.7,"w":1.1,"h":2.3,"c":"#d0cabc","p":"#3f6a4a"},
+      {"t":"pf","x":[2],"y":7,"w":1.1,"h":2.3,"c":"#d0cabc","p":"#3f6a4a"},
+      {"t":"pf","x":[2],"y":10.3,"w":1,"h":2.1,"c":"#d0cabc","p":"#3f6a4a"}
+    ],
+    "balconi": [
+      [0.5,3.5,3.7,0.7,"#c8c2b4","#4a443c"],
+      [0.6,3.4,7,0.65,"#c8c2b4","#4a443c"],
+      [0.7,3.3,10.3,0.55,"#c8c2b4","#4a443c"]
+    ]
+  },
+  {
+    "fonte": "SV Via Giovanni Lopez, 29 verso nord-est (muro scrostato con la porta)",
+    "nota": "Via Giovanni Lopez: alto muro di intonaco macchiato con una porta marrone verso nord; per il resto cieco in vista. La tettoia sopra la porta non è modellata (sporge sotto i 3,2 m). SV 29 Via Giovanni Lopez, ott 2008 (l’unica copertura, sovraesposta), pano ukyY1mfQcTJiqZWEcVABtw: punto di vista di Google spostato di circa 10 m, camera stimata a E 335 N 136; quote molto indicative. Cavi, fanali e panni stesi non modellati.",
+    "a": [342.4,137.8],
+    "b": [340.2,133.7],
+    "alto": 11,
+    "muro": "#b9b3a4",
+    "corpo": [2.5,"#a8876c",7],
+    "cornici": [[10.6,0.35,0.2,"#8a8478"]],
+    "apri": [{"t":"porta","x":[0.9],"y":0,"w":1,"h":2.4,"c":"#a8a294","p":"#5a4434"}]
   }
 ]
 }
