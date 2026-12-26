@@ -307,13 +307,41 @@ const Details = {
       const hb = F.base ? g0 + F.base[0] : low;
       if (F.base) far.box(L, hb - low, 0.16, C(F.base[1]), 0, low, 0.0);
       far.box(L, top - hb, 0.16, C(F.muro), 0, hb, 0.0);
+      // Facce di ogni parallelepipedo vicino (0 +x, 1 −x, 2 sopra, 3 sotto, 4 fronte): quella verso il muro non si vede mai;
+      // le altre si tolgono solo dove sono coperte o sottili pochi centimetri.
+      const pezzo = (facce) => (w, h, d, color, x, y, z) => {
+        const g = new THREE.BoxGeometry(w, h, d), I = g.index.array;
+        g.setIndex(facce.flatMap((k) => Array.from(I.subarray(k * 6, k * 6 + 6))));
+        f.add(g, color, x, y + h / 2, z);
+      };
+      const tutto = pezzo([0, 1, 2, 3, 4]), posato = pezzo([0, 1, 2, 4]), barra = pezzo([0, 1, 4]), piatto = pezzo([4]);
+      // sagoma estrusa senza il tappo dietro (verso il muro)
+      const sagoma = (sh, depth) => {
+        const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: Tiles.light ? 5 : 7 });
+        const P = g.attributes.position.array, U = g.attributes.uv.array, p = [], u = [];
+        for (let i = 0; i < P.length; i += 9) {
+          if (Math.abs(P[i + 2]) < 1e-6 && Math.abs(P[i + 5]) < 1e-6 && Math.abs(P[i + 8]) < 1e-6) continue;
+          p.push(...P.subarray(i, i + 9)); u.push(...U.subarray((i / 3) * 2, (i / 3) * 2 + 6));
+        }
+        g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2));
+        g.deleteAttribute('normal');
+        return g;
+      };
       if (F.corpo) {   // il fronte è più alto della sagoma sotto: il corpo dietro, col suo tetto
         const [d, roof, quota] = F.corpo, y0 = quota ? g0 + quota : F.da ? low : top - Math.min(alto - 2, 4);   // quota: da dove parte il corpo
         far.box(L, top - 0.2 - y0, d, C(F.muro), 0, y0, -d / 2);
         far.box(L, 0.25, d, C(roof), 0, top - 0.25, -d / 2);
       }
-      for (const [y, h, s, c] of F.cornici ?? []) f.box(L + s * 0.6, h, s, C(c ?? stone), 0, g0 + y, 0.08 + s / 2);
-      for (const [x, y0, y1, w = 0.4, c] of F.lesene ?? []) f.box(w, y1 - y0, 0.12, C(c ?? stone), X(x), g0 + y0, 0.14);
+      for (const [y, h, s, c] of F.cornici ?? []) tutto(L + s * 0.6, h, s, C(c ?? stone), 0, g0 + y, 0.08 + s / 2);
+      for (const [x, y0, y1, w = 0.4, c] of F.lesene ?? []) tutto(w, y1 - y0, 0.12, C(c ?? stone), X(x), g0 + y0, 0.14);
+      if (F.frontone) {   // timpano triangolare sopra il cornicione: [x0, x1, quota della base, altezza, colore della cornice]
+        const [x0, x1, y, h, c] = F.frontone, w = x1 - x0, xm = X((x0 + x1) / 2), sh = new THREE.Shape();
+        sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.closePath();
+        far.add(new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false }), C(F.muro), xm, g0 + y, -0.22);
+        const lato = Math.hypot(w / 2, h), angolo = Math.atan2(h, w / 2);
+        for (const s of [-1, 1]) far.box(lato + 0.2, 0.22, 0.45, C(c ?? stone), xm + s * w / 4, g0 + y + h / 2 - 0.05, 0.02, -s * angolo);
+      }
       for (const o of F.apri ?? []) {
         for (const x of o.x) {
           const u = X(x), w = o.w, h = o.h, y = o.y === 0 ? street(x) : g0 + o.y;
@@ -323,19 +351,19 @@ const Details = {
           const arch = (r, hh, color, z, d = 0.06) => {   // sagoma ad arco alta hh, larga 2r
             const sh = new THREE.Shape();
             sh.moveTo(-r, 0); sh.lineTo(r, 0); sh.lineTo(r, hh - r); sh.absarc(0, hh - r, r, 0, Math.PI, false); sh.closePath();
-            f.add(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: Tiles.light ? 5 : 7 }), color, u, y, z);
+            f.add(sagoma(sh, d), color, u, y, z);
           };
           if (o.t === 'arco' || o.t === 'loggia') {
             arch(w / 2 + 0.28, h + 0.28, C(o.c ?? stone), 0.08, 0.07);
             arch(w / 2, h, o.t === 'loggia' ? hole : fill ?? C('#5a3822'), 0.15, 0.03);
-            if (o.t === 'arco' && !o.cieca) { f.box(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); f.box(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
+            if (o.t === 'arco' && !o.cieca) { piatto(w, 0.1, 0.04, C(o.c ?? stone), u, y + h - w / 2, 0.2); piatto(0.07, h - w / 2, 0.04, iron, u, y, 0.2); }
             continue;
           }
           if (o.t === 'ghiera') {   // solo l'archivolto (largo 0,28 m) attorno a porte e finestre: w, h = luce interna dell'arco
             const profilo = (p, r, hh) => { p.moveTo(-r, 0); p.lineTo(r, 0); p.lineTo(r, hh - r); p.absarc(0, hh - r, r, 0, Math.PI, false); p.closePath(); return p; };
             const sh = profilo(new THREE.Shape(), w / 2 + 0.28, h + 0.28);
             sh.holes.push(profilo(new THREE.Path(), w / 2, h));
-            f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false, curveSegments: Tiles.light ? 5 : 7 }), C(o.c ?? stone), u, y, 0.08);
+            f.add(sagoma(sh, 0.1), C(o.c ?? stone), u, y, 0.08);
             continue;
           }
           if (o.t === 'oculo') {
@@ -346,63 +374,65 @@ const Details = {
           const door = o.t === 'porta' || o.t === 'garage' || o.t === 'vetrina';
           if (frame || door) {
             const k = frame ?? C(stone), s = o.fr ?? 0.16;   // fr = spessore della cornice di pietra (default 0,16 m)
-            for (const sd of [-1, 1]) f.box(s, h, 0.1, k, u + sd * (w / 2 + s / 2), y, 0.13);
-            f.box(w + 2 * s, s * 1.3, 0.12, k, u, y + h, 0.14);
-            if (!door) f.box(w + 2 * s + 0.1, 0.1, 0.18, k, u, y - 0.1, 0.17);
+            for (const sd of [-1, 1]) posato(s, h, 0.1, k, u + sd * (w / 2 + s / 2), y, 0.13);
+            tutto(w + 2 * s, s * 1.3, 0.12, k, u, y + h, 0.14);
+            if (!door) tutto(w + 2 * s + 0.1, 0.1, 0.18, k, u, y - 0.1, 0.17);
           }
-          f.box(w, h, 0.05, o.t === 'porta' ? fill ?? C('#5a3822') : o.t === 'garage' ? fill ?? C('#8a8578') : o.t === 'cieca' ? fill ?? C(F.muro) : glass, u, y, 0.1);
-          if (o.t === 'garage') for (let k = 0.3; k < h; k += 0.34) f.box(w, 0.04, 0.02, iron, u, y + k, 0.13);
-          else if (o.t === 'porta') f.box(0.05, h, 0.02, iron, u, y, 0.13);
+          (frame || door ? piatto : posato)(w, h, 0.05, o.t === 'porta' ? fill ?? C('#5a3822') : o.t === 'garage' ? fill ?? C('#8a8578') : o.t === 'cieca' ? fill ?? C(F.muro) : glass, u, y, 0.1);
+          if (o.t === 'garage') for (let k = 0.3; k < h; k += 0.34) piatto(w, 0.04, 0.02, iron, u, y + k, 0.13);
+          else if (o.t === 'porta') piatto(0.05, h, 0.02, iron, u, y, 0.13);
           else if (o.t !== 'cieca') {   // 'cieca': finestra murata, solo cornice e specchiatura
-            if (fill) for (const sd of [-1, 1]) f.box(w * 0.46, h - 0.08, 0.05, fill, u + sd * w * 0.27, y + 0.04, 0.13);   // persiane
-            else { f.box(0.06, h, 0.02, C(stone), u, y, 0.13); f.box(w, 0.05, 0.02, C(stone), u, y + h * 0.68, 0.13); }
+            if (fill) for (const sd of [-1, 1]) piatto(w * 0.46, h - 0.08, 0.05, fill, u + sd * w * 0.27, y + 0.04, 0.13);   // persiane
+            else { piatto(0.06, h, 0.02, C(stone), u, y, 0.13); piatto(w, 0.05, 0.02, C(stone), u, y + h * 0.68, 0.13); }
           }
           if (o.tim) {
             const k = C(o.c ?? stone), yt = y + h + 0.3;
-            if (o.tim === 'cappello') f.box(w + 0.6, 0.16, 0.3, k, u, yt, 0.22);
+            if (o.tim === 'cappello') tutto(w + 0.6, 0.16, 0.3, k, u, yt, 0.22);
             else {
               const r = w / 2 + 0.18, sh = new THREE.Shape();
               sh.moveTo(-r, 0); sh.lineTo(r, 0);
               if (o.tim === 'lunetta') sh.absarc(0, 0, r, 0, Math.PI, false); else sh.lineTo(0, r * 0.65);
               sh.closePath();
-              f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: Tiles.light ? 5 : 7 }), k, u, yt, 0.1);
+              f.add(sagoma(sh, 0.14), k, u, yt, 0.1);
             }
           }
         }
       }
-      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; ringhiera «=#colore»: parapetto pieno alto 1 m; mens: assi delle mensole; tipo 'fasce': sbarre orizzontali, 'pieno': parapetto in muratura, 'tettoia': solo il solaio (pensilina)
+      for (const [x0, x1, y, d = 0.6, solaio, ring, mens, tipo] of F.balconi ?? []) {   // solaio e ringhiera: colori facoltativi; ringhiera «=#colore»: parapetto pieno alto 1 m; mens: assi delle mensole; tipo 'fasce': sbarre orizzontali, 'pieno': parapetto in muratura, 'tettoia': solo il solaio (pensilina), 'cima': ringhiera in cima al muro
         const pieno = ring?.startsWith('=');
         const w = x1 - x0, u = X((x0 + x1) / 2), yy = g0 + y, sl = C(solaio ?? stone), rg = ring ? C(ring.replace('=', '')) : iron;
-        if (y > alto - 1.2) continue;
+        if (y > alto - 1.2 && tipo !== 'cima') continue;   // 'cima': ringhiera di terrazza posata in cima al muro
         if (pieno) {
-          f.box(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
-          f.box(w, 1.0, 0.08, rg, u, yy, 0.08 + d - 0.04);
-          for (const sd of [-1, 1]) f.box(0.08, 1.0, d, rg, u + sd * (w / 2 - 0.04), yy, 0.08 + d / 2);
+          tutto(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
+          tutto(w, 1.0, 0.08, rg, u, yy, 0.08 + d - 0.04);
+          for (const sd of [-1, 1]) tutto(0.08, 1.0, d, rg, u + sd * (w / 2 - 0.04), yy, 0.08 + d / 2);
           continue;
         }
         if (d > 0.2) {
-          f.box(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
-          if (mens) for (const k of mens) f.box(0.2, 0.55, d * 0.7, sl, X(k), yy - 0.69, 0.08 + d * 0.35);   // mensole alle quote date
-          else for (let k = x0 + 0.2; k < x1 - 0.1; k += Math.max(1, w - 0.4)) f.box(0.16, 0.35, d * 0.6, sl, X(k), yy - 0.45, 0.08 + d * 0.3);   // mensole
-          for (const sd of [-1, 1]) f.box(0.04, 0.05, d, rg, u + sd * (w / 2 - 0.03), yy + 0.95, 0.08 + d / 2);
+          tutto(w, 0.14, d, sl, u, yy - 0.14, 0.08 + d / 2);
+          if (mens) for (const k of mens) tutto(0.2, 0.55, d * 0.7, sl, X(k), yy - 0.69, 0.08 + d * 0.35);   // mensole alle quote date
+          else for (let k = x0 + 0.2; k < x1 - 0.1; k += Math.max(1, w - 0.4)) tutto(0.16, 0.35, d * 0.6, sl, X(k), yy - 0.45, 0.08 + d * 0.3);   // mensole
+          for (const sd of [-1, 1]) tutto(0.04, 0.05, d, rg, u + sd * (w / 2 - 0.03), yy + 0.95, 0.08 + d / 2);
         }
         if (tipo === 'tettoia') continue;
         if (tipo === 'pieno') {   // parapetto in muratura (ringhiera = colore del parapetto)
-          f.box(w, 1.05, 0.14, rg, u, yy, 0.08 + d);
-          for (const sd of [-1, 1]) f.box(0.14, 1.05, d, rg, u + sd * (w / 2 - 0.07), yy, 0.08 + d / 2);
+          tutto(w, 1.05, 0.14, rg, u, yy, 0.08 + d);
+          for (const sd of [-1, 1]) tutto(0.14, 1.05, d, rg, u + sd * (w / 2 - 0.07), yy, 0.08 + d / 2);
           continue;
         }
-        f.box(w, 0.06, 0.05, rg, u, yy + 0.95, 0.08 + d);
+        tutto(w, 0.06, 0.05, rg, u, yy + 0.95, 0.08 + d);
         if (tipo === 'fasce') {   // due sbarre orizzontali sotto il corrimano e pochi montanti (parapetti di cemento a doghe)
-          for (const k of [0.3, 0.62]) f.box(w, 0.12, 0.05, rg, u, yy + k, 0.08 + d);
-          for (let k = 0, m = Math.max(2, Math.round(w / 1.2)); k <= m; k++) f.box(0.1, 0.95, 0.07, rg, u - w / 2 + 0.05 + (k * (w - 0.1)) / m, yy, 0.08 + d);
+          for (const k of [0.3, 0.62]) tutto(w, 0.12, 0.05, rg, u, yy + k, 0.08 + d);
+          for (let k = 0, m = Math.max(2, Math.round(w / 1.2)); k <= m; k++) barra(0.1, 0.95, 0.07, rg, u - w / 2 + 0.05 + (k * (w - 0.1)) / m, yy, 0.08 + d);
           continue;
         }
         const bars = Math.max(3, Math.round(w / 0.28));
-        for (let k = 0; k <= bars; k++) f.box(0.035, 0.95, 0.035, rg, u - w / 2 + 0.02 + (k * (w - 0.04)) / bars, yy, 0.08 + d);
+        for (let k = 0; k <= bars; k++) barra(0.035, 0.95, 0.035, rg, u - w / 2 + 0.02 + (k * (w - 0.04)) / bars, yy, 0.08 + d);
       }
       if (!F.da) this.keepOut.push({ M, n, half: L / 2 - 0.05, top: top + 1 });
     }
+    // disegnati: in memoria restano solo gli spigoli (li rileggono le villette per i loro balconi)
+    for (let k = 0; k < PROSPETTI.length; k++) PROSPETTI[k] = { a: PROSPETTI[k].a, b: PROSPETTI[k].b };
   },
 
   /**
