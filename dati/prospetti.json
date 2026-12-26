@@ -12001,6 +12001,27 @@
     "cornici": [[5.05,0.3,0.16,"#b5b0a3"]],
     "apri": [{"t":"f","x":[1.4],"y":2.05,"w":0.95,"h":0.85,"c":"#d3cfc4","p":"#2e2b28","fr":0.3}],
     "balconi": [[0.15,3.3,5.35,0.08,"#b5b0a3","#7a3a30",[],"cima"]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 33, apr 2025 (portale a bugne e balcone panciuto)",
+    "nota": "Via Santa Sofia (per Google «Via San Giovanni Evangelista» 18, civico 33), lato sud-ovest: alto palazzo di conci consumati col portale ad arco a bugne e chiave scolpita, il portone grigio con la lunetta di ferro, il balcone panciuto sulla soletta di pietra con la porta-finestra, la tettoia scura sopra e in alto la finestrella. SV 18 Via San Giovanni Evangelista, apr 2025: pano QXuQAgTOAzY2qCTPB4cwsw (heading 225, pitch -10, 20, 52). Cassette della posta, linee azzurre dipinte, pluviale e cavi non modellati; l'altezza in cima è indicativa (±1,5 m).",
+    "a": [57.5,172],
+    "b": [52.4,177.1],
+    "alto": 13.8,
+    "muro": "#bfa98e",
+    "base": [0.3,"#9d8e74"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [[13.4,0.35,0.25,"#b4a084"]],
+    "apri": [
+      {"t":"arco","x":[4.2],"y":0,"w":1.55,"h":2.95,"c":"#c9c0ae","p":"#8d9296","fr":0.45},
+      {"t":"ghiera","x":[4.2],"y":0,"w":2.05,"h":3.2,"c":"#bdb29d"},
+      {"t":"pf","x":[4.15],"y":3.55,"w":1.2,"h":2.75,"c":"#cfc4ae","p":"#8b8472"},
+      {"t":"f","x":[4.4],"y":11.6,"w":0.75,"h":1.25,"c":"#cdbfa4","p":"#4f463a"}
+    ],
+    "balconi": [
+      [2.8,5.8,3.55,0.75,"#b0a896","#38383c"],
+      [3.3,5.6,6.6,0.4,"#2e2c2a","#2e2c2a",[],"tettoia"]
+    ]
   }
 ]
 }
