@@ -12319,6 +12319,162 @@
       {"t":"pf","x":[1.1],"y":7.5,"w":1,"h":2.3,"c":"#cbb48a","p":"#8c8a80"}
     ],
     "balconi": [[0.05,2.45,7.5,0.8,"#b49a74","#3a342e"]]
+  },
+  {
+    "fonte": "SV 6 Via Pasquale Cassese, ott 2025 (civici 5-7, porta di legno)",
+    "nota": "Via Pasquale Cassese n. 5-7, lato ovest: serranda grigia, portone di legno con la lunetta (n. 7), al primo piano la finestra con gli scuri di legno aperti, pluviale, in alto il balcone di pietra; a sinistra la finestra verde. SV 6 Via Pasquale Cassese, ott 2025, pano UmDDv7ZOilyNCpNRK-yT2g 40.8177201,16.4163689 (heading 270). Parte sud vista di sbieco.",
+    "a": [246.6,25.8],
+    "b": [246.9,36.1],
+    "alto": 13.5,
+    "muro": "#dcd1b8",
+    "base": [0.6,"#bfb398"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [10.05,0.12,0.08,"#c4b698"],
+      [13.15,0.35,0.2,"#c4b698"]
+    ],
+    "lesene": [[4.55,0,13.2,0.14,"#b8b2a2"]],
+    "apri": [
+      {"t":"garage","x":[6.45],"y":0,"w":1.55,"h":3.2,"c":"#cfc4aa","p":"#8a908c","fr":0.1},
+      {"t":"porta","x":[9.35],"y":0,"w":1.2,"h":3.85,"c":"#d6ccb4","p":"#9a5e2e"},
+      {"t":"f","x":[6.25],"y":6.55,"w":0.95,"h":2.05,"c":"#c9bb9c","p":"#7a3f20"},
+      {"t":"f","x":[0.9],"y":6.6,"w":0.9,"h":1.8,"c":"#c9bb9c","p":"#3f5f4c"},
+      {"t":"pf","x":[5.75],"y":11,"w":1,"h":2,"c":"#c9bb9c","p":"#e0dcd0"}
+    ],
+    "balconi": [[4.6,6.9,11,0.7,"#b9a57e","#2e2b28"]]
+  },
+  {
+    "fonte": "SV 17 Via Pasquale Cassese, ott 2025 (palazzo moderno, lato piazzetta, est)",
+    "nota": "Via Cassese, palazzo moderno allo slargo di San Nicola: a terra il rivestimento di pietra grigia con la serranda, le vetrine del negozio (insegne e manifesti non modellati) e la fascia di grate; sopra i balconi sporgenti coi parapetti pieni color crema e la vetrata d’angolo con le veneziane. SV 17 Via Pasquale Cassese, ott 2025, pano 1QiPZwNc8baen7tMVyk8rw 40.8178944,16.4164132 (heading 135) e SV 15 (Y6ckPgppxcuGH_nXaVhkTA, heading 60). Piante e condizionatore non modellati; quote dei balconi indicative.",
+    "a": [264.3,50.8],
+    "b": [260.5,50.4],
+    "alto": 11.8,
+    "muro": "#e2dac6",
+    "base": [4.3,"#c9b995"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [4.25,0.12,0.12,"#d8d0bc"],
+      [11.5,0.3,0.2,"#d8d0bc"]
+    ],
+    "apri": [
+      {"t":"garage","x":[0.95],"y":0,"w":1.55,"h":3.9,"c":"#bfb092","p":"#4c4a46","fr":0.1},
+      {"t":"vetrina","x":[3.05],"y":0.9,"w":1,"h":2.55,"c":"#bfb092","p":"#2c3034","fr":0.08},
+      {"t":"pf","x":[2.6],"y":4.55,"w":1.2,"h":2.3,"c":"#d8d0bc","p":"#8a8478"},
+      {"t":"pf","x":[2.6],"y":8,"w":1.2,"h":2.3,"c":"#d8d0bc","p":"#8a8478"}
+    ],
+    "balconi": [
+      [1.7,3.78,4.55,1,"#e2dac6","#e6dfcc",[],"pieno"],
+      [1.7,3.78,8,1,"#e2dac6","#e6dfcc",[],"pieno"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via Pasquale Cassese, ott 2025 (palazzo moderno, lato piazzetta, centro)",
+    "nota": "Via Cassese, palazzo moderno allo slargo di San Nicola: a terra il rivestimento di pietra grigia con la serranda, le vetrine del negozio (insegne e manifesti non modellati) e la fascia di grate; sopra i balconi sporgenti coi parapetti pieni color crema e la vetrata d’angolo con le veneziane. SV 17 Via Pasquale Cassese, ott 2025, pano 1QiPZwNc8baen7tMVyk8rw 40.8178944,16.4164132 (heading 135) e SV 15 (Y6ckPgppxcuGH_nXaVhkTA, heading 60). Piante e condizionatore non modellati; quote dei balconi indicative.",
+    "a": [260.5,50.4],
+    "b": [257.5,51.2],
+    "alto": 11.8,
+    "muro": "#e2dac6",
+    "base": [4.3,"#c9b995"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [4.25,0.12,0.12,"#d8d0bc"],
+      [11.5,0.3,0.2,"#d8d0bc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[1.05],"y":0.9,"w":1.3,"h":2.55,"c":"#bfb092","p":"#2c3034","fr":0.08},
+      {"t":"porta","x":[2.55],"y":0,"w":0.85,"h":3.4,"c":"#bfb092","p":"#33302c","fr":0.08},
+      {"t":"f","x":[0.9],"y":4.9,"w":1.2,"h":1.9,"c":"#d8d0bc","p":"#8a8478"},
+      {"t":"f","x":[0.9],"y":8.35,"w":1.2,"h":1.9,"c":"#d8d0bc","p":"#8a8478"},
+      {"t":"f","x":[2.45],"y":6.2,"w":0.95,"h":1.8,"c":"#8a7a5c","p":"#9a8a68"}
+    ],
+    "balconi": [
+      [0.02,2.1,4.55,1,"#e2dac6","#e6dfcc",[],"pieno"],
+      [0.02,2.1,8,1,"#e2dac6","#e6dfcc",[],"pieno"],
+      [2.15,3.08,4.55,1,"#e2dac6","#e6dfcc",[],"pieno"],
+      [2.15,3.08,8,1,"#e2dac6","#e6dfcc",[],"pieno"]
+    ]
+  },
+  {
+    "fonte": "SV 17 Via Pasquale Cassese, ott 2025 (palazzo moderno, lato piazzetta, spigolo)",
+    "nota": "Via Cassese, palazzo moderno allo slargo di San Nicola: a terra il rivestimento di pietra grigia con la serranda, le vetrine del negozio (insegne e manifesti non modellati) e la fascia di grate; sopra i balconi sporgenti coi parapetti pieni color crema e la vetrata d’angolo con le veneziane. SV 17 Via Pasquale Cassese, ott 2025, pano 1QiPZwNc8baen7tMVyk8rw 40.8178944,16.4164132 (heading 135) e SV 15 (Y6ckPgppxcuGH_nXaVhkTA, heading 60). Piante e condizionatore non modellati; quote dei balconi indicative.",
+    "a": [257.5,51.2],
+    "b": [255.3,50.6],
+    "alto": 11.8,
+    "muro": "#e2dac6",
+    "base": [4.3,"#c9b995"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [4.25,0.12,0.12,"#d8d0bc"],
+      [11.5,0.3,0.2,"#d8d0bc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[1.1],"y":0.9,"w":1.5,"h":2.55,"c":"#bfb092","p":"#2c3034","fr":0.08},
+      {"t":"f","x":[1.1],"y":6.2,"w":1.55,"h":1.8,"c":"#8a7a5c","p":"#9a8a68"}
+    ],
+    "balconi": [
+      [0.02,2.25,4.55,0.95,"#e2dac6","#e6dfcc",[],"pieno"],
+      [0.02,2.25,8,0.95,"#e2dac6","#e6dfcc",[],"pieno"]
+    ]
+  },
+  {
+    "fonte": "SV 15 Via Pasquale Cassese, ott 2025 (palazzo moderno, lato Via Cassese)",
+    "nota": "Via Cassese, palazzo moderno allo slargo di San Nicola: a terra il rivestimento di pietra grigia con la serranda, le vetrine del negozio (insegne e manifesti non modellati) e la fascia di grate; sopra i balconi sporgenti coi parapetti pieni color crema e la vetrata d’angolo con le veneziane. SV 17 Via Pasquale Cassese, ott 2025, pano 1QiPZwNc8baen7tMVyk8rw 40.8178944,16.4164132 (heading 135) e SV 15 (Y6ckPgppxcuGH_nXaVhkTA, heading 60). Piante e condizionatore non modellati; quote dei balconi indicative.",
+    "a": [255.3,50.6],
+    "b": [253.75,45.37],
+    "alto": 11.8,
+    "muro": "#e2dac6",
+    "base": [4.5,"#c9b995"],
+    "corpo": [3,"#a39884"],
+    "cornici": [[11.5,0.3,0.15,"#d8d0bc"]],
+    "apri": [
+      {"t":"vetrina","x":[1.35],"y":0.9,"w":1.5,"h":2.6,"c":"#bfb092","p":"#2c3034","fr":0.08},
+      {"t":"f","x":[1.35,3.85],"y":3.75,"w":1.8,"h":0.55,"c":"#8a8478","p":"#3a3a38","fr":0.06},
+      {"t":"f","x":[1.5,4],"y":5.3,"w":1.35,"h":1.75,"c":"#d8d0bc","p":"#8a8478"},
+      {"t":"f","x":[1.5,4],"y":8.6,"w":1.35,"h":1.75,"c":"#d8d0bc","p":"#8a8478"}
+    ]
+  },
+  {
+    "fonte": "SV 17 Via Pasquale Cassese, ott 2025 (casa bianca accanto a San Nicola)",
+    "nota": "Casa bianca allo slargo di San Nicola, fronte sud (a sinistra della chiesa): serranda, porta a vetri, inferriata, lungo balcone di ferro al primo piano su mensole, due piani di finestre con le persiane verdi e i cappelli, finestrelle in cima. SV 17 Via Pasquale Cassese, ott 2025, pano 1QiPZwNc8baen7tMVyk8rw (heading 20). Piante, cartelli e targhe non modellati; il fianco su Via Cassese non è modellato.",
+    "a": [255.4,62.5],
+    "b": [263.6,65.6],
+    "alto": 14.8,
+    "muro": "#ebe8df",
+    "base": [1.3,"#d8cfb8"],
+    "corpo": [3,"#a39884"],
+    "cornici": [
+      [8.15,0.25,0.2,"#dcd4bf"],
+      [12,0.25,0.2,"#dcd4bf"],
+      [14.5,0.35,0.3,"#dcd4bf"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.45],"y":0,"w":1.5,"h":4.05,"c":"#ded6c2","p":"#8e9092"},
+      {"t":"porta","x":[5.15],"y":0,"w":1.3,"h":3.95,"c":"#ded6c2","p":"#a56c36"},
+      {"t":"f","x":[6.85],"y":2,"w":0.55,"h":0.55,"c":"#ded6c2","p":"#3a342c","fr":0.06},
+      {"t":"pf","x":[1.85,5.45],"y":4.85,"w":1.1,"h":2.55,"c":"#e4ddca","p":"#2f4a3c"},
+      {"t":"pf","x":[1.65,5.45],"y":8.75,"w":1.05,"h":2.35,"c":"#e4ddca","p":"#2f4a3c","tim":"cappello"},
+      {"t":"f","x":[1.6,5.45],"y":12.55,"w":0.75,"h":1.35,"c":"#e4ddca","p":"#5a6a60"}
+    ],
+    "balconi": [[0.2,8.3,4.85,0.75,"#ddd4bd","#4a5254",[0.45,2.9,4.1,6.6,8]]]
+  },
+  {
+    "fonte": "SV 6 Via Pasquale Cassese, ott 2025 (casetta del cortile con la scala)",
+    "nota": "Cortiletto accanto a San Nicola e Cecilia (Via Cassese): casetta bianca con la scala e il cancello davanti (non modellati), al primo piano la porta con le persiane verdi sul balcone, al secondo il balcone su mensole di legno con la porta ad arco. SV 6 Via Pasquale Cassese, ott 2025, pano UmDDv7ZOilyNCpNRK-yT2g (heading 270), visto da lontano.",
+    "a": [242.3,38],
+    "b": [240.6,42.6],
+    "alto": 13,
+    "muro": "#ebe8de",
+    "base": [0.5,"#d0c8b4"],
+    "corpo": [3,"#a39884"],
+    "cornici": [[12.7,0.25,0.2,"#d8cfb8"]],
+    "apri": [
+      {"t":"pf","x":[1.5],"y":4.45,"w":1.2,"h":2.6,"c":"#e0d8c4","p":"#2f5a48"},
+      {"t":"arco","x":[1.25],"y":8.45,"w":1.05,"h":2,"c":"#e0d8c4","p":"#8a5a32"}
+    ],
+    "balconi": [
+      [0.4,3.9,4.45,0.7,"#d8d0bc","#3a3e40"],
+      [0.4,3,8.45,0.6,"#b59a70","#d8d8d4",[0.7,1.45,2.2,2.75]]
+    ]
   }
 ]
 }
