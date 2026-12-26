@@ -19001,6 +19001,26 @@
       [5.6,8,9,0.65,"#cbb68c","#4a443c"]
     ],
     "lesene": [[0.45,0,5,0.85,"#a03a34"]]
+  },
+  {
+    "fonte": "SV 38 Via XXIV Maggio, dic 2020 (palazzo color albicocca)",
+    "nota": "Via Ventiquattro Maggio 31-33 (lato est): palazzo moderno color albicocca: serranda del garage, due lunghi balconi su solai larghi con le porte-finestre dagli scuri di legno. SV 38 Via XXIV Maggio, dic 2020, pano G4DvtmVGiQ5PDlGkA0Rsag 40.8152394,16.4166448 (heading 63). Panni, cartello e pluviale non modellati.",
+    "a": [274.5,-231.9],
+    "b": [279.2,-241.4],
+    "alto": 12.6,
+    "muro": "#e8ba80",
+    "base": [0.5,"#c8a070"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [[12.3,0.3,0.35,"#e8cfa4"]],
+    "apri": [
+      {"t":"garage","x":[3.4],"y":0,"w":2.4,"h":2.8,"c":"#d6b488","p":"#8a867c"},
+      {"t":"pf","x":[2.4,4.6,8],"y":5.3,"w":1.1,"h":2.5,"c":"#e8cfa4","p":"#8a5a2c"},
+      {"t":"pf","x":[2.4,4.6,8],"y":9.1,"w":1.1,"h":2.5,"c":"#e8cfa4","p":"#8a5a2c"}
+    ],
+    "balconi": [
+      [0.3,10.3,5.3,0.9,"#e6c08a","#5a4a3a"],
+      [0.3,10.3,9.1,0.9,"#e6c08a","#5a4a3a"]
+    ]
   }
 ]
 }
