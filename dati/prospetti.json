@@ -19042,6 +19042,25 @@
     ],
     "balconi": [[0.3,14.3,5.4,0.85,"#c6bfae","#c8c2b4",null,"pieno"]],
     "lesene": [[14.85,0,12.1,0.55,"#d6ccb6"]]
+  },
+  {
+    "fonte": "SV 65 Via Matteotti, ott 2025 (palazzetto arancio di fronte)",
+    "nota": "Via Matteotti 64-68, lato sud: palazzetto arancio a due piani con le cornici bianche: due serrande incorniciate, due finestre con gli scuri, marcapiano e cornicione. SV 65 Via Matteotti, ott 2025, pano 5ULHChSCjDYQOWAanxkQ0w 40.8171497,16.4180157 (heading 190, pitch 22 e 48). Targhe e lampione non modellati.",
+    "a": [394.2,-31.6],
+    "b": [386,-29.9],
+    "alto": 11.6,
+    "muro": "#dc9e5c",
+    "base": [0.9,"#d6c3a4"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [5.6,0.2,0.1,"#f0e8d8"],
+      [10.6,0.55,0.35,"#f0e8d8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.85,6.85],"y":0,"w":1.15,"h":3.75,"c":"#f0e8d8","p":"#5c5248","fr":0.38},
+      {"t":"f","x":[2.75],"y":6.95,"w":1.25,"h":1.95,"c":"#f0e8d8","p":"#3a5878","fr":0.25},
+      {"t":"f","x":[6.85],"y":6.95,"w":1.25,"h":1.95,"c":"#f0e8d8","p":"#2e4a42","fr":0.25}
+    ]
   }
 ]
 }
