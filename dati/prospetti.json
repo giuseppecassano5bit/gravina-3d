@@ -12112,6 +12112,24 @@
       [4.3,7,3.9,0.55,"#b9ad94","#7a4a3a"],
       [0.6,6.5,9.7,0.6,"#b3a58a","#4a4440",[1,2.5,4,5.5]]
     ]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 6 (Abate Clemente), apr 2025 (muro crema con la roccia in basso)",
+    "nota": "Via Santa Sofia (per Google «Via Abate Clemente» 6), il breve muro crema che chiude lo slargo: la roccia grezza in basso, le due modanature, il tondo di aerazione e lo sportello scuro. SV 6 Via Abate Clemente, apr 2025: pano aWHtfCL_7tOL7WHcCW4S2Q (heading 97, pitch 25). Il tubo e le fessure non sono modellati; la parte alta è indicativa.",
+    "a": [52.6,200.8],
+    "b": [52.9,194.6],
+    "alto": 11.8,
+    "muro": "#d6cbb2",
+    "base": [1.7,"#bba88b"],
+    "corpo": [3,"#a9705a"],
+    "cornici": [
+      [3.8,0.18,0.1,"#bfb298"],
+      [4.75,0.25,0.15,"#a79d86"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.9],"y":2.75,"w":0.8,"h":0.65,"c":"#ded8ca","p":"#3b332c","fr":0.07},
+      {"t":"oculo","x":[3.8],"y":4.05,"w":0.25,"h":0.25,"c":"#a79d86"}
+    ]
   }
 ]
 }
