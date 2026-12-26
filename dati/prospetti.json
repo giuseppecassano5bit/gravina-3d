@@ -18810,6 +18810,26 @@
       {"t":"f","x":[9.6],"y":6.2,"w":0.6,"h":0.65,"c":"#c0b294","p":"#4a4438","fr":0.07}
     ],
     "balconi": [[4.3,5.6,6.3,0.4,"#b8ac90","#3a3a36"]]
+  },
+  {
+    "fonte": "SV 48 Via XXIV Maggio, ott 2025 (casa di tufo con la terrazza e la siepe)",
+    "nota": "Via Ventiquattro Maggio 46-48 (lato ovest): casa di tufo a vista con la serranda, al primo piano la terrazza con la siepe e la pensilina, sopra un piano arretrato col balcone. SV 48 Via XXIV Maggio, ott 2025, pano prS9Yr3Zyl8WCZKryt6VpQ 40.8149017,16.41689 (heading 244). Aperture dietro la siepe indicative. Posizioni ±1 m.",
+    "a": [290.4,-282.7],
+    "b": [287.4,-276.9],
+    "alto": 10,
+    "muro": "#c8ac7e",
+    "base": [4.3,"#bfa477"],
+    "corpo": [3,"#a89c8a"],
+    "apri": [
+      {"t":"garage","x":[3.3],"y":0,"w":2.6,"h":3.4,"c":"#cbb288","p":"#b8b6b0"},
+      {"t":"pf","x":[1.8,4.6],"y":4.7,"w":1.2,"h":2.4,"c":"#d8d2c4","p":"#e4e2da"},
+      {"t":"pf","x":[3.2],"y":8,"w":0.9,"h":1.8,"c":"#d8d2c4","p":"#8a8a7c"}
+    ],
+    "balconi": [
+      [0.2,6.3,4.7,0.9,"#d8c9a2","#56663c",null,"pieno"],
+      [0.2,6.3,7.5,1,"#dcd6c8","#dcd6c8",null,"tettoia"],
+      [0.8,5.8,8,0.45,"#cfc0a0","#3a3430"]
+    ]
   }
 ]
 }
