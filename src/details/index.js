@@ -330,7 +330,7 @@ const Details = {
           const arch = (r, hh, color, z, d = 0.06) => {   // sagoma ad arco alta hh, larga 2r
             const sh = new THREE.Shape();
             sh.moveTo(-r, 0); sh.lineTo(r, 0); sh.lineTo(r, hh - r); sh.absarc(0, hh - r, r, 0, Math.PI, false); sh.closePath();
-            f.add(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 7 }), color, u, y, z);
+            f.add(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: Tiles.light ? 5 : 7 }), color, u, y, z);
           };
           if (o.t === 'arco' || o.t === 'loggia') {
             arch(w / 2 + 0.28, h + 0.28, C(o.c ?? stone), 0.08, 0.07);
@@ -342,7 +342,7 @@ const Details = {
             const profilo = (p, r, hh) => { p.moveTo(-r, 0); p.lineTo(r, 0); p.lineTo(r, hh - r); p.absarc(0, hh - r, r, 0, Math.PI, false); p.closePath(); return p; };
             const sh = profilo(new THREE.Shape(), w / 2 + 0.28, h + 0.28);
             sh.holes.push(profilo(new THREE.Path(), w / 2, h));
-            f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false, curveSegments: 7 }), C(o.c ?? stone), u, y, 0.08);
+            f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false, curveSegments: Tiles.light ? 5 : 7 }), C(o.c ?? stone), u, y, 0.08);
             continue;
           }
           if (o.t === 'oculo') {
@@ -372,7 +372,7 @@ const Details = {
               sh.moveTo(-r, 0); sh.lineTo(r, 0);
               if (o.tim === 'lunetta') sh.absarc(0, 0, r, 0, Math.PI, false); else sh.lineTo(0, r * 0.65);
               sh.closePath();
-              f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 7 }), k, u, yt, 0.1);
+              f.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: Tiles.light ? 5 : 7 }), k, u, yt, 0.1);
             }
           }
         }

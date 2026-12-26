@@ -2752,6 +2752,26 @@ RAMPA_DIVISORIO = [(-84.5, 306.7), (-87.8, 329.2), (-90.3, 340.9)]
 RAMPA_PRATO = [(-125, 260.7), (-140, 254), (-158, 246.5), (-176, 239.5), (-197, 233.5), (-213, 230.2), (-247, 226.2)]
 
 
+# Coda 08: i muretti a secco della campagna a nord-ovest (zolla «nord-ovest»), dalle linee «muro a secco», «muro sostegno» e «muro in
+# calce» della CTR (volo 2006: indicativi, lo stato di oggi non è verificato).
+MURETTI_NO = box(-1800, 780, -840, 1980)
+
+
+def muretti_nordovest(edges, buildings):
+    """[[est, nord…]] tolti i tratti nelle case e a meno di 0,7 m dalla carreggiata (anche delle vie decorative)."""
+    zips = fogli_puglia.zip_ctr()
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.7, quad_segs=4)
+                             for e in edges if LineString(e['poly']).intersects(MURETTI_NO.buffer(20))])
+    case = shapely.union_all([b['poly'].buffer(0.4, join_style='mitre') for b in buildings if b['poly'].intersects(MURETTI_NO.buffer(5))])
+    via = shapely.union_all([vie, case])
+    L = [g for d in PONTE_MURI for l in opere.linee_ctr(zips, d) for m in [shapely.force_2d(l).intersection(MURETTI_NO).difference(via)]
+         for g in getattr(m, 'geoms', [m]) if g.geom_type == 'LineString' and g.length > 0.1]
+    u = shapely.line_merge(shapely.union_all(L))
+    out = [flat(g.simplify(0.5).coords) for g in getattr(u, 'geoms', [u]) if g.length > 4]
+    print(f'  muretti a secco a nord-ovest: {len(out)} tratti, {sum(LineString(list(zip(p[::2], p[1::2]))).length for p in out):.0f} m')
+    return out
+
+
 def muri_ovest(edges):
     """Come muri_ponte, per la sponda ovest."""
     zips = fogli_puglia.zip_ctr()
@@ -5369,6 +5389,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'meninni': extra['meninni'],
         'villette': extra['villette'],
         'capotenda': extra['capotenda'],
+        'muretti_no': extra['muretti_no'],
         'uliveti': extra['uliveti'],
         **({'campi': [{'q': CAMPI_Q, 'box': list(zona), 'dati': varint([v for tipo, ang, p in campi for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}
                       for zona, campi in extra['campi']]} if extra.get('campi') else {}),
@@ -5559,6 +5580,7 @@ def main():
         'meninni': {'muro': [flat(m) for m in MURO_MENINNI], 'cancello': list(CANCELLO_MENINNI)},
         'villette': villette_dati(city),
         'capotenda': {'vigna': flat(vigna.exterior.coords[:-1])},
+        'muretti_no': muretti_nordovest(edges + deco, city),
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli), *bosco_suoli(edges)] if dtm_at else None,
         'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
