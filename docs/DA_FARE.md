@@ -1,3 +1,11 @@
+**Vie viste dal vero, settimo lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto5`)**: dieci vie lunghe della città.
+- Modellati: alberi in Via A. Punzi, Cardinale Fini, A. Moles e Casale; lampade sospese in Via Punzi e San Domenico; pali in Via Punzi, Fini e Baracca.
+  Via Genova, Milano, G. Bruno e Alchimia: niente da cambiare.
+- **Non verificato**: un panorama ogni 100 m circa e in una sola direzione per punto, quindi estremi e passi dei filari sono indicativi; piani, colori,
+  marciapiedi e pavimentazione non guardati. Alberi dietro i muri e la recinzione non modellati.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 494 574 e «centro» 453 659
+  triangoli, telefono «centro» 343 473, massimo 74 draw call; memoria JS nel giro di `scarico` fino a 94,1 MB sul PC.
+
 **Vie viste dal vero, sesto lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto4`)**: nove vie lunghe vicine al centro.
 - Modellati: lampade sospese in Via Novella, Cadorna e Diaz; alberi e pali in Via Trieste, Maiorana, Lettieri e Cadorna; una panchina in Via Diaz.
   Via Fornaci, Via San Sebastiano e Piazza Cavour: niente da cambiare.
