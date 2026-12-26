@@ -11723,6 +11723,28 @@
       {"t":"arco","x":[1.85],"y":4.6,"w":1.5,"h":2.9,"c":"#e2dac9","p":"#8f9a98","cieca":true}
     ],
     "balconi": [[0.6,3.1,4.6,0.55,"#d5ccb8","#4a4642"]]
+  },
+  {
+    "fonte": "SV Via Santa Sofia 9, apr 2025 (casa crema coi due lunghi balconi verdi)",
+    "nota": "Via Santa Sofia 9, lato sud-est: casa ristrutturata color crema. A terra il garage verde scuro con la cornice di pietra, sopra la finestra larga con l'inferriata, a destra il portone di legno ad arco; al 1° e al 2° piano i due lunghi balconi profondi con la ringhiera verde, ognuno con due porte-finestre di legno; in cima il tetto di una loggia di legno scuro. SV 9 Via Santa Sofia, apr 2025: pano Wc2xR0Yt_98wtrg5XIQ7-w (heading 140, pitch -10, 20, 48). Cavi, lampione, pianta nel vaso, cassetta e auto non modellati; la loggia in cima è resa con la sola fascia del tetto.",
+    "a": [91.9,239.4],
+    "b": [82.8,234],
+    "alto": 11.6,
+    "muro": "#e0d8c8",
+    "base": [1.15,"#c8bba8"],
+    "corpo": [3,"#a27258"],
+    "cornici": [[11.3,0.3,0.4,"#6a3f30"]],
+    "apri": [
+      {"t":"garage","x":[2.2],"y":0,"w":1.95,"h":2.75,"c":"#cfc3b0","p":"#44564c"},
+      {"t":"f","x":[2.15],"y":3.3,"w":2,"h":0.85,"c":"#cfc3b0","p":"#5a4230"},
+      {"t":"arco","x":[5.7],"y":0,"w":1.15,"h":2.9,"c":"#d8cdbc","p":"#5a3020"},
+      {"t":"pf","x":[1.65,5.5],"y":4.6,"w":1.05,"h":2.45,"c":"#d9d0c0","p":"#6a4a36"},
+      {"t":"pf","x":[1.65,5.5],"y":7.9,"w":1.05,"h":2.4,"c":"#d9d0c0","p":"#6a4a36"}
+    ],
+    "balconi": [
+      [1.15,7.15,4.6,0.9,"#e4e0d7","#2f4a3c"],
+      [1.15,7.15,7.9,0.9,"#e4e0d7","#2f4a3c"]
+    ]
   }
 ]
 }
