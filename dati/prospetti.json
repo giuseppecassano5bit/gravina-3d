@@ -19082,6 +19082,37 @@
       {"t":"f","x":[7.4],"y":9.9,"w":1.4,"h":1.75,"c":"#e2d0b4","p":"#35555a"}
     ],
     "lesene": [[10.45,0,13.6,0.14,"#5e4a3a"]]
+  },
+  {
+    "fonte": "SV 57 Via Matteotti, ott 2025 (palazzo crema a bugne di fronte)",
+    "nota": "Via Matteotti 48-58, lato sud: palazzo crema col piano terra a bugne: porte di legno, ingresso a vetri (insegna non riportata), finestre e porte-finestre coi balconcini di ferro al primo piano, due balconi su grandi mensole in alto. SV 45 e 57 Via Matteotti, ott 2025, pano 4qrMLXfPCWvzPQR6VFv6vg 40.8171999,16.4176885 e 94F5hJEAx1coUYjBv9k0tg 40.817182,16.4178078 (heading 190, pitch 22 e 48). Aperture dell'ultimo piano indicative; insegna, lampioni e cavi non modellati. Posizioni ±0,8 m.",
+    "a": [375.6,-27.7],
+    "b": [357,-23.7],
+    "alto": 13.2,
+    "muro": "#e4c8aa",
+    "base": [3.9,"#ccaf86"],
+    "corpo": [4,"#a4644a"],
+    "cornici": [
+      [3.95,0.28,0.16,"#d6c0a0"],
+      [12.8,0.35,0.35,"#d6c0a0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.95],"y":0,"w":1.55,"h":3.2,"c":"#e6d8c2","p":"#9a6a3c","fr":0.25},
+      {"t":"vetrina","x":[5.75],"y":0,"w":1.95,"h":3.4,"c":"#dccfb6","p":"#343c3c","fr":0.25},
+      {"t":"porta","x":[11.75],"y":0,"w":1.4,"h":3.2,"c":"#e6d8c2","p":"#7a5434","fr":0.3},
+      {"t":"porta","x":[16.7],"y":0,"w":1.2,"h":3.2,"c":"#e6d8c2","p":"#4a3424","fr":0.3},
+      {"t":"f","x":[1.95],"y":5.55,"w":1.15,"h":1.35,"c":"#dcc8a8","p":"#e4e0d4"},
+      {"t":"pf","x":[5.9,11.9,16.8],"y":4.6,"w":1.05,"h":2,"c":"#dcc8a8","p":"#e4e0d4"},
+      {"t":"f","x":[1.95,5.9],"y":10.1,"w":1.1,"h":1.7,"c":"#dcc8a8","p":"#e4e0d4"},
+      {"t":"pf","x":[9.7,16.6],"y":9.6,"w":1.1,"h":2.4,"c":"#dcc8a8","p":"#e4e0d4"}
+    ],
+    "balconi": [
+      [5.25,6.55,4.6,0.18,"#d6c0a0","#34302c"],
+      [11.25,12.55,4.6,0.18,"#d6c0a0","#34302c"],
+      [16.15,17.45,4.6,0.18,"#d6c0a0","#34302c"],
+      [8.2,11.2,9.6,0.75,"#c9ac84","#34302c",[8.5,9.35,10.2,10.9]],
+      [15.1,18.1,9.6,0.75,"#c9ac84","#34302c",[15.4,16.25,17.1,17.8]]
+    ]
   }
 ]
 }
