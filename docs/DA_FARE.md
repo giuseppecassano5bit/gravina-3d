@@ -1,3 +1,15 @@
+**Periferia a mano, terzo lotto: Contrada Cozzarolo e il lato ovest delle cave (27/12/2026, blocco 11, branch `coda-11-lotto3`)**.
+- Muri (SV ott 2025): muro di blocchi di tufo a est nel tratto nord di Contrada Cozzarolo; a ovest il terrapieno di gabbioni coperto di sterpi secchi;
+  tre muretti a secco sul piano sopra le cave (satellite). I muri sul lato cave più a sud c'erano già (coda 04).
+- Verde dal satellite: i tre alberi nella fossa ovest, l'uliveto e la macchia a ovest di Via Manzoni, i filari di un orto, arbusti e alberi isolati.
+- **Indicativi**: verde ±5 m (18z), altezze, estremi e colori dei muri; gli sterpi sono stilizzati.
+- **Non verificato**: casotti e capannoncini (restano le sagome dei dati, colori e forma non guardati da vicino; dai panorami si vedono solo da lontano),
+  i campi fra il torrente e la SS96 (solo il colore del suolo), i coltivi a ovest della SS96, il tratto di Contrada Cozzarolo oltre il fiume.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 016 e «centro»
+  454 903 triangoli, telefono «centro» 343 915; **76 draw call** nella sola vista «accelerata» (città ancora in costruzione; nel lotto 2 erano 75, limite 75);
+  memoria JS nel giro di `scarico` fino a 95,3 MB sul PC e 85,1 sul telefono.
+
+
 **Periferia a mano, secondo lotto: fra la SP53, Via Fosse Ardeatine, Via XXX e Via Guido D'Orso (27/12/2026, blocco 11, branch `coda-11-lotto2`)**.
 - Verde dal satellite (`src/periferia.js`): pini fra la SP53 e Via Fosse Ardeatine, pineta a est dell'ex mattatoio, alberi sulla strada vicinale dei
   Pigni e oltre Via Goldoni, arbusti dietro Via D'Orso.
