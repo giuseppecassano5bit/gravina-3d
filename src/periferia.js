@@ -104,7 +104,7 @@ const MURI = [
   { pts: [[-183, -810], [-180, -834]], via: [0, 0], alto: 0.8, colore: '#b3a98f' },
   { pts: [[-135, -807], [-121, -836]], via: [0, 0], alto: 0.8, colore: '#b3a98f' },
   // lotto 4: SP243 (SV ott 2025). Lato nord: il muro del cimitero in conci di tufo, con le lesene e i cippi tondi, e il tratto di cemento
-  { strada: 'sp243', per: 'e', lato: -1, da: -128, a: 155, alto: 3.3, colore: '#d6c6a2', cippi: 6 },
+  { strada: 'sp243', per: 'e', lato: -1, da: -128, a: 112, alto: 3.3, colore: '#d6c6a2', cippi: 6 },
   { strada: 'sp243', per: 'e', lato: -1, da: -168, a: -128, alto: 5.8, colore: '#bdb29c' },
   { strada: 'sp243', per: 'e', lato: -1, da: -214, a: -168, alto: 3.8, colore: '#cfba8e' },
   // lato sud: parapetto basso di pietra a blocchi, recinzione di ferro rosso sul muretto col cancello blu, guardrail
@@ -112,7 +112,7 @@ const MURI = [
   { strada: 'sp243', per: 'e', lato: 1, da: -55, a: 46, alto: 0.9, colore: '#c2b394', sbarre: '#8a4a32' },
   { strada: 'sp243', per: 'e', lato: 1, da: 46, a: 57, alto: 0.05, colore: '#8d877a', sbarre: '#2e3a52' },
   { strada: 'sp243', per: 'e', lato: 1, da: 57, a: 70, alto: 0.9, colore: '#c2b394', sbarre: '#8a4a32' },
-  { strada: 'sp243', per: 'e', lato: 1, da: 72, a: 132, alto: 0.05, colore: '#8d877a', guardrail: true },
+  { strada: 'sp243', per: 'e', lato: 1, da: 72, a: 105, alto: 0.05, colore: '#8d877a', guardrail: true },
 ];
 
 const SP243 = [[164.4, -754.9], [152.1, -756.4], [132.4, -760.4], [121.4, -760.1], [109.8, -763.4], [80, -767.4], [65, -768.4], [48.8, -771.4],
