@@ -1,3 +1,15 @@
+**Periferia a mano, dodicesimo lotto: il margine nord-est fino alla SP201 (27/12/2026, blocco 11, branch `coda-11-lotto12`)**.
+- SP201 / Via Guardialto (SV ott 2025): i palazzi rosa col piano terra di mattoni, i balconi e le fasce bianche (`dati/prospetti.json`), la ringhiera
+  marrone, la siepe di conifere, gli alberi del parcheggio, i lampioni sul lato dei campi, il canneto.
+- La carrareccia di terra della masseria fra i campi (in OSM, mancava: si disegna, non si percorre). Fine di Via Montale: muro di tufo e cancellata
+  arrugginita.
+- **Indicativi**: aperture e fasce dei palazzi (±2 m), estremi e altezze dei muri, filari, lampioni e canneto.
+- **Non verificato**: la masseria in fondo alla carrareccia (Street View non c'è), le case sul bordo di Via Ragusa, i fianchi nord e interni dei
+  palazzi rosa, il muro scuro oltre il canneto.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050, «centro» 454 903,
+  «accelerata» 415 779 triangoli con **75 draw call**, telefono «centro» 343 915.
+- **Memoria JS sopra il tetto**: in `scarico` fino a **97,6 MB sul PC** (tetto 96) e 87,6 sul telefono. Come deciso dal committente si annota.
+
 **Periferia a mano, undicesimo lotto: fine della vicinale, marmeria, sud di Via Fosse Ardeatine (27/12/2026, blocco 11, branch `coda-11-lotto11`)**.
 - Vicinale dei Pigni (SV ott 2025): la strada prosegue fino al margine della zolla, col muro di tufo diroccato e il cancello di ferro, la villa bianca
   con cornici e persiane rosse e il suo steccato. Marmeria: lastre accatastate nel piazzale (solo satellite).
