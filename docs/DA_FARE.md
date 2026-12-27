@@ -1,3 +1,18 @@
+**Periferia a mano, secondo lotto: fra la SP53, Via Fosse Ardeatine, Via XXX e Via Guido D'Orso (27/12/2026, blocco 11, branch `coda-11-lotto2`)**.
+- Verde dal satellite (`src/periferia.js`): pini fra la SP53 e Via Fosse Ardeatine, pineta a est dell'ex mattatoio, alberi sulla strada vicinale dei
+  Pigni e oltre Via Goldoni, arbusti dietro Via D'Orso.
+- Muri e recinzioni (SV apr e ott 2025): muro di cemento con ringhiera blu lungo la SP53, recinzione grigio-verde del piazzale in Via Fosse Ardeatine.
+- Case: il fianco di tufo di Via Fosse Ardeatine 1 (`dati/prospetti.json`); la lampada sospesa di Via D'Orso. La sagoma di 14,4 m a est 345, nord −821
+  è compatibile coi palazzi di 4–5 piani visti attorno a Via D'Orso e Via Pertini: **non cambiata**, ma non l'ho potuta isolare in un panorama.
+- **Indicativi**: verde ±5 m (satellite e rete di OSM qui differiscono di qualche metro), specie, passi e misure; estremi e altezze di muro e
+  recinzione; posizione lungo il muro e aperture del fronte (±1,5 m; arretrato di circa 1 m per tenere i balconi fuori dalla carreggiata).
+- **Non verificato**: piani e colori dei palazzi di Via D'Orso, Via XXX e Via Fosse Ardeatine nord; distributore e capannoni sulla SP53 (colori e
+  pensilina non modellati); l'ex mattatoio (capannone color mattone col tetto di lamiera: nel diorama resta chiaro); il cantiere davanti al civico 36
+  (reti provvisorie, non modellate).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 016 e «centro»
+  454 903 triangoli, telefono «centro» 343 915, massimo 75 draw call (al limite); memoria JS nel giro di `scarico` fino a 94,6 MB sul PC e 84,9 sul telefono.
+
+
 **Periferia a mano, primo lotto: Via Manzoni sotto le cave (27/12/2026, blocco 11 della coda, branch `coda-11-periferia`)**.
 - Vegetazione messa a mano dal satellite (`src/periferia.js`, `VERDE`): boschetto nella fossa ovest, fascia di alberi fra SP53 e muro, ciuffi e siepe
   sul lato est della cava, uliveto a filari a nord-ovest della marmeria, giardino di arbusti e siepe lungo la SP53.
