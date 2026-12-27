@@ -19169,6 +19169,24 @@
       {"t":"pf","x":[9.4],"y":4.45,"w":1.2,"h":2.3,"c":"#d6c29a","p":"#d8d4c8"},
       {"t":"pf","x":[3.2,9.8],"y":7.5,"w":1.2,"h":2.3,"c":"#d6c29a","p":"#8e5146"}
     ]
+  },
+  {
+    "fonte": "SV 1 Via Carrara, mag 2022 (pano 40.81125,16.416)",
+    "nota": "1 Via Carrara (SV mag 2022, pano 40.81125,16.416): casa di due piani lungo la via, piano terra di pietra chiara con porte scure, sopra intonaco bianco, lungo balcone di ferro, tre finestre con le serrande rossastre e cornicione rosso. Estremi e misure ±2 m (indicative).",
+    "a": [216,-675.9],
+    "b": [238,-683.3],
+    "alto": 7,
+    "muro": "#e6e2d9",
+    "base": [3.2,"#d3bf98"],
+    "cornici": [
+      [3.25,0.2,0.15,"#a9483a"],
+      [6.6,0.45,0.45,"#b4453a"]
+    ],
+    "balconi": [[1.5,20.5,3.35,0.85,"#c9bca4","#8a4a40"]],
+    "apri": [
+      {"t":"porta","x":[9.5,16],"y":0,"w":1.2,"h":2.5,"c":"#bfae8b","p":"#6c3f36"},
+      {"t":"pf","x":[4,10.5,17],"y":3.45,"w":1.2,"h":2.2,"c":"#d8d2c4","p":"#b5705f"}
+    ]
   }
 ]
 }

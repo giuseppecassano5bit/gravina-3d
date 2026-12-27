@@ -126,13 +126,21 @@ const Scenery = {
       if (free(e, n, Math.max(2, s * 1.12 + 0.6))) spots.push({ e, n, s, tone, olive, id: 2000 + k });
     }
     // blocco 11: la vegetazione della periferia messa a mano (src/periferia.js)
-    for (const t of Periferia.verdeSpots()) if (free(t.e, t.n, Math.max(1.5, t.s + 0.6))) spots.push(t);
+    for (const t of Periferia.verdeSpots()) if (free(t.e, t.n, t.cono ? 0.9 : Math.max(1.5, t.s + 0.6))) spots.push(t);
     const shapes = Tiles.treeShapes(), bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let count = 0;
     spots.forEach((t, posto) => {
       const i = t.id ?? posto;
       if (Tiles.light && hash2(i, 31) < 0.5) return;
       const g = Terrain.heightAt(t.e, t.n), rot = hash2(i, 5) * TAU, tb = Tiles.builderAt(t.e, t.n, 'alberi');
+      if (t.cono) {                                     // blocco 11: i cipressi del viale del cimitero
+        const nero = c.set(t.tone).multiplyScalar(0.9 + hash2(i, 9) * 0.2), h = 6.5 + hash2(i, 17) * 2;
+        Tiles.put(tb, shapes.trunk, bark, t.e, g - 0.2, t.n, 0.9, 1.6, 0.9, rot);
+        Tiles.put(tb, shapes.cone, nero, t.e, g + 1.2 + h / 2, t.n, t.s, h, t.s, rot);
+        if (hash2(i, 47) < 0.5) Tiles.put(Tiles.builderAt(t.e, t.n, 'alberiLontani'), shapes.cone, nero, t.e, g + 1.2 + h / 2, t.n, t.s, h, t.s, rot);
+        count++;
+        return;
+      }
       const [th, cy, cw, ch] = [t.s * 0.7, t.s * 0.95, t.s, t.s * 0.8];
       Tiles.put(tb, t.olive ? shapes.trunkOlivo : shapes.trunk, t.olive ? (this._olT ??= new THREE.Color('#6b5f4f')) : bark, t.e, g - 0.2, t.n, 1.15, th, 1.15, rot);   // estetica 2b: tronco storto
       // estetica 2b: ulivi verde scuro sotto e verde-argento sopra, chioma un po' asimmetrica
