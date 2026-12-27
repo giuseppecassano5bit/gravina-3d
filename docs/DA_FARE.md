@@ -1,3 +1,19 @@
+**Periferia a mano, settimo lotto: Via Rodi, II Parallela Curtatone e Contrada Salsa (27/12/2026, blocco 11, branch `coda-11-lotto7`)**.
+- **Errore corretto**: l'uliveto n. 4 di `ULIVETI` copriva i seminativi a nord di Contrada Salsa (satellite: campi arati senza ulivi); ora segue i soli
+  uliveti visti, più la macchia di ulivi giovani a ovest del Casino Scacchi (n. 9). Niente alberi sparsi nel prato fra Via Rodi e la II Parallela.
+- Muri e recinzioni (SV mag 2025): il recinto di blocchi di tufo sul lato nord di Via Rodi, il filare di pietre basse più a est, lo steccato di ferro
+  rosso di Contrada Salsa 105. Vegetazione: cespugli sul ciglio di Via Rodi, la siepe di fichi d'India con gli ulivi di Contrada Salsa (SV **dic 2011**).
+- Case sul margine (`dati/prospetti.json`): il capannone bianco senza balconi col tratto in mattoni, il fianco cieco di tufo e il fronte salmone della
+  II Parallela Curtatone, la casa col portico di Contrada Salsa 105. Il traliccio con le antenne (circa 25 m), due pali, la baracca di lamiera.
+- **Indicativi**: estremi, altezze e colori di muri e aperture (±2 m); posto del traliccio (due viste e l'ombra sul satellite, ±5 m) e dei pali;
+  contorni degli uliveti (il satellite è spostato di 8–12 m).
+- **Non verificato**: la masseria coi tetti di lamiera e la sua cinta, le palazzine di Via Creta e Via Ettore Fieramosca, i piani e i colori dei
+  condomini sul margine di Via Argentario e Via Curtatone, il rudere di tufo all'angolo fra Via Argentario e Via Rodi (visto, non modellato),
+  Contrada Salsa oltre la siepe (Street View non c'è).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050, «centro»
+  454 903, «accelerata» 415 699 triangoli con **75 draw call**, telefono «centro» 343 915; memoria JS in `scarico` fino a 95,1 MB sul PC e 85,4 sul
+  telefono (tetto 96: superarlo non blocca, si annota).
+
 **Periferia a mano, sesto lotto: Via Loreto e Via Goito (27/12/2026, blocco 11, branch `coda-11-lotto6`)**.
 - Muri (SV mag e ott 2025, giu 2022): il muraglione di tufo a nord-ovest di Via Loreto e il muro intonacato verso Via San Sebastiano; in Via Goito il
   muro di tufo imbiancato col cancello di lamiera (le scritte non sono riportate) e il muretto del piazzale.
