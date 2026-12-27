@@ -1,3 +1,18 @@
+**Periferia a mano, quarto lotto: la SP243 lungo il lato nord delle cave (27/12/2026, blocco 11, branch `coda-11-lotto4`)**.
+- Lato nord (SV ott 2025): il muro del cimitero in conci di tufo con le lesene e i cippi tondi (est −128…112), il tratto di cemento (−168…−128) e
+  quello di tufo più alto a ovest (−214…−168).
+- Lato sud: parapetto basso a blocchi, muretto con la cancellata di ferro rosso e il cancello scuro davanti al deposito di pietre, guardrail, alberi.
+- **Correzione**: le «costruzioni basse fra est −160 e 160» a nord della SP243, segnalate dopo il lotto 1, sono le cappelle del cimitero (già
+  modellate): non ci sono case da rilevare su quel lato.
+- **Indicativi**: altezze, estremi (±5 m), colori e passo dei cippi (i simboli scolpiti non sono modellati); il muro sta a 0,5 m dalla carreggiata del
+  diorama, larga 14 m, quindi più distante dall'asse che dal vero. Il muro si ferma prima dell'incrocio (est 112) per non invadere le corsie.
+- **Non verificato**: i capannoni del deposito di pietre (quello grande è a 8 m nei dati e dal vero sembra più basso: non cambiato), il muro del
+  cimitero su Viale Cimitero, la SP243 a ovest di est −214 e oltre il ponte.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 016 e «centro»
+  454 903 triangoli, telefono «centro» 343 915, **75 draw call** in «accelerata» (entro il limite); memoria JS nel giro di `scarico` fino a 95,3 MB
+  sul PC e 84,9 sul telefono.
+
+
 **Periferia a mano, terzo lotto: Contrada Cozzarolo e il lato ovest delle cave (27/12/2026, blocco 11, branch `coda-11-lotto3`)**.
 - Muri (SV ott 2025): muro di blocchi di tufo a est nel tratto nord di Contrada Cozzarolo; a ovest il terrapieno di gabbioni coperto di sterpi secchi;
   tre muretti a secco sul piano sopra le cave (satellite). I muri sul lato cave più a sud c'erano già (coda 04).

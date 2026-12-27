@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { Plane, hash2, rng } from './util.js';
 import { Terrain } from './terreno.js';
@@ -45,6 +45,10 @@ const VERDE = [
   { pts: [[63, -832], [106, -826], [88, -889], [48, -878]], passo: 7, s: [1.4, 2], olive: true, toni: ['#4f5d32', '#5a6638'] },
   { pts: [[37, -836], [58, -836], [56, -862], [37, -860]], passo: 4, s: [1.1, 1.8], toni: ['#47663a', '#55753c'] },
   { pts: [[-69, -946], [-36, -946], [-36, -971], [-69, -971]], passo: 3.4, s: [0.45, 0.7], olive: true, toni: ['#6a8440', '#55753c'] },
+  // lotto 4: gli alberi a bordo strada davanti al deposito di pietre, e il cespuglio sul muro a ovest (SV ott 2025)
+  { pts: [[50, -780], [58, -782]], passo: 8, s: [1.8, 2.6], toni: ['#47663a', '#55753c'] },
+  { pts: [[66, -779], [73, -788]], passo: 9, s: [1.8, 2.6], toni: ['#55753c'] },
+  { pts: [[-219, -783]], s: [1.8, 2.2], toni: ['#47663a'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -99,8 +103,21 @@ const MURI = [
   { pts: [[-241, -834], [-124, -838]], via: [0, 0], alto: 0.8, colore: '#b3a98f' },
   { pts: [[-183, -810], [-180, -834]], via: [0, 0], alto: 0.8, colore: '#b3a98f' },
   { pts: [[-135, -807], [-121, -836]], via: [0, 0], alto: 0.8, colore: '#b3a98f' },
+  // lotto 4: SP243 (SV ott 2025). Lato nord: il muro del cimitero in conci di tufo, con le lesene e i cippi tondi, e il tratto di cemento
+  { strada: 'sp243', per: 'e', lato: -1, da: -128, a: 112, alto: 3.3, colore: '#d6c6a2', cippi: 6 },
+  { strada: 'sp243', per: 'e', lato: -1, da: -168, a: -128, alto: 5.8, colore: '#bdb29c' },
+  { strada: 'sp243', per: 'e', lato: -1, da: -214, a: -168, alto: 3.8, colore: '#cfba8e' },
+  // lato sud: parapetto basso di pietra a blocchi, recinzione di ferro rosso sul muretto col cancello blu, guardrail
+  { strada: 'sp243', per: 'e', lato: 1, da: -205, a: -92, alto: 0.7, colore: '#bfb193', blocchi: true },
+  { strada: 'sp243', per: 'e', lato: 1, da: -55, a: 46, alto: 0.9, colore: '#c2b394', sbarre: '#8a4a32' },
+  { strada: 'sp243', per: 'e', lato: 1, da: 46, a: 57, alto: 0.05, colore: '#8d877a', sbarre: '#2e3a52' },
+  { strada: 'sp243', per: 'e', lato: 1, da: 57, a: 70, alto: 0.9, colore: '#c2b394', sbarre: '#8a4a32' },
+  { strada: 'sp243', per: 'e', lato: 1, da: 72, a: 105, alto: 0.05, colore: '#8d877a', guardrail: true },
 ];
 
+const SP243 = [[164.4, -754.9], [152.1, -756.4], [132.4, -760.4], [121.4, -760.1], [109.8, -763.4], [80, -767.4], [65, -768.4], [48.8, -771.4],
+  [24.9, -773.9], [13.2, -777.2], [-12.1, -780.2], [-36, -782.7], [-65.5, -788.1], [-86.4, -790.8], [-108.5, -794.7], [-130.9, -797.2],
+  [-147.4, -798.6], [-172.6, -802.2], [-203.8, -797.6], [-229.5, -789.4]];
 const COZZAROLO = [[-317.1, -848.4], [-310.4, -866.7], [-301, -888.9], [-283, -920], [-244.1, -973.5], [-215.9, -1002.6], [-199.1, -1021.9],
   [-186.9, -1037.1], [-165.4, -1069.7], [-144.1, -1107.7], [-130.2, -1134.3]];
 
@@ -115,12 +132,13 @@ function tratti(m) {
     }
     return out;
   }
-  const [via, mezza] = m.strada === 'cozzarolo' ? [COZZAROLO, 3.9] : [MANZONI, 5];   // mezza carreggiata più la banchina
+  const [via, mezza] = m.strada === 'cozzarolo' ? [COZZAROLO, 3.9] : m.strada === 'sp243' ? [SP243, 7.5] : [MANZONI, 5];   // mezza carreggiata più la banchina
   for (let i = 0; i + 1 < via.length; i++) {
     const A = via[i], B = via[i + 1], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), k = Math.max(1, Math.ceil(L / 3));
     for (let j = 0; j < k; j++) {
       const re = A[0] + (dx * j) / k, rn = A[1] + (dy * j) / k;
-      if (rn > m.a || rn < m.da) continue;
+      const q = m.per === 'e' ? re : rn;                                   // `da`, `a`: nord, o est per le vie che vanno da est a ovest
+      if (q > m.a || q < m.da) continue;
       metti(re - (dy / L) * mezza * m.lato, rn + (dx / L) * mezza * m.lato, re, rn);
     }
   }
@@ -132,18 +150,38 @@ const Periferia = {
 
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
-    if (t.e1 < -340 || t.e0 > 390 || t.n1 < -1120 || t.n0 > -780) return;
+    if (t.e1 < -340 || t.e0 > 390 || t.n1 < -1120 || t.n0 > -740) return;
     this._muri ??= MURI.map((m) => ({ ...m, P: tratti(m), c: new THREE.Color(m.colore), cima: new THREE.Color(m.colore).multiplyScalar(1.08), fuga: new THREE.Color(m.colore).multiplyScalar(0.8) }));
     for (const m of this._muri) {
+      let percorso = 0;
       for (let i = 0; i + 1 < m.P.length; i++) {
         const [e0, n0, re0, rn0] = m.P[i], [e1, n1, re1, rn1] = m.P[i + 1], l = Math.hypot(e1 - e0, n1 - n0);
-        const e = (e0 + e1) / 2, n = (n0 + n1) / 2;
+        const e = (e0 + e1) / 2, n = (n0 + n1) / 2, prima = percorso;
+        percorso += l;
         if (l < 0.1 || l > 8 || Tiles.at(e, n) !== t) continue;
         const u = [(e1 - e0) / l, (n1 - n0) / l], via = Terrain.heightAt((re0 + re1) / 2, (rn0 + rn1) / 2);
         const piede = Math.min(via, Terrain.heightAt(e, n)) - 0.5, cima = via + m.alto + (hash2(Math.round(e), Math.round(n)) - 0.5) * 0.15;
-        const sp = m.sottile ? 0.09 : 0.5;
+        const sp = m.sottile ? 0.09 : m.guardrail || m.alto < 0.1 ? 0.02 : 0.5;
         tb.box(e, n, piede, l + 0.08, cima - piede, sp, u, m.c);
         tb.box(e, n, cima, l + 0.1, 0.18, sp + 0.16, u, m.cima);
+        const dentro = [u[1] * (sp / 2 + 0.04) * m.lato, -u[0] * (sp / 2 + 0.04) * m.lato];       // la faccia verso la via
+        if (m.cippi && Math.floor(prima / m.cippi) !== Math.floor(percorso / m.cippi)) {                // lesena col cippo tondo in cima
+          tb.box(e + dentro[0], n + dentro[1], piede, 0.45, cima - piede, 0.12, u, m.cima);
+          const tondo = (this._tondo ??= new THREE.CylinderGeometry(0.45, 0.45, 0.34, 8, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2).toNonIndexed());
+          tb.addGeometry(tondo.clone().rotateY(Math.atan2(u[1], u[0])).translate(e + dentro[0] * 0.5, cima + 0.18, -(n + dentro[1] * 0.5)), m.cima);
+        }
+        if (m.blocchi) tb.box(e, n, cima + 0.18, 1.1, 0.28, sp + 0.04, u, m.c);                        // i blocchetti sul parapetto
+        if (m.sbarre) {                                                                                 // cancellata: aste e corrente
+          const ferro = (this._ferri ??= new Map()).get(m.sbarre) ?? this._ferri.set(m.sbarre, new THREE.Color(m.sbarre)).get(m.sbarre);
+          const h = 2.5 - m.alto, k = Math.max(1, Math.round(l / 0.45));
+          for (let j = 0; j < k; j++) tb.box(e + u[0] * l * ((j + 0.5) / k - 0.5), n + u[1] * l * ((j + 0.5) / k - 0.5), cima + 0.1, 0.06, h, 0.05, u, ferro);
+          tb.box(e, n, cima + h - 0.25, l + 0.05, 0.07, 0.07, u, ferro);
+        }
+        if (m.guardrail) {
+          const zinco = (this._zinco ??= new THREE.Color('#a4a7aa'));
+          tb.box(e, n, piede, 0.09, via + 0.75 - piede, 0.09, u, zinco);
+          tb.box(e + dentro[0], n + dentro[1], via + 0.45, l + 0.05, 0.3, 0.06, u, zinco);
+        }
         if (m.sterpi) {                                  // gabbioni: la rete e gli sterpi secchi che pendono dal fianco e dalla cima
           const paglia = (this._paglia ??= ['#b39c66', '#9a8656', '#c4ae78'].map((c) => new THREE.Color(c)));
           const nx = u[1] * 0.27 * m.lato, nz = -u[0] * 0.27 * m.lato;                        // verso la via
@@ -163,7 +201,7 @@ const Periferia = {
           for (const q of [-0.3, 0.3]) tb.box(e + u[0] * l * q, n + u[1] * l * q, cima + 0.1, 0.09, 1.1, 0.09, u, blu);
           for (const h of [0.7, 1.15]) tb.box(e, n, cima + h, l + 0.05, 0.06, 0.06, u, blu);
         }
-        if (m.alto > 4) for (const q of [0.33, 0.66]) tb.box(e + u[1] * 0.26, n - u[0] * 0.26, via + m.alto * q, l + 0.06, 0.08, 0.03, u, m.fuga);   // filari e giunti
+        if (m.alto > 3) for (const q of [0.33, 0.66]) tb.box(e + u[1] * 0.26, n - u[0] * 0.26, via + m.alto * q, l + 0.06, 0.08, 0.03, u, m.fuga);   // filari e giunti
         if (m.alto === 10 && i % 3 === 1) tb.box(e + u[1] * 0.27, n - u[0] * 0.27, via + 6.8, 1.6, 1.1, 0.05, u, (this._buio ??= new THREE.Color('#4b4a46')));
       }
     }
