@@ -1,3 +1,16 @@
+**Periferia a mano, ottavo lotto: Via Grazia Deledda, Via Vittorio Bachelet, masseria e rudere (27/12/2026, blocco 11, branch `coda-11-lotto8`)**.
+- Via Grazia Deledda (SV mag 2025): muretto di pietre a mosaico con la ringhiera grigia, il muro di sostegno di cemento coi contrafforti sotto il campo,
+  la palazzina chiara coi balconi rossi (`dati/prospetti.json`). Via Vittorio Bachelet: muro della scuola con la cancellata, siepe, alberelli porpora,
+  due pali verdi.
+- Parcheggio dietro la scuola (**solo satellite**): asfalto, muro, filare, qualche auto e la pensilina coi pannelli.
+- Rudere di tufo con due archi all'angolo fra Via Argentario e Via Rodi (SV ott 2025) col muretto e la lamiera. Masseria di Contrada Salsa (satellite):
+  coperture di lamiera sulla sagoma vera e il muro del cortile.
+- **Indicativi**: estremi, altezze e colori dei muri (±2 m), aperture della palazzina (±1,5 m), posto di auto, pensilina e archi.
+- **Non verificato**: i muri della masseria (dalla strada non si vedono), il parcheggio da terra, le altre case di Via Deledda, Bachelet e Elsa Morante
+  (quella sull'angolo di Via Neruda era impalcata), il terrapieno verde in fondo a Via Deledda (il terreno del diorama non sale come nella realtà).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050, «centro» 454 903,
+  «accelerata» 415 699 triangoli con **75 draw call**, telefono «centro» 343 915; memoria JS in `scarico` fino a 95,2 MB sul PC e 85,5 sul telefono.
+
 **Periferia a mano, settimo lotto: Via Rodi, II Parallela Curtatone e Contrada Salsa (27/12/2026, blocco 11, branch `coda-11-lotto7`)**.
 - **Errore corretto**: l'uliveto n. 4 di `ULIVETI` copriva i seminativi a nord di Contrada Salsa (satellite: campi arati senza ulivi); ora segue i soli
   uliveti visti, più la macchia di ulivi giovani a ovest del Casino Scacchi (n. 9). Niente alberi sparsi nel prato fra Via Rodi e la II Parallela.

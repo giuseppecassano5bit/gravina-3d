@@ -1,6 +1,7 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
+import { DATA } from './dati.js';
 import { Plane, hash2, rng } from './util.js';
 import { Terrain } from './terreno.js';
 
@@ -58,6 +59,12 @@ const VERDE = [
   // lotto 7 (SV mag 2025 e dic 2011): i cespugli alti sul ciglio nord di Via Rodi e gli ulivi dietro la siepe di fichi d'India di Contrada Salsa
   { pts: [[630, -757], [648, -761]], passo: 3.6, s: [1.1, 1.7], toni: ['#5a7a3c', '#6a8440'] },
   { pts: [[968, -866], [983, -882]], passo: 7, s: [1.5, 2], olive: true, toni: ['#4f5d32', '#5a6638'] },
+  // lotto 8 (SV mag 2025, satellite): le piante basse ai piedi del muro di Via Grazia Deledda, gli alberelli dalle foglie porpora
+  // e la siepe di Via Vittorio Bachelet, il filare del parcheggio dietro la scuola
+  { pts: [[824, -645.5], [852, -620]], passo: 2.4, s: [0.3, 0.55], toni: ['#6a8440', '#7d8c62'] },
+  { pts: [[748, -544.5], [779, -515.5]], passo: 8.5, s: [1.3, 1.7], toni: ['#6b3440', '#7a3c44'] },
+  { pts: [[744.5, -541], [777, -510.5]], passo: 2.1, s: [0.7, 1], toni: ['#47663a', '#55753c'] },
+  { pts: [[899, -585], [946, -544]], passo: 7, s: [1.1, 1.5], toni: ['#47663a', '#55753c'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -146,6 +153,15 @@ const MURI = [
   { pts: [[570, -752.5], [597, -754], [601, -741]], via: [0, -5], alto: 1.25, colore: '#cbb68c' },
   { pts: [[642, -761.5], [682, -771.5], [706, -779.5]], via: [-1, -3.8], alto: 0.45, colore: '#b7ab90' },
   { pts: [[923.6, -836.8], [935.2, -850]], via: [-3, -2.6], alto: 0.35, colore: '#b7b2a6', ringhiera: '#8e4436' },
+  // lotto 8: Via Grazia Deledda (SV mag 2025): muretto di pietre a mosaico con la ringhiera grigia e, dietro la fascia d'erba, il muro
+  // di sostegno di cemento sotto il campo; Via Vittorio Bachelet: il muro della scuola con la cancellata; i muri del parcheggio
+  // (satellite); Contrada Salsa 105: la recinzione rossa col muretto chiaro
+  { pts: [[797, -667], [801.8, -663.4], [808.8, -655.4], [820.8, -647.4], [831.8, -636.4], [845.8, -626.4], [855, -619]], via: [-4.75, 5.4], alto: 0.75, colore: '#bcae90', ringhiera: '#8d9094' },
+  { pts: [[820, -655], [823.4, -650.4], [834.4, -639.4], [848.4, -629.4], [861, -618], [873, -606], [888, -592]], via: [-7.4, 8.4], alto: 3.5, colore: '#a9a69d' },
+  { pts: [[746, -542.5], [780, -511.5]], via: [5, -5.5], alto: 1, colore: '#c9ba98', sbarre: '#4b5548' },
+  { pts: [[917, -524], [951, -542], [897, -590]], via: [0.4, 0.4], alto: 1.4, colore: '#bfb8a6' },
+  { pts: [[989.8, -799], [998, -822], [1006, -836]], via: [-3, -1.5], alto: 2.2, colore: '#c3b091' },
+  { pts: [[937, -853], [949, -869]], via: [-4, -3], alto: 0.6, colore: '#d9d5ca', ringhiera: '#8e4436' },
 ];
 
 /** Il prato fra Via Rodi e la II Parallela Curtatone (SV mag 2025 e satellite): solo erba, niente alberi sparsi. */
@@ -270,9 +286,90 @@ const Periferia = {
     for (const [sx, da] of [[4, 5.1], [2.8, 5.45], [1.6, 5.8], [0.6, 6.15]]) box(0, da, sx, 0.36, 0.7, C.tufo);   // timpano a gradini
   },
 
+  /**
+   * Lotto 8: il parcheggio dietro la scuola (satellite) con la pensilina dei pannelli e qualche auto, i contrafforti del muro di Via
+   * Grazia Deledda (SV mag 2025), i pali verdi di Via Bachelet, il rudere di tufo con due archi all'angolo fra Via Argentario e Via Rodi
+   * col muretto e la lamiera (SV ott 2025), le coperture di lamiera della masseria di Contrada Salsa (satellite). Misure indicative.
+   */
+  lotto8(t, tb, Tiles) {
+    if (t.e1 < 470 || t.e0 > 1040 || t.n1 < -860 || t.n0 > -500) return;
+    const C = (this._l8 ??= Object.fromEntries(Object.entries({ asfalto: '#57565a', riga: '#d9d6cc', telaio: '#8b8e92', pannello: '#46597a', auto0: '#c9ccd0', auto1: '#3c3f46',
+      auto2: '#8f2f2a', vetro: '#23272c', cemento: '#9b988f', palo: '#3f5a48', tufo: '#c9ae7e', tufoScuro: '#a98f66', vuoto: '#3a2f22', blocco: '#d8cdb2', lamiera: '#a6a8a6',
+      ruggine: '#9a5f4c', terra: '#a8946c' }).map(([k, v]) => [k, new THREE.Color(v)])));
+    const qui = (e, n) => Tiles.at(e, n) === t;
+    const P = (e, n, su) => [e, Terrain.heightAt(e, n) + su, -n];
+    const lastra = (A, B, D, E, nu, nv, su, colore) => {                      // quadrilatero A-B-E-D appoggiato sul terreno, a maglie
+      const q = (u, v) => [(A[0] + (B[0] - A[0]) * u) * (1 - v) + (D[0] + (E[0] - D[0]) * u) * v, (A[1] + (B[1] - A[1]) * u) * (1 - v) + (D[1] + (E[1] - D[1]) * u) * v];
+      for (let i = 0; i < nu; i++) {
+        for (let j = 0; j < nv; j++) {
+          const [a, b, c, d] = [q(i / nu, j / nv), q((i + 1) / nu, j / nv), q((i + 1) / nu, (j + 1) / nv), q(i / nu, (j + 1) / nv)];
+          if (!qui((a[0] + c[0]) / 2, (a[1] + c[1]) / 2)) continue;
+          tb.quad(P(...a, su), P(...d, su), P(...c, su), P(...b, su), colore, null, [0, 1, 0]);
+          tb.quad(P(...a, su), P(...b, su), P(...c, su), P(...d, su), colore, null, [0, 1, 0]);
+        }
+      }
+    };
+    // parcheggio
+    lastra([879, -560], [917, -524], [897, -590], [950, -542], 14, 12, 0.14, C.asfalto);
+    const u = [0.73, 0.68], v = [0.68, -0.73];                                // u: lungo il lato della scuola, v: verso il campo
+    for (let k = 0; k < 6; k++) {
+      const e = 894 + u[0] * k * 6.5, n = -578 + u[1] * k * 6.5;
+      if (!qui(e, n) || k === 2) continue;
+      const y = Terrain.heightAt(e, n) + 0.3;
+      tb.box(e, n, y, 4, 0.75, 1.8, v, C[`auto${k % 3}`]);
+      tb.box(e - v[0] * 0.3, n - v[1] * 0.3, y + 0.75, 2.2, 0.6, 1.7, v, C.vetro);
+    }
+    if (qui(934, -525)) {
+      const c = [934, -525], y = Terrain.heightAt(...c);
+      tb.box(...c, y + 3, 30, 0.18, 12, v, C.pannello);
+      for (const a of [-12, -4, 4, 12]) for (const b of [-4.5, 4.5]) tb.box(c[0] + v[0] * a + u[0] * b, c[1] + v[1] * a + u[1] * b, y - 0.3, 0.2, 3.3, 0.2, v, C.telaio);
+    }
+    // contrafforti del muro di sostegno di Via Grazia Deledda (verso la strada)
+    const D = [[823.4, -650.4], [834.4, -639.4], [848.4, -629.4], [861, -618], [873, -606], [888, -592]];
+    for (let i = 0; i + 1 < D.length; i++) {
+      const [a, b] = [D[i], D[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+      for (let s = 1; s < L; s += 2.4) {
+        const e = a[0] + w[0] * s - w[1] * 0.34, n = a[1] + w[1] * s + w[0] * 0.34;
+        if (qui(e, n)) tb.box(e, n, Terrain.heightAt(e, n) - 0.5, 0.45, 3.5, 0.2, w, C.cemento);
+      }
+    }
+    for (const [e, n] of [[750, -543], [766, -528]]) if (qui(e, n)) { const y = Terrain.heightAt(e, n) - 0.3; tb.box(e, n, y, 0.18, 6.5, 0.18, u, C.palo); tb.box(e, n, y + 6.4, 0.7, 0.2, 0.3, u, C.palo); }
+    // rudere di Via Argentario: conci di tufo, cima spezzata, due archi ciechi; muretto di cemento, blocchi e lamiera verso Via Rodi
+    const alti = [6.4, 6.8, 6.2, 5.4, 5.8, 4.6, 4.2, 3.4, 3.8, 2.6], w = [0.76, 0.65];
+    for (let k = 0; k < alti.length; k++) {
+      const e = 484.5 + w[0] * k * 1.8, n = -690 + w[1] * k * 1.8;
+      if (!qui(e, n)) continue;
+      const y = Terrain.heightAt(e, n) - 0.3;
+      tb.box(e, n, y, 1.82, alti[k], 0.8, w, k % 3 === 1 ? C.tufoScuro : C.tufo);
+      if (k === 2 || k === 5) for (const [da, sx] of [[0.3, 1.5], [2.4, 1.1], [2.8, 0.6]]) tb.box(e, n, y + da, sx, da < 1 ? 2.1 : 0.4, 0.86, w, C.vuoto);
+    }
+    for (let k = 0; k < 6; k++) {
+      const e = 479.6 + 2.6 * k * w[0], n = -685.3 + 2.6 * k * w[1];
+      if (qui(e, n)) tb.box(e, n, Terrain.heightAt(e, n) - 0.3, 2.65, 1.3, 0.35, w, C.cemento);
+    }
+    for (const [e, n, l, h, sp, colore] of [[479.3, -693, 3.4, 2.2, 0.45, C.blocco], [481.6, -697.6, 6, 2.3, 0.12, C.lamiera]]) {
+      if (qui(e, n)) tb.box(e, n, Terrain.heightAt(e, n) - 0.3, l, h, sp, [0.44, -0.9], colore);
+    }
+    // masseria: sopra la sagoma vera a L la copertura di lamiera con le costole e le chiazze di ruggine
+    const M = DATA.city().find((b) => Math.hypot(b.c[0] - 1007, b.c[1] + 799) < 4);
+    if (M?.top !== undefined && qui(1007, -799)) {
+      const ring = M.rings[0], y = M.top + 0.07;
+      for (const tri of THREE.ShapeUtils.triangulateShape(ring.map(([e, n]) => new THREE.Vector2(e, n)), [])) {
+        const [a, b, c] = tri.map((i) => [ring[i][0], y, -ring[i][1]]);
+        tb.tri(a, b, c, C.lamiera, null, [0, 1, 0]);
+        tb.tri(a, c, b, C.lamiera, null, [0, 1, 0]);
+      }
+      for (let k = 0; k < 16; k++) {                                        // l'ala verso nord-est, da (1009, −777) a (1023, −810)
+        const e = 1008.6 + k * 0.9, n = -779 - k * 2.1;
+        tb.box(e, n, y, 9, k % 4 ? 0.12 : 0.16, 0.35, [0.92, 0.39], hash2(k, 5) < 0.25 ? C.ruggine : C.cemento);
+      }
+    }
+  },
+
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
     this.lotto7(t, tb, Tiles);
+    this.lotto8(t, tb, Tiles);
     if (t.e1 < -340 || t.e0 > 990 || t.n1 < -1120 || t.n0 > -440) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
