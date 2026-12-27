@@ -58,9 +58,13 @@ const Muri = {
             tb.box(e - u[0] * lungo / 2, n - u[1] * lungo / 2, y - 0.1, 0.09, 0.85, 0.09, u, C.ferro);
             tb.box(e, n, y + 0.45, lungo + 0.02, 0.3, 0.07, u, C.ferro);
           } else if (tipo === 4) {
-            for (let c = 0; c < 2; c++) {                                   // due ciuffi irregolari, sfalsati
-              const g = (h * (c ? 7 : 3)) % 1, q = (g - 0.5) * 2, ee = e - u[1] * q + u[0] * (c - 0.5) * 0.7, nn = n + u[0] * q + u[1] * (c - 0.5) * 0.7, r = 0.3 + g * 0.3, alt = r * (1.7 + ((g * 5) % 1) * 1.2);
-              tb.addGeometry(giro.clone().rotateY(g * 6.3).scale(r, alt, r).translate(ee, Terrain.heightAt(ee, nn) + alt * 0.6, -nn), g > 0.45 ? C.secco : C.secco2);
+            for (let c = 0; c < 9; c++) {                                   // ciuffo di steli secchi, piegati e sparsi
+              const g = (h * (c + 2) * 7.31) % 1, q = (g - 0.5) * 2, v = ((g * 13) % 1 - 0.5) * lungo;
+              const ee = e - u[1] * q + u[0] * v, nn = n + u[0] * q + u[1] * v, yy = Terrain.heightAt(ee, nn) - 0.05, a = g * 40;
+              const alt = 0.7 + ((g * 5) % 1) * 1.1, w = 0.13, dx = Math.cos(a), dz = Math.sin(a);
+              const A = [ee - dx * w, yy, -nn - dz * w], B = [ee + dx * w, yy, -nn + dz * w], T = [ee - dz * alt * 0.35, yy + alt, -nn + dx * alt * 0.35], col = g > 0.45 ? C.secco : C.secco2;
+              tb.tri(A, B, T, col, null, [-dz, 0.3, dx]);
+              tb.tri(B, A, T, col, null, [dz, 0.3, -dx]);
             }
           } else if (tipo === 6) {
             tb.box(e, n, y - 0.1, 0.09, 1.5, 0.09, u, C.palo);
