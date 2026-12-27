@@ -19230,6 +19230,95 @@
       {"t":"f","x":[6,14,18.4],"y":4.4,"w":1.5,"h":1.6,"p":"#c9c6bd"},
       {"t":"f","x":[6,14,18.4],"y":7.7,"w":1.5,"h":1.6,"p":"#c9c6bd"}
     ]
+  },
+  {
+    "fonte": "SV Via Rodi, mag 2025 (pano 40.810269,16.423349)",
+    "nota": "Lotto 7. Il capannone bianco a est di Via Rodi (SV mag 2025, pano 40.810269,16.423349 e 40.810066,16.422540): due corpi senza balconi, poche finestrelle; quello a sud-est con l'ultimo piano di mattoni. Misure indicative.",
+    "a": [855.2,-789.8],
+    "b": [865.2,-798.5],
+    "alto": 14.2,
+    "muro": "#dddbd4",
+    "base": [1.4,"#c4c0b5"],
+    "apri": [
+      {"t":"f","x":[8.4],"y":3.2,"w":0.6,"h":0.7,"p":"#77756e"},
+      {"t":"f","x":[8.4],"y":7,"w":0.6,"h":0.7,"p":"#77756e"}
+    ]
+  },
+  {
+    "fonte": "SV Via Rodi, mag 2025 (pano 40.810269,16.423349)",
+    "nota": "Lotto 7. Il capannone bianco a est di Via Rodi (SV mag 2025, pano 40.810269,16.423349 e 40.810066,16.422540): due corpi senza balconi, poche finestrelle; quello a sud-est con l'ultimo piano di mattoni. Misure indicative.",
+    "a": [865.2,-798.5],
+    "b": [876.8,-811.5],
+    "alto": 14.2,
+    "muro": "#d3d0c6",
+    "base": [1.4,"#bbb6aa"],
+    "cornici": [[10.6,3.6,0.03,"#b98b62"]],
+    "apri": [
+      {"t":"f","x":[3,7.5,11.5,14.5],"y":4.2,"w":0.45,"h":0.55,"p":"#77756e"},
+      {"t":"f","x":[9],"y":11.8,"w":1.1,"h":0.9,"p":"#77756e"}
+    ]
+  },
+  {
+    "fonte": "SV Via Rodi, mag 2025 (pano 40.810100,16.423550)",
+    "nota": "Lotto 7. Il capannone bianco a est di Via Rodi (SV mag 2025, pano 40.810269,16.423349 e 40.810066,16.422540): due corpi senza balconi, poche finestrelle; quello a sud-est con l'ultimo piano di mattoni. Misure indicative.",
+    "a": [876.8,-811.5],
+    "b": [883.8,-802.2],
+    "alto": 14.2,
+    "muro": "#d3d0c6",
+    "base": [1.4,"#bbb6aa"],
+    "cornici": [[10.6,3.6,0.03,"#b98b62"]],
+    "apri": [{"t":"f","x":[3,7],"y":5,"w":0.45,"h":0.55,"p":"#77756e"}]
+  },
+  {
+    "fonte": "SV II Parallela Curtatone, mag 2025 (pano 40.811191,16.422896)",
+    "nota": "II Parallela Curtatone: il fianco cieco di conci di tufo e il fronte color salmone col portone di garage e tre balconi (SV mag 2025).",
+    "a": [772,-700.2],
+    "b": [785.8,-684.2],
+    "alto": 14.8,
+    "muro": "#c9b48b",
+    "base": [2.2,"#b7a582"],
+    "apri": []
+  },
+  {
+    "fonte": "SV II Parallela Curtatone, mag 2025 (pano 40.811191,16.422896)",
+    "nota": "II Parallela Curtatone: il fianco cieco di conci di tufo e il fronte color salmone col portone di garage e tre balconi (SV mag 2025).",
+    "a": [785.8,-684.2],
+    "b": [780.8,-677.8],
+    "alto": 14.8,
+    "muro": "#d79a80",
+    "balconi": [
+      [0.5,7.6,4.3,0.45,"#a9574a","#3b3330"],
+      [0.5,7.6,7.8,0.45,"#a9574a","#3b3330"],
+      [0.5,7.6,11.2,0.45,"#a9574a","#3b3330"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3],"y":0,"w":2.4,"h":3.8,"p":"#5f4a3c"},
+      {"t":"porta","x":[6.4],"y":0,"w":1,"h":2.4,"p":"#8a8d90"},
+      {"t":"pf","x":[4],"y":4.5,"w":1.2,"h":2.3,"p":"#6d5a4a"},
+      {"t":"pf","x":[4],"y":8,"w":1.2,"h":2.3,"p":"#6d5a4a"},
+      {"t":"pf","x":[4],"y":11.4,"w":1.2,"h":2.3,"p":"#6d5a4a"}
+    ]
+  },
+  {
+    "fonte": "SV 105 Contrada Salsa, mag 2025 (pano 40.809786,16.424447)",
+    "nota": "Contrada Salsa 105: portico su pilastri con la porta murata e la serranda, balconi con la ringhiera rossa (SV mag 2025).",
+    "a": [925.2,-836],
+    "b": [936.5,-848.8],
+    "alto": 8.8,
+    "muro": "#dbd9d1",
+    "cornici": [[3.3,0.3,0.3,"#c9c5ba"]],
+    "lesene": [
+      [2.6,0,3.3,0.4,"#cfccc2"],
+      [9.6,0,3.3,0.4,"#cfccc2"],
+      [16.2,0,3.3,0.4,"#cfccc2"]
+    ],
+    "balconi": [[0.3,16.7,3.6,0.4,"#c9c5ba","#9a4636"]],
+    "apri": [
+      {"t":"porta","x":[1.3],"y":0,"w":0.9,"h":2.1,"p":"#b9b6ad"},
+      {"t":"garage","x":[6],"y":0,"w":3.4,"h":2.9,"p":"#c3c1b8"},
+      {"t":"garage","x":[12.8],"y":0,"w":2.4,"h":2.7,"p":"#8f9296"},
+      {"t":"pf","x":[3.5,8.5,13.5],"y":3.8,"w":1.2,"h":2.3,"p":"#8a7a66"}
+    ]
   }
 ]
 }

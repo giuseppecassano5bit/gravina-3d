@@ -131,6 +131,7 @@ const Scenery = {
     let count = 0;
     spots.forEach((t, posto) => {
       const i = t.id ?? posto;
+      if (!t.cono && Periferia.prato(t.e, t.n)) return;              // lotto 7: il prato di Via Rodi (dopo il caso, gli altri alberi restano uguali)
       if (Tiles.light && hash2(i, 31) < 0.5) return;
       const g = Terrain.heightAt(t.e, t.n), rot = hash2(i, 5) * TAU, tb = Tiles.builderAt(t.e, t.n, 'alberi');
       if (t.cono) {                                     // blocco 11: i cipressi del viale del cimitero
