@@ -1,3 +1,15 @@
+**Periferia a mano, nono lotto: il margine sud (27/12/2026, blocco 11, branch `coda-11-lotto9`)**.
+- Case sul bordo (SV mag 2025, `dati/prospetti.json`): i fianchi ciechi col telaio di cemento e i mattoni a vista di Via Giovanni Bovio e Via Torquato
+  Tasso, il fianco di tufo e il retro di blocchi grigi, la casa ocra coi pilastri a righe (Bovio 53) e il piano terra di cemento del 71.
+- Terrazzamenti verso i Pigni (satellite 19z): muri a secco, l'uliveto a filari (`ULIVETI` n. 10), ulivi radi sulle altre terrazze, la macchia a
+  nord-ovest e i filari degli orti. Recinzioni di pali e filo lungo i campi, un lampione, un palo di legno e la piccola pala eolica.
+- **Indicativi**: estremi e altezze dei muri e delle facciate (±2 m), contorni dell'uliveto e degli orti (il satellite è spostato di 8–12 m),
+  passo delle recinzioni, posto di pali e pala eolica.
+- **Non verificato**: i terrazzamenti e gli orti da terra, le facciate su strada degli altri civici di Bovio e Tasso, Via Creta e Via Ettore
+  Fieramosca (guardate solo dall'imbocco), il capannone bianco di Via Tasso.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050, «centro» 454 903,
+  «accelerata» 415 699 triangoli con **75 draw call**, telefono «centro» 343 915; memoria JS in `scarico` fino a 95,8 MB sul PC e 85,6 sul telefono.
+
 **Periferia a mano, ottavo lotto: Via Grazia Deledda, Via Vittorio Bachelet, masseria e rudere (27/12/2026, blocco 11, branch `coda-11-lotto8`)**.
 - Via Grazia Deledda (SV mag 2025): muretto di pietre a mosaico con la ringhiera grigia, il muro di sostegno di cemento coi contrafforti sotto il campo,
   la palazzina chiara coi balconi rossi (`dati/prospetti.json`). Via Vittorio Bachelet: muro della scuola con la cancellata, siepe, alberelli porpora,
