@@ -1,3 +1,17 @@
+**Periferia a mano, quinto lotto: Viale Cimitero e Via Carrara (27/12/2026, blocco 11, branch `coda-11-lotto5`)**.
+- Viale Cimitero (SV apr 2025): muro bianco del cimitero con le lesene gialle e i cippi, l'ingresso con la pensilina e le due lame di cemento, i
+  cipressi sui due marciapiedi (tipo nuovo `cono` in `VERDE`), il muraglione di tufo a nord, il muro col portale di tufo, la cancellata blu e il muro
+  dipinto con la rete gialla (macchie di colore, senza figure né scritte).
+- Via Carrara (SV mag 2022): la casa a due piani del civico 1 (`dati/prospetti.json`) e il muro di pietre a mosaico di fronte.
+- **Indicativi**: ingresso, lame e portale (misure a occhio dai panorami), altezze ed estremi dei muri, cipressi (passo 7,5 m); il muro del cimitero è
+  più vicino alla strada che dal vero (7,2 m dall'asse) perché le cappelle dei dati arrivano quasi sulla via.
+- **Non verificato**: i capannoni di Via Carrara e del deposito di marmi (le sagome nei dati non si abbinano con certezza ai panorami; Via Carrara ha
+  un solo punto Street View, del 2022), l'edificio verde e quello bianco quadrato sul lato nord-est del viale (colori non modellati).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88 (al primo lancio era scaduta col Mac carico), `pages`, `prestazioni` e
+  `scarico` verdi. PC «alta» 495 016 e «centro» 454 903 triangoli, telefono «centro» 343 915, **75 draw call** in «accelerata»; memoria JS nel giro di
+  `scarico` fino a 95,4 MB sul PC e 85,2 sul telefono.
+
+
 **Periferia a mano, quarto lotto: la SP243 lungo il lato nord delle cave (27/12/2026, blocco 11, branch `coda-11-lotto4`)**.
 - Lato nord (SV ott 2025): il muro del cimitero in conci di tufo con le lesene e i cippi tondi (est −128…112), il tratto di cemento (−168…−128) e
   quello di tufo più alto a ovest (−214…−168).
