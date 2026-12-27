@@ -368,6 +368,13 @@ nessuna istanza fissa e nessuna draw call in più.
 * **Bordi** (`STRADE_BORDI`, `Muri.bordiCave`, solo da vicino): muro di tufo, muretto di cemento con la rete, guardrail, sterpaglia,
   alberi giovani e la torretta di tufo, visti su Street View di ottobre 2025; estremi, altezze e colori indicativi.
 
+### Periferia a mano (coda 11, 27/12/2026)
+
+* La periferia si rifinisce zona per zona in `src/periferia.js`: `VERDE` (contorni o linee con passo e raggio delle chiome, entrano negli alberi
+  di `Scenery.trees`, quindi istanze con la versione lontana) e `MURI` (nella mesh dei riquadri, solo da vicino). Altezze e fronti veri stanno nelle
+  tabelle di sempre (`LIVELLI`, `dati/prospetti.json`), una casa per volta.
+* Il confronto si fa con la vista ortogonale dall'alto alla stessa scala del satellite (1 px = 0,256 m a zoom 19).
+
 ### Dal Ponte Acquedotto allo Stadio (branch `canyon-nord-ponte`, 14/12/2026)
 
 Stesso metodo, dalla CTR (fogli 454132 e 454131) e dal DTM, confrontato con quattro viste di Google Earth del committente (6 giugno 2024,

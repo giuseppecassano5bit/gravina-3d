@@ -1,4 +1,5 @@
 // Sezione 6e del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
+import { Periferia } from './periferia.js';
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, angleDiff, clamp, fbm, hash2, lerp } from './util.js';
@@ -1346,6 +1347,7 @@ const Tiles = {
     CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
     Muri.muretti(t, tb, this);                        // coda 08: muretti a secco a nord-ovest, solo da vicino
     Muri.bordiCave(t, tb, this);                      // coda 04: muri, reti e guardrail lungo le vie sotto le cave
+    Periferia.build(t, tb, this);                     // blocco 11: muri visti lungo Via Manzoni
     LuoghiBosco.build(t, tb, this);                    // area Quercus, masseria e Torrente Pentecchia
     Pinete.build(t, tb, this);                         // Pineta Vecchia, Grottesolagne e boschi della lama
     const s3 = tb.n;                                   // da qui: parti comuni

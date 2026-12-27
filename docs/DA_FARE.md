@@ -1,3 +1,18 @@
+**Periferia a mano, primo lotto: Via Manzoni sotto le cave (27/12/2026, blocco 11 della coda, branch `coda-11-periferia`)**.
+- Vegetazione messa a mano dal satellite (`src/periferia.js`, `VERDE`): boschetto nella fossa ovest, fascia di alberi fra SP53 e muro, ciuffi e siepe
+  sul lato est della cava, uliveto a filari a nord-ovest della marmeria, giardino di arbusti e siepe lungo la SP53.
+- Case: quattro altezze sbagliate corrette in `LIVELLI` (due palazzine di 17–18 m che non esistono; il civico 3 da 13,8 a 10,5 m; il corpo basso con la
+  porta blu). Due fronti veri in `dati/prospetti.json` (civico 3 e la casa gialla).
+- Muri lungo Via Manzoni visti su Street View (`MURI`): cemento, tufo alto e basso, la parete bianca del capannone, solo da vicino.
+- **Indicativi**: posizioni del verde ±3 m, specie, passi e misure delle piante; estremi, altezze e colori dei muri; posizione lungo il muro e
+  misure delle aperture dei due fronti (±1 m).
+- **Non verificato**: piani e colori delle altre case (capannoni e tettoie di marmeria, supermercato e depositi: tante sagome sono «tettoie» in
+  Overture e non si capisce quale corrisponda alla foto); il fronte bianco e giallo visto dal civico 9 (ESE); Contrada Cozzarolo oltre i bordi già fatti;
+  le case sulla SP53, Via Fosse Ardeatine, Via XXX e Via Guido D'Orso.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 016 e «centro»
+  454 903 triangoli, telefono «centro» 343 915, massimo 75 draw call (al limite); memoria JS nel giro di `scarico` fino a 94,7 MB sul PC e 84,4 sul telefono.
+
+
 **Facciate di Via XXIV Maggio, Matteotti e Fighera (26/12/2026, blocco 06, branch `coda-6-giro4`)**: 33 righe nuove (838 in tutto), ognuna guardata con `confronto.mjs`.
 - Via Ventiquattro Maggio dal n. 8 al n. 58 circa sui due lati (22 righe); Via Matteotti lato nord 45–67 e lato sud 48–68 (6 righe); Via Fighera 37–41, 58, il palazzo d'angolo su Piazza Scacchi e il fabbricato di fronte (5 righe).
 - **Non verificato**: posizioni lungo il muro ±1 m (il contorno OSM corre spesso sul filo dei balconi e i punti dei panorami hanno errore di 1–2 m); porte-finestre nascoste dai solai dei piani alti indicative; bugne, pergole, tettoie, panni, insegne e cavi non modellati.

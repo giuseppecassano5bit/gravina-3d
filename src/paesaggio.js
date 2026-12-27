@@ -1,4 +1,5 @@
 // Sezione 6c del vecchio index.html unico, divisa con tools/spezza.mjs (refactor v2, passo 5b).
+import { Periferia } from './periferia.js';
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from './config.js';
 import { Plane, TAU, fbm, hash2, lerp, rng } from './util.js';
@@ -124,6 +125,8 @@ const Scenery = {
       const s = olive ? 1.5 + r() * 0.7 : 1.0 + r() * 1.3, tone = olive ? '#4f5d32' : r() < 0.5 ? '#6d7c3f' : '#7f8a4a';
       if (free(e, n, Math.max(2, s * 1.12 + 0.6))) spots.push({ e, n, s, tone, olive, id: 2000 + k });
     }
+    // blocco 11: la vegetazione della periferia messa a mano (src/periferia.js)
+    for (const t of Periferia.verdeSpots()) if (free(t.e, t.n, Math.max(1.5, t.s + 0.6))) spots.push(t);
     const shapes = Tiles.treeShapes(), bark = new THREE.Color('#6b4a33'), c = new THREE.Color();
     let count = 0;
     spots.forEach((t, posto) => {
