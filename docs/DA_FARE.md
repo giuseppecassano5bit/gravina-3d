@@ -1,3 +1,9 @@
+**Periferia a mano, sedicesimo lotto: Via Galilei e Via Tiziano (27/12/2026, blocco 11, branch `coda-11-lotto16`)**.
+- Palazzina bianca a logge con le fioriere (SV ott 2025, `dati/prospetti.json`), siepe in Via Tiziano, filare nel campo a est, piazzale asfaltato.
+- **Indicativi**: aperture (±2 m), posto del filare e del piazzale.
+- **Non verificato**: i campi fino a Via Borsellino e il suo filare di alberi, le altre palazzine di Via Galilei e Via Tiziano, la scuola Soranno.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada.
+
 **Periferia a mano, quindicesimo lotto: Via Bari verso est (27/12/2026, blocco 11, branch `coda-11-lotto15`)**.
 - Via Bari (SV ott 2025): il fronte del 203 (piano terra di pietra con le vetrine, balconi), i conci ai piedi del pendio a sud, la lamiera del
   cantiere a nord, i pini sul pendio.
