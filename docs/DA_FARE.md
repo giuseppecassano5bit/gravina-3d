@@ -1,3 +1,14 @@
+**Periferia a mano, quindicesimo lotto: Via Bari verso est (27/12/2026, blocco 11, branch `coda-11-lotto15`)**.
+- Via Bari (SV ott 2025): il fronte del 203 (piano terra di pietra con le vetrine, balconi), i conci ai piedi del pendio a sud, la lamiera del
+  cantiere a nord, i pini sul pendio.
+- **Errore corretto**: i tornanti di terra del colle dell'Acquedotto (quattordicesimo lotto) erano spostati di qualche decina di metri; riletti sul
+  satellite a 18z.
+- **Indicativi**: estremi e altezze dei muri, aperture del 203, tracciato dei tornanti (±8 m), pini.
+- **Non modellati**: insegne e cartelloni (niente pubblicità), la gru e i ponteggi (provvisori), il distributore oltre alla pensilina già presente.
+- **Non verificato**: la Masseria Epitaffio (sul satellite non si vede un fabbricato dove sta l'etichetta), le case oltre il limite est, il lato
+  nord di Via Bari oltre il cantiere.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada; vedi sotto le altre.
+
 **Periferia a mano, quattordicesimo lotto: Via Palermo, Via Don Luigi Sturzo, Via Ragusa (27/12/2026, blocco 11, branch `coda-11-lotto14`)**.
 - Le ultime case verso i campi (SV mag 2025, `dati/prospetti.json`): la palazzina crema di Via Palermo, le due di Via Don Luigi Sturzo, quella
   sull'angolo di Via Ragusa; i muri chiari in fondo a Via Palermo e verso Via Bari; la rete e i fiori gialli del campo di Via Ragusa.
