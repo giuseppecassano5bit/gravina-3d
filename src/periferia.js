@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { DATA } from './dati.js';
 import { Plane, hash2, rng } from './util.js';
@@ -80,6 +80,10 @@ const VERDE = [
   { pts: [[350.5, -1055], [368, -1083]], passo: 13, s: [0.9, 1.1], cono: true, toni: ['#34502f', '#3d5a34'] },
   { pts: [[371.5, -996]], s: [1, 1.1], cono: true, toni: ['#34502f'] },
   { pts: [[367, -1008]], s: [2.6, 3], toni: ['#47663a'] },
+  // lotto 12 (SV ott 2025): la siepe alta di conifere davanti ai palazzi rosa sulla SP201, gli alberi chiari e il cedro del parcheggio
+  { pts: [[1322, -309], [1350, -334]], passo: 1.9, s: [1.2, 1.6], toni: ['#47663a', '#55753c', '#3e5c34'] },
+  { pts: [[1370, -344], [1384, -352]], passo: 7, s: [2, 2.4], toni: ['#8a9a3a', '#7f9436'] },
+  { pts: [[1392, -339]], s: [2.6, 2.8], toni: ['#34502f'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -193,6 +197,10 @@ const MURI = [
   { pts: [[411.5, -1135.6], [448.5, -1191.6], [456.5, -1208]], via: [-5.5, -3.4], alto: 2.4, colore: '#bfae8a', ringhiera: '#8e3b30' },
   { pts: [[350.8, -1063.3], [400.8, -1142.3], [437.8, -1198.3]], via: [4.4, 2.7], alto: 0.02, colore: '#8d877a', guardrail: true },
   { pts: [[376.8, -964], [371, -989]], via: [5.4, -1.3], alto: 1.7, colore: '#dcd8ce', cima: '#8d9092' },
+  // lotto 12: la ringhiera marrone dei palazzi rosa sulla SP201; in fondo a Via Montale il muro di tufo e la cancellata arrugginita (SV ott 2025)
+  { pts: [[1318, -299], [1327, -300.5], [1396, -318]], via: [-3, -6], alto: 0.8, colore: '#cfc8bc', ringhiera: '#7a3c34' },
+  { pts: [[809, -392.5], [820, -390]], via: [-2, -5], alto: 2.2, colore: '#c9b48b' },
+  { pts: [[820, -391], [827, -402], [841, -410]], via: [-5, -2], alto: 0.35, colore: '#b9b2a2', sbarre: '#7a4a36', su: 1.3 },
   { pts: [[989.8, -799], [998, -822], [1006, -836]], via: [-3, -1.5], alto: 2.2, colore: '#c3b091' },
   { pts: [[937, -853], [949, -869]], via: [-4, -3], alto: 0.6, colore: '#d9d5ca', ringhiera: '#8e4436' },
 ];
@@ -540,6 +548,40 @@ const Periferia = {
     }
   },
 
+  /**
+   * Lotto 12: la carrareccia di terra che va alla masseria fra i campi (OSM, satellite), i lampioni della SP201 sul lato dei campi e il
+   * canneto al bordo della strada (SV ott 2025). Posizioni e misure indicative.
+   */
+  lotto12(t, tb, Tiles) {
+    if (t.e1 < 1100 || t.e0 > 1450 || t.n1 < -600 || t.n0 > -180) return;
+    const C = (this._l12 ??= Object.fromEntries(Object.entries({ terra: '#c6ae86', palo: '#9a9d9f', luce: '#e6e3d8', canna: '#7d9440', canna2: '#97a84e', canna3: '#b0a866' }).map(([k, v]) => [k, new THREE.Color(v)])));
+    const qui = (e, n) => Tiles.at(e, n) === t;
+    const P = (e, n, su) => [e, Terrain.heightAt(e, n) + su, -n];
+    const foglio = (a, b, c, d, colore) => { tb.quad(a, b, c, d, colore); tb.quad(d, c, b, a, colore); };
+    const via = [[1178, -198], [1172, -208], [1136, -249], [1117, -271], [1113, -286], [1121, -299], [1170, -350], [1188, -370], [1214, -424], [1243, -482], [1245, -504],
+      [1221, -524], [1195, -551], [1171, -561], [1152, -564], [1136, -575]];
+    for (let i = 0; i + 1 < via.length; i++) {
+      const [a, b] = [via[i], via[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], o = [-w[1], w[0]], k = Math.ceil(L / 4);
+      for (let j = 0; j < k; j++) {
+        const Q = (s, d) => [a[0] + w[0] * s + o[0] * d, a[1] + w[1] * s + o[1] * d], s0 = (L * j) / k, s1 = (L * (j + 1)) / k;
+        if (qui(...Q((s0 + s1) / 2, 0))) foglio(P(...Q(s0, -1.5), 0.14), P(...Q(s1, -1.5), 0.14), P(...Q(s1, 1.5), 0.14), P(...Q(s0, 1.5), 0.14), C.terra);
+      }
+    }
+    for (const [e, n] of [[1194, -217], [1217, -236], [1241, -255], [1265, -274], [1290, -295], [1314, -316], [1340, -337], [1361, -356], [1380, -388]]) {
+      if (!qui(e, n)) continue;
+      const y = Terrain.heightAt(e, n) - 0.3;
+      tb.box(e, n, y, 0.18, 8, 0.18, [1, 0], C.palo);
+      tb.box(e + 0.4, n + 0.5, y + 7.9, 1.2, 0.14, 0.24, [0.62, 0.78], C.luce);
+    }
+    for (let k = 0; k < 220; k++) {                                        // il canneto
+      const u = hash2(k, 31), v = hash2(k, 57), e = 1404 + 17 * u + 3 * v, n = -445 - 15 * u - 6 * v;
+      if (!qui(e, n)) continue;
+      const y = Terrain.heightAt(e, n) - 0.1, h = 2 + hash2(k, 71) * 1.6, a = hash2(k, 83) * 3.14, dx = Math.cos(a) * 0.22, dn = Math.sin(a) * 0.22, pende = (hash2(k, 97) - 0.5) * 0.7;
+      const A = [e - dx, y, -(n - dn)], B = [e + dx, y, -(n + dn)], T = [e + pende, y + h, -(n + pende * 0.6)], col = [C.canna, C.canna2, C.canna3][k % 3];
+      tb.tri(A, B, T, col); tb.tri(B, A, T, col);
+    }
+  },
+
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
     this.lotto7(t, tb, Tiles);
@@ -547,7 +589,8 @@ const Periferia = {
     this.lotto9(t, tb, Tiles);
     this.lotto10(t, tb, Tiles);
     this.lotto11(t, tb, Tiles);
-    if (t.e1 < -340 || t.e0 > 990 || t.n1 < -1220 || t.n0 > -440) return;
+    this.lotto12(t, tb, Tiles);
+    if (t.e1 < -340 || t.e0 > 1420 || t.n1 < -1220 || t.n0 > -260) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
     this.portale(t, tb, Tiles);
