@@ -7,7 +7,8 @@
 - **Non modellati**: insegne e cartelloni (niente pubblicità), la gru e i ponteggi (provvisori), il distributore oltre alla pensilina già presente.
 - **Non verificato**: la Masseria Epitaffio (sul satellite non si vede un fabbricato dove sta l'etichetta), le case oltre il limite est, il lato
   nord di Via Bari oltre il cantiere.
-- Prove: `simula` 0 case e nessun dettaglio sulla strada; vedi sotto le altre.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi, 75 draw call in «accelerata».
+- **Memoria JS sopra il tetto** (annotata): in `scarico` 98,9 MB sul PC (tetto 96) e 89,7 sul telefono.
 
 **Periferia a mano, quattordicesimo lotto: Via Palermo, Via Don Luigi Sturzo, Via Ragusa (27/12/2026, blocco 11, branch `coda-11-lotto14`)**.
 - Le ultime case verso i campi (SV mag 2025, `dati/prospetti.json`): la palazzina crema di Via Palermo, le due di Via Don Luigi Sturzo, quella
