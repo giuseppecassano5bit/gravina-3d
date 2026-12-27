@@ -1,3 +1,13 @@
+**Periferia a mano, diciassettesimo lotto: filare di Via Falcone e Borsellino e scuola Soranno (28/12/2026, blocco 11, branch `coda-11-lotto17`)**.
+- Il filare sul lato sud-ovest di Via Falcone e Borsellino, gli alberi a nord della scuola Soranno e il muro di cinta verso i campi.
+- **Solo satellite** (Google 18z): niente Street View in questo lotto. Posti, altezza del muro e colore indicativi (±5 m).
+- **Non verificato**: il muro e la cancellata da terra, i campi fino a Via Tiziano (sentieri e recinti visibili sul satellite, non modellati), i
+  palazzi oltre Via Borsellino.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi; 75 draw call in «accelerata»,
+  memoria JS in `scarico` 98,9 MB sul PC (tetto 96, annotata) e 90,4 sul telefono.
+- **Proposta per il lotto 18**: oltre Via Falcone e Borsellino (i palazzi coi tetti rossi a est della strada, la rotonda con Via Bari), guardati su
+  Street View uno per uno.
+
 **Periferia a mano, sedicesimo lotto: Via Galilei e Via Tiziano (27/12/2026, blocco 11, branch `coda-11-lotto16`)**.
 - Palazzina bianca a logge con le fioriere (SV ott 2025, `dati/prospetti.json`), siepe in Via Tiziano, filare nel campo a est, piazzale asfaltato.
 - **Indicativi**: aperture (±2 m), posto del filare e del piazzale.
