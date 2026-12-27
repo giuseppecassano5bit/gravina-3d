@@ -1,3 +1,17 @@
+**Periferia a mano, tredicesimo lotto: Via Guardialto Piccolo, Via Montegrappa, Via Cosenza e Via Ragusa (27/12/2026, blocco 11, branch `coda-11-lotto13`)**.
+- Via Guardialto Piccolo (SV ott 2025): i fronti nord dei palazzi rosa (`dati/prospetti.json`), la fila di conifere, il muro a secco coi cespugli,
+  gli uliveti giovani attorno al punto panoramico (satellite).
+- Via Montegrappa (SV mag 2025): muro verde con la cancellata. Via Cosenza: muro di blocchi di tufo col cancello rosso. Via Ragusa: il palazzo di
+  blocchi di tufo mai intonacato in mezzo al campo e la rete.
+- **Indicativi**: aperture dei palazzi (±2 m), estremi e altezze dei muri (il cancello e il muro di Via Cosenza sono arretrati di qualche metro),
+  contorni degli uliveti.
+- **Non verificato**: Via Istria, le case sul bordo di Via Palermo e Via Don Luigi Sturzo, il punto panoramico visto da vicino (Street View è
+  nella via accanto), gli uliveti da terra.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050, «centro» 454 903,
+  «accelerata» 415 779 triangoli con **75 draw call**, telefono «centro» 343 915.
+- **Memoria JS sopra il tetto**: in `scarico` fino a **98,5 MB sul PC** (tetto 96) e 88,1 sul telefono. Il peso viene dai balconi dei palazzi nei
+  prospetti (una sbarra = un parallelepipedo); per abbassarlo senza togliere nulla servirebbero le ringhiere a istanze in `Details.prospetti`.
+
 **Periferia a mano, dodicesimo lotto: il margine nord-est fino alla SP201 (27/12/2026, blocco 11, branch `coda-11-lotto12`)**.
 - SP201 / Via Guardialto (SV ott 2025): i palazzi rosa col piano terra di mattoni, i balconi e le fasce bianche (`dati/prospetti.json`), la ringhiera
   marrone, la siepe di conifere, gli alberi del parcheggio, i lampioni sul lato dei campi, il canneto.
