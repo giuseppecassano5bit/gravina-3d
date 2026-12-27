@@ -1,3 +1,18 @@
+**Periferia a mano, sesto lotto: Via Loreto e Via Goito (27/12/2026, blocco 11, branch `coda-11-lotto6`)**.
+- Muri (SV mag e ott 2025, giu 2022): il muraglione di tufo a nord-ovest di Via Loreto e il muro intonacato verso Via San Sebastiano; in Via Goito il
+  muro di tufo imbiancato col cancello di lamiera (le scritte non sono riportate) e il muretto del piazzale.
+- Depositi di marmo fra Via Goito e Via Loreto: blocchi in file, solo da vicino (satellite). Sterpaglia in fondo a Via Lecce, cespugli radi a ovest di
+  Via Goito. I cipressi di Via Loreto c'erano già (blocco 10).
+- Case: Via Goito 35 (gialla, portone verde, tre balconi) e 57 (bianca, colonne e serrande), in `dati/prospetti.json`.
+- **Indicativi**: estremi, altezze e colori dei muri; passo e misure dei blocchi di marmo; aperture e posto lungo il muro delle due case (±1,5 m;
+  balconi ridotti a 45 cm per non sporgere sulla via).
+- **Non verificato**: Via Mentana e Via Lecce (guardate: palazzine di 4–5 piani e campo incolto; piani e colori non modellati casa per casa), la casa
+  accanto al civico 35, il muro di tufo lungo il vicolo a destra del civico 57, le case di Via Loreto.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050 e «centro»
+  454 903 triangoli, telefono «centro» 343 915, **75 draw call** in «accelerata»; memoria JS nel giro di `scarico` fino a 95,5 MB sul PC e 85,6 sul
+  telefono (limite 96: margine quasi finito).
+
+
 **Periferia a mano, quinto lotto: Viale Cimitero e Via Carrara (27/12/2026, blocco 11, branch `coda-11-lotto5`)**.
 - Viale Cimitero (SV apr 2025): muro bianco del cimitero con le lesene gialle e i cippi, l'ingresso con la pensilina e le due lame di cemento, i
   cipressi sui due marciapiedi (tipo nuovo `cono` in `VERDE`), il muraglione di tufo a nord, il muro col portale di tufo, la cancellata blu e il muro
