@@ -1,3 +1,14 @@
+**Periferia a mano, undicesimo lotto: fine della vicinale, marmeria, sud di Via Fosse Ardeatine (27/12/2026, blocco 11, branch `coda-11-lotto11`)**.
+- Vicinale dei Pigni (SV ott 2025): la strada prosegue fino al margine della zolla, col muro di tufo diroccato e il cancello di ferro, la villa bianca
+  con cornici e persiane rosse e il suo steccato. Marmeria: lastre accatastate nel piazzale (solo satellite).
+- Via Fosse Ardeatine e SP53 (SV apr e ott 2025): pini e cipressi sul ciglio ovest, guardrail, la vecchia casa arancio, il muro di sostegno con la
+  ringhiera rossa, il muro chiaro e la rete del campo nel tratto nord.
+- **Indicativi**: estremi, altezze e colori di muri e facciate (±2–3 m), filari di alberi, posto delle lastre.
+- **Non verificato**: il piazzale della marmeria e i capannoni da terra, il centro di raccolta comunale, gli svincoli con la SS96.
+- **Fuori dalla zolla** (non modellati): il tiro a segno e la vicinale oltre il margine, a sud-est di Italmarmi.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050, «centro» 454 903,
+  «accelerata» 415 779 triangoli con **75 draw call**, telefono «centro» 343 915; memoria JS in `scarico` fino a 95,8 MB sul PC e 85,8 sul telefono.
+
 **Periferia a mano, decimo lotto: la vicinale dei Pigni, Via Creta e Via Fieramosca (27/12/2026, blocco 11, branch `coda-11-lotto10`)**.
 - Strada vicinale dei Pigni (SV ott 2025): la strada (Viale dei Pini in OSM, mancava dal diorama: si disegna, non si percorre) fra i muretti con la
   rete metallica, i pali della luce, il piazzale di terra del cantiere a ovest coi mucchi e i pilastri di tufo, il pino a ombrello, a est il portale,
