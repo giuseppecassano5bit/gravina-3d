@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Tredicesimo: Via Guardialto Piccolo, Via Montegrappa, il fondo di Via Cosenza e Via Ragusa. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Tredicesimo: Via Guardialto Piccolo, Via Montegrappa, il fondo di Via Cosenza e Via Ragusa. Quattordicesimo: il fondo di Via Palermo, Via Don Luigi Sturzo e Via Ragusa, e il serpentone dell'Acquedotto. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { DATA } from './dati.js';
 import { Plane, hash2, rng } from './util.js';
@@ -90,6 +90,9 @@ const VERDE = [
   { pts: [[1664, -210], [1758, -222], [1752, -272], [1668, -258]], passo: 11, s: [0.7, 1.1], olive: true, toni: ['#5a6638', '#6a7a44'] },
   { pts: [[1542, -330], [1612, -345], [1603, -405], [1538, -388]], passo: 11, s: [0.7, 1.1], olive: true, toni: ['#5a6638', '#6a7a44'] },
   { pts: [[1516, -242], [1598, -265]], passo: 3.2, s: [0.6, 1.1], toni: ['#8a8a3a', '#7d8c4a', '#6a8440'] },
+  // lotto 14 (satellite; SV ott 2025 da Via Bari): i pini sul colle dell'Acquedotto; i fiori gialli lungo la rete di Via Ragusa (SV mag 2025)
+  { pts: [[1612, -8], [1650, -2], [1682, -30], [1668, -48], [1622, -38]], passo: 8.5, s: [2, 3.2], toni: ['#34502f', '#3e5c34', '#47663a'] },
+  { pts: [[1008.5, -261], [1024, -277]], passo: 1.3, s: [0.22, 0.38], toni: ['#c8b23a', '#a8a83a', '#6a8440'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -214,6 +217,9 @@ const MURI = [
   // (cancello e muro arretrati di qualche metro dalle carreggiate)
   { pts: [[885, -349.5], [887, -352.5]], via: [-3.8, -2.6], alto: 0.2, colore: '#8a6a52', sbarre: '#8e3b30', su: 1.9 },
   { pts: [[887.3, -353], [893, -361.5]], via: [-3.8, -2.6], alto: 2.2, colore: '#c9b48b' },
+  // lotto 14: i muri chiari in fondo a Via Palermo e lungo il lato est delle ultime case verso Via Bari (SV mag e ott 2025)
+  { pts: [[1511, -180], [1513.5, -150]], via: [-5, 0], alto: 2.6, colore: '#dcd8cc', cima: '#b9b4a8' },
+  { pts: [[1509, -92], [1516, -62], [1523, -28]], via: [-5, 1], alto: 2.2, colore: '#e2ded2', cima: '#b9b4a8' },
   { pts: [[989.8, -799], [998, -822], [1006, -836]], via: [-3, -1.5], alto: 2.2, colore: '#c3b091' },
   { pts: [[937, -853], [949, -869]], via: [-4, -3], alto: 0.6, colore: '#d9d5ca', ringhiera: '#8e4436' },
 ];
@@ -615,6 +621,32 @@ const Periferia = {
     }
   },
 
+  /**
+   * Lotto 14: le strade di terra a tornanti del colle dell'Acquedotto (satellite) e la rete del campo in fondo a Via Ragusa (SV mag 2025).
+   */
+  lotto14(t, tb, Tiles) {
+    if (t.e1 < 990 || t.e0 > 1730 || t.n1 < -290 || t.n0 > 30) return;
+    const C = (this._l14 ??= ['#c6ae86', '#6f6a5e', '#8d8b84'].map((c) => new THREE.Color(c)));
+    const foglio = (a, b, c, d, colore) => { tb.quad(a, b, c, d, colore); tb.quad(d, c, b, a, colore); };
+    const P = (e, n, su) => [e, Terrain.heightAt(e, n) + su, -n];
+    const via = [[1614, 17], [1655, 20], [1685, 15], [1645, 4], [1616, 4], [1655, -9], [1711, -11], [1703, -26], [1650, -26]];
+    for (let i = 0; i + 1 < via.length; i++) {
+      const [a, b] = [via[i], via[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], o = [-w[1], w[0]], k = Math.ceil(L / 5);
+      for (let j = 0; j < k; j++) {
+        const Q = (s, d) => [a[0] + w[0] * s + o[0] * d, a[1] + w[1] * s + o[1] * d], s0 = (L * j) / k, s1 = (L * (j + 1)) / k;
+        if (Tiles.at(...Q((s0 + s1) / 2, 0)) === t) foglio(P(...Q(s0, -1.6), 0.18), P(...Q(s1, -1.6), 0.18), P(...Q(s1, 1.6), 0.18), P(...Q(s0, 1.6), 0.18), C[0]);
+      }
+    }
+    const a = [1009, -259.5], b = [1025.5, -276.5], L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], k = Math.round(L / 2.4);
+    for (let j = 0; j < k; j++) {
+      const q = (s) => [a[0] + w[0] * s, a[1] + w[1] * s], [e, n] = q((L * (j + 0.5)) / k);
+      if (Tiles.at(e, n) !== t) continue;
+      const y = Terrain.heightAt(e, n) - 0.15, [e0, n0] = q((L * j) / k), [e1, n1] = q((L * (j + 1)) / k);
+      foglio([e - w[0] * 0.05, y, -(n - w[1] * 0.05)], [e + w[0] * 0.05, y, -(n + w[1] * 0.05)], [e + w[0] * 0.05, y + 1.5, -(n + w[1] * 0.05)], [e - w[0] * 0.05, y + 1.5, -(n - w[1] * 0.05)], C[1]);
+      for (const h of [0.6, 1.35]) foglio([e0, y + h, -n0], [e1, y + h, -n1], [e1, y + h + 0.03, -n1], [e0, y + h + 0.03, -n0], C[2]);
+    }
+  },
+
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
     this.lotto7(t, tb, Tiles);
@@ -624,7 +656,8 @@ const Periferia = {
     this.lotto11(t, tb, Tiles);
     this.lotto12(t, tb, Tiles);
     this.lotto13(t, tb, Tiles);
-    if (t.e1 < -340 || t.e0 > 1670 || t.n1 < -1220 || t.n0 > -190) return;
+    this.lotto14(t, tb, Tiles);
+    if (t.e1 < -340 || t.e0 > 1670 || t.n1 < -1220 || t.n0 > -20) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
     this.portale(t, tb, Tiles);
