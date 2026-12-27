@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { DATA } from './dati.js';
 import { Plane, hash2, rng } from './util.js';
@@ -70,8 +70,10 @@ const VERDE = [
   { pts: [[532, -983], [665, -912], [674, -931], [545, -1005]], passo: 10, s: [1, 1.7], olive: true, toni: ['#5a6638', '#6a7a44'] },
   { pts: [[576, -1050], [650, -1010], [683, -1040], [611, -1081]], passo: 10, s: [0.9, 1.5], olive: true, toni: ['#5a6638', '#6a7a44'] },
   { pts: [[540, -902], [574, -882], [598, -906], [562, -948], [541, -938]], passo: 6.5, s: [1.8, 2.8], toni: ['#3e5c34', '#47663a', '#55753c'] },
-  ...[0, 1, 2, 3, 4].map((k) => ({ pts: [[514 + 2.4 * k, -1036 + 1.6 * k], [530 + 2.4 * k, -1061 + 1.6 * k]], passo: 1.6, s: [0.25, 0.4], toni: ['#6a8440', '#7f8a4a'] })),
-  ...[0, 1, 2, 3].map((k) => ({ pts: [[479 + 2 * k, -988 + 2.6 * k], [506 + 2 * k, -1004 + 2.6 * k]], passo: 1.8, s: [0.25, 0.4], toni: ['#6a8440', '#55753c'] })),
+  // lotto 10 (SV ott 2025): il pino a ombrello all'inizio della vicinale dei Pigni, gli alberi da frutto e i cespugli sui terrazzamenti a est
+  { pts: [[486.5, -936]], s: [3.2, 3.4], toni: ['#47663a'] },
+  { pts: [[502, -943], [518, -936], [542, -980], [526, -989]], passo: 5.5, s: [1.1, 1.9], olive: true, toni: ['#55753c', '#6a8440', '#5a6638'] },
+  { pts: [[551, -1022], [567, -1013], [576, -1028], [560, -1039]], passo: 4.2, s: [0.6, 1.2], toni: ['#55753c', '#6a8440', '#7d8c4a'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -173,6 +175,10 @@ const MURI = [
   { pts: [[554, -1038.6], [582, -1022]], via: [0.3, -0.3], alto: 1.5, colore: '#a89c80' },
   { pts: [[617.8, -1023.3], [653.6, -1000.3]], via: [0.3, -0.3], alto: 1.5, colore: '#a89c80' },
   { pts: [[677.9, -932.1], [695, -966], [660, -996]], via: [0.3, -0.3], alto: 1.2, colore: '#a89c80' },
+  // lotto 10: il muro alto dell'ex mattatoio e i muri a gradoni dei terrazzamenti accanto alla vicinale dei Pigni
+  { pts: [[375, -1058], [422, -1032], [475, -1065], [429, -1101], [375, -1058]], via: [0.3, -0.3], alto: 3.1, colore: '#cbb791' },
+  { pts: [[538, -1019], [552, -1011], [566, -1003]], via: [0.3, -0.3], alto: 2.2, colore: '#9d958a' },
+  { pts: [[540, -1024], [556, -1015]], via: [0.3, -0.3], alto: 1.1, colore: '#cfc7b4' },
   { pts: [[989.8, -799], [998, -822], [1006, -836]], via: [-3, -1.5], alto: 2.2, colore: '#c3b091' },
   { pts: [[937, -853], [949, -869]], via: [-4, -3], alto: 0.6, colore: '#d9d5ca', ringhiera: '#8e4436' },
 ];
@@ -416,11 +422,86 @@ const Periferia = {
     }
   },
 
+  /**
+   * Lotto 10 (SV ott 2025, satellite): la strada vicinale dei Pigni (Viale dei Pini in OSM: si disegna, non si percorre) fra i muretti
+   * con la rete metallica, i pali della luce, il piazzale di terra del cantiere coi mucchi e i pilastri di tufo, il portale e il rudere
+   * sul lato est. Posizioni e misure indicative.
+   */
+  lotto10(t, tb, Tiles) {
+    if (t.e1 < 440 || t.e0 > 600 || t.n1 < -1120 || t.n0 > -900) return;
+    const C = (this._l10 ??= Object.fromEntries(Object.entries({ asfalto: '#605e5c', muretto: '#cfc6b0', ferro: '#8d9296', sabbia: '#c9b48c', terra: '#b29a70', tufo: '#d0bd92', tufo2: '#bfa97c',
+      palo: '#aaa79e', luce: '#e8e4d8', porta: '#7d6a55' }).map(([k, v]) => [k, new THREE.Color(v)])));
+    const qui = (e, n) => Tiles.at(e, n) === t;
+    const P = (e, n, su) => [e, Terrain.heightAt(e, n) + su, -n];
+    const foglio = (a, b, c, d, colore) => { tb.quad(a, b, c, d, colore); tb.quad(d, c, b, a, colore); };
+    const via = [[479.5, -919], [500, -951], [522.6, -990], [542, -1025], [566, -1070], [582, -1099]];
+    for (let i = 0; i + 1 < via.length; i++) {
+      const [a, b] = [via[i], via[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], o = [-w[1], w[0]], k = Math.ceil(L / 3);
+      for (let j = 0; j < k; j++) {
+        const [s0, s1] = [(L * j) / k, (L * (j + 1)) / k], Q = (s, d) => [a[0] + w[0] * s + o[0] * d, a[1] + w[1] * s + o[1] * d], M = Q((s0 + s1) / 2, 0);
+        if (!qui(...M)) continue;
+        foglio(P(...Q(s0, -2.1), 0.16), P(...Q(s1, -2.1), 0.16), P(...Q(s1, 2.1), 0.16), P(...Q(s0, 2.1), 0.16), C.asfalto);
+        for (const d of [-2.5, 2.5]) {                                        // muretto basso e rete
+          const m = Q((s0 + s1) / 2, d), y = Terrain.heightAt(...m);
+          tb.box(...m, y - 0.3, s1 - s0 + 0.05, 0.85, 0.3, w, C.muretto);
+          const A = Q(s0, d), B = Q(s1, d);
+          for (const h of [0.95, 1.65]) foglio([A[0], y + h, -A[1]], [B[0], y + h, -B[1]], [B[0], y + h + 0.06, -B[1]], [A[0], y + h + 0.06, -A[1]], C.ferro);
+          for (const q of [0.25, 0.75]) {
+            const p = Q(s0 + (s1 - s0) * q, d), R = [p[0] - w[0] * 0.035, p[1] - w[1] * 0.035], S = [p[0] + w[0] * 0.035, p[1] + w[1] * 0.035];
+            foglio([R[0], y + 0.5, -R[1]], [S[0], y + 0.5, -S[1]], [S[0], y + 1.75, -S[1]], [R[0], y + 1.75, -R[1]], C.ferro);
+          }
+        }
+      }
+    }
+    // pali della luce sul lato ovest
+    for (const [e, n] of [[497, -951.5], [515.5, -983], [535, -1018], [555, -1056]]) {
+      if (!qui(e, n)) continue;
+      const y = Terrain.heightAt(e, n) - 0.3;
+      tb.box(e, n, y, 0.22, 7.5, 0.22, [1, 0], C.palo);
+      tb.box(e + 0.4, n + 0.2, y + 7.4, 0.9, 0.12, 0.2, [0.88, 0.48], C.luce);
+    }
+    // il piazzale di terra a ovest, coi mucchi e i pilastri
+    const Q = [[477, -940], [465, -962], [493, -1003], [502, -1052], [541, -1088], [562, -1068], [520, -992], [498, -952]];
+    const tri = THREE.ShapeUtils.triangulateShape(Q.map(([e, n]) => new THREE.Vector2(e, n)), []);
+    const pezzi = (a, b, c, k) => {
+      if (k > 0) {
+        const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ab = m(a, b), bc = m(b, c), ca = m(c, a);
+        for (const T of [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]) pezzi(...T, k - 1);
+        return;
+      }
+      if (!qui((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3)) return;
+      const [A, B, D] = [P(...a, 0.1), P(...b, 0.1), P(...c, 0.1)];
+      tb.tri(A, B, D, C.sabbia, null, [0, 1, 0]);
+      tb.tri(A, D, B, C.sabbia, null, [0, 1, 0]);
+    };
+    for (const [i, j, k] of tri) pezzi(Q[i], Q[j], Q[k], 3);
+    const mucchio = (this._mucchio ??= new THREE.ConeGeometry(1, 1, 7));
+    for (const [e, n, r, h] of [[492, -990, 6, 2.6], [499, -1003, 4, 1.8], [508, -1028, 5, 2], [487, -976, 3, 1.2]]) {
+      if (qui(e, n)) tb.addGeometry(mucchio.clone().scale(r, h, r * 0.8).translate(e, Terrain.heightAt(e, n) + h / 2, -n), C.terra);
+    }
+    for (const [e, n, h] of [[541, -1074, 3.2], [527, -1064, 3], [505, -1036, 2.8], [495, -1022, 2.6]]) {
+      if (!qui(e, n)) continue;
+      const y = Terrain.heightAt(e, n) - 0.3;
+      tb.box(e, n, y, 0.8, h, 0.8, [1, 0], C.tufo);
+      tb.box(e, n, y + h, 1, 0.25, 1, [1, 0], C.tufo2);
+    }
+    // lato est: il portale coi pilastri di tufo e il rudere col cancello di lamiera
+    const w = [0.48, -0.877], o = [0.877, 0.48];                              // lungo la strada (verso sud-est) e verso est
+    const pezzo = (e, n, l, h, sp, colore, da = -0.3) => { if (qui(e, n)) tb.box(e, n, Terrain.heightAt(e, n) + da, l, h, sp, w, colore); };
+    for (const [e, n] of [[537.3, -1012], [568.8, -1064.6]]) { pezzo(e, n, 1.1, 4.3, 1.1, C.tufo); pezzo(e, n, 1.35, 0.3, 1.35, C.tufo2, 4); }
+    for (const [s, l, h] of [[-4.5, 4, 3.4], [-9, 4.5, 2.6], [-14, 5, 4.4], [-19, 4, 3.2]]) {
+      const e = 568.8 + w[0] * s + o[0] * 0.2, n = -1064.6 + w[1] * s + o[1] * 0.2;
+      pezzo(e, n, l, h, 0.6, s === -14 ? C.tufo2 : C.tufo);
+    }
+    pezzo(568.8 - w[0] * 1.6, -1064.6 - w[1] * 1.6, 1.8, 2.8, 0.1, C.porta);
+  },
+
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
     this.lotto7(t, tb, Tiles);
     this.lotto8(t, tb, Tiles);
     this.lotto9(t, tb, Tiles);
+    this.lotto10(t, tb, Tiles);
     if (t.e1 < -340 || t.e0 > 990 || t.n1 < -1120 || t.n0 > -440) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
