@@ -168,6 +168,7 @@ const VIE_ARREDO = [
   { via: 'Via Indipendenza', lati: ['sud'], tipo: 'palo', est: [750, 1100], passo: 60 },           // 55 e 1 Via F.P. Schubert
   { via: 'Via Fazzatoia', lati: ['est'], tipo: 'palo', nord: [820, 900], passo: 45 },              // 32
   { via: 'Via Lecce', lati: ['est'], tipo: 'palo', nord: [-560, -500], passo: 45 },                // 9 Via Lecce
+  { via: "Via Guido D'Orso", tipo: 'sospesa', est: [350, 420], passo: 40 },                        // blocco 11: 32 Via G. D'Orso
   { via: 'Via Cassese', lati: ['est'], tipo: 'dissuasore', nord: [68, 108], passo: 3 },            // 29 Via P. Cassese (gen 2012): paletti neri
 ];
 /**

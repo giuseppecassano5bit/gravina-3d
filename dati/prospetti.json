@@ -19150,6 +19150,25 @@
       {"t":"pf","x":[3,5.5,9],"y":3.2,"w":1.1,"h":2.3,"p":"#8a6448"},
       {"t":"pf","x":[3,7,11],"y":6.2,"w":1.1,"h":2.2,"p":"#8a6448"}
     ]
+  },
+  {
+    "fonte": "SV 1 Via Fosse Ardeatine, apr 2025 (pano 40.8093915,16.4182127)",
+    "nota": "1 Via Fosse Ardeatine (SV apr 2025, pano 40.8093915,16.4182127): fianco est del palazzo di conci di tufo, piano terra cieco, due piani con porte-finestre sui balconi di ferro a riquadri, pluviale. Posizioni e misure ±1,5 m (indicative).",
+    "a": [396.8,-897.1],
+    "b": [401.1,-886],
+    "alto": 11.6,
+    "muro": "#cbb389",
+    "cornici": [[11,0.5,0.35,"#a78f6a"]],
+    "balconi": [
+      [6,11,4.45,0.6,"#b59f7a","#8a5a44"],
+      [0.6,6,7.5,0.6,"#b59f7a","#8a5a44"],
+      [7.6,11.2,7.5,0.6,"#b59f7a","#8a5a44"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.2],"y":4.6,"w":1.2,"h":1.5,"c":"#d6c29a","p":"#d8d4c8"},
+      {"t":"pf","x":[9.4],"y":4.45,"w":1.2,"h":2.3,"c":"#d6c29a","p":"#d8d4c8"},
+      {"t":"pf","x":[3.2,9.8],"y":7.5,"w":1.2,"h":2.3,"c":"#d6c29a","p":"#8e5146"}
+    ]
   }
 ]
 }
