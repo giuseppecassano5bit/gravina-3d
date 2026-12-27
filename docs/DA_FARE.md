@@ -6,6 +6,20 @@
   i fronti corti. I numeri F sono quelli di `node tools/facciata.mjs fronti --via "…"` di questo giro (cambiano quando si aggiungono righe).
 - Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni` 88/88, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 328 e «centro» 455 215 triangoli, telefono «centro» 344 227, massimo 74 draw call; memoria JS nel giro di `scarico` fino a 94,1 MB sul PC e 84 sul telefono (tutto entro i limiti; `scarico` e `prestazioni` misurati prima dell'ultimo ritocco a un balcone).
 
+**Cave a sud e vie per arrivarci (27/12/2026, blocco 04 della coda, branch `coda-4-cave`, con `origin/main` unito: né push né PR)**: dettagli in
+`docs/DESIGN.md`, «Cave a sud».
+- Fatto: riquadro nuovo `cave-sud`; fondo e lato est della fossa rettangolare e sperone a est del piazzale dalla CTR (fino a nord −1269);
+  Via Alessandro Manzoni e Contrada Cozzarolo percorribili (anello reale con la città), coi muri, le reti, il guardrail, la sterpaglia, gli alberi
+  giovani e la torretta di tufo visti su Street View (ott 2025). Chiusa la voce «Parete sud delle cave tagliata».
+- Decorativa: Via Manzoni oltre l'incrocio con Cozzarolo (scende alla SS96 e lì finisce nella zolla). La **SS96 non si disegna** (non entra
+  nella rete: i suoi tratti escono dalla zolla).
+- **Indicativi**: estremi, altezze e colori dei bordi; posto e misure della torretta; contorno del piazzale a est; le pareti girano a 4 m dal
+  bordo delle due vie (in OSM stanno qualche metro di qua dei muri della CTR del 2006). **Non verificato**: stato di oggi delle cave, capannoni e
+  casotti senza sagoma, muri dentro le cave, filari e colture dei campi (a sud di nord −1000 c'è solo il colore del suolo, non i confini).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni`, `scarico` e `giunture` verdi; `difetti` sotto 26
+  e galleggia 11, come prima. PC «alta» 495 016, «centro» 454 903 triangoli, 75 draw call;
+  telefono «centro» 343 915; memoria JS nel giro di `scarico` fino a 94,2 MB.
+
 **Vie viste dal vero, nono lotto (26/12/2026, blocco 10 della coda, branch `coda-10-lotto7`)**: diciassette vie.
 - Modellati: alberelli in Via Ragni, Padova e Fazzatoia; lampade sospese in Via Pisa, Solferino e Livorno; pali in Via Ragni, Guida, Indipendenza,
   Fazzatoia e Lecce. Via Pompei, Mameli, Pola, D'Annunzio, Filzi, Pupilli, Arezzo e Sciesa: niente da cambiare.
