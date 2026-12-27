@@ -55,6 +55,9 @@
   Dal branch `bosco-reale` il rilievo di quelle due zone è quello vero del DTM, abbassato in blocco; gli sterrati della CTR si vedono ma non si
   percorrono. Limiti approvati per quel branch: 96 MB di memoria JS nel giro di `scarico` e 75 draw call sul PC.
   Nessun'altra via si comprime: la strada del P.I.P. - Zona Artigianale resta a scala reale.
+- **Cave a sud (coda 04, approvato dal committente il 26/12/2026: «che siano reali anche le strade per arrivarci»)**: Via
+  Alessandro Manzoni e Contrada Cozzarolo (OSM) si percorrono perché chiudono un anello con la città; stanno anche nei due riquadri in
+  cima alla zolla del bosco che la strada compressa non tocca (`STRADE_CAVE`), senza sovrapporsi a lei. I bordi (`STRADE_BORDI`) da Street View.
 - **A piedi nel bosco** (blocco L): i sentieri reali OSM attorno all'area Quercus
   (`QUERCUS_SENTIERI` in `genera_dati.py`) si percorrono con la figurina, come nel centro storico.
 - **Acceleratore** (blocco E): su PC Shift tenuto premuto. Dal blocco 4.5 (decisione del committente del 16/10/2026)

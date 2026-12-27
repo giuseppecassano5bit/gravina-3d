@@ -23,6 +23,67 @@ const Muri = {
   },
 
   /**
+   * Coda 04: i bordi di Contrada Cozzarolo e Via Manzoni sotto le cave (GEO.bordi_cave, da Street View ottobre 2025), solo da vicino.
+   * 1 muro a secco di tufo, 2 muretto di cemento con la rete su pali rossi, 3 guardrail, 4 sterpaglia alta, 5 la torretta di tufo,
+   * 6 alberi giovani coi paletti. Misure e colori INDICATIVI. Il piede segue il terreno sulla linea (mai giù nella cava).
+   */
+  bordiCave(t, tb, Tiles) {
+    if (!GEO.bordi_cave || t.e0 >= 360 || t.e1 <= -360 || t.n0 >= -720 || t.n1 <= -1380) return;
+    const C = this._cave ??= Object.fromEntries(Object.entries({
+      tufo: '#bfa97f', cima: '#cfbd93', cemento: '#b7b1a2', palo: '#8b4a38', filo: '#77756d', ferro: '#9a9da0', secco: '#a3905f',
+      secco2: '#877a4c', tronco: '#6e5338', foglia: '#6f7f45', torre: '#cbb385', tetto: '#b49f74', buio: '#3b3126',
+    }).map(([k, v]) => [k, new THREE.Color(v)]));
+    const giro = this._ciuffo ??= new THREE.IcosahedronGeometry(1, 0).toNonIndexed();
+    const ciuffo = (e, n, y, rx, ry, colore) => tb.addGeometry(giro.clone().scale(rx, ry, rx).translate(e, y, -n), colore);
+    for (const [tipo, ...f] of GEO.bordi_cave) {
+      if (tipo === 5) { this._torretta(t, tb, Tiles, f, C); continue; }
+      const P = DATA.pairs(f), passo = [0, 5, 3, 2, 1.1, 0, 4.5][tipo];
+      let k = 0;
+      for (let i = 0; i + 1 < P.length; i++) {
+        const [ae, an] = P[i], [be, bn] = P[i + 1], l = Math.hypot(be - ae, bn - an);
+        if (l < 0.3) continue;
+        const u = [(be - ae) / l, (bn - an) / l], m = Math.max(1, Math.round(l / passo));
+        for (let j = 0; j < m; j++, k++) {
+          const e = ae + u[0] * (l * (j + 0.5)) / m, n = an + u[1] * (l * (j + 0.5)) / m;
+          if (Tiles.at(e, n) !== t) continue;
+          const y = Terrain.heightAt(e, n), lungo = l / m, h = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1;
+          if (tipo === 1) {
+            tb.box(e, n, y - 0.5, lungo + 0.04, 1.75 + h * 0.06, 0.45, u, C.tufo);
+            tb.box(e, n, y + 1.25 + h * 0.06, lungo + 0.04, 0.14, 0.55, u, C.cima);
+          } else if (tipo === 2) {
+            tb.box(e, n, y - 0.4, lungo + 0.04, 1.2, 0.3, u, C.cemento);
+            tb.box(e - u[0] * lungo / 2, n - u[1] * lungo / 2, y + 0.8, 0.08, 1.5, 0.08, u, C.palo);
+            for (const q of [1.3, 1.75, 2.2]) tb.box(e, n, y + q, lungo, 0.035, 0.035, u, C.filo);
+          } else if (tipo === 3) {
+            tb.box(e - u[0] * lungo / 2, n - u[1] * lungo / 2, y - 0.1, 0.09, 0.85, 0.09, u, C.ferro);
+            tb.box(e, n, y + 0.45, lungo + 0.02, 0.3, 0.07, u, C.ferro);
+          } else if (tipo === 4) {
+            for (let c = 0; c < 2; c++) {                                   // due ciuffi irregolari, sfalsati
+              const g = (h * (c ? 7 : 3)) % 1, q = (g - 0.5) * 2, ee = e - u[1] * q + u[0] * (c - 0.5) * 0.7, nn = n + u[0] * q + u[1] * (c - 0.5) * 0.7, r = 0.3 + g * 0.3, alt = r * (1.7 + ((g * 5) % 1) * 1.2);
+              tb.addGeometry(giro.clone().rotateY(g * 6.3).scale(r, alt, r).translate(ee, Terrain.heightAt(ee, nn) + alt * 0.6, -nn), g > 0.45 ? C.secco : C.secco2);
+            }
+          } else if (tipo === 6) {
+            tb.box(e, n, y - 0.1, 0.09, 1.5, 0.09, u, C.palo);
+            const ee = e + u[0] * 1.4, nn = n + u[1] * 1.4, yy = Terrain.heightAt(ee, nn);
+            tb.box(ee, nn, yy - 0.1, 0.18, 1.2, 0.18, u, C.tronco);
+            ciuffo(ee, nn, yy + 1.6 + h * 0.3, 0.75 + h * 0.3, 0.8, C.foglia);
+          }
+        }
+      }
+    }
+  },
+
+  _torretta(t, tb, Tiles, [e, n, gradi], C) {
+    if (Tiles.at(e, n) !== t) return;
+    const a = (gradi * Math.PI) / 180, u = [-Math.sin(a), Math.cos(a)], y = Terrain.heightAt(e, n) - 0.4;    // u: lungo la via
+    tb.box(e, n, y, 4.6, 6.8, 4.2, u, C.torre);
+    tb.box(e, n, y + 6.8, 4.9, 0.22, 4.5, u, C.tetto);
+    const fe = e - Math.cos(a) * 2.12, fn = n - Math.sin(a) * 2.12;                                          // il fronte verso la via
+    tb.box(fe, fn, y + 5.2, 2.2, 0.5, 0.06, u, C.buio);
+    tb.box(fe, fn, y + 3.0, 4.62, 0.16, 0.1, u, C.cima);
+  },
+
+  /**
    * Muro lungo la linea P ([est, nord]…) che segue il terreno, solo le campate del riquadro t. `alto` m sul terreno più alto dei due
    * lati, `spess` mezzo spessore, `passo` campata da vicino, `colore` e `cima` THREE.Color; `pannelli`: colori alternati per campata.
    */

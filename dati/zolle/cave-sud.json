@@ -1,0 +1,9 @@
+{
+  "_nota": "Generato da tools/zolle.py: non modificare a mano (formato in testa allo script).",
+  "versione": 1,
+  "id": "cave-sud",
+  "origine": [40.8174,16.4134],
+  "base": [-1800,-2580],
+  "quote": {"fini":[{"zolla":"cave-sud","e0":-360,"n0":-1380,"passo":15,"nx":17,"ny":17,"q":0.25,"dati":"_GPPPRTVVTRPNJImB0BgBxHPPNPPRVVRRNJGoB2BiBlIRPNLJNRTTTNNIoB4BiB5ITPLJHJLRVRRLGqB4BkBrJTRLJFHJNRTPNIqB4BkB5JTRPJFHHNNRNNIsB6BkBjKXTPJHHHJNNNJKsB6BkBpKbVRLHHHJJNJHEUcStKZVVPJHHHJLHFDBBBzKVVTRNJHHJHFDDBBB5KTVTRNLHHHFDDDBBAjLRTRTNLHHDDDBDAABtLRRRRNLHFBBBBBCBA7LNRPRNJFDAACEADJHpMNNPPJJDBEGICFNLJ3MLNNLJDAGGEBJNJJJjNLNLHFIICHJJFFJJL"}]},
+  "edifici": {"q":0.25,"nomi":[],"indici":"","dati":""}
+}

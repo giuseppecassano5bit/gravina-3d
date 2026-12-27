@@ -108,7 +108,12 @@ VIVAIO_SUD = (-600, -120, -2580, -2340)   # blocco M2: la vasca grande del vivai
 # fondo a ZOLLE ed ELENCO_ZOLLE, e i suoi edifici in fondo all'elenco (`dopo_quelli_di_prima`): l'indice fa da seme all'aspetto.
 PORTA_EST = (2040, 2280, 60, 300)         # la rotatoria fra Via Bari e Via Falcone e Borsellino (1 riquadro)
 NORD_OVEST = (-1800, -840, 780, 1980)     # Via Madonna della Stella, Contrada Sant'Angelo, strada provinciale e Via Spinazzola (4 × 5)
-NUOVE = (PORTA_EST, NORD_OVEST)
+# Cave a sud (coda 04, 26/12/2026): il riquadro a ovest della zolla del bosco, per la Contrada Cozzarolo che passa sotto le cave.
+# Le cave stesse, da est −120 in poi, stanno nei due riquadri in cima alla zolla del bosco che la strada compressa non tocca (solo vie
+# vere e campi): lì valgono le vie reali come in città (STRADE_CAVE) e il terreno delle cave (CAVE_ZONE, FASCIA_CAVE).
+CAVE_SUD = (-360, -120, -1380, -1140)     # 1 riquadro
+STRADE_CAVE = (-360, 300, -1380, -1140)   # m: dove le vie vere entrano nella rete anche se la zolla è quella del bosco
+NUOVE = (PORTA_EST, NORD_OVEST, CAVE_SUD)
 ZOLLE = (AREA, PIP, BOSCO, VIVAIO, VIVAIO_SUD, *NUOVE)
 BOSCHI = (BOSCO, VIVAIO, VIVAIO_SUD)      # zolle del bosco: paesaggio compresso
 # Fase 4, blocco 8: le zolle descritte nei dati (GEO.meta.elenco_zolle, stesso ordine di GEO.meta.zolle). `tipo` dice al codice
@@ -123,6 +128,7 @@ ELENCO_ZOLLE = (
     ('vivaio-sud', 'Vasca grande del vivaio', 'bosco', 'compressa', VIVAIO_SUD),
     ('porta-est', 'Ingresso est, Via Bari', 'citta', 'reale', PORTA_EST),
     ('nord-ovest', 'Contrada Sant’Angelo e valle della Gravina', 'citta', 'reale', NORD_OVEST),
+    ('cave-sud', 'Cave di tufo e Contrada Cozzarolo', 'citta', 'reale', CAVE_SUD),
 )
 assert tuple(z[4] for z in ELENCO_ZOLLE) == ZOLLE
 BOUND = (-1800, 2760, -2580, 1980)        # rettangolo delle zolle: origine e griglie di GEO (multipli di TILE dall'angolo di prima, −840)
@@ -285,7 +291,7 @@ def zone_mask(E, N, pad):
 
 # Città, P.I.P. e zolle dell'anello prendono vie ed edifici reali; nell'appendice del bosco c'è solo la strada compressa.
 CITY_ZONE = zone_union((AREA, PIP, *NUOVE))
-CITY_ROADS = zone_union((AREA, PIP, *NUOVE), ROAD_MARGIN)
+CITY_ROADS = zone_union((AREA, PIP, *NUOVE, STRADE_CAVE), ROAD_MARGIN)
 ALL_ROADS = zone_union(ZOLLE, ROAD_MARGIN)
 
 
@@ -469,6 +475,9 @@ def rail_lines(segments):
             if s.get('subtype') == 'rail' and s.get('class') in ('narrow_gauge', 'standard_gauge')]
 
 
+NOMI_OSM = {682777056: 'Contrada Cozzarolo'}      # coda 04: senza nome in OSM; il nome è quello di Google Maps (cartografia e Street View)
+
+
 def build_edges(segments, connectors):
     """Spezza i segmenti Overture nei loro connettori → archi tra incroci reali."""
     conn_pos = {c['id']: to_local(*c['geom']['coordinates']) for c in connectors}
@@ -495,6 +504,7 @@ def build_edges(segments, connectors):
         ways = osm_ways(s)
         ids = {w for w, _, _ in ways}
         walk_osm = bool(ids & WALK_OSM)
+        name = name or next((NOMI_OSM[w] for w in ids if w in NOMI_OSM), None)
         on_bridge_route = name == BRIDGE_ROUTE_NAME and cls != 'steps'
         near_bridge_west = cls in ('footway', 'path') and not walk_osm and any(
             BRIDGE_WEST_BOX[0] < p[0] < BRIDGE_WEST_BOX[1] and BRIDGE_WEST_BOX[2] < p[1] < BRIDGE_WEST_BOX[3] for p in pts)
@@ -2165,7 +2175,8 @@ def river_bed(river, dem_light, smooth=60):
 # che scende da nord. La griglia è a 7,5 m e dice solo lo SCARTO dalla griglia fine a 15 m: zero fuori dalla fascia.
 FASCIA = (-1560, -240, 720, 1980)     # m: ingombro della griglia (est min, est max, nord min, nord max)
 # La seconda fascia (branch canyon-sud-cimitero, 14/12/2026): il canyon a sud di San Michele, fino al bordo sud della zolla.
-FASCIA_SUD = (-600, 240, -1140, -210)
+FASCIA_SUD = (-600, 300, -1140, -210)
+FASCIA_CAVE = (-360, 300, -1320, -1140)   # coda 04: sotto la fascia a sud, per le cave e il riquadro di Contrada Cozzarolo
 # Dal Ponte Acquedotto allo stadio (branch canyon-nord-ponte, 14/12/2026): due riquadri che combaciano con la fascia a nord-ovest (stessi nodi sui
 # lati in comune). Il DTM arriva al diorama solo oltre il ponte (CONFIG.terrain.nord). Il fondo conta anche la vallecola verso Via Maiorana.
 FASCE_PONTE = ((-420, -240, 285, 720), (-240, 240, 285, 870))
@@ -2354,35 +2365,49 @@ def quote_ripe(fini, fascia, river, RIPE=RIPE, nome='a sud', asse=None, larga=RI
     return {'e0': RIPE[0], 'n0': RIPE[2], 'z': s}
 
 
-def quote_fascia(dtm_at, fini, river):
+def quote_fascia(dtm_at, fini, river, ground, boschi):
     """
     Scarti (m) del DTM grezzo dalle griglie fini nelle fasce del canyon (a nord-ovest, con la valletta nord, a sud, e dal ponte allo stadio), a
     FASCIA_PASSO m; sfumano a zero ai margini, e a sud anche verso la zolla compressa del bosco.
     """
     valletta = min((l for l in opere.linee_ctr(fogli_puglia.zip_ctr(), 'fiume')), key=lambda l: l.distance(Point(VALLETTA)))
     fine = griglia_diorama(None, [{**f, 'z': ALT0 + np.round((f['z'] - ALT0) / 0.25) * 0.25} for f in fini])     # come le legge il diorama
+    larga = griglia_diorama(ground, [{**f, 'z': ALT0 + np.round((f['z'] - ALT0) / 0.25) * 0.25} for f in fini])   # nella zolla del bosco non ci sono quote fini
+
+    def fine_o_larga(e, n):                                     # sotto −1140 il diorama aggiunge anche gli scarti del bosco (GEO.boschi)
+        for F in [boschi] if boschi else ():
+            x, y = (e - F['e0']) / FINE_STEP, (n - F['n0']) / FINE_STEP
+            i, j = math.floor(x), math.floor(y)
+            if 0 <= i < F['z'].shape[1] - 1 and 0 <= j < F['z'].shape[0] - 1:
+                fx, fy, s = x - i, y - j, F['z']
+                return larga(e, n) + (s[j, i] * (1 - fx) + s[j, i + 1] * fx) * (1 - fy) + (s[j + 1, i] * (1 - fx) + s[j + 1, i + 1] * fx) * fy
+        return larga(e, n)
     out = []
     for nome, riquadro, fondo in (('a nord-ovest', FASCIA, shapely.union_all([river, shapely.force_2d(valletta)])), ('a sud', FASCIA_SUD, river),
-                                   *((f'a nord del ponte ({k + 1})', F, shapely.union_all([river, LineString(VALLECOLA)])) for k, F in enumerate(FASCE_PONTE))):
+                                   *((f'a nord del ponte ({k + 1})', F, shapely.union_all([river, LineString(VALLECOLA)])) for k, F in enumerate(FASCE_PONTE)),
+                                   ('delle cave a sud', FASCIA_CAVE, river)):
         E, N = np.arange(riquadro[0], riquadro[1] + 1, FASCIA_PASSO), np.arange(riquadro[2], riquadro[3] + 1, FASCIA_PASSO)
         EE, NN = np.meshgrid(E, N)
         d = shapely.distance(fondo, shapely.points(EE, NN))
         t = np.clip((d - FASCIA_LARGA[0]) / (FASCIA_LARGA[1] - FASCIA_LARGA[0]), 0, 1)
         w = (1 - t * t * (3 - 2 * t)) * peso_boschi(EE, NN)
         z = dtm_at(EE, NN)
-        for profilo, piano, fine_m in RIPIANI if riquadro is not FASCIA else ():
+        for profilo, piano, fine_m in RIPIANI if riquadro not in (FASCIA, FASCIA_CAVE) else ():
             q = np.array(profilo)
             asse, P = LineString(q[:, :2]), shapely.points(EE, NN)
             lungo = [asse.project(Point(p)) for p in q[:, :2]]
             a = np.clip((fine_m - shapely.distance(asse, P)) / (fine_m - piano), 0, 1)
             z = z * (1 - a) + np.interp(shapely.line_locate_point(asse, P), lungo, q[:, 2]) * a
             w = np.maximum(w, a)
-        if riquadro is FASCIA_SUD:                              # le cave: DTM grezzo, sfumato in 25 m attorno
+        if riquadro is FASCIA_CAVE:                             # il torrente sfuma verso sud, partendo dai valori della fascia a sud
+            w = w * np.clip(1 - (riquadro[3] - NN) / 45, 0, 1)
+        if riquadro in (FASCIA_SUD, FASCIA_CAVE):               # le cave: DTM grezzo, sfumato in 25 m attorno
             dc = shapely.distance(shapely.union_all([box(a, c, b, d) for a, b, c, d in CAVE_ZONE]), shapely.points(EE, NN))
-            w = np.maximum(w, np.clip(1 - dc / 25, 0, 1) * np.clip((riquadro[1] - EE) / 20, 0, 1))
+            w = np.maximum(w, np.clip(1 - dc / 25, 0, 1) * np.clip((riquadro[1] - EE) / 15, 0, 1))
         s = np.zeros_like(z)
+        sotto = fine if riquadro is not FASCIA_CAVE else fine_o_larga
         for j, i in zip(*np.nonzero(w)):
-            s[j, i] = w[j, i] * (z[j, i] - fine(EE[j, i], NN[j, i]))
+            s[j, i] = w[j, i] * (z[j, i] - sotto(EE[j, i], NN[j, i]))
         s = np.round(s / FASCIA_Q) * FASCIA_Q
         print(f'  canyon {nome}: {E.size} × {N.size} punti ogni {FASCIA_PASSO} m, {np.count_nonzero(s)} diversi dalla griglia fine, scarti da {s.min():.1f} a {s.max():.1f} m')
         out.append({'e0': riquadro[0], 'n0': riquadro[2], 'z': s})
@@ -2406,10 +2431,13 @@ CAVE_PERCORSI = [
     [(-146.7, -977.9), (-183.5, -1004.9), (-176.3, -1015), (-185.6, -1022.2), (-106.3, -1135.7), (-76, -1116.2), (-47, -1097), (-35.5, -1107.7), (0.2, -1131.7), (23.7, -1141.8), (52, -1157.4)],
     # il gradino fra l'uliveto e la cava centrale
     [(-131.9, -980.5), (-81, -1025), (-89, -1044), (-57, -1060), (-36.5, -1070.5)],
-    # il muro di sotto a sud, poi il setto di roccia: la faccia sulla cava centrale e, girato in cima, quella sulla fossa rettangolare a est
-    [(-36, -1099.8), (-15.6, -1116.2), (10.7, -1131.1), (49.5, -1146.5), (52.8, -1144.7), (72.2, -1098.2), (94.8, -1031.3), (103.5, -1030.5), (109, -1032), (80.3, -1110.1), (60.8, -1155.1)],
-    # il lato est della fossa rettangolare, fino allo sperone a nord
-    [(136, -1160), (169.8, -1079.3), (181.8, -1044.4), (161.2, -1034.5), (176.1, -1027.7)],
+    # il muro di sotto a sud, poi il setto di roccia: la faccia sulla cava centrale e, girato in cima, quella sulla fossa rettangolare a est;
+    # di lì (coda 04) il fondo della fossa lungo Contrada Cozzarolo e il suo lato est, fino allo sperone a nord
+    [(-36, -1099.8), (-15.6, -1116.2), (10.7, -1131.1), (49.5, -1146.5), (52.8, -1144.7), (72.2, -1098.2), (94.8, -1031.3), (103.5, -1030.5), (109, -1032), (80.3, -1110.1), (60.8, -1155.1),
+     (53.3, -1155.1), (52.8, -1170.7), (85.3, -1184.5), (110.7, -1195.2), (137, -1141.2), (141.8, -1130.6), (146.9, -1119.3), (154.3, -1089), (158.7, -1080), (167, -1080), (181.8, -1044.4), (161.2, -1034.5), (176.1, -1027.7)],
+    # coda 04: lo sperone di roccia a est del piazzale di Via Manzoni (le cave più a est): la faccia sul piazzale, poi quella a est
+    [(212, -1199.6), (232.7, -1170.1), (227, -1161), (233.5, -1153), (237.5, -1147), (242, -1137), (247.5, -1132.9), (232.6, -1115.6), (233.9, -1099.7)],
+    [(266.3, -1136.5), (258.1, -1143.2), (250.5, -1186.4), (242.5, -1231.5), (238, -1269.3)],
     # la fossa accanto, oltre la strada: il lato ovest
     [(193, -1091), (176.7, -1113.4), (154, -1145.5)],
     # la piccola cava a nord del Parco di Bruno: il lato sulla strada, quello sull'uliveto, quello a est e il muro che prosegue verso la gola
@@ -2417,16 +2445,22 @@ CAVE_PERCORSI = [
 ]
 CAVE_BORDO, CAVE_FONDO = 14, 22       # m dalla linea: dove il DTM ha di nuovo la quota del bordo e quella del fondo
 CAVE_SOTTO = 74                       # m sotto ALT0: il fondo e le scarpate delle cave (il suolo attorno sta fra −35 e −65)
-CAVE_ZONE = [(-300, 215, -1140, -865), (-335, -245, -365, -285)]     # m: dove vale il DTM grezzo a 7,5 m (la seconda: la piccola cava a nord del Parco di Bruno)
+CAVE_ZONE = [(-300, 215, -1140, -865), (-335, -245, -365, -285),     # m: dove vale il DTM grezzo a 7,5 m (la seconda: la piccola cava a nord del Parco di Bruno)
+             (-130, 285, -1285, -1139), (215, 285, -1140, -1080)]    # coda 04: il fondo della fossa sud e lo sperone a est
+# coda 04: il piazzale di Via Manzoni, terra e tufo nudi (contorno INDICATIVO dal satellite)
+CAVE_NUDO = [(128, -1214), (170, -1245), (212, -1199), (232, -1170), (227, -1161), (242, -1137), (232, -1115), (222, -1090), (190, -1092), (160, -1150), (134, -1195)]
 
 
-def cave_ctr(dtm_at, city):
+def cave_ctr(dtm_at, city, vie=()):
     """
     Le pareti delle cave: [est, nord, quota del bordo, quota del fondo, larghezza del bordo, larghezza del fondo] (m, quote rispetto a ALT0)
     in ogni spigolo, col vuoto a sinistra. Una larghezza minore di CAVE_BORDO o CAVE_FONDO vuol dire ripiano: un altro muro sta a due volte
     tanto, e in mezzo la quota è una sola. Dove la sagoma OSM di una casa sporge oltre il muro della CTR la parete le gira attorno.
     """
-    case = shapely.union_all([b['poly'].buffer(1.5, join_style='mitre') for b in city if b['poly'].intersects(box(*[CAVE_ZONE[0][k] for k in (0, 2, 1, 3)]).buffer(80))])
+    grandi = shapely.union_all([box(a, c, b, d) for a, b, c, d in CAVE_ZONE])
+    case = shapely.union_all([b['poly'].buffer(1.5, join_style='mitre') for b in city if b['poly'].intersects(grandi.buffer(80))])
+    # coda 04: la parete gira anche attorno alle vie sotto le cave (in OSM stanno qualche metro di qua dei muri della CTR), o il terreno le copre
+    strade = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 4) for e in vie if e.get('osm', set()) & {307087142, 682777056}])
     muri = shapely.union_all([shapely.force_2d(l) for d in ('muro sostegno', 'muro in calce', 'muro a secco') for l in opere.linee_ctr(fogli_puglia.zip_ctr(), d)])
     spigoli = np.array([c for l in getattr(muri, 'geoms', [muri]) for c in l.coords])
     zone = shapely.union_all([box(a, c, b, d).buffer(60) for a, b, c, d in CAVE_ZONE])
@@ -2438,6 +2472,16 @@ def cave_ctr(dtm_at, city):
             d = np.hypot(spigoli[:, 0] - p[0], spigoli[:, 1] - p[1])
             P.append(tuple(spigoli[d.argmin()]) if d.min() < 1.5 else p)
         l = LineString(P)
+        if not l.intersection(strade).is_empty:                # la via sta sul lato del bordo: la parete si sposta verso il vuoto (a sinistra)
+            Q, c = [], list(l.coords)
+            for a, b in zip(c, c[1:]):
+                d = math.dist(a, b)
+                nx, ny = -(b[1] - a[1]) / d, (b[0] - a[0]) / d
+                for k in range(max(1, int(d / 2))):
+                    x, y = a[0] + (b[0] - a[0]) * k / max(1, int(d / 2)), a[1] + (b[1] - a[1]) * k / max(1, int(d / 2))
+                    s = next((s for s in np.arange(0, 20, 0.5) if not strade.contains(Point(x + nx * s, y + ny * s))), 0)
+                    Q.append((x + nx * s, y + ny * s))
+            l = LineString(Q + [c[-1]]).simplify(0.9)
         dentro = l.intersection(case)
         if not dentro.is_empty:                                # la casa sul bordo: la parete segue la sua sagoma
             Q = []
@@ -2495,14 +2539,15 @@ def cave_ctr(dtm_at, city):
 def suolo_cave(cover, dtm_at):
     """Il fondo nudo delle cave: dove il DTM sta più di CAVE_SOTTO m sotto lo zero e la CTR non classifica il suolo (né incolto né uliveto)."""
     from ctr_puglia import ctr_layer
-    s, (a, b, c, d) = COVER_STEP, CAVE_ZONE[0]
+    s = COVER_STEP
     E, N = np.arange(BOUND[0] + s / 2, BOUND[1], s, dtype=float), np.arange(BOUND[2] + s / 2, BOUND[3], s, dtype=float)
-    zona = raster([box(a, c, b, d)], E, N) & (cover == COVER['campagna'])
+    zona = raster([box(a, c, b, d) for a, b, c, d in CAVE_ZONE if (a, c) != (-335, -365)], E, N) & (cover == COVER['campagna'])
     nota = raster([g for descr in CAMPI_TIPI for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3
                    for p in [Polygon(r).buffer(0)] for g in getattr(p, 'geoms', [p]) if g.geom_type == 'Polygon' and not g.is_empty], E, N)
     j, i = np.nonzero(zona & ~nota)
     sotto = dtm_at(E[i], N[j]) < ALT0 - CAVE_SOTTO
     cover[j[sotto], i[sotto]] = COVER['cava']
+    cover[raster([Polygon(CAVE_NUDO)], E, N) & (cover == COVER['campagna'])] = COVER['cava']
     print(f'  fondo delle cave: {sotto.sum() * s * s / 1e4:.1f} ha')
 
 
@@ -2573,6 +2618,7 @@ CTR_SUOLO = {'area Seminativi': 'campo', 'area Uliveti': 'uliveto', 'area Vignet
 
 CAMPI_BOX = (-1800, -100, 733, 1980)  # m: dove i campi sono quelli della CTR, coi confini veri (733: bordo sud del foglio)
 CAMPI_SUD = (-600, 180, -804, -330)   # m: la seconda zona, a sud: cimitero, Tufara e Parco di Bruno
+CAMPI_CAVE = (-360, 300, -1380, -1080)  # m: coda 04, attorno a Contrada Cozzarolo: solo il colore del suolo e gli alberi (i confini netti di Campi a sud di −1000 sono del bosco)
 CAMPI_TIPI = {'area incolto': 1, 'area Seminativi': 2, 'area Uliveti': 3, 'area Vigneti': 4, 'area Frutteti': 7}     # 0: vuoto dentro un altro poligono; 5 e 6: il cimitero
 CAMPI_Q = 0.5                         # m: passo delle coordinate in GEO.campi
 CANYON_NORD = (-1330, -240, 800, 1735)     # m: dove il suolo non classificato lungo il torrente è gerbido e roccia
@@ -2772,6 +2818,46 @@ def muretti_nordovest(edges, buildings):
     return out
 
 
+# Coda 04: i bordi di Contrada Cozzarolo e Via Alessandro Manzoni sotto le cave, da Street View (ottobre 2025), un panorama ogni 60–130 m
+# nelle due direzioni. Tipi: 1 muro a secco di tufo, 2 muretto di cemento con la rete su pali rossi, 3 guardrail, 4 sterpaglia alta sulla
+# scarpata, 6 filare di alberi giovani con i paletti. Ogni tratto: (tipo, via, da, a, un punto dalla parte giusta). Estremi e altezze INDICATIVI.
+STRADE_BORDI = [
+    (1, 682777056, (-262, -953), (20, -1162), (0, -1000)),      # panorami a (−317,−944) senza muro, (−230,−975), (−202,−1019), (−145,−1110), (10,−1148)
+    (2, 682777056, (20, -1162), (119, -1210), (60, -1100)),     # (38,−1170), (75,−1183), (101,−1186)
+    (4, 682777056, (-245, -975), (20, -1160), (-300, -1250)),    # (−230,−975), (−202,−1019), (−145,−1110), (−40,−1114), (10,−1148)
+    (6, 682777056, (30, -1168), (110, -1210), (0, -1300)),      # (38,−1170), (75,−1183)
+    (2, 307087142, (121, -1210), (182, -1062), (0, -1100)),     # (157,−1109) e (130,−1180), il lato ovest
+    (3, 307087142, (130, -1185), (188, -1058), (350, -1100)),   # idem, il lato est
+]
+STRADE_TORRETTA = ((-199, -1018), 4.6, 4.2, 6.4)          # la torretta di tufo accanto al cancello su Cozzarolo (SV a (−202,−1019)): posto e misure INDICATIVI
+
+
+def bordi_cave(edges, deco, buildings):
+    """[[tipo, est, nord…]] di STRADE_BORDI, fuori dalle carreggiate e dalle case; in coda la torretta [5, est, nord, gradi]."""
+    tutte = edges + deco
+    vie = shapely.union_all([LineString(centripetal_curve(e['poly'])).buffer(e['width'] / 2 + 0.45, quad_segs=4)
+                             for e in tutte if LineString(e['poly']).intersects(box(-420, -1400, 320, -820))])
+    case = shapely.union_all([b['poly'].buffer(0.4, join_style='mitre') for b in buildings if b['poly'].intersects(box(-420, -1400, 320, -820))])
+    out = []
+    for tipo, way, da, a, verso in STRADE_BORDI:
+        parti = [e for e in tutte if way in e.get('osm', ())]
+        linea = shapely.line_merge(shapely.union_all([LineString(centripetal_curve(e['poly'])) for e in parti]))
+        linea = max(getattr(linea, 'geoms', [linea]), key=lambda l: -l.distance(Point(da)) - l.distance(Point(a)))
+        s0, s1 = sorted((linea.project(Point(da)), linea.project(Point(a))))
+        tratto = shapely.ops.substring(linea, s0, s1)
+        d = parti[0]['width'] / 2 + {1: 0.8, 2: 0.8, 3: 0.7, 4: 2.6, 6: 2.4}[tipo]
+        lati = [tratto.offset_curve(k * d, join_style='round') for k in (1, -1)]
+        scelto = min(lati, key=lambda l: l.distance(Point(verso))).difference(shapely.union_all([vie, case]))
+        out += [[tipo] + flat(g.simplify(0.4).coords) for g in getattr(scelto, 'geoms', [scelto]) if g.geom_type == 'LineString' and g.length > 3]
+    (e, n), *_ = STRADE_TORRETTA
+    cozz = shapely.union_all([LineString(x['poly']) for x in tutte if 682777056 in x.get('osm', ())])
+    q = shapely.ops.nearest_points(cozz, Point(e, n))[0]
+    ux, uy = (e - q.x) / max(1e-6, q.distance(Point(e, n))), (n - q.y) / max(1e-6, q.distance(Point(e, n)))
+    out.append([5, round(q.x + ux * 7.5, 1), round(q.y + uy * 7.5, 1), round(math.degrees(math.atan2(uy, ux)))])
+    print(f'  bordi delle vie sotto le cave: {len(out) - 1} tratti, {sum(LineString(list(zip(p[1::2], p[2::2]))).length for p in out[:-1]):.0f} m')
+    return out
+
+
 def muri_ovest(edges):
     """Come muri_ponte, per la sponda ovest."""
     zips = fogli_puglia.zip_ctr()
@@ -2917,7 +3003,7 @@ def gerbido(grid, E, N):
 def suolo_ctr(grid, E, N):
     """Campi, uliveti e vigneti della CTR a nord-ovest, dove OSM non dice niente (celle ancora «campagna»)."""
     from ctr_puglia import ctr_layer
-    libera = (grid == COVER['campagna']) & raster([box(a, c, b, d) for a, b, c, d in (CAMPI_BOX, CAMPI_SUD)], E, N)
+    libera = (grid == COVER['campagna']) & raster([box(a, c, b, d) for a, b, c, d in (CAMPI_BOX, CAMPI_SUD, CAMPI_CAVE)], E, N)
     conti = []
     for descr, kind in CTR_SUOLO.items():
         anelli = [Polygon(r).buffer(0) for r in ctr_layer(fogli_puglia.zip_ctr(), 'pol', descr) if len(r) > 3]
@@ -5390,6 +5476,7 @@ def encode(edges, deco, pos, buildings, city, arches, feats, extra):
         'villette': extra['villette'],
         'capotenda': extra['capotenda'],
         'muretti_no': extra['muretti_no'],
+        'bordi_cave': extra['bordi_cave'],
         'uliveti': extra['uliveti'],
         **({'campi': [{'q': CAMPI_Q, 'box': list(zona), 'dati': varint([v for tipo, ang, p in campi for v in (tipo, ang, *ring_ints(p.exterior.coords[:-1], CAMPI_Q))])}
                       for zona, campi in extra['campi']]} if extra.get('campi') else {}),
@@ -5565,14 +5652,15 @@ def main():
     if dtm_at is not None:
         feats['river'], largo, (giu, sud) = asse_ctr(feats['river'])
         riverY = letto_ctr(feats['river'], largo, riverY[giu:sud], dtm_at)
-        fascia = quote_fascia(dtm_at, fini, feats['river'])
+        boschi = rilievo_bosco(ground)
+        fascia = quote_fascia(dtm_at, fini, feats['river'], ground, boschi)
         ripe = [quote_ripe(fini, fascia, feats['river']), quote_ripe(fini, fascia, feats['river'], RIPE_PONTE, 'a nord del ponte'),
                 *(quote_ripe(fini, fascia, feats['river'], riquadro, nome, asse, larga, sfuma) for nome, riquadro, asse, larga, sfuma in RIPE_ALTRE)]
     rails = build_rails(data)
     extra = {
         'opere': opere.dati(rails, edges, griglia_diorama(ground, fini, fascia), dtm_at or at, fogli_puglia.zip_ctr(), ALT0,
                             lambda e: in_z0(e) or e['name'] == BRIDGE_ROUTE_NAME),
-        'ground': ground, 'fini': fini, 'boschi': rilievo_bosco(ground) if dtm_at else None, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
+        'ground': ground, 'fini': fini, 'boschi': boschi if dtm_at else None, 'cover': cover, 'rails': rails, 'pois': city_pois(osm),
         'riverY': riverY, 'riverW': largo, 'fascia': fascia, 'ripe': ripe, 'rims': cigli_veri(rims),
         'canyon': canyon_grid(dtm_at) if dtm_at else None,
         'rioni': rioni_profile(at_cop), 'centro': centro_guide(at if dtm_at else dem_at, rims[0], dtm_at is not None), 'bosco': bosco_features(bosco_osm),
@@ -5581,9 +5669,10 @@ def main():
         'villette': villette_dati(city),
         'capotenda': {'vigna': flat(vigna.exterior.coords[:-1])},
         'muretti_no': muretti_nordovest(edges + deco, city),
+        'bordi_cave': bordi_cave(edges, deco, city),
         'uliveti': [[ang] + flat(p.exterior.coords[:-1]) for _, p, ang in filari],
         'campi': [campi_ctr(CAMPI_BOX), campi_ctr(CAMPI_SUD, suoli), *bosco_suoli(edges)] if dtm_at else None,
-        'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city) if dtm_at else None,
+        'cimitero': cimitero, 'cave': cave_ctr(dtm_at, city, edges + deco) if dtm_at else None,
         'tufara': tufara, 'canyon_nord': canyon_nord_ctr(dtm_at, edges) if dtm_at else None, 'parco': parco, 'pinete': pinete_ctr(edges + deco), 'scacchi': scacchi, 'sportland': sport_n5b,
         'botromagno': {'rovine': [flat(r.exterior.coords[:-1]) for r in bot['ruins']],
                        'scavi': flat(bot['scavi'].simplify(0.5).exterior.coords[:-1]) if bot['scavi'] is not None else []},

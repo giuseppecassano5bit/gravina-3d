@@ -1345,6 +1345,7 @@ const Tiles = {
     Tufara.build(t, tb, this, SURF.PARETE);            // gradoni di roccia e alberi isolati della CTR a sud
     CanyonNord.build(t, tb, this, SURF.PARETE);        // dal ponte allo stadio: muri, boschi, rocce
     Muri.muretti(t, tb, this);                        // coda 08: muretti a secco a nord-ovest, solo da vicino
+    Muri.bordiCave(t, tb, this);                      // coda 04: muri, reti e guardrail lungo le vie sotto le cave
     LuoghiBosco.build(t, tb, this);                    // area Quercus, masseria e Torrente Pentecchia
     Pinete.build(t, tb, this);                         // Pineta Vecchia, Grottesolagne e boschi della lama
     const s3 = tb.n;                                   // da qui: parti comuni
@@ -1622,11 +1623,13 @@ const Tiles = {
     let faceInfo = null;
     const campo = { campo: null, campi: false }, fi12 = new Array(12);
     const cave = Cave.tocca(t), parete = new THREE.Color(), spiazzi = Stazione.tocca(t);
+    // coda 04: accanto a una via il bordo tagliato della cava non sta più in alto di lei (i pezzi del taglio sfuggono a MeshFit)
+    const ciglio = (e, n) => Terrain.conformer.sottoVia(e, n, Terrain.heightAt(e, n));
     /** Un triangolo del terreno: dove passa una parete di cava si divide, e ogni pezzo prende il colore della sua pendenza. */
     const put = (A, B, D, zone, side) => {
       const S = spiazzi && Stazione.taglia(A, B, D);
       if (S) { for (const P of S) { tinta(...P, zone, side); posa(...P); } return; }
-      const K = cave && Cave.taglia(A, B, D, H);
+      const K = cave && Cave.taglia(A, B, D, ciglio);
       if (!K) { posa(A, B, D); return; }
       for (const P of K.pezzi) { tinta(...P, zone, side); posa(...P); }
       for (const [a, b, c, out] of K.ritti) tb.tri(a, b, c, Cave.colore(parete, (a[0] + b[0]) / 2, -(a[2] + b[2]) / 2), null, out);
