@@ -316,6 +316,19 @@ class RoadConformer {
     }
     return best;
   }
+  /** `y` abbassata accanto alle vie: al massimo quella della via più vicina (a meno di 6 m dal bordo), in salita del 5%. */
+  sottoVia(e, n, y) {
+    const ci = Math.floor(e / this.cell), cj = Math.floor(n / this.cell);
+    let best = 6, via = 0;
+    for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
+      const key = this.#key(i, j), P = this.punti, fine = this.fine.get(key) ?? 0;
+      for (let k = this.grid.get(key) ?? 0; k < fine; k += 6) {
+        const d = Math.hypot(P[k] - e, P[k + 1] - n) - P[k + 3];
+        if (!P[k + 5] && d < best) { best = d; via = P[k + 2]; }
+      }
+    }
+    return best < 6 ? Math.min(y, via - 0.45 + Math.max(0, best) * 0.05) : y;
+  }
   /** Restituisce la quota corretta del terreno nel punto (e, n). */
   apply(e, n, y) {
     const ci = Math.floor(e / this.cell), cj = Math.floor(n / this.cell);

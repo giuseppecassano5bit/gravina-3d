@@ -357,6 +357,17 @@ nessuna istanza fissa e nessuna draw call in più.
   (−360, −420), ora si scaricano; a maglia fine resta fisso chi ha le case del centro storico.
 * **Campi a sud** (`CAMPI_SUD`): seconda zona di `Campi`, est −600…180, nord −804…−330, 102 poligoni.
 
+### Cave a sud e le vie per arrivarci (coda 04, 26/12/2026)
+
+* **Zolle**: un riquadro nuovo, `cave-sud` (est −360…−120, nord −1380…−1140). I due riquadri da est −120 a 360 restano nella zolla del
+  bosco (la strada compressa non li tocca): lì le vie vere entrano nella rete (`STRADE_CAVE`) e `tipoZolla` li legge come città.
+* **Pareti** (`CAVE_PERCORSI`, dalla CTR): chiuso il fondo della fossa rettangolare (fino a nord −1195), il suo lato est e lo sperone di
+  roccia a est del piazzale di Via Manzoni (due facce, fino a nord −1269). `FASCIA_CAVE` porta il DTM grezzo fino a nord −1285.
+* **Vie** (reali, percorribili perché chiudono un anello con la città): Via Alessandro Manzoni (OSM w307087142) e Contrada Cozzarolo
+  (OSM w682777056, senza nome in OSM: nome di Google Maps). Oltre l'incrocio Via Manzoni scende alla SS96 ed è decorativa (cieca qui).
+* **Bordi** (`STRADE_BORDI`, `Muri.bordiCave`, solo da vicino): muro di tufo, muretto di cemento con la rete, guardrail, sterpaglia,
+  alberi giovani e la torretta di tufo, visti su Street View di ottobre 2025; estremi, altezze e colori indicativi.
+
 ### Dal Ponte Acquedotto allo Stadio (branch `canyon-nord-ponte`, 14/12/2026)
 
 Stesso metodo, dalla CTR (fogli 454132 e 454131) e dal DTM, confrontato con quattro viste di Google Earth del committente (6 giugno 2024,
