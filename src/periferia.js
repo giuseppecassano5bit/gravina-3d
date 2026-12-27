@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Tredicesimo: Via Guardialto Piccolo, Via Montegrappa, il fondo di Via Cosenza e Via Ragusa. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { DATA } from './dati.js';
 import { Plane, hash2, rng } from './util.js';
@@ -84,6 +84,12 @@ const VERDE = [
   { pts: [[1322, -309], [1350, -334]], passo: 1.9, s: [1.2, 1.6], toni: ['#47663a', '#55753c', '#3e5c34'] },
   { pts: [[1370, -344], [1384, -352]], passo: 7, s: [2, 2.4], toni: ['#8a9a3a', '#7f9436'] },
   { pts: [[1392, -339]], s: [2.6, 2.8], toni: ['#34502f'] },
+  // lotto 13 (SV ott 2025, satellite): la fila di conifere a est dei palazzi rosa, gli uliveti giovani attorno al punto panoramico, gli
+  // arbusti sopra il muro a secco di Via Guardialto Piccolo
+  { pts: [[1423, -232], [1413, -296]], passo: 5.5, s: [1.7, 2.6], toni: ['#34502f', '#3e5c34', '#47663a'] },
+  { pts: [[1664, -210], [1758, -222], [1752, -272], [1668, -258]], passo: 11, s: [0.7, 1.1], olive: true, toni: ['#5a6638', '#6a7a44'] },
+  { pts: [[1542, -330], [1612, -345], [1603, -405], [1538, -388]], passo: 11, s: [0.7, 1.1], olive: true, toni: ['#5a6638', '#6a7a44'] },
+  { pts: [[1516, -242], [1598, -265]], passo: 3.2, s: [0.6, 1.1], toni: ['#8a8a3a', '#7d8c4a', '#6a8440'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -201,6 +207,13 @@ const MURI = [
   { pts: [[1318, -299], [1327, -300.5], [1396, -318]], via: [-3, -6], alto: 0.8, colore: '#cfc8bc', ringhiera: '#7a3c34' },
   { pts: [[809, -392.5], [820, -390]], via: [-2, -5], alto: 2.2, colore: '#c9b48b' },
   { pts: [[820, -391], [827, -402], [841, -410]], via: [-5, -2], alto: 0.35, colore: '#b9b2a2', sbarre: '#7a4a36', su: 1.3 },
+  // lotto 13: il muro a secco di Via Guardialto Piccolo, il muro verde con la cancellata di Via Montegrappa, in fondo a Via Cosenza il muro
+  // di blocchi di tufo col cancello rosso (SV mag e ott 2025)
+  { pts: [[1513, -238.5], [1563, -250.6], [1588.5, -258.6], [1600, -264.5]], via: [1, 4.4], alto: 1.3, colore: '#b3a88f', cima: '#c4baa2' },
+  { pts: [[1646.5, -275], [1651.5, -256], [1655, -235], [1657, -222], [1658, -205]], via: [-6, 0.6], alto: 1, colore: '#7f9a78', sbarre: '#3f6b48', su: 1.1 },
+  // (cancello e muro arretrati di qualche metro dalle carreggiate)
+  { pts: [[885, -349.5], [887, -352.5]], via: [-3.8, -2.6], alto: 0.2, colore: '#8a6a52', sbarre: '#8e3b30', su: 1.9 },
+  { pts: [[887.3, -353], [893, -361.5]], via: [-3.8, -2.6], alto: 2.2, colore: '#c9b48b' },
   { pts: [[989.8, -799], [998, -822], [1006, -836]], via: [-3, -1.5], alto: 2.2, colore: '#c3b091' },
   { pts: [[937, -853], [949, -869]], via: [-4, -3], alto: 0.6, colore: '#d9d5ca', ringhiera: '#8e4436' },
 ];
@@ -582,6 +595,26 @@ const Periferia = {
     }
   },
 
+  /**
+   * Lotto 13: la rete di recinzione in fondo a Via Cosenza e al campo di Via Ragusa (SV mag e ott 2025). Lamine sottili (4 triangoli a
+   * palo) per non sprecare memoria.
+   */
+  lotto13(t, tb, Tiles) {
+    if (t.e1 < 850 || t.e0 > 1000 || t.n1 < -400 || t.n0 > -270) return;
+    const C = (this._l13 ??= ['#6f6a5e', '#8d8b84'].map((c) => new THREE.Color(c)));
+    const foglio = (a, b, c, d, colore) => { tb.quad(a, b, c, d, colore); tb.quad(d, c, b, a, colore); };
+    for (const rete of [[[944, -297], [971, -279]]]) {                 // il campo di Via Ragusa
+      const [a, b] = rete, L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], k = Math.round(L / 2.6);
+      for (let j = 0; j < k; j++) {
+        const q = (s) => [a[0] + w[0] * s, a[1] + w[1] * s], [e, n] = q((L * (j + 0.5)) / k);
+        if (Tiles.at(e, n) !== t) continue;
+        const y = Terrain.heightAt(e, n) - 0.15, [e0, n0] = q((L * j) / k), [e1, n1] = q((L * (j + 1)) / k);
+        foglio([e - w[0] * 0.05, y, -(n - w[1] * 0.05)], [e + w[0] * 0.05, y, -(n + w[1] * 0.05)], [e + w[0] * 0.05, y + 1.5, -(n + w[1] * 0.05)], [e - w[0] * 0.05, y + 1.5, -(n - w[1] * 0.05)], C[0]);
+        for (const h of [0.6, 1.35]) foglio([e0, y + h, -n0], [e1, y + h, -n1], [e1, y + h + 0.03, -n1], [e0, y + h + 0.03, -n0], C[1]);
+      }
+    }
+  },
+
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
     this.lotto7(t, tb, Tiles);
@@ -590,7 +623,8 @@ const Periferia = {
     this.lotto10(t, tb, Tiles);
     this.lotto11(t, tb, Tiles);
     this.lotto12(t, tb, Tiles);
-    if (t.e1 < -340 || t.e0 > 1420 || t.n1 < -1220 || t.n0 > -260) return;
+    this.lotto13(t, tb, Tiles);
+    if (t.e1 < -340 || t.e0 > 1670 || t.n1 < -1220 || t.n0 > -190) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
     this.portale(t, tb, Tiles);
