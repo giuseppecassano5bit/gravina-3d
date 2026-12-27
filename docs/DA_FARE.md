@@ -11,6 +11,8 @@
 - Fatto: riquadro nuovo `cave-sud`; fondo e lato est della fossa rettangolare e sperone a est del piazzale dalla CTR (fino a nord −1269);
   Via Alessandro Manzoni e Contrada Cozzarolo percorribili (anello reale con la città), coi muri, le reti, il guardrail, la sterpaglia, gli alberi
   giovani e la torretta di tufo visti su Street View (ott 2025). Chiusa la voce «Parete sud delle cave tagliata».
+- **Da rifinire**: all'incrocio con Cozzarolo, dove Via Manzoni continua decorativa, l'asfalto ha uno stacco di 2–3 m (il taglio delle vie cieche in
+  `src/riquadri.js` accorcia anche quelle che proseguono dritte) e sul lato est i nastri si sovrappongono.
 - Decorativa: Via Manzoni oltre l'incrocio con Cozzarolo (scende alla SS96 e lì finisce nella zolla). La **SS96 non si disegna** (non entra
   nella rete: i suoi tratti escono dalla zolla).
 - **Indicativi**: estremi, altezze e colori dei bordi; posto e misure della torretta; contorno del piazzale a est; le pareti girano a 4 m dal
