@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { Plane, hash2, rng } from './util.js';
 import { Terrain } from './terreno.js';
@@ -45,6 +45,9 @@ const VERDE = [
   { pts: [[63, -832], [106, -826], [88, -889], [48, -878]], passo: 7, s: [1.4, 2], olive: true, toni: ['#4f5d32', '#5a6638'] },
   { pts: [[37, -836], [58, -836], [56, -862], [37, -860]], passo: 4, s: [1.1, 1.8], toni: ['#47663a', '#55753c'] },
   { pts: [[-69, -946], [-36, -946], [-36, -971], [-69, -971]], passo: 3.4, s: [0.45, 0.7], olive: true, toni: ['#6a8440', '#55753c'] },
+  // lotto 5 (SV apr 2025): i cipressi del Viale Cimitero sui due marciapiedi (`cono`), fuori dall'ingresso
+  ...[[[4.6, -585.2], [29.6, -611.2]], [[53.6, -637.3], [92.6, -678.2]], [[99.6, -685.2], [145.6, -733.2]]].map((pts) => ({ pts, passo: 7.5, s: [0.8, 1], cono: true, toni: ['#34502f', '#3d5a34'] })),
+  { pts: [[90.7, -657.5], [139.7, -709]], passo: 12, s: [0.8, 1], cono: true, toni: ['#34502f', '#3d5a34'] },
   // lotto 4: gli alberi a bordo strada davanti al deposito di pietre, e il cespuglio sul muro a ovest (SV ott 2025)
   { pts: [[50, -780], [58, -782]], passo: 8, s: [1.8, 2.6], toni: ['#47663a', '#55753c'] },
   { pts: [[66, -779], [73, -788]], passo: 9, s: [1.8, 2.6], toni: ['#55753c'] },
@@ -59,7 +62,7 @@ const verdeSpots = () => {
   const out = [];
   VERDE.forEach((z, iz) => {
     const r = rng(9100 + iz), [a, b] = z.s, spot = (e, n) => out.push({
-      e, n, s: a + r() * (b - a), tone: z.toni[Math.floor(r() * z.toni.length)], olive: z.olive, id: 9000 + iz * 1000 + out.length,
+      e, n, s: a + r() * (b - a), tone: z.toni[Math.floor(r() * z.toni.length)], olive: z.olive, cono: z.cono, id: 9000 + iz * 1000 + out.length,
     });
     if (z.pts.length === 1) { spot(...z.pts[0]); return; }
     if (z.pts.length === 2) {
@@ -113,8 +116,20 @@ const MURI = [
   { strada: 'sp243', per: 'e', lato: 1, da: 46, a: 57, alto: 0.05, colore: '#8d877a', sbarre: '#2e3a52' },
   { strada: 'sp243', per: 'e', lato: 1, da: 57, a: 70, alto: 0.9, colore: '#c2b394', sbarre: '#8a4a32' },
   { strada: 'sp243', per: 'e', lato: 1, da: 72, a: 105, alto: 0.05, colore: '#8d877a', guardrail: true },
+  // lotto 5: Viale Cimitero (SV apr 2025). Lato sud-ovest: il muraglione di tufo a nord, poi il muro bianco del cimitero con le lesene gialle e i
+  // cippi, aperto all'ingresso; lato nord-est: il muro di tufo col portale, la cancellata blu e il muro dipinto con la rete gialla
+  { pts: [[-18.6, -551.5], [-6.6, -573.5], [4.4, -587.5]], via: [6, 3.6], alto: 6.5, colore: '#cdbb92' },
+  { strada: 'vc', per: 'e', lato: -1, da: 9, a: 46, alto: 2.8, colore: '#e3dfd2', cima: '#cdb275', cippi: 5.5 },
+  { strada: 'vc', per: 'e', lato: -1, da: 60, a: 150, alto: 2.8, colore: '#e3dfd2', cima: '#cdb275', cippi: 5.5 },
+  { pts: [[30, -596], [42, -589], [51.5, -585]], via: [3, -4], alto: 3.4, colore: '#c3ab7e' },
+  { pts: [[56.5, -582], [66, -577]], via: [3, -4], alto: 3.4, colore: '#c3ab7e' },
+  { strada: 'vc', per: 'e', lato: 1, da: 90, a: 111, alto: 0.7, colore: '#b9b2a2', sbarre: '#2f5a9a' },
+  { strada: 'vc', per: 'e', lato: 1, da: 111, a: 148, alto: 3, colore: '#dedbd1', sbarre: '#d2ac3c', su: 1.4, dipinto: true },
+  // Via Carrara: il muro di pietre a mosaico col cappello verde di fronte al civico 1 (SV mag 2022)
+  { pts: [[204, -683], [234, -693.5]], via: [1.6, 4.6], alto: 3.4, colore: '#cc9a66', cima: '#8f9c68' },
 ];
 
+const VIALE = [[-27.2, -504.4], [-21.8, -527.6], [-10.3, -553.9], [2, -574.4], [53, -627.9], [174, -753.3]];
 const SP243 = [[164.4, -754.9], [152.1, -756.4], [132.4, -760.4], [121.4, -760.1], [109.8, -763.4], [80, -767.4], [65, -768.4], [48.8, -771.4],
   [24.9, -773.9], [13.2, -777.2], [-12.1, -780.2], [-36, -782.7], [-65.5, -788.1], [-86.4, -790.8], [-108.5, -794.7], [-130.9, -797.2],
   [-147.4, -798.6], [-172.6, -802.2], [-203.8, -797.6], [-229.5, -789.4]];
@@ -132,7 +147,7 @@ function tratti(m) {
     }
     return out;
   }
-  const [via, mezza] = m.strada === 'cozzarolo' ? [COZZAROLO, 3.9] : m.strada === 'sp243' ? [SP243, 7.5] : [MANZONI, 5];   // mezza carreggiata più la banchina
+  const [via, mezza] = m.strada === 'cozzarolo' ? [COZZAROLO, 3.9] : m.strada === 'sp243' ? [SP243, 7.5] : m.strada === 'vc' ? [VIALE, m.lato < 0 ? 7.2 : 8.5] : [MANZONI, 5];   // mezza carreggiata più la banchina (o il marciapiede)
   for (let i = 0; i + 1 < via.length; i++) {
     const A = via[i], B = via[i + 1], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), k = Math.max(1, Math.ceil(L / 3));
     for (let j = 0; j < k; j++) {
@@ -148,10 +163,43 @@ function tratti(m) {
 const Periferia = {
   verdeSpots,
 
+  /**
+   * L'ingresso del cimitero su Viale Cimitero (SV apr 2025, pano 40.811749,16.414045): pensilina chiara, due lame alte in cemento e il
+   * cancello nero. Misure indicative (lame di 14 m).
+   */
+  ingresso(t, tb, Tiles) {
+    const [e, n] = [47.2, -632.6];
+    if (Tiles.at(e, n) !== t) return;
+    const u = [0.69, -0.724], v = [0.724, 0.69], y = Terrain.heightAt(e, n) - 0.2;              // u lungo il muro, v verso la via
+    const C = (this._ing ??= { bianco: new THREE.Color('#dcd8cc'), ombra: new THREE.Color('#c6c1b3'), nero: new THREE.Color('#2c2b29') });
+    const box = (a, b, da, sx, sy, sz, c) => tb.box(e + u[0] * a + v[0] * b, n + u[1] * a + v[1] * b, y + da, sx, sy, sz, u, c);
+    box(0, 0.6, 3.5, 12.5, 0.8, 3.2, C.bianco);                                                  // pensilina
+    for (const a of [-5.9, -1.6, 3.4, 5.9]) box(a, 0.4, 0, 0.35, 3.5, 0.6, C.ombra);             // sostegni
+    for (const a of [1.5, 2.9]) box(a, -0.6, 3.5, 1.05, 10.8, 1.7, C.bianco);                    // le due lame
+    box(2.2, -0.6, 13.2, 0.4, 0.5, 1.2, C.ombra);
+    for (let a = -5.6; a <= -1.9; a += 0.42) box(a, 0, 0.1, 0.07, 3.0, 0.07, C.nero);            // cancello pedonale
+    for (let a = 3.8; a <= 5.6; a += 0.42) box(a, 0, 0.1, 0.07, 3.0, 0.07, C.nero);
+  },
+
+  /** Il portale di tufo col timpano nel muro di fronte (SV apr 2025, pano 40.811948,16.413798). */
+  portale(t, tb, Tiles) {
+    const [e, n] = [54, -583.5];
+    if (Tiles.at(e, n) !== t) return;
+    const u = [0.87, 0.49], y = Terrain.heightAt(e, n) - 0.3;
+    const C = (this._por ??= { tufo: new THREE.Color('#c9b285'), cornice: new THREE.Color('#d8c49a'), buio: new THREE.Color('#4a2f24') });
+    const box = (a, da, sx, sy, sz, c) => tb.box(e + u[0] * a, n + u[1] * a, y + da, sx, sy, sz, u, c);
+    for (const a of [-1.9, 1.9]) box(a, 0, 1.2, 4.6, 0.8, C.cornice);                            // stipiti
+    box(0, 0, 2.6, 3.6, 0.45, C.buio);                                                           // portone
+    box(0, 4.6, 5, 0.5, 0.9, C.cornice);                                                         // trabeazione
+    for (const [sx, da] of [[4, 5.1], [2.8, 5.45], [1.6, 5.8], [0.6, 6.15]]) box(0, da, sx, 0.36, 0.7, C.tufo);   // timpano a gradini
+  },
+
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
-    if (t.e1 < -340 || t.e0 > 390 || t.n1 < -1120 || t.n0 > -740) return;
-    this._muri ??= MURI.map((m) => ({ ...m, P: tratti(m), c: new THREE.Color(m.colore), cima: new THREE.Color(m.colore).multiplyScalar(1.08), fuga: new THREE.Color(m.colore).multiplyScalar(0.8) }));
+    if (t.e1 < -340 || t.e0 > 390 || t.n1 < -1120 || t.n0 > -500) return;
+    this.ingresso(t, tb, Tiles);
+    this.portale(t, tb, Tiles);
+    this._muri ??= MURI.map((m) => ({ ...m, P: tratti(m), c: new THREE.Color(m.colore), cima: m.cima ? new THREE.Color(m.cima) : new THREE.Color(m.colore).multiplyScalar(1.08), fuga: new THREE.Color(m.colore).multiplyScalar(0.8) }));
     for (const m of this._muri) {
       let percorso = 0;
       for (let i = 0; i + 1 < m.P.length; i++) {
@@ -170,10 +218,15 @@ const Periferia = {
           const tondo = (this._tondo ??= new THREE.CylinderGeometry(0.45, 0.45, 0.34, 8, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2).toNonIndexed());
           tb.addGeometry(tondo.clone().rotateY(Math.atan2(u[1], u[0])).translate(e + dentro[0] * 0.5, cima + 0.18, -(n + dentro[1] * 0.5)), m.cima);
         }
+        if (m.dipinto) {                                                        // il muro dipinto: macchie di colore, senza figure né scritte
+          const tinte = (this._tinte ??= ['#7fa35c', '#d8b24a', '#6f93b5', '#c4805c'].map((c) => new THREE.Color(c)));
+          const h = hash2(Math.round(e * 5), Math.round(n * 5));
+          tb.box(e + dentro[0], n + dentro[1], via + 0.25 + h * 0.3, l * 0.55, 0.5 + h * 0.9, 0.04, u, tinte[Math.floor(h * 3.99)]);
+        }
         if (m.blocchi) tb.box(e, n, cima + 0.18, 1.1, 0.28, sp + 0.04, u, m.c);                        // i blocchetti sul parapetto
         if (m.sbarre) {                                                                                 // cancellata: aste e corrente
           const ferro = (this._ferri ??= new Map()).get(m.sbarre) ?? this._ferri.set(m.sbarre, new THREE.Color(m.sbarre)).get(m.sbarre);
-          const h = 2.5 - m.alto, k = Math.max(1, Math.round(l / 0.45));
+          const h = m.su ?? 2.5 - m.alto, k = Math.max(1, Math.round(l / 0.45));
           for (let j = 0; j < k; j++) tb.box(e + u[0] * l * ((j + 0.5) / k - 0.5), n + u[1] * l * ((j + 0.5) / k - 0.5), cima + 0.1, 0.06, h, 0.05, u, ferro);
           tb.box(e, n, cima + h - 0.25, l + 0.05, 0.07, 0.07, u, ferro);
         }
