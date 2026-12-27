@@ -1,3 +1,15 @@
+**Periferia a mano, quattordicesimo lotto: Via Palermo, Via Don Luigi Sturzo, Via Ragusa (27/12/2026, blocco 11, branch `coda-11-lotto14`)**.
+- Le ultime case verso i campi (SV mag 2025, `dati/prospetti.json`): la palazzina crema di Via Palermo, le due di Via Don Luigi Sturzo, quella
+  sull'angolo di Via Ragusa; i muri chiari in fondo a Via Palermo e verso Via Bari; la rete e i fiori gialli del campo di Via Ragusa.
+- Colle dell'Acquedotto (solo satellite): le strade di terra a tornanti e i pini.
+- **Indicativi**: aperture e balconi delle case (±2 m), estremi e altezze dei muri, tracciato dei tornanti (±8 m).
+- **Non verificato**: l'interno di Via Istria (è città, non margine), i fianchi est delle ultime case, l'antenna che si vede da Via Sturzo, il
+  cantiere dell'Acquedotto da terra. Il cartellone pubblicitario di Via Bari non si riporta.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 497 090, «centro» 454 903,
+  «accelerata» 415 779 triangoli con **75 draw call**, telefono «centro» 343 915.
+- **Memoria JS sopra il tetto**: in `scarico` fino a 98,2 MB sul PC (tetto 96) e 89,3 sul telefono (annotata; le ringhiere a istanze restano per il
+  taglio finale).
+
 **Periferia a mano, tredicesimo lotto: Via Guardialto Piccolo, Via Montegrappa, Via Cosenza e Via Ragusa (27/12/2026, blocco 11, branch `coda-11-lotto13`)**.
 - Via Guardialto Piccolo (SV ott 2025): i fronti nord dei palazzi rosa (`dati/prospetti.json`), la fila di conifere, il muro a secco coi cespugli,
   gli uliveti giovani attorno al punto panoramico (satellite).
