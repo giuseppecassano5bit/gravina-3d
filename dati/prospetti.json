@@ -19113,6 +19113,43 @@
       [8.2,11.2,9.6,0.75,"#c9ac84","#34302c",[8.5,9.35,10.2,10.9]],
       [15.1,18.1,9.6,0.75,"#c9ac84","#34302c",[15.4,16.25,17.1,17.8]]
     ]
+  },
+  {
+    "fonte": "SV Via Alessandro Manzoni, ott 2025 (pano 40.8091125,16.4154143)",
+    "nota": "Via Alessandro Manzoni, casa gialla a est (SV ott 2025, pano 40.8091125,16.4154143, heading 55): piano terra con serranda grigia e portone rosa sopra uno zoccolo di piastrelle chiare, primo piano con tre finestre, lungo balcone di ferro al secondo, parapetto di cemento in cima. Posizione lungo il muro e misure ±1 m (indicative); cavi, rete verde e ciò che sta sul tetto non modellati.",
+    "a": [177.7,-905.6],
+    "b": [181,-914],
+    "alto": 9.6,
+    "muro": "#e8d49c",
+    "base": [1.1,"#cfcac0"],
+    "cornici": [[9,0.6,0.3,"#a8a39a"]],
+    "balconi": [[0.4,8.6,6.4,0.9,"#b9b3a8","#777a7c"]],
+    "apri": [
+      {"t":"garage","x":[1.7],"y":0,"w":2.6,"h":2.7,"p":"#8f9295"},
+      {"t":"porta","x":[6.6],"y":0,"w":2.7,"h":3.2,"p":"#a97c80"},
+      {"t":"f","x":[1.7,4.5,7.2],"y":4.1,"w":1.3,"h":1.5,"c":"#d8c690","p":"#8d949a"},
+      {"t":"pf","x":[1.6,4.5,7.2],"y":6.4,"w":1.1,"h":2.1,"c":"#d8c690","p":"#8d949a"}
+    ]
+  },
+  {
+    "fonte": "SV 3 Via Alessandro Manzoni, ott 2025",
+    "nota": "3 Via Alessandro Manzoni (SV ott 2025, pano 40.8099588,16.4156852): casa bianco sporco, porta grigia e due serrande al piano terra, finestra e loggia di legno al primo piano, grande balcone di legno al secondo sotto il tetto sporgente. Misure ±1 m (indicative); la strada scende verso sud (non modellato lo scarto di quota delle aperture).",
+    "a": [182,-829],
+    "b": [182,-813],
+    "alto": 9.8,
+    "muro": "#e6e0d4",
+    "cornici": [[9.3,0.5,0.55,"#6b4a35"]],
+    "balconi": [
+      [0.5,15.5,6.2,1,"#cfc8ba","#6b4a35"],
+      [1.5,6.5,3.2,0.7,"#cfc8ba","#6b4a35"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.5,8.2],"y":0,"w":2.6,"h":2.7,"p":"#9a9c9e"},
+      {"t":"porta","x":[13.8],"y":0,"w":1.3,"h":2.6,"c":"#8d8c8a","p":"#8b9093"},
+      {"t":"f","x":[12.6],"y":3.9,"w":1.1,"h":1.6,"p":"#c9c6bd"},
+      {"t":"pf","x":[3,5.5,9],"y":3.2,"w":1.1,"h":2.3,"p":"#8a6448"},
+      {"t":"pf","x":[3,7,11],"y":6.2,"w":1.1,"h":2.2,"p":"#8a6448"}
+    ]
   }
 ]
 }
