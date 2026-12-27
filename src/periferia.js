@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Tredicesimo: Via Guardialto Piccolo, Via Montegrappa, il fondo di Via Cosenza e Via Ragusa. Quattordicesimo: il fondo di Via Palermo, Via Don Luigi Sturzo e Via Ragusa, e il serpentone dell'Acquedotto. Quindicesimo: Via Bari verso est. Sedicesimo: Via Galilei e Via Tiziano. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Tredicesimo: Via Guardialto Piccolo, Via Montegrappa, il fondo di Via Cosenza e Via Ragusa. Quattordicesimo: il fondo di Via Palermo, Via Don Luigi Sturzo e Via Ragusa, e il serpentone dell'Acquedotto. Quindicesimo: Via Bari verso est. Sedicesimo: Via Galilei e Via Tiziano. Diciassettesimo: il filare di Via Falcone e Borsellino e la scuola Soranno. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { DATA } from './dati.js';
 import { Plane, hash2, rng } from './util.js';
@@ -99,6 +99,9 @@ const VERDE = [
   // lotto 16 (SV ott 2025): la siepe davanti alle palazzine di Via Tiziano e il filare di alberi nel campo a est
   { pts: [[1684, 182], [1676.5, 252]], passo: 2.2, s: [0.8, 1.1], toni: ['#5a7a3c', '#6a8440'] },
   { pts: [[1716, 196], [1734, 250]], passo: 6, s: [1.6, 2.6], toni: ['#47663a', '#55753c', '#3e5c34'] },
+  // lotto 17 (solo satellite): il filare sul lato sud-ovest di Via Falcone e Borsellino e gli alberi a nord della scuola Soranno
+  ...[[[1821, 310], [1883, 261]], [[1883, 261], [1925, 228]], [[1925, 228], [1980, 186]]].map((pts) => ({ pts, passo: 9, s: [1.8, 2.7], toni: ['#47663a', '#55753c', '#3e5c34'] })),
+  { pts: [[1738, 303], [1788, 307]], passo: 8, s: [1.8, 2.6], toni: ['#3e5c34', '#47663a'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -229,6 +232,8 @@ const MURI = [
   // lotto 15: Via Bari (SV ott 2025), il filare di conci di pietra ai piedi del pendio a sud e la lamiera del cantiere a nord
   { pts: [[1568, 77], [1640, 86], [1725, 96.6]], via: [-0.9, 7], alto: 0.8, colore: '#a9a496', cima: '#bdb8a8' },
   { pts: [[1600, 95.6], [1662, 103.4]], via: [0.9, -7], alto: 1.9, colore: '#a7aaac', cima: '#8f9294' },
+  // lotto 17 (solo satellite): il muro di cinta della scuola Soranno verso i campi
+  { pts: [[1722, 234], [1790, 236], [1794, 296]], via: [0.4, -0.4], alto: 1.2, colore: '#cfc8b8', sbarre: '#6a6e70', su: 0.9 },
   { pts: [[989.8, -799], [998, -822], [1006, -836]], via: [-3, -1.5], alto: 2.2, colore: '#c3b091' },
   { pts: [[937, -853], [949, -869]], via: [-4, -3], alto: 0.6, colore: '#d9d5ca', ringhiera: '#8e4436' },
 ];
@@ -682,7 +687,7 @@ const Periferia = {
     this.lotto13(t, tb, Tiles);
     this.lotto14(t, tb, Tiles);
     this.lotto16(t, tb, Tiles);
-    if (t.e1 < -340 || t.e0 > 1730 || t.n1 < -1220 || t.n0 > 120) return;
+    if (t.e1 < -340 || t.e0 > 1800 || t.n1 < -1220 || t.n0 > 300) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
     this.portale(t, tb, Tiles);
