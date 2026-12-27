@@ -1843,6 +1843,9 @@ ULIVETI = [
     # Contrada Botromagno e Via Madonna della Stella (satellite: uliveto a filari a sud della contrada, a ovest del fossato)
     (8, [(-503, 150), (-389, 255), (-362, 243), (-344, 162), (-329, 0), (-551, 0), (-551, 108)], 43,
      'tra Contrada Botromagno e Via Madonna della Stella, a ovest del fossato'),
+    # coda 11, lotto 9: l'uliveto a filari fra i muri dei terrazzamenti, a ovest di Via Giovanni Bovio, verso i Pigni (satellite)
+    (10, [(546.3, -1015.6), (676, -936.4), (693, -967), (658.7, -995), (617.8, -1023), (561.6, -1043.7)], 30,
+     'terrazzamenti murati fra la strada vicinale dei Pigni e Via Giovanni Bovio'),
 ]
 ULIVETI_PASSO = 7.0
 ULIVETI_BORDO = 5.0
