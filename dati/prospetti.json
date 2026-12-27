@@ -18280,6 +18280,839 @@
     "muro": "#c6b394",
     "base": [1.6,"#ac9a7c"],
     "corpo": [2,"#a8876c"]
+  },
+  {
+    "fonte": "SV 22 Via XXIV Maggio, mag 2025",
+    "nota": "Via Ventiquattro Maggio 20-22 (lato ovest): piano terra di pietra bianca bocciardata col portone a vetri e la serranda, tre balconi di ferro a tutta larghezza su solai chiari, intonaco crema. SV 22 Via XXIV Maggio, mag 2025, pano lh6n5Gdh-U2OuTthdDu-nQ 40.8156183,16.4163949 (heading 244 e 290). Il contorno OSM corre sul filo dei balconi: posizioni lungo il muro indicative (±1 m). Porte-finestre dei piani alti indicative (nascoste dai solai). Tettoia in cima, cavi e cartelli non modellati.",
+    "a": [249.8,-201.2],
+    "b": [247.1,-195.8],
+    "alto": 13.8,
+    "muro": "#e8e2cc",
+    "base": [4.3,"#d8d5cc"],
+    "corpo": [4,"#b09478"],
+    "apri": [
+      {"t":"porta","x":[0.7],"y":0,"w":1.2,"h":2.9,"c":"#cfc8b8","p":"#8a6a3c"},
+      {"t":"garage","x":[3.3],"y":0,"w":2.1,"h":3.1,"c":"#c6c2b6","p":"#9a9a96"},
+      {"t":"pf","x":[1,3.4],"y":4.5,"w":0.9,"h":2.4,"c":"#d9d2ba","p":"#c8c4b8"},
+      {"t":"pf","x":[1,3.4],"y":7.6,"w":0.9,"h":2.4,"c":"#d9d2ba","p":"#c8c4b8"},
+      {"t":"pf","x":[1,3.4],"y":10.7,"w":0.9,"h":2.4,"c":"#d9d2ba","p":"#c8c4b8"}
+    ],
+    "balconi": [
+      [0.1,5.6,4.5,0.85,"#e2dcc6","#55524e"],
+      [0.1,5.6,7.6,0.85,"#e2dcc6","#55524e"],
+      [0.1,5.6,10.7,0.85,"#e2dcc6","#55524e"]
+    ]
+  },
+  {
+    "fonte": "SV 11 Via XXIV Maggio, mag 2025 (16-18, portone ad arco grigio)",
+    "nota": "Via Ventiquattro Maggio 16-18 (lato ovest): intonaco crema, porticina ad arco (18) con la finestrella con la grata sopra, grande portone ad arco grigio-verde con la cornice e la chiave (16), tre balconi di ferro bruno (il primo più largo) con due porte-finestre con gli scuri di legno al primo piano. SV 11 Via XXIV Maggio, mag 2025, pano Y8aL3dH7Gp_pZx2o8vLAig 40.8156967,16.4163393 (heading 244, pitch 22 e 48) e pano lh6n5Gdh-U2OuTthdDu-nQ. Porte-finestre del secondo e terzo piano indicative (nascoste dai solai); cassette, cavi e cartelli non modellati. Posizioni lungo il muro ±1 m.",
+    "a": [247.1,-195.8],
+    "b": [244.5,-190.4],
+    "alto": 13.2,
+    "muro": "#e6dabe",
+    "base": [1.1,"#d9d2c2"],
+    "corpo": [4,"#b09478"],
+    "cornici": [[13,0.2,0.2,"#d6ccb0"]],
+    "apri": [
+      {"t":"arco","x":[0.9],"y":0,"w":0.8,"h":2.6,"c":"#ddd2b8","p":"#8b958e"},
+      {"t":"f","x":[0.9],"y":3.2,"w":0.65,"h":0.8,"c":"#ddd2b8","p":"#5a5248"},
+      {"t":"arco","x":[3.6],"y":0,"w":1.8,"h":3.6,"c":"#ddd2b6","p":"#7f8a82","fr":0.3},
+      {"t":"pf","x":[1.8,4.2],"y":4.5,"w":1,"h":2.4,"c":"#d9ceb2","p":"#8a5a32"},
+      {"t":"pf","x":[1.8,4.2],"y":7.7,"w":1,"h":2.3,"c":"#d9ceb2","p":"#8a5a32"},
+      {"t":"pf","x":[1.8,4.2],"y":10.7,"w":1,"h":2.2,"c":"#d9ceb2","p":"#8a5a32"}
+    ],
+    "balconi": [
+      [0.6,5.6,4.5,0.85,"#d8cfb8","#6e4a3a"],
+      [1,5.6,7.7,0.8,"#d8cfb8","#6e4a3a"],
+      [1.2,5.6,10.7,0.75,"#d8cfb8","#6e4a3a"]
+    ]
+  },
+  {
+    "fonte": "SV 7 e 11 Via XXIV Maggio, mag 2025 (palazzo salmone)",
+    "nota": "Via Ventiquattro Maggio 10-14 (lato ovest): palazzo salmone con lo zoccolo di pietra bianca; portone doppio scuro col sopraluce a grata, pilastro di pietra, porta di legno, portone ad arco bruno (10) con la finestra con la grata sopra; mezzanino con un balconcino di ferro panciuto, finestra larga e finestra; due grandi balconi di ferro su solai chiari, tetto piano sporgente. SV 11 e 7 Via XXIV Maggio, mag 2025, pano Y8aL3dH7Gp_pZx2o8vLAig e XH8Aj5wpk_8aVFo9niqaGA 40.8157812,16.4162851 (heading 200, 244, 290). Numero e assi delle porte-finestre dietro i balconi indicativi (±1 m); tubi e quadri non modellati.",
+    "a": [244.5,-190.4],
+    "b": [238.5,-178.3],
+    "alto": 11.2,
+    "muro": "#e2b294",
+    "base": [2.9,"#ddd6c8"],
+    "corpo": [4,"#b09478"],
+    "cornici": [[10.9,0.3,0.55,"#dcd2bc"]],
+    "apri": [
+      {"t":"porta","x":[3.1],"y":0,"w":2,"h":2.75,"c":"#d6cdba","p":"#4a2e2a"},
+      {"t":"porta","x":[5],"y":0,"w":0.85,"h":2.7,"c":"#d6cdba","p":"#7a4e2e"},
+      {"t":"arco","x":[9.2],"y":0,"w":1.5,"h":2.7,"c":"#e6c4a8","p":"#4c2a28"},
+      {"t":"f","x":[9.3],"y":3.1,"w":0.6,"h":0.85,"c":"#e8cdb2","p":"#4a4038"},
+      {"t":"pf","x":[2.6],"y":3.45,"w":1.9,"h":1.15,"c":"#d8c2a8","p":"#cfcabd"},
+      {"t":"pf","x":[4.9],"y":3.45,"w":1,"h":1.15,"c":"#d8c2a8","p":"#cfcabd"},
+      {"t":"pf","x":[2.6,4.2,7.6,10.2],"y":4.6,"w":1,"h":2.3,"c":"#d9bea4","p":"#c49a62"},
+      {"t":"pf","x":[2.6,4.2,7.6,10.2],"y":7.7,"w":1,"h":2.3,"c":"#d9bea4","p":"#c49a62"}
+    ],
+    "balconi": [
+      [1.6,5.8,3.45,0.35,"#c8b8a0","#4a4642"],
+      [0.4,13.2,4.6,0.9,"#ddd4c0","#6a6660"],
+      [0.4,13.2,7.7,0.9,"#ddd4c0","#6a6660"]
+    ]
+  },
+  {
+    "fonte": "SV 8 Via XXIV Maggio, giu 2016 (balconi col filo rosso)",
+    "nota": "Via Ventiquattro Maggio 8 (lato ovest, fino all'angolo): piano terra di travertino con due serrande, lesena chiara con la pluviale, intonaco crema; tre balconi a tutta larghezza col filo rosso e la ringhiera nera; al primo piano tre porte-finestre con le tapparelle rosse (larga, stretta, larga). SV 8 Via XXIV Maggio, giu 2016, pano jFt6-kHglsZsAKwn46LpHg 40.8158525,16.4162466 (heading 244) e SV 7, mag 2025. Aperture del secondo e terzo piano indicative (nascoste dai solai); bandiera, cartello e condizionatori non modellati.",
+    "a": [238.5,-178.3],
+    "b": [233.8,-168.7],
+    "alto": 13.6,
+    "muro": "#ebe2c6",
+    "base": [4.1,"#cbbfa6"],
+    "corpo": [4,"#b09478"],
+    "lesene": [[0.4,0,13.6,0.7,"#e6ddc6"]],
+    "apri": [
+      {"t":"garage","x":[3.1,7.7],"y":0,"w":1.9,"h":3.4,"c":"#bfb399","p":"#4e4a46"},
+      {"t":"pf","x":[2.7,8.5],"y":4.5,"w":1.5,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[5.8],"y":4.5,"w":0.9,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[2.7,8.5],"y":7.6,"w":1.5,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[5.8],"y":7.6,"w":0.9,"h":2.35,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[2.7,8.5],"y":10.7,"w":1.5,"h":2.3,"c":"#ddd2b6","p":"#8a3028"},
+      {"t":"pf","x":[5.8],"y":10.7,"w":0.9,"h":2.3,"c":"#ddd2b6","p":"#8a3028"}
+    ],
+    "balconi": [
+      [0.8,10.4,4.5,0.85,"#b06a5c","#2e2a28"],
+      [0.8,10.4,7.6,0.85,"#b06a5c","#2e2a28"],
+      [0.8,10.4,10.7,0.8,"#b06a5c","#2e2a28"]
+    ]
+  },
+  {
+    "fonte": "SV 8 Via XXIV Maggio, giu 2016 (palazzo bianco con la loggia)",
+    "nota": "Via Ventiquattro Maggio, lato est, palazzo moderno bianco all'angolo nord: tre vetrine con le grate fra pilastri grigi, parapetto pieno del primo piano, loggia con i pilastri di cemento, seconda fascia piena e una fila di sei finestrelle quadrate. SV 8 Via XXIV Maggio, giu 2016, pano jFt6-kHglsZsAKwn46LpHg 40.8158525,16.4162466 (heading 63) e SV 7, mag 2025. Insegna e lampade non modellate. Posizioni lungo il muro ±1 m.",
+    "a": [240.7,-165.6],
+    "b": [245.6,-175.2],
+    "alto": 13,
+    "muro": "#e4dfd0",
+    "base": [3.9,"#a9a79f"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [3.9,2.3,0.3,"#ded8c8"],
+      [8.7,1.7,0.2,"#e0dacb"],
+      [12.75,0.25,0.25,"#d2ccbc"]
+    ],
+    "apri": [
+      {"t":"vetrina","x":[2,5.5,9],"y":0,"w":3,"h":3.5,"c":"#8a8a86","p":"#6c746a","fr":0.1},
+      {"t":"cieca","x":[2,5.5,9],"y":6.2,"w":2.7,"h":2.4,"c":"#c9c2b0","p":"#3e4a46","fr":0.05},
+      {"t":"f","x":[0.9,2.8,4.8,6.8,8.6,10.1],"y":11,"w":0.85,"h":0.95,"c":"#cfc9b8","p":"#8c9a9c","fr":0.08}
+    ],
+    "lesene": [
+      [3.75,0,3.9,0.3,"#8a8a86"],
+      [7.25,0,3.9,0.5,"#8a8a86"],
+      [0.2,6.2,8.7,0.4,"#b6ae98"],
+      [7.25,6.2,8.7,0.45,"#b6ae98"],
+      [10.55,6.2,8.7,0.45,"#b6ae98"]
+    ]
+  },
+  {
+    "fonte": "SV 7 Via XXIV Maggio, mag 2025 (corpo rosso a due portoni)",
+    "nota": "Via Ventiquattro Maggio 7-9 (lato est): corpo basso di un piano, intonaco rosso mattone, due portoni ad arco con la serranda e la cornice chiara, marcapiano, pluviale al centro e bugne d'angolo a destra. SV 7 Via XXIV Maggio, mag 2025, pano XH8Aj5wpk_8aVFo9niqaGA 40.8157812,16.4162851 (heading 63). Sopra il corpo basso si vedono i fianchi di pietra dei vicini: resi come un muro cieco color pietra sul filo (arretrati nel vero). Cartelli e cavi non modellati.",
+    "a": [245.6,-175.2],
+    "b": [250,-184],
+    "alto": 11.4,
+    "muro": "#c46a4c",
+    "base": [0.4,"#a8765c"],
+    "corpo": [2,"#a8765c"],
+    "cornici": [
+      [5,0.35,0.2,"#d9b79e"],
+      [6.2,0.2,0.12,"#d9b79e"],
+      [6.4,5,0.02,"#c3b8a2"]
+    ],
+    "apri": [{"t":"arco","x":[2.1,7],"y":0,"w":1.9,"h":4.1,"c":"#e4cdb4","p":"#a9a59c","fr":0.25}],
+    "lesene": [
+      [4.75,0,6.2,0.16,"#6a4c3e"],
+      [9.5,0,5,0.55,"#dcc0a8"]
+    ]
+  },
+  {
+    "fonte": "SV 11 Via XXIV Maggio, mag 2025 (palazzo crema col travertino)",
+    "nota": "Via Ventiquattro Maggio 11-15 (lato est): palazzo moderno crema col piano terra di travertino (garage aperto, portone a vetri dorato, serranda), due balconi a tutta larghezza con la ringhiera chiara e le porte-finestre con gli scuri di legno, attico arretrato con il solaio sporgente. SV 11 e 22 Via XXIV Maggio, mag 2025, pano Y8aL3dH7Gp_pZx2o8vLAig 40.8156967,16.4163393 e lh6n5Gdh-U2OuTthdDu-nQ (heading 63). Assi delle porte-finestre indicativi (±1 m); condizionatori, panni e cartelli non modellati.",
+    "a": [250,-184],
+    "b": [256.5,-196.8],
+    "alto": 12.2,
+    "muro": "#e3dccb",
+    "base": [4,"#d2c5ab"],
+    "corpo": [4,"#b09478"],
+    "cornici": [[11.5,0.35,0.55,"#ddd6c6"]],
+    "apri": [
+      {"t":"garage","x":[1.8],"y":0,"w":2.4,"h":3.6,"c":"#c4b89e","p":"#3a332c"},
+      {"t":"porta","x":[6.8],"y":0,"w":1.9,"h":2.9,"c":"#c4b89e","p":"#8a6a34"},
+      {"t":"garage","x":[11],"y":0,"w":2.3,"h":3.5,"c":"#c4b89e","p":"#8c8a80"},
+      {"t":"pf","x":[2,5.3,8.2,11.5],"y":5,"w":1.1,"h":2.4,"c":"#d8d0bc","p":"#a07c4c"},
+      {"t":"pf","x":[2,5.3,8.2,11.5],"y":8.3,"w":1.1,"h":2.4,"c":"#d8d0bc","p":"#a07c4c"}
+    ],
+    "balconi": [
+      [0.3,14.1,5,0.9,"#d9d2c0","#9a968e"],
+      [0.3,14.1,8.3,0.9,"#d9d2c0","#9a968e"]
+    ]
+  },
+  {
+    "fonte": "SV 21 Via XXIV Maggio, mag 2025 (palazzo con la balaustra)",
+    "nota": "Via Ventiquattro Maggio 17-19 (lato est): palazzo antico a due piani, due portali ad arco di pietra con la serranda e la lunetta, porticina ad arco (19) con la finestra a grata sopra, lungo balcone di ferro, due porte-finestre con gli scuri grigi sotto i cappelli di pietra e una specchiatura cieca al centro, cornicione e balaustra in cima. SV 22 e 21 Via XXIV Maggio, mag 2025, pano lh6n5Gdh-U2OuTthdDu-nQ e UnhVX1uAqh-OxMki5I_Lzg 40.8155297,16.4164518 (heading 63). Scritta spray non modellata.",
+    "a": [256.5,-196.8],
+    "b": [260.7,-205],
+    "alto": 11.7,
+    "muro": "#ded8cb",
+    "base": [1,"#c9c0ad"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [10.3,0.45,0.3,"#cfc7b4"],
+      [10.95,0.12,0.14,"#cfc7b4"],
+      [11.55,0.15,0.16,"#d4ccba"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.2,7],"y":0,"w":2,"h":4.2,"c":"#cabd9f","p":"#8b8b86","fr":0.3},
+      {"t":"arco","x":[4.5],"y":0,"w":1,"h":3,"c":"#cabd9f","p":"#8a5a36","fr":0.2},
+      {"t":"f","x":[4.5],"y":3.5,"w":0.7,"h":1.1,"c":"#c9bea6","p":"#5a5248","fr":0.1},
+      {"t":"pf","x":[1.9,7],"y":5.9,"w":1.2,"h":2.6,"c":"#d6cebc","p":"#9b9d9c","tim":"cappello"},
+      {"t":"cieca","x":[4.5],"y":6.2,"w":1.1,"h":2.2,"c":"#d6cebc","fr":0.08}
+    ],
+    "balconi": [[0.3,8.8,5.9,0.85,"#b9b2a0","#c2beb4"]],
+    "lesene": [
+      [0.4,11.05,11.55,0.18,"#d4ccba"],
+      [1.6,11.05,11.55,0.18,"#d4ccba"],
+      [2.8,11.05,11.55,0.18,"#d4ccba"],
+      [4,11.05,11.55,0.18,"#d4ccba"],
+      [5.2,11.05,11.55,0.18,"#d4ccba"],
+      [6.4,11.05,11.55,0.18,"#d4ccba"],
+      [7.6,11.05,11.55,0.18,"#d4ccba"],
+      [8.8,11.05,11.55,0.18,"#d4ccba"]
+    ]
+  },
+  {
+    "fonte": "SV 25 Via XXIV Maggio, mag 2025 (palazzetto bianco coi tre balconi)",
+    "nota": "Via Ventiquattro Maggio 23-25 (lato est, fino all'angolo): palazzetto ottocentesco intonacato di bianco: porta ad arco, portone ad arco con la grata a lunetta, porta ad arco murata; tre porte-finestre coi cappelli di pietra su tre balconi di ferro battuto con le mensole (piccolo, lungo, piccolo), marcapiano, cornicione a dentelli e fila di coppi. SV 21 e 25 Via XXIV Maggio, mag 2025, pano UnhVX1uAqh-OxMki5I_Lzg e PB4bsVdPErtynYtmhv3uoA 40.8154451,16.4165048 (heading 63). Insegna del locale (non riportata), lanterne e tubi non modellati.",
+    "a": [260.7,-205],
+    "b": [267.2,-217.9],
+    "alto": 11.4,
+    "muro": "#e8e2d7",
+    "base": [1.2,"#cdbf9f"],
+    "corpo": [4,"#a4644a"],
+    "cornici": [
+      [5.4,0.25,0.14,"#ddd6c6"],
+      [10.3,0.5,0.4,"#ddd6c6"],
+      [11.2,0.2,0.3,"#a8684a"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.8],"y":0,"w":1.4,"h":3.1,"c":"#f0ece4","p":"#7a6c54","fr":0.25},
+      {"t":"arco","x":[7.7],"y":0,"w":2.2,"h":4.3,"c":"#e6e0d2","p":"#3a3430","fr":0.35},
+      {"t":"arco","x":[12.6],"y":0,"w":1.5,"h":3.3,"c":"#f0ece4","p":"#e4ded2","fr":0.22,"cieca":true},
+      {"t":"pf","x":[2.8,7.7,12.6],"y":5.85,"w":1.15,"h":2.85,"c":"#efebe2","p":"#aab4b8","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.4,4.3,5.85,0.75,"#e0d9ca","#4a4440"],
+      [5.6,9.8,5.85,0.75,"#e0d9ca","#4a4440"],
+      [11.2,14,5.85,0.75,"#e0d9ca","#4a4440"]
+    ]
+  },
+  {
+    "fonte": "SV 45 Via Matteotti, ott 2025 (palazzo di tufo con la serranda)",
+    "nota": "Via Matteotti 45, lato nord: palazzo antico di tufo a vista con la serranda nel portale a architrave, due balconi di ferro su mensoloni e la fascia di bugne sul confine col palazzo rosa. SV 45 Via Matteotti, ott 2025, pano 4qrMLXfPCWvzPQR6VFv6vg 40.8171999,16.4176885 (heading 10, pitch 22 e 48). Porte-finestre dietro i balconi indicative; cavi, insegne e stemma non modellati. Posizioni lungo il muro ±1 m.",
+    "a": [354.8,-18.6],
+    "b": [361.6,-19.9],
+    "alto": 9.8,
+    "muro": "#cbb995",
+    "base": [1.2,"#bba882"],
+    "corpo": [3,"#b09478"],
+    "cornici": [
+      [8.5,0.3,0.3,"#b9a682"],
+      [9.7,0.14,0.12,"#b9a682"]
+    ],
+    "apri": [
+      {"t":"garage","x":[4.4],"y":0,"w":2,"h":3.7,"c":"#d8caa8","p":"#8a7450"},
+      {"t":"pf","x":[3.4],"y":4.55,"w":1.1,"h":2.4,"c":"#d8caa8","p":"#8a8272"},
+      {"t":"pf","x":[3.8],"y":8.85,"w":0.9,"h":0.85,"c":"#d8caa8","p":"#8a8272","fr":0.06}
+    ],
+    "balconi": [[0.4,6.1,4.55,0.75,"#8c7c66","#5e3c30",[1.4,3.2,5]]],
+    "lesene": [[6.55,0,9.8,0.55,"#d3c29c"]]
+  },
+  {
+    "fonte": "SV 57 Via Matteotti, ott 2025 (palazzo rosa dal lungo balcone)",
+    "nota": "Via Matteotti 55-65, lato nord: lungo palazzo rosa con lo zoccolo di pietra; a piano terra portoni ad arco (serranda, portone bruno con la lunetta, serranda crema, porta, porta rosso scuro, cancello di ferro, porta di legno); un unico lungo balcone di ferro chiaro a disegni su mensoloni, sei porte-finestre con gli scuri (azzurri, bianchi, verdi, lilla) sotto i cappelli di pietra, grande cornicione su mensole e attico. SV 45, 57, 63 e 65 Via Matteotti, ott 2025, pano 4qrMLXfPCWvzPQR6VFv6vg, 94F5hJEAx1coUYjBv9k0tg 40.817182,16.4178078, HJ8cTxxO_mJ9dGitTCBhfQ 40.8171639,16.417925 e 5ULHChSCjDYQOWAanxkQ0w 40.8171497,16.4180157 (heading 10). Vasi, condizionatori, targhe e cartelli non modellati. Posizioni ±0,8 m.",
+    "a": [361.6,-19.9],
+    "b": [389.8,-25.3],
+    "alto": 10,
+    "muro": "#e2a58e",
+    "base": [1.3,"#cfb28e"],
+    "corpo": [3,"#b09478"],
+    "cornici": [
+      [8.45,0.35,0.6,"#c9a582"],
+      [9.85,0.16,0.16,"#d8c0a4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.75],"y":0,"w":1.7,"h":3.7,"c":"#cbb08a","p":"#7a6648","fr":0.25},
+      {"t":"arco","x":[6.3],"y":0,"w":1.9,"h":3.9,"c":"#cbb08a","p":"#7a3426","fr":0.3},
+      {"t":"arco","x":[9.4],"y":0,"w":1.6,"h":3.5,"c":"#cbb08a","p":"#d6c49c","fr":0.2},
+      {"t":"arco","x":[12.8],"y":0,"w":1.4,"h":3.4,"c":"#d8cdb8","p":"#6e2c20","fr":0.25},
+      {"t":"arco","x":[19.35],"y":0,"w":1.3,"h":3.4,"c":"#d8c4a4","p":"#6e2a22","fr":0.2},
+      {"t":"arco","x":[24.4],"y":0,"w":2.4,"h":3.6,"c":"#e8dcc4","p":"#5a5652","fr":0.25},
+      {"t":"arco","x":[27],"y":0,"w":1.1,"h":3.2,"c":"#e8dcc4","p":"#98501f","fr":0.2},
+      {"t":"pf","x":[1.6],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#7890a8","tim":"cappello"},
+      {"t":"pf","x":[5],"y":4.45,"w":1.1,"h":2.9,"c":"#d9c2a0","p":"#e6e2d6","tim":"cappello"},
+      {"t":"pf","x":[9.1],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#3e6a50","tim":"cappello"},
+      {"t":"pf","x":[13.2],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#7890a8","tim":"cappello"},
+      {"t":"pf","x":[18.4],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#4a7a58","tim":"cappello"},
+      {"t":"pf","x":[25.3],"y":4.45,"w":1.15,"h":2.9,"c":"#d9c2a0","p":"#5a8462","tim":"cappello"}
+    ],
+    "balconi": [[0.5,27.6,4.45,0.85,"#a8957a","#bdb6a6",[1,3.6,6.2,8.8,11.4,14,16.6,19.2,21.8,24.4,27]]]
+  },
+  {
+    "fonte": "SV 65 Via Matteotti, ott 2025 (cantonale di bugne e balcone)",
+    "nota": "Via Matteotti 65-67, lato nord: palazzo rosa chiaro col cantonale di bugne chiare, due porte ad arco incorniciate di bianco, un balcone di ferro con due porte-finestre (scuri verdi e bianchi), cornicione su mensole e attico. SV 65 Via Matteotti, ott 2025, pano 5ULHChSCjDYQOWAanxkQ0w 40.8171497,16.4180157 (heading 10, pitch 22 e 48). Il capo est è visto solo in parte: la seconda porta è indicativa. Insegna e cavi non modellati.",
+    "a": [389.8,-25.3],
+    "b": [397.3,-26.8],
+    "alto": 9.8,
+    "muro": "#dea88e",
+    "base": [1.2,"#cdb594"],
+    "corpo": [3,"#b09478"],
+    "cornici": [
+      [8.3,0.35,0.55,"#d4b498"],
+      [9.65,0.15,0.14,"#d8c0a4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.6],"y":0,"w":1.3,"h":3.3,"c":"#ede4d4","p":"#3c4a50","fr":0.25},
+      {"t":"arco","x":[5.1],"y":0,"w":1.3,"h":3.3,"c":"#ede4d4","p":"#6a5a48","fr":0.25},
+      {"t":"pf","x":[2.3],"y":4.45,"w":1.3,"h":2.7,"c":"#e6d6c0","p":"#3c6a48"},
+      {"t":"pf","x":[5.1],"y":4.45,"w":1.1,"h":2.7,"c":"#e6d6c0","p":"#e6e2d6"}
+    ],
+    "balconi": [[0.8,7.2,4.45,0.8,"#d9c6a8","#c2bcae",[1.4,4,6.6]]],
+    "lesene": [[0.15,0,9.8,0.6,"#eadcc8"]]
+  },
+  {
+    "fonte": "SV 37 Via Salvatore Fighera, ott 2025 (palazzo crema a cinque piani)",
+    "nota": "Via Fighera 37-41, lato nord: palazzo di cinque piani intonacato crema chiaro, restaurato: tre porte ad arco coi cancelli, due finestrelle con la grata, balconcini di ferro nero su solai chiari a ogni piano (tre per piano, porte-finestre con gli scuri rossi al primo), marcapiani bianchi e larga lesena chiara verso il palazzo vecchio. SV 37 e 41 Via Salvatore Fighera, ott 2025, pano gV7T_ViRdg2ZqW_Z4j--Tw 40.8180286,16.4183654 e NlIWDzIjkIO3GeinRQ0z6Q 40.8180691,16.4184735 (heading 332, pitch 22 e 48). Condizionatori, targa del B&B e terrazza arretrata non modellati. Posizioni ±0,8 m.",
+    "a": [412.8,72.9],
+    "b": [424.5,79],
+    "alto": 17.6,
+    "muro": "#e3ddd2",
+    "base": [1,"#cfc7b6"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [5.1,0.22,0.14,"#f0ece4"],
+      [8.45,0.14,0.1,"#f0ece4"],
+      [11.55,0.14,0.1,"#f0ece4"],
+      [17.3,0.25,0.25,"#e8e3d8"]
+    ],
+    "apri": [
+      {"t":"arco","x":[1.9],"y":0,"w":1.2,"h":3.5,"c":"#d9d2c2","p":"#5c544a","fr":0.2},
+      {"t":"arco","x":[5.7,8.9],"y":0,"w":1.35,"h":3.6,"c":"#d9d2c2","p":"#a8a294","fr":0.2},
+      {"t":"f","x":[5.7,8.9],"y":3.95,"w":0.8,"h":0.45,"c":"#d9d2c2","p":"#6a645a","fr":0.08},
+      {"t":"pf","x":[1.65,5.4,8.65],"y":5.4,"w":1.2,"h":2.6,"c":"#efebe2","p":"#8a3e34"},
+      {"t":"pf","x":[1.65,5.6,8.9],"y":8.7,"w":1,"h":2.4,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.65,5.6,8.9],"y":11.8,"w":1,"h":2.4,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.65,5.6,8.9],"y":14.8,"w":0.95,"h":2.1,"c":"#efebe2","p":"#dcd8ce"}
+    ],
+    "balconi": [
+      [0.55,2.85,5.4,0.75,"#e6e1d6","#2e2c2a"],
+      [4.3,6.9,5.4,0.75,"#e6e1d6","#2e2c2a"],
+      [7.5,10.7,5.4,0.75,"#e6e1d6","#2e2c2a"],
+      [0.8,2.55,8.7,0.6,"#e6e1d6","#2e2c2a"],
+      [4.7,6.5,8.7,0.6,"#e6e1d6","#2e2c2a"],
+      [8,9.9,8.7,0.6,"#e6e1d6","#2e2c2a"],
+      [0.8,2.55,11.8,0.6,"#e6e1d6","#2e2c2a"],
+      [4.7,6.5,11.8,0.6,"#e6e1d6","#2e2c2a"],
+      [8,9.9,11.8,0.6,"#e6e1d6","#2e2c2a"],
+      [0.9,2.4,14.8,0.5,"#e6e1d6","#2e2c2a"],
+      [4.9,6.35,14.8,0.5,"#e6e1d6","#2e2c2a"],
+      [8.2,9.65,14.8,0.5,"#e6e1d6","#2e2c2a"]
+    ],
+    "lesene": [[12.35,0,17.55,0.9,"#f0ece4"]]
+  },
+  {
+    "fonte": "SV Piazza Scacchi, mag 2025 (palazzo ocra d angolo su Via Fighera)",
+    "nota": "Via Fighera all'angolo con Piazza Scacchi, lato nord: palazzo antico di tre piani color ocra con le bugne agli angoli e le lesene; tre finestre a piano terra con le persiane verdi e sopra ciascuna una finestrella con la grata (al centro dentro un grande arco cieco), basse grate delle cantine; al primo e al secondo piano tre porte-finestre su tre balconi di ferro a mensoloni (quello centrale del primo più largo), coi cappelli e il timpano al centro; grande cornicione. SV Piazza Arcangelo Scacchi, mag 2025, pano 1kclALs6qpn1lBeu7G-9og 40.8181011,16.4185882 (heading 332, pitch 22 e 48). Intonaco scrostato, cassetta e targa non modellati.",
+    "a": [424.5,79],
+    "b": [439.1,86.7],
+    "alto": 16.6,
+    "muro": "#d3b190",
+    "base": [1.7,"#c8ad88"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [5.55,0.2,0.16,"#c29a76"],
+      [10,0.18,0.14,"#c29a76"],
+      [15.25,0.75,0.4,"#b9906c"],
+      [16.4,0.2,0.25,"#c8a480"]
+    ],
+    "apri": [
+      {"t":"f","x":[3.7,8,12.25],"y":2.4,"w":1.35,"h":1.45,"c":"#c9a380","p":"#3e6650"},
+      {"t":"f","x":[3.7,8,12.25],"y":4.55,"w":0.75,"h":0.62,"c":"#c9a380","p":"#4c4038","fr":0.1},
+      {"t":"ghiera","x":[8],"y":0,"w":2.7,"h":5.5,"c":"#c4926e"},
+      {"t":"f","x":[2.2,10.7,13.7],"y":1.45,"w":0.6,"h":0.5,"p":"#3a302a","c":"#b89c78","fr":0.05},
+      {"t":"pf","x":[3.7],"y":6.1,"w":1.2,"h":3,"c":"#c29a74","p":"#4a5866","tim":"cappello"},
+      {"t":"pf","x":[8],"y":6.1,"w":1.2,"h":3,"c":"#c29a74","p":"#3e6650","tim":"triangolo"},
+      {"t":"pf","x":[12.25],"y":6.1,"w":1.2,"h":3,"c":"#c29a74","p":"#b4a282","tim":"cappello"},
+      {"t":"pf","x":[3.7,12.25],"y":10.25,"w":1.15,"h":2.9,"c":"#c29a74","p":"#46566a","tim":"cappello"},
+      {"t":"pf","x":[8],"y":10.25,"w":1.15,"h":2.9,"c":"#c29a74","p":"#46566a","tim":"triangolo"}
+    ],
+    "balconi": [
+      [2.15,5.25,6.1,0.8,"#b0957a","#3a2c26",[2.6,4.8]],
+      [6,10,6.1,0.85,"#b0957a","#3a2c26",[6.5,9.5]],
+      [10.85,13.65,6.1,0.8,"#b0957a","#3a2c26",[11.3,13.2]],
+      [2.45,4.95,10.25,0.65,"#b0957a","#3a2c26",[2.9,4.5]],
+      [6.75,9.25,10.25,0.65,"#b0957a","#3a2c26",[7.2,8.8]],
+      [11,13.5,10.25,0.65,"#b0957a","#3a2c26",[11.45,13.05]]
+    ],
+    "lesene": [
+      [0.45,0,15.3,0.8,"#c9a884"],
+      [5.9,5.75,15.25,0.35,"#c9a884"],
+      [10.1,5.75,15.25,0.35,"#c9a884"],
+      [15.75,0,15.3,0.9,"#cbae8a"]
+    ]
+  },
+  {
+    "fonte": "SV 58 Via Salvatore Fighera, ott 2025 (corpo basso col portone a lunetta)",
+    "nota": "Via Fighera 58, lato nord: corpo basso di un piano color tortora col portone ad arco a lunetta vetrata e la cornice con la chiave, pluviale, attico a due specchiature. SV 58 Via Salvatore Fighera, ott 2025, pano 460Z9XS7wL8Sbzowz_UvkA 40.8179909,16.4182531 (heading 332). Cassette postali, vaso e cavi non modellati.",
+    "a": [400.7,67],
+    "b": [406.8,70.3],
+    "alto": 6.7,
+    "muro": "#cdc6ba",
+    "base": [1.5,"#c2b7a2"],
+    "corpo": [2.5,"#a89c8a"],
+    "cornici": [
+      [5.35,0.14,0.1,"#e4dfd4"],
+      [6.55,0.15,0.22,"#e4dfd4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2.65],"y":0,"w":1.5,"h":3.9,"c":"#e0d9ca","p":"#423634","fr":0.3},
+      {"t":"cieca","x":[1.75,4.95],"y":5.65,"w":2.7,"h":0.65,"c":"#e4dfd4","fr":0.07}
+    ],
+    "lesene": [[4.25,0,5.35,0.14,"#e8e4da"]]
+  },
+  {
+    "fonte": "SV 58 Via Salvatore Fighera, ott 2025 (palazzo crema col grande arco)",
+    "nota": "Via Fighera 58 verso est, lato nord: parte ovest del palazzo crema di cinque piani: grande arco dipinto di bianco col passaggio chiuso dal cancello, porticina con la grata, al primo piano un lungo balcone con due porte-finestre, sopra balconcini. SV 58 Via Salvatore Fighera, ott 2025, pano 460Z9XS7wL8Sbzowz_UvkA (heading 332, pitch 22 e 45). Terzo e quarto piano indicativi (come il resto del palazzo), il volume arretrato a ovest non modellato.",
+    "a": [406.8,70.3],
+    "b": [412.8,73.5],
+    "alto": 17.6,
+    "muro": "#dcd7cc",
+    "base": [1,"#cfc7b6"],
+    "corpo": [4,"#b09478"],
+    "cornici": [
+      [5.1,0.22,0.14,"#f0ece4"],
+      [8.45,0.14,0.1,"#f0ece4"],
+      [11.55,0.14,0.1,"#f0ece4"],
+      [17.3,0.25,0.25,"#e8e3d8"]
+    ],
+    "apri": [
+      {"t":"ghiera","x":[3.6],"y":0,"w":3.8,"h":4.9,"c":"#f0ece4"},
+      {"t":"porta","x":[2.1],"y":0,"w":0.9,"h":3,"c":"#e4ded0","p":"#77746c","fr":0.1},
+      {"t":"loggia","x":[4.2],"y":0,"w":2,"h":4.2,"c":"#cfc6b2","p":"#35302a"},
+      {"t":"pf","x":[1.75,4.9],"y":5.4,"w":1.05,"h":2.6,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.75,4.9],"y":8.7,"w":1,"h":2.4,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.75,4.9],"y":11.8,"w":1,"h":2.4,"c":"#efebe2","p":"#dcd8ce"},
+      {"t":"pf","x":[1.75,4.9],"y":14.8,"w":0.95,"h":2.1,"c":"#efebe2","p":"#dcd8ce"}
+    ],
+    "balconi": [
+      [3.15,5.25,0.1,0.05,"#2e2c2a","#2e2c2a"],
+      [3.15,5.25,1.1,0.05,"#2e2c2a","#2e2c2a"],
+      [3.15,5.25,2.1,0.05,"#2e2c2a","#2e2c2a"],
+      [1,5.8,5.4,0.75,"#e6e1d6","#2e2c2a"],
+      [1,2.6,8.7,0.6,"#e6e1d6","#2e2c2a"],
+      [3.9,5.8,8.7,0.6,"#e6e1d6","#2e2c2a"],
+      [1,2.6,11.8,0.6,"#e6e1d6","#2e2c2a"],
+      [3.9,5.8,11.8,0.6,"#e6e1d6","#2e2c2a"],
+      [1.1,2.5,14.8,0.5,"#e6e1d6","#2e2c2a"],
+      [4.1,5.6,14.8,0.5,"#e6e1d6","#2e2c2a"]
+    ]
+  },
+  {
+    "fonte": "SV 58 e 37 Via Salvatore Fighera, ott 2025 (fabbricato crema a due fasce ocra)",
+    "nota": "Via Fighera, lato sud di fronte ai palazzi: lungo fabbricato di due piani intonacato crema con due fasce color ocra: al piano terra grande portone di legno con la cornice (65), altri due portoni, finestrelle a grata e finestre basse larghe; al primo piano quattro finestre larghe con le tapparelle. SV 58, 37 e 41 Via Salvatore Fighera, ott 2025, pano 460Z9XS7wL8Sbzowz_UvkA, gV7T_ViRdg2ZqW_Z4j--Tw e NlIWDzIjkIO3GeinRQ0z6Q (heading 159). Lampione a braccio, condizionatori, cartelli e cavi non modellati.",
+    "a": [431.6,71.3],
+    "b": [406.4,61.6],
+    "alto": 11,
+    "muro": "#ddd3b8",
+    "base": [0.8,"#c4b594"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [5.4,0.2,0.14,"#c6a468"],
+      [6.05,0.35,0.2,"#c6a468"],
+      [10.6,0.4,0.3,"#cbab72"]
+    ],
+    "apri": [
+      {"t":"f","x":[5.1,13.3],"y":7,"w":2.6,"h":1.9,"c":"#cfc0a0","p":"#8a9284"},
+      {"t":"f","x":[19.4,24.6],"y":7.6,"w":2.9,"h":2.1,"c":"#cfc0a0","p":"#8aa89a"},
+      {"t":"porta","x":[13.3],"y":0,"w":2.7,"h":3.6,"c":"#c9aa6c","p":"#5a564e","fr":0.32},
+      {"t":"porta","x":[18],"y":0,"w":1.7,"h":3.6,"c":"#cfc0a0","p":"#4e4c46"},
+      {"t":"porta","x":[25.2],"y":0,"w":1.7,"h":3.6,"c":"#cfc0a0","p":"#4e4c46"},
+      {"t":"f","x":[7.4,12.7,14.2],"y":4.3,"w":0.62,"h":0.42,"c":"#cfc0a0","p":"#6a6458","fr":0.06},
+      {"t":"f","x":[17.6],"y":4.4,"w":1.4,"h":0.55,"c":"#cfc0a0","p":"#6a6458","fr":0.06},
+      {"t":"f","x":[24.6],"y":4.7,"w":2.9,"h":0.62,"c":"#cfc0a0","p":"#55605c","fr":0.06}
+    ]
+  },
+  {
+    "fonte": "SV 54 Via XXIV Maggio, mag 2025 (palazzetto crema col portone ad arco)",
+    "nota": "Via Ventiquattro Maggio 56-58 (lato ovest, capo sud): palazzetto antico crema col portone ad arco e la serranda, balconi di ferro su mensole al primo e secondo piano con porte-finestre dagli scuri verdi, cornicione. SV 54 Via XXIV Maggio, mag 2025, pano ilScUZKW88dvvsC1_gY6wg 40.814672,16.4170259 (heading 244, pitch 24 e 50). Fili e targhe non modellati. Posizioni ±1 m.",
+    "a": [305.9,-312.4],
+    "b": [302.7,-306.3],
+    "alto": 11.8,
+    "muro": "#e5dcc4",
+    "base": [1.2,"#cfc0a0"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [8.3,0.18,0.14,"#d8cdb0"],
+      [11.4,0.35,0.32,"#d8cdb0"]
+    ],
+    "apri": [
+      {"t":"arco","x":[4.3],"y":0,"w":1.9,"h":3.6,"c":"#d6c8a8","p":"#a5a197","fr":0.3},
+      {"t":"pf","x":[1.5,3.9],"y":5.1,"w":1.15,"h":2.7,"c":"#ded2b4","p":"#2f4a3c","tim":"cappello"},
+      {"t":"pf","x":[3.4],"y":8.6,"w":1.1,"h":2.4,"c":"#ded2b4","p":"#2f4a3c"}
+    ],
+    "balconi": [
+      [0.3,5.3,5.1,0.75,"#d9cfb6","#3a3632"],
+      [2.1,4.8,8.6,0.65,"#d9cfb6","#3a3632"]
+    ],
+    "lesene": [[6.55,0,11.8,0.45,"#efe7d2"]]
+  },
+  {
+    "fonte": "SV 54 Via XXIV Maggio, mag 2025 (palazzina beige coi balconi rossi)",
+    "nota": "Via Ventiquattro Maggio 50-54 (lato ovest): palazzina moderna rivestita di lastre beige: serranda, portone e garage a piano terra; al primo e al secondo piano un lungo balcone col parapetto in muratura a sinistra e la ringhiera rossa (ondulata al secondo), tetto piano sporgente. SV 54 Via XXIV Maggio, mag 2025, pano ilScUZKW88dvvsC1_gY6wg (heading 244, pitch 24 e 50). Aperture del secondo piano indicative (nascoste dal solaio); fregi di metallo sulle ringhiere non modellati. Posizioni ±1 m.",
+    "a": [302.7,-306.3],
+    "b": [296.8,-294.8],
+    "alto": 12,
+    "muro": "#cfc6b4",
+    "base": [3.9,"#b7ad9c"],
+    "corpo": [4,"#a89c8a"],
+    "cornici": [[11.3,0.35,0.6,"#ece7da"]],
+    "apri": [
+      {"t":"garage","x":[2.3],"y":0,"w":2.3,"h":3.2,"c":"#d8d0bc","p":"#c4c2bc"},
+      {"t":"porta","x":[5.9],"y":0,"w":1.2,"h":3,"c":"#d8cda8","p":"#7a4a30"},
+      {"t":"garage","x":[9.9],"y":0,"w":2.3,"h":3.2,"c":"#d8d0bc","p":"#c4c2bc"},
+      {"t":"f","x":[1.9,10.8],"y":5.5,"w":1.1,"h":1.6,"c":"#ddd5c0","p":"#8a7a5c"},
+      {"t":"pf","x":[5.2,8.1],"y":4.5,"w":1.1,"h":2.6,"c":"#ddd5c0","p":"#8a6a3c"},
+      {"t":"pf","x":[1.9,5.2,8.1,10.8],"y":7.9,"w":1.1,"h":2.5,"c":"#ddd5c0","p":"#8a6a3c"}
+    ],
+    "balconi": [
+      [0.1,3.5,4.5,0.9,"#e8e3d6","#c9c0ae",null,"pieno"],
+      [3.5,12.8,4.5,0.9,"#e8e3d6","#a4553c"],
+      [0.1,3.6,7.9,0.9,"#e8e3d6","#c9c0ae",null,"pieno"],
+      [3.6,12.8,7.9,0.9,"#e8e3d6","#a4553c"]
+    ]
+  },
+  {
+    "fonte": "SV 45 Via XXIV Maggio, ott 2025 (muro basso e torri di tufo)",
+    "nota": "Via Ventiquattro Maggio 45-48 (lato ovest): muro basso col coppo (garage, portone, finestra a grata) davanti alle torri di tufo arretrate con le finestrelle e un balconcino. SV 45 Via XXIV Maggio, ott 2025, pano Uk1olGHFQZPlKV4fwRefAw 40.8148221,16.4169427 (heading 244, pitch 24 e 48). Le torri sono arretrate di qualche metro e il cortile fra loro non è modellato: qui sono sul filo del muro, con le finestre dove si vedono. Posizioni ±1 m.",
+    "a": [296.8,-294.8],
+    "b": [290.4,-282.7],
+    "alto": 9.3,
+    "muro": "#cabd9f",
+    "base": [3.4,"#d6cfbe"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [[3.4,0.16,0.25,"#8a5c44"]],
+    "apri": [
+      {"t":"garage","x":[2.9],"y":0,"w":1.9,"h":3,"c":"#cfc6b0","p":"#8a8a84"},
+      {"t":"porta","x":[6.7],"y":0,"w":1.15,"h":2.7,"c":"#cfc6b0","p":"#6a3a28"},
+      {"t":"f","x":[10.5],"y":1.5,"w":1.25,"h":1.05,"c":"#cfc6b0","p":"#5a564c"},
+      {"t":"f","x":[4.9],"y":4.6,"w":0.55,"h":0.75,"c":"#c0b294","p":"#4a4438","fr":0.07},
+      {"t":"pf","x":[4.9],"y":6.3,"w":0.8,"h":1.7,"c":"#d2c8b0","p":"#8a8a7c"},
+      {"t":"f","x":[4.9,9.4],"y":8.3,"w":0.55,"h":0.6,"c":"#c0b294","p":"#4a4438","fr":0.07},
+      {"t":"f","x":[9.6],"y":6.2,"w":0.6,"h":0.65,"c":"#c0b294","p":"#4a4438","fr":0.07}
+    ],
+    "balconi": [[4.3,5.6,6.3,0.4,"#b8ac90","#3a3a36"]]
+  },
+  {
+    "fonte": "SV 48 Via XXIV Maggio, ott 2025 (casa di tufo con la terrazza e la siepe)",
+    "nota": "Via Ventiquattro Maggio 46-48 (lato ovest): casa di tufo a vista con la serranda, al primo piano la terrazza con la siepe e la pensilina, sopra un piano arretrato col balcone. SV 48 Via XXIV Maggio, ott 2025, pano prS9Yr3Zyl8WCZKryt6VpQ 40.8149017,16.41689 (heading 244). Aperture dietro la siepe indicative. Posizioni ±1 m.",
+    "a": [290.4,-282.7],
+    "b": [287.4,-276.9],
+    "alto": 10,
+    "muro": "#c8ac7e",
+    "base": [4.3,"#bfa477"],
+    "corpo": [3,"#a89c8a"],
+    "apri": [
+      {"t":"garage","x":[3.3],"y":0,"w":2.6,"h":3.4,"c":"#cbb288","p":"#b8b6b0"},
+      {"t":"pf","x":[1.8,4.6],"y":4.7,"w":1.2,"h":2.4,"c":"#d8d2c4","p":"#e4e2da"},
+      {"t":"pf","x":[3.2],"y":8,"w":0.9,"h":1.8,"c":"#d8d2c4","p":"#8a8a7c"}
+    ],
+    "balconi": [
+      [0.2,6.3,4.7,0.9,"#d8c9a2","#56663c",null,"pieno"],
+      [0.2,6.3,7.5,1,"#dcd6c8","#dcd6c8",null,"tettoia"],
+      [0.8,5.8,8,0.45,"#cfc0a0","#3a3430"]
+    ]
+  },
+  {
+    "fonte": "SV 48 Via XXIV Maggio, ott 2025 (casa ocra con la pergola)",
+    "nota": "Via Ventiquattro Maggio 42-44 (lato ovest): casa ocra col portone bruno, finestra con gli scuri al primo piano e terrazza in cima (la pergola di legno non è modellata, solo la ringhiera). SV 48 Via XXIV Maggio, ott 2025, pano prS9Yr3Zyl8WCZKryt6VpQ (heading 244). Posizioni ±1 m.",
+    "a": [287.4,-276.9],
+    "b": [284.4,-271.1],
+    "alto": 10.4,
+    "muro": "#d9b06e",
+    "base": [1,"#c4a274"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [[10.2,0.2,0.2,"#c99c62"]],
+    "apri": [
+      {"t":"porta","x":[2.8],"y":0,"w":2.2,"h":3.4,"c":"#cdb084","p":"#5e3a2c","fr":0.22},
+      {"t":"f","x":[3.7],"y":5.9,"w":1.15,"h":1.6,"c":"#e2cfa4","p":"#dcd8cc"},
+      {"t":"f","x":[5.7],"y":4.8,"w":0.5,"h":0.6,"c":"#e2cfa4","p":"#4a4438","fr":0.06}
+    ],
+    "balconi": [[0.1,6.4,10.4,0.05,"#c99c62","#6a3428",null,"cima"]]
+  },
+  {
+    "fonte": "SV 44 Via XXIV Maggio, mag 2025 (casa ocra con la loggia)",
+    "nota": "Via Ventiquattro Maggio 38-44 (lato ovest): casa ocra con due finestre basse ad arco a piano terra, lungo balcone di ferro, loggia col pilastro e la porta incorniciata, terrazza in cima con la ringhiera. SV 44 Via XXIV Maggio, mag 2025, pano fqaxbPqAFzqazqbmfxIEvg 40.8150372,16.4167861 (heading 244, pitch 24 e 48). Murale con la palma, panni e torretta in cima non modellati. Posizioni ±1 m.",
+    "a": [284.4,-271.1],
+    "b": [280.4,-263.4],
+    "alto": 10.2,
+    "muro": "#dcac62",
+    "base": [4.2,"#cdaa72"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [8,0.35,0.3,"#cdb58a"],
+      [10,0.2,0.2,"#c99c5c"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2,5.9],"y":1.3,"w":1.8,"h":1.7,"c":"#d8bc88","p":"#3a2e26","fr":0.2,"cieca":true},
+      {"t":"loggia","x":[3.3],"y":4.5,"w":3.6,"h":3.2,"c":"#d09a52","p":"#8a6a42"},
+      {"t":"pf","x":[6.6],"y":4.5,"w":1.1,"h":2.7,"c":"#ede6d4","p":"#7a2e24","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.3,8.4,4.5,0.75,"#d6bc8c","#2e2826"],
+      [0.3,8.4,10.2,0.05,"#c99c5c","#4a3a30",null,"cima"]
+    ],
+    "lesene": [[3.9,4.5,8,0.5,"#e2b86c"]]
+  },
+  {
+    "fonte": "SV 44 Via XXIV Maggio, mag 2025 (palazzetto grigio con le due nicchie)",
+    "nota": "Via Ventiquattro Maggio 36 e seguenti (lato ovest): palazzetto grigio chiaro con la serranda, due alte nicchie ad arco con le porte-finestre dagli scuri bianchi e i cappelli, due balconi di ferro chiaro, porta ad arco, cornicione. SV 44 Via XXIV Maggio, mag 2025, pano fqaxbPqAFzqazqbmfxIEvg (heading 244, pitch 24 e 48). Il capo nord è visto di sbieco. Posizioni ±1 m.",
+    "a": [280.4,-263.4],
+    "b": [275.8,-254.6],
+    "alto": 11.2,
+    "muro": "#cfcbc0",
+    "base": [1.2,"#bcb4a2"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [9.7,0.4,0.4,"#b4ac9a"],
+      [10.95,0.2,0.2,"#c4bca8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.6],"y":0,"w":2.9,"h":2.9,"c":"#c0b8a6","p":"#8c8c86"},
+      {"t":"arco","x":[8.2],"y":0,"w":1.4,"h":2.8,"c":"#c0b8a6","p":"#4a3e34","fr":0.2},
+      {"t":"ghiera","x":[2.6,7.7],"y":4.5,"w":2.3,"h":3.9,"c":"#dcd8cc"},
+      {"t":"pf","x":[2.6,7.7],"y":4.5,"w":1.3,"h":2.7,"c":"#dcd8cc","p":"#e6e2d6","tim":"cappello"}
+    ],
+    "balconi": [
+      [1.2,4.1,4.5,0.65,"#cfc8b4","#c2beb2"],
+      [6.3,9.2,4.5,0.65,"#cfc8b4","#c2beb2"]
+    ]
+  },
+  {
+    "fonte": "SV 43 Via XXIV Maggio, ott 2025 (casa con le fasce rosso mattone)",
+    "nota": "Via Ventiquattro Maggio 43 (lato est): casa intonacata chiara con le fasce e le lesene rosso mattone, porta ad arco incorniciata, balconi di ferro con le porte-finestre dagli scuri bruni. SV 48 Via XXIV Maggio, ott 2025, pano prS9Yr3Zyl8WCZKryt6VpQ 40.8149017,16.41689 (heading 63, pitch 26). Il secondo piano è visto solo in parte: aperture indicative. Cartelli non modellati.",
+    "a": [293.5,-270.5],
+    "b": [298.5,-280.3],
+    "alto": 12,
+    "muro": "#d6cab4",
+    "base": [1.2,"#bfae92"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [5.15,0.35,0.2,"#b25c42"],
+      [9.1,0.2,0.15,"#b25c42"],
+      [11.7,0.3,0.3,"#b25c42"]
+    ],
+    "apri": [
+      {"t":"arco","x":[8.75],"y":0,"w":1.2,"h":3.3,"c":"#b25c42","p":"#7a5a44","fr":0.3},
+      {"t":"pf","x":[2.5,8.8],"y":5.6,"w":1.2,"h":2.9,"c":"#b25c42","p":"#74361f"},
+      {"t":"pf","x":[2.5,8.8],"y":9.3,"w":1.1,"h":2.1,"c":"#b25c42","p":"#74361f"}
+    ],
+    "balconi": [
+      [0.7,4.3,5.6,0.75,"#c98a6c","#38302c"],
+      [7.1,10.4,5.6,0.75,"#c98a6c","#38302c"],
+      [0.7,4.3,9.3,0.7,"#c98a6c","#38302c"],
+      [7.1,10.4,9.3,0.7,"#c98a6c","#38302c"]
+    ],
+    "lesene": [
+      [0.3,0,11.7,0.5,"#b25c42"],
+      [10.75,0,11.7,0.45,"#b25c42"]
+    ]
+  },
+  {
+    "fonte": "SV 45 Via XXIV Maggio, ott 2025 (palazzo chiaro dai balconi bianchi)",
+    "nota": "Via Ventiquattro Maggio 45-47 (lato est): palazzo moderno rivestito di pietra chiara, portone ad arco incorniciato di bianco e grande porta grigia a due ante col sopraluce a grata, due lunghi balconi bianchi. SV 45 Via XXIV Maggio, ott 2025, pano Uk1olGHFQZPlKV4fwRefAw 40.8148221,16.4169427 (heading 63, pitch 26). Assi delle porte-finestre indicativi; cassette e cartelli non modellati.",
+    "a": [298.5,-280.3],
+    "b": [304.2,-291.4],
+    "alto": 12.2,
+    "muro": "#d8d2c6",
+    "base": [4.1,"#cbbfa8"],
+    "corpo": [4,"#a89c8a"],
+    "cornici": [[11.9,0.3,0.4,"#e8e4da"]],
+    "apri": [
+      {"t":"arco","x":[3.6],"y":0,"w":2.3,"h":3.6,"c":"#ece7dc","p":"#2a3230","fr":0.35},
+      {"t":"porta","x":[9.2],"y":0,"w":3,"h":3.2,"c":"#dcd4c2","p":"#8a9694"},
+      {"t":"pf","x":[3.6,9.2],"y":5.2,"w":1.3,"h":2.6,"c":"#e4dfd4","p":"#a8825a"},
+      {"t":"pf","x":[3.6,9.2],"y":8.8,"w":1.3,"h":2.6,"c":"#e4dfd4","p":"#a8825a"}
+    ],
+    "balconi": [
+      [0.3,12.2,5.2,0.85,"#e8e5de","#e2dfd8"],
+      [0.3,12.2,8.8,0.85,"#e8e5de","#e2dfd8"]
+    ]
+  },
+  {
+    "fonte": "SV 54 Via XXIV Maggio, mag 2025 (palazzetto rosa dai balconi verdi)",
+    "nota": "Via Ventiquattro Maggio 49-53 (lato est, fino all'angolo): palazzetto rosa dell'Ottocento coi balconi su solai verde menta: a terra una porta ad arco, il portone di legno ad arco con la lunetta a raggi e una finestra con la persiana dentro un arco cieco; tre porte-finestre con gli scuri verdi e i cappelli chiari, marcapiano e cornicione verdi, bugne d'angolo. SV 54 Via XXIV Maggio, mag 2025, pano ilScUZKW88dvvsC1_gY6wg 40.814672,16.4170259 (heading 63). Cavi e contatori non modellati.",
+    "a": [304.2,-291.4],
+    "b": [312.1,-306.9],
+    "alto": 11.8,
+    "muro": "#e6c2b2",
+    "base": [0.7,"#d2c2b0"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [5.1,0.32,0.22,"#86bf9c"],
+      [10,0.45,0.35,"#86bf9c"],
+      [11.55,0.2,0.2,"#e4dccb"]
+    ],
+    "apri": [
+      {"t":"arco","x":[2],"y":0,"w":1.9,"h":3.9,"c":"#efe7da","p":"#6e3a2a","fr":0.3},
+      {"t":"arco","x":[7.45],"y":0,"w":2.1,"h":4.2,"c":"#efe7da","p":"#b2804c","fr":0.3},
+      {"t":"ghiera","x":[14.1],"y":0,"w":1.9,"h":3.9,"c":"#efe7da"},
+      {"t":"f","x":[14.1],"y":1.2,"w":1.5,"h":1.6,"c":"#efe7da","p":"#5a2e22"},
+      {"t":"pf","x":[1.8,7.45,13.6],"y":5.7,"w":1.25,"h":2.95,"c":"#efe7da","p":"#2e5844","tim":"cappello"}
+    ],
+    "balconi": [
+      [0.2,4.1,5.7,0.75,"#82bc99","#2c2e2c"],
+      [4.6,9.3,5.7,0.75,"#82bc99","#2c2e2c"],
+      [11.3,16,5.7,0.75,"#82bc99","#2c2e2c"]
+    ],
+    "lesene": [[17.05,0,10,0.5,"#e8e2d4"]]
+  },
+  {
+    "fonte": "SV 34 Via XXIV Maggio, mag 2025 (casa giallina col tratto rosso)",
+    "nota": "Via Ventiquattro Maggio 25-29 (lato est, dall'angolo di Via XX Settembre): casa intonacata giallina consumata col primo tratto rosso, serranda e finestra ad arco a terra, balconi di ferro su mensole. SV 34 e 38 Via XXIV Maggio, mag 2025 e dic 2020, pano DaMQu4f_dK5mZ74WLE9ceg 40.815364,16.4165561 e G4DvtmVGiQ5PDlGkA0Rsag 40.8152394,16.4166448 (heading 63). Posizioni ±1 m.",
+    "a": [270.4,-223.7],
+    "b": [274.5,-231.9],
+    "alto": 12.4,
+    "muro": "#dccca2",
+    "base": [1.1,"#c6b48e"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [5,0.2,0.14,"#c4ae84"],
+      [12.1,0.25,0.25,"#c4ae84"]
+    ],
+    "apri": [
+      {"t":"garage","x":[3.8],"y":0,"w":2.1,"h":2.6,"c":"#d2c29a","p":"#85827a"},
+      {"t":"arco","x":[6.7],"y":0,"w":1.1,"h":3,"c":"#a84a3a","p":"#6a6258","fr":0.2},
+      {"t":"pf","x":[3.6,6.7],"y":5.3,"w":1.1,"h":2.8,"c":"#e2d6b4","p":"#e0dccf"},
+      {"t":"pf","x":[3.6,6.7],"y":9,"w":1,"h":2.4,"c":"#e2d6b4","p":"#e0dccf"}
+    ],
+    "balconi": [
+      [2.4,4.8,5.3,0.75,"#cbb68c","#4a443c"],
+      [5.5,8.1,5.3,0.75,"#cbb68c","#4a443c"],
+      [2.5,4.7,9,0.65,"#cbb68c","#4a443c"],
+      [5.6,8,9,0.65,"#cbb68c","#4a443c"]
+    ],
+    "lesene": [[0.45,0,5,0.85,"#a03a34"]]
+  },
+  {
+    "fonte": "SV 38 Via XXIV Maggio, dic 2020 (palazzo color albicocca)",
+    "nota": "Via Ventiquattro Maggio 31-33 (lato est): palazzo moderno color albicocca: serranda del garage, due lunghi balconi su solai larghi con le porte-finestre dagli scuri di legno. SV 38 Via XXIV Maggio, dic 2020, pano G4DvtmVGiQ5PDlGkA0Rsag 40.8152394,16.4166448 (heading 63). Panni, cartello e pluviale non modellati.",
+    "a": [274.5,-231.9],
+    "b": [279.2,-241.4],
+    "alto": 12.6,
+    "muro": "#e8ba80",
+    "base": [0.5,"#c8a070"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [[12.3,0.3,0.35,"#e8cfa4"]],
+    "apri": [
+      {"t":"garage","x":[3.4],"y":0,"w":2.4,"h":2.8,"c":"#d6b488","p":"#8a867c"},
+      {"t":"pf","x":[2.4,4.6,8],"y":5.3,"w":1.1,"h":2.5,"c":"#e8cfa4","p":"#8a5a2c"},
+      {"t":"pf","x":[2.4,4.6,8],"y":9.1,"w":1.1,"h":2.5,"c":"#e8cfa4","p":"#8a5a2c"}
+    ],
+    "balconi": [
+      [0.3,10.3,5.3,0.9,"#e6c08a","#5a4a3a"],
+      [0.3,10.3,9.1,0.9,"#e6c08a","#5a4a3a"]
+    ]
+  },
+  {
+    "fonte": "SV 44 Via XXIV Maggio, mag 2025 (palazzo grigio col parapetto pieno)",
+    "nota": "Via Ventiquattro Maggio 35-41 (lato est): palazzo intonacato grigio chiaro con le bugne d'angolo, grande arco con la serranda, al primo piano il lungo balcone col parapetto pieno modanato, porte-finestre coi cappelli. SV 44 Via XXIV Maggio, mag 2025, pano fqaxbPqAFzqazqbmfxIEvg 40.8150372,16.4167861 (heading 63). Estremo nord e secondo piano non verificati (porte-finestre indicative).",
+    "a": [282.9,-249.2],
+    "b": [290,-262.6],
+    "alto": 12.4,
+    "muro": "#cdc8be",
+    "base": [0.9,"#bdb2a0"],
+    "corpo": [3,"#a89c8a"],
+    "cornici": [
+      [5,0.2,0.15,"#bcb4a4"],
+      [12.1,0.3,0.3,"#bcb4a4"]
+    ],
+    "apri": [
+      {"t":"arco","x":[7.35],"y":0,"w":1.9,"h":3.8,"c":"#d8d0bc","p":"#5a524a","fr":0.3},
+      {"t":"pf","x":[2.6,7.3,12.4],"y":5.4,"w":1.15,"h":2.8,"c":"#d4cec0","p":"#8a8478","tim":"cappello"},
+      {"t":"pf","x":[2.6,7.3,12.4],"y":9.3,"w":1.1,"h":2.3,"c":"#d4cec0","p":"#8a8478"}
+    ],
+    "balconi": [[0.3,14.3,5.4,0.85,"#c6bfae","#c8c2b4",null,"pieno"]],
+    "lesene": [[14.85,0,12.1,0.55,"#d6ccb6"]]
+  },
+  {
+    "fonte": "SV 65 Via Matteotti, ott 2025 (palazzetto arancio di fronte)",
+    "nota": "Via Matteotti 64-68, lato sud: palazzetto arancio a due piani con le cornici bianche: due serrande incorniciate, due finestre con gli scuri, marcapiano e cornicione. SV 65 Via Matteotti, ott 2025, pano 5ULHChSCjDYQOWAanxkQ0w 40.8171497,16.4180157 (heading 190, pitch 22 e 48). Targhe e lampione non modellati.",
+    "a": [394.2,-31.6],
+    "b": [386,-29.9],
+    "alto": 11.6,
+    "muro": "#dc9e5c",
+    "base": [0.9,"#d6c3a4"],
+    "corpo": [3,"#a4644a"],
+    "cornici": [
+      [5.6,0.2,0.1,"#f0e8d8"],
+      [10.6,0.55,0.35,"#f0e8d8"]
+    ],
+    "apri": [
+      {"t":"garage","x":[2.85,6.85],"y":0,"w":1.15,"h":3.75,"c":"#f0e8d8","p":"#5c5248","fr":0.38},
+      {"t":"f","x":[2.75],"y":6.95,"w":1.25,"h":1.95,"c":"#f0e8d8","p":"#3a5878","fr":0.25},
+      {"t":"f","x":[6.85],"y":6.95,"w":1.25,"h":1.95,"c":"#f0e8d8","p":"#2e4a42","fr":0.25}
+    ]
+  },
+  {
+    "fonte": "SV 63 Via Matteotti, ott 2025 (casa crema con l arco acuto)",
+    "nota": "Via Matteotti 60-62, lato sud: casa alta intonacata crema rosato: grande arco a sesto acuto con la lunetta a grata sopra la serranda, portone bruno ad arco con la finestrella a grata, finestre con gli scuri a tre piani, pluviale. SV 63 Via Matteotti, ott 2025, pano HJ8cTxxO_mJ9dGitTCBhfQ 40.8171639,16.417925 (heading 190, pitch 22 e 48). L'arco acuto è reso tondo; medaglione, lampione e cartello non modellati.",
+    "a": [386,-29.9],
+    "b": [375.6,-27.7],
+    "alto": 14,
+    "muro": "#e6caae",
+    "base": [0.6,"#d2bc9c"],
+    "corpo": [4,"#a4644a"],
+    "apri": [
+      {"t":"ghiera","x":[2.9],"y":0,"w":2.9,"h":5.1,"c":"#d9c6aa"},
+      {"t":"garage","x":[2.9],"y":0,"w":1.25,"h":3.4,"c":"#e4d4ba","p":"#7a6c56","fr":0.3},
+      {"t":"f","x":[2.9],"y":4.05,"w":1.7,"h":0.65,"c":"#d9c6aa","p":"#4a4038","fr":0.07},
+      {"t":"arco","x":[7.45],"y":0,"w":2.2,"h":3.65,"c":"#d9c6aa","p":"#4c3024","fr":0.25},
+      {"t":"f","x":[7.45],"y":4.2,"w":0.75,"h":0.7,"c":"#d9c6aa","p":"#5a4634","fr":0.1},
+      {"t":"f","x":[2.9],"y":6.95,"w":1.3,"h":1.95,"c":"#e2d0b4","p":"#46687e"},
+      {"t":"f","x":[7.45],"y":6.25,"w":0.95,"h":1.4,"c":"#e2d0b4","p":"#4a6458","fr":0.1},
+      {"t":"f","x":[7.4],"y":9.9,"w":1.4,"h":1.75,"c":"#e2d0b4","p":"#35555a"}
+    ],
+    "lesene": [[10.45,0,13.6,0.14,"#5e4a3a"]]
+  },
+  {
+    "fonte": "SV 57 Via Matteotti, ott 2025 (palazzo crema a bugne di fronte)",
+    "nota": "Via Matteotti 48-58, lato sud: palazzo crema col piano terra a bugne: porte di legno, ingresso a vetri (insegna non riportata), finestre e porte-finestre coi balconcini di ferro al primo piano, due balconi su grandi mensole in alto. SV 45 e 57 Via Matteotti, ott 2025, pano 4qrMLXfPCWvzPQR6VFv6vg 40.8171999,16.4176885 e 94F5hJEAx1coUYjBv9k0tg 40.817182,16.4178078 (heading 190, pitch 22 e 48). Aperture dell'ultimo piano indicative; insegna, lampioni e cavi non modellati. Posizioni ±0,8 m.",
+    "a": [375.6,-27.7],
+    "b": [357,-23.7],
+    "alto": 13.2,
+    "muro": "#e4c8aa",
+    "base": [3.9,"#ccaf86"],
+    "corpo": [4,"#a4644a"],
+    "cornici": [
+      [3.95,0.28,0.16,"#d6c0a0"],
+      [12.8,0.35,0.35,"#d6c0a0"]
+    ],
+    "apri": [
+      {"t":"porta","x":[1.95],"y":0,"w":1.55,"h":3.2,"c":"#e6d8c2","p":"#9a6a3c","fr":0.25},
+      {"t":"vetrina","x":[5.75],"y":0,"w":1.95,"h":3.4,"c":"#dccfb6","p":"#343c3c","fr":0.25},
+      {"t":"porta","x":[11.75],"y":0,"w":1.4,"h":3.2,"c":"#e6d8c2","p":"#7a5434","fr":0.3},
+      {"t":"porta","x":[16.7],"y":0,"w":1.2,"h":3.2,"c":"#e6d8c2","p":"#4a3424","fr":0.3},
+      {"t":"f","x":[1.95],"y":5.55,"w":1.15,"h":1.35,"c":"#dcc8a8","p":"#e4e0d4"},
+      {"t":"pf","x":[5.9,11.9,16.8],"y":4.6,"w":1.05,"h":2,"c":"#dcc8a8","p":"#e4e0d4"},
+      {"t":"f","x":[1.95,5.9],"y":10.1,"w":1.1,"h":1.7,"c":"#dcc8a8","p":"#e4e0d4"},
+      {"t":"pf","x":[9.7,16.6],"y":9.6,"w":1.1,"h":2.4,"c":"#dcc8a8","p":"#e4e0d4"}
+    ],
+    "balconi": [
+      [5.25,6.55,4.6,0.18,"#d6c0a0","#34302c"],
+      [11.25,12.55,4.6,0.18,"#d6c0a0","#34302c"],
+      [16.15,17.45,4.6,0.18,"#d6c0a0","#34302c"],
+      [8.2,11.2,9.6,0.75,"#c9ac84","#34302c",[8.5,9.35,10.2,10.9]],
+      [15.1,18.1,9.6,0.75,"#c9ac84","#34302c",[15.4,16.25,17.1,17.8]]
+    ]
   }
 ]
 }
