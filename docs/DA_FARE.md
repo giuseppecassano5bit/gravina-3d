@@ -1,3 +1,16 @@
+**Periferia a mano, decimo lotto: la vicinale dei Pigni, Via Creta e Via Fieramosca (27/12/2026, blocco 11, branch `coda-11-lotto10`)**.
+- Strada vicinale dei Pigni (SV ott 2025): la strada (Viale dei Pini in OSM, mancava dal diorama: si disegna, non si percorre) fra i muretti con la
+  rete metallica, i pali della luce, il piazzale di terra del cantiere a ovest coi mucchi e i pilastri di tufo, il pino a ombrello, a est il portale,
+  il rudere col cancello, i muri a gradoni e gli alberi da frutto. Il muro dell'ex mattatoio (satellite). Tolti i filari d'orto del nono lotto:
+  nel satellite (più vecchio) c'erano, nelle foto del 2025 lì c'è il cantiere.
+- Facciate (SV mag 2025, `dati/prospetti.json`): tre in Via Ettore Fieramosca (crema coi balconi verdolini, zoccolo grigio coi portoni bianchi,
+  giallo-verde) e due in Via Creta (beige, e chiara con le fasce rosse).
+- **Indicativi**: tracciato della strada (ricavato dai panorami, circa 3 m a est della linea OSM), estremi, altezze e colori di muri e facciate
+  (±2 m), posto di pali, pilastri e mucchi.
+- **Non verificato**: gli altri fronti di Via Creta e Via Fieramosca, il muro del mattatoio da terra, i capannoni a sud (restano le sagome di OSM).
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi. PC «alta» 495 050, «centro» 454 903,
+  «accelerata» 415 699 triangoli con **75 draw call**, telefono «centro» 343 915; memoria JS in `scarico` fino a 94,8 MB sul PC e 85,7 sul telefono.
+
 **Periferia a mano, nono lotto: il margine sud (27/12/2026, blocco 11, branch `coda-11-lotto9`)**.
 - Case sul bordo (SV mag 2025, `dati/prospetti.json`): i fianchi ciechi col telaio di cemento e i mattoni a vista di Via Giovanni Bovio e Via Torquato
   Tasso, il fianco di tufo e il retro di blocchi grigi, la casa ocra coi pilastri a righe (Bovio 53) e il piano terra di cemento del 71.
