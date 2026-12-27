@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Tredicesimo: Via Guardialto Piccolo, Via Montegrappa, il fondo di Via Cosenza e Via Ragusa. Quattordicesimo: il fondo di Via Palermo, Via Don Luigi Sturzo e Via Ragusa, e il serpentone dell'Acquedotto. Quindicesimo: Via Bari verso est. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Ottavo: Via Grazia Deledda, Via Vittorio Bachelet, il parcheggio, la masseria di Contrada Salsa e il rudere di Via Argentario. Nono: il margine sud (Via Torquato Tasso, Via Giovanni Bovio, i terrazzamenti verso i Pigni). Decimo: la strada vicinale dei Pigni col cantiere e i muri (SV ott 2025). Undicesimo: il resto della vicinale, la marmeria e il sud di Via Fosse Ardeatine (SP53). Dodicesimo: il margine nord-est, la SP201 (Via Guardialto) e la carrareccia della masseria. Tredicesimo: Via Guardialto Piccolo, Via Montegrappa, il fondo di Via Cosenza e Via Ragusa. Quattordicesimo: il fondo di Via Palermo, Via Don Luigi Sturzo e Via Ragusa, e il serpentone dell'Acquedotto. Quindicesimo: Via Bari verso est. Sedicesimo: Via Galilei e Via Tiziano. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { DATA } from './dati.js';
 import { Plane, hash2, rng } from './util.js';
@@ -96,6 +96,9 @@ const VERDE = [
   // lotto 15 (SV ott 2025): i pini sul pendio sopra Via Bari e in cima
   { pts: [[1628, 62], [1650, 70], [1664, 56], [1640, 46]], passo: 6, s: [1.8, 2.8], toni: ['#34502f', '#3e5c34', '#47663a'] },
   { pts: [[1765, 52], [1795, 62], [1800, 45], [1772, 38]], passo: 8, s: [1.8, 2.8], toni: ['#34502f', '#47663a'] },
+  // lotto 16 (SV ott 2025): la siepe davanti alle palazzine di Via Tiziano e il filare di alberi nel campo a est
+  { pts: [[1684, 182], [1676.5, 252]], passo: 2.2, s: [0.8, 1.1], toni: ['#5a7a3c', '#6a8440'] },
+  { pts: [[1716, 196], [1734, 250]], passo: 6, s: [1.6, 2.6], toni: ['#47663a', '#55753c', '#3e5c34'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -654,6 +657,20 @@ const Periferia = {
     }
   },
 
+  /** Lotto 16: il piazzale asfaltato accanto a Via Tiziano, dietro la chiesa (SV ott 2025). Misure indicative. */
+  lotto16(t, tb, Tiles) {
+    if (t.e1 < 1695 || t.e0 > 1725 || t.n1 < 170 || t.n0 > 196) return;
+    const C = (this._l16 ??= new THREE.Color('#5d5c5a'));
+    const P = (e, n) => [e, Terrain.heightAt(e, n) + 0.12, -n];
+    for (let e = 1698; e < 1716; e += 3) {
+      for (let n = 174; n < 192; n += 3) {
+        if (Tiles.at(e + 1.5, n + 1.5) !== t) continue;
+        tb.quad(P(e, n), P(e, n + 3), P(e + 3, n + 3), P(e + 3, n), C, null, [0, 1, 0]);
+        tb.quad(P(e, n), P(e + 3, n), P(e + 3, n + 3), P(e, n + 3), C, null, [0, 1, 0]);
+      }
+    }
+  },
+
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
     this.lotto7(t, tb, Tiles);
@@ -664,6 +681,7 @@ const Periferia = {
     this.lotto12(t, tb, Tiles);
     this.lotto13(t, tb, Tiles);
     this.lotto14(t, tb, Tiles);
+    this.lotto16(t, tb, Tiles);
     if (t.e1 < -340 || t.e0 > 1730 || t.n1 < -1220 || t.n0 > 120) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
