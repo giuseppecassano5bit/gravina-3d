@@ -3,7 +3,8 @@
 - **Solo satellite** (Google 18z): niente Street View in questo lotto. Posti, altezza del muro e colore indicativi (±5 m).
 - **Non verificato**: il muro e la cancellata da terra, i campi fino a Via Tiziano (sentieri e recinti visibili sul satellite, non modellati), i
   palazzi oltre Via Borsellino.
-- Prove: `simula` 0 case e nessun dettaglio sulla strada.
+- Prove: `simula` 0 case e nessun dettaglio sulla strada, `interazioni`, `pages`, `prestazioni` e `scarico` verdi; 75 draw call in «accelerata»,
+  memoria JS in `scarico` 98,9 MB sul PC (tetto 96, annotata) e 90,4 sul telefono.
 - **Proposta per il lotto 18**: oltre Via Falcone e Borsellino (i palazzi coi tetti rossi a est della strada, la rotonda con Via Bari), guardati su
   Street View uno per uno.
 
