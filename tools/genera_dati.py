@@ -4052,6 +4052,18 @@ LIVELLI = [
         (None, 336.6, 342.4, 3),           # palazzo signorile a due piani alti, accanto alla casa rossa
         (None, 296.0, -65.0, 7),           # Viale Orsini 69, angolo Via Libertà: palazzina moderna di sette livelli
     ]),
+    ('Street View, 3 Via Alessandro Manzoni (ott 2025, pano 40.8099588,16.4156852): casa di tre piani, non di quattro', [
+        (None, 174.0, -820.0, 3),
+    ]),
+    ('Satellite e Street View, Via Alessandro Manzoni 14 (ott 2025): sotto la strada ci sono solo tettoie e la cava, nessuna palazzina', [
+        (None, 196.0, -1092.0, 1),
+    ]),
+    ('Satellite e Street View, SP53 (ott 2025, pano 40.8083055,16.4172262): deposito e giardino, edificio basso', [
+        (None, 272.0, -1025.0, 1),
+    ]),
+    ('Street View, Via Alessandro Manzoni 12 (ott 2025): corpo basso color crema con la porta blu', [
+        (None, 200.0, -1027.0, 1),
+    ]),
     # @@LIVELLI-FINE@@
     # Blocco N4b: le villette del triangolo Via Montale – Via Quasimodo – Via Betocchi (edifici della città). I livelli si
     # contano sul lato più alto della sagoma (in città il tetto sta a gMax + altezza, Tiles.placeBuildings): sul lato basso
