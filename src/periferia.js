@@ -1,5 +1,5 @@
 // Periferia a mano (blocco 11 della coda): vegetazione e muri visti su satellite e Street View, zona per zona.
-// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
+// Primo lotto: le cave a sud e Via Alessandro Manzoni. Secondo: fra la SP53, Via Fosse Ardeatine e Via Guido D'Orso. Terzo: Contrada Cozzarolo e il lato ovest delle cave. Quarto: la SP243. Quinto: Viale Cimitero e Via Carrara. Sesto: Via Loreto e Via Goito. Settimo: Via Rodi, II Parallela Curtatone e Contrada Salsa. Posizioni ±3 m (lette dal satellite), passi, altezze e colori INDICATIVI.
 import * as THREE from 'three';
 import { Plane, hash2, rng } from './util.js';
 import { Terrain } from './terreno.js';
@@ -55,6 +55,9 @@ const VERDE = [
   // lotto 6 (satellite; SV mag 2025): sterpaglia alta in fondo a Via Lecce e cespugli radi nel campo a ovest di Via Goito
   { pts: [[766, -700], [792, -702], [790, -724], [768, -722]], passo: 5, s: [0.8, 1.5], toni: ['#6a8440', '#7f8a4a'] },
   { pts: [[46, -478], [92, -500], [90, -550], [52, -556]], passo: 11, s: [0.8, 1.6], toni: ['#5a7a3c', '#7f8a4a'] },
+  // lotto 7 (SV mag 2025 e dic 2011): i cespugli alti sul ciglio nord di Via Rodi e gli ulivi dietro la siepe di fichi d'India di Contrada Salsa
+  { pts: [[630, -757], [648, -761]], passo: 3.6, s: [1.1, 1.7], toni: ['#5a7a3c', '#6a8440'] },
+  { pts: [[968, -866], [983, -882]], passo: 7, s: [1.5, 2], olive: true, toni: ['#4f5d32', '#5a6638'] },
   // arbusti e alberi isolati sul piano roccioso e fra i casotti
   ...[[65, -993], [60, -1012], [47, -933], [112, -1009], [99, -1023], [-95, -1114], [-83, -1109], [-104, -994], [-78, -1045], [-72, -1100]]
     .map((p, i) => ({ pts: [p], s: [0.9, 1.7], toni: [i % 2 ? '#55753c' : '#47663a'] })),
@@ -138,7 +141,15 @@ const MURI = [
   { pts: [[95.6, -545], [96.4, -537]], via: [4.4, 0], alto: 2.6, colore: '#8f969b', sottile: true },
   { pts: [[96.4, -537], [99.6, -526]], via: [4.4, 0], alto: 2.4, colore: '#e2ddd0', zoccolo: '#bda77a' },
   { pts: [[80, -495], [64, -466]], via: [8, 4], alto: 1.9, colore: '#a89a7e' },
+  // lotto 7: Via Rodi (SV mag 2025, pano 40.810554,16.420315), il recinto di blocchi di tufo sul lato nord che piega nel campo, il
+  // filare di pietre basse più a est; Contrada Salsa 105, lo steccato di ferro rosso davanti al portico
+  { pts: [[570, -752.5], [597, -754], [601, -741]], via: [0, -5], alto: 1.25, colore: '#cbb68c' },
+  { pts: [[642, -761.5], [682, -771.5], [706, -779.5]], via: [-1, -3.8], alto: 0.45, colore: '#b7ab90' },
+  { pts: [[923.6, -836.8], [935.2, -850]], via: [-3, -2.6], alto: 0.35, colore: '#b7b2a6', ringhiera: '#8e4436' },
 ];
+
+/** Il prato fra Via Rodi e la II Parallela Curtatone (SV mag 2025 e satellite): solo erba, niente alberi sparsi. */
+const PRATO = [[742, -712], [776, -678], [815, -733], [772, -766]];
 
 const LORETO = [[314.2, -445.4], [279.2, -469.4], [258.5, -482.8], [242.4, -494.7], [224.8, -507.4], [165.2, -548.3], [145.3, -562], [114.3, -584]];
 const VIALE = [[-27.2, -504.4], [-21.8, -527.6], [-10.3, -553.9], [2, -574.4], [53, -627.9], [174, -753.3]];
@@ -174,6 +185,42 @@ function tratti(m) {
 
 const Periferia = {
   verdeSpots,
+  prato: (e, n) => Plane.contains(PRATO, e, n),
+
+  /**
+   * Lotto 7: il traliccio con le antenne a est di Via Rodi (SV mag 2025, alto circa 25 m, posto da due viste), due pali di cemento,
+   * la baracca di lamiera davanti al muro di tufo della II Parallela e la siepe di fichi d'India di Contrada Salsa (SV dic 2011).
+   */
+  lotto7(t, tb, Tiles) {
+    if (t.e1 < 570 || t.e0 > 1000 || t.n1 < -900 || t.n0 > -680) return;
+    const C = (this._l7 ??= Object.fromEntries(Object.entries({ acciaio: '#9a9da1', antenna: '#d8d8d4', palo: '#a7a49b', lamiera: '#c9cbc8', tetto: '#8f9294', pala: '#5d7a48', pala2: '#71894f' })
+      .map(([k, v]) => [k, new THREE.Color(v)])));
+    const dentro = (e, n) => Tiles.at(e, n) === t, u = [1, 0];
+    if (dentro(875, -758)) {
+      const y = Terrain.heightAt(875, -758) - 0.3;
+      for (const [da, lato, h] of [[0, 0.75, 9], [9, 0.55, 8.5], [17.5, 0.38, 8]]) tb.box(875, -758, y + da, lato, h, lato, u, C.acciaio);
+      for (const da of [21, 24]) {
+        tb.box(875, -758, y + da, 1.7, 0.1, 1.7, u, C.acciaio);
+        for (const [de, dn] of [[0.85, 0], [-0.85, 0], [0, 0.85], [0, -0.85]]) tb.box(875 + de, -758 + dn, y + da - 0.3, 0.22, 1.6, 0.22, u, C.antenna);
+      }
+    }
+    for (const [e, n] of [[651, -762], [822.4, -714.8]]) {
+      if (dentro(e, n)) { const y = Terrain.heightAt(e, n) - 0.3; tb.box(e, n, y, 0.28, 9, 0.28, u, C.palo); tb.box(e, n, y + 8.7, 1.1, 0.09, 0.09, u, C.palo); }
+    }
+    if (dentro(780, -693.2)) {
+      const y = Terrain.heightAt(780, -693.2) - 0.2, v = [0.65, 0.76];
+      tb.box(780, -693.2, y, 2.6, 1.9, 1.4, v, C.lamiera);
+      tb.box(780, -693.2, y + 1.9, 3, 0.12, 1.8, v, C.tetto);
+    }
+    const geo = (this._pala ??= new THREE.IcosahedronGeometry(1, 0));
+    for (let k = 0; k < 150; k++) {
+      const q = k / 150, h = hash2(k, 71), h2 = hash2(k, 93);
+      const e = 954 + 17 * q + (h - 0.5) * 1.6, n = -870 - 23 * q + (h2 - 0.5) * 1.6;
+      if (!dentro(e, n)) continue;
+      const s = 0.3 + h2 * 0.2, y = Terrain.heightAt(e, n) + 0.15 + ((h * 7) % 1) * 1.3;
+      tb.addGeometry(geo.clone().scale(s, s * 1.15, s * 0.28).rotateY(h * 6.28).translate(e, y, -n), k % 3 ? C.pala : C.pala2);
+    }
+  },
 
   /** I blocchi di pietra in file nei depositi di marmo fra Via Goito e Via Loreto (satellite): posto, misure e passo indicativi. */
   marmi(t, tb, Tiles) {
@@ -225,7 +272,8 @@ const Periferia = {
 
   /** I muri nella mesh del riquadro `t`, solo da vicino. */
   build(t, tb, Tiles) {
-    if (t.e1 < -340 || t.e0 > 390 || t.n1 < -1120 || t.n0 > -440) return;
+    this.lotto7(t, tb, Tiles);
+    if (t.e1 < -340 || t.e0 > 990 || t.n1 < -1120 || t.n0 > -440) return;
     this.marmi(t, tb, Tiles);
     this.ingresso(t, tb, Tiles);
     this.portale(t, tb, Tiles);
@@ -285,7 +333,7 @@ const Periferia = {
           }
         }
         if (m.ringhiera) {                                                                    // paletti e corrimano sopra il muro
-          const blu = (this._blu ??= new THREE.Color(m.ringhiera));
+          const tinte = (this._blu ??= new Map()), blu = tinte.get(m.ringhiera) ?? tinte.set(m.ringhiera, new THREE.Color(m.ringhiera)).get(m.ringhiera);
           for (const q of [-0.3, 0.3]) tb.box(e + u[0] * l * q, n + u[1] * l * q, cima + 0.1, 0.09, 1.1, 0.09, u, blu);
           for (const h of [0.7, 1.15]) tb.box(e, n, cima + h, l + 0.05, 0.06, 0.06, u, blu);
         }

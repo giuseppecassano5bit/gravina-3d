@@ -1827,8 +1827,13 @@ ULIVETI = [
      'a est del muro di cinta del Casino di Meninni (indicazione del committente in N4), striscia tra i muretti'),
     (3, [(1047.3, -1026.6), (1070.1, -1016.3), (1112.2, -984.1), (1116.7, -980.2), (1111.3, -974.8), (1105.5, -971.4), (1074.2, -961.8),
          (1029.3, -937.1), (986.3, -908.7), (949.9, -952.9), (1027.0, -1016.1), (1038.0, -1022.8)], -27, 'uliveto OSM w1152762647'),
-    (4, [(944, -632), (1139, -644), (1160, -700), (1150, -760), (1150, -890), (1075, -940), (990, -895), (944, -874), (979, -780),
-         (932, -721)], 50, 'Contrada Salsa, a ovest e a sud del Casino Scacchi (i terrazzamenti attorno al Casino sono a parte)'),
+    # coda 11, lotto 7: il contorno n. 4 copriva i seminativi a nord di Contrada Salsa (satellite: campi arati senza un ulivo);
+    # ora segue i soli uliveti che si vedono, e la macchia di ulivi giovani a ovest del Casino è il n. 9
+    (4, [(944, -874), (990, -880), (1031, -780), (1011, -756), (1043, -734), (1086, -729), (1086, -710), (1123, -705), (1128, -742),
+         (1115, -780), (1160, -798), (1208, -854), (1176, -897), (1075, -940), (990, -895)], 50,
+     'Contrada Salsa, a sud e a est della masseria coi tetti di lamiera (i terrazzamenti attorno al Casino sono a parte)'),
+    (9, [(1030, -658), (1042, -624), (1058, -604), (1079, -593), (1106, -584), (1149, -600), (1152, -659), (1133, -675),
+         (1104, -680), (1082, -695), (1056, -675)], 50, 'ulivi giovani a ovest del Casino Scacchi'),
     (5, [(-487, -668), (-433, -680), (-385, -716), (-382, -758), (-415, -812), (-469, -794), (-490, -758), (-490, -704)], -38,
      'Terrasanta, tra la via curva e la scarpata del torrente'),
     (6, [(563, 1797), (602, 1800), (596, 1710), (560, 1710)], 90, 'accanto al Castello Svevo, lungo la carrareccia a sud'),
